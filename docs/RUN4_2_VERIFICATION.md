@@ -1,0 +1,57 @@
+# Run 4.2 verification: Everythingle and GUST
+
+Branch: `feature/geegle-run4-2-everythingle-gust` (stacked on
+`feature/geegle-run4-1-final-corrections`).
+Entry points added to the existing catalog only; no proxy, server selector or
+existing card was changed.
+
+Status vocabulary: **VERIFIED**, **IMPLEMENTED, UNVERIFIED**, **PARTIAL**,
+**BLOCKED**.
+
+## 1. Entries
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Exactly one Everythingle entry | VERIFIED (catalog query + browser) | `EVERYTHINGLE` in `src/data/external.ts`, added once to `APPS`; browser search returns one `Play Everythingle` card. |
+| Correct name, category, description | VERIFIED (inspection) | "Everythingle", Apps section, description states the site provides its own game catalogue. |
+| Artwork | VERIFIED (capture) | `public/artwork/everythingle.jpg` captured from everythingle.com itself, 640×360. |
+| Exactly one GUST entry, Proxies category | VERIFIED (browser) | `GUST` service in `src/data/proxies.ts` with one endpoint (`https://gust-browser.vercel.app/`); search returns one card. |
+| Artwork | VERIFIED (capture) | `public/artwork/gust.jpg` captured from gust-browser.vercel.app. |
+| Existing proxies, servers and selector unchanged | VERIFIED (diff) | The file only gains one service; no other entry edited. |
+
+## 2. Opening the destinations
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Everythingle opens its configured destination automatically | IMPLEMENTED, UNVERIFIED in this environment | The entry's only path is `https://everythingle.com/`; the player renders `url` entries in an iframe with no address bar, tabs or browser chrome. The browser check clicked the card but the player did not open because the development notice modal kept intercepting the click on the QA server; the assertion is written (`run42-live-check.mjs`) and must be re-run. |
+| Content-only viewing (no browser UI) | IMPLEMENTED, UNVERIFIED | Same run: no iframe was reached, so "fills the player" and "no chrome" were not observed. Structurally the Everythingle entry is a plain `url` player entry, not the GUST browser. |
+| GUST opens its normal browser interface | IMPLEMENTED, UNVERIFIED | Same navigation blocker in the automated run. |
+| Provider permission | NOT ESTABLISHED | `https://everythingle.com/` and `https://gust-browser.vercel.app/` answered `200` with no `X-Frame-Options` or `frame-ancestors` header on a plain GET, so embedding is not refused at the header level. That is not the same as the operator permitting embedding; no permission was obtained. |
+
+## 3. Security, licensing, performance
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| External content cannot read Geegle credentials | PARTIAL | Entries load in a cross-origin iframe; Geegle tokens live in `localStorage` on Geegle's origin and are not passed to the frame. No `postMessage` bridge was added. A dedicated origin boundary (separate host) is **not** provided, so this is same-page iframe isolation, not a separate security origin. |
+| No unrestricted server-side forwarding added | VERIFIED (diff) | No server code changed. |
+| GUST HTML not bundled | VERIFIED (diff) | The 3.8 MB reference client was not added; the entry points at the hosted deployment. |
+| AGPL-3.0 obligations | NOT APPLICABLE to this change | No GUST source was copied or modified; Geegle links to the hosted service. If GUST is ever bundled, its AGPL corresponding-source obligations apply. |
+| No new background network connections | VERIFIED (inspection) | The iframe is created only when the entry is opened. |
+
+## 4. Commands run
+
+| Command | Result |
+| --- | --- |
+| `npm run typecheck` | 0 errors |
+| `npm run lint` | 0 errors, 2 pre-existing warnings |
+| `bun scripts/qa/run42-live-check.mjs` | Both cards found exactly once; opening the destinations **not** reached (modal interception); see §2. |
+
+## 5. Known limitations and next actions
+
+1. Re-run `GEEGLE_BASE=http://127.0.0.1:5175 bun scripts/qa/run42-live-check.mjs`
+   with the notice pre-dismissed (or with the notice temporarily disabled in the
+   QA build) to observe both players; this is the only missing browser evidence.
+2. Test at least five Everythingle games by hand; only the site's own home page
+   was loaded in a probe, and no game was played.
+3. If a separate security origin is required, host the two destinations on a
+   distinct subdomain and embed that; do not weaken CSP to fake isolation.

@@ -47,6 +47,26 @@ export const KRILLION_BACKUP: GameEntry = {
     'Independent fan-made Krillion-style trivia site. Not the official game.',
 };
 
+/**
+ * Everythingle is a website, not a Geegle game: the entry opens the site's own
+ * catalogue inside the player, and the site handles destination selection and
+ * gameplay itself. It is a single entry on purpose — the catalogue is not
+ * mirrored here. No browser chrome is involved: the player renders the site in
+ * a plain iframe, so what the user sees is the destination as served.
+ */
+export const EVERYTHINGLE: GameEntry = {
+  id: 'everythingle',
+  title: 'Everythingle',
+  path: 'https://everythingle.com/',
+  categories: [],
+  kind: 'app',
+  aliases: ['everything', 'everythingle games', 'retro games site'],
+  thumb: '/artwork/everythingle.jpg',
+  source: 'External site, https://everythingle.com/',
+  description:
+    'Everythingle opens its own catalogue of browser games; pick a game inside the site.',
+};
+
 /** Entries shown in BOTH Games and Apps sections. */
 export const DUAL_SECTION_ENTRIES: GameEntry[] = [
   KRILLION_BACKUP,
