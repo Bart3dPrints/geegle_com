@@ -83,7 +83,7 @@ export const THEME_PRESETS: ThemePreset[] = [
   {
     ...preset('gray', 'Gray', 0, 0, ['#525252', '#d4d4d4'], 'neutral'),
     surfaces: {
-      light: { bg: 93, header: 96, card: 99, elevated: 97, border: 85, chat: 98, bubbleIn: 89 },
+      light: { bg: 90, header: 94, card: 97, elevated: 95, border: 83, chat: 96, bubbleIn: 87 },
       dark: { bg: 12, header: 15, card: 18, elevated: 23, border: 30, chat: 14, bubbleIn: 26 },
     },
   },

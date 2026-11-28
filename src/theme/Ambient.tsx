@@ -34,7 +34,7 @@ function AmbientField({ palette, strength }: { palette: AmbientPalette; strength
         backgroundImage: fieldImage(palette),
         // The base tint guarantees the far corners still carry the palette, so
         // the wash never returns to a visibly different plain background.
-        backgroundColor: `color-mix(in srgb, var(--geegle-bg) 86%, ${palette[0]})`,
+        backgroundColor: `color-mix(in srgb, var(--geegle-bg) 94%, ${palette[0]})`,
         filter: 'blur(48px)',
       }}
     />
@@ -43,7 +43,9 @@ function AmbientField({ palette, strength }: { palette: AmbientPalette; strength
 
 export function AmbientLayer({
   palette,
-  opacity = 0.5,
+  // Subtle on purpose: the preset's own surfaces must stay recognisable under
+  // the wash, so the light reads as illumination rather than a repaint.
+  opacity = 0.26,
   fixed = true,
 }: {
   palette: AmbientPalette;
