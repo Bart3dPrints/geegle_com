@@ -162,7 +162,7 @@ export function ChatAmbient({
 
   const field = (value: AmbientPalette, strength: number) => (
     <div
-      className="absolute -inset-6 rounded-[28px]"
+      className="absolute -inset-16 rounded-[48px]"
       style={{
         backgroundImage: [
           `radial-gradient(70% 85% at 6% 0%, ${value[0]} 0%, transparent 100%)`,
@@ -171,16 +171,16 @@ export function ChatAmbient({
           `radial-gradient(70% 80% at 50% 50%, ${value[2]} 0%, transparent 100%)`,
         ].join(','),
         opacity: strength,
-        filter: 'blur(22px)',
+        filter: 'blur(36px)',
         transition: 'opacity 340ms ease',
       }}
     />
   );
 
   return (
-    <div aria-hidden="true" data-chat-ambient="on" className="pointer-events-none absolute -inset-6 -z-10 overflow-hidden rounded-[28px]">
-      {leaving && field(leaving, leavingFaded ? 0 : 0.4)}
-      {field(shown, 0.4)}
+    <div aria-hidden="true" data-chat-ambient="on" className="pointer-events-none absolute inset-0 -z-10">
+      {leaving && field(leaving, leavingFaded ? 0 : 0.6)}
+      {field(shown, 0.6)}
     </div>
   );
 }

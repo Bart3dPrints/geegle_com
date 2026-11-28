@@ -112,6 +112,7 @@ update public.geegle_messages
   set body = ''
   where forwarded_from is not null
     and body <> '';
+alter table public.geegle_messages drop constraint if exists geegle_messages_body;
 alter table public.geegle_messages add constraint geegle_messages_body check (
   (unsent_at is not null and body = '')
   or (moderated_at is not null and body = '')

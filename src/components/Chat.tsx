@@ -886,7 +886,11 @@ export function Chat({
   const friendIds = new Set(members.map((member) => member.userId));
 
   return (
-    <section aria-label="Chat" className="mx-auto w-full max-w-5xl">
+    <section aria-label="Chat" className="relative mx-auto w-full max-w-5xl">
+      {/* The conversation glow belongs behind the panel, not inside it: the
+          card clips its children, so an inner layer could never reach the
+          surrounding surface. */}
+      {ambientEnabled && <ChatAmbient palette={chatAmbient} enabled />}
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <button className={smallButton} onClick={() => void openFriends('dm')} disabled={Boolean(busy)}>
           <MessageSquare size={13} className="mr-1 inline" /> New message
@@ -1123,7 +1127,6 @@ export function Chat({
                 </div>
 
                 <div className="relative min-h-0 flex-1" data-chat-surface>
-                  {ambientEnabled && <ChatAmbient palette={chatAmbient} enabled />}
                   {selected.kind === 'dm' && (
                     <BackgroundLayer background={shownBackground} imageUrl={shownBackgroundUrl} />
                   )}
