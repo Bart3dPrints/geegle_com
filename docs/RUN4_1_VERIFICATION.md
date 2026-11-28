@@ -3,7 +3,7 @@
 Branch: `feature/geegle-run4-chat-theme-corrections` (from `main` `b33ede9`).
 Pull request: [#20](https://github.com/Bart3dPrints/geegle_com/pull/20) (draft).
 Local preview: `http://127.0.0.1:5173/` (`npm run dev -- --mode qa --port 5173`).
-Isolated project: `wkdlsaydqyymynoipmhl`. Production project: `oizdbkxnzwytxcrvoo`.
+Isolated project: `wkdlsaydqyymynoipmhl`. Production project: `oizdbkxnzwatytxcrvoo`.
 
 Status vocabulary: **VERIFIED** (with environment), **IMPLEMENTED, UNVERIFIED**,
 **PARTIAL**, **BLOCKED**.
@@ -63,7 +63,7 @@ Status vocabulary: **VERIFIED** (with environment), **IMPLEMENTED, UNVERIFIED**,
 | `0009_geegle_chat_corrections.sql` | APPLIED AND VERIFIED on `wkdlsaydqyymynoipmhl` | Pins, moderation tables, report resolution, message moderation columns, reference-only forwarding, relaxed body constraint. Re-running it is safe: the body constraint is dropped before it is re-added. |
 | `0010_geegle_pair_locks.sql` | APPLIED AND VERIFIED on `wkdlsaydqyymynoipmhl` | Advisory pair lock; locked accept/block; friendship guard now only applies while a friendship is active. |
 | Concurrency behaviour | VERIFIED (isolated Supabase, 4 consecutive runs) | `run41-concurrency.mjs`: duplicate requests, reciprocal requests, block-versus-accept, edit-versus-unsend, 40/60 rate limit, no self-granted moderator, forwarding stores no copy. |
-| Production migrations | BLOCKED — owner approval required | Neither 0009 nor 0010 has been applied to `oizdbkxnzwytxcrvoo`. Both are additive and versioned after the deployed `0008`; no deployed migration was edited. |
+| Production migrations | BLOCKED — owner approval required | Neither 0009 nor 0010 has been applied to `oizdbkxnzwatytxcrvoo`. Both are additive and versioned after the deployed `0008`; no deployed migration was edited. |
 | Rollback | VERIFIED (executed on the isolated stack) | `supabase/rollback/0010_geegle_pair_locks_rollback.sql` (7 statements) then `0009_geegle_chat_corrections_rollback.sql` (21 statements) both ran without error against the real schema and removed every object 0009/0010 add. The isolated stack was then restored by re-applying 0009 and 0010, and all suites below were re-run afterwards. Only disposable test data was touched; production was not involved. |
 
 ## 6. Commands actually run
@@ -100,7 +100,7 @@ Status vocabulary: **VERIFIED** (with environment), **IMPLEMENTED, UNVERIFIED**,
 ## 9. Owner actions
 
 1. Review PR #20 and approve merging. Do not merge before review.
-2. Apply `supabase/migrations/0009_geegle_chat_corrections.sql` and then `0010_geegle_pair_locks.sql` to production `oizdbkxnzwytxcrvoo` (backup first; both are additive).
+2. Apply `supabase/migrations/0009_geegle_chat_corrections.sql` and then `0010_geegle_pair_locks.sql` to production `oizdbkxnzwatytxcrvoo` (backup first; both are additive).
 3. Grant the first moderator explicitly:
    ```sql
    insert into public.geegle_moderators (user_id)
