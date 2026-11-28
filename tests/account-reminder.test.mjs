@@ -97,7 +97,7 @@ test('the account forms carry the short secondary sentence', () => {
   const app = readFileSync('src/App.tsx', 'utf8');
   const dialog = app.slice(app.indexOf('const renderAuthDialog'), app.indexOf('if (showLanding)'));
   assert.match(dialog, /Keep your progress and preferences across devices\./);
-  assert.match(dialog, /text-xs text-neutral-500/, 'small secondary text');
+  assert.match(dialog, /text-xs text-\[var\(--geegle-muted\)\]/, 'small secondary text uses the theme muted token');
   assert.equal(dialog.match(/Keep your progress and preferences across devices\./g).length, 1);
 });
 
