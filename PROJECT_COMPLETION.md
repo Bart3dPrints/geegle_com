@@ -1222,3 +1222,39 @@ in `docs/RUN4_VERIFICATION.md`.
 - No automated upload of a real photograph through the file picker; solid
   presets and persistence were verified in the browser.
 - No moderator tools: unsend is author-only and reports are owner-read only.
+
+## Run 4.1 (2026-11-28): chat corrections and site-wide themes
+
+Branch `feature/geegle-run4-chat-theme-corrections` from `main` `b33ede9`,
+PR #20 (draft). Full evidence is in `docs/RUN4_1_VERIFICATION.md`.
+
+| Requirement / task | Status | Files / evidence |
+| --- | --- | --- |
+| Signed-in visitor counter | VERIFIED (isolated stack + browser) | `useSocialPresence` retires the old channel before joining; counts stay correct across guest, signed-in and sign-out |
+| Friends empty state on failed reads | VERIFIED (browser) | `Friends.tsx`, `friends.ts` |
+| Invisible mode removed | VERIFIED (browser) | `useSocialPresence` has no hidden state |
+| Message bubbles and three-dot menu | VERIFIED (browser) | `Chat.tsx`; 6px menu offset both sides, no layout shift |
+| No loading flicker, stable empty state | VERIFIED (browser) | thread generation guard |
+| Unread dot vs 99+ badge, public first, pins | VERIFIED (unit + browser) | `chat.ts`, `Chat.tsx`, `geegle_conversation_pins` |
+| DM backgrounds | PARTIAL | presets/colour/overlay/reset verified in the browser; image upload BLOCKED locally (no storage API) |
+| Reference-only forwarding | VERIFIED (isolated Supabase) | `0009`, read-time resolution |
+| Moderator tools | VERIFIED (isolated Supabase) | server-enforced grants, queue, removal, mute, audit |
+| 22 distinct theme presets | VERIFIED (unit + 44 screenshots) | Gray/White/Black carry their own surfaces |
+| Per-element colour overrides | VERIFIED (browser) | `run41-theme-custom.mjs`; persisted locally |
+| Themed search fields and inputs | VERIFIED (44 preset/mode checks) | `--geegle-field` tokens; no white field in dark themes |
+| Ambient lighting without bands | VERIFIED (pixel measurement + screenshots) | blurred full-surface field, 340ms cross-fade |
+| Conversation-derived ambient | VERIFIED (browser, two-account DM) | `run41-chat-ambient.mjs`; solid DM backgrounds light the surrounding surface, 340ms fade, no band |
+| Concurrency corrections | VERIFIED (isolated Supabase) | `0010` pair locks, corrected friendship guard |
+| Rollback scripts | VERIFIED (isolated stack) | both rollbacks executed, then 0009/0010 re-applied and every suite re-run |
+| Migrations 0009 and 0010 | APPLIED AND VERIFIED (isolated) | production is BLOCKED pending owner approval |
+| Tests | VERIFIED | typecheck 0, lint 0 errors, build 0, `bun test tests` 192 pass |
+| Browser checks | VERIFIED | `run41-browser-check`, `run41-concurrency`, `run41-moderation`, `run41-theme-audit`, `run41-theme-custom` all pass |
+| User-facing changelog | DONE | PR 19 entry is the latest merged release; PR 20 is not merged, so it is not listed |
+
+### Still open after Run 4.1
+
+- PR #20 is a draft; merging needs owner approval. Run 4.2 and Run 5 are not
+  started, and GUST, Everythingle and the onboarding walkthrough are untouched.
+- Production has not been migrated to 0009/0010, and the branch is not deployed.
+- Local upload storage is unavailable, so the DM image upload and image-derived
+  ambient remain verified only by code and the hosted isolated project from Run 4.
