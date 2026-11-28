@@ -100,6 +100,16 @@ export function countVisitors(state: Record<string, unknown[]> | null | undefine
   return state ? Object.keys(state).length : 0;
 }
 
+/**
+ * Anonymous sessions only. Authenticated presence keys start with `u` and are
+ * ignored here because their count comes from the server, so a client-chosen
+ * key can never add an authenticated visitor.
+ */
+export function countGuestVisitors(state: Record<string, unknown[]> | null | undefined): number {
+  if (!state) return 0;
+  return Object.keys(state).filter((key) => key.startsWith('g')).length;
+}
+
 const PRESENCE_SALT = 'geegle-presence:';
 
 function randomKey(): string {
