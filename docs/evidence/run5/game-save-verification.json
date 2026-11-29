@@ -1,0 +1,84 @@
+{
+  "run": "RUN5",
+  "generatedAt": "2026-11-29T23:21:23.400Z",
+  "game": {
+    "id": "clquantumclicker",
+    "title": "Quantum Clicker",
+    "key": "qcSave"
+  },
+  "environment": {
+    "kind": "local",
+    "baseUrl": "http://127.0.0.1:5199",
+    "notes": "Isolated Supabase; two accounts; three independent browser contexts."
+  },
+  "progressBefore": 0,
+  "progressPlayed": 25,
+  "resetVerified": true,
+  "recoveryVerified": true,
+  "checks": [
+    {
+      "name": "account A signs up with a UUID",
+      "ok": true,
+      "detail": "e8d96dbf-a4d9-4c97-b2d1-a3d7da490594"
+    },
+    {
+      "name": "the game writes its own save key",
+      "ok": true,
+      "detail": "qcSave={\"c\":25,\"totalCoins\":25,\"quantumGems\":0,\"totalPrestige\":0,\"t"
+    },
+    {
+      "name": "progress increased through real input",
+      "ok": true,
+      "detail": "c=25"
+    },
+    {
+      "name": "the cloud row stored the game save",
+      "ok": true,
+      "detail": "7be8e8d3-1f76-478c-8f74-f75192242818"
+    },
+    {
+      "name": "the cloud payload carries the game key",
+      "ok": true,
+      "detail": "string"
+    },
+    {
+      "name": "the cloud value contains the played progress",
+      "ok": true,
+      "detail": "cloud c=25"
+    },
+    {
+      "name": "a new session receives the game key before play",
+      "ok": true,
+      "detail": "qcSave={\"c\":25,\"totalCoins\":25,\"quantumGems\":0,\"totalPrestige\":0,\"t"
+    },
+    {
+      "name": "the restored progress equals the played progress",
+      "ok": true,
+      "detail": "restored c=25"
+    },
+    {
+      "name": "reset clears this game's progress",
+      "ok": true,
+      "detail": "c=0"
+    },
+    {
+      "name": "recovery restores the pre-reset progress",
+      "ok": true,
+      "detail": "c=25"
+    },
+    {
+      "name": "account C gets a different UUID",
+      "ok": true,
+      "detail": "6edec48a-0436-41ac-b499-6f2db9ac5b1e"
+    },
+    {
+      "name": "another account cannot see the save",
+      "ok": true,
+      "detail": "qcSave={\"c\":0,\"totalCoins\":0,\"quantumGems\":0,\"t"
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "passed": 12
+  }
+}

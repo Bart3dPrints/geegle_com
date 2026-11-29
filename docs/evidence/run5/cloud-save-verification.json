@@ -1,6 +1,6 @@
 {
   "run": "RUN5",
-  "generatedAt": "2026-11-29T04:18:54.023Z",
+  "generatedAt": "2026-11-29T23:26:35.239Z",
   "environment": {
     "kind": "local",
     "api": "http://127.0.0.1:55321",
@@ -12,15 +12,15 @@
     "title": "The Dude"
   },
   "accounts": {
-    "a": "run5amx1bwzr7wes5",
-    "b": "run5bmx1bwzr7wes5"
+    "a": "run5amx2gwol6y68n",
+    "b": "run5bmx2gwol6y68n"
   },
   "probeNote": "The probe key is written by this script inside the game frame; it proves the save mechanism, not that the game itself saves.",
   "results": [
     {
       "name": "account A signs up and receives a permanent UUID",
       "ok": true,
-      "detail": "c9018671-3d9a-4a63-b636-650f4f2a985c"
+      "detail": "ef710268-482f-4bb9-97d0-f55434d677a1"
     },
     {
       "name": "game launches in the player (The Dude)",
@@ -30,7 +30,7 @@
     {
       "name": "the game frame writes only into the account namespace",
       "ok": true,
-      "detail": "geegle-game:clthedude:c9018671-3d9a-4a63-b636-650f4f2a985c:run5probe"
+      "detail": "geegle-game:clthedude:ef710268-482f-4bb9-97d0-f55434d677a1:run5probe"
     },
     {
       "name": "platform credentials are not readable by page scripts",
@@ -45,7 +45,7 @@
     {
       "name": "the save row is stored for the account and game",
       "ok": true,
-      "detail": "908fdba3-e68a-4afb-8588-f99dc4800368"
+      "detail": "2406614c-6860-4a4e-ae00-ac75607321db"
     },
     {
       "name": "the save row carries a reset epoch",
@@ -115,7 +115,7 @@
     {
       "name": "the recovery snapshot expires after 30 days",
       "ok": true,
-      "detail": "30.000000555555555 days"
+      "detail": "30 days"
     },
     {
       "name": "reset leaves another game’s data untouched",

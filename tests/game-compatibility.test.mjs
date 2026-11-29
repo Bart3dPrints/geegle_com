@@ -45,6 +45,12 @@ test('every catalog entry has one record with a stable canonical id', () => {
     assert.ok(['unverified', 'playable', 'broken', 'blocked', 'external-service'].includes(game.gameplay));
     assert.ok(['verified', 'engine-compatible', 'injectable', 'manual', 'unsupported', 'external-service'].includes(game.cloudSave));
     assert.ok(['supported', 'unsupported'].includes(game.reset));
+    assert.ok(['verified', 'experimental', 'unsupported', 'external-service', 'broken', 'blocked'].includes(game.compatibility));
+    assert.ok(['observed', 'unobserved'].includes(game.verification.wrapperLoaded));
+    assert.ok(['observed', 'not-observed', 'not-tested'].includes(game.verification.nativePersistence));
+    for (const flag of ['gameplayVerified', 'localSaveVerified', 'cloudSaveVerified', 'resetVerified', 'recoveryVerified']) {
+      assert.equal(typeof game.verification[flag], 'boolean');
+    }
     assert.equal(typeof game.testEnvironment, 'string');
     assert.ok(Array.isArray(game.knownErrors));
     assert.ok(Array.isArray(game.evidence));
@@ -83,9 +89,29 @@ test('external services never claim cloud saves or reset support', () => {
 
 test('the committed manifest covers the whole catalog and matches generation', async () => {
   const committed = JSON.parse(await readFile(new URL('../docs/game-compatibility.json', import.meta.url), 'utf8'));
+  assert.equal(committed.schemaVersion, 2);
   assert.equal(committed.games.length, rows.length);
   const generated = buildCompatibilityManifest(rows.map((row) => entry(row.id, row.path)));
   assert.deepEqual(committed.games.map((game) => game.id), generated.games.map((game) => game.id));
   // The committed summary must describe the committed records themselves.
   assert.deepEqual(committed.summary, summarize(committed.games));
+});
+
+test('a loaded wrapper does not imply verified gameplay or persistence', () => {
+  const record = compatibilityFor(entry('clblockblast'), { exists: true });
+  assert.equal(record.verification.wrapperLoaded, 'observed');
+  assert.equal(record.verification.gameplayVerified, false);
+  assert.equal(record.verification.nativePersistence, 'not-observed');
+  assert.equal(record.verification.localSaveVerified, false);
+  assert.equal(record.verification.cloudSaveVerified, false);
+  assert.notEqual(record.compatibility, 'verified');
+});
+
+test('no game claims verified cloud saves without a recorded observation', () => {
+  const manifest = buildCompatibilityManifest(rows.map((row) => entry(row.id, row.path)));
+  for (const game of manifest.games) {
+    if (game.verification.cloudSaveVerified) {
+      assert.ok(game.evidence.length > 0, `${game.id} claims cloud saves without evidence`);
+    }
+  }
 });

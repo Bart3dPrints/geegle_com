@@ -1,0 +1,111 @@
+Pager usage is off.
+ version 
+---------
+ 0001
+ 0002
+ 0003
+ 0004
+ 0005
+ 0006
+ 0007
+ 0008
+ 0009
+ 0010
+ 0011
+ 0012
+ 0013
+ 0014
+ 0015
+ 0016
+ 0017
+ 0018
+(18 rows)
+
+         table_name          
+-----------------------------
+ geegle_account_restrictions
+ geegle_collections
+ geegle_game_notes
+ geegle_game_save_snapshots
+ geegle_game_saves
+ geegle_layouts
+(6 rows)
+
+ column_name 
+-------------
+ alias
+ avatar_path
+ bio
+(3 rows)
+
+ column_name 
+-------------
+ epoch
+(1 row)
+
+                 proname                  
+------------------------------------------
+ geegle_purge_expired_game_save_snapshots
+ geegle_reset_game_save
+ geegle_snapshot_set_window
+(3 rows)
+
+INSERT 0 0
+INSERT 0 1
+              set_config              
+--------------------------------------
+ 11111111-1111-4111-8111-111111111111
+(1 row)
+
+                              set_config                               
+-----------------------------------------------------------------------
+ {"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}
+(1 row)
+
+SET
+ check | has_revision | has_epoch | has_snapshot 
+-------+--------------+-----------+--------------
+ reset | t            | t         | t
+(1 row)
+
+   check   | marker 
+-----------+--------
+ tombstone | true
+(1 row)
+
+       check       | count 
+-------------------+-------
+ snapshots_visible |     1
+(1 row)
+
+      check      | count 
+-----------------+-------
+ expired_visible |     0
+(1 row)
+
+RESET
+UPDATE 3
+SET
+       check       | count 
+-------------------+-------
+ expired_after_rls |     0
+(1 row)
+
+     check      | count 
+----------------+-------
+ extend_attempt |     0
+(1 row)
+
+     check     
+---------------
+ purge_as_user
+(1 row)
+
+DO
+RESET
+NOTICE:  purge denied for authenticated as expected
+     check      | removed 
+----------------+---------
+ purge_as_owner |       3
+(1 row)
+

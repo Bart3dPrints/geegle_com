@@ -287,3 +287,33 @@ test('a reset is refused when the cloud row changed after it was read', async (t
   assert.equal(local.getItem(key()), 'level 5');
   assert.equal((await cloud.read()).save_data.localStorage.slot, 'another device');
 });
+
+test('reset uses the atomic server transaction when the backend provides it', async (t) => {
+  local.setItem(key(), 'level 5');
+  const cloud = backend(snapshot('level 5'));
+  let expected;
+  cloud.resetAtomic = async (revision) => {
+    expected = revision;
+    return { revision: 'r9', epoch: 'e9', snapshotId: 'snap-rpc' };
+  };
+  const handle = session(t, cloud);
+  await handle.restored;
+  const result = await handle.reset();
+  assert.equal(result.ok, true, result.error);
+  assert.equal(result.recoverable, true);
+  assert.equal(result.snapshotId, 'snap-rpc');
+  assert.equal(expected, 'r1');
+  assert.equal(local.getItem(key()), null);
+});
+
+test('an atomic reset conflict leaves local progress untouched', async (t) => {
+  local.setItem(key(), 'level 5');
+  const cloud = backend(snapshot('level 5'));
+  cloud.resetAtomic = async () => null;
+  const handle = session(t, cloud);
+  await handle.restored;
+  const result = await handle.reset();
+  assert.equal(result.ok, false);
+  assert.match(result.error, /changed/i);
+  assert.equal(local.getItem(key()), 'level 5');
+});

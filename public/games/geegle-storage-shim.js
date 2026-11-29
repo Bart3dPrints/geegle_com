@@ -67,18 +67,40 @@
       return keys;
     }
 
+    // A game that already namespaces its keys with geegleSaveKey() must not be
+    // prefixed a second time. Absolute keys are accepted only inside this
+    // game/account's own namespace, so one game still cannot address another.
+    function resolve(key) {
+      var name = String(key);
+      if (name.indexOf('geegle-game:') === 0) {
+        return name.indexOf(prefix) === 0 ? name : null;
+      }
+      return prefix + name;
+    }
+
     var api = {
       getItem: function (key) {
-        var value = nativeGet.call(storage, prefix + String(key));
+        var target = resolve(key);
+        if (!target) return null;
+        var value = nativeGet.call(storage, target);
+        // Read progress written by older builds that double-prefixed the key.
+        if (value === null && target === String(key)) {
+          value = nativeGet.call(storage, prefix + target);
+        }
         return value === null ? null : value;
       },
       setItem: function (key, value) {
-        nativeSet.call(storage, prefix + String(key), String(value));
+        var target = resolve(key);
+        if (!target) return;
+        nativeSet.call(storage, target, String(value));
       },
       removeItem: function (key) {
         // Scoped only: an unscoped delete could destroy another game's data
         // or platform state that happens to share this key name.
-        nativeRemove.call(storage, prefix + String(key));
+        var target = resolve(key);
+        if (!target) return;
+        nativeRemove.call(storage, target);
+        if (target === String(key)) nativeRemove.call(storage, prefix + target);
       },
       clear: function () {
         var keys = scopedKeys();

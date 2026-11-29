@@ -48,7 +48,12 @@ interface SaveRemote {
   write(snapshot: SaveSnapshot, revision: string | null, epoch: string | null): Promise<string | null>;
   /** Optional: a backend that cannot reset honestly reports reset as unsupported. */
   writeReset?(marker: unknown, revision: string | null, epoch: string | null, nextEpoch: string): Promise<WriteReceipt | null>;
-  createSnapshot?(saveData: unknown, createdAt: string): Promise<string | null>;
+  /**
+   * Preferred: snapshot + tombstone in one server transaction. Returns null on
+   * a clean revision conflict, so the caller can report it without guessing.
+   */
+  resetAtomic?(expectedRevision: string): Promise<{ revision: string; epoch: string; snapshotId?: string } | null>;
+  createSnapshot?(saveData: unknown, createdAt?: string): Promise<string | null>;
   listSnapshots?(): Promise<SaveSnapshotRecord[]>;
   restoreSnapshot?(id: string, revision: string | null, epoch: string | null): Promise<WriteReceipt | null>;
 }
@@ -107,9 +112,29 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
       if (error) throw new Error(error.message);
       return data ? { revision: data.revision, epoch: data.epoch ?? nextEpoch } : null;
     },
-    async createSnapshot(saveData, createdAt) {
+    async resetAtomic(expectedRevision) {
+      const { data, error } = await supabase.rpc('geegle_reset_game_save', {
+        p_game_id: gameId,
+        p_save_key: 'default',
+        p_expected_revision: expectedRevision,
+      }).abortSignal(timeout()).maybeSingle();
+      if (error) {
+        if (/revision_conflict|save_not_found/i.test(error.message)) return null;
+        throw new Error(error.message);
+      }
+      if (!data) return null;
+      const receipt = data as { revision: string; epoch: string; snapshot_id: string | null };
+      return {
+        revision: receipt.revision,
+        epoch: receipt.epoch,
+        snapshotId: receipt.snapshot_id ?? undefined,
+      };
+    },
+    async createSnapshot(saveData) {
+      // created_at/expires_at are database-authoritative; the RPC above is the
+      // normal path. This fallback exists for backends without it.
       const { data, error } = await supabase.from(T.saveSnapshots)
-        .insert({ ...identity, save_data: saveData, reason: 'reset', created_at: createdAt })
+        .insert({ ...identity, save_data: saveData, reason: 'reset' })
         .select('id').abortSignal(timeout()).maybeSingle();
       if (error) throw new Error(error.message);
       return data?.id ?? null;
@@ -402,9 +427,13 @@ export function createSaveSession(
   const reset = (): Promise<ResetResult> => schedule(async () => {
     const unavailableResult = { ok: false, recoverable: false, error: resetUnavailable };
     if (disposed) return { ok: false, recoverable: false, error: 'This game is closing.' };
-    if (!remote.writeReset || !remote.createSnapshot || !remote.listSnapshots || !remote.restoreSnapshot || !adapter.clear) {
+    if (!remote.listSnapshots || !remote.restoreSnapshot || !adapter.clear) {
       return unavailableResult;
     }
+    const resetAtomic = remote.resetAtomic;
+    const writeReset = remote.writeReset;
+    const createSnapshot = remote.createSnapshot;
+    if (!resetAtomic && (!writeReset || !createSnapshot)) return unavailableResult;
     try {
       const cloud = await read();
       // Reset must act on the progress this session last saw. If another device
@@ -418,19 +447,41 @@ export function createSaveSession(
         setStatus('idle');
         return { ok: true, recoverable: false };
       }
+      if (resetAtomic && cloud.revision) {
+        const receipt = await resetAtomic(cloud.revision);
+        if (!receipt) {
+          return { ok: false, recoverable: false, error: 'Cloud progress changed on another device. Reload the game and try again.' };
+        }
+        try {
+          await adapter.clear(userId);
+        } catch (error) {
+          // The cloud reset is already committed. Local keys were removed first;
+          // a running frame can block only the database delete, which the next
+          // launch retries before the game opens.
+          if (!(error instanceof Error) || !/Close other tabs|blocked/i.test(error.message)) throw error;
+        }
+        await remember(receipt.revision, null, receipt.epoch);
+        setStatus('idle');
+        return { ok: true, recoverable: Boolean(receipt.snapshotId), snapshotId: receipt.snapshotId };
+      }
+      const legacyWriteReset = writeReset;
+      const legacyCreateSnapshot = createSnapshot;
+      if (!legacyWriteReset || !legacyCreateSnapshot) {
+        return { ok: false, recoverable: false, error: resetUnavailable };
+      }
       let snapshotId: string | undefined;
       if (cloud.snapshot) {
         // Snapshot first: if the recovery copy cannot be stored, nothing is
         // reset and the existing progress stays exactly as it was.
         try {
-          snapshotId = (await remote.createSnapshot(JSON.parse(JSON.stringify(cloud.raw)), new Date().toISOString())) ?? undefined;
+          snapshotId = (await legacyCreateSnapshot(JSON.parse(JSON.stringify(cloud.raw)), new Date().toISOString())) ?? undefined;
         } catch (error) {
           return { ok: false, recoverable: false, error: `Could not keep a recovery copy: ${describe(error)}` };
         }
         if (!snapshotId) return { ok: false, recoverable: false, error: 'Could not keep a recovery copy, so nothing was reset.' };
       }
       const marker = { geegleReset: true, at: new Date().toISOString() };
-      const written = await remote.writeReset(marker, cloud.revision, cloud.epoch, crypto.randomUUID());
+      const written = await legacyWriteReset(marker, cloud.revision, cloud.epoch, crypto.randomUUID());
       if (!written) {
         return { ok: false, recoverable: Boolean(snapshotId), error: 'Cloud progress changed on another device. Reload the game and try again.' };
       }
