@@ -33,6 +33,8 @@ import { previewTheme } from '../theme/apply';
 import { prepareWallpaper } from '../lib/wallpaper';
 import { PasswordInput } from './PasswordInput';
 import { Changelog } from './Changelog';
+import { TutorialSettings } from './tutorial/TutorialSettings';
+import type { TutorialProgress, TutorialSectionId } from '../tutorials/types';
 import {
   DEFAULT_SHORTCUT,
   isAllowedShortcutKey,
@@ -64,6 +66,8 @@ const TABS = [
   { key: 'preferences', label: 'Preferences' },
   { key: 'time', label: 'Time & Date' },
   { key: 'tab', label: 'Tab appearance' },
+  { key: 'tutorial', label: 'Tutorial' },
+  // The changelog is always the last section.
   { key: 'changelog', label: 'Changelog' },
 ] as const;
 export type SettingsTab = (typeof TABS)[number]['key'];
@@ -160,6 +164,8 @@ export function Settings({
   onSaveShortcut,
   announcementDismissed,
   onShowAnnouncement,
+  tutorialProgress,
+  onStartTutorial,
   initialTab = 'theme',
   onClose,
   onSignedOut,
@@ -181,6 +187,8 @@ export function Settings({
   onSaveShortcut: (value: NavigationShortcut) => Promise<void>;
   announcementDismissed: boolean;
   onShowAnnouncement: () => void;
+  tutorialProgress: TutorialProgress;
+  onStartTutorial: (section: TutorialSectionId | 'all') => void;
   initialTab?: SettingsTab;
   onClose: () => void;
   onSignedOut: () => Promise<void>;
@@ -439,6 +447,7 @@ export function Settings({
                 type="button"
                 role="tab"
                 aria-selected={tab === entry.key}
+                data-tutorial={`settings-tab-${entry.key}`}
                 className={`rounded px-2 py-1.5 text-xs sm:w-full sm:text-left sm:text-sm ${
                   tab === entry.key
                     ? 'accent-surface'
@@ -488,6 +497,7 @@ export function Settings({
                     surfaces, cards and chat, not just an accent.
                   </p>
                   <div
+                    data-tutorial="theme-presets"
                     className="grid grid-cols-2 gap-2 sm:grid-cols-3"
                     role="radiogroup"
                     aria-label="Colour theme"
@@ -545,6 +555,7 @@ export function Settings({
                     role="switch"
                     aria-checked={draft.ambient}
                     aria-label="Ambient lighting"
+                    data-tutorial="ambient-toggle"
                     data-ambient-toggle
                     onClick={() => applyDraft({ ambient: !draft.ambient })}
                     className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
@@ -591,7 +602,7 @@ export function Settings({
                   Appearance
                 </h3>
 
-                <div>
+                <div data-tutorial="appearance-colors">
                   <GroupHeading
                     onReset={() => applyDraft({ background: null, card: null })}
                     resetLabel="Reset background and card colours"
@@ -825,7 +836,7 @@ export function Settings({
                   </p>
                 </div>
 
-                <div>
+                <div data-tutorial="appearance-wallpaper">
                   <GroupHeading
                     onReset={() => applyDraft({ wallpaper: null })}
                     resetLabel="Remove wallpaper"
@@ -885,7 +896,7 @@ export function Settings({
             {tab === 'preferences' && (
               <>
                 <section className="mb-6 space-y-3" aria-label="Library">
-                  <label className="flex items-start gap-3 text-sm">
+                  <label data-tutorial="setting-recent-toggle" className="flex items-start gap-3 text-sm">
                     <input
                       type="checkbox"
                       className="mt-0.5"
@@ -925,7 +936,7 @@ export function Settings({
                   </button>
                 </section>
 
-                <section className="mb-6" aria-label="Navigation shortcut">
+                <section className="mb-6" aria-label="Navigation shortcut" data-tutorial="settings-shortcut">
                   <p className="mb-2 text-xs text-[var(--geegle-muted)]">Navigation shortcut</p>
                   <label className="mb-2 flex items-center gap-2 text-sm">
                     <input
@@ -997,7 +1008,7 @@ export function Settings({
                 )}
 
                 {username ? (
-                  <section aria-label="Account">
+                  <section aria-label="Account" data-tutorial="settings-account">
                     <p className="mb-4 text-sm text-[var(--geegle-muted)]">
                       Signed in as <b className="text-neutral-900">{username}</b>.
                     </p>
@@ -1040,7 +1051,7 @@ export function Settings({
             )}
 
             {tab === 'time' && (
-              <section aria-labelledby="settings-time" className="space-y-5">
+              <section aria-labelledby="settings-time" data-tutorial="settings-time" className="space-y-5">
                 <h3 id="settings-time" className="text-sm font-medium">
                   Time &amp; Date
                 </h3>
@@ -1220,6 +1231,14 @@ export function Settings({
                   </button>
                 </div>
               </section>
+            )}
+
+            {tab === 'tutorial' && (
+              <TutorialSettings
+                progress={tutorialProgress}
+                signedIn={Boolean(username)}
+                onStart={onStartTutorial}
+              />
             )}
 
             {tab === 'changelog' && <Changelog />}

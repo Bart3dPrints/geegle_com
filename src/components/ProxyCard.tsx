@@ -41,6 +41,7 @@ export function ProxyCard({
       </div>
       <div className="flex gap-2">
         <select
+          data-tutorial="proxy-server-select"
           className="input flex-1"
           value={selected}
           onChange={(e) => onSelect(Number(e.target.value))}

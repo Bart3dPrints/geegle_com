@@ -279,3 +279,63 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Post-unlock startup sequence ------------------------------------------- */
+/* The handwritten wordmark is drawn stroke by stroke, then the shell fades in
+   and the first visible rows of cards rise a few pixels. Nothing offscreen is
+   animated. */
+@keyframes geegle-draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.geegle-draw-path {
+  stroke-dashoffset: 1;
+  animation-name: geegle-draw-stroke;
+  animation-timing-function: cubic-bezier(0.33, 0.1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes geegle-chrome-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.geegle-reveal-chrome {
+  animation: geegle-chrome-in 300ms ease-out both;
+}
+
+@keyframes geegle-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.geegle-card-in {
+  animation: geegle-card-rise 380ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 32ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geegle-draw-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .geegle-card-in,
+  .geegle-reveal-chrome {
+    animation: none;
+  }
+}

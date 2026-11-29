@@ -212,7 +212,10 @@ export function Friends({
   return (
     <section aria-label="Friends" className="mx-auto w-full max-w-3xl">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div className="flex min-w-48 flex-1 items-center gap-1.5 rounded-md border border-neutral-300 bg-[var(--geegle-card)] px-2 py-1.5 dark:border-[var(--geegle-border)]">
+        <div
+          data-tutorial="friends-search"
+          className="flex min-w-48 flex-1 items-center gap-1.5 rounded-md border border-neutral-300 bg-[var(--geegle-card)] px-2 py-1.5 dark:border-[var(--geegle-border)]"
+        >
           <Search size={15} className="text-neutral-400" aria-hidden="true" />
           <input
             className="w-full bg-transparent text-sm outline-none"

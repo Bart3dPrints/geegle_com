@@ -7,6 +7,7 @@
 // instead of falling back to client-side checking.
 
 import { isSupabaseConfigured, supabase } from './supabase';
+import { markStartupPending } from './startup';
 
 const ENTRY_KEY = 'geegle-entry-ok';
 
@@ -77,6 +78,8 @@ export async function verifyEntryPassword(
 
     if (data && data.valid === true) {
       markUnlocked();
+      // The shell plays the handwritten startup animation once for this unlock.
+      markStartupPending();
       return { ok: true };
     }
     if (data && data.reason === 'rate_limited') {

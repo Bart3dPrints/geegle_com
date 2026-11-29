@@ -15,6 +15,7 @@ import {
   type NavigationShortcut,
 } from './navigationShortcut';
 import { DEFAULT_THEME_ID, THEME_PRESETS } from '../theme/palette';
+import type { TutorialProgress } from '../tutorials/types';
 import {
   DEFAULT_TAB_IDENTITY,
   readTabIdentityLocal,
@@ -311,4 +312,81 @@ export async function loadNavigationShortcut(userId: string | null): Promise<OpR
   if (!userId || !isSupabaseConfigured) return { ok: true, data: readShortcutLocal() };
   const { data, error } = await supabase.from(T.settings).select('value:settings->navigationShortcut').eq('id', userId).maybeSingle();
   return error ? { ok: false, error: error.message } : { ok: true, data: parseShortcut(data?.value) };
+}
+
+// Tutorial progress and release acknowledgment ---------------------------------
+// Both are owned by one identity. Local records are keyed by that identity, so
+// a guest's progress never appears inside an account; signed-in progress also
+// syncs through the account settings object.
+const TUTORIAL_PROGRESS_KEY = 'geegle-tutorial-progress';
+const RELEASE_ACK_KEY = 'geegle-release-ack';
+
+function ownerKey(base: string, userId: string | null): string {
+  return `${base}:${userId ?? 'guest'}`;
+}
+
+function parseTutorialProgress(value: unknown): TutorialProgress {
+  const record = settingsObject(value);
+  return Object.fromEntries(
+    Object.entries(record).filter(
+      (entry): entry is [string, string] =>
+        typeof entry[1] === 'string' && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(entry[1]),
+    ),
+  );
+}
+
+export function readLocalTutorialProgress(userId: string | null): TutorialProgress {
+  return parseTutorialProgress(readJson(ownerKey(TUTORIAL_PROGRESS_KEY, userId)));
+}
+
+export async function loadTutorialProgress(userId: string | null): Promise<OpResult<TutorialProgress>> {
+  const local = readLocalTutorialProgress(userId);
+  if (!userId || !isSupabaseConfigured) return { ok: true, data: local };
+  const { data, error } = await supabase
+    .from(T.settings)
+    .select('value:settings->tutorialProgress')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) return { ok: false, error: error.message };
+  const server = parseTutorialProgress(data?.value);
+  // A first save from another device may not exist yet; the local record is
+  // then the truthful one.
+  return { ok: true, data: Object.keys(server).length > 0 ? server : local };
+}
+
+export async function saveTutorialProgress(
+  progress: TutorialProgress,
+  userId: string | null,
+): Promise<OpResult<null>> {
+  writeJson(ownerKey(TUTORIAL_PROGRESS_KEY, userId), parseTutorialProgress(progress));
+  if (!userId || !isSupabaseConfigured) return { ok: true };
+  return updateSettings(userId, (settings) => ({ ...settings, tutorialProgress: progress }));
+}
+
+export function readLocalReleaseAcknowledged(userId: string | null): string | null {
+  const value = readJson(ownerKey(RELEASE_ACK_KEY, userId));
+  return typeof value === 'string' ? value : null;
+}
+
+export async function loadReleaseAcknowledged(
+  userId: string | null,
+): Promise<OpResult<string | null>> {
+  const local = readLocalReleaseAcknowledged(userId);
+  if (!userId || !isSupabaseConfigured) return { ok: true, data: local };
+  const { data, error } = await supabase
+    .from(T.settings)
+    .select('value:settings->releaseAcknowledged')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, data: typeof data?.value === 'string' ? data.value : local };
+}
+
+export async function saveReleaseAcknowledged(
+  version: string,
+  userId: string | null,
+): Promise<OpResult<null>> {
+  writeJson(ownerKey(RELEASE_ACK_KEY, userId), version);
+  if (!userId || !isSupabaseConfigured) return { ok: true };
+  return updateSettings(userId, (settings) => ({ ...settings, releaseAcknowledged: version }));
 }

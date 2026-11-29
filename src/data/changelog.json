@@ -2,19 +2,24 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 23,
+      "mergedAt": "2026-11-29T02:48:58Z",
+      "summary": "Live friend presence, shared game cards, uploads and verified external services."
+    },
+    {
       "pr": 22,
       "mergedAt": "2026-11-29T00:04:32Z",
-      "summary": "Run 4.2: Everythingle and GUST catalog entries"
+      "summary": "Everythingle and GUST join the catalogue as verified external services."
     },
     {
       "pr": 21,
       "mergedAt": "2026-11-29T00:04:19Z",
-      "summary": "Run 4.1 final corrections: forwarding privacy, presence identity, recovery"
+      "summary": "Forwarding privacy, presence identity and recovery fixes after the chat release."
     },
     {
       "pr": 20,
       "mergedAt": "2026-11-28T22:49:36Z",
-      "summary": "Run 4.1: chat corrections and site-wide themes"
+      "summary": "Site-wide custom themes, chat corrections and steadier presence across tabs."
     },
     {
       "pr": 19,
