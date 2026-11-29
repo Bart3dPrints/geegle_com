@@ -1,0 +1,347 @@
+// The three-second information menu for a game or application card.
+//
+// It is rendered into a fixed layer at the card's position so it never covers a
+// neighbouring card or the grid, and it stops pointer events from reaching the
+// launch button. Opening it never launches the game. Keyboard and touch users
+// open it with the always-visible details button; Escape or an outside click
+// closes it.
+
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import {
+  Check,
+  Copy,
+  Flag,
+  Gamepad2,
+  ListPlus,
+  Loader2,
+  Plus,
+  RotateCcw,
+  Share2,
+  Star,
+  X,
+} from 'lucide-react';
+import type { GameEntry } from '../types';
+import type { RatingAggregate } from '../lib/gameMeta';
+import { ratingLabel } from '../lib/gameMeta';
+import { CATEGORIES } from '../data/types';
+import { GameArt } from './GameArt';
+
+export interface InfoMenuActions {
+  signedIn: boolean;
+  isFavorite: boolean;
+  queued: boolean;
+  docked: boolean;
+  nickname: string | null;
+  note: string | null;
+  aggregate?: RatingAggregate;
+  myStars: number | null;
+  collections: { id: string; name: string; owner: boolean }[];
+  canReset: boolean;
+  resetReason?: string;
+  onPlay: () => void;
+  onToggleFavorite: () => void;
+  onRate: (stars: number) => Promise<void> | void;
+  onClearRating: () => Promise<void> | void;
+  onAddToQueue: () => void;
+  onAddToCollection: (collectionId: string) => void;
+  onCreateCollection: () => void;
+  onSaveNickname: (value: string) => Promise<void>;
+  onSaveNote: (value: string) => Promise<void>;
+  onShare: () => void;
+  onReport: () => void;
+  onReset: () => void;
+  onToggleDock: () => void;
+}
+
+function categoryNames(game: GameEntry): string {
+  if (game.categories.length === 0) return game.kind === 'app' ? 'Application' : 'Uncategorised';
+  return game.categories
+    .map((key) => CATEGORIES.find((entry) => entry.key === key)?.label ?? key)
+    .slice(0, 3)
+    .join(' · ');
+}
+
+export function GameInfoMenu({
+  game,
+  anchor,
+  actions,
+  onClose,
+}: {
+  game: GameEntry;
+  /** Card rectangle in viewport coordinates. */
+  anchor: { top: number; left: number; width: number; height: number; bottom: number };
+  actions: InfoMenuActions;
+  onClose: () => void;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [nickname, setNickname] = useState(actions.nickname ?? '');
+  const [note, setNote] = useState(actions.note ?? '');
+  const [savingNickname, setSavingNickname] = useState(false);
+  const [savingNote, setSavingNote] = useState(false);
+  const [saved, setSaved] = useState<'nickname' | 'note' | null>(null);
+  const [pendingStars, setPendingStars] = useState<number | null>(null);
+  const [collectionId, setCollectionId] = useState('');
+
+  useEffect(() => {
+    setNickname(actions.nickname ?? '');
+    setNote(actions.note ?? '');
+  }, [actions.nickname, actions.note, game.id]);
+
+  // Escape closes; a pointer press outside closes. Scroll closes so the panel
+  // never floats away from its card.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        onClose();
+      }
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!panelRef.current?.contains(event.target as Node)) onClose();
+    };
+    const onScroll = () => onClose();
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer, true);
+    window.addEventListener('scroll', onScroll, true);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer, true);
+      window.removeEventListener('scroll', onScroll, true);
+    };
+  }, [onClose]);
+
+  const width = Math.min(340, Math.max(280, anchor.width));
+  const left = Math.min(
+    Math.max(8, anchor.left + anchor.width / 2 - width / 2),
+    Math.max(8, window.innerWidth - width - 8),
+  );
+  const openUp = anchor.bottom + 320 > window.innerHeight && anchor.top > 340;
+  const top = openUp ? Math.max(8, anchor.top - 8) : anchor.bottom + 6;
+  const panelHeight = Math.min(460, window.innerHeight - 16);
+
+  const saveNickname = async () => {
+    setSavingNickname(true);
+    try {
+      await actions.onSaveNickname(nickname);
+      setSaved('nickname');
+      window.setTimeout(() => setSaved(null), 1500);
+    } finally {
+      setSavingNickname(false);
+    }
+  };
+
+  const saveNote = async () => {
+    setSavingNote(true);
+    try {
+      await actions.onSaveNote(note);
+      setSaved('note');
+      window.setTimeout(() => setSaved(null), 1500);
+    } finally {
+      setSavingNote(false);
+    }
+  };
+
+  const rate = async (stars: number) => {
+    setPendingStars(stars);
+    try {
+      if (actions.myStars === stars) await actions.onClearRating();
+      else await actions.onRate(stars);
+    } finally {
+      setPendingStars(null);
+    }
+  };
+
+  return createPortal(
+    <div
+      ref={panelRef}
+      role="dialog"
+      aria-label={`${game.title} details`}
+      data-info-menu={game.id}
+      className="card fixed z-[60] flex flex-col overflow-hidden p-0 shadow-xl"
+      style={{
+        width,
+        left,
+        ...(openUp ? { bottom: window.innerHeight - top, maxHeight: panelHeight } : { top, maxHeight: panelHeight }),
+      }}
+      onClick={(event) => event.stopPropagation()}
+    >
+      <div className="flex items-start gap-3 border-b border-[var(--geegle-border)] p-3">
+        <span className="flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded border border-[var(--geegle-border)] bg-neutral-200">
+          <GameArt game={game} className="h-full w-full" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold" data-card-nickname>
+            {actions.nickname || game.title}
+          </p>
+          {actions.nickname && <p className="truncate text-xs text-[var(--geegle-muted)]">{game.title}</p>}
+          <p className="mt-0.5 truncate text-xs text-[var(--geegle-muted)]">{categoryNames(game)}</p>
+          <p className="mt-1 text-xs text-[var(--geegle-muted)]" data-card-rating>
+            {ratingLabel(actions.aggregate)}
+          </p>
+        </div>
+        <button type="button" onClick={onClose} aria-label="Close details" className="rounded p-1 hover:bg-[var(--geegle-elevated)]">
+          <X size={15} />
+        </button>
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-y-auto p-3">
+        <div className="mb-3 flex items-center gap-2">
+          <button type="button" className="btn-primary flex-1 py-1.5" onClick={actions.onPlay}>
+            <Gamepad2 size={15} /> {game.kind === 'app' ? 'Open' : 'Play game'}
+          </button>
+          <button
+            type="button"
+            className="btn-secondary px-2 py-1.5"
+            aria-pressed={actions.isFavorite}
+            aria-label={actions.isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+            onClick={actions.onToggleFavorite}
+          >
+            <Star
+              size={16}
+              className={actions.isFavorite ? 'fill-amber-400 text-amber-500' : 'text-[var(--geegle-muted)]'}
+            />
+          </button>
+          <button
+            type="button"
+            className="btn-secondary px-2 py-1.5"
+            aria-label="Add to the quick dock"
+            aria-pressed={actions.docked}
+            onClick={actions.onToggleDock}
+          >
+            <Plus size={16} />
+          </button>
+        </div>
+
+        <div className="mb-3">
+          <p className="mb-1 text-xs text-[var(--geegle-muted)]">Your rating</p>
+          {actions.signedIn ? (
+            <div className="flex items-center gap-1" role="group" aria-label="Rate this game">
+              {[1, 2, 3, 4, 5].map((stars) => {
+                const filled = (actions.myStars ?? 0) >= stars;
+                return (
+                  <button
+                    key={stars}
+                    type="button"
+                    aria-label={`${stars} ${stars === 1 ? 'star' : 'stars'}`}
+                    aria-pressed={actions.myStars === stars}
+                    disabled={pendingStars !== null}
+                    onClick={() => void rate(stars)}
+                    className="rounded p-0.5 hover:bg-[var(--geegle-elevated)] disabled:opacity-60"
+                  >
+                    <Star
+                      size={20}
+                      className={filled ? 'fill-amber-400 text-amber-500' : 'text-[var(--geegle-muted)]'}
+                    />
+                  </button>
+                );
+              })}
+              {actions.myStars && (
+                <button
+                  type="button"
+                  className="ml-1 text-xs text-[var(--geegle-muted)] underline underline-offset-2"
+                  onClick={() => void actions.onClearRating()}
+                >
+                  Remove
+                </button>
+              )}
+            </div>
+          ) : (
+            <p className="text-xs text-[var(--geegle-muted)]">Sign in to rate games.</p>
+          )}
+        </div>
+
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <button type="button" className="btn-secondary py-1.5 text-xs" onClick={actions.onAddToQueue} disabled={actions.queued}>
+            <ListPlus size={14} /> {actions.queued ? 'In queue' : 'Add to queue'}
+          </button>
+          <select
+            className="input h-8 w-auto flex-1 py-1 text-xs"
+            aria-label="Add to a collection"
+            value={collectionId}
+            onChange={(event) => {
+              setCollectionId(event.target.value);
+              if (event.target.value) actions.onAddToCollection(event.target.value);
+            }}
+          >
+            <option value="">Add to collection…</option>
+            {actions.collections.map((collection) => (
+              <option key={collection.id} value={collection.id}>
+                {collection.name}
+                {collection.owner ? '' : ' (shared)'}
+              </option>
+            ))}
+          </select>
+          <button type="button" className="btn-secondary py-1.5 text-xs" onClick={actions.onCreateCollection}>
+            New
+          </button>
+        </div>
+
+        <div className="mb-3" data-tutorial="card-notes">
+          <label className="mb-1 block text-xs text-[var(--geegle-muted)]" htmlFor={`nickname-${game.id}`}>
+            Personal nickname
+          </label>
+          <div className="flex gap-2">
+            <input
+              id={`nickname-${game.id}`}
+              className="input py-1.5 text-sm"
+              value={nickname}
+              maxLength={40}
+              placeholder={game.title}
+              onChange={(event) => setNickname(event.target.value)}
+            />
+            <button type="button" className="btn-secondary px-2 py-1.5" onClick={() => void saveNickname()} disabled={savingNickname}>
+              {savingNickname ? <Loader2 size={14} className="animate-spin" /> : saved === 'nickname' ? <Check size={14} /> : 'Save'}
+            </button>
+          </div>
+          <p className="mt-1 text-[11px] text-[var(--geegle-muted)]">Search finds both names. Only you can see this.</p>
+        </div>
+
+        <div className="mb-3">
+          <label className="mb-1 block text-xs text-[var(--geegle-muted)]" htmlFor={`note-${game.id}`}>
+            Private notes
+          </label>
+          <textarea
+            id={`note-${game.id}`}
+            className="input min-h-[64px] resize-y py-1.5 text-sm"
+            value={note}
+            maxLength={2000}
+            placeholder="Where you left off, a code, anything useful…"
+            onChange={(event) => setNote(event.target.value)}
+          />
+          <div className="mt-1 flex items-center justify-between">
+            <span className="text-[11px] text-[var(--geegle-muted)]">{note.length}/2000</span>
+            <button type="button" className="btn-secondary py-1 text-xs" onClick={() => void saveNote()} disabled={savingNote}>
+              {savingNote ? <Loader2 size={12} className="animate-spin" /> : saved === 'note' ? <Check size={12} /> : 'Save note'}
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2 border-t border-[var(--geegle-border)] pt-3">
+          <button type="button" className="btn-secondary py-1.5 text-xs" onClick={actions.onShare} data-tutorial="card-share" data-card-share>
+            <Share2 size={14} /> Share
+          </button>
+          <button type="button" className="btn-secondary py-1.5 text-xs" onClick={actions.onReport} data-card-report data-tutorial="card-report">
+            <Flag size={14} /> Report an issue
+          </button>
+          {actions.canReset ? (
+            <button type="button" className="btn-secondary py-1.5 text-xs" onClick={actions.onReset} data-game-reset>
+              <RotateCcw size={14} /> Reset game data
+            </button>
+          ) : (
+            <span className="self-center text-[11px] text-[var(--geegle-muted)]">
+              {actions.resetReason ?? 'Reset is unavailable for this game.'}
+            </span>
+          )}
+        </div>
+      </div>
+      <span className="sr-only" aria-live="polite">
+        {saved ? `${saved} saved` : ''}
+      </span>
+      <span className="hidden">
+        <Copy size={0} />
+      </span>
+    </div>,
+    document.body,
+  );
+}

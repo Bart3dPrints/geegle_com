@@ -23,6 +23,7 @@ import {
   loadFavorites,
   trackPlay,
   loadRecent,
+  loadRecentHistory,
   loadTheme,
   saveServerDefault,
   loadServerDefaults,
@@ -42,6 +43,21 @@ import {
 import { FOOTER_TEXT, SITE_TITLE } from './lib/brand';
 import { Library } from './components/Library';
 import { GameCard } from './components/GameCard';
+import { LibraryToolbar } from './components/LibraryToolbar';
+import { QueuePanel } from './components/QueuePanel';
+import { HistoryPanel, type HistoryRow } from './components/HistoryPanel';
+import { CollectionsPanel } from './components/CollectionsPanel';
+import { DockEditor, LayoutEditor } from './components/LayoutEditor';
+import { QuickDock } from './components/QuickDock';
+import { ShareDialog } from './components/ShareDialog';
+import { ReportIssueDialog } from './components/ReportIssueDialog';
+import { WallpaperLayer } from './components/WallpaperLayer';
+import { useLibraryCustomization } from './hooks/useLibraryCustomization';
+import { applyAdvancedAppearance } from './theme/advanced';
+import { resolveRendering } from './lib/performanceSettings';
+import { DEFAULT_ADVANCED_APPEARANCE } from './lib/appearanceAdvanced';
+import { daylightAt, solarEvents } from './lib/sun';
+import { loadSocial } from './lib/friends';
 import { GamePlayer } from './components/GamePlayer';
 import { LibraryNotice } from './components/LibraryNotice';
 import { ProxyNotice } from './components/ProxyNotice';
@@ -87,6 +103,7 @@ import {
 import { loadTabIdentity, saveTabIdentity } from './lib/userData';
 import { fontStack, timeSettingsOf } from './lib/personalization';
 import { applyTheme } from './theme/apply';
+import type { CardSize, CardView } from './components/GameCard';
 import { resolveTheme } from './theme/palette';
 import { AmbientLayer } from './theme/Ambient';
 import {
@@ -245,6 +262,14 @@ export default function App() {
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [appearance, setAppearance] = useState<AppearanceSettings>(DEFAULT_APPEARANCE_SETTINGS);
+  const [solarNow, setSolarNow] = useState(() => new Date());
+  const [queueOpen, setQueueOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyRows, setHistoryRows] = useState<HistoryRow[]>([]);
+  const [collectionsOpen, setCollectionsOpen] = useState(false);
+  const [layoutOpen, setLayoutOpen] = useState(false);
+  const [dockEditorOpen, setDockEditorOpen] = useState(false);
+  const [socialFriends, setSocialFriends] = useState<{ userId: string; username: string }[]>([]);
   const [serverDefaults, setServerDefaults] = useState<Record<string, number>>({});
   const [syncError, setSyncError] = useState<string | null>(null);
   const [landingAppearance, setLandingAppearance] = useState<{ owner: string; value: LandingAppearance | null } | null>(null);
@@ -340,11 +365,50 @@ export default function App() {
     return () => observer.disconnect();
   }, [showLanding, tab]);
 
+  // Automatic day/night uses the real sunrise and sunset for Manhasset. The
+  // calculation is refreshed every minute so a date change or sunset takes
+  // effect without a reload, and offline use keeps a local astronomical value.
+  useEffect(() => {
+    setSolarNow(new Date());
+    const timer = window.setInterval(() => setSolarNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const solar = useMemo(() => solarEvents(solarNow), [solarNow]);
+  const dayPeriod = daylightAt(solarNow, solar);
+  const auto = appearance.advanced.autoTheme;
+  const effectiveTheme = auto.enabled
+    ? dayPeriod === 'day'
+      ? auto.dayTheme
+      : auto.nightTheme
+    : appearance.theme;
+  // Each period can have its own wallpaper; without one the manual wallpaper
+  // stays in use, so enabling automatic mode never loses an existing image.
+  const effectiveWallpaper = auto.enabled
+    ? dayPeriod === 'day'
+      ? auto.dayWallpaper ?? appearance.wallpaper
+      : auto.nightWallpaper ?? appearance.wallpaper
+    : appearance.wallpaper;
+
+  const rendering = useMemo(
+    () =>
+      resolveRendering({
+        advanced: appearance.advanced,
+        wallpaper: effectiveWallpaper,
+        ambientEnabled: appearance.ambient,
+        performance: appearance.performance,
+        systemReducedMotion: Boolean(reduceMotion),
+        defaultAdvanced: DEFAULT_ADVANCED_APPEARANCE,
+      }),
+    [appearance.advanced, appearance.ambient, appearance.performance, effectiveWallpaper, reduceMotion],
+  );
+
   // One pass per change: the preset resolves the whole palette (neutral ramp,
   // surfaces, chat colours, ambient wash), then explicit component overrides
-  // are layered on top. CSS variables carry it to every authored surface.
+  // are layered on top. CSS variables carry it to every authored surface, and
+  // the advanced pass adds shape, density, transparency and ambient controls.
   useEffect(() => {
-    applyTheme(appearance.theme, dark, {
+    applyTheme(effectiveTheme, dark, {
       background: appearance.background,
       card: appearance.card,
       header: appearance.header,
@@ -357,26 +421,11 @@ export default function App() {
       bubbleOut: appearance.bubbleOut,
       bubbleIn: appearance.bubbleIn,
     });
+    applyAdvancedAppearance(appearance.advanced, rendering);
     const root = document.documentElement;
     if (appearance.font !== 'default') root.style.setProperty('--geegle-font', fontStack(appearance.font));
     else root.style.removeProperty('--geegle-font');
-
-    // A custom wallpaper sits behind the whole application with a soft scrim
-    // in the current surface colour, so text and cards stay readable.
-    const body = document.body.style;
-    if (appearance.wallpaper) {
-      body.backgroundImage = `linear-gradient(var(--geegle-scrim), var(--geegle-scrim)), url("${appearance.wallpaper}")`;
-      body.backgroundSize = 'cover';
-      body.backgroundPosition = 'center';
-      body.backgroundAttachment = 'fixed';
-      body.backgroundRepeat = 'no-repeat';
-    } else {
-      body.backgroundImage = '';
-      body.backgroundSize = '';
-      body.backgroundPosition = '';
-      body.backgroundAttachment = '';
-      body.backgroundRepeat = '';
-    }
+    root.dataset.geegleAutoTheme = auto.enabled ? dayPeriod : 'off';
   }, [
     appearance.theme,
     appearance.background,
@@ -391,19 +440,26 @@ export default function App() {
     appearance.fieldText,
     appearance.font,
     appearance.fontColor,
-    appearance.wallpaper,
+    appearance.advanced,
+    appearance.ambient,
+    appearance.performance,
+    effectiveTheme,
+    effectiveWallpaper,
+    auto.enabled,
+    dayPeriod,
     dark,
+    rendering,
   ]);
 
   // The ambient wash follows the preset (and any colour override), so turning
   // the mode off leaves the chosen colours exactly as they were.
   const ambientPalette = useMemo(
     () =>
-      resolveTheme(appearance.theme, dark, {
+      resolveTheme(effectiveTheme, dark, {
         accent: appearance.accent,
         bubbleOut: appearance.bubbleOut,
       }).ambient,
-    [appearance.theme, appearance.accent, appearance.bubbleOut, dark],
+    [effectiveTheme, appearance.accent, appearance.bubbleOut, dark],
   );
 
   // The Chat tab badge reads the same summary Chat derives from its list.
@@ -607,27 +663,6 @@ export default function App() {
     return () => window.removeEventListener('popstate', navigate);
   }, [showLanding, openLanding]);
 
-  const suggestions = useMemo(
-    () => (searchOpen && searchInput.trim()
-      ? searchIndex(SEARCH_INDEX, searchInput, 6).map((result) => result.entry)
-      : []),
-    [searchOpen, searchInput]
-  );
-
-  const filteredGames = useMemo(() => {
-    const base = searchQuery
-      ? searchIndex(SEARCH_INDEX, searchQuery, GAME_ENTRIES.length).map((result) => result.entry)
-      : GAME_ENTRIES;
-    return category === 'all' ? base : base.filter((entry) => entry.categories.includes(category as never));
-  }, [searchQuery, category]);
-
-  const filteredApps = useMemo(
-    () => (searchQuery
-      ? searchIndex(APP_SEARCH_INDEX, searchQuery, APPS_GRID.length).map((result) => result.entry)
-      : APPS_GRID),
-    [searchQuery]
-  );
-
   const filteredProxies = useMemo(() => {
     const term = searchQuery.trim().toLowerCase();
     return term
@@ -737,6 +772,7 @@ export default function App() {
     if (target) void performLaunch(target);
   };
 
+
   // Every proxy launch shows the safety notice first; the destination opens
   // only after the user confirms.
   const launchProxy = async (serviceId: string, index: number) => {
@@ -756,6 +792,104 @@ export default function App() {
       setSyncError(`Could not save favorite: ${res.error}`);
     }
   };
+
+  const custom = useLibraryCustomization({
+    userId,
+    authLoading: auth.loading,
+    games: SEARCHABLE,
+    favorites,
+    recent,
+    onLaunch: (game) => void launch(game),
+    onToggleFavorite: (id) => void toggleFav(id),
+    onSyncError: (error) => setSyncError(error),
+    signedIn: Boolean(userId),
+  });
+  const layoutHidden = custom.prefs.hiddenSections;
+
+  // Personal nicknames are searchable alongside the canonical name. A nickname
+  // belongs to one account and never changes the catalog entry itself.
+  const nicknameMatches = useMemo(() => {
+    const term = searchQuery.trim().toLowerCase();
+    if (!term) return new Map<string, GameEntry>();
+    const matches = new Map<string, GameEntry>();
+    for (const [id, nickname] of Object.entries(custom.nicknames)) {
+      if (!nickname || !nickname.toLowerCase().includes(term)) continue;
+      const entry = SEARCHABLE.find((candidate) => candidate.id === id);
+      if (entry) matches.set(id, entry);
+    }
+    return matches;
+  }, [custom.nicknames, searchQuery]);
+
+  const suggestions = useMemo(() => {
+    if (!searchOpen || !searchInput.trim()) return [];
+    const found = searchIndex(SEARCH_INDEX, searchInput, 6).map((result) => result.entry);
+    const term = searchInput.trim().toLowerCase();
+    for (const [id, nickname] of Object.entries(custom.nicknames)) {
+      if (found.length >= 6) break;
+      if (!nickname || !nickname.toLowerCase().includes(term)) continue;
+      if (found.some((entry) => entry.id === id)) continue;
+      const entry = SEARCHABLE.find((candidate) => candidate.id === id);
+      if (entry) found.push(entry);
+    }
+    return found;
+  }, [searchOpen, searchInput, custom.nicknames]);
+
+  const filteredGames = useMemo(() => {
+    const base = searchQuery
+      ? searchIndex(SEARCH_INDEX, searchQuery, GAME_ENTRIES.length).map((result) => result.entry)
+      : GAME_ENTRIES;
+    const gameIds = new Set(GAME_ENTRIES.map((entry) => entry.id));
+    const merged = [...base];
+    for (const entry of nicknameMatches.values()) {
+      if (gameIds.has(entry.id) && !merged.some((candidate) => candidate.id === entry.id)) merged.unshift(entry);
+    }
+    return category === 'all' ? merged : merged.filter((entry) => entry.categories.includes(category as never));
+  }, [searchQuery, category, nicknameMatches]);
+
+  const filteredApps = useMemo(() => {
+    const base = searchQuery
+      ? searchIndex(APP_SEARCH_INDEX, searchQuery, APPS_GRID.length).map((result) => result.entry)
+      : APPS_GRID;
+    const appIds = new Set(APPS_GRID.map((entry) => entry.id));
+    const merged = [...base];
+    for (const entry of nicknameMatches.values()) {
+      if (appIds.has(entry.id) && !merged.some((candidate) => candidate.id === entry.id)) merged.unshift(entry);
+    }
+    return merged;
+  }, [searchQuery, nicknameMatches]);
+
+  // Friends available for collection collaboration. Loaded only for accounts.
+  useEffect(() => {
+    if (!userId) {
+      setSocialFriends([]);
+      return;
+    }
+    let cancelled = false;
+    void loadSocial().then((result) => {
+      if (cancelled || !result.ok || !result.data) return;
+      setSocialFriends(result.data.friends.map((friend) => ({ userId: friend.userId, username: friend.username })));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  // Shared game and collection cards in Chat resolve through this shell. The
+  // stable identifier is looked up in the live catalog, never trusted as a URL.
+  useEffect(() => {
+    const openGame = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      const game = SEARCHABLE.find((entry) => entry.id === id);
+      if (game) void launch(game);
+    };
+    const openCollection = () => setCollectionsOpen(true);
+    window.addEventListener('geegle:open-game', openGame);
+    window.addEventListener('geegle:open-collection', openCollection);
+    return () => {
+      window.removeEventListener('geegle:open-game', openGame);
+      window.removeEventListener('geegle:open-collection', openCollection);
+    };
+  }, [launch]);
 
   const handleSaveTabIdentity = async (value: TabIdentity) => {
     const previous = tabIdentity;
@@ -867,7 +1001,15 @@ export default function App() {
   if (showLanding) {
     return (
       <>
-      {appearance.ambient && <AmbientLayer palette={ambientPalette} />}
+      <WallpaperLayer rendering={rendering} />
+      {rendering.ambient && (
+        <AmbientLayer
+          palette={ambientPalette}
+          opacity={appearance.advanced.ambientIntensity}
+          spread={appearance.advanced.ambientSpread}
+          speed={appearance.advanced.ambientSpeed}
+        />
+      )}
       <SearchLanding
         signedIn={Boolean(userId)}
         onOpenLibrary={openLibrary}
@@ -898,9 +1040,17 @@ export default function App() {
   return (
     <div
       className="relative isolate min-h-screen"
-      style={{ backgroundColor: appearance.wallpaper ? 'transparent' : 'var(--geegle-bg)' }}
+      style={{ backgroundColor: effectiveWallpaper ? 'transparent' : 'var(--geegle-bg)' }}
     >
-      {appearance.ambient && <AmbientLayer palette={ambientPalette} />}
+      <WallpaperLayer rendering={rendering} />
+      {rendering.ambient && (
+        <AmbientLayer
+          palette={ambientPalette}
+          opacity={appearance.advanced.ambientIntensity}
+          spread={appearance.advanced.ambientSpread}
+          speed={appearance.advanced.ambientSpeed}
+        />
+      )}
       <header
         ref={headerRef}
         className="geegle-header top-0 z-40"
@@ -1092,7 +1242,32 @@ export default function App() {
           </div>
         </nav>
 
-        {tab === 'games' && (
+        {!layoutHidden.includes('dock') && (
+          <div className="border-t border-neutral-200 dark:border-[var(--geegle-border)]">
+            <QuickDock
+              shortcuts={custom.dock}
+              onOpen={(shortcut) => {
+                if (shortcut.kind === 'section') {
+                  const section = shortcut.id.replace('section:', '');
+                  if (section === 'settings') {
+                    setSettingsTab('preferences');
+                    setSettingsOpen(true);
+                  } else if (section === 'queue') setQueueOpen(true);
+                  else if (section === 'collections') setCollectionsOpen(true);
+                  else if (TABS.includes(section as Tab)) setTab(section as Tab);
+                  return;
+                }
+                const entry = SEARCHABLE.find((game) => game.id === shortcut.id);
+                if (entry) void launch(entry);
+              }}
+              onRemove={custom.removeDock}
+              onMove={custom.moveDock}
+              onEdit={() => setDockEditorOpen(true)}
+            />
+          </div>
+        )}
+
+        {tab === 'games' && !layoutHidden.includes('categories') && (
           <div className="border-t border-neutral-200 dark:border-[var(--geegle-border)]">
             <div className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6">
               <div className="flex items-center gap-2">
@@ -1276,6 +1451,87 @@ export default function App() {
 
       {youtubeOpen && <YouTubeApp onExit={() => setYoutubeOpen(false)} />}
 
+      {historyOpen && (
+        <HistoryPanel
+          rows={historyRows}
+          onLaunch={(game) => {
+            setHistoryOpen(false);
+            void launch(game);
+          }}
+          onClose={() => setHistoryOpen(false)}
+        />
+      )}
+
+      {queueOpen && (
+        <QueuePanel
+          entries={custom.queueEntries}
+          onReorder={custom.reorderQueue}
+          onLaunch={(game) => {
+            setQueueOpen(false);
+            void launch(game);
+          }}
+          onRemove={custom.removeQueue}
+          onClear={custom.clearQueue}
+          onClose={() => setQueueOpen(false)}
+        />
+      )}
+
+      {collectionsOpen && (
+        <CollectionsPanel
+          signedIn={Boolean(userId)}
+          entries={custom.collections}
+          gamesById={new Map(SEARCHABLE.map((game) => [game.id, game]))}
+          friends={socialFriends}
+          membersFor={(id) => custom.members[id] ?? []}
+          onLoadMembers={custom.loadMembers}
+          onCreate={custom.createGameCollection}
+          onUpdate={custom.updateGameCollection}
+          onSetGames={custom.changeCollectionGames}
+          onDelete={custom.deleteGameCollection}
+          onRestore={custom.restoreGameCollection}
+          onAddMember={custom.addMember}
+          onRemoveMember={custom.removeMember}
+          onShare={custom.shareCollection}
+          onClose={() => setCollectionsOpen(false)}
+        />
+      )}
+
+      {layoutOpen && (
+        <LayoutEditor
+          target={custom.layoutTarget}
+          doc={custom.currentLayoutDoc}
+          saved={custom.layouts}
+          signedIn={Boolean(userId)}
+          onTarget={custom.setLayoutTarget}
+          onApply={custom.applyLayoutDoc}
+          onSaveNew={custom.saveNewLayout}
+          onUpdate={custom.updateLayout}
+          onDuplicate={custom.duplicateSavedLayout}
+          onRename={custom.renameSavedLayout}
+          onDelete={custom.removeSavedLayout}
+          onRestore={custom.recoverSavedLayout}
+          onClose={() => setLayoutOpen(false)}
+        />
+      )}
+
+      {dockEditorOpen && (
+        <DockEditor
+          current={custom.dock}
+          onAdd={custom.addDock}
+          onRemove={custom.removeDock}
+          onMove={custom.moveDock}
+          onClose={() => setDockEditorOpen(false)}
+        />
+      )}
+
+      {custom.share && (
+        <ShareDialog title={custom.share.title} body={custom.share.body} onClose={() => custom.setShare(null)} />
+      )}
+
+      {custom.reportGame && (
+        <ReportIssueDialog game={custom.reportGame} onClose={() => custom.setReportGame(null)} />
+      )}
+
       {(active || activeProxy) && (
         <GamePlayer
           key={JSON.stringify([userId, active?.id, activeProxy?.url])}
@@ -1306,23 +1562,129 @@ export default function App() {
           )}
         </AnimatePresence>
         {tab === 'games' && (
-          <Library
-            games={filteredGames}
-            favorites={favorites}
-            recent={recentEntries}
-            showRecent={showRecent}
-            query={searchQuery}
-            headerOffset={headerOffset}
-            onLaunch={launch}
-            onToggleFavorite={toggleFav}
-          />
+          <>
+            <LibraryToolbar
+              view={custom.prefs.gamesView}
+              size={custom.prefs.gamesSize}
+              sort={custom.prefs.ratingSort}
+              onView={custom.setView}
+              onSize={custom.setSize}
+              onSort={custom.setRatingSort}
+              continueTitle={custom.continueGame?.title ?? null}
+              onContinue={() => {
+                if (custom.continueGame) void launch(custom.continueGame);
+              }}
+              onRandomAll={() => {
+                const pick = custom.randomFrom(GAME_ENTRIES);
+                if (pick) void launch(pick);
+              }}
+              onRandomCategory={() => {
+                const pick = custom.randomFrom(filteredGames);
+                if (pick) void launch(pick);
+              }}
+              categoryLabel={
+                category === 'all'
+                  ? 'this category'
+                  : CATEGORIES.find((entry) => entry.key === category)?.label ?? 'category'
+              }
+              onOpenQueue={() => setQueueOpen(true)}
+              onOpenHistory={() => {
+                setHistoryOpen(true);
+                void loadRecentHistory(userId).then((result) => {
+                  if (!result.ok || !result.data) {
+                    if (result.error) setSyncError(`Could not load gameplay history: ${result.error}`);
+                    return;
+                  }
+                  const rows = result.data.flatMap((row) => {
+                    const game = SEARCHABLE.find((candidate) => candidate.id === row.id);
+                    return game ? [{ game, playedAt: row.playedAt }] : [];
+                  });
+                  setHistoryRows(rows);
+                });
+              }}
+              queueCount={custom.queue.length}
+              onOpenCollections={() => setCollectionsOpen(true)}
+              collectionCount={custom.collections.filter((entry) => !entry.collection.deletedAt).length}
+              onOpenLayouts={() => setLayoutOpen(true)}
+              layoutLocked={custom.prefs.layoutLocked}
+            />
+            <Library
+              games={custom.sortGames(filteredGames)}
+              favorites={favorites}
+              recent={recentEntries}
+              showRecent={showRecent}
+              query={searchQuery}
+              headerOffset={headerOffset}
+              onLaunch={launch}
+              onToggleFavorite={toggleFav}
+              view={custom.prefs.gamesView}
+              size={custom.prefs.gamesSize}
+              nicknames={custom.nicknames}
+              ratings={custom.ratings}
+              infoFor={custom.infoFor}
+              prioritizeArtwork={rendering.prioritizeVisibleArtwork}
+              reduceAnimations={!rendering.animations}
+              hiddenSections={layoutHidden}
+            />
+          </>
         )}
 
         {tab === 'apps' && (
           <section aria-label="Apps">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-0.5 rounded-md border border-[var(--geegle-border)] p-0.5" role="group" aria-label="Applications view">
+                {(['grid', 'list'] as CardView[]).map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={custom.prefs.appsView === value}
+                    className={`rounded px-2 py-1 text-xs capitalize ${custom.prefs.appsView === value ? 'accent-surface' : 'hover:bg-[var(--geegle-elevated)]'}`}
+                    onClick={() => custom.setAppsView(value)}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-0.5 rounded-md border border-[var(--geegle-border)] p-0.5" role="group" aria-label="Applications card size">
+                {(['compact', 'default', 'large'] as CardSize[]).map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={custom.prefs.appsSize === value}
+                    className={`rounded px-2 py-1 text-xs capitalize ${custom.prefs.appsSize === value ? 'accent-surface' : 'hover:bg-[var(--geegle-elevated)]'}`}
+                    onClick={() => custom.setAppsSize(value)}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div
+              className={
+                custom.prefs.appsView === 'list'
+                  ? 'flex flex-col gap-2'
+                  : custom.prefs.appsSize === 'compact'
+                    ? 'grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8'
+                    : custom.prefs.appsSize === 'large'
+                      ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
+                      : 'grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6'
+              }
+            >
               {filteredApps.map((g) => (
-                <GameCard key={g.id} game={g} onLaunch={() => launch(g)} />
+                <GameCard
+                  key={g.id}
+                  game={g}
+                  onLaunch={() => launch(g)}
+                  isFavorite={favorites.includes(g.id)}
+                  onToggleFavorite={() => toggleFav(g.id)}
+                  view={custom.prefs.appsView}
+                  size={custom.prefs.appsSize}
+                  nickname={custom.nicknames[g.id] ?? null}
+                  aggregate={custom.ratings.get(g.id)}
+                  info={custom.infoFor(g)}
+                  prioritizeArtwork={rendering.prioritizeVisibleArtwork}
+                  reduceAnimations={!rendering.animations}
+                />
               ))}
             </div>
           </section>

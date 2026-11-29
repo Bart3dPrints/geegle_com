@@ -24,18 +24,29 @@ function fieldImage(palette: AmbientPalette): string {
   ].join(',');
 }
 
-function AmbientField({ palette, strength }: { palette: AmbientPalette; strength: number }) {
+function AmbientField({
+  palette,
+  strength,
+  spread = 1,
+  speed = 1,
+}: {
+  palette: AmbientPalette;
+  strength: number;
+  spread?: number;
+  speed?: number;
+}) {
   return (
     <div
-      className="absolute -inset-[12%]"
+      className="absolute"
       style={{
+        inset: `${-12 * spread}%`,
         opacity: strength,
-        transition: 'opacity 340ms ease',
+        transition: `opacity ${Math.round(340 / Math.max(0.25, speed))}ms ease`,
         backgroundImage: fieldImage(palette),
         // The base tint guarantees the far corners still carry the palette, so
         // the wash never returns to a visibly different plain background.
         backgroundColor: `color-mix(in srgb, var(--geegle-bg) 94%, ${palette[0]})`,
-        filter: 'blur(48px)',
+        filter: `blur(${Math.round(48 * spread)}px)`,
       }}
     />
   );
@@ -47,10 +58,14 @@ export function AmbientLayer({
   // the wash, so the light reads as illumination rather than a repaint.
   opacity = 0.26,
   fixed = true,
+  spread = 1,
+  speed = 1,
 }: {
   palette: AmbientPalette;
   opacity?: number;
   fixed?: boolean;
+  spread?: number;
+  speed?: number;
 }) {
   const signature = palette.join('|');
   const shownSignature = useRef(signature);
@@ -82,8 +97,8 @@ export function AmbientLayer({
       data-ambient="on"
       className={`pointer-events-none ${fixed ? 'fixed' : 'absolute'} inset-0 -z-10 overflow-hidden`}
     >
-      {leaving && <AmbientField palette={leaving} strength={leavingFaded ? 0 : opacity} />}
-      <AmbientField palette={shown} strength={opacity} />
+      {leaving && <AmbientField palette={leaving} strength={leavingFaded ? 0 : opacity} spread={spread} speed={speed} />}
+      <AmbientField palette={shown} strength={opacity} spread={spread} speed={speed} />
     </div>
   );
 }

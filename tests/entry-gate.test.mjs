@@ -4,10 +4,15 @@ import test from 'node:test';
 import ts from 'typescript';
 
 const source = await readFile(new URL('../src/lib/entryGate.ts', import.meta.url), 'utf8');
-const script = ts.transpileModule(source.replace(
-  "import { isSupabaseConfigured, supabase } from './supabase';",
-  'const { isSupabaseConfigured, supabase } = globalThis.__gateTest;',
-), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+// The gate is exercised in isolation: the Supabase client and the startup
+// marker are both replaced so the module can load from a data URL.
+const script = ts.transpileModule(source
+  .replace(
+    "import { isSupabaseConfigured, supabase } from './supabase';",
+    'const { isSupabaseConfigured, supabase } = globalThis.__gateTest;',
+  )
+  .replace("import { markStartupPending } from './startup';", 'const markStartupPending = () => {};'),
+  { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 
 test('the gate distinguishes an unconfigured backend from an invalid password', async () => {
   let reply = { valid: false, reason: 'gate_not_configured' };

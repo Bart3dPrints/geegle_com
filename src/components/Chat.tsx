@@ -69,6 +69,52 @@ import { ChatAmbient, readThemeAmbient, useConversationAmbient } from '../theme/
 import { loadSocial, type SocialFriend } from '../lib/friends';
 import { ChatBackgroundEditor } from './chat/ChatBackgroundEditor';
 import { ForwardDialog } from './chat/ForwardDialog';
+import { GameArt } from './GameArt';
+import { parseSharedCollectionMessage, parseSharedGame } from '../lib/gameShare';
+
+/**
+ * A shared game or collection renders as a real card with its artwork and name.
+ * Clicking it opens the exact game (the shell listens for these events) so the
+ * message never depends on a brittle URL.
+ */
+function SharedMessage({ body }: { body: string }) {
+  const game = parseSharedGame(body);
+  if (game) {
+    return (
+      <button
+        type="button"
+        data-shared-game={game.gameId}
+        className="mt-1 flex w-full items-center gap-2 rounded border border-[var(--geegle-border)] bg-[var(--geegle-card)] p-1.5 text-left text-[var(--geegle-text)]"
+        onClick={() => window.dispatchEvent(new CustomEvent('geegle:open-game', { detail: game.gameId }))}
+      >
+        <span className="flex h-10 w-16 shrink-0 items-center justify-center overflow-hidden rounded bg-neutral-200">
+          <GameArt game={{ id: game.gameId, title: game.title, path: '', categories: [], kind: 'game' }} className="h-full w-full" />
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate text-sm font-medium">{game.title}</span>
+          <span className="block text-[11px] text-[var(--geegle-muted)]">Play game</span>
+        </span>
+      </button>
+    );
+  }
+  const collection = parseSharedCollectionMessage(body);
+  if (collection) {
+    return (
+      <button
+        type="button"
+        data-shared-collection={collection.collectionId}
+        className="mt-1 flex w-full items-center gap-2 rounded border border-[var(--geegle-border)] bg-[var(--geegle-card)] p-2 text-left text-[var(--geegle-text)]"
+        onClick={() => window.dispatchEvent(new CustomEvent('geegle:open-collection', { detail: collection.collectionId }))}
+      >
+        <span className="min-w-0">
+          <span className="block truncate text-sm font-medium">{collection.name}</span>
+          <span className="block text-[11px] text-[var(--geegle-muted)]">Shared collection</span>
+        </span>
+      </button>
+    );
+  }
+  return <span className="whitespace-pre-wrap">{body}</span>;
+}
 
 const iconButton =
   'rounded-md p-1.5 text-[var(--geegle-muted)] hover:bg-neutral-100 hover:text-neutral-800 disabled:opacity-40';
@@ -278,7 +324,7 @@ function MessageRow({
             {message.forwarded && !message.body ? (
               <span className="italic">Original message is no longer available</span>
             ) : (
-              <span className="whitespace-pre-wrap">{message.body}</span>
+              <SharedMessage body={message.body ?? ''} />
             )}
           </div>
         )}
@@ -942,6 +988,7 @@ export function Chat({
         <div className="card flex h-[min(72vh,620px)] min-h-[340px] overflow-hidden p-0">
           {/* Conversation list */}
           <div
+            data-tutorial="chat-sidebar"
             className={`w-full shrink-0 flex-col border-r border-neutral-200 bg-[var(--geegle-chat)] transition-colors dark:border-[var(--geegle-border)] md:flex md:w-64 ${
               selectedId ? 'hidden md:flex' : 'flex'
             }`}
@@ -1226,6 +1273,7 @@ export function Chat({
                 </div>
 
                 <form
+                  data-tutorial="chat-composer"
                   className="flex items-end gap-1.5 border-t border-neutral-200 p-2 dark:border-[var(--geegle-border)]"
                   onSubmit={(event) => {
                     event.preventDefault();
