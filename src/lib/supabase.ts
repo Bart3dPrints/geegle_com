@@ -46,6 +46,7 @@ export const T = {
   favorites: 'geegle_favorites',
   recent: 'geegle_recently_played',
   saves: 'geegle_game_saves',
+  saveSnapshots: 'geegle_game_save_snapshots',
   entryAttempts: 'geegle_entry_attempts',
 } as const;
 

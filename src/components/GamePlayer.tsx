@@ -1,6 +1,7 @@
 // Game player with ACTIVE cloud saves: awaits the real restore-before-launch
 // promise (no timers), syncs every 15s, saves on exit, exposes manual save and
-// restore, and offers an external open fallback when a site refuses framing.
+// restore, per-game reset with a 30-day recovery copy, and a retry for a game
+// that did not open.
 
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -15,14 +16,20 @@ import {
   FileDown,
   FileUp,
   AlertTriangle,
+  RotateCcw,
+  Undo2,
+  RefreshCw,
 } from 'lucide-react';
 import type { GameEntry } from '../types';
 import { attemptsAutomaticSave, saveSupportFor } from '../lib/saveManifest';
+import { tutorialStep } from '../lib/tutorialSteps';
 import {
   startCloudSync,
   type CloudSaveHandle,
   type SyncStatus,
 } from '../lib/cloudSaves';
+
+const anchor = (id: string) => ({ 'data-tutorial': id });
 
 export function GamePlayer({
   entry,
@@ -45,6 +52,7 @@ export function GamePlayer({
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [missingSource, setMissingSource] = useState(false);
   const [frameBlocked, setFrameBlocked] = useState(false);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
   const [manualMsg, setManualMsg] = useState<string | null>(null);
@@ -63,6 +71,20 @@ export function GamePlayer({
   const [iframePath, setIframePath] = useState<string | null>(null);
   const [supported, setSupported] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [reloadNonce, setReloadNonce] = useState(0);
+  const [recoverySnapshotId, setRecoverySnapshotId] = useState<string | null>(null);
+
+  /** A 404 means the catalog entry's file is genuinely absent. A network
+   *  error is not proof of absence, so the game is still given a chance. */
+  const sourceExists = async (): Promise<boolean> => {
+    if (!entry || !launchPath.startsWith('/games/')) return true;
+    try {
+      const response = await fetch(launchPath, { method: 'HEAD', cache: 'no-store' });
+      return response.status !== 404;
+    } catch {
+      return true;
+    }
+  };
 
   useEffect(() => {
     if (!gameId) return;
@@ -75,6 +97,10 @@ export function GamePlayer({
     setManualMsg(null);
     setSyncStatus('idle');
     setFrameBlocked(false);
+    setLoaded(false);
+    setLoadFailed(false);
+    setMissingSource(false);
+    setRecoverySnapshotId(null);
 
     const open = async () => {
       if (cancelled) return;
@@ -98,7 +124,11 @@ export function GamePlayer({
         setManualMsg('This account’s game storage could not be isolated. Close other tabs of this game and reload.');
         return;
       }
-      setRestoreReady(true);
+      if (!await sourceExists()) {
+        if (!cancelled) setMissingSource(true);
+        return;
+      }
+      if (!cancelled) setRestoreReady(true);
     };
 
     if (userId && navigator.locks && entry && attemptsAutomaticSave(saveSupportFor(entry))) {
@@ -142,7 +172,29 @@ export function GamePlayer({
       setFrameBlocked(true);
     }, 8000);
     return () => clearTimeout(timer);
-  }, [isExternal, loaded, loadFailed]);
+  }, [isExternal, loaded, loadFailed, reloadNonce]);
+
+  const reloadFrame = () => {
+    setLoaded(false);
+    setLoadFailed(false);
+    setFrameBlocked(false);
+    setMissingSource(false);
+    setReloadNonce((nonce) => nonce + 1);
+  };
+
+  const retry = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (!await sourceExists()) {
+        setMissingSource(true);
+        return;
+      }
+      reloadFrame();
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const manualSave = async () => {
     setManualMsg(null);
@@ -172,9 +224,61 @@ export function GamePlayer({
       setManualMsg(result.restored ? 'Cloud save restored.' : result.error ?? 'No cloud save found for this game yet.');
       setLoaded(false);
       setLoadFailed(false);
+      setReloadNonce((nonce) => nonce + 1);
     } finally {
       setBusy(false);
       setRestoreReady(true);
+    }
+  };
+
+  /**
+   * Reset only this game for the signed-in account. The cloud row becomes a
+   * reset marker with a new epoch, so another device cannot upload the old
+   * progress over it. A recovery copy is offered when the game is capturable.
+   */
+  const manualReset = async () => {
+    const handle = saveHandleRef.current;
+    if (busy || !handle || !supported) return;
+    const note = 'A recovery copy is kept for 30 days and can be restored from this player.';
+    if (!window.confirm(`Reset ${title} for this account? This clears progress for this game only. ${note}`)) return;
+    flushSync(() => {
+      setBusy(true);
+      setManualMsg(null);
+      setRestoreReady(false);
+    });
+    try {
+      const result = await handle.reset();
+      if (!result.ok) {
+        setManualMsg(result.error ?? 'Reset failed.');
+        return;
+      }
+      setRecoverySnapshotId(result.snapshotId ?? null);
+      setManualMsg(result.recoverable
+        ? 'Game progress reset. Previous progress can be restored for 30 days.'
+        : 'Game progress reset. This game starts from scratch.');
+      reloadFrame();
+    } finally {
+      setBusy(false);
+      setRestoreReady(true);
+    }
+  };
+
+  const restorePrevious = async () => {
+    const handle = saveHandleRef.current;
+    if (busy || !handle || !recoverySnapshotId) return;
+    if (!window.confirm('Restore the progress from just before this reset? The current progress for this game is replaced.')) return;
+    setBusy(true);
+    try {
+      const result = await handle.restoreSnapshot(recoverySnapshotId);
+      if (result.ok) {
+        setRecoverySnapshotId(null);
+        setManualMsg('Previous progress restored.');
+        reloadFrame();
+      } else {
+        setManualMsg(result.error ?? 'Could not restore that recovery copy.');
+      }
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -205,6 +309,7 @@ export function GamePlayer({
       if (result.ok) {
         setLoaded(false);
         setLoadFailed(false);
+        setReloadNonce((nonce) => nonce + 1);
       }
     } finally {
       setBusy(false);
@@ -252,6 +357,7 @@ export function GamePlayer({
       disabled={busy}
       aria-label="Back to library"
       title="Back to library"
+      {...anchor('launch-game')}
     >
       <ArrowLeft size={16} />
     </button>
@@ -274,7 +380,8 @@ export function GamePlayer({
         className={clusterButton}
         onClick={() => void manualSave()}
         aria-label="Save progress to cloud"
-        title="Save to Cloud"
+        title={tutorialStep('cloud-save')?.title ?? 'Save to Cloud'}
+        {...anchor('cloud-save')}
       >
         <UploadCloud size={16} />
       </button>
@@ -284,6 +391,7 @@ export function GamePlayer({
         disabled={busy}
         aria-label="Restore progress from cloud"
         title="Restore from Cloud"
+        {...anchor('save-sync')}
       >
         <DownloadCloud size={16} />
       </button>
@@ -316,6 +424,30 @@ export function GamePlayer({
           void manualImport(file);
         }}
       />
+      {userId && (
+        <button
+          className={clusterButton}
+          onClick={() => void manualReset()}
+          disabled={busy}
+          aria-label="Reset this game's progress"
+          title="Reset Game"
+          {...anchor('reset-game')}
+        >
+          <RotateCcw size={16} />
+        </button>
+      )}
+      {recoverySnapshotId && (
+        <button
+          className={clusterButton}
+          onClick={() => void restorePrevious()}
+          disabled={busy}
+          aria-label="Restore progress from before the reset"
+          title="Restore Previous Progress"
+          {...anchor('restore-save')}
+        >
+          <Undo2 size={16} />
+        </button>
+      )}
       {syncStatus === 'conflict' && (
         <button className={clusterButton} disabled={busy} onClick={() => void keepLocal()} title="Keep this device's progress">
           Keep This Device
@@ -323,6 +455,8 @@ export function GamePlayer({
       )}
     </>
   ) : null;
+
+  const loadingText = restoreReady ? `Loading ${title}…` : 'Preparing your save…';
 
   return (
     <motion.div
@@ -332,10 +466,10 @@ export function GamePlayer({
       transition={{ duration: 0.15, ease: 'easeOut' }}
     >
       <div className="absolute inset-0">
-        {restoreReady && !loaded && !loadFailed && !frameBlocked && (
+        {!loaded && !loadFailed && !missingSource && !frameBlocked && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-neutral-950 text-neutral-400">
             <Loader2 className="animate-spin" size={28} />
-            <span className="text-sm">Loading {title}…</span>
+            <span className="text-sm">{loadingText}</span>
           </div>
         )}
         {frameBlocked && !loaded && (
@@ -344,25 +478,52 @@ export function GamePlayer({
             <p className="max-w-md text-sm text-neutral-300">
               {title} is not available inside Geegle right now.
             </p>
-            <button className="btn-secondary" onClick={() => void exit()} disabled={busy}>
-              Back to library
-            </button>
+            <div className="flex gap-2">
+              <button className="btn-secondary inline-flex items-center gap-1.5" onClick={() => void retry()} disabled={busy} {...anchor('recover-error')}>
+                <RefreshCw size={14} /> Retry
+              </button>
+              <button className="btn-secondary" onClick={() => void exit()} disabled={busy}>
+                Back to library
+              </button>
+            </div>
           </div>
         )}
-        {loadFailed && (
+        {missingSource && (
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-neutral-950 p-6 text-center">
+            <AlertTriangle size={28} className="text-neutral-300" />
+            <p className="text-sm text-neutral-300">
+              {title} is missing from this library. Its game file could not be found.
+            </p>
+            <div className="flex gap-2">
+              <button className="btn-secondary inline-flex items-center gap-1.5" onClick={() => void retry()} disabled={busy} {...anchor('recover-error')}>
+                <RefreshCw size={14} /> Retry
+              </button>
+              <button className="btn-secondary" onClick={() => void exit()} disabled={busy}>
+                Back to library
+              </button>
+            </div>
+          </div>
+        )}
+        {loadFailed && !missingSource && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-neutral-950 p-6 text-center">
             <AlertTriangle size={28} className="text-neutral-300" />
             <p className="text-sm text-neutral-300">
               {title} failed to load.
             </p>
-            <button className="btn-secondary" onClick={() => void exit()} disabled={busy}>
-              Back to library
-            </button>
+            <div className="flex gap-2">
+              <button className="btn-secondary inline-flex items-center gap-1.5" onClick={() => void retry()} disabled={busy} {...anchor('recover-error')}>
+                <RefreshCw size={14} /> Retry
+              </button>
+              <button className="btn-secondary" onClick={() => void exit()} disabled={busy}>
+                Back to library
+              </button>
+            </div>
           </div>
         )}
-        {restoreReady && (gameId ? iframePath : url) && !frameBlocked && (
+        {restoreReady && (gameId ? iframePath : url) && !missingSource && !frameBlocked && (
           <iframe
             ref={frameRef}
+            key={`${iframePath ?? url}:${reloadNonce}`}
             src={(gameId ? iframePath : url) ?? undefined}
             referrerPolicy="no-referrer"
             title={title ?? 'Game'}

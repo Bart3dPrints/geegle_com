@@ -1,0 +1,91 @@
+// The compatibility manifest must describe every catalog entry honestly.
+// A game is not "playable" merely because its wrapper file exists, and no game
+// may be marked verified without recorded evidence.
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { build } from 'esbuild';
+import { readCatalogRows } from '../scripts/catalog-data.mjs';
+
+const { outputFiles: [{ text }] } = await build({
+  stdin: {
+    resolveDir: process.cwd(),
+    contents: "export * from './src/lib/gameCompatibility.ts';",
+  },
+  bundle: true,
+  write: false,
+  platform: 'node',
+  format: 'esm',
+  plugins: [{
+    name: 'no-backend',
+    setup(builder) {
+      builder.onResolve({ filter: /^\.\/supabase$/ }, () => ({ path: 'supabase', namespace: 'stub' }));
+      builder.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({
+        contents: "export const T = {}; export const supabase = null; export const isSupabaseConfigured = false;",
+      }));
+    },
+  }],
+});
+const { compatibilityFor, buildCompatibilityManifest, summarize } = await import(
+  `data:text/javascript;base64,${Buffer.from(text).toString('base64')}`
+);
+
+const entry = (id, path = `/games/${id}.html`, kind = 'game') => ({ id, title: id, path, kind, categories: [] });
+const rows = readCatalogRows();
+
+test('every catalog entry has one record with a stable canonical id', () => {
+  const manifest = buildCompatibilityManifest(rows.map((row) => entry(row.id, row.path)));
+  assert.equal(manifest.games.length, rows.length);
+  assert.equal(new Set(manifest.games.map((game) => game.id)).size, rows.length);
+  for (const game of manifest.games) {
+    assert.equal(typeof game.id, 'string');
+    assert.ok(game.id.length > 0);
+    assert.ok(['html5', 'unity-webgl', 'ruffle-flash', 'emscripten', 'external-frame', 'external-service', 'missing-file', 'unknown'].includes(game.runtime));
+    assert.ok(['available', 'external', 'missing-file'].includes(game.launch));
+    assert.ok(['unverified', 'playable', 'broken', 'blocked', 'external-service'].includes(game.gameplay));
+    assert.ok(['verified', 'engine-compatible', 'injectable', 'manual', 'unsupported', 'external-service'].includes(game.cloudSave));
+    assert.ok(['supported', 'unsupported'].includes(game.reset));
+    assert.equal(typeof game.testEnvironment, 'string');
+    assert.ok(Array.isArray(game.knownErrors));
+    assert.ok(Array.isArray(game.evidence));
+  }
+});
+
+test('a missing wrapper file is reported as missing, not playable', () => {
+  const record = compatibilityFor(entry('clnotarealgame'), { exists: false });
+  assert.equal(record.launch, 'missing-file');
+  assert.equal(record.gameplay, 'unverified');
+  assert.equal(record.cloudSave, 'unsupported');
+  assert.equal(record.reset, 'unsupported');
+});
+
+test('playable and broken gameplay claims require recorded evidence', () => {
+  for (const id of ['cl2048', 'clspacebarclicker']) {
+    const record = compatibilityFor(entry(id), { exists: true });
+    if (record.gameplay === 'playable' || record.gameplay === 'broken') {
+      assert.ok(record.evidence.length > 0, `${id} needs evidence for ${record.gameplay}`);
+    }
+  }
+});
+
+test('runtime is classified from the detected storage mechanism', () => {
+  assert.equal(compatibilityFor(entry('x'), { engine: 'unity' }).runtime, 'unity-webgl');
+  assert.equal(compatibilityFor(entry('y'), { engine: 'ruffle' }).runtime, 'ruffle-flash');
+  assert.equal(compatibilityFor(entry('z'), { engine: 'emscripten' }).runtime, 'emscripten');
+  assert.equal(compatibilityFor(entry('h', '/games/h.html'), { engine: 'localstorage' }).runtime, 'html5');
+});
+
+test('external services never claim cloud saves or reset support', () => {
+  assert.equal(compatibilityFor(entry('p', 'https://example.com/game', 'proxy')).reset, 'unsupported');
+  assert.equal(compatibilityFor(entry('s', '/games/s.html', 'stream')).cloudSave, 'external-service');
+  assert.equal(compatibilityFor(entry('f', 'https://example.com/frame')).runtime, 'external-frame');
+});
+
+test('the committed manifest covers the whole catalog and matches generation', async () => {
+  const committed = JSON.parse(await readFile(new URL('../docs/game-compatibility.json', import.meta.url), 'utf8'));
+  assert.equal(committed.games.length, rows.length);
+  const generated = buildCompatibilityManifest(rows.map((row) => entry(row.id, row.path)));
+  assert.deepEqual(committed.games.map((game) => game.id), generated.games.map((game) => game.id));
+  // The committed summary must describe the committed records themselves.
+  assert.deepEqual(committed.summary, summarize(committed.games));
+});
