@@ -10,8 +10,9 @@ VERIFIED (environment stated), BLOCKED.
 ## Headline numbers
 
 - Catalog entries represented in the manifest: **2,708**.
-- Games loaded through the real player in this continuation: **13** (all 13
-  opened a frame; 6 showed active rendering; 2 wrote their own storage).
+- Distinct games loaded through the real player in this continuation: **12**
+  (13 launches, Quantum Clicker ran twice; all opened a frame; 6 showed a live
+  or progressing game; 2 wrote their own storage).
 - Games with verified real gameplay in this continuation: **1**
   (`clquantumclicker`, 25 clicks reached `c=25`).
 - Games with real game-generated cloud saves verified end to end: **1**
@@ -112,7 +113,7 @@ foreign absolute keys are neither readable nor writable, and older
 double-prefixed data remains readable. Three regression tests cover this; the
 platform suite still passes 30/30 after the change.
 
-## Gameplay batch — 13 games
+## Gameplay batch — 12 distinct games (13 launches)
 
 Evidence: `docs/evidence/run5/gameplay-probe.json` (latest batch; earlier batch
 measured separately). Method: launch in the real player, real pointer/keyboard
@@ -133,7 +134,6 @@ game's account-scoped storage. The probe writes no game key.
 | `clbrainrot` | yes | yes | yes — session flag + Unity `/idbfs` |
 | `cldyingdreams` | yes | no | no |
 | `clunonomercy` | yes (23.3 s) | no | no |
-| `clblockblast`/`cl3dash`/`cl10bullets`/`cl13bones` (earlier batch) | yes | n/a | no |
 
 `clbrainrot` wrote an IndexedDB `/idbfs` database and a first-session flag; the
 flag was present in a second session. That proves engine storage capture, not
