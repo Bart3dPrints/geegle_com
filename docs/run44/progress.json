@@ -91,6 +91,12 @@
       "batch": "o",
       "researchedOn": "2026-11-29",
       "games": 12
+    },
+    {
+      "file": "batch-p.json",
+      "batch": "p",
+      "researchedOn": "2026-11-29",
+      "games": 12
     }
   ],
   "researched": {
@@ -125,6 +131,19 @@
         }
       ],
       "status": "partial"
+    },
+    "cl1v1tennis": {
+      "batch": "p",
+      "id": "cl1v1tennis",
+      "notes": "No game titled exactly 1v1 Tennis with official documentation was found; the nearest candidate cannot be confirmed as this build, so nothing is claimed.",
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Tennis 1vs1 - GamePix",
+          "url": "https://www.gamepix.com/play/tennis-1vs1"
+        }
+      ],
+      "status": "unknown"
     },
     "cl2048": {
       "batch": "a",
@@ -393,6 +412,57 @@
           "kind": "publisher",
           "title": "Age of War 2 - Armor Games",
           "url": "https://armorgames.com/play/5933/age-of-war-2"
+        }
+      ],
+      "status": "partial"
+    },
+    "clamongus": {
+      "aliases": [
+        "Among Us!"
+      ],
+      "batch": "p",
+      "competitive": true,
+      "coop": null,
+      "id": "clamongus",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "controller"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Online matches run for 4-15 players and a Freeplay (practice) mode exists; LAN/local-wifi play is not claimed here.",
+      "onlineMultiplayer": true,
+      "playersMax": 15,
+      "playersMin": 4,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Among Us - Innersloth",
+          "url": "https://www.innersloth.com/games/among-us"
+        },
+        {
+          "kind": "publisher",
+          "title": "Among Us on Steam",
+          "url": "https://store.steampowered.com/app/945360/Among_Us"
+        }
+      ],
+      "status": "verified"
+    },
+    "clbackrooms2d": {
+      "batch": "p",
+      "id": "clbackrooms2d",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Several unrelated games share the title and the developer's listings state no mode or player count, so capabilities stay unknown.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Backrooms 2D by JujuProdGames",
+          "url": "https://jujuprodgames.itch.io/backrooms-2d"
         }
       ],
       "status": "partial"
@@ -1029,6 +1099,39 @@
       ],
       "status": "verified"
     },
+    "cldoorscastle": {
+      "aliases": [
+        "Doors Castle Online"
+      ],
+      "batch": "p",
+      "competitive": null,
+      "coop": null,
+      "id": "cldoorscastle",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Solo offline and an online mode are described by the hosting portals, which also disagree on the developer; no player limit is published.",
+      "onlineMultiplayer": true,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Doors Castle - CrazyGames",
+          "url": "https://www.crazygames.com/game/doors-castle"
+        },
+        {
+          "kind": "publisher",
+          "title": "Doors Castle - Yandex Games",
+          "url": "https://yandex.com/games/app/doors-castle-431552"
+        }
+      ],
+      "status": "partial"
+    },
     "clducklife": {
       "batch": "b",
       "competitive": false,
@@ -1148,6 +1251,31 @@
           "kind": "publisher",
           "title": "Duck Life: Space - CrazyGames",
           "url": "https://www.crazygames.com/game/duck-life-space"
+        }
+      ],
+      "status": "partial"
+    },
+    "clescaperoad": {
+      "batch": "p",
+      "competitive": null,
+      "coop": null,
+      "id": "clescaperoad",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "A solo driving game with leaderboards; the absence of multiplayer is documented by a third-party reference, not a developer press kit.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Escape Road - official site",
+          "url": "https://escaperoad.app/"
         }
       ],
       "status": "partial"
@@ -1387,6 +1515,57 @@
         }
       ],
       "status": "verified"
+    },
+    "clfridaynightfunkin": {
+      "aliases": [
+        "FNF"
+      ],
+      "batch": "p",
+      "competitive": null,
+      "coop": null,
+      "id": "clfridaynightfunkin",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Rhythm game played solo with keys; multiplayer has only been announced as a future feature of the full game.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Friday Night Funkin' - The Funkin' Crew",
+          "url": "https://funkin.me/"
+        },
+        {
+          "kind": "publisher",
+          "title": "Friday Night Funkin' - Newgrounds",
+          "url": "https://www.newgrounds.com/portal/view/770371"
+        }
+      ],
+      "status": "partial"
+    },
+    "clgeometrydashscratch": {
+      "batch": "p",
+      "id": "clgeometrydashscratch",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "controller"
+      ],
+      "notes": "Several unrelated fan Scratch ports share this name, so the specific build behind this catalog id and its player count are unverified; only the packaged build's documented inputs are recorded.",
+      "sources": [
+        {
+          "kind": "local-artifact",
+          "title": "Geometry Dash Scratch by RT_Man",
+          "url": "https://rt-man.itch.io/geometrydashscratch"
+        }
+      ],
+      "status": "partial"
     },
     "clgeometrydashwave": {
       "aliases": [],
@@ -2378,6 +2557,38 @@
       ],
       "status": "verified"
     },
+    "clpolytrackworksnow": {
+      "aliases": [
+        "PolyTrack"
+      ],
+      "batch": "p",
+      "competitive": null,
+      "coop": null,
+      "id": "clpolytrackworksnow",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Online play is officially labelled experimental (version 0.6.0) and no maximum lobby size is published.",
+      "onlineMultiplayer": true,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "PolyTrack - Kodub",
+          "url": "https://www.kodub.com/"
+        },
+        {
+          "kind": "publisher",
+          "title": "PolyTrack on itch.io",
+          "url": "https://kodub.itch.io/polytrack"
+        }
+      ],
+      "status": "verified"
+    },
     "clraftwars": {
       "aliases": [],
       "batch": "b",
@@ -2722,6 +2933,59 @@
       ],
       "status": "verified"
     },
+    "clrooftopsnipers": {
+      "batch": "p",
+      "competitive": true,
+      "coop": null,
+      "id": "clrooftopsnipers",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Documented modes are two-player local versus and play against the computer; the developer says nothing about online play.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Rooftop Snipers press kit - New Eich Games",
+          "url": "https://www.neweichgames.com/games/rs"
+        }
+      ],
+      "status": "verified"
+    },
+    "clrooftopsnipers2": {
+      "batch": "p",
+      "competitive": true,
+      "coop": null,
+      "id": "clrooftopsnipers2",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Solo versus the computer and two-player play on one keyboard; no online mode is documented.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Rooftop Snipers 2 press kit - New Eich Games",
+          "url": "https://www.neweichgames.com/games/rs2"
+        },
+        {
+          "kind": "publisher",
+          "title": "Rooftop Snipers 2 - Poki",
+          "url": "https://poki.com/en/g/rooftop-snipers-2"
+        }
+      ],
+      "status": "verified"
+    },
     "clslitherio": {
       "aliases": [
         "slither io",
@@ -2854,6 +3118,39 @@
       ],
       "status": "verified"
     },
+    "clsmashkarts": {
+      "aliases": [
+        "SmashKarts.io",
+        "Smash Karts.io"
+      ],
+      "batch": "p",
+      "competitive": true,
+      "coop": null,
+      "id": "clsmashkarts",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Free-for-all online matches for up to eight players plus private friend games; a single-player mode and minimum lobby size are undocumented.",
+      "onlineMultiplayer": true,
+      "playersMax": 8,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Smash Karts - Tall Team",
+          "url": "https://tall.team/smash-karts"
+        },
+        {
+          "kind": "official",
+          "title": "Smash Karts official web game",
+          "url": "https://smashkarts.io/"
+        }
+      ],
+      "status": "verified"
+    },
     "clsonicthehedgehog2": {
       "aliases": [
         "Sonic 2"
@@ -2874,6 +3171,33 @@
           "kind": "official",
           "title": "Sonic the Hedgehog 2 instruction manual",
           "url": "https://manuals.sega.com/genesismini/pdf/SONIC_THE_HEDGEHOG2.pdf"
+        }
+      ],
+      "status": "partial"
+    },
+    "clsprunki": {
+      "aliases": [
+        "Incredibox - Sprunki",
+        "Sprunki Incredibox"
+      ],
+      "batch": "p",
+      "competitive": null,
+      "coop": null,
+      "id": "clsprunki",
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "A fan mod of Incredibox originally published on Scratch; solo drag-and-drop mixing is documented, multiplayer is not.",
+      "onlineMultiplayer": null,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Sprunki - fan-made browser music game",
+          "url": "https://sprunki.com/"
         }
       ],
       "status": "partial"
@@ -4142,8 +4466,8 @@
     {
       "id": "cl1v1tennis",
       "title": "1v1 Tennis",
-      "status": "derived",
-      "batch": null,
+      "status": "unknown",
+      "batch": "p",
       "aliases": 0,
       "verifiedFields": [],
       "platform": "flash",
@@ -4155,8 +4479,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "No game titled exactly 1v1 Tennis with official documentation was found; the nearest candidate cannot be confirmed as this build, so nothing is claimed."
     },
     {
       "id": "cl2048",
@@ -5845,22 +6169,25 @@
     {
       "id": "clamongus",
       "title": "Among Us",
-      "status": "unknown",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "verified",
+      "batch": "p",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
       "platform": "unknown",
       "unknownFields": [
         "platform",
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Online matches run for 4-15 players and a Freeplay (practice) mode exists; LAN/local-wifi play is not claimed here."
     },
     {
       "id": "clamorphous",
@@ -6951,21 +7278,22 @@
     {
       "id": "clbackrooms2d",
       "title": "Backrooms 2D",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "p",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Several unrelated games share the title and the developer's listings state no mode or player count, so capabilities stay unknown."
     },
     {
       "id": "clbackyardbaseball",
@@ -15278,21 +15606,23 @@
     {
       "id": "cldoorscastle",
       "title": "Doors Castle",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "p",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [
+        "localMultiplayer"
+      ],
+      "sources": 2,
+      "outstanding": "Solo offline and an online mode are described by the hosting portals, which also disagree on the developer; no player limit is published."
     },
     {
       "id": "cldoswasmx",
@@ -17212,21 +17542,21 @@
     {
       "id": "clescaperoad",
       "title": "Escape Road",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "p",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "A solo driving game with leaderboards; the absence of multiplayer is documented by a third-party reference, not a developer press kit."
     },
     {
       "id": "clescaperoad3",
@@ -21342,21 +21672,23 @@
     {
       "id": "clfridaynightfunkin",
       "title": "Friday Night Funkin'",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "p",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Rhythm game played solo with keys; multiplayer has only been announced as a future feature of the full game."
     },
     {
       "id": "clfroggerarcade",
@@ -21857,21 +22189,22 @@
     {
       "id": "clgeometrydashscratch",
       "title": "Geometry Dash Scratch",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "p",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Several unrelated fan Scratch ports share this name, so the specific build behind this catalog id and its player count are unverified; only the packaged build's documented inputs are recorded."
     },
     {
       "id": "clgeometrydashwave",
@@ -38452,21 +38785,23 @@
     {
       "id": "clpolytrackworksnow",
       "title": "Polytrack (working)",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "verified",
+      "batch": "p",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "multiplayer",
+        "onlineMultiplayer",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Online play is officially labelled experimental (version 0.6.0) and no maximum lobby size is published."
     },
     {
       "id": "clpomgetsinternet",
@@ -41269,40 +41604,44 @@
     {
       "id": "clrooftopsnipers",
       "title": "Rooftop Snipers",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "p",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
+      "platform": "unity",
+      "unknownFields": [
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Documented modes are two-player local versus and play against the computer; the developer says nothing about online play."
     },
     {
       "id": "clrooftopsnipers2",
       "title": "Rooftop Snipers 2",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "p",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
+      "platform": "unity",
+      "unknownFields": [
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Solo versus the computer and two-player play on one keyboard; no online mode is documented."
     },
     {
       "id": "clroomclicker",
@@ -43719,21 +44058,24 @@
     {
       "id": "clsmashkarts",
       "title": "Smash Karts",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "verified",
+      "batch": "p",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Free-for-all online matches for up to eight players plus private friend games; a single-player mode and minimum lobby size are undocumented."
     },
     {
       "id": "clsmashkartsworking",
@@ -46197,21 +46539,23 @@
     {
       "id": "clsprunki",
       "title": "Sprunki",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "p",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "A fan mod of Incredibox originally published on Scratch; solo drag-and-drop mixing is documented, multiplayer is not."
     },
     {
       "id": "clsprunkiclicker",

@@ -804,6 +804,7 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "cl1v1tennis": {},
   "cl2048": {
     "playersMin": 1,
     "playersMax": 1,
@@ -933,6 +934,30 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": false,
     "inputs": [
       "mouse"
+    ]
+  },
+  "clamongus": {
+    "aliases": [
+      "Among Us!"
+    ],
+    "playersMin": 4,
+    "playersMax": 15,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": null,
+    "onlineMultiplayer": true,
+    "coop": null,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch",
+      "controller"
+    ]
+  },
+  "clbackrooms2d": {
+    "inputs": [
+      "keyboard"
     ]
   },
   "clbaldisbasics": {
@@ -1241,6 +1266,23 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": true,
     "competitive": true
   },
+  "cldoorscastle": {
+    "aliases": [
+      "Doors Castle Online"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": null,
+    "onlineMultiplayer": true,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
   "clducklife": {
     "playersMin": 1,
     "playersMax": 1,
@@ -1297,6 +1339,20 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard",
       "mouse"
+    ]
+  },
+  "clescaperoad": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "touch"
     ]
   },
   "clfancypantsadventure": {
@@ -1431,6 +1487,30 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": false,
     "coop": false,
     "competitive": false
+  },
+  "clfridaynightfunkin": {
+    "aliases": [
+      "FNF"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clgeometrydashscratch": {
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch",
+      "controller"
+    ]
   },
   "clgeometrydashwave": {},
   "clgranny": {
@@ -1882,6 +1962,22 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clpolytrackworksnow": {
+    "aliases": [
+      "PolyTrack"
+    ],
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": null,
+    "onlineMultiplayer": true,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
   "clraftwars": {
     "playersMin": 1,
     "playersMax": 1,
@@ -2040,6 +2136,32 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clrooftopsnipers": {
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clrooftopsnipers2": {
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
   "clslitherio": {
     "aliases": [
       "slither io",
@@ -2101,6 +2223,23 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clsmashkarts": {
+    "aliases": [
+      "SmashKarts.io",
+      "Smash Karts.io"
+    ],
+    "playersMax": 8,
+    "multiplayer": true,
+    "localMultiplayer": null,
+    "onlineMultiplayer": true,
+    "coop": null,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
   "clsonicthehedgehog2": {
     "aliases": [
       "Sonic 2"
@@ -2113,6 +2252,22 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": null,
     "coop": true,
     "competitive": true
+  },
+  "clsprunki": {
+    "aliases": [
+      "Incredibox - Sprunki",
+      "Sprunki Incredibox"
+    ],
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
   },
   "clssf2arcade": {
     "aliases": [

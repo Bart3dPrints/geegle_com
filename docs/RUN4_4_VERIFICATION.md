@@ -70,16 +70,16 @@ the artifact inventory.
 
 | Measure | Value |
 | --- | --- |
-| Games researched in this run | 145 |
-| — status `verified` (artifact or documented facts) | 61 |
-| — status `partial` (some fields still unknown) | 75 |
-| — status `unknown` (sources found, but nothing safe to claim) | 9 |
-| Games with verified alternative names | 85 |
-| Games with a player-count range | 277 (185 declared by the shipped wrapper config, 92 researched) |
-| Games with attributable input methods | 1,252 (Flash/Ruffle and EmulatorJS builds plus research) |
-| Games with verified single/multiplayer capability | 123 |
+| Games researched in this run | 157 |
+| — status `verified` (artifact or documented facts) | 66 |
+| — status `partial` (some fields still unknown) | 81 |
+| — status `unknown` (sources found, but nothing safe to claim) | 10 |
+| Games with verified alternative names | 91 |
+| Games with a player-count range | 284 (185 declared by the shipped wrapper config, 99 researched) |
+| Games with attributable input methods | 1,263 (Flash/Ruffle and EmulatorJS builds plus research) |
+| Games with verified single/multiplayer capability | 132 |
 | Catalog entries with platform verified | 2,617 |
-| Catalog entries not yet researched for gameplay metadata | 2,563 |
+| Catalog entries not yet researched for gameplay metadata | 2,551 |
 
 Alternative names are additive only; existing curated aliases in
 `src/data/catalog.ts` are untouched. Examples now searchable: `BTD5`,
@@ -92,7 +92,7 @@ each validated by the shared schema before it can be merged. When a later batch
 re-described an already-researched id, the fields were merged into the original
 sourced record instead of creating a duplicate or silently overwriting it.
 
-### Unresolved entries (9) and why
+### Unresolved entries (10) and why
 
 These were investigated and deliberately left `unknown`; none inherits another
 game's capabilities:
@@ -106,6 +106,7 @@ game's capabilities:
 - `clmegaman2gba` — no GBA release of Mega Man 2 exists; the planned cartridge was cancelled.
 - `clminecraft1-8-8` — the wrapper is not identifiable as the documented Eaglercraft build.
 - `clpaperio` — the official listing describes the mobile release, not this browser build.
+- `cl1v1tennis` — no documented game with that exact title; the nearest candidate cannot be confirmed as this build.
 
 Two of these (`clgta2`, `clmegaman2gba`) also mean the catalog's *platform* label
 for those rows is unverified — the artifact inventory, not the title, still
@@ -155,8 +156,8 @@ player, local/online, input method, platform family, co-op/competitive, plus
 
 | Measure | Baseline (`origin/main`) | Run 4.4 |
 | --- | --- | --- |
-| JS bundle, minified | 2,511.93 kB | 2,604.32 kB |
-| JS bundle, gzip | 410.26 kB | 437.28 kB |
+| JS bundle, minified | 2,511.93 kB | 2,606.10 kB |
+| JS bundle, gzip | 410.26 kB | 437.49 kB |
 | Added network requests | — | 0 |
 
 The +25 kB gzip is the compact metadata itself (platform id lists plus researched
@@ -184,7 +185,7 @@ shape and that every target still exists in `src/App.tsx`.
 | --- | --- |
 | `npm run typecheck` | exit 0 |
 | `npm run lint` | exit 0 (2 `react-refresh` warnings in `src/theme/Ambient.tsx`, pre-existing) |
-| `npm run build` | exit 0, 2,604.32 kB (437.28 kB gzip) |
+| `npm run build` | exit 0, 2,606.10 kB (437.49 kB gzip) |
 | `bun test tests` | 223 pass, 2 fail, 1 error (changelog history, pre-existing) |
 | `bun test tests/run44-*.test.mjs` | 26 pass, 0 fail |
 | `node scripts/qa/run44-filter-check.mjs` (headless Chromium, dev server) | pass, 0 console/page errors |
@@ -282,7 +283,7 @@ Measured on this machine with `bun` over the real 2,708-entry catalog
 | Worst measured query (`grand theft auto`) | ~42.6 ms |
 | Apply an advanced filter across the whole catalog | ~5.3 ms |
 | Count all facet values | ~11 ms |
-| Browser bundle (gzip) | 437.28 kB total, +~27 kB over the 410.26 kB baseline |
+| Browser bundle (gzip) | 437.49 kB total, +~27 kB over the 410.26 kB baseline |
 
 No network requests are added: metadata, aliases and research citations are
 bundled at build time, and only the compact fields ship (citations and notes
@@ -292,10 +293,10 @@ three-token query is in the tens of milliseconds rather than single digits.
 
 ## 12. Known limitations
 
-- 2,563 of 2,708 catalog entries have no researched gameplay metadata beyond
+- 2,551 of 2,708 catalog entries have no researched gameplay metadata beyond
   platform and (where the wrapper declares it) a player range. They are marked
   unknown, and the interface treats them that way.
-- Only 123 games currently have a verified single/multiplayer flag, so the
+- Only 132 games currently have a verified single/multiplayer flag, so the
   play-mode facets are accurate but sparse; the counts make that visible.
 - Player ranges from `window.gameconfig` are declared by the shipped wrapper,
   not by the original game's manual. They are labelled as artifact-derived in

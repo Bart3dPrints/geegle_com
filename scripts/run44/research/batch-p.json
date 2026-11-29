@@ -1,0 +1,312 @@
+{
+  "batch": "p",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clfridaynightfunkin",
+      "aliases": [
+        "FNF"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://funkin.me/",
+          "title": "Friday Night Funkin' - The Funkin' Crew"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://www.newgrounds.com/portal/view/770371",
+          "title": "Friday Night Funkin' - Newgrounds"
+        }
+      ],
+      "notes": "Rhythm game played solo with keys; multiplayer has only been announced as a future feature of the full game."
+    },
+    {
+      "id": "clamongus",
+      "aliases": [
+        "Among Us!"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 4,
+      "playersMax": 15,
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "controller"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.innersloth.com/games/among-us",
+          "title": "Among Us - Innersloth"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/945360/Among_Us",
+          "title": "Among Us on Steam"
+        }
+      ],
+      "notes": "Online matches run for 4-15 players and a Freeplay (practice) mode exists; LAN/local-wifi play is not claimed here."
+    },
+    {
+      "id": "clgeometrydashscratch",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "controller"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "local-artifact",
+          "url": "https://rt-man.itch.io/geometrydashscratch",
+          "title": "Geometry Dash Scratch by RT_Man"
+        }
+      ],
+      "notes": "Several unrelated fan Scratch ports share this name, so the specific build behind this catalog id and its player count are unverified; only the packaged build's documented inputs are recorded."
+    },
+    {
+      "id": "clsprunki",
+      "aliases": [
+        "Incredibox - Sprunki",
+        "Sprunki Incredibox"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://sprunki.com/",
+          "title": "Sprunki - fan-made browser music game"
+        }
+      ],
+      "notes": "A fan mod of Incredibox originally published on Scratch; solo drag-and-drop mixing is documented, multiplayer is not."
+    },
+    {
+      "id": "clbackrooms2d",
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://jujuprodgames.itch.io/backrooms-2d",
+          "title": "Backrooms 2D by JujuProdGames"
+        }
+      ],
+      "notes": "Several unrelated games share the title and the developer's listings state no mode or player count, so capabilities stay unknown."
+    },
+    {
+      "id": "cldoorscastle",
+      "aliases": [
+        "Doors Castle Online"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.crazygames.com/game/doors-castle",
+          "title": "Doors Castle - CrazyGames"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://yandex.com/games/app/doors-castle-431552",
+          "title": "Doors Castle - Yandex Games"
+        }
+      ],
+      "notes": "Solo offline and an online mode are described by the hosting portals, which also disagree on the developer; no player limit is published."
+    },
+    {
+      "id": "clescaperoad",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://escaperoad.app/",
+          "title": "Escape Road - official site"
+        }
+      ],
+      "notes": "A solo driving game with leaderboards; the absence of multiplayer is documented by a third-party reference, not a developer press kit."
+    },
+    {
+      "id": "clpolytrackworksnow",
+      "aliases": [
+        "PolyTrack"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": null,
+      "competitive": null,
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.kodub.com/",
+          "title": "PolyTrack - Kodub"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://kodub.itch.io/polytrack",
+          "title": "PolyTrack on itch.io"
+        }
+      ],
+      "notes": "Online play is officially labelled experimental (version 0.6.0) and no maximum lobby size is published."
+    },
+    {
+      "id": "clsmashkarts",
+      "aliases": [
+        "SmashKarts.io",
+        "Smash Karts.io"
+      ],
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": null,
+      "competitive": true,
+      "playersMax": 8,
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://tall.team/smash-karts",
+          "title": "Smash Karts - Tall Team"
+        },
+        {
+          "kind": "official",
+          "url": "https://smashkarts.io/",
+          "title": "Smash Karts official web game"
+        }
+      ],
+      "notes": "Free-for-all online matches for up to eight players plus private friend games; a single-player mode and minimum lobby size are undocumented."
+    },
+    {
+      "id": "clrooftopsnipers",
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.neweichgames.com/games/rs",
+          "title": "Rooftop Snipers press kit - New Eich Games"
+        }
+      ],
+      "notes": "Documented modes are two-player local versus and play against the computer; the developer says nothing about online play."
+    },
+    {
+      "id": "clrooftopsnipers2",
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.neweichgames.com/games/rs2",
+          "title": "Rooftop Snipers 2 press kit - New Eich Games"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://poki.com/en/g/rooftop-snipers-2",
+          "title": "Rooftop Snipers 2 - Poki"
+        }
+      ],
+      "notes": "Solo versus the computer and two-player play on one keyboard; no online mode is documented."
+    },
+    {
+      "id": "cl1v1tennis",
+      "status": "unknown",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://www.gamepix.com/play/tennis-1vs1",
+          "title": "Tennis 1vs1 - GamePix"
+        }
+      ],
+      "notes": "No game titled exactly 1v1 Tennis with official documentation was found; the nearest candidate cannot be confirmed as this build, so nothing is claimed."
+    }
+  ]
+}
