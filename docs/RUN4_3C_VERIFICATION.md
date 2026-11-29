@@ -17,7 +17,7 @@ merge.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| Handwritten startup wordmark, stroke by stroke | VERIFIED — earlier foreground Chromium run, 1440×900 | `docs/evidence/startup-wordmark-v3.png`; six SVG `pathLength=1` strokes staggered 40–1840 ms, fade-out, then chrome and card reveal |
+| Handwritten startup wordmark, stroke by stroke | VERIFIED — refined version recorded in Chromium at 1440×900 | `docs/evidence/startup-wordmark-v4b.png` (finished mark) and `startup-wordmark-v4-sequence.png` (frames lifted from the recording: G → Gee → Geegl → Geegle). Eleven pen strokes, per-stroke easing, 2.9 s of writing, 280 ms hold, 420 ms fade, then chrome and card reveal |
 | Startup plays once per successful unlock, not per reload | VERIFIED at the module contract; browser unlock BLOCKED | `tests/entry-gate.test.mjs` now records `markStartupPending` and proves it fires once for `{valid:true}` and never for invalid, rate-limited, empty or unconfigured results. Red-green checked by deleting the call (test fails) and restoring it (passes). `tests/startup.test.mjs` proves one pending mark is consumed once and an ordinary reload does not replay. Live proof needs the gate UI, which does not exist on this branch (see Blockers) |
 | Reduced motion | IMPLEMENTED; browser check BLOCKED | `usePrefersReducedMotion` skips the sequence and consumes the flag; global CSS removes the animations. The browser surface in this session was backgrounded, so no live reduced-motion playback could be observed |
 | Bottom-right version indicator | VERIFIED — earlier foreground Chromium run, 1440×900 and 390×844 | `V1.5.0`, 10 px, `pointer-events: none`, at `331,821–363,836` in the 390-wide viewport; does not cover controls |
@@ -92,11 +92,43 @@ backgrounded by the host, so Chromium throttled `requestAnimationFrame`; Motion
 entrance/exit animations froze mid-flight. Data, focus, keyboard and DOM checks
 remain valid; animation playback and screenshots from this session are not.
 
+## Startup wordmark refinement
+
+The first handwritten mark read clearly but ran at two speeds (one curve per
+letter) and its undrawn strokes left round dots on screen. It was rebuilt as a
+pen sequence:
+
+- **Geometry.** One handwritten `Geegle` on a consistent baseline (x-height 104,
+  capital top 58, baseline 147, descender 190), even letter spacing, cleaner
+  open bowls. Display width went from 560 px to **690 px (+23.2%)**, still
+  `min(690px, 86vw)` so it scales down on mobile.
+- **Writing.** Eleven strokes — G bowl + bar, each `e` bar + bowl, g bowl + tail,
+  one `l` downstroke — with individual delay, duration and cubic-bezier easing
+  (long sweeps glide, bars leave quickly, bowls settle, the descender falls).
+  Letters are separated by 70–90 ms pen-lifts, and writing ends at **2.9 s**.
+- **Hold and reveal.** The finished word is held for 280 ms, fades over 420 ms
+  with an ease-in, then the header/navigation fade in (320 ms) while the first
+  12 visible cards rise 16 px with a 38 ms stagger.
+- **Defect found in the recording:** a dashed path with a round cap leaves a dot
+  at its start while undrawn. Each stroke now sits in a group that stays
+  invisible until its own delay, so future strokes cannot appear as dots. The
+  pen touchdown is only visible as the stroke begins, which reads as ink.
+- **Evidence.** Recorded at 8 fps in Chromium at 1440×900; frames were extracted
+  with ffmpeg and reviewed in sequence and as a contact sheet. Browser timing
+  was confirmed from `getComputedStyle`/`getKeyframes()`: eleven animations with
+  seven distinct durations and the declared beziers (e.g. the G bowl reports
+  `cubic-bezier(0.42, 0.02, 0.26, 1)`, 0.47 s). The recording is at
+  `~/Library/Application Support/Freebuff/browser-recordings/1795996230091-8076da08-ae5d-4906-9453-5313b756950e.webm`
+  (not committed); the committed strip is `docs/evidence/startup-wordmark-v4-sequence.png`.
+- **Reduced motion.** The shell still skips the whole sequence and consumes the
+  pending flag; the new stroke groups are also forced visible with no animation
+  under `prefers-reduced-motion`.
+
 ## Gates
 
 | Command | Result |
 | --- | --- |
-| `bun test tests` (with `GEEGLE_DB_URL` for the isolated DB) | 221 pass, 0 fail, 31 files |
+| `bun test tests` (with `GEEGLE_DB_URL` for the isolated DB) | 226 pass, 0 fail, 32 files (5 new wordmark rhythm/legibility guards) |
 | `bun run typecheck` | exit 0 |
 | `bun run lint` | exit 0, 0 errors, 2 pre-existing `react-refresh` warnings in `src/theme/Ambient.tsx` |
 | `bun run build` | exit 0; Vite chunk-size warning only |
@@ -143,11 +175,11 @@ friends, chat, notifications, appearance) remain hidden for the same reason.
 - A real entry-password unlock in a browser, and the animation that follows it:
   no gate UI exists on `main` or on any inspected PR. The gate→pending→once
   contract is now unit-tested.
-- Live reduced-motion playback, resizing/orientation during an active step, and
-  fresh screenshots: the browser surface was backgrounded for this pass
-  (`document.visibilityState === "hidden"`, `requestAnimationFrame` throttled),
-  so animations did not advance. Visual evidence comes from the earlier
-  foreground run listed above.
+- OS-level reduced-motion and touch gestures. The browser surface was
+  backgrounded (`visibilityState === "hidden"`), which froze Motion-driven
+  animations; the wordmark's CSS stroke animation did advance when frames were
+  requested by the recorder, so the refined sequence was recorded and reviewed.
+  Resize/orientation during a live step still needs a foreground run.
 - Focus-return after dismissal end-to-end: verified in code and via forced DOM
   unmount, but the frozen exit animation kept the closing notice in the DOM and
   stole focus in the harness.

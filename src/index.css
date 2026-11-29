@@ -293,6 +293,20 @@
   }
 }
 
+@keyframes geegle-stroke-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.geegle-wordmark-stroke {
+  opacity: 0;
+  animation: geegle-stroke-show 1ms linear both;
+}
+
 .geegle-draw-path {
   stroke-dashoffset: 1;
   animation-name: geegle-draw-stroke;
@@ -310,13 +324,13 @@
 }
 
 .geegle-reveal-chrome {
-  animation: geegle-chrome-in 300ms ease-out both;
+  animation: geegle-chrome-in 320ms ease-out both;
 }
 
 @keyframes geegle-card-rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -325,14 +339,18 @@
 }
 
 .geegle-card-in {
-  animation: geegle-card-rise 380ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
-  animation-delay: calc(var(--stagger, 0) * 32ms);
+  animation: geegle-card-rise 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 38ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .geegle-draw-path {
     animation: none;
     stroke-dashoffset: 0;
+  }
+  .geegle-wordmark-stroke {
+    opacity: 1;
+    animation: none;
   }
   .geegle-card-in,
   .geegle-reveal-chrome {
