@@ -100,8 +100,10 @@ pen sequence:
 
 - **Geometry.** One handwritten `Geegle` on a consistent baseline (x-height 104,
   capital top 58, baseline 147, descender 190), even letter spacing, cleaner
-  open bowls. Display width went from 560 px to **690 px (+23.2%)**, still
-  `min(690px, 86vw)` so it scales down on mobile.
+  open bowls.   Display width went from 560 px to **690 px (+23.2%)**, still
+  `min(690px, 86vw)` so it scales down on mobile; measured at a 390×844
+  viewport it renders 335×126 px, horizontally centred, with the overlay
+  covering the full viewport.
 - **Writing.** Eleven strokes — G bowl + bar, each `e` bar + bowl, g bowl + tail,
   one `l` downstroke — with individual delay, duration and cubic-bezier easing
   (long sweeps glide, bars leave quickly, bowls settle, the descender falls).
