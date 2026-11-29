@@ -73,6 +73,35 @@ test('an ordinary client cannot write another account into presence', async () =
   assert.equal(rows.length, 0, 'no row was created for the other account');
 });
 
+test('friend presence is disclosed only for accepted friends', async () => {
+  const [a, b, c] = await Promise.all([account('pg'), account('ph'), account('pi')]);
+  await sql`delete from public.geegle_presence`;
+  await b.client.rpc('geegle_presence_ping');
+  await c.client.rpc('geegle_presence_ping');
+
+  // No friendship yet: nobody else's presence is disclosed.
+  const before = await a.client.rpc('geegle_presence_online');
+  assert.equal(before.error, null);
+  assert.deepEqual(before.data.friends, [], 'strangers are never listed');
+
+  await sql`
+    insert into public.geegle_friendships (user_low, user_high)
+    values (least(${a.id}::uuid, ${b.id}::uuid), greatest(${a.id}::uuid, ${b.id}::uuid))
+    on conflict (user_low, user_high) do update set removed_at = null`;
+
+  const after = await a.client.rpc('geegle_presence_ping');
+  assert.equal(after.error, null);
+  assert.deepEqual(after.data.friends, [b.id], 'only the connected accepted friend is online');
+  assert.ok(!after.data.friends.includes(c.id), 'a connected stranger is not disclosed');
+
+  await sql`
+    update public.geegle_friendships set removed_at = now()
+    where user_low = least(${a.id}::uuid, ${b.id}::uuid)
+      and user_high = greatest(${a.id}::uuid, ${b.id}::uuid)`;
+  const removed = await a.client.rpc('geegle_presence_online');
+  assert.deepEqual(removed.data.friends, [], 'a removed friendship stops disclosing presence');
+});
+
 test('expired heartbeats stop counting', async () => {
   const a = await account('pf');
   await sql`delete from public.geegle_presence`;

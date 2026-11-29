@@ -10,7 +10,6 @@ import {
   cancelRequest,
   loadSocial,
   normalizeSearchTerm,
-  presenceKeyFor,
   removeFriend,
   reportUser,
   respondToRequest,
@@ -80,12 +79,13 @@ function StatusDot({ online, status }: { online: boolean; status: PresenceStatus
 export function Friends({
   userId,
   onRequestSignIn,
-  onlineKeys,
+  onlineFriendIds,
   presenceStatus,
 }: {
   userId: string | null;
   onRequestSignIn: () => void;
-  onlineKeys: Set<string>;
+  /** Server-authorized: only accepted friends can appear here. */
+  onlineFriendIds: Set<string>;
   presenceStatus: PresenceStatus;
 }) {
   const [social, setSocial] = useState<SocialSnapshot>(EMPTY);
@@ -96,7 +96,6 @@ export function Friends({
   const [error, setError] = useState<string | null>(null);
   // A failed request must never be presented as an empty friend list.
   const [loadFailed, setLoadFailed] = useState(false);
-  const [onlineFriends, setOnlineFriends] = useState<Set<string>>(new Set());
   const mounted = useRef(true);
 
   useEffect(() => {
@@ -160,27 +159,6 @@ export function Friends({
       window.clearTimeout(timer);
     };
   }, [query, userId]);
-
-  // Which friends are actually connected, from the shared presence keys.
-  useEffect(() => {
-    let cancelled = false;
-    if (presenceStatus !== 'live' || !social.friends.length) {
-      setOnlineFriends(new Set());
-      return;
-    }
-    void Promise.all(
-      social.friends.map(async (friend) => {
-        const key = await presenceKeyFor(friend.userId);
-        return [friend.userId, onlineKeys.has(key)] as const;
-      }),
-    ).then((entries) => {
-      if (cancelled) return;
-      setOnlineFriends(new Set(entries.filter(([, online]) => online).map(([id]) => id)));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [social.friends, onlineKeys, presenceStatus]);
 
   const run = async (tag: string, action: () => Promise<{ ok: boolean; error?: string }>) => {
     if (busy) return;
@@ -347,7 +325,7 @@ export function Friends({
         {social.friends.map((friend) => (
           <div key={friend.userId} className={row} data-friend={friend.userId}>
             <span className={`${name} flex items-center`}>
-              <StatusDot online={onlineFriends.has(friend.userId)} status={presenceStatus} />
+              <StatusDot online={onlineFriendIds.has(friend.userId)} status={presenceStatus} />
               {friend.username}
             </span>
             <span className="flex shrink-0 gap-1">

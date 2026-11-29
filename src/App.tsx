@@ -1279,7 +1279,7 @@ export default function App() {
               setAuthOpen(true);
               setAuthMode('login');
             }}
-            onlineKeys={presence.onlineKeys}
+            onlineFriendIds={presence.onlineFriendIds}
             presenceStatus={presence.status}
           />
         )}
