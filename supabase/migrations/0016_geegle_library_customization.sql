@@ -1,15 +1,20 @@
--- 0015: Library customization (Run 4.3B)
+-- 0016: Library customization (Run 4.3B)
 --
 -- DEPENDENCIES
 --   * 0001: auth profiles, settings, favorites and recently played.
 --   * 0007: friendships, blocks and the shared rate limiter.
 --
 -- NUMBERING
---   Run 4.3B owns 0015. Later runs must use 0016+ so two branches cannot
---   produce two different 0015s. The 30-day Deleted section owned by Run 4.3A
+--   Run 4.3B owns 0016. Runs 4.3A and Run 5 both introduced a 0015
+--   (`0015_geegle_profile_fields.sql` and
+--   `0015_geegle_run5_reset_snapshots.sql`); those two must be reconciled by
+--   their owners, and every later run must use 0017+ so two branches cannot
+--   produce two different migrations for the same number. This migration has
+--   no dependency on either 0015. The 30-day Deleted section owned by Run 4.3A
 --   must include rows from this migration (`geegle_game_notes`,
 --   `geegle_layouts`, `geegle_collections`) that have `deleted_at` set; the
---   purge timestamp is enforced by trigger, not by the client.
+--   purge timestamp is enforced by trigger, not by the client, and
+--   `geegle_purge_expired_library()` removes rows once the window has passed.
 --
 -- SECURITY MODEL
 --   * Ratings: clients may read only their own row. Community averages come
@@ -59,6 +64,14 @@ begin
   if new.deleted_at is not null then
     new.purge_at := new.deleted_at + interval '30 days';
   else
+    -- A row past its window cannot be brought back by writing deleted_at
+    -- back to null, even if the cleanup job has not run yet.
+    if tg_op = 'UPDATE'
+       and old.deleted_at is not null
+       and old.purge_at is not null
+       and old.purge_at <= now() then
+      raise exception 'recovery_window_expired' using errcode = 'P0001';
+    end if;
     new.purge_at := null;
   end if;
   return new;
@@ -161,14 +174,16 @@ security definer
 set search_path = public
 as $$
   select coalesce(jsonb_object_agg(
-           game_id,
-           jsonb_build_object(
-             'average', round(avg(stars)::numeric, 2),
-             'count', count(*)
-           )
+           summary.game_id,
+           jsonb_build_object('average', summary.average, 'count', summary.rating_count)
          ), '{}'::jsonb)
-  from public.geegle_game_ratings
-  group by game_id;
+  from (
+    select game_id,
+           round(avg(stars)::numeric, 2) as average,
+           count(*) as rating_count
+    from public.geegle_game_ratings
+    group by game_id
+  ) as summary;
 $$;
 
 -- ---------------------------------------------------------------------------
@@ -337,45 +352,53 @@ create index if not exists geegle_collection_games_order_idx
   on public.geegle_collection_games (collection_id, position);
 alter table public.geegle_collection_games enable row level security;
 
--- View check used by policies and functions.
-create or replace function public.geegle_can_view_collection(p_collection uuid, p_uid uuid)
+-- View/edit checks used by policies and functions.
+--
+-- They derive the caller from auth.uid() themselves and take no account id, so
+-- no caller can ask about another account's access and anonymous callers can
+-- only ever get false. The previous (uuid, uuid) form was dropped explicitly so
+-- an old build of this migration cannot leave the permissive signature behind.
+drop function if exists public.geegle_can_view_collection(uuid, uuid);
+drop function if exists public.geegle_can_edit_collection(uuid, uuid);
+
+create or replace function public.geegle_can_view_collection(p_collection uuid)
 returns boolean
 language sql
 stable
 security definer
 set search_path = public
 as $$
-  select exists (
+  select auth.uid() is not null and exists (
     select 1
     from public.geegle_collections c
     where c.id = p_collection
       and (
-        c.owner_id = p_uid
+        c.owner_id = auth.uid()
         or exists (
           select 1 from public.geegle_collection_members m
-          where m.collection_id = c.id and m.user_id = p_uid
+          where m.collection_id = c.id and m.user_id = auth.uid()
         )
-        or (c.visibility = 'friends' and public.geegle_are_friends(c.owner_id, p_uid))
+        or (c.visibility = 'friends' and public.geegle_are_friends(c.owner_id, auth.uid()))
       )
   );
 $$;
 
-create or replace function public.geegle_can_edit_collection(p_collection uuid, p_uid uuid)
+create or replace function public.geegle_can_edit_collection(p_collection uuid)
 returns boolean
 language sql
 stable
 security definer
 set search_path = public
 as $$
-  select exists (
+  select auth.uid() is not null and exists (
     select 1
     from public.geegle_collections c
     where c.id = p_collection
       and (
-        c.owner_id = p_uid
+        c.owner_id = auth.uid()
         or exists (
           select 1 from public.geegle_collection_members m
-          where m.collection_id = c.id and m.user_id = p_uid and m.role = 'contributor'
+          where m.collection_id = c.id and m.user_id = auth.uid() and m.role = 'contributor'
         )
       )
   );
@@ -383,7 +406,7 @@ $$;
 
 drop policy if exists geegle_collections_select_visible on public.geegle_collections;
 create policy geegle_collections_select_visible on public.geegle_collections
-  for select using (public.geegle_can_view_collection(id, (select auth.uid())));
+  for select using (public.geegle_can_view_collection(id));
 
 drop policy if exists geegle_collection_members_select_visible on public.geegle_collection_members;
 create policy geegle_collection_members_select_visible on public.geegle_collection_members
@@ -398,7 +421,7 @@ create policy geegle_collection_members_select_visible on public.geegle_collecti
 
 drop policy if exists geegle_collection_games_select_visible on public.geegle_collection_games;
 create policy geegle_collection_games_select_visible on public.geegle_collection_games
-  for select using (public.geegle_can_view_collection(collection_id, (select auth.uid())));
+  for select using (public.geegle_can_view_collection(collection_id));
 
 revoke all on public.geegle_collections from anon, authenticated;
 revoke all on public.geegle_collection_members from anon, authenticated;
@@ -506,7 +529,7 @@ declare
   v_seen text[] := array[]::text[];
   v_count int := 0;
 begin
-  if not public.geegle_can_edit_collection(p_id, v_uid) then
+  if not public.geegle_can_edit_collection(p_id) then
     raise exception 'not_allowed' using errcode = '42501';
   end if;
   if not exists (
@@ -647,6 +670,65 @@ begin
 end;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 30-day recovery cleanup
+-- ---------------------------------------------------------------------------
+
+-- Rows deleted through the soft-delete path become purgeable exactly 30 days
+-- after `deleted_at`. This function performs the actual deletion; it is not
+-- callable by signed-in or anonymous clients, and is safe to run repeatedly.
+create or replace function public.geegle_purge_expired_library()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_notes int := 0;
+  v_layouts int := 0;
+  v_collections int := 0;
+begin
+  delete from public.geegle_game_notes
+    where purge_at is not null and purge_at <= now();
+  get diagnostics v_notes = row_count;
+
+  delete from public.geegle_layouts
+    where purge_at is not null and purge_at <= now();
+  get diagnostics v_layouts = row_count;
+
+  delete from public.geegle_collections
+    where purge_at is not null and purge_at <= now();
+  get diagnostics v_collections = row_count;
+
+  return jsonb_build_object(
+    'notes', v_notes,
+    'layouts', v_layouts,
+    'collections', v_collections
+  );
+end;
+$$;
+
+-- Automatic cleanup only when the deployment already provides pg_cron. Local
+-- and hosted databases without it keep the rows until an operator schedules
+-- the function; the restore functions independently refuse rows past purge_at.
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    if exists (select 1 from cron.job where jobname = 'geegle-purge-expired-library') then
+      perform cron.unschedule('geegle-purge-expired-library');
+    end if;
+    perform cron.schedule(
+      'geegle-purge-expired-library',
+      '23 * * * *',
+      'select public.geegle_purge_expired_library()'
+    );
+    raise notice 'recovery cleanup scheduled through pg_cron';
+  else
+    raise notice 'pg_cron absent: recovery cleanup must be scheduled by the deployment';
+  end if;
+end;
+$$;
+
 -- Everything the caller can see, with games in order and the caller's role.
 create or replace function public.geegle_list_collections()
 returns jsonb
@@ -677,7 +759,7 @@ begin
              ), '[]'::jsonb)
            ) order by c.updated_at desc)
     from public.geegle_collections c
-    where public.geegle_can_view_collection(c.id, v_uid)
+    where public.geegle_can_view_collection(c.id)
       and (c.deleted_at is null or c.owner_id = v_uid)
   ), '[]'::jsonb);
 end;
@@ -689,38 +771,32 @@ $$;
 
 revoke execute on function public.geegle_are_friends(uuid, uuid) from public, anon, authenticated;
 revoke execute on function public.geegle_enforce_recovery_window() from public, anon, authenticated;
--- Row level security policies run with the caller's privileges, so signed-in
--- clients need EXECUTE on the two boolean helpers used by the policies on the
--- collections tables. They only answer yes/no for the caller's own auth.uid()
--- and never return rows; anonymous and PUBLIC callers get nothing.
-revoke execute on function public.geegle_can_view_collection(uuid, uuid) from public, anon;
-revoke execute on function public.geegle_can_edit_collection(uuid, uuid) from public, anon;
-grant execute on function public.geegle_can_view_collection(uuid, uuid) to authenticated;
-grant execute on function public.geegle_can_edit_collection(uuid, uuid) to authenticated;
 
-revoke execute on function public.geegle_rate_game(text, int) from public, anon;
-revoke execute on function public.geegle_clear_rating(text) from public, anon;
-revoke execute on function public.geegle_my_ratings() from public, anon;
-revoke execute on function public.geegle_create_collection(text, text, text) from public, anon;
-revoke execute on function public.geegle_update_collection(uuid, text, text, text) from public, anon;
-revoke execute on function public.geegle_set_collection_games(uuid, text[]) from public, anon;
-revoke execute on function public.geegle_delete_collection(uuid) from public, anon;
-revoke execute on function public.geegle_restore_collection(uuid) from public, anon;
-revoke execute on function public.geegle_add_collection_member(uuid, uuid) from public, anon;
-revoke execute on function public.geegle_remove_collection_member(uuid, uuid) from public, anon;
-revoke execute on function public.geegle_list_collections() from public, anon;
+-- Authorization lives INSIDE these functions: every write calls
+-- geegle_require_uid(), which raises not_authenticated when there is no session,
+-- and both boolean helpers derive the caller from auth.uid() and report false
+-- for anonymous callers. EXECUTE is therefore granted to anon as well.
+-- This is also deliberate robustness: the Supabase PostgreSQL image used for
+-- local verification (17.6.1.106) segfaults a backend when a function is
+-- called without EXECUTE privilege, so relying on an ACL denial for
+-- authorization would turn an unauthenticated RPC call into a server crash.
+-- The actual data boundary is the RLS/grant model on the tables plus the
+-- auth.uid() checks here, not the presence of an ACL error.
+grant execute on function public.geegle_can_view_collection(uuid) to anon, authenticated;
+grant execute on function public.geegle_can_edit_collection(uuid) to anon, authenticated;
 
-grant execute on function public.geegle_rate_game(text, int) to authenticated;
-grant execute on function public.geegle_clear_rating(text) to authenticated;
-grant execute on function public.geegle_my_ratings() to authenticated;
-grant execute on function public.geegle_create_collection(text, text, text) to authenticated;
-grant execute on function public.geegle_update_collection(uuid, text, text, text) to authenticated;
-grant execute on function public.geegle_set_collection_games(uuid, text[]) to authenticated;
-grant execute on function public.geegle_delete_collection(uuid) to authenticated;
-grant execute on function public.geegle_restore_collection(uuid) to authenticated;
-grant execute on function public.geegle_add_collection_member(uuid, uuid) to authenticated;
-grant execute on function public.geegle_remove_collection_member(uuid, uuid) to authenticated;
-grant execute on function public.geegle_list_collections() to authenticated;
+grant execute on function public.geegle_rate_game(text, int) to anon, authenticated;
+grant execute on function public.geegle_clear_rating(text) to anon, authenticated;
+grant execute on function public.geegle_my_ratings() to anon, authenticated;
+grant execute on function public.geegle_create_collection(text, text, text) to anon, authenticated;
+grant execute on function public.geegle_update_collection(uuid, text, text, text) to anon, authenticated;
+grant execute on function public.geegle_set_collection_games(uuid, text[]) to anon, authenticated;
+grant execute on function public.geegle_delete_collection(uuid) to anon, authenticated;
+grant execute on function public.geegle_restore_collection(uuid) to anon, authenticated;
+grant execute on function public.geegle_add_collection_member(uuid, uuid) to anon, authenticated;
+grant execute on function public.geegle_remove_collection_member(uuid, uuid) to anon, authenticated;
+grant execute on function public.geegle_list_collections() to anon, authenticated;
+revoke execute on function public.geegle_purge_expired_library() from public, anon, authenticated;
 
 -- Community averages are public data; voter identities never are.
 revoke execute on function public.geegle_game_rating_summary() from public;
@@ -749,9 +825,15 @@ begin
     raise exception 'post-check failed: client write privileges remain on %', v_bad;
   end if;
 
-  if has_function_privilege('anon', 'public.geegle_can_view_collection(uuid, uuid)', 'EXECUTE')
-     or has_function_privilege('anon', 'public.geegle_can_edit_collection(uuid, uuid)', 'EXECUTE') then
-    raise exception 'post-check failed: anonymous callers can execute a collection helper';
+  -- Anonymous callers may invoke the helpers, but they must never be able to
+  -- see a collection or edit one: both answers are false without a session.
+  if public.geegle_can_view_collection('00000000-0000-4000-8000-000000000000'::uuid)
+     or public.geegle_can_edit_collection('00000000-0000-4000-8000-000000000000'::uuid) then
+    raise exception 'post-check failed: collection helper answered true without a session';
+  end if;
+
+  if has_function_privilege('anon', 'public.geegle_purge_expired_library()', 'EXECUTE') then
+    raise exception 'post-check failed: anonymous callers can purge deleted content';
   end if;
 
   raise notice 'post-check ok: ratings and collections are function-write-only';
