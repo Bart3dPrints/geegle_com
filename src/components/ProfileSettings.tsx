@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Camera, Loader2, Trash2 } from 'lucide-react';
 import {
   avatarUrl,
+  changeUsername,
   deleteAvatar,
   loadProfile,
   prepareAvatar,
@@ -11,14 +12,16 @@ import {
 } from '../lib/profile';
 
 /**
- * Profile tab: the account's canonical username is read-only here (it is the
- * sign-in handle), while alias, bio and the private avatar are editable.
+ * Profile tab: alias, bio, avatar and the canonical username are editable. A
+ * username change moves the synthetic sign-in address in the same server
+ * transaction, so the account UUID and all its data stay put.
  */
 export function ProfileSettings({ userId }: { userId: string | null }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [alias, setAlias] = useState('');
   const [bio, setBio] = useState('');
   const [picture, setPicture] = useState<string | null>(null);
+  const [handle, setHandle] = useState('');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
@@ -41,6 +44,7 @@ export function ProfileSettings({ userId }: { userId: string | null }) {
       setProfile(result.data);
       setAlias(result.data.alias ?? '');
       setBio(result.data.bio ?? '');
+      setHandle(result.data.username);
       if (result.data.avatarPath) {
         setPicture(await avatarUrl(result.data.avatarPath));
       }
@@ -162,13 +166,49 @@ export function ProfileSettings({ userId }: { userId: string | null }) {
             </div>
           </div>
 
-          <div>
-            <span className="mb-1 block text-xs text-neutral-600">Username</span>
-            <p className="rounded-md border border-neutral-200 px-3 py-2 text-sm dark:border-[var(--geegle-border)]">
-              {profile?.username ?? '—'}
-              <span className="ml-2 text-xs text-[var(--geegle-muted)]">Your sign-in name</span>
-            </p>
-          </div>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              const next = handle.trim().toLowerCase();
+              if (!next || next === profile?.username || busy) return;
+              setBusy(true);
+              setStatus(null);
+              void changeUsername(next).then((result) => {
+                setBusy(false);
+                if (result.ok) {
+                  setProfile((current) => (current ? { ...current, username: result.data } : current));
+                  setStatus({ kind: 'ok', text: 'Username changed. Use it next time you sign in.' });
+                } else {
+                  setStatus({ kind: 'err', text: result.error });
+                }
+              });
+            }}
+          >
+            <label className="mb-1 block text-xs text-neutral-600" htmlFor="profile-username">
+              Username
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="profile-username"
+                className="input flex-1"
+                value={handle}
+                maxLength={20}
+                pattern="[A-Za-z0-9_]{3,20}"
+                onChange={(event) => setHandle(event.target.value)}
+                data-profile-username-input
+              />
+              <button
+                className="btn-secondary text-xs"
+                disabled={busy || !handle.trim() || handle.trim().toLowerCase() === profile?.username}
+                data-profile-username-save
+              >
+                Change
+              </button>
+            </div>
+            <span className="mt-1 block text-xs text-[var(--geegle-muted)]">
+              Your sign-in name. Changing it keeps your account, saves, friends and messages.
+            </span>
+          </form>
 
           <label className="block">
             <span className="mb-1 block text-xs text-neutral-600">Display name</span>

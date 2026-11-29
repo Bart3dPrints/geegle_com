@@ -7,52 +7,51 @@ or browser run that proves it.
 Status vocabulary: NOT STARTED · IN PROGRESS · IMPLEMENTED BUT UNVERIFIED ·
 VERIFIED (environment) · PARTIAL · BLOCKED (reason).
 
-Branch: `feature/geegle-run4-3a`, based on `origin/main` (`cf95827`, PR #23
-merged). Pull request: not opened in this session; never auto-merged.
-Current detail lives in `docs/RUN4_3A_VERIFICATION.md`.
+Branch: `feature/geegle-run4-3a` (do not replace). Pull request: **#25** (do not
+merge). Checkpoint at the start of this continuation: `f66c9cd`. Detail lives
+in `docs/RUN4_3A_VERIFICATION.md`.
 
-## Baseline established before changes
+## Baseline
 
 - PR #23 is merged into `main`; its Run 4.1/4.2 changes are present.
-- `bun test tests` on the branch base: 204 passing before this run.
-- Local recovery stack (Supabase at 55432/55431/55433/55434, app at 5176) is
-  the development and destructive-test environment. Production is never
-  written without owner authorization.
+- Local recovery stack (Supabase 55431–55434, app 5176) is the development and
+  destructive-test environment. Production is never written without owner
+  authorization.
+- Current gates: 233 tests pass, typecheck pass, lint 0 errors, production build
+  pass, database suite 12/12 sections pass, two-account browser suite 30/30.
 
 ## Workstreams
 
 | # | Requirement | State | Evidence / next step |
 |---|---|---|---|
-| 2 | Independent landing appearance | VERIFIED (local browser, 16/16) | `src/landing/appearance.ts` `landingPalette`, `landing.css`, `App.tsx` surface dataset, `tests/landing-isolation.test.mjs`, `scripts/qa/run43a-landing-isolation.mjs` |
-| 3 | GUST reference review / integration decision | VERIFIED — keep external proxy | `docs/run4_3a/GUST_REVIEW.md` |
-| 4 | Production migration reconciliation + deployment runbook | VERIFIED (runbook) / production apply BLOCKED | inspect production/isolated schema; `docs/run4_3a/MIGRATION_RECONCILIATION.md` |
-| 4b | Cloudflare Pages/Workers failure investigation | BLOCKED (no config/logs) | requires access to deployment logs |
-| 5 | Account switching | NOT STARTED | |
-| 6 | Profiles (avatar, alias, bio, username change, search) | PARTIAL — alias/bio/avatar/search VERIFIED; username change BLOCKED (auth email mapping) | |
-| 7 | Active sessions list + new-session notification | NOT STARTED | |
-| 8 | Protected management capabilities | PARTIAL / BLOCKED (no owner grant) | owner authorization required for production privileges |
-| 9 | Blocking improvements | VERIFIED (browser + server) | |
-| 10 | Full-screen Chat redesign + resizable sidebar | VERIFIED (18/18 browser checks) | |
-| 11 | Chat-wide ambient + PM backgrounds + public-chat colour | PARTIAL (existing PM backgrounds) | verify uploads, readability, reduced motion, palette cache |
-| 12 | Replies, reactions, pins, saved, copy, mentions, typing, jump, read/unread, unread filter | NOT STARTED | |
-| 13 | One-to-one delivery/read receipts | NOT STARTED | |
-| 14 | Edit within one hour + unsend | IMPLEMENTED (0009), UNVERIFIED this run | |
-| 15 | 72-hour public retention + pagination | NOT STARTED | |
-| 16 | Date/time separators | VERIFIED (browser + 7 unit tests) | |
-| 17 | Group icons, member search, invitation acceptance | NOT STARTED | |
-| 18 | Notification centre | NOT STARTED | |
-| 19 | Feedback rename + server reports | PARTIAL — rename verified; report centre absent | |
-| 20 | Deleted tab with 30-day recovery | NOT STARTED | |
-| 21 | Site-wide theme requirements for new surfaces | IN PROGRESS | new surfaces must be checked in dark and light |
-| 22 | Tutorial registration for new features | NOT STARTED | final tutorial system is Run 4.3C |
-| 23 | Outstanding Run 4 verification gaps | NOT STARTED | |
-| 24 | Full test/typecheck/lint/build/browser evidence | PARTIAL — 226 tests, typecheck, lint, 3 browser harnesses | |
+| 2 | Preserve completed work | VERIFIED | Landing 16/16, chat layout 18/18, blocked list, profiles, Feedback rename, migration docs; suite rerun |
+| 3 | Profiles (screens, avatars, aliases, search formatting, username change) | VERIFIED (local browser + DB) | `ProfileView`, `Avatar`, `Friends`, Chat author/DM names, `Avatar`; `geegle_change_username` preserves UUID; browser sign-in with new handle and old-handle refusal |
+| 4 | Account switching | VERIFIED (local browser) | Refresh-token-only saved accounts; Add another account; full-page reload isolates caches/subscriptions/presence/cloud saves; active account marked |
+| 5 | Active sessions + login notifications | VERIFIED (local browser + DB) | Caller-scoped session list, browser/device/last-seen, login trigger notification; no remote sign-out |
+| 6 | Management dashboard | IMPLEMENTED + SERVER-VERIFIED; production grants BLOCKED | Search, restriction, clear, friendship removal, deletion confirmation, feedback/report review, audit; DB section 10; needs owner-confirmed Bart/Bart1 UUIDs |
+| 7 | Blocking | VERIFIED | Independent public/group display prefs; server refuses requests/DMs; both directions tested |
+| 8 | Chat ambient + personal public background | IMPLEMENTED; public UI browser check pending | Whole-surface ambient retained; public rooms now store a per-account background (SQL + client); DB isolation test passes; new public UI not photographed |
+| 9 | Messaging completion | VERIFIED except game cards | Replies/reactions/pins/saved/copy/mentions/typing/jump/read-unread/mute/search scope; game-card payloads await Run 4.3B |
+| 10 | Receipts | VERIFIED (two accounts) | Sending/Sent/Delivered/Seen/failed-retry; recipient-written rows; Seen appears only after real view; no timers |
+| 11 | Edit/unsend | VERIFIED (DB + code) | No unsent placeholder; body/preview destruction; one-hour server window; Edited indicator |
+| 12 | 72-hour retention + pagination | VERIFIED (DB + tests) | Public filter/purge, saved/pin/reply refusal, latest-page + upward pagination, DM/group separators only |
+| 13 | Groups | VERIFIED (browser + DB) | Icons, member search, invitation card, acceptance creates membership, repeated/declined/revoked/expired handling |
+| 14 | Notification centre | VERIFIED (browser + DB) | Left of Chat; all categories; navigation, read state, filter, mark-all, mute/DND/previews; DND does not stop delivery |
+| 15 | Feedback + server reports | VERIFIED (local) | Report form, rate limit, manager review/resolve, audit; no routing changes |
+| 16 | Deleted recovery | IMPLEMENTED + SERVER-VERIFIED; restore UI browser-checked | 30-day expiry, Restore/Permanent delete, purge, ownership/withdrawal checks; appearance restore wired; asset/save contracts await 4.3B/5 |
+| 17 | External applications | PRESERVED (decision) | GUST review, no unreviewed HTML in authenticated origin, no selfbot/token paths, catalogue and server controls kept |
+| 18 | Outstanding Run 4 gaps | PARTIAL | Earlier Run 4 suites cover forwarding/membership/presence basics; multi-device presence recovery, uploaded-background readability, palette cache and external-player failure were not rerun and are not claimed |
+| 19 | Database/deployment | LOCAL VERIFIED; production BLOCKED | 0016 idempotent locally; runbook/reconciliation updated; production needs approval + backup; Cloudflare logs missing |
+| 20 | Theme + tutorial hooks | PARTIAL | Theme tokens on new surfaces; stable `data-tutorial` hooks added; tutorial engine is Run 4.3C |
+| 21 | Final verification | PARTIAL | Fresh 233 tests/typecheck/lint/build/DB/30-check UI pass; Realtime transport, game cards, production grant, Cloudflare and several Run 4 gaps remain |
 
 ## Blockers
 
-- Production migrations 0009–0014 (and any new ones) are not authorized to
-  apply. Reconciliation is prepared as a runbook only.
-- The isolated hosted project `wkdlsaydqyymynoipmhl` still lacks the social and
-  chat schema; local recovery is used for functional verification.
-- No management privileges are assigned. Bart/Bart1 UUIDs must be confirmed by
-  the owner before any production grant.
+- Production migrations 0009–0016 require explicit owner approval and a verified
+  backup. No production write has been made.
+- Bart/Bart1 permanent UUIDs are unconfirmed, so no production management grant
+  exists.
+- The local recovery stack has no Realtime container; live `postgres_changes`
+  tests cannot run here.
+- Cloudflare deployment logs/configuration are unavailable.
+- Game-card payload sharing needs the Run 4.3B contract.

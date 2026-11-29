@@ -31,6 +31,12 @@ export interface ChatConversation {
   role: 'owner' | 'member';
   /** Pinned by this account; public chat is always first by rule. */
   pinned: boolean;
+  /** Notifications for this conversation are suppressed. */
+  muted: boolean;
+  /** Private group icon path (never a public URL). */
+  iconPath: string | null;
+  /** The other member's avatar in a direct message. */
+  otherAvatarPath: string | null;
   memberCount: number;
   lastActivityAt: string;
   lastMessage: ChatLastMessage | null;
@@ -45,9 +51,37 @@ export interface ForwardPreview {
   available: boolean;
 }
 
+export interface MessageReply {
+  messageId: string;
+  authorName: string;
+  body: string;
+  createdAt: string;
+  available: boolean;
+}
+
+export interface MessageReaction {
+  emoji: string;
+  count: number;
+  mine: boolean;
+}
+
+export interface MessageReceipts {
+  deliveredAt: string | null;
+  seenAt: string | null;
+}
+
+export interface InvitationPayload {
+  invitationId: string;
+  conversationId: string;
+  title: string;
+  inviterName: string;
+}
+
 export interface ChatMessage {
   id: string;
   conversationId: string;
+  kind: 'text' | 'group_invite';
+  payload: InvitationPayload | null;
   body: string | null;
   createdAt: string;
   editedAt: string | null;
@@ -56,8 +90,47 @@ export interface ChatMessage {
   moderated: boolean;
   authorId: string | null;
   authorName: string;
+  authorUsername: string | null;
+  authorAvatarPath: string | null;
   mine: boolean;
   forwarded: ForwardPreview | null;
+  replyTo: MessageReply | null;
+  reactions: MessageReaction[];
+  pinned: boolean;
+  saved: boolean;
+  receipts: MessageReceipts | null;
+}
+
+export interface SavedMessage {
+  messageId: string;
+  conversationId: string;
+  conversationKind: ChatKind;
+  conversationTitle: string;
+  authorName: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface GroupInvitation {
+  invitationId: string;
+  conversationId: string;
+  title: string;
+  inviterName: string;
+  messageId: string | null;
+  createdAt: string;
+  expiresAt: string;
+}
+
+export interface PinnedMessage {
+  messageId: string;
+  authorName: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface TypingUser {
+  userId: string;
+  name: string;
 }
 
 export interface ChatMember {
@@ -115,6 +188,9 @@ export function parseConversation(value: unknown): ChatConversation | null {
     otherUserId: nullableText(value.otherUserId),
     role: text(value.role) === 'owner' ? 'owner' : 'member',
     pinned: value.pinned === true,
+    muted: value.muted === true,
+    iconPath: nullableText(value.iconPath),
+    otherAvatarPath: nullableText(value.otherAvatarPath),
     memberCount: num(value.memberCount),
     lastActivityAt: text(value.lastActivityAt),
     lastMessage: last
@@ -143,9 +219,21 @@ export function parseMessage(value: unknown): ChatMessage | null {
   const conversationId = text(value.conversationId);
   if (!id || !conversationId) return null;
   const forwarded = isObject(value.forwarded) ? value.forwarded : null;
+  const reply = isObject(value.replyTo) ? value.replyTo : null;
+  const receipts = isObject(value.receipts) ? value.receipts : null;
+  const payload = isObject(value.payload) ? value.payload : null;
   return {
     id,
     conversationId,
+    kind: value.kind === 'group_invite' ? 'group_invite' : 'text',
+    payload: payload && text(payload.invitationId)
+      ? {
+          invitationId: text(payload.invitationId),
+          conversationId: text(payload.conversationId),
+          title: text(payload.title) || 'Group',
+          inviterName: text(payload.inviterName) || 'Someone',
+        }
+      : null,
     body: nullableText(value.body),
     createdAt: text(value.createdAt),
     editedAt: nullableText(value.editedAt),
@@ -153,15 +241,54 @@ export function parseMessage(value: unknown): ChatMessage | null {
     moderated: value.moderated === true,
     authorId: nullableText(value.authorId),
     authorName: text(value.authorName) || 'Deleted account',
+    authorUsername: nullableText(value.authorUsername),
+    authorAvatarPath: nullableText(value.authorAvatarPath),
     mine: value.mine === true,
-    forwarded: forwarded
+    // An unavailable reply/forward must not carry identity or text, even if a
+    // server bug sends them: the client drops everything but the flag.
+    replyTo: reply
+      ? reply.available === true
+        ? {
+            messageId: text(reply.messageId),
+            authorName: text(reply.authorName) || 'Unknown',
+            body: text(reply.body),
+            createdAt: text(reply.createdAt),
+            available: true,
+          }
+        : { messageId: '', authorName: 'Unknown', body: '', createdAt: '', available: false }
+      : null,
+    reactions: Array.isArray(value.reactions)
+      ? value.reactions
+          .map((entry) => {
+            if (!isObject(entry)) return null;
+            const emoji = text(entry.emoji);
+            if (!emoji) return null;
+            return {
+              emoji,
+              count: Math.max(0, num(entry.count)),
+              mine: entry.mine === true,
+            };
+          })
+          .filter((entry): entry is MessageReaction => Boolean(entry))
+      : [],
+    pinned: value.pinned === true,
+    saved: value.saved === true,
+    receipts: receipts
       ? {
-          messageId: text(forwarded.messageId),
-          conversationId: nullableText(forwarded.conversationId),
-          authorName: text(forwarded.authorName) || 'Unknown',
-          createdAt: text(forwarded.createdAt),
-          available: forwarded.available === true,
+          deliveredAt: nullableText(receipts.deliveredAt),
+          seenAt: nullableText(receipts.seenAt),
         }
+      : null,
+    forwarded: forwarded
+      ? forwarded.available === true
+        ? {
+            messageId: text(forwarded.messageId),
+            conversationId: nullableText(forwarded.conversationId),
+            authorName: text(forwarded.authorName) || 'Unknown',
+            createdAt: text(forwarded.createdAt),
+            available: true,
+          }
+        : { messageId: '', conversationId: null, authorName: 'Unknown', createdAt: '', available: false }
       : null,
   };
 }
@@ -218,6 +345,15 @@ const CHAT_ERRORS: Record<string, string> = {
   not_public: 'Only public messages can be removed.',
   report_not_found: 'That report was already handled.',
   duplicate: 'That request is already pending.',
+  social_restricted: 'Social features are paused for this account. Games and saves still work.',
+  edit_window_expired: 'Messages can only be edited within one hour.',
+  reply_unavailable: 'That message can no longer be replied to.',
+  message_expired: 'Public messages expire after 72 hours.',
+  invitation_not_found: 'That invitation is no longer available.',
+  invitation_revoked: 'That invitation was withdrawn.',
+  invalid_emoji: 'That reaction is not supported.',
+  invalid_service: 'Choose a server to report.',
+  not_manager: 'That tool is only available to authorized accounts.',
 };
 
 /** A deployment whose database has not been migrated reports it plainly. */
@@ -295,8 +431,128 @@ export const transferOwnership = (conversationId: string, userId: string) =>
     p_user: userId,
   });
 
-export const sendMessage = (conversationId: string, body: string) =>
-  call<{ messageId: string }>('geegle_chat_send', { p_conversation: conversationId, p_body: body });
+export const sendMessage = (conversationId: string, body: string, replyTo: string | null = null) =>
+  call<{ messageId: string }>('geegle_chat_send', {
+    p_conversation: conversationId,
+    p_body: body,
+    p_reply_to: replyTo,
+  });
+
+export const reactToMessage = (messageId: string, emoji: string) =>
+  call<{ added: boolean; emoji: string }>('geegle_chat_react', { p_message: messageId, p_emoji: emoji });
+
+export const pinMessage = (messageId: string, pinned: boolean) =>
+  call<{ pinned: boolean }>('geegle_chat_pin_message', { p_message: messageId, p_pinned: pinned });
+
+export const saveMessage = (messageId: string, saved: boolean) =>
+  call<{ saved: boolean }>('geegle_save_message', { p_message: messageId, p_saved: saved });
+
+export const acknowledgeMessages = (conversationId: string, seen: boolean) =>
+  call<{ acknowledged: number }>('geegle_chat_acknowledge', {
+    p_conversation: conversationId,
+    p_seen: seen,
+  });
+
+export const markConversationUnread = (conversationId: string) =>
+  call<{ status: string }>('geegle_chat_mark_unread', { p_conversation: conversationId });
+
+export const muteConversation = (conversationId: string, muted: boolean) =>
+  call<{ muted: boolean }>('geegle_chat_set_muted', {
+    p_conversation: conversationId,
+    p_muted: muted,
+  });
+
+export const setTyping = (conversationId: string, typing: boolean) =>
+  call<{ typing: boolean }>('geegle_chat_set_typing', {
+    p_conversation: conversationId,
+    p_typing: typing,
+  });
+
+export async function loadTyping(conversationId: string): Promise<TypingUser[]> {
+  const result = await call<unknown>('geegle_chat_typing', { p_conversation: conversationId });
+  if (!result.ok || !Array.isArray(result.data)) return [];
+  return result.data
+    .map((entry) => {
+      if (!isObject(entry)) return null;
+      const userId = text(entry.userId);
+      if (!userId) return null;
+      return { userId, name: text(entry.name) || 'Someone' };
+    })
+    .filter((entry): entry is TypingUser => Boolean(entry));
+}
+
+export async function loadSavedMessages(): Promise<OpResult<SavedMessage[]>> {
+  const result = await call<unknown>('geegle_saved_messages');
+  if (!result.ok) return { ok: false, error: result.error };
+  const rows = Array.isArray(result.data) ? result.data : [];
+  return {
+    ok: true,
+    data: rows
+      .map((entry) => {
+        if (!isObject(entry)) return null;
+        const messageId = text(entry.messageId);
+        const conversationId = text(entry.conversationId);
+        if (!messageId || !conversationId) return null;
+        const kind = text(entry.conversationKind) as ChatKind;
+        return {
+          messageId,
+          conversationId,
+          conversationKind: KINDS.includes(kind) ? kind : 'dm',
+          conversationTitle: text(entry.conversationTitle) || 'Conversation',
+          authorName: text(entry.authorName) || 'Unknown',
+          body: text(entry.body),
+          createdAt: text(entry.createdAt),
+        } as SavedMessage;
+      })
+      .filter((entry): entry is SavedMessage => Boolean(entry)),
+  };
+}
+
+export async function loadPinnedMessages(conversationId: string): Promise<PinnedMessage[]> {
+  const result = await call<unknown>('geegle_chat_pinned_messages', { p_conversation: conversationId });
+  if (!result.ok || !Array.isArray(result.data)) return [];
+  return result.data
+    .map((entry) => {
+      if (!isObject(entry)) return null;
+      const messageId = text(entry.messageId);
+      if (!messageId) return null;
+      return {
+        messageId,
+        authorName: text(entry.authorName) || 'Unknown',
+        body: text(entry.body),
+        createdAt: text(entry.createdAt),
+      };
+    })
+    .filter((entry): entry is PinnedMessage => Boolean(entry));
+}
+
+export async function loadGroupInvitations(): Promise<GroupInvitation[]> {
+  const result = await call<unknown>('geegle_group_invitations');
+  if (!result.ok || !Array.isArray(result.data)) return [];
+  return result.data
+    .map((entry) => {
+      if (!isObject(entry)) return null;
+      const invitationId = text(entry.invitationId);
+      const conversationId = text(entry.conversationId);
+      if (!invitationId || !conversationId) return null;
+      return {
+        invitationId,
+        conversationId,
+        title: text(entry.title) || 'Group',
+        inviterName: text(entry.inviterName) || 'Someone',
+        messageId: nullableText(entry.messageId),
+        createdAt: text(entry.createdAt),
+        expiresAt: text(entry.expiresAt),
+      };
+    })
+    .filter((entry): entry is GroupInvitation => Boolean(entry));
+}
+
+export const respondToInvitation = (invitationId: string, accept: boolean) =>
+  call<{ status: string; conversationId?: string }>('geegle_group_invitation_respond', {
+    p_invitation: invitationId,
+    p_accept: accept,
+  });
 
 export const editMessage = (messageId: string, body: string) =>
   call<{ status: string }>('geegle_chat_edit', { p_message: messageId, p_body: body });
@@ -384,7 +640,10 @@ function connectChat(userId: string) {
       .channel(`geegle:chat:${userId}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_messages' }, notifyChat)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_conversations' }, notifyChat)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_conversation_members' }, notifyChat);
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_conversation_members' }, notifyChat)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_message_reactions' }, notifyChat)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_message_receipts' }, notifyChat)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_typing' }, notifyChat);
     chatChannel = channel;
     channel.subscribe();
   });
@@ -509,6 +768,76 @@ export async function deleteBackgroundImage(path: string, userId: string): Promi
   if (!isSupabaseConfigured) return;
   if (!path.startsWith(`${userId}/`)) return;
   await supabase.storage.from(BACKGROUND_BUCKET).remove([path]);
+}
+
+// --- group icons ----------------------------------------------------------
+
+export const GROUP_ICON_BUCKET = 'geegle-group-icons';
+
+/** Reuses the avatar pipeline's square JPEG output for a group icon. */
+export async function prepareGroupIcon(
+  file: File,
+): Promise<{ ok: boolean; blob?: Blob; error?: string }> {
+  if (!ALLOWED_TYPES.includes(file.type)) {
+    return { ok: false, error: 'Choose a PNG, JPEG or WebP image.' };
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    return { ok: false, error: 'That image is too large (15 MB maximum).' };
+  }
+  try {
+    const bitmap = await createImageBitmap(file);
+    const side = Math.min(bitmap.width, bitmap.height);
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const context = canvas.getContext('2d');
+    if (!context) return { ok: false, error: 'That image could not be processed.' };
+    context.drawImage(
+      bitmap,
+      (bitmap.width - side) / 2,
+      (bitmap.height - side) / 2,
+      side,
+      side,
+      0,
+      0,
+      256,
+      256,
+    );
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => {
+      canvas.toBlob(resolve, 'image/jpeg', 0.9);
+    });
+    return blob ? { ok: true, blob } : { ok: false, error: 'That image could not be processed.' };
+  } catch {
+    return { ok: false, error: 'That image could not be read.' };
+  }
+}
+
+export async function uploadGroupIcon(
+  conversationId: string,
+  blob: Blob,
+): Promise<OpResult<string>> {
+  if (!isSupabaseConfigured) return unavailable<string>();
+  const path = `${conversationId}/${Date.now()}.jpg`;
+  const { error } = await supabase.storage
+    .from(GROUP_ICON_BUCKET)
+    .upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+  if (error) return { ok: false, error: 'That group icon could not be uploaded.' };
+  const saved = await call<{ iconPath: string | null }>('geegle_chat_set_icon', {
+    p_conversation: conversationId,
+    p_path: path,
+  });
+  if (!saved.ok) return { ok: false, error: saved.error };
+  return { ok: true, data: path };
+}
+
+export async function groupIconUrl(path: string): Promise<string | null> {
+  if (!isSupabaseConfigured) return null;
+  const { data, error } = await supabase.storage
+    .from(GROUP_ICON_BUCKET)
+    .createSignedUrl(path, 60 * 60);
+  if (error || !data?.signedUrl) return null;
+  return data.signedUrl;
 }
 
 // --- presentation helpers --------------------------------------------------

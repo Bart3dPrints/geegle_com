@@ -5,6 +5,21 @@ export const AVATAR_BUCKET = 'geegle-avatars';
 const AVATAR_DIMENSION = 256;
 const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
+export type ProfileRelation =
+  | 'self'
+  | 'friend'
+  | 'request_sent'
+  | 'request_received'
+  | 'blocked'
+  | 'none';
+
+export type ProfileCard = Profile & {
+  relation: ProfileRelation;
+  requestId: string | null;
+  canMessage: boolean;
+  restricted: boolean;
+};
+
 export type Profile = {
   userId: string;
   username: string;
@@ -38,6 +53,50 @@ export async function loadProfile(userId?: string): Promise<OpResult<Profile>> {
       mine: Boolean(row.mine),
     },
   };
+}
+
+export async function loadProfileCard(userId: string): Promise<OpResult<ProfileCard>> {
+  if (!isSupabaseConfigured) return unavailable();
+  const { data, error } = await supabase.rpc('geegle_profile_card', { p_user: userId });
+  if (error) return { ok: false, error: 'That profile could not be loaded.' };
+  if (!data) return { ok: false, error: 'That profile is not available.' };
+  const row = data as Record<string, unknown>;
+  const relation = String(row.relation ?? 'none') as ProfileRelation;
+  return {
+    ok: true,
+    data: {
+      userId: String(row.userId ?? ''),
+      username: String(row.username ?? ''),
+      alias: typeof row.alias === 'string' ? row.alias : null,
+      bio: typeof row.bio === 'string' ? row.bio : null,
+      avatarPath: typeof row.avatarPath === 'string' ? row.avatarPath : null,
+      mine: Boolean(row.mine),
+      relation,
+      requestId: typeof row.requestId === 'string' ? row.requestId : null,
+      canMessage: row.canMessage === true,
+      restricted: row.restricted === true,
+    },
+  };
+}
+
+export async function changeUsername(next: string): Promise<OpResult<string>> {
+  if (!isSupabaseConfigured) return unavailable();
+  const { data, error } = await supabase.rpc('geegle_change_username', {
+    p_username: next.trim().toLowerCase(),
+  });
+  if (error) {
+    const raw = (error.message ?? '').toLowerCase();
+    if (raw.includes('username_taken')) return { ok: false, error: 'That username is already taken.' };
+    if (raw.includes('username_invalid')) {
+      return { ok: false, error: 'Use 3–20 letters, numbers or underscores.' };
+    }
+    if (raw.includes('rate_limited')) return { ok: false, error: 'Too many changes. Try again later.' };
+    return { ok: false, error: 'Your username could not be changed.' };
+  }
+  // The auth token still carries the old synthetic address until refreshed;
+  // refreshing makes the new handle show immediately and keeps sign-in valid.
+  await supabase.auth.refreshSession();
+  return { ok: true, data: String((data as { username?: string })?.username ?? next) };
 }
 
 export async function saveProfile(alias: string, bio: string): Promise<OpResult<null>> {

@@ -131,3 +131,38 @@ app that is not packaged for Workers (Vite SPA plus Supabase client, served
 statically). They remain **BLOCKED** pending the actual deployment logs and an
 owner decision to adopt Cloudflare, which would be a new deployment target, not
 a bug fix.
+
+## Run 4.3A addendum — migration 0016
+
+`0016_geegle_run43a_social.sql` is additive and idempotent. It must be applied
+after `0015_geegle_profile_fields.sql` and before any Run 4.3B/5 migration that
+references its tables or RPCs.
+
+Deployment order for the owner-approved window:
+
+1. Verified production backup (`pg_dump`, restored once into an isolated
+   database and checked).
+2. Apply 0009 → 0010 → 0011 → 0012 → 0013 → 0014 → 0015 → 0016 in order.
+   Each file runs transactionally through the Supabase CLI; never renumber an
+   applied file.
+3. Post-checks: `geegle_profiles` has alias/bio/avatar columns; `geegle_chat_*`
+   RPCs exist with the expected signatures; `geegle_notifications`,
+   `geegle_chat_prefs`, `geegle_message_receipts`, `geegle_group_invitations`,
+   `geegle_deleted_items`, `geegle_managers` and `geegle_server_reports` exist;
+   `geegle_purge_expired_public()` runs; RLS is enabled and direct client writes
+   are revoked.
+4. Smoke: sign in, DM send/receipt, notification, profile alias, blocked list,
+   group invitation accept, Deleted tab, manager refusal for a non-manager.
+5. Forward fix only: if a statement fails mid-file, inspect whether it committed,
+   then ship a new migration that repairs it. Do not re-run 0016 blindly.
+
+Compatibility risks: 0016 redefines `geegle_chat_messages`,
+`geegle_chat_send`, `geegle_chat_set_background` and notification functions.
+Clients from before the deploy tolerate the additive JSON fields. The Realtime
+publication additions are idempotent. The receipts table grants author-only
+SELECT so Realtime can deliver receipt changes; recipients still cannot read
+another account's receipts.
+
+Scheduling: `geegle_purge_expired_public()` must be scheduled by the owner's
+database scheduler (pg_cron or an equivalent) after deployment. This repository
+does not create production schedules.

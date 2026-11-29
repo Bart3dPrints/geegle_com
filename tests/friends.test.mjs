@@ -34,9 +34,9 @@ test('a social snapshot keeps only permitted fields', () => {
     outgoing: [],
     blocked: [{ userId: 'c', username: 'cat', location: 'here' }],
   });
-  assert.deepEqual(Object.keys(parsed.friends[0]).sort(), ['since', 'userId', 'username']);
-  assert.deepEqual(Object.keys(parsed.incoming[0]).sort(), ['createdAt', 'requestId', 'userId', 'username']);
-  assert.deepEqual(Object.keys(parsed.blocked[0]).sort(), ['userId', 'username']);
+  assert.deepEqual(Object.keys(parsed.friends[0]).sort(), ['alias', 'avatarPath', 'since', 'userId', 'username']);
+  assert.deepEqual(Object.keys(parsed.incoming[0]).sort(), ['alias', 'avatarPath', 'createdAt', 'requestId', 'userId', 'username']);
+  assert.deepEqual(Object.keys(parsed.blocked[0]).sort(), ['alias', 'userId', 'username']);
 });
 
 test('a malformed social snapshot degrades to empty lists', () => {

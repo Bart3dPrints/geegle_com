@@ -49,6 +49,7 @@ import { ProxyCard } from './components/ProxyCard';
 import { YouTubeApp } from './components/YouTubeApp';
 import { Friends } from './components/Friends';
 import { Chat } from './components/Chat';
+import { Notifications } from './components/Notifications';
 import { VisitorCounter } from './components/VisitorCounter';
 import { useSocialPresence } from './hooks/useSocialPresence';
 import { DevelopmentNotice } from './components/DevelopmentNotice';
@@ -85,6 +86,7 @@ import {
   type TabIdentity,
 } from './lib/tabIdentity';
 import { loadTabIdentity, saveTabIdentity } from './lib/userData';
+import { forgetSavedAccount, rememberSession, refreshRememberedToken } from './lib/accounts';
 import { fontStack, timeSettingsOf } from './lib/personalization';
 import { applyTheme } from './theme/apply';
 import { resolveTheme } from './theme/palette';
@@ -149,9 +151,10 @@ const SEARCHABLE = [...new Map([...legacyCatalog, ...APPS_GRID].map((entry) => [
 const SEARCH_INDEX = buildSearchIndex(SEARCHABLE);
 const APP_SEARCH_INDEX = buildSearchIndex(APPS_GRID);
 
-type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'chat';
+type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'notifications' | 'chat';
 
-const TABS: Tab[] = ['games', 'apps', 'proxies', 'friends', 'chat'];
+// Notifications sits immediately to the left of Chat.
+const TABS: Tab[] = ['games', 'apps', 'proxies', 'friends', 'notifications', 'chat'];
 
 function prefersDark(): boolean {
   try {
@@ -237,6 +240,27 @@ export default function App() {
   const authFromReminderRef = useRef(false);
   const reduceMotion = useReducedMotion();
 
+  // Saved accounts keep a refresh token (never a password) so switching does
+  // not ask for one again. The directory follows Supabase's token rotation.
+  useEffect(() => {
+    if (!auth.session) return;
+    rememberSession(auth.session);
+    refreshRememberedToken(auth.session);
+  }, [auth.session]);
+
+  // "Add another account" signs out locally, then reloads here with a flag so
+  // the sign-in form opens while the previous account stays saved.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('addAccount') !== '1') return;
+    params.delete('addAccount');
+    const query = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
+    authFromReminderRef.current = false;
+    setAuthMode('login');
+    setAuthOpen(true);
+  }, []);
+
   const { theme, setTheme, dark } = useTheme();
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia('(prefers-color-scheme: dark)').matches,
@@ -261,6 +285,11 @@ export default function App() {
   const [announcementOpen, setAnnouncementOpen] = useState(false);
 
   const [tab, setTab] = useState<Tab>('games');
+  const [chatTarget, setChatTarget] = useState<{
+    conversationId: string;
+    messageId: string | null;
+    nonce: number;
+  } | null>(null);
   const [unread, setUnread] = useState<ChatUnreadSummary>(() => getUnreadSummary());
   const [active, setActive] = useState<GameEntry | null>(null);
   const [youtubeOpen, setYoutubeOpen] = useState(false);
@@ -722,6 +751,7 @@ export default function App() {
     try {
       const error = await auth.signOut();
       if (error) setSyncError(`Could not sign out: ${error}`);
+      else if (userId) forgetSavedAccount(userId);
     } finally {
       transitionRef.current = false;
     }
@@ -1392,9 +1422,49 @@ export default function App() {
           />
         )}
 
+        {tab === 'notifications' && (
+          <Notifications
+            userId={userId}
+            onRequestSignIn={() => {
+              authFromReminderRef.current = false;
+              setAuthOpen(true);
+              setAuthMode('login');
+            }}
+            onNavigate={(target) => {
+              void (async () => {
+                if (!await closeGame()) return;
+                setActive(null);
+                setActiveProxy(null);
+                if (target.tab === 'chat' && target.conversationId) {
+                  setChatTarget({
+                    conversationId: target.conversationId,
+                    messageId: target.messageId ?? null,
+                    nonce: Date.now(),
+                  });
+                  setTab('chat');
+                  return;
+                }
+                if (target.tab === 'settings') {
+                  setSettingsTab((target.settingsTab as SettingsTab) ?? 'preferences');
+                  setSettingsOpen(true);
+                  return;
+                }
+                if (target.tab === 'friends') {
+                  setTab('friends');
+                  return;
+                }
+                setTab('notifications');
+              })();
+            }}
+          />
+        )}
+
         {tab === 'chat' && (
           <Chat
+            key={chatTarget?.nonce ?? 'chat'}
             userId={userId}
+            initialConversationId={chatTarget?.conversationId ?? null}
+            initialMessageId={chatTarget?.messageId ?? null}
             onRequestSignIn={() => {
               authFromReminderRef.current = false;
               setAuthOpen(true);

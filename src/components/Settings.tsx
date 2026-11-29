@@ -15,7 +15,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { X, KeyRound, LogOut, Loader2, Check, Upload, Image as ImageIcon } from 'lucide-react';
+import { X, KeyRound, Loader2, Check, Upload, Image as ImageIcon } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import {
   DEFAULT_APPEARANCE_SETTINGS,
@@ -35,6 +35,10 @@ import { PasswordInput } from './PasswordInput';
 import { Changelog } from './Changelog';
 import { BlockedAccounts } from './BlockedAccounts';
 import { ProfileSettings } from './ProfileSettings';
+import { AccountPanel } from './settings/AccountPanel';
+import { DeletedItems } from './settings/DeletedItems';
+import { ReportsPanel } from './settings/ReportsPanel';
+import { recordDeletion } from '../lib/recovery';
 import {
   DEFAULT_SHORTCUT,
   isAllowedShortcutKey,
@@ -67,6 +71,7 @@ const TABS = [
   { key: 'preferences', label: 'Preferences' },
   { key: 'time', label: 'Time & Date' },
   { key: 'tab', label: 'Tab appearance' },
+  { key: 'deleted', label: 'Deleted' },
   { key: 'changelog', label: 'Changelog' },
 ] as const;
 export type SettingsTab = (typeof TABS)[number]['key'];
@@ -387,6 +392,8 @@ export function Settings({
   };
 
   const resetAll = () => {
+    // A replaced layout is recoverable for 30 days from Settings → Deleted.
+    if (userId) void recordDeletion('appearance', 'Appearance settings', { ...draft });
     queue({ ...DEFAULT_APPEARANCE_SETTINGS });
     setMessage(null);
   };
@@ -917,6 +924,8 @@ export function Settings({
 
                 <BlockedAccounts username={username} />
 
+                <ReportsPanel userId={userId} />
+
                 <section className="mb-6" aria-label="Guest reminder">
                   <p className="mb-2 text-xs text-[var(--geegle-muted)]">
                     The guest account reminder can be turned back on.
@@ -1003,12 +1012,9 @@ export function Settings({
                   </section>
                 )}
 
-                {username ? (
+                {username && userId ? (
                   <section aria-label="Account">
-                    <p className="mb-4 text-sm text-[var(--geegle-muted)]">
-                      Signed in as <b className="text-neutral-900">{username}</b>.
-                    </p>
-                    <form onSubmit={changePassword} className="mb-4">
+                    <form onSubmit={changePassword} className="mb-5">
                       <div className="mb-2 flex items-center gap-2 text-sm font-medium">
                         <KeyRound size={14} /> Change password
                       </div>
@@ -1034,9 +1040,7 @@ export function Settings({
                         {busy ? <Loader2 className="animate-spin" size={16} /> : <Check size={16} />} Update password
                       </button>
                     </form>
-                    <button className="btn-secondary w-full" onClick={onSignedOut}>
-                      <LogOut size={16} /> Log out
-                    </button>
+                    <AccountPanel userId={userId} username={username} onSignedOut={onSignedOut} />
                   </section>
                 ) : (
                   <p className="text-sm text-[var(--geegle-muted)]">
@@ -1229,6 +1233,21 @@ export function Settings({
                   </button>
                 </div>
               </section>
+            )}
+
+            {tab === 'deleted' && (
+              <DeletedItems
+                userId={userId}
+                onRestored={async (item) => {
+                  if (item.itemType !== 'appearance') return;
+                  const next = {
+                    ...DEFAULT_APPEARANCE_SETTINGS,
+                    ...(item.payload as Partial<AppearanceSettings>),
+                  };
+                  setDraft(next);
+                  await onSaveAppearance(next);
+                }}
+              />
             )}
 
             {tab === 'changelog' && <Changelog />}

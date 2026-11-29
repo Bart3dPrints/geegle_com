@@ -1268,3 +1268,24 @@ upload/ambient, 34/34 UI/appearance, 12/12 Run 4.2. Production migrations
 0009–0014 are still not applied and require explicit owner approval; the hosted
 isolated project still lacks the social/chat schema. No merge, moderator
 appointment, purchase or Run 5 work was done.
+
+## Run 4.3A continuation (2026-11-29, PR #25)
+
+Branch `feature/geegle-run4-3a`, PR #25, never merged. This continuation added
+profiles/avatars/aliases throughout, server-side username changes, account
+switching, caller-scoped active sessions and login notices, management tools
+with audit, blocking display preferences, messaging completion (replies,
+reactions, pins, saved, copy, mentions, typing, unread handling, mute), genuine
+receipts, hidden unsends, 72-hour public retention, group invitations with
+explicit acceptance, the notification centre, server reports, 30-day recovery,
+personal public-chat backgrounds and tutorial hooks.
+
+Verification: 233/233 tests, typecheck pass, lint 0 errors, production build
+pass, 12/12 database sections pass, and 30/30 two-account browser checks. Full
+per-requirement evidence is in `docs/RUN4_3A_VERIFICATION.md`.
+
+Remaining blockers: production migrations 0009–0016 need owner approval and a
+verified backup; Bart/Bart1 UUIDs are unconfirmed for management grants; the
+local stack has no Realtime container; Cloudflare logs are unavailable; game-card
+payload sharing waits on Run 4.3B; several Run 4 environmental gaps were not
+rerun. Production was not modified and nothing was merged.
