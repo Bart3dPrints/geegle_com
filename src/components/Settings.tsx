@@ -34,6 +34,7 @@ import { prepareWallpaper } from '../lib/wallpaper';
 import { PasswordInput } from './PasswordInput';
 import { Changelog } from './Changelog';
 import { BlockedAccounts } from './BlockedAccounts';
+import { ProfileSettings } from './ProfileSettings';
 import {
   DEFAULT_SHORTCUT,
   isAllowedShortcutKey,
@@ -61,6 +62,7 @@ const BACKGROUNDS = ['#fafafa', '#ffffff', '#e5e5e5', '#202020', '#181818'];
 const CARDS = ['#ffffff', '#f5f5f5', '#e5e5e5', '#2c2c2c', '#252525'];
 const TABS = [
   { key: 'theme', label: 'Theme' },
+  { key: 'profile', label: 'Profile' },
   { key: 'appearance', label: 'Appearance' },
   { key: 'preferences', label: 'Preferences' },
   { key: 'time', label: 'Time & Date' },
@@ -146,6 +148,7 @@ function GroupHeading({
 
 export function Settings({
   username,
+  userId,
   showRecent,
   onShowRecentChange,
   appearance,
@@ -166,6 +169,7 @@ export function Settings({
   onSignedOut,
 }: {
   username: string | null;
+  userId: string | null;
   showRecent: boolean;
   onShowRecentChange: (visible: boolean) => void;
   appearance: AppearanceSettings;
@@ -1041,6 +1045,8 @@ export function Settings({
                 )}
               </>
             )}
+
+            {tab === 'profile' && <ProfileSettings userId={userId} />}
 
             {tab === 'time' && (
               <section aria-labelledby="settings-time" className="space-y-5">

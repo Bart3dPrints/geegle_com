@@ -1224,6 +1224,7 @@ export default function App() {
           <Settings
             initialTab={settingsTab}
             username={auth.user ? auth.username : null}
+            userId={userId}
             showRecent={showRecent}
             onShowRecentChange={handleShowRecent}
             tabIdentity={tabIdentity}
