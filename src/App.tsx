@@ -567,6 +567,11 @@ export default function App() {
   // Steps name the destination; the shell performs the real navigation.
   const tutorialNavigate = useCallback((navigation: TutorialNavigation | undefined) => {
     if (!navigation) return;
+    // A tour owns the screen. Transient dialogs from the library entry (the
+    // notice and the pending-launch reminder) would otherwise sit above the
+    // spotlight and make the highlighted control unclickable.
+    setNoticeOpen(false);
+    setReminderOpen(false);
     if (navigation.view === 'library') setShowLanding(false);
     if (navigation.scrollTop) window.scrollTo({ top: 0 });
     if (navigation.expandCategories) setCategoriesCollapsed(false);
@@ -1318,7 +1323,14 @@ export default function App() {
           <Settings
             initialTab={settingsTab}
             tutorialProgress={tutorialProgress}
-            onStartTutorial={(section) => tutorial.start(section)}
+            onStartTutorial={(section) => {
+              // The tour runs over the library; leaving Settings (the button
+              // that started it) open would hide the very targets it points at.
+              setSettingsOpen(false);
+              setNoticeOpen(false);
+              setReminderOpen(false);
+              tutorial.start(section);
+            }}
             username={auth.user ? auth.username : null}
             showRecent={showRecent}
             onShowRecentChange={handleShowRecent}
@@ -1373,7 +1385,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {reminderOpen && pendingLaunch && (
+        {reminderOpen && pendingLaunch && !tutorial.active && (
           <AccountReminder
             onSignIn={() => {
               authFromReminderRef.current = true;
@@ -1400,7 +1412,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {noticeOpen && !showLanding && (
+        {noticeOpen && !showLanding && !tutorial.active && (
           <LibraryNotice
             onDismiss={() => setNoticeOpen(false)}
             onDismissForever={() => {

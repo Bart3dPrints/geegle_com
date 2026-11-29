@@ -1,73 +1,136 @@
 # Run 4.3C — Onboarding, tutorials and release notes
 
-Branch: `feature/geegle-run4-3c-onboarding-release` (draft PR, not merged)
+Branch: `feature/geegle-run4-3c-onboarding-release` (draft PR #28, not merged)
 Base: `main` at `cf95827`
 Release: `1.5.0` — "Onboarding"
 
 Status vocabulary: **VERIFIED** (with environment), **IMPLEMENTED BUT UNVERIFIED**,
 **BLOCKED**, **NOT STARTED**.
 
+Environment used for this pass: local Chromium (Freebuff browser, incognito
+partition), Vite dev server on `127.0.0.1:5175`, isolated Supabase stack
+`geegle-run43c-qa` (API `127.0.0.1:54341`, migrations 0001–0014, temporary
+accounts only). No production credentials, no production infrastructure, no
+merge.
+
 ## What shipped
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| Handwritten startup wordmark, stroke by stroke | VERIFIED — local Chromium, 1440×900 | `docs/evidence/startup-wordmark-v3.png`; six SVG `pathLength=1` strokes staggered 40–1840 ms, fade-out, then chrome and card reveal |
-| Startup plays once per successful unlock, not per reload | IMPLEMENTED BUT UNVERIFIED against the real gate | `markStartupPending()` is called from `entryGate.verifyEntryPassword`; the shell consumes the flag once. Main has no entry-gate UI yet, so the browser check fired the documented `geegle:entry-unlocked` hand-off instead |
-| Reduced motion | IMPLEMENTED BUT UNVERIFIED in a browser | `usePrefersReducedMotion` skips the sequence and consumes the flag; global CSS also removes the animations. No OS-level reduced-motion profile was exercised |
-| Bottom-right version indicator | VERIFIED — local Chromium, 1440×900 and 390×844 | `V1.5.0`, 10 px, `pointer-events: none`, at `331,821–363,836` in the 390-wide viewport; does not cover controls |
-| Release announcement, once per release | VERIFIED — guest, local Chromium | Version, features, four changelog entries, real new entries (`Everythingle`, `GUST`); "Not now" writes `geegle-release-ack:guest = "1.5.0"` and the region is absent after reload |
-| Authenticated release acknowledgment | BLOCKED — no Supabase env in this workspace | Persistence path writes `settings.releaseAcknowledged`; not exercised |
-| Spotlight on the real element, sharp, surroundings dimmed and blurred | VERIFIED — local Chromium, 1440×900 and 390×844 | Four `backdrop-blur-[3px]` / `bg-black/45` panels around the target, ring on the target, card 320×167; see `spotlight-first-step.png` and `spotlight-mobile-390.png` |
-| Card placement, viewport clamping | VERIFIED | Card stayed inside the viewport across all 29 available steps at both sizes; settings targets place it beside the panel at `left 409–540` |
-| Exact navigation | VERIFIED | Step 1: `Skip` + `Next`; intermediate: `Skip` + `Back` + `Next`; step 29: `Skip` + `Back` + `Finish`; Skip sits at the card's left edge, Back/Next/Finish at the right edge |
+| Handwritten startup wordmark, stroke by stroke | VERIFIED — earlier foreground Chromium run, 1440×900 | `docs/evidence/startup-wordmark-v3.png`; six SVG `pathLength=1` strokes staggered 40–1840 ms, fade-out, then chrome and card reveal |
+| Startup plays once per successful unlock, not per reload | VERIFIED at the module contract; browser unlock BLOCKED | `tests/entry-gate.test.mjs` now records `markStartupPending` and proves it fires once for `{valid:true}` and never for invalid, rate-limited, empty or unconfigured results. Red-green checked by deleting the call (test fails) and restoring it (passes). `tests/startup.test.mjs` proves one pending mark is consumed once and an ordinary reload does not replay. Live proof needs the gate UI, which does not exist on this branch (see Blockers) |
+| Reduced motion | IMPLEMENTED; browser check BLOCKED | `usePrefersReducedMotion` skips the sequence and consumes the flag; global CSS removes the animations. The browser surface in this session was backgrounded, so no live reduced-motion playback could be observed |
+| Bottom-right version indicator | VERIFIED — earlier foreground Chromium run, 1440×900 and 390×844 | `V1.5.0`, 10 px, `pointer-events: none`, at `331,821–363,836` in the 390-wide viewport; does not cover controls |
+| Release announcement, once per release | VERIFIED — local Chromium and isolated Supabase | Version, features, four changelog entries, real new entries (`Everythingle`, `GUST`); "Not now"/start writes `geegle-release-ack:<owner>` and the region is absent afterwards |
+| Authenticated release acknowledgment | VERIFIED — isolated Supabase, two temporary accounts | Account A finished the release tour; `geegle_user_settings.settings.releaseAcknowledged = "1.5.0"`. After deleting A's local `geegle-release-ack` key and reloading, the announcement stayed hidden and the value was restored from the server |
+| Spotlight on the real element, sharp, surroundings dimmed and blurred | VERIFIED — earlier foreground Chromium run, 1440×900 and 390×844 | Four `backdrop-blur-[3px]` / `bg-black/45` panels around the target, ring on the target, card 320×167; see `spotlight-first-step.png` and `spotlight-mobile-390.png` |
+| Card placement, viewport clamping | VERIFIED | Card stayed inside the viewport across all available steps at both sizes; settings targets place it beside the panel |
+| Exact navigation | VERIFIED | Step 1: `Skip` + `Next`; intermediate: `Skip` + `Back` + `Next`; final: `Skip` + `Back` + `Finish`, including the two-step release tour (`Skip`, `Back`, `Finish` measured in this session); Skip at the card's left edge, the others at the right edge |
 | Skip, Back, Finish | VERIFIED | Skip dismissed the tour and the page stayed usable; Back returned 2 → 1; Finish closed the tour and recorded completion |
-| Completion persistence | VERIFIED — guest, localStorage | `geegle-tutorial-progress:guest` holds feature → version entries; Tutorial tab reports `29 of 29 steps` |
-| Section replay without the full tour | VERIFIED | "Getting started" replay showed `GETTING STARTED · 1 OF 7` |
+| Completion persistence | VERIFIED — guest and authenticated | Guest keys stay in `:guest`; signed-in progress is written to `geegle_user_settings.settings.tutorialProgress` and restored with the local key removed |
+| Section replay without the full tour | VERIFIED | "Getting started" replay showed `GETTING STARTED · 1 OF 7`; full-tour replay from Settings restarts at `1 OF 34` |
 | Missing targets do not break the page | VERIFIED after fix | With the first target hidden, the fallback card centred at `560,367` in 1440×900, opacity 1, no spotlight hole, Skip/Next still worked |
-| Navigation between pages during the tour | VERIFIED | The 29 steps moved through library, apps, account, friends, chat and settings destinations; no dead step was presented |
-| Pending features hidden | VERIFIED by tests and by the 29-step count | `selectTutorialSteps` excludes pending entries; section progress counts only available steps |
-| Registry validates coverage | VERIFIED | 87 steps over 85 declared features, 0 features without a registration; pending steps carry targets that are intentionally not rendered |
+| Navigation between pages during the tour | VERIFIED | The steps moved through library, apps, account, friends, chat and settings destinations; no dead step was presented |
+| Keyboard-only use and focus trap | VERIFIED — local Chromium | Focus lands on the dialog card on open/step change; `Tab` cycles card → Skip → Next → Skip; `Shift+Tab` wraps Next → Skip; `Escape` closes the tour; the dialog keeps `role="dialog"`, `aria-modal`, `aria-labelledby`/`aria-describedby` |
+| Screen-reader step announcement | IMPLEMENTED | `sr-only` `aria-live="polite"` region announces "Step N of M: title" once per step; the overlay is labelled by title and described by the instruction |
+| Background cannot intercept tour interactions | FIXED and VERIFIED by code + DOM hit-testing | The four spotlight panels cover everything outside the target hole; starting a tour now closes Settings, and the library notice / pending-launch reminder are not rendered while a tour is active |
+| Touch target size | FIXED and measured | Skip is `-mx-1 inline-flex min-h-6 items-center px-1`, measured 32×24 px, inside the card's padded hit area |
+| Focus returns after dismissal | FIXED; live proof contaminated by the backgrounded browser | On unmount the previous element is focused if it is still connected, otherwise the stable header Settings button. Previously a tour started from Settings tried to focus the Replay button after its dialog unmounted and focus fell to the document |
+| Pending features hidden | VERIFIED by tests and counts | `selectTutorialSteps` excludes pending entries; section progress counts only available steps |
+| Registry validates coverage | VERIFIED | 87 steps over 85 declared features in 9 sections, 0 features without a registration; every available step's target is a real `data-tutorial` anchor; every pending target is absent from this branch |
 | Development guideline + automated validation | VERIFIED | `docs/DEVELOPMENT_GUIDELINES.md`; `tests/tutorial-registry.test.mjs` fails on a missing registration, a broken available target, or a pending step leaking into a run |
 
 The full coverage list is registered, but it is **not** complete as a working
-tutorial: only features that exist in this base branch are `available`. The
-remaining entries are `pending` and are deliberately invisible.
+tutorial: only features that exist in this base branch are `available`.
+
+## Registry reconciliation with the open runs
+
+Counts on this branch: **87 steps — 34 available, 53 pending — 85 declared
+features, 9 sections**. All 53 pending targets were checked against the source:
+**0 of 53 anchors exist on this branch**, so none can be activated here without
+shipping another branch's feature. They stay pending with their intended
+targets.
+
+- **PR #27 (Run 4.3B, library customization).** Still carries copies of the
+  whole engine (`src/tutorials/registry.ts`, `logic.ts`, `types.ts`,
+  `useTutorial.ts`, `TutorialOverlay.tsx`, `TutorialSettings.tsx`). That is a
+  competing implementation. PR #28's engine in `src/tutorials` is authoritative;
+  when #27 merges it must delete its copies and register its steps in this
+  registry. Not changed from this branch, per the no-overwrite rule.
+- **PR #24 (Run 4.4, advanced search/filtering).** Adds
+  `src/lib/tutorialSteps.ts` with anchor IDs only (no engine). Its
+  `library.filters` feature is already registered pending here; the anchor
+  (`library-filters`) is absent on this branch.
+- **PR #26 (Run 5, cloud saves).** Also adds `src/lib/tutorialSteps.ts` with
+  player anchors (`launch-game`, `cloud-save`, `save-sync`, `reset-game`,
+  `restore-save`, `recover-error`). `library.cloud-saves` is registered pending;
+  the `cloud-save` anchor is absent here.
+- **PR #25 (Run 4.3A, accounts).** No tutorial engine and no entry-gate UI.
+  `entry.unlock` / `entry-password` stays pending until that gate exists.
+
+PRs #24 and #26 add two different `src/lib/tutorialSteps.ts` files; whichever
+merges second must fold its anchors into the authoritative registry rather than
+importing a second step list.
+
+## Authenticated synchronization — isolated Supabase
+
+Two temporary accounts (`qa43c_a`, `qa43c_b`) on `geegle-run43c-qa`, created via
+`/auth/v1/signup` with the synthetic username addresses the app derives.
+
+| Check | Result |
+| --- | --- |
+| Progress writes to the account | A finished the release tour → DB `{"settings.tutorial":"1.5.0","release.announcement":"1.5.0"}`, local `geegle-tutorial-progress:<A uuid>` |
+| Persists without the local cache | A's local progress and ack keys deleted, page reloaded → Settings still reported the restored progress and the announcement stayed hidden |
+| Isolated between accounts | B signed in fresh: `0 of 34 steps`, announcement visible, B's row only had its own one step; A's row unchanged |
+| Account switching does not leak | Switching B → A restored A's progress/ack; switching A → B showed B's own state; per-owner storage keys never cross |
+| Guest progress on sign-in | Guest keys (`geegle-tutorial-progress:guest`) remain separate and are **not** merged into the account; the signed-in account starts from its own server record. This is the current designed behavior of the owner-keyed store, not a merge policy |
+| New release shows only intended steps | A/B with `1.5.0` acknowledged saw no announcement; the release tour contained exactly the 2 new-feature steps; the full tour remained 34 steps |
+
+The isolated stack's API and DB were reachable; `tests/presence-identity.test.mjs`
+also ran green against it. The full browser tab used for this work was
+backgrounded by the host, so Chromium throttled `requestAnimationFrame`; Motion
+entrance/exit animations froze mid-flight. Data, focus, keyboard and DOM checks
+remain valid; animation playback and screenshots from this session are not.
 
 ## Gates
 
 | Command | Result |
 | --- | --- |
-| `bun test tests` | 212 pass, 1 error — `tests/presence-identity.test.mjs` cannot start because `.env.qa.local` is absent in this workspace. Every other file passed |
+| `bun test tests` (with `GEEGLE_DB_URL` for the isolated DB) | 221 pass, 0 fail, 31 files |
 | `bun run typecheck` | exit 0 |
-| `bun run lint` | exit 0, 0 errors, 2 pre-existing warnings |
-| `bun run build` | exit 0; Vite chunk-size warning only. The build rewrote `src/data/changelog.json` identically |
+| `bun run lint` | exit 0, 0 errors, 2 pre-existing `react-refresh` warnings in `src/theme/Ambient.tsx` |
+| `bun run build` | exit 0; Vite chunk-size warning only |
 
-## Defects found and fixed during browser verification
+## Defects found and fixed during this pass
 
-1. **Fallback card was invisible and pushed off-centre.** The Motion entrance
-   animation owns `transform`, which overwrote the `translate(-50%, -50%)` used to
-   centre the card when a target is missing. Centring now uses the standalone
-   `translate` property, so the fallback is centred and visible.
-2. **The wordmark read as "Geoqle".** The two `e` glyphs closed into `o` shapes
-   and the old closing flourish looked like a macron. The paths were redrawn as a
-   six-letter handwritten `G e e g l e` with an open `e` bowl, a tall `l`
-   ascender and no stray flourish.
+1. **Tour started from Settings left Settings open**, covering the library and
+   making the first step's target unclickable. Starting a tour now closes
+   Settings and the transient library dialogs.
+2. **Entry notice/reminder could sit above the spotlight.** They are no longer
+   rendered while a tour is active, so no state race can put a dialog over a
+   target.
+3. **Skip's touch target was too small.** Raised to a 32×24 hit area without
+   changing its muted, underlined look.
+4. **Focus was lost when the tour was started from Settings.** The previous
+   element (a Replay button inside the closing dialog) no longer existed on
+   dismissal; focus now falls back to the stable header Settings button.
+5. **Fallback card was invisible and pushed off-centre** (earlier pass). Motion's
+   `transform` overwrote the translate used to centre it; centring now uses the
+   standalone `translate` property.
+6. **The wordmark read as "Geoqle"** (earlier pass). The paths were redrawn as a
+   six-letter handwritten `G e e g l e`.
 
 ## Pending tutorial dependencies
 
 Registered as `pending` and never shown until the feature exists and is tested:
 
-- **Run 4.3A — entry gate.** `entry.unlock` / `entry-password` was added to the
-  registry for the unlock step; it becomes available when the gate lands. The
-  gate must call `markStartupPending()` on success (already wired in
-  `src/lib/entryGate.ts`).
+- **Run 4.3A — entry gate.** `entry.unlock` / `entry-password`; the gate must call
+  `markStartupPending()` on success (already wired in `src/lib/entryGate.ts`).
 - **Run 4.3B — library experience.** Grid/list views and display sizes,
   three-second information menus, nicknames and notes, collections, queue,
-  random selection, history, sharing, reporting and resetting: all registered
-  `pending`.
-- **Run 4.4 — advanced filters.** `library.filters` is registered `pending`.
-- **Run 5 — cloud saves.** `library.cloud-saves` is registered `pending` and
-  requires a signed-in visitor.
+  random selection, history, sharing, reporting and resetting: all pending.
+- **Run 4.4 — advanced filters.** `library.filters` is pending.
+- **Run 5 — cloud saves.** `library.cloud-saves` is pending; requires sign-in.
 - **Run 6.** No feature IDs were invented for an unknown scope; its features must
   be added to `USER_FACING_FEATURES` and given at least a pending registration
   before they ship, or the coverage test fails.
@@ -77,20 +140,28 @@ friends, chat, notifications, appearance) remain hidden for the same reason.
 
 ## Not verified
 
-- A real entry-password unlock and the animation that follows it (no gate in
-  `main`).
-- Authenticated release acknowledgment, tutorial progress sync and account-only
-  steps (no Supabase configuration in this workspace).
-- Screen-reader output, keyboard-only traversal of the overlay, touch gestures
-  and window resizing during an active step.
+- A real entry-password unlock in a browser, and the animation that follows it:
+  no gate UI exists on `main` or on any inspected PR. The gate→pending→once
+  contract is now unit-tested.
+- Live reduced-motion playback, resizing/orientation during an active step, and
+  fresh screenshots: the browser surface was backgrounded for this pass
+  (`document.visibilityState === "hidden"`, `requestAnimationFrame` throttled),
+  so animations did not advance. Visual evidence comes from the earlier
+  foreground run listed above.
+- Focus-return after dismissal end-to-end: verified in code and via forced DOM
+  unmount, but the frozen exit animation kept the closing notice in the DOM and
+  stole focus in the harness.
+- Account sync with a second physical browser profile: the isolated browser
+  partition loaded a non-interactive copy (all controls inert), so the
+  server-restore proof used local-key deletion plus reload in the working tab.
 - Any deployed environment. This report covers local development only.
 
 ## Owner actions
 
-1. Provide `.env.qa.local` (isolated QA project) to run
-   `tests/presence-identity.test.mjs`.
-2. When Run 4.3A lands, confirm it calls `markStartupPending()` on a successful
-   unlock and replay the startup sequence.
-3. When 4.3B/4.4/5 features land, replace their pending registrations with real
-   `data-tutorial` targets and instructions, then add the targets to the source
-   before flipping `status` to `available`.
+1. Run 4.3A: land the entry-gate UI and confirm it calls
+   `verifyEntryPassword`; then replay a genuine unlock and the startup sequence.
+2. PR #27: delete the duplicated tutorial engine before merging and register its
+   steps in `src/tutorials/registry.ts`; PRs #24/#26: fold
+   `src/lib/tutorialSteps.ts` anchors into that registry.
+3. When 4.3B/4.4/5 features land, add their real `data-tutorial` targets to the
+   source, verify the step in a browser, then flip `status` to `available`.
