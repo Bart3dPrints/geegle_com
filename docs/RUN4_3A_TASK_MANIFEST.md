@@ -17,8 +17,9 @@ in `docs/RUN4_3A_VERIFICATION.md`.
 - Local recovery stack (Supabase 55431–55434, app 5176) is the development and
   destructive-test environment. Production is never written without owner
   authorization.
-- Current gates: 233 tests pass, typecheck pass, lint 0 errors, production build
-  pass, database suite 12/12 sections pass, two-account browser suite 30/30.
+- Current gates: 238 tests pass, typecheck pass, lint 0 errors, production build
+  pass, database suite 12/12 sections, two-account messaging suite 30/30,
+  background/shared-card suite 15/15, isolated migration chain 0001→0018.
 
 ## Workstreams
 
@@ -30,8 +31,8 @@ in `docs/RUN4_3A_VERIFICATION.md`.
 | 5 | Active sessions + login notifications | VERIFIED (local browser + DB) | Caller-scoped session list, browser/device/last-seen, login trigger notification; no remote sign-out |
 | 6 | Management dashboard | IMPLEMENTED + SERVER-VERIFIED; production grants BLOCKED | Search, restriction, clear, friendship removal, deletion confirmation, feedback/report review, audit; DB section 10; needs owner-confirmed Bart/Bart1 UUIDs |
 | 7 | Blocking | VERIFIED | Independent public/group display prefs; server refuses requests/DMs; both directions tested |
-| 8 | Chat ambient + personal public background | IMPLEMENTED; public UI browser check pending | Whole-surface ambient retained; public rooms now store a per-account background (SQL + client); DB isolation test passes; new public UI not photographed |
-| 9 | Messaging completion | VERIFIED except game cards | Replies/reactions/pins/saved/copy/mentions/typing/jump/read-unread/mute/search scope; game-card payloads await Run 4.3B |
+| 8 | Chat ambient + personal public background | VERIFIED (browser + DB) | Public room saved `#3b0764`, computed `rgb(59, 7, 100)`, survived reload; second account had no layer; screenshots in `docs/evidence/run43a/` |
+| 9 | Messaging completion | VERIFIED | All earlier items plus Run 4.3B's exact game-card contract rendered in public, DM and group threads; card opens `/games/clslope.html?...geegle_game=clslope`; 15/15 browser checks |
 | 10 | Receipts | VERIFIED (two accounts) | Sending/Sent/Delivered/Seen/failed-retry; recipient-written rows; Seen appears only after real view; no timers |
 | 11 | Edit/unsend | VERIFIED (DB + code) | No unsent placeholder; body/preview destruction; one-hour server window; Edited indicator |
 | 12 | 72-hour retention + pagination | VERIFIED (DB + tests) | Public filter/purge, saved/pin/reply refusal, latest-page + upward pagination, DM/group separators only |
@@ -40,10 +41,10 @@ in `docs/RUN4_3A_VERIFICATION.md`.
 | 15 | Feedback + server reports | VERIFIED (local) | Report form, rate limit, manager review/resolve, audit; no routing changes |
 | 16 | Deleted recovery | IMPLEMENTED + SERVER-VERIFIED; restore UI browser-checked | 30-day expiry, Restore/Permanent delete, purge, ownership/withdrawal checks; appearance restore wired; asset/save contracts await 4.3B/5 |
 | 17 | External applications | PRESERVED (decision) | GUST review, no unreviewed HTML in authenticated origin, no selfbot/token paths, catalogue and server controls kept |
-| 18 | Outstanding Run 4 gaps | PARTIAL | Earlier Run 4 suites cover forwarding/membership/presence basics; multi-device presence recovery, uploaded-background readability, palette cache and external-player failure were not rerun and are not claimed |
-| 19 | Database/deployment | LOCAL VERIFIED; production BLOCKED | 0016 idempotent locally; runbook/reconciliation updated; production needs approval + backup; Cloudflare logs missing |
-| 20 | Theme + tutorial hooks | PARTIAL | Theme tokens on new surfaces; stable `data-tutorial` hooks added; tutorial engine is Run 4.3C |
-| 21 | Final verification | PARTIAL | Fresh 233 tests/typecheck/lint/build/DB/30-check UI pass; Realtime transport, game cards, production grant, Cloudflare and several Run 4 gaps remain |
+| 18 | Outstanding Run 4 gaps | PARTIAL | Multi-tab presence collapse and post-outage presence recovery verified; uploaded-background readability blocked by the missing storage service; palette cache and external-player failure not rerun |
+| 19 | Database/deployment | LOCAL + CHAIN VERIFIED; production BLOCKED | 0001→0016 applied to an empty isolated database; cohesive 0017 (Run 5) and 0018 (Run 4.3B) applied on top; production needs approval + backup; Cloudflare logs missing |
+| 20 | Theme + tutorial hooks | PARTIAL | Theme tokens on new surfaces; stable `data-tutorial` hooks added including chat sidebar and composer; tutorial engine is Run 4.3C |
+| 21 | Final verification | PARTIAL | Fresh 238 tests/typecheck/lint/build/DB/30-check messaging/15-check background+share pass; Realtime subscription, typing and presence verified, message INSERT delivery blocked by ES256/JWKS and a 2 GB Docker OOM; production grant and Cloudflare remain |
 
 ## Blockers
 

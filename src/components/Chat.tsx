@@ -101,6 +101,36 @@ import { ChatAmbient, readThemeAmbient, useConversationAmbient } from '../theme/
 import { loadSocial, type SocialFriend } from '../lib/friends';
 import { ChatBackgroundEditor } from './chat/ChatBackgroundEditor';
 import { ForwardDialog } from './chat/ForwardDialog';
+import { GameArt } from './GameArt';
+import { parseSharedGame } from '../lib/gameShare';
+
+/**
+ * A game shared into any conversation renders as a real card with its artwork
+ * and name. The payload carries only the permanent catalog id, so clicking the
+ * card asks the shell to open the exact game instead of trusting a URL.
+ */
+function SharedMessage({ body }: { body: string }) {
+  const game = parseSharedGame(body);
+  if (game) {
+    return (
+      <button
+        type="button"
+        data-shared-game={game.gameId}
+        className="mt-1 flex w-full items-center gap-2 rounded border border-[var(--geegle-border)] bg-[var(--geegle-card)] p-1.5 text-left text-[var(--geegle-text)]"
+        onClick={() => window.dispatchEvent(new CustomEvent('geegle:open-game', { detail: game.gameId }))}
+      >
+        <span className="flex h-10 w-16 shrink-0 items-center justify-center overflow-hidden rounded bg-neutral-200">
+          <GameArt game={{ id: game.gameId, title: game.title, path: '', categories: [], kind: 'game' }} className="h-full w-full" />
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate text-sm font-medium">{game.title}</span>
+          <span className="block text-[11px] text-[var(--geegle-muted)]">Play game</span>
+        </span>
+      </button>
+    );
+  }
+  return <span className="whitespace-pre-wrap">{body}</span>;
+}
 import { Avatar } from './Avatar';
 import { ProfileView } from './ProfileView';
 
@@ -471,7 +501,7 @@ function MessageRow({
             {message.forwarded && !message.body ? (
               <span className="italic">Original message is no longer available</span>
             ) : (
-              <span className="whitespace-pre-wrap">{message.body}</span>
+              <SharedMessage body={message.body ?? ''} />
             )}
           </div>
         )}

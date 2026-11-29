@@ -21,8 +21,17 @@
   optional previews.
 - Feedback rename retained; server reporting with review and rate limits.
 - 30-day Deleted recovery, including restorable appearance layouts.
-- Personal public-chat background colours that never affect another account.
+- Personal public-chat background colours that never affect another account,
+  browser-verified: saved colour, reload persistence and a different account
+  with no layer of its own.
+- Shared game cards using Run 4.3B's exact stable payload: real artwork and name
+  in public, private and group conversations, opening the exact catalog entry.
+- Cohesive migration sequence across the active runs (0017 Run 5, 0018 Run 4.3B)
+  proven on an empty isolated database.
 - Stable tutorial hooks for every new surface (tutorial engine is Run 4.3C).
 
-Production deployment, manager UUID grants, game-card payloads (Run 4.3B),
-Cloudflare investigation and several environmental Run 4 checks remain open.
+Production deployment, manager UUID grants, Cloudflare investigation,
+uploaded-background readability (no storage service locally) and a stable
+Realtime host remain open. Realtime subscription, typing and presence were
+observed live; authenticated message INSERT delivery still needs the ES256/JWKS
+fix plus a Docker VM larger than 2 GB.

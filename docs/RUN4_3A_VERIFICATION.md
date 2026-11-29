@@ -12,7 +12,7 @@ written to, no paid service was used and no production privilege was granted.
 
 | Check | Command | Result |
 |---|---|---|
-| Unit/integration suite | `bun test tests` | **233 pass, 0 fail** (34 files) |
+| Unit/integration suite | `bun test tests` | **238 pass, 0 fail** (35 files) |
 | Types | `bun run typecheck` | **pass** |
 | Lint | `bun run lint` | **0 errors**; 2 pre-existing `react-refresh` warnings in `src/theme/Ambient.tsx` |
 | Production build | `bun run build` | **pass** (2123 modules, built in 4.97 s) |
@@ -21,6 +21,9 @@ written to, no paid service was used and no production privilege was granted.
 | Profiles | `bun scripts/qa/run43a-profiles.mjs` | 25/25 (earlier checkpoint) |
 | Messaging / notifications / accounts | `bun scripts/qa/run43a-messaging-ui.mjs` | **30/30 pass**, two independent browser contexts |
 | Database features | `docker exec -i supabase_db_geegle-recovery-dev psql ... < scripts/qa/run43a-db-features.sql` | **ALL RUN 4.3A DATABASE CHECKS PASSED** (12 transactional sections) |
+| Public background + shared game cards | `bun scripts/qa/run43a-public-background-share.mjs` | **15/15 pass**, two accounts; public, DM and group |
+| Migration chain (isolated) | fresh `geegle_chain_verify` database + `0001`–`0016`, then coordinated `0017`/`0018` | **all applied**; 44 public tables; expected RPCs present |
+| Realtime transport | anonymous `postgres_changes` probe against `realtime-dev` | **SUBSCRIBED**; typing and presence verified in the browser, message INSERT delivery not |
 
 Browser evidence (new this continuation): `docs/evidence/run43a/`
 `chat-features-1440.png`, `chat-group-invite-1440.png`,
@@ -86,9 +89,9 @@ Every assertion runs inside one transaction that is rolled back, with
 | 5 | Active sessions + login notifications | **VERIFIED (local browser + DB)** | `geegle_active_sessions` returns only the caller's sessions (browser/device/last seen); AccountPanel lists them; login trigger writes a `login` notification. Browser saw the session and 6 notifications. Remote sign-out is intentionally absent. |
 | 6 | Management dashboard | **IMPLEMENTED + SERVER-VERIFIED; production grants BLOCKED** | Search, restriction (temporary/indefinite), clear, friendship removal, account deletion confirmation, reports/feedback review and audit trail. Database section 10 proves gating, enforcement and audit. Production grants require owner-confirmed Bart/Bart1 UUIDs. No "Admin"/"Moderator" wording in ordinary UI. |
 | 7 | Blocking | **VERIFIED** | Independent public and group display preferences (`geegle_chat_prefs`, AccountPanel); blocked senders refused friend requests/DMs server-side; both directions tested in database suite; unblock restores. |
-| 8 | Chat ambient | **IMPLEMENTED; public colour browser check pending** | Existing `ChatAmbient`/`useConversationAmbient` covers the whole chat surface; private background editor preserved. Public rooms now accept a personal background (SQL + client) keyed by user, so it cannot repaint another account; DB section 12 proves isolation. Uploads/readability/reduced-motion were verified in earlier runs; the new public-colour UI itself was not re-photographed this session. |
-| 9 | Messaging completion | **VERIFIED (except game cards)** | Replies/previews/navigation, reactions, pins, saved, copy, mentions, mention notifications, typing, jump-to-latest, read/unread, unread filter, mute all implemented and browser-tested. Conversation search restricted to DM/group in SQL. Game-card payload sharing remains coordinated with Run 4.3B and is **not implemented** here. |
-| 10 | Receipts | **VERIFIED** | Genuine Sending/Sent/Delivered/Seen/failed-retry; no timers create states. DB rows written by recipient acknowledgement; browser proves Seen appears only after recipient view. Local stack has no Realtime container, so the open thread also refreshes from the server while an outgoing message is unacknowledged. |
+| 8 | Chat ambient | **VERIFIED (local browser + DB)** | Existing `ChatAmbient`/`useConversationAmbient` covers the whole chat surface. Public rooms accept a personal background keyed by user; browser run saved `#3b0764` in the public room, saw the exact computed `rgb(59, 7, 100)`, saw it survive a reload, and saw the second account with no background layer at all. Screenshots `public-background-owner-1440.png`, `public-background-other-1440.png`; DB section 12 proves isolation. |
+| 9 | Messaging completion | **VERIFIED (including game cards)** | Replies/previews/navigation, reactions, pins, saved, copy, mentions, mention notifications, typing, jump-to-latest, read/unread, unread filter and mute are browser-tested. Shared game cards use Run 4.3B's exact contract (`src/lib/gameShare.ts`: `geegle-game:<id>|<title>`), render as cards with real artwork in public, DM and group threads, and open the exact game (`/games/clslope.html?…&geegle_game=clslope`). 15/15 browser checks. |
+| 10 | Receipts | **VERIFIED** | Genuine Sending/Sent/Delivered/Seen/failed-retry; no timers create states. DB rows are written by recipient acknowledgement; browser proves Seen appears only after the recipient views the thread. The earlier server refresh remains as a fallback for stacks without Realtime. |
 | 11 | Edit/unsend | **VERIFIED (server + unit/browser code paths)** | Unsend removes the row from the thread (no "Message unsent" placeholder), body destroyed, replies/previews invalidated; one-hour window server-enforced; Edited indicator. Database sections 2–3. |
 | 12 | Retention + pagination | **VERIFIED (server + client code/tests)** | 72-hour public filter, purge function, saved/pin/reply refusal for expired rows; latest page then older pages on scroll with scroll-position preservation; 30-minute separators in DM/group only. |
 | 13 | Groups | **VERIFIED** | Group icons uploads, member search, explicit invitation card with Accept/Decline, no membership before acceptance, repeated/declined/revoked/expired handling, membership permissions. Browser accept + database sections 7–8. |
@@ -96,17 +99,23 @@ Every assertion runs inside one transaction that is rolled back, with
 | 15 | Feedback + server reports | **VERIFIED (local)** | Feedback rename retained; server report form records service/server/account/reason/time/status with rate limit; manager review/resolve; no routing change. `ReportsPanel.tsx`, DB section 10. |
 | 16 | Deleted recovery | **IMPLEMENTED + SERVER-VERIFIED; restore UI browser-checked** | Deleted tab, 30-day expiry, type/name/dates, Restore/Permanent delete, purge; ownership and withdrawal checks. Appearance resets record a recoverable item and restoration reapplies it. Browser saw the tab and item architecture; expiration is asserted in SQL with controlled timestamps. Uploaded-asset and game-save restoration contracts remain coordinated with Runs 4.3B/5. |
 | 17 | External applications | **PRESERVED (decision)** | GUST review retained; unreviewed HTML not executed in the authenticated origin; Discord selfbot/client-token paths absent; Everythingle, both Krillion entries, standalone GUST and server-selection controls preserved. Xylora configuration remains owner-input dependent. |
-| 18 | Outstanding Run 4 gaps | **PARTIAL** | Forwarding-after-departure/block, concurrent membership, presence and application reopen paths are covered by the earlier Run 4 suite; multi-device presence/presence recovery, uploaded-background readability, palette-cache effectiveness and external-player failure handling were **not** re-run in this session and are not claimed. |
-| 19 | Database/deployment | **LOCAL VERIFIED; production BLOCKED** | `0016_geegle_run43a_social.sql` applied and idempotent locally; 0009–0016 reconciliation/runbook updated. Production apply still needs explicit owner approval and a verified backup. Cloudflare logs/config remain unavailable; exact missing information is recorded. |
+| 18 | Outstanding Run 4 gaps | **PARTIAL** | Multi-tab presence collapse and presence recovery after a real network interruption are now verified. Uploaded-background readability could not run because the recovery stack has no storage service (Kong returns 503 for `/storage/v1`), palette-cache effectiveness and external-player failure handling were not re-run, and forwarding-after-departure is covered only by the earlier Run 4 suite. |
+| 19 | Database/deployment | **LOCAL + CHAIN VERIFIED; production BLOCKED** | `0016` applied locally. The complete `0001`–`0016` chain now applies to an empty isolated database, and the coordinated continuations (`0017` Run 5, `0018` Run 4.3B) apply on top. Collision resolution and post-checks are in `MIGRATION_RECONCILIATION.md`. Production still needs explicit owner approval and a verified backup; Cloudflare logs/config remain unavailable. |
 | 20 | Theme + tutorials | **PARTIAL** | New surfaces use theme variables and modal backdrops. Stable `data-tutorial` hooks added for notifications, profile, accounts, deleted, server reports, chat panel/conversations/resizer/composer, saved/pinned, background and group members. Full tutorial engine is Run 4.3C and was not built here. |
-| 21 | Final verification | **PARTIAL** | Fresh 233 tests, typecheck, lint, build, database suite and 30-check two-account browser suite pass. Realtime transport tests could not run (no Realtime service in the local stack); game cards, production grants, Cloudflare and several Run 4 gaps remain as listed. |
+| 21 | Final verification | **PARTIAL** | Fresh 238 tests, typecheck, lint, build, 12-section database suite, 30-check messaging suite and 15-check background/share suite pass. Realtime transport is verified for subscription, typing and presence, but authenticated message INSERT delivery hit the ES256/JWKS gap and the container was OOM-killed; production grants, Cloudflare and the Run 4 gaps above remain. |
 
 ## Known limitations / blockers
 
-- **Realtime service absent locally.** `docker ps` contains no Realtime
-  container for the recovery stack, so `postgres_changes` cannot be subscribed.
-  Receipts therefore have a server refresh fallback for the open, visible
-  thread. Presence/typing live delivery was not re-proven this session.
+- **Realtime is only partly verified.** The recovery stack had no Realtime
+  container; one was started from the already-installed image and the upstream
+  route recovered. Anonymous `postgres_changes` reached `SUBSCRIBED`, and typing
+  and presence were observed live in two browsers. Authenticated message INSERT
+  delivery still logged `JwtSignerError` because this self-hosted build reads
+  only an HS256 `API_JWT_SECRET` while auth issues ES256 tokens with a `kid`;
+  the tenant JWKS workaround is recorded in `docs/run4_3a/REALTIME_SETUP.md`,
+  but the container was then OOM-killed. Docker has 2 GB total for every
+  container, so it must not be treated as a stable test service. Receipts keep
+  their server refresh fallback.
 - **No management grant in production.** Bart/Bart1 UUIDs are not confirmed and
   no production privilege was assigned.
 - **Production migrations 0009–0016 not applied.** Owner approval + verified
@@ -116,6 +125,28 @@ Every assertion runs inside one transaction that is rolled back, with
   implemented.
 - Local Docker disk was at 96% during the run; only processes/logs were
   cleaned, no database volume was deleted.
+
+## Privilege audit (2026-11-29, read-only)
+
+Queried against the local recovery database after `0016` was applied. No account
+was banned, deleted or reset for this audit, and only disposable test accounts
+were used elsewhere.
+
+| Check | Result |
+|---|---|
+| Public tables without RLS | **none** (`relrowsecurity` is true on every table in `public`) |
+| `security definer` functions without an explicit `search_path` | **none** |
+| Functions executable by `anon` | `geegle_confirm_synthetic_email`, `geegle_handle_new_user`, `geegle_revision_game_save`, `geegle_tg_friendship_requires_no_block`, `geegle_tg_request_requires_no_block` (triggers, not client RPCs); `geegle_require_moderator` (raises); `geegle_presence_window` and `geegle_visitor_count` (aggregate counts) |
+| Manager functions | Reachable by `authenticated`, but each derives the caller from `auth.uid()` and checks `geegle_managers`; database sections 10–11 prove a manager succeeds and an ordinary account is refused |
+| Receipts | `geegle_message_receipts` grants author-only `SELECT`; recipients cannot read another account's receipts |
+| Recovery | Deleted rows are owner-scoped, 30-day bounded, and purge is a definer function |
+| Username change | `geegle_change_username` updates `auth.users` and the profile in one transaction and refuses an address already used by another account |
+
+Residual risks, unchanged by this run: production grants do not exist yet, so
+the manager table is empty there by design; storage-object policies could not be
+exercised because the recovery stack has no storage service; and any production
+private-content investigation still requires explicit owner authorization,
+narrow scope and an audit trail.
 
 ## Migration 0016 summary
 
@@ -135,8 +166,17 @@ bun test tests && bun run typecheck && bun run lint && bun run build
 docker exec -i supabase_db_geegle-recovery-dev psql -U postgres -d postgres \
   -v ON_ERROR_STOP=1 -q < scripts/qa/run43a-db-features.sql
 bun scripts/qa/run43a-messaging-ui.mjs
+bun scripts/qa/run43a-public-background-share.mjs
 ```
 
+Start the app with `npx vite --mode qa --port 5176 --host 127.0.0.1`. The QA
+env must point at the reachable Kong gateway (`http://127.0.0.1:55431`); the old
+55434 forwarder no longer exists.
+
+The Realtime suite (`scripts/qa/run43a-realtime.mjs`) needs the `realtime-dev`
+container described in `docs/run4_3a/REALTIME_SETUP.md` and a Docker VM with
+more than 2 GB. Run it only after the tenant JWKS step; otherwise authenticated
+channels return `CHANNEL_ERROR`.
+
 Then continue with the blocked items only after owner authorization: production
-migration, manager UUID grants, Cloudflare logs, Run 4.3B game-card contract and
-a Realtime-enabled environment for live transport tests.
+migration, manager UUID grants, Cloudflare logs and a stable Realtime host.

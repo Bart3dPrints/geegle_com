@@ -800,6 +800,20 @@ export default function App() {
     void performLaunch(target);
   }, [pendingLaunch, performLaunch, userId]);
 
+  // A game card shared into a DM, group or public conversation carries only the
+  // permanent catalog id. Resolve it against the real catalog here, so a card
+  // opens the exact entry and an unknown id is ignored rather than guessed.
+  useEffect(() => {
+    const openSharedGame = (event: Event) => {
+      const gameId = (event as CustomEvent<string>).detail;
+      if (typeof gameId !== 'string') return;
+      const entry = SEARCHABLE.find((item) => item.id === gameId);
+      if (entry) void launch(entry);
+    };
+    window.addEventListener('geegle:open-game', openSharedGame);
+    return () => window.removeEventListener('geegle:open-game', openSharedGame);
+  }, [launch]);
+
   const continueAsGuest = (permanent = false) => {
     dismissReminder();
     if (permanent) {
