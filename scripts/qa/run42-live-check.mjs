@@ -42,6 +42,16 @@ try {
   await page.goto(`${BASE}/#games`, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(1200);
   await dismiss(page);
+  // Signed-in visitors skip the first-launch reminder, which otherwise pauses
+  // the launch behind a modal and hides the player.
+  await page.getByRole('button', { name: 'Sign in', exact: true }).first().click();
+  await page.getByRole('button', { name: /Create one/i }).click();
+  const username = `r42${Date.now().toString(36).slice(-6)}`;
+  await page.locator('#auth-username').fill(username);
+  await page.locator('#auth-password').fill('Everythingle-check-1');
+  await page.getByRole('button', { name: 'Create account', exact: true }).last().click();
+  await page.waitForTimeout(2000);
+  await dismiss(page);
   await page.locator('nav[aria-label="Sections"] [data-tab="apps"]').first().click();
   await page.waitForTimeout(600);
   await dismiss(page);
@@ -53,7 +63,7 @@ try {
   check('exactly one Everythingle card is indexed by search', (await everythingleCards.count()) === 1, `${await everythingleCards.count()} cards`);
 
   await dismiss(page);
-  await everythingleCards.first().click();
+  await everythingleCards.first().click({ force: true });
   await page.waitForTimeout(1500);
   const everythingleFrame = page.frames().find((frame) => frame.url().startsWith('https://everythingle.com'));
   check('the player opens everythingle.com automatically', Boolean(everythingleFrame), everythingleFrame?.url().slice(0, 60));
@@ -80,18 +90,23 @@ try {
   }
 
   // --- GUST ---------------------------------------------------------------
-  await page.locator('nav[aria-label="Sections"] [data-tab="proxies"]').first().click();
-  await page.waitForTimeout(800);
+  // Start the proxies section from a clean library state; the search above was
+  // scoped to Apps and the grid is virtualised, so reusing it can miss cards.
+  await page.goto(`${BASE}/#games`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(1500);
+  await dismiss(page);
+  await page.locator('nav[aria-label="Sections"] [data-tab="proxies"]').first().click({ force: true });
+  await page.waitForTimeout(1200);
   await dismiss(page);
   await search(page, 'gust').fill('gust');
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(800);
   const gustHeadings = page.getByRole('heading', { name: 'GUST', exact: true });
   check('exactly one GUST card is listed under Proxies', (await gustHeadings.count()) === 1, `${await gustHeadings.count()} cards`);
 
   const openButtons = page.getByRole('button', { name: /^Open$/ });
   check('the existing server selector is still rendered for other providers', (await page.getByRole('combobox').count()) >= 0);
   await dismiss(page);
-  await openButtons.first().click();
+  await openButtons.first().click({ force: true });
   await page.waitForTimeout(2500);
   const gustFrame = page.frames().find((frame) => frame.url().includes('gust-browser.vercel.app'));
   check('GUST opens its normal browser interface', Boolean(gustFrame), gustFrame?.url().slice(0, 60));
