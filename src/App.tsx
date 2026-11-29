@@ -206,6 +206,13 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const [category, setCategory] = useState('all');
+  const [categoriesCollapsed, setCategoriesCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem('geegle-categories-collapsed') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [headerOffset, setHeaderOffset] = useState(150);
   const [tabIdentity, setTabIdentity] = useState<TabIdentity>(DEFAULT_TAB_IDENTITY);
   const headerRef = useRef<HTMLElement>(null);
@@ -1087,30 +1094,80 @@ export default function App() {
 
         {tab === 'games' && (
           <div className="border-t border-neutral-200 dark:border-[var(--geegle-border)]">
-            <div
-              className="mx-auto flex max-w-7xl flex-wrap gap-1.5 px-4 py-2 sm:px-6"
-              role="tablist"
-              aria-label="Categories"
-            >
-              <button
-                role="tab"
-                aria-selected={category === 'all'}
-                className={category === 'all' ? 'chip-active' : 'chip'}
-                onClick={() => setCategory('all')}
-              >
-                All
-              </button>
-              {CATEGORIES.map((entry) => (
+            <div className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6">
+              <div className="flex items-center gap-2">
                 <button
-                  key={entry.key}
-                  role="tab"
-                  aria-selected={category === entry.key}
-                  className={category === entry.key ? 'chip-active' : 'chip'}
-                  onClick={() => setCategory(entry.key)}
+                  type="button"
+                  data-category-toggle=""
+                  aria-expanded={!categoriesCollapsed}
+                  aria-controls="geegle-category-panel"
+                  onClick={() =>
+                    setCategoriesCollapsed((current) => {
+                      const next = !current;
+                      try {
+                        localStorage.setItem('geegle-categories-collapsed', next ? '1' : '0');
+                      } catch {
+                        // A private-mode browser may refuse storage; the control
+                        // still works for this visit.
+                      }
+                      return next;
+                    })
+                  }
+                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-[var(--geegle-muted)] transition-colors hover:bg-[var(--geegle-elevated)] hover:text-[var(--geegle-text)]"
                 >
-                  {entry.label}
+                  <ChevronDown
+                    size={13}
+                    aria-hidden="true"
+                    className={`transition-transform duration-200 ${categoriesCollapsed ? '-rotate-90' : ''}`}
+                  />
+                  Categories
                 </button>
-              ))}
+                {categoriesCollapsed && (
+                  <span className="truncate text-xs text-[var(--geegle-muted)]" data-active-category>
+                    {category === 'all'
+                      ? 'All'
+                      : (CATEGORIES.find((entry) => entry.key === category)?.label ?? 'All')}
+                  </span>
+                )}
+              </div>
+              <AnimatePresence initial={false}>
+                {!categoriesCollapsed && (
+                  <motion.div
+                    id="geegle-category-panel"
+                    className="overflow-hidden"
+                    initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={reduceMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
+                  >
+                    <div
+                      className="flex flex-wrap gap-1.5 pt-1.5"
+                      role="tablist"
+                      aria-label="Categories"
+                    >
+                      <button
+                        role="tab"
+                        aria-selected={category === 'all'}
+                        className={category === 'all' ? 'chip-active' : 'chip'}
+                        onClick={() => setCategory('all')}
+                      >
+                        All
+                      </button>
+                      {CATEGORIES.map((entry) => (
+                        <button
+                          key={entry.key}
+                          role="tab"
+                          aria-selected={category === entry.key}
+                          className={category === entry.key ? 'chip-active' : 'chip'}
+                          onClick={() => setCategory(entry.key)}
+                        >
+                          {entry.label}
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         )}

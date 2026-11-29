@@ -12,12 +12,12 @@ import { chromium } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 
-const BASE = process.env.GEEGLE_BASE ?? 'http://127.0.0.1:5174';
+const BASE = process.env.GEEGLE_BASE ?? 'http://127.0.0.1:5176';
 const OUT = 'docs/evidence/run41';
 mkdirSync(OUT, { recursive: true });
 
 const env = Object.fromEntries(
-  readFileSync('.env.local', 'utf8')
+  readFileSync('.env.qa.local', 'utf8')
     .split('\n')
     .filter((line) => line.includes('='))
     .map((line) => [line.slice(0, line.indexOf('=')).trim(), line.slice(line.indexOf('=') + 1).trim()]),
@@ -54,9 +54,11 @@ async function openLibrary(page) {
 
 async function signIn(page, username, mode = 'create') {
   await openLibrary(page);
-  await page.getByRole('button', { name: 'Sign in', exact: true }).first().click();
-  if (mode === 'create') {
-    await page.getByRole('button', { name: /Create one/i }).click();
+  if (!(await page.locator('#auth-username').isVisible().catch(() => false))) {
+    await page.getByRole('button', { name: 'Sign in', exact: true }).first().click();
+    if (mode === 'create') {
+      await page.getByRole('button', { name: /Create one/i }).click();
+    }
   }
   await page.locator('#auth-username').fill(username);
   await page.locator('#auth-password').fill(password);
@@ -78,6 +80,15 @@ const openTab = async (page, name) => {
   await page.waitForTimeout(500);
   await dismiss(page);
 };
+
+async function selectDm(page, friendName) {
+  await openTab(page, 'chat');
+  const conversation = page.locator('[data-conversation-kind="dm"]').filter({ hasText: friendName }).first();
+  await conversation.waitFor({ state: 'visible', timeout: 10000 });
+  await conversation.click();
+  await page.waitForTimeout(1000);
+  await dismiss(page);
+}
 
 async function openDmWith(page, friendName) {
   await openTab(page, 'chat');
@@ -130,6 +141,7 @@ try {
   const ctxA = await browser.newContext();
   const ctxB = await browser.newContext();
   const pageA = await ctxA.newPage();
+  pageA.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 300)));
   const pageB = await ctxB.newPage();
   await pageA.setViewportSize({ width: 1440, height: 900 });
   await pageB.setViewportSize({ width: 1440, height: 900 });
@@ -148,9 +160,16 @@ try {
   await pageB.waitForTimeout(1000);
 
   await openDmWith(pageA, userB);
-  await pageA.getByLabel('Message background').click();
+  await pageA.locator('button[aria-label="Message background"]').click();
 
-  await upload(pageA, '/tmp/bg-warm.jpg');
+  // A file that is not an image must be refused before anything is stored.
+  await pageA.locator('input[type="file"]').setInputFiles('tests/fixtures/not-an-image.txt');
+  await pageA.waitForTimeout(900);
+  const rejected = await pageA.locator('[role="alert"]').last().textContent().catch(() => '');
+  check('an unsupported file is rejected', /PNG|JPEG|WebP|image/i.test(rejected ?? ''), rejected ?? 'no error');
+  check('the rejected file did not become the background', (await backgroundState(pageA)).kind !== 'image');
+
+  await upload(pageA, 'tests/fixtures/background-warm.png');
   let warm = await backgroundState(pageA);
   check('an uploaded image becomes the conversation background', warm.kind === 'image' && warm.image.includes('http'), warm.kind);
   check('the image covers the area without stretching', warm.size === 'cover', warm.size);
@@ -161,19 +180,33 @@ try {
   await pageA.reload({ waitUntil: 'domcontentloaded' });
   await pageA.waitForTimeout(2500);
   await dismiss(pageA);
-  await openTab(pageA, 'chat');
+  await selectDm(pageA, userB);
   await pageA.waitForTimeout(1500);
   let afterReload = await backgroundState(pageA);
   check('the image survives a reload', afterReload.kind === 'image' && afterReload.image.includes('http'), afterReload.kind);
   const reloadToken = afterReload.image ? new URL(afterReload.image.match(/url\("([^"]+)"\)/)[1]).searchParams.get('token') : '';
   check('the signed URL is re-issued on reload', Boolean(reloadToken) && reloadToken !== warmToken, `${warmToken?.slice(0, 8)} -> ${reloadToken?.slice(0, 8)}`);
 
+  // --- signing out and back in keeps the private background ----------------
+  await pageA.getByLabel('Account').first().click();
+  await pageA.waitForTimeout(400);
+  await pageA.getByRole('menuitem', { name: /Sign out/i }).last().click();
+  await pageA.waitForTimeout(1800);
+  await pageA.reload({ waitUntil: 'domcontentloaded' });
+  await pageA.waitForTimeout(1500);
+  await dismiss(pageA);
+  await signIn(pageA, userA, 'login');
+  await selectDm(pageA, userB);
+  await pageA.waitForTimeout(1200);
+  const afterSignIn = await backgroundState(pageA);
+  check('the image survives signing out and back in', afterSignIn.kind === 'image', afterSignIn.kind);
+
   // --- cross-device: a second signed-in session sees the same background ---
   const ctxA2 = await browser.newContext();
   const pageA2 = await ctxA2.newPage();
   await pageA2.setViewportSize({ width: 1440, height: 900 });
   await signIn(pageA2, userA, 'login');
-  await openTab(pageA2, 'chat');
+  await selectDm(pageA2, userB);
   await pageA2.waitForTimeout(1200);
   const otherDevice = await backgroundState(pageA2);
   check('the same account on another device restores the image', otherDevice.kind === 'image', otherDevice.kind);
@@ -187,26 +220,22 @@ try {
   const path = signedPath(afterReload.image);
   if (path) {
     const asB = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
-    const creds = await pageB.evaluate(async (url) => {
-      const raw = window.localStorage.getItem(Object.keys(window.localStorage).find((k) => k.includes('auth-token')) ?? '');
-      return raw ? JSON.parse(raw) : null;
-    }, env.VITE_SUPABASE_URL);
-    if (creds?.access_token && creds?.refresh_token) {
-      await asB.auth.setSession({ access_token: creds.access_token, refresh_token: creds.refresh_token });
+    const bLogin = await asB.auth.signInWithPassword({ email: `${userB.toLowerCase()}@users.geegle.internal`, password });
+    if (bLogin.error) {
+      check('the other account cannot sign a URL for the stored image', false, bLogin.error.message);
+    } else {
       const denied = await asB.storage.from('geegle-chat-backgrounds').createSignedUrl(path, 60);
       check('the other account cannot sign a URL for the stored image', Boolean(denied.error), denied.error?.message ?? 'signed for another account');
-    } else {
-      check('the other account cannot sign a URL for the stored image', false, 'no session available to test');
     }
   } else {
     check('the other account cannot sign a URL for the stored image', false, 'no storage path found');
   }
 
   // --- a second image derives a different ambient palette ----------------
-  await openTab(pageA, 'chat');
+  await selectDm(pageA, userB);
   await pageA.waitForTimeout(800);
-  await pageA.getByLabel('Message background').click();
-  await upload(pageA, '/tmp/bg-cool.jpg');
+  await pageA.locator('button[aria-label="Message background"]').click();
+  await upload(pageA, 'tests/fixtures/background-cool.png');
   const cool = await backgroundState(pageA);
   check('replacing the image keeps an image background', cool.kind === 'image');
   check(
@@ -218,32 +247,39 @@ try {
   await pageA.screenshot({ path: `${OUT}/upload-cool-ambient.jpg`, type: 'jpeg', quality: 76 });
 
   // --- ambient off keeps the image ---------------------------------------
-  await openTab(pageA, 'settings');
-  await pageA.getByRole('tab', { name: 'Theme', exact: true }).click();
+  await pageA.getByLabel('Settings').first().click();
+  await pageA.waitForTimeout(400);
   await pageA.waitForTimeout(500);
   const toggle = pageA.getByRole('switch', { name: /Ambient/i }).first();
   if (await toggle.count()) {
     await toggle.click();
     await pageA.waitForTimeout(600);
+    await pageA.keyboard.press('Escape');
+    await pageA.waitForTimeout(300);
     await openTab(pageA, 'chat');
     await pageA.waitForTimeout(900);
     const off = await backgroundState(pageA);
     check('ambient off removes the lighting only', off.ambient.length === 0 && off.kind === 'image', `${off.ambient.length} layers, ${off.kind}`);
     await pageA.screenshot({ path: `${OUT}/upload-ambient-off.jpg`, type: 'jpeg', quality: 76 });
     // Put the preference back so later runs start from the default.
-    await openTab(pageA, 'settings');
-    await pageA.getByRole('tab', { name: 'Theme', exact: true }).click();
+    await pageA.getByLabel('Settings').first().click();
+    await pageA.waitForTimeout(400);
     await pageA.waitForTimeout(400);
     await pageA.getByRole('switch', { name: /Ambient/i }).first().click();
     await pageA.waitForTimeout(400);
-    await openTab(pageA, 'chat');
-    await pageA.waitForTimeout(600);
+    await pageA.keyboard.press('Escape');
+    await pageA.waitForTimeout(400);
   } else {
     check('the ambient toggle is available', false, 'no switch found');
   }
 
+  await pageA.keyboard.press('Escape');
+  await pageA.waitForTimeout(400);
+  await openTab(pageA, 'chat');
+  await pageA.waitForTimeout(600);
+
   // --- reset returns the conversation to the default ---------------------
-  await pageA.getByLabel('Message background').click();
+  await pageA.locator('button[aria-label="Message background"]').click();
   await pageA.getByRole('button', { name: 'Reset' }).click();
   await pageA.waitForTimeout(2000);
   const reset = await backgroundState(pageA);
