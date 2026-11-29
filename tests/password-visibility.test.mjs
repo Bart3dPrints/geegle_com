@@ -35,7 +35,7 @@ test('each field owns its visibility state, so fields toggle independently', () 
 });
 
 test('the sign-in and account creation form uses it', () => {
-  const dialog = app.slice(app.indexOf('const renderAuthDialog'), app.indexOf('if (showLanding)'));
+  const dialog = app.slice(app.indexOf('const renderAuthDialog'), app.indexOf('if (showLanding) {\n    return ('));
   assert.match(dialog, /<PasswordInput/);
   assert.equal(dialog.match(/type="password"/g), null, 'no unmanaged password input is left behind');
   assert.match(dialog, /autoComplete=\{authMode === 'login' \? 'current-password' : 'new-password'\}/);

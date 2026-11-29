@@ -12,6 +12,42 @@ export const DEFAULT_APPEARANCE: LandingAppearance = {
   image: null,
 };
 
+//
+// The landing page owns its palette. It deliberately does not read the
+// authenticated theme's `--geegle-*` variables: presets, custom colours,
+// wallpapers and ambient lighting belong to the signed-in interface only.
+// `lightInk` is derived from the chosen background (and wallpaper), so a custom
+// dark landing colour still gets readable light text.
+const LANDING_PALETTE_LIGHT = Object.freeze({
+  '--gl-text': '#202124',
+  '--gl-muted': '#5f6368',
+  '--gl-surface': '#ffffff',
+  '--gl-soft': '#f1f3f4',
+  '--gl-line': '#dadce0',
+  '--gl-accent': '#202124',
+  '--gl-tint': '#e8eaed',
+  '--gl-ink': '#202124',
+  '--gl-edge': 'rgba(20,34,48,.14)',
+});
+
+const LANDING_PALETTE_DARK = Object.freeze({
+  '--gl-text': '#e8eaed',
+  '--gl-muted': '#9aa0a6',
+  '--gl-surface': '#202124',
+  '--gl-soft': '#303134',
+  '--gl-line': '#3c4043',
+  '--gl-accent': '#e8eaed',
+  '--gl-tint': '#3c4043',
+  '--gl-ink': '#e8eaed',
+  '--gl-edge': 'rgba(255,255,255,.24)',
+});
+
+export function landingPalette(lightInk: boolean): Record<string, string> {
+  // Ink follows the actual background, so a custom colour in either mode stays
+  // readable. Mode only chooses the default background in SearchLanding.
+  return { ...(lightInk ? LANDING_PALETTE_DARK : LANDING_PALETTE_LIGHT) };
+}
+
 export const PRESETS: readonly { name: string; color: string }[] = Object.freeze([
   { name: 'White', color: '#ffffff' },
   { name: 'Off white', color: '#fafafa' },

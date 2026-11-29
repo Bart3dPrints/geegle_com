@@ -1268,3 +1268,30 @@ upload/ambient, 34/34 UI/appearance, 12/12 Run 4.2. Production migrations
 0009–0014 are still not applied and require explicit owner approval; the hosted
 isolated project still lacks the social/chat schema. No merge, moderator
 appointment, purchase or Run 5 work was done.
+
+## Run 4.3A continuation (2026-11-29, PR #25)
+
+Branch `feature/geegle-run4-3a`, PR #25, never merged. This continuation added
+profiles/avatars/aliases throughout, server-side username changes, account
+switching, caller-scoped active sessions and login notices, management tools
+with audit, blocking display preferences, messaging completion (replies,
+reactions, pins, saved, copy, mentions, typing, unread handling, mute), genuine
+receipts, hidden unsends, 72-hour public retention, group invitations with
+explicit acceptance, the notification centre, server reports, 30-day recovery,
+personal public-chat backgrounds and tutorial hooks.
+
+Verification: 238/238 tests, typecheck pass, lint 0 errors, production build
+pass, 12/12 database sections, 30/30 two-account messaging checks and 15/15
+public-background/shared-game-card checks. The complete migration chain
+`0001`–`0016` applies to an empty isolated database, with the coordinated
+`0017` (Run 5) and `0018` (Run 4.3B) continuations on top. Shared game cards now
+use PR #27's exact payload contract and open the exact catalog entry. Full
+per-requirement evidence is in `docs/RUN4_3A_VERIFICATION.md`.
+
+Remaining blockers: production migrations 0009–0016 need owner approval and a
+verified backup; Bart/Bart1 UUIDs are unconfirmed for management grants;
+Cloudflare logs are unavailable; uploaded-background readability is blocked by
+the recovery stack's missing storage service; Realtime is only partly verified
+(anonymous subscription, typing and presence worked, but authenticated message
+INSERT delivery hit the ES256/JWKS gap and the 2 GB Docker VM OOM-killed the
+container). Production was not modified and nothing was merged.

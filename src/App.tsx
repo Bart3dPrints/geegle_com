@@ -49,6 +49,7 @@ import { ProxyCard } from './components/ProxyCard';
 import { YouTubeApp } from './components/YouTubeApp';
 import { Friends } from './components/Friends';
 import { Chat } from './components/Chat';
+import { Notifications } from './components/Notifications';
 import { VisitorCounter } from './components/VisitorCounter';
 import { useSocialPresence } from './hooks/useSocialPresence';
 import { DevelopmentNotice } from './components/DevelopmentNotice';
@@ -65,7 +66,7 @@ import {
 import { Settings, type SettingsTab } from './components/Settings';
 import { SearchLanding } from './components/SearchLanding';
 import { PROXY_SERVICES, proxyUrl } from './data/proxies';
-import type { LandingAppearance } from './landing/appearance';
+import { DEFAULT_APPEARANCE, readCachedAppearance, type LandingAppearance } from './landing/appearance';
 import type { CloudSaveHandle } from './lib/cloudSaves';
 import { buildSearchIndex, searchIndex } from './lib/search';
 import { CATEGORIES } from './data/types';
@@ -85,6 +86,7 @@ import {
   type TabIdentity,
 } from './lib/tabIdentity';
 import { loadTabIdentity, saveTabIdentity } from './lib/userData';
+import { forgetSavedAccount, rememberSession, refreshRememberedToken } from './lib/accounts';
 import { fontStack, timeSettingsOf } from './lib/personalization';
 import { applyTheme } from './theme/apply';
 import { resolveTheme } from './theme/palette';
@@ -115,11 +117,11 @@ const APPS: GameEntry[] = [
   EVERYTHINGLE,
   {
     id: 'suggestions',
-    title: 'Suggestions',
+    title: 'Feedback',
     path: '/games/suggestions.html',
     categories: [],
     kind: 'app',
-    aliases: ['request', 'feedback', 'ideas'],
+    aliases: ['request', 'feedback', 'ideas', 'suggestions'],
   },
   {
     id: 'code-editor',
@@ -149,9 +151,10 @@ const SEARCHABLE = [...new Map([...legacyCatalog, ...APPS_GRID].map((entry) => [
 const SEARCH_INDEX = buildSearchIndex(SEARCHABLE);
 const APP_SEARCH_INDEX = buildSearchIndex(APPS_GRID);
 
-type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'chat';
+type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'notifications' | 'chat';
 
-const TABS: Tab[] = ['games', 'apps', 'proxies', 'friends', 'chat'];
+// Notifications sits immediately to the left of Chat.
+const TABS: Tab[] = ['games', 'apps', 'proxies', 'friends', 'notifications', 'chat'];
 
 function prefersDark(): boolean {
   try {
@@ -237,7 +240,37 @@ export default function App() {
   const authFromReminderRef = useRef(false);
   const reduceMotion = useReducedMotion();
 
+  // Saved accounts keep a refresh token (never a password) so switching does
+  // not ask for one again. The directory follows Supabase's token rotation.
+  useEffect(() => {
+    if (!auth.session) return;
+    rememberSession(auth.session);
+    refreshRememberedToken(auth.session);
+  }, [auth.session]);
+
+  // "Add another account" signs out locally, then reloads here with a flag so
+  // the sign-in form opens while the previous account stays saved.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('addAccount') !== '1') return;
+    params.delete('addAccount');
+    const query = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
+    authFromReminderRef.current = false;
+    setAuthMode('login');
+    setAuthOpen(true);
+  }, []);
+
   const { theme, setTheme, dark } = useTheme();
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const update = () => setSystemDark(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recent, setRecent] = useState<string[]>([]);
   const [showRecent, setShowRecent] = useState(false);
@@ -252,6 +285,11 @@ export default function App() {
   const [announcementOpen, setAnnouncementOpen] = useState(false);
 
   const [tab, setTab] = useState<Tab>('games');
+  const [chatTarget, setChatTarget] = useState<{
+    conversationId: string;
+    messageId: string | null;
+    nonce: number;
+  } | null>(null);
   const [unread, setUnread] = useState<ChatUnreadSummary>(() => getUnreadSummary());
   const [active, setActive] = useState<GameEntry | null>(null);
   const [youtubeOpen, setYoutubeOpen] = useState(false);
@@ -340,10 +378,45 @@ export default function App() {
     return () => observer.disconnect();
   }, [showLanding, tab]);
 
+  // The landing's light/dark choice is its own: it reads the landing preference
+  // (account value first, then this device's cache) and the system setting, not
+  // the authenticated theme mode. The sign-in dialog uses a neutral palette in
+  // that same mode so it cannot inherit a custom accent either.
+  const landingPreference = useMemo(
+    () =>
+      (landingAppearance?.owner === userId ? landingAppearance.value : null)
+      ?? readCachedAppearance(userId ?? undefined)
+      ?? DEFAULT_APPEARANCE,
+    [landingAppearance, userId],
+  );
+  const landingDark =
+    landingPreference.mode === 'system' ? systemDark : landingPreference.mode === 'dark';
+
   // One pass per change: the preset resolves the whole palette (neutral ramp,
   // surfaces, chat colours, ambient wash), then explicit component overrides
   // are layered on top. CSS variables carry it to every authored surface.
   useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.geegleSurface = showLanding ? 'landing' : 'app';
+    root.dataset.geegleLandingMode = landingDark ? 'dark' : 'light';
+
+    if (showLanding) {
+      // The public page is a separate appearance system. Apply a neutral theme
+      // only so the shared sign-in dialog follows the landing's mode, and clear
+      // every document-level effect of the signed-in theme (wallpaper, font).
+      applyTheme('neutral', landingDark);
+      root.classList.toggle('dark', landingDark);
+      root.style.removeProperty('--geegle-font');
+      const body = document.body.style;
+      body.backgroundImage = '';
+      body.backgroundSize = '';
+      body.backgroundPosition = '';
+      body.backgroundAttachment = '';
+      body.backgroundRepeat = '';
+      return;
+    }
+
+    root.classList.toggle('dark', dark);
     applyTheme(appearance.theme, dark, {
       background: appearance.background,
       card: appearance.card,
@@ -357,7 +430,6 @@ export default function App() {
       bubbleOut: appearance.bubbleOut,
       bubbleIn: appearance.bubbleIn,
     });
-    const root = document.documentElement;
     if (appearance.font !== 'default') root.style.setProperty('--geegle-font', fontStack(appearance.font));
     else root.style.removeProperty('--geegle-font');
 
@@ -393,6 +465,8 @@ export default function App() {
     appearance.fontColor,
     appearance.wallpaper,
     dark,
+    showLanding,
+    landingDark,
   ]);
 
   // The ambient wash follows the preset (and any colour override), so turning
@@ -677,6 +751,7 @@ export default function App() {
     try {
       const error = await auth.signOut();
       if (error) setSyncError(`Could not sign out: ${error}`);
+      else if (userId) forgetSavedAccount(userId);
     } finally {
       transitionRef.current = false;
     }
@@ -724,6 +799,20 @@ export default function App() {
     setReminderOpen(false);
     void performLaunch(target);
   }, [pendingLaunch, performLaunch, userId]);
+
+  // A game card shared into a DM, group or public conversation carries only the
+  // permanent catalog id. Resolve it against the real catalog here, so a card
+  // opens the exact entry and an unknown id is ignored rather than guessed.
+  useEffect(() => {
+    const openSharedGame = (event: Event) => {
+      const gameId = (event as CustomEvent<string>).detail;
+      if (typeof gameId !== 'string') return;
+      const entry = SEARCHABLE.find((item) => item.id === gameId);
+      if (entry) void launch(entry);
+    };
+    window.addEventListener('geegle:open-game', openSharedGame);
+    return () => window.removeEventListener('geegle:open-game', openSharedGame);
+  }, [launch]);
 
   const continueAsGuest = (permanent = false) => {
     dismissReminder();
@@ -867,7 +956,6 @@ export default function App() {
   if (showLanding) {
     return (
       <>
-      {appearance.ambient && <AmbientLayer palette={ambientPalette} />}
       <SearchLanding
         signedIn={Boolean(userId)}
         onOpenLibrary={openLibrary}
@@ -897,7 +985,7 @@ export default function App() {
 
   return (
     <div
-      className="relative isolate min-h-screen"
+      className="relative isolate flex min-h-screen flex-col"
       style={{ backgroundColor: appearance.wallpaper ? 'transparent' : 'var(--geegle-bg)' }}
     >
       {appearance.ambient && <AmbientLayer palette={ambientPalette} />}
@@ -1180,6 +1268,7 @@ export default function App() {
           <Settings
             initialTab={settingsTab}
             username={auth.user ? auth.username : null}
+            userId={userId}
             showRecent={showRecent}
             onShowRecentChange={handleShowRecent}
             tabIdentity={tabIdentity}
@@ -1294,7 +1383,13 @@ export default function App() {
         />
       )}
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <main
+        className={
+          tab === 'chat'
+            ? 'mx-auto flex min-h-0 w-full max-w-none flex-1 flex-col px-2 py-2 sm:px-3'
+            : 'mx-auto max-w-7xl px-4 py-8 sm:px-6'
+        }
+      >
         <AnimatePresence>
           {announcementOpen && !showLanding && (
             <DevelopmentNotice
@@ -1341,9 +1436,49 @@ export default function App() {
           />
         )}
 
+        {tab === 'notifications' && (
+          <Notifications
+            userId={userId}
+            onRequestSignIn={() => {
+              authFromReminderRef.current = false;
+              setAuthOpen(true);
+              setAuthMode('login');
+            }}
+            onNavigate={(target) => {
+              void (async () => {
+                if (!await closeGame()) return;
+                setActive(null);
+                setActiveProxy(null);
+                if (target.tab === 'chat' && target.conversationId) {
+                  setChatTarget({
+                    conversationId: target.conversationId,
+                    messageId: target.messageId ?? null,
+                    nonce: Date.now(),
+                  });
+                  setTab('chat');
+                  return;
+                }
+                if (target.tab === 'settings') {
+                  setSettingsTab((target.settingsTab as SettingsTab) ?? 'preferences');
+                  setSettingsOpen(true);
+                  return;
+                }
+                if (target.tab === 'friends') {
+                  setTab('friends');
+                  return;
+                }
+                setTab('notifications');
+              })();
+            }}
+          />
+        )}
+
         {tab === 'chat' && (
           <Chat
+            key={chatTarget?.nonce ?? 'chat'}
             userId={userId}
+            initialConversationId={chatTarget?.conversationId ?? null}
+            initialMessageId={chatTarget?.messageId ?? null}
             onRequestSignIn={() => {
               authFromReminderRef.current = false;
               setAuthOpen(true);
@@ -1376,9 +1511,11 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-neutral-200 py-6 text-center text-sm text-[var(--geegle-muted)] dark:border-[var(--geegle-border)]">
-        {FOOTER_TEXT}
-      </footer>
+      {tab !== 'chat' && (
+        <footer className="border-t border-neutral-200 py-6 text-center text-sm text-[var(--geegle-muted)] dark:border-[var(--geegle-border)]">
+          {FOOTER_TEXT}
+        </footer>
+      )}
     </div>
   );
 }

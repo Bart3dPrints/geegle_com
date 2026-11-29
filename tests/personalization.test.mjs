@@ -135,15 +135,17 @@ test('the Settings window keeps one external size and scrolls internally', () =>
   assert.ok(!/max-h-\[calc\(100vh-2rem\)\][^"]*overflow-y-auto p-6/.test(settings), 'no content-sized window');
 });
 
-test('Settings has Theme, Appearance, Preferences, Time & Date, Tab appearance and a final Changelog', () => {
+test('Settings has Theme, Profile, Appearance, Preferences, Time & Date, Tab appearance, Deleted and a final Changelog', () => {
   const tabs = settings.slice(settings.indexOf('const TABS = ['), settings.indexOf('] as const'));
   const labels = [...tabs.matchAll(/label: '([^']+)'/g)].map((match) => match[1]);
   assert.deepEqual(labels, [
     'Theme',
+    'Profile',
     'Appearance',
     'Preferences',
     'Time & Date',
     'Tab appearance',
+    'Deleted',
     'Changelog',
   ]);
   assert.equal(labels.at(-1), 'Changelog', 'Changelog stays the final section');
