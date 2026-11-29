@@ -104,9 +104,16 @@ function compactRecord(record) {
   return out;
 }
 
+// Runtime records are compact; the progress manifest keeps the full record
+// (citations, notes and research status) so provenance survives every rebuild.
 const records = {};
+const fullRecords = {};
 for (const id of [...research.keys()].sort()) {
   records[id] = compactRecord(research.get(id));
+  fullRecords[id] = sortObject({
+    status: research.get(id).status ?? 'partial',
+    ...research.get(id),
+  });
 }
 
 // Platform is verified from the shipped artifact for every local entry.
@@ -183,7 +190,7 @@ const progress = {
   generatedBy: 'scripts/run44/build-metadata.mjs',
   catalogTotal: inventory.total,
   batches: batchSummaries,
-  researched: records,
+  researched: fullRecords,
   games: inventory.entries
     .map((entry) => {
       const record = research.get(entry.id);

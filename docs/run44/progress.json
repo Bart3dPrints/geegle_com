@@ -33,33 +33,65 @@
         "1v1 LOL",
         "1v1"
       ],
-      "singleplayer": null,
-      "multiplayer": true,
-      "localMultiplayer": null,
-      "onlineMultiplayer": true,
-      "coop": true,
+      "batch": "a",
       "competitive": true,
+      "coop": true,
+      "id": "cl1v1lol",
       "inputs": [
         "keyboard",
         "mouse"
-      ]
+      ],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Online building battle royale; documented online multiplayer, competitive matchmaking and keyboard/mouse play. A supported overall player-count range is not documented, so it stays unknown.",
+      "onlineMultiplayer": true,
+      "singleplayer": null,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "1v1.LOL on Steam",
+          "url": "https://store.steampowered.com/app/2305790"
+        },
+        {
+          "kind": "reference",
+          "title": "1v1 LOL on CrazyGames",
+          "url": "https://www.crazygames.com/game/1v1-lol"
+        }
+      ],
+      "status": "partial"
     },
     "cl2048": {
       "aliases": [
         "2048 game"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
-      "coop": false,
+      "batch": "a",
       "competitive": false,
+      "coop": false,
+      "id": "cl2048",
       "inputs": [
         "keyboard",
         "touch"
-      ]
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player tile-merging puzzle; the official classic edition documents arrow keys and swipe.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "2048 Classic Edition by Gabriele Cirulli",
+          "url": "https://classic.play2048.co/"
+        },
+        {
+          "kind": "reference",
+          "title": "2048 (video game) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2048_(video_game)"
+        }
+      ],
+      "status": "verified"
     },
     "clFNAF": {
       "aliases": [
@@ -67,20 +99,47 @@
         "FNAF 1",
         "Five Nights at Freddy's 1"
       ],
-      "singleplayer": true,
-      "multiplayer": null,
-      "localMultiplayer": null,
-      "onlineMultiplayer": null,
-      "coop": null,
+      "batch": "c",
       "competitive": null,
+      "coop": null,
+      "id": "clFNAF",
       "inputs": [
         "mouse"
-      ]
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Single-player survival horror controlled with the mouse. Multiplayer modes are not documented for this release.",
+      "onlineMultiplayer": null,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Five Nights at Freddy's on Steam",
+          "url": "https://store.steampowered.com/app/319510"
+        },
+        {
+          "kind": "reference",
+          "title": "Five Nights at Freddy's - MobyGames",
+          "url": "https://www.mobygames.com/game/68564/five-nights-at-freddys"
+        }
+      ],
+      "status": "partial"
     },
     "clagariolite": {
       "aliases": [
         "Agar.io"
-      ]
+      ],
+      "batch": "c",
+      "id": "clagariolite",
+      "notes": "This catalog entry is a third-party lite variant. Facts about the official Agar.io were not applied to it; its own capabilities are unverified.",
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "How to start playing Agar.io - Miniclip Support",
+          "url": "https://support.miniclip.com/hc/en-us/articles/4404685562641-How-to-start-playing-Agar-io"
+        }
+      ],
+      "status": "unknown"
     },
     "clbaldisbasics": {
       "aliases": [
@@ -88,45 +147,88 @@
         "Baldi's Basics Classic",
         "Baldi"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
-      "coop": false,
+      "batch": "b",
       "competitive": false,
+      "coop": false,
+      "id": "clbaldisbasics",
       "inputs": [
         "keyboard",
         "mouse"
-      ]
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The developer documents WASD and mouse controls; the Classic Remastered edition is single-player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Baldi's Basics in Education and Learning - Basically Games",
+          "url": "https://basically-games.itch.io/baldis-basics"
+        },
+        {
+          "kind": "publisher",
+          "title": "Baldi's Basics Classic Remastered on Steam",
+          "url": "https://store.steampowered.com/app/1712830"
+        }
+      ],
+      "status": "verified"
     },
     "clbitlife": {
       "aliases": [
         "BitLife Life Simulator"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
+      "batch": "a",
+      "competitive": false,
       "coop": false,
-      "competitive": false
+      "id": "clbitlife",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Text-based single-player life simulator; a specific input device is not documented.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "BitLife - Life Simulator on Google Play",
+          "url": "https://play.google.com/store/apps/details?hl=en&id=com.candywriter.bitlife"
+        }
+      ],
+      "status": "partial"
     },
     "clbloonstd5": {
       "aliases": [
         "BTD5",
         "Bloons Tower Defense 5"
       ],
-      "playersMin": 1,
-      "playersMax": 2,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": null,
-      "onlineMultiplayer": true,
+      "batch": "b",
+      "competitive": null,
       "coop": true,
-      "competitive": null
+      "id": "clbloonstd5",
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Tower defence game with documented single-player and two-player online co-op. Input devices for the original browser build were not verified; local same-device multiplayer is not documented for this kind of release, so it stays unknown.",
+      "onlineMultiplayer": true,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Bloons TD 5 on Steam",
+          "url": "https://store.steampowered.com/app/306020/Bloons_TD_5"
+        },
+        {
+          "kind": "publisher",
+          "title": "Bloons TD 5 for Nintendo Switch",
+          "url": "https://www.nintendo.com/us/store/products/bloons-td-5-switch"
+        }
+      ],
+      "status": "partial"
     },
     "clbtd1": {
       "aliases": [
@@ -134,104 +236,211 @@
         "BTD1",
         "Bloons Tower Defense"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
-      "coop": false,
+      "batch": "b",
       "competitive": false,
+      "coop": false,
+      "id": "clbtd1",
       "inputs": [
         "mouse",
         "keyboard"
-      ]
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player Flash tower defence; mouse placement with the Escape key documented.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Bloons Tower Defense - MobyGames",
+          "url": "https://www.mobygames.com/game/83864/bloons-tower-defense"
+        },
+        {
+          "kind": "publisher",
+          "title": "Bloons Tower Defense on Kongregate",
+          "url": "https://www.kongregate.com/en/games/ninjakiwi/bloons-tower-defense"
+        }
+      ],
+      "status": "verified"
     },
     "clcookieclicker": {
       "aliases": [
         "Cookie Clicker Classic"
       ],
-      "singleplayer": true,
-      "multiplayer": null,
-      "localMultiplayer": null,
-      "onlineMultiplayer": null,
-      "coop": null,
+      "batch": "c",
       "competitive": null,
+      "coop": null,
+      "id": "clcookieclicker",
       "inputs": [
         "mouse"
-      ]
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Single-player incremental game driven by mouse clicks.",
+      "onlineMultiplayer": null,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Cookie Clicker for Nintendo Switch",
+          "url": "https://www.nintendo.com/us/store/products/cookie-clicker-switch/"
+        },
+        {
+          "kind": "reference",
+          "title": "Cookie Clicker - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cookie_Clicker"
+        }
+      ],
+      "status": "partial"
     },
     "clcrossyroad": {
       "aliases": [
         "Crossy Road Hopper"
       ],
-      "singleplayer": null,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": false,
+      "batch": "a",
+      "competitive": null,
       "coop": null,
-      "competitive": null
+      "id": "clcrossyroad",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Official pages document same-device multiplayer and that Wi-Fi multiplayer is no longer offered. Player counts and input devices are not documented.",
+      "onlineMultiplayer": false,
+      "singleplayer": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Crossy Road - About",
+          "url": "https://www.crossyroad.com/about"
+        },
+        {
+          "kind": "official",
+          "title": "Hipster Whale - Crossy Road Support",
+          "url": "https://www.hipsterwhale.com/crossy-road-support"
+        }
+      ],
+      "status": "partial"
     },
     "clcuttherope": {
       "aliases": [
         "Cut the Rope 1"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
-      "coop": false,
+      "batch": "b",
       "competitive": false,
+      "coop": false,
+      "id": "clcuttherope",
       "inputs": [
         "touch"
-      ]
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player physics puzzle; touch-based play is documented for the original release.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Cut The Rope - ZeptoLab",
+          "url": "https://www.zeptolab.com/games/cut-the-rope"
+        },
+        {
+          "kind": "reference",
+          "title": "Cut the Rope - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cut_the_Rope_(video_game)"
+        }
+      ],
+      "status": "verified"
     },
     "cldoodlejump": {
       "aliases": [
         "Doodle Jump 1"
       ],
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": null,
-      "onlineMultiplayer": true,
-      "coop": null,
+      "batch": "c",
       "competitive": true,
+      "coop": null,
+      "id": "cldoodlejump",
       "inputs": [
         "touch"
-      ]
+      ],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Single-player vertical platformer with tilt/touch control; a documented multiplayer update exists for the mobile release, while the browser build's modes are not verified.",
+      "onlineMultiplayer": true,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Doodle Jump on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.lima.doodlejump"
+        },
+        {
+          "kind": "publisher",
+          "title": "Doodle Jump multiplayer announcement",
+          "url": "https://play.google.com/store/apps/details?id=com.lima.doodlejump"
+        }
+      ],
+      "status": "partial"
     },
     "cldoom": {
       "aliases": [
         "DOOM 1993",
         "Doom 1"
       ],
-      "playersMin": 1,
-      "playersMax": 2,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
+      "batch": "d",
+      "competitive": true,
       "coop": true,
-      "competitive": true
+      "id": "cldoom",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The Jaguar manual documents single-player, two-player co-op and two-player Deathmatch over a JagLink cable.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "DOOM Atari Jaguar instruction manual",
+          "url": "https://www.gamesdatabase.org/Media/SYSTEM/Atari_Jaguar//Manual/formated/Doom_-_1994_-_Atari.pdf"
+        }
+      ],
+      "status": "verified"
     },
     "clducklife": {
       "aliases": [
         "Duck Life 1"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
-      "coop": false,
+      "batch": "b",
       "competitive": false,
+      "coop": false,
+      "id": "clducklife",
       "inputs": [
         "keyboard",
         "mouse"
-      ]
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The original Duck Life is a single-player raising/racing game with mouse and arrow-key controls.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Duck Life 1 - Wix Games",
+          "url": "https://ducklife.games/ducklife/duck-life-1"
+        },
+        {
+          "kind": "publisher",
+          "title": "Duck Life - Poki",
+          "url": "https://poki.com/en/g/duck-life"
+        }
+      ],
+      "status": "verified"
     },
     "clfireboyandwatergirl": {
       "aliases": [
@@ -239,89 +448,188 @@
         "Fireboy and Watergirl: The Forest Temple",
         "Fireboy & Watergirl"
       ],
-      "playersMin": 1,
-      "playersMax": 2,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
-      "coop": true,
+      "batch": "b",
       "competitive": false,
+      "coop": true,
+      "id": "clfireboyandwatergirl",
       "inputs": [
         "keyboard"
-      ]
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The official FAQ documents solo play, two players on one computer, cooperative puzzle solving and arrow-key plus A/W/D controls. Networked play is not offered.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Fireboy and Watergirl FAQ",
+          "url": "https://www.fireboynwatergirl.com/?id=3&p=page"
+        },
+        {
+          "kind": "official",
+          "title": "Forest Temple - Fireboy and Watergirl 1",
+          "url": "https://www.fireboynwatergirl.com/?id=1&p=game"
+        }
+      ],
+      "status": "verified"
     },
     "clflappybird": {
       "aliases": [
         "Flappy Bird 1"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
-      "coop": false,
+      "batch": "a",
       "competitive": false,
+      "coop": false,
+      "id": "clflappybird",
       "inputs": [
         "touch"
-      ]
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player tap-control game.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Flappy Bird - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Flappy_Bird"
+        }
+      ],
+      "status": "verified"
     },
-    "clgeometrydashwave": {},
+    "clgeometrydashwave": {
+      "aliases": [],
+      "batch": "c",
+      "id": "clgeometrydashwave",
+      "notes": "This entry is a fan-made wave-mode browser game, not the original Geometry Dash. Only the original game's Wave mechanic is documented at the source, so no capability claims are made for this build.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Geometry Dash Editor Guide",
+          "url": "https://www.robtopgames.com/files/GDEditor.pdf"
+        }
+      ],
+      "status": "unknown"
+    },
     "clgranny": {
       "aliases": [
         "Granny 1",
         "Granny Horror"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
+      "batch": "b",
+      "competitive": false,
       "coop": false,
-      "competitive": false
+      "id": "clgranny",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player horror escape game. Input devices were not documented by the cited listings.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Granny on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.dvloper.granny&hl=en_US"
+        },
+        {
+          "kind": "publisher",
+          "title": "Granny on Steam",
+          "url": "https://store.steampowered.com/app/962400/Granny"
+        }
+      ],
+      "status": "verified"
     },
     "clhappywheels": {
       "aliases": [
         "Happy Wheels Full Version"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
+      "batch": "b",
+      "competitive": false,
       "coop": false,
-      "competitive": false
+      "id": "clhappywheels",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player physics racer. A specific input device was not documented by the cited sources.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Happy Wheels - Totaljerkface.com",
+          "url": "https://totaljerkface.com/happy_wheels.tjf"
+        },
+        {
+          "kind": "publisher",
+          "title": "Happy Wheels on Steam",
+          "url": "https://store.steampowered.com/app/4705510/Happy_Wheels"
+        }
+      ],
+      "status": "verified"
     },
     "cljetpackjoyride": {
       "aliases": [
         "Jetpack Joyride 1"
       ],
-      "singleplayer": true,
-      "multiplayer": null,
-      "localMultiplayer": null,
-      "onlineMultiplayer": null,
-      "coop": null,
+      "batch": "c",
       "competitive": null,
+      "coop": null,
+      "id": "cljetpackjoyride",
       "inputs": [
         "touch"
-      ]
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Single-player endless runner with touch controls on mobile.",
+      "onlineMultiplayer": null,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Jetpack Joyride on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.halfbrick.jetpackjoyride&hl=en_US&gl=US"
+        },
+        {
+          "kind": "official",
+          "title": "Jetpack Joyride on the App Store",
+          "url": "https://apps.apple.com/us/app/jetpack-joyride/id457446957"
+        }
+      ],
+      "status": "partial"
     },
     "clmariokart64": {
       "aliases": [
         "MK64",
         "Mario Kart 64 1"
       ],
-      "playersMin": 1,
-      "playersMax": 4,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
+      "batch": "d",
+      "competitive": true,
       "coop": null,
-      "competitive": true
+      "id": "clmariokart64",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Nintendo's instruction booklet documents one to four players and two to four player VS play on one console.",
+      "onlineMultiplayer": null,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Mario Kart 64 instruction booklet",
+          "url": "https://m1.nintendo.net/docvc/NUS/USA/NKTE/NKTE_E.pdf"
+        }
+      ],
+      "status": "verified"
     },
     "clmortalkombat": {
       "aliases": [
@@ -329,30 +637,62 @@
         "Mortal Kombat 1",
         "Mortal Kombat 1993"
       ],
-      "playersMin": 1,
-      "playersMax": 2,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
+      "batch": "d",
+      "competitive": true,
       "coop": false,
-      "competitive": true
+      "id": "clmortalkombat",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "One-on-one fighting game for one or two players on the same console.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Mortal Kombat (1993) - Time Extension",
+          "url": "https://www.timeextension.com/games/snes/mortal_kombat"
+        },
+        {
+          "kind": "reference",
+          "title": "Mortal Kombat - Nintendo SNES - Games Database",
+          "url": "http://www.gamesdatabase.org/game/nintendo-snes/mortal-kombat"
+        }
+      ],
+      "status": "verified"
     },
     "clmotox3mm": {
       "aliases": [
         "Moto X3M Bike Race Game",
         "Moto X3M 1"
       ],
-      "singleplayer": true,
-      "multiplayer": null,
-      "localMultiplayer": null,
-      "onlineMultiplayer": null,
-      "coop": null,
+      "batch": "a",
       "competitive": null,
+      "coop": null,
+      "id": "clmotox3mm",
       "inputs": [
         "keyboard",
         "touch"
-      ]
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Time-trial bike racing with arrow keys or on-screen controls. Multiplayer support was not verified.",
+      "onlineMultiplayer": null,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Moto X3M - Poki",
+          "url": "https://poki.com/en/g/moto-x3m"
+        },
+        {
+          "kind": "official",
+          "title": "Moto X3M Bike Race Game on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=air.com.aceviral.motox3m"
+        }
+      ],
+      "status": "partial"
     },
     "clocarinaoftime": {
       "aliases": [
@@ -361,14 +701,25 @@
         "Zelda 64",
         "Zelda: Ocarina of Time"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": null,
+      "batch": "d",
+      "competitive": false,
       "coop": false,
-      "competitive": false
+      "id": "clocarinaoftime",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Nintendo lists one player.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "The Legend of Zelda: Ocarina of Time - Nintendo UK",
+          "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/The-Legend-of-Zelda-Ocarina-of-Time-269536.html"
+        }
+      ],
+      "status": "verified"
     },
     "clpokemonemerald": {
       "aliases": [
@@ -376,68 +727,135 @@
         "Pokémon Emerald",
         "Emerald"
       ],
-      "playersMin": 1,
-      "playersMax": 2,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
+      "batch": "d",
+      "competitive": true,
       "coop": null,
-      "competitive": true
+      "id": "clpokemonemerald",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Nintendo documents one to two players; trading and battling use a Game Link Cable or Wireless Adapter, so multiplayer is same-room rather than internet play.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Pokemon Emerald Version - Nintendo UK",
+          "url": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Pokemon-Emerald-Version-267112.html"
+        }
+      ],
+      "status": "verified"
     },
     "clraftwars": {
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": false,
-      "coop": false,
+      "aliases": [],
+      "batch": "b",
       "competitive": false,
+      "coop": false,
+      "id": "clraftwars",
       "inputs": [
         "mouse"
-      ]
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player artillery game with mouse aiming and firing.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Raft Wars - MobyGames",
+          "url": "https://www.mobygames.com/game/156224/raft-wars"
+        },
+        {
+          "kind": "publisher",
+          "title": "Raft Wars Classic - Bubblebox",
+          "url": "https://bubblebox.com/raft-wars-classic"
+        }
+      ],
+      "status": "verified"
     },
     "clretrobowl": {
       "aliases": [
         "Retro Bowl Football"
       ],
-      "playersMin": 1,
-      "playersMax": 2,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
-      "coop": false,
+      "batch": "a",
       "competitive": true,
+      "coop": false,
+      "id": "clretrobowl",
       "inputs": [
         "touch",
         "controller"
-      ]
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The developer documents pass-and-play Exhibition Mode against the AI or another player. Networked multiplayer was not verified.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Exhibition Mode for Retro Bowl - New Star Games",
+          "url": "https://www.newstargames.com/post/09-feb-2023-exhibition-mode-for-retro-bowl"
+        },
+        {
+          "kind": "official",
+          "title": "Retro Bowl for Nintendo Switch",
+          "url": "https://www.nintendo.com/store/products/retro-bowl-switch"
+        }
+      ],
+      "status": "partial"
     },
     "clslitherio": {
       "aliases": [
         "slither io",
         "slither"
       ],
-      "singleplayer": null,
-      "multiplayer": true,
-      "localMultiplayer": null,
-      "onlineMultiplayer": true,
+      "batch": "c",
+      "competitive": true,
       "coop": null,
-      "competitive": true
+      "id": "clslitherio",
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Massively multiplayer online snake game; play is competitive and networked.",
+      "onlineMultiplayer": true,
+      "singleplayer": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "slither.io on the App Store",
+          "url": "https://apps.apple.com/us/app/slither-io/id1091944550"
+        }
+      ],
+      "status": "verified"
     },
     "clslope": {
       "aliases": [
         "Slope Game",
         "Slope 1"
       ],
-      "singleplayer": null,
-      "multiplayer": null,
-      "localMultiplayer": null,
-      "onlineMultiplayer": null,
+      "batch": "c",
+      "competitive": null,
       "coop": null,
-      "competitive": null
+      "id": "clslope",
+      "inputs": [],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "The publisher page identifies the original Slope. Modes and a specific input device are not documented there, so they stay unknown; Slope Multiplayer is a separate listing.",
+      "onlineMultiplayer": null,
+      "singleplayer": null,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Slope - Y8.com",
+          "url": "https://www.y8.com/games/slope"
+        }
+      ],
+      "status": "partial"
     },
     "clsmadvance2": {
       "aliases": [
@@ -445,14 +863,30 @@
         "Super Mario Advance 2: Super Mario World",
         "SMA2"
       ],
-      "playersMin": 1,
-      "playersMax": 4,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
+      "batch": "d",
+      "competitive": true,
       "coop": null,
-      "competitive": true
+      "id": "clsmadvance2",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The main game is single-player; the included Mario Bros. adds two to four player Battle mode over link cables.",
+      "onlineMultiplayer": null,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Super Mario Advance 2 instruction manual",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/game_boy_advance_8/Manual_GameBoyAdvance_SuperMarioWorldSuperMarioAdvance2_EN_DE_FR_ES_IT.pdf"
+        },
+        {
+          "kind": "publisher",
+          "title": "Super Mario World: Super Mario Advance 2 - Nintendo UK",
+          "url": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Super-Mario-World-Super-Mario-Advance-2-267409.html"
+        }
+      ],
+      "status": "verified"
     },
     "clstreetfighter2": {
       "aliases": [
@@ -460,14 +894,25 @@
         "Street Fighter II: The World Warrior",
         "SF2"
       ],
-      "playersMin": 1,
-      "playersMax": 2,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
+      "batch": "d",
+      "competitive": true,
       "coop": false,
-      "competitive": true
+      "id": "clstreetfighter2",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Nintendo lists one to two players with simultaneous versus play on one console.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Street Fighter II: The World Warrior - Nintendo UK",
+          "url": "https://www.nintendo.com/en-gb/Games/Super-Nintendo/Street-Fighter-II-The-World-Warrior-793127.html"
+        }
+      ],
+      "status": "verified"
     },
     "clsupersmashbros": {
       "aliases": [
@@ -475,58 +920,112 @@
         "SSB",
         "Smash 64"
       ],
-      "playersMin": 1,
-      "playersMax": 4,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
+      "batch": "d",
+      "competitive": true,
       "coop": null,
-      "competitive": true
+      "id": "clsupersmashbros",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Nintendo documents one to four players, with two to four player simultaneous battles on one screen.",
+      "onlineMultiplayer": null,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Super Smash Bros. - Nintendo UK",
+          "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Super-Smash-Bros-269756.html"
+        }
+      ],
+      "status": "verified"
     },
     "cltemplerun2": {
       "aliases": [
         "Temple Run 2 1"
       ],
-      "singleplayer": true,
-      "multiplayer": null,
-      "localMultiplayer": null,
-      "onlineMultiplayer": null,
-      "coop": null,
+      "batch": "c",
       "competitive": null,
+      "coop": null,
+      "id": "cltemplerun2",
       "inputs": [
         "touch"
-      ]
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Offline single-player endless runner with leaderboards; leaderboards are not treated as multiplayer.",
+      "onlineMultiplayer": null,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Temple Run 2 on the App Store",
+          "url": "https://apps.apple.com/us/app/temple-run-2/id572395608"
+        },
+        {
+          "kind": "reference",
+          "title": "Temple Run 2 - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Temple_Run_2"
+        }
+      ],
+      "status": "partial"
     },
     "cltetris": {
       "aliases": [
         "Tetris NES",
         "NES Tetris"
       ],
-      "playersMin": 1,
-      "playersMax": 1,
-      "singleplayer": true,
-      "multiplayer": false,
-      "localMultiplayer": false,
-      "onlineMultiplayer": null,
+      "batch": "d",
+      "competitive": false,
       "coop": false,
-      "competitive": false
+      "id": "cltetris",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Nintendo's NES Tetris is single-player and has no two-player mode.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Tetris (NES video game) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tetris_(NES_video_game)"
+        },
+        {
+          "kind": "reference",
+          "title": "Tetris (1989) - MobyGames",
+          "url": "https://www.mobygames.com/game/42120/tetris"
+        }
+      ],
+      "status": "verified"
     },
     "cltunnelrush": {
       "aliases": [
         "Tunnel Rush 1"
       ],
-      "playersMin": 1,
-      "playersMax": 2,
-      "singleplayer": true,
-      "multiplayer": true,
-      "localMultiplayer": true,
-      "onlineMultiplayer": null,
-      "coop": null,
+      "batch": "a",
       "competitive": true,
+      "coop": null,
+      "id": "cltunnelrush",
       "inputs": [
         "keyboard"
-      ]
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Documented two-player same-keyboard race mode alongside single-player. Networked multiplayer was not verified.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Tunnel Rush - Poki",
+          "url": "https://poki.com/en/g/tunnel-rush"
+        }
+      ],
+      "status": "partial"
     }
   },
   "games": [

@@ -128,7 +128,11 @@ function tokenFuzzyScore(
 ): number {
   let total = 0;
   for (const qt of queryTokens) {
-    let best = FUZZY_THRESHOLD + 1;
+    // Each token is judged against its own edit budget. Using the global
+    // threshold here made every entry match every query: a rejected distance
+    // came back as budget + 1, which was still below the global threshold.
+    const budget = fuzzyBudget(qt);
+    let best = budget + 1;
     for (const phrase of phrases) {
       if (!phrase) continue;
       // Punctuation-free comparison: "freddys" matches "freddy's".
@@ -143,13 +147,12 @@ function tokenFuzzyScore(
           continue;
         }
         if (qt.length >= 3 && ft.length >= 3) {
-          const budget = fuzzyBudget(qt);
           const d = editDistance(qt, ft, budget);
           if (d < best) best = d;
         }
       }
     }
-    if (best > FUZZY_THRESHOLD) return Infinity;
+    if (best > budget) return Infinity;
     total += best;
   }
   return total;
@@ -200,7 +203,7 @@ export function searchIndex(
     } else {
       const fields = [idx.title, ...idx.aliasPhrases, ...idx.nicknamePhrases];
       const tokenScore = tokenFuzzyScore(queryTokens, queryCompact, fields);
-      if (tokenScore !== Infinity && tokenScore <= FUZZY_THRESHOLD) {
+      if (tokenScore !== Infinity) {
         score = 7 + tokenScore;
         matchType = 'fuzzy';
       }

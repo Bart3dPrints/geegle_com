@@ -65,6 +65,14 @@ test('exact titles outrank fuzzy neighbours and unrelated games stay out', () =>
   assert.equal(searchIndex(index, 'zzzqqqxxyy', 5).length, 0);
 });
 
+test('a query without real matches does not return the whole catalog', () => {
+  // Regression: the fuzzy budget leaked into the acceptance test, so every
+  // entry matched every query and the library showed 2,698 "results".
+  assert.ok(searchIndex(index, 'zzz', 50).length <= 2, 'zzz matches almost nothing');
+  assert.ok(searchIndex(index, 'BTD5', 50).length < 20, 'BTD5 keeps a short result set');
+  assert.ok(searchIndex(index, 'Slope', 50).length < 20, 'Slope keeps a short result set');
+});
+
 test('search across the whole catalog stays responsive', () => {
   const queries = ['a', 'ma', 'mario', 'btd', 'slope', 'zz', 'pokemon', 'car'];
   const started = performance.now();

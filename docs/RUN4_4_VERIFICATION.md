@@ -160,19 +160,44 @@ tutorial UI is rendered by this run.
 | `npm run typecheck` | exit 0 |
 | `npm run lint` | exit 0 (2 pre-existing `react-refresh` warnings in `src/theme/Ambient.tsx`) |
 | `npm run build` | exit 0, 2,116 modules transformed |
-| `bun test tests` | 215 pass, 1 skip, 2 fail, 1 error |
-| `bun test tests/run44-*.test.mjs` | 19 pass, 0 fail |
+| `bun test tests` | 217 pass, 1 skip, 2 fail, 1 error |
+| `bun test tests/run44-*.test.mjs` | 20 pass, 0 fail |
+| `node scripts/qa/run44-filter-check.mjs` (headless Chromium, dev server) | pass, 0 console/page errors |
 
-The two failures and the suite-level error are **pre-existing and unrelated**:
+The failures and the suite-level error are **pre-existing and unrelated**:
 "the committed changelog holds the real merged history" fails identically on a
 clean `origin/main` checkout (`/tmp/geegle-main-check`), which also reports
-`2 fail, 1 error`. Nothing in Run 4.4 touches the changelog.
+`2 fail, 1 error`. The Run 4.4 files pass in isolation (20/20), and nothing in
+Run 4.4 touches the changelog.
 
 Browser check of the filter panel: see section 8.
 
 ## 8. Browser check
 
-Recorded below after the local dev-server run.
+`scripts/qa/run44-filter-check.mjs` drives headless Chromium against the Vite dev
+server (start the server, then run the script). Actual output:
+
+| Check | Observed |
+| --- | --- |
+| Cards before any filter | 2,708 |
+| Platform → Flash chip label | "Flash 513" |
+| Cards after Flash | 513 (matches the verified inventory) |
+| Flash + Multiplayer | 2 |
+| Remove the Flash chip only | 15 (multiplayer across all platforms) |
+| Clear all | 2,708 and the chip row disappears |
+| Multiplayer only | 15 |
+| Multiplayer + "include unverified details" | 2,696 (widens, as documented) |
+| Suggestions for "BTD5" | "BTD 5", "Bloons TD 5", "Bloons Tower Defense 1" |
+| Enter on "BTD5" | 3 results, status "3 results for “BTD5”" |
+| Private nickname "the cone game" for the guest account | Slope is the first suggestion |
+| Console and page errors | none |
+
+The browser run also caught a real defect that the unit tests missed: the fuzzy
+budget was only enforced inside the distance function, so the acceptance test
+compared against the global threshold and **every** entry matched every query
+(the library showed 2,698 results for "BTD5"). The root cause is fixed in
+`searchIndex`/`tokenFuzzyScore`, and a regression test now asserts that "zzz"
+matches almost nothing and that "BTD5" keeps a short result set.
 
 ## 9. Known limitations
 
