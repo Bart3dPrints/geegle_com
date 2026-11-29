@@ -55,6 +55,12 @@ test('the visitor count counts distinct presence keys, not connections', () => {
   assert.equal(friends.countVisitors({ k1: [{}, {}], k2: [{}] }), 2);
 });
 
+test('only anonymous sessions count as guests', () => {
+  assert.equal(friends.countGuestVisitors({}), 0);
+  assert.equal(friends.countGuestVisitors({ g1: [{}], g2: [{}, {}], u3: [{}] }), 2);
+  assert.equal(friends.countGuestVisitors({ u1: [{}], u2: [{}] }), 0, 'authenticated keys never add a guest');
+});
+
 test('presence keys are stable for an account and opaque', async () => {
   const one = await friends.presenceKeyFor('user-1', false);
   const again = await friends.presenceKeyFor('user-1', false);

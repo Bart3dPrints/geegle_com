@@ -103,7 +103,8 @@ function ForwardEmbed({
       }`}
     >
       <div className="mb-0.5 flex items-center gap-1 font-medium opacity-80">
-        <Forward size={11} /> Forwarded from {forwarded.authorName}
+        <Forward size={11} />{' '}
+        {forwarded.available ? `Forwarded from ${forwarded.authorName}` : 'Forwarded message'}
         {when && <span className="font-normal opacity-80">· {when}</span>}
       </div>
       {forwarded.available ? (

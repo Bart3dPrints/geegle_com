@@ -1,9 +1,10 @@
 # Run 4.1 verification: chat corrections and site-wide themes
 
 Branch: `feature/geegle-run4-chat-theme-corrections` (from `main` `b33ede9`).
-Pull request: [#20](https://github.com/Bart3dPrints/geegle_com/pull/20) (draft).
+Pull request: [#20](https://github.com/Bart3dPrints/geegle_com/pull/20) (merged as `6428de0`).
+Follow-up corrections: branch `feature/geegle-run4-1-final-corrections`.
 Local preview: `http://127.0.0.1:5173/` (`npm run dev -- --mode qa --port 5173`).
-Isolated project: `wkdlsaydqyymynoipmhl`. Production project: `oizdbkxnzwytxcrvoo`.
+Isolated project: `wkdlsaydqyymynoipmhl`. Production project: `oizdbkxnzwatytxcrvoo`.
 
 Status vocabulary: **VERIFIED** (with environment), **IMPLEMENTED, UNVERIFIED**,
 **PARTIAL**, **BLOCKED**.
@@ -63,7 +64,7 @@ Status vocabulary: **VERIFIED** (with environment), **IMPLEMENTED, UNVERIFIED**,
 | `0009_geegle_chat_corrections.sql` | APPLIED AND VERIFIED on `wkdlsaydqyymynoipmhl` | Pins, moderation tables, report resolution, message moderation columns, reference-only forwarding, relaxed body constraint. Re-running it is safe: the body constraint is dropped before it is re-added. |
 | `0010_geegle_pair_locks.sql` | APPLIED AND VERIFIED on `wkdlsaydqyymynoipmhl` | Advisory pair lock; locked accept/block; friendship guard now only applies while a friendship is active. |
 | Concurrency behaviour | VERIFIED (isolated Supabase, 4 consecutive runs) | `run41-concurrency.mjs`: duplicate requests, reciprocal requests, block-versus-accept, edit-versus-unsend, 40/60 rate limit, no self-granted moderator, forwarding stores no copy. |
-| Production migrations | BLOCKED — owner approval required | Neither 0009 nor 0010 has been applied to `oizdbkxnzwytxcrvoo`. Both are additive and versioned after the deployed `0008`; no deployed migration was edited. |
+| Production migrations | BLOCKED — owner approval required | Neither 0009 nor 0010 has been applied to `oizdbkxnzwatytxcrvoo`. Both are additive and versioned after the deployed `0008`; no deployed migration was edited. |
 | Rollback | VERIFIED (executed on the isolated stack) | `supabase/rollback/0010_geegle_pair_locks_rollback.sql` (7 statements) then `0009_geegle_chat_corrections_rollback.sql` (21 statements) both ran without error against the real schema and removed every object 0009/0010 add. The isolated stack was then restored by re-applying 0009 and 0010, and all suites below were re-run afterwards. Only disposable test data was touched; production was not involved. |
 
 ## 6. Commands actually run
@@ -100,11 +101,24 @@ Status vocabulary: **VERIFIED** (with environment), **IMPLEMENTED, UNVERIFIED**,
 ## 9. Owner actions
 
 1. Review PR #20 and approve merging. Do not merge before review.
-2. Apply `supabase/migrations/0009_geegle_chat_corrections.sql` and then `0010_geegle_pair_locks.sql` to production `oizdbkxnzwytxcrvoo` (backup first; both are additive).
-3. Grant the first moderator explicitly:
-   ```sql
-   insert into public.geegle_moderators (user_id)
-   values ('<owner uuid>')
-   on conflict do nothing;
-   ```
-4. After deploy, re-run the browser journey against production; the local stack cannot verify hosted storage or Realtime.
+2. Apply `supabase/migrations/0009_geegle_chat_corrections.sql` and then `0010_geegle_pair_locks.sql` to production `oizdbkxnzwatytxcrvoo` (backup first; both are additive).
+3. No moderator is appointed. Moderator privileges stay unassigned and the
+   ordinary interface shows no moderation tools (verified: `ordinary accounts
+   see no moderation tools`). Reporting and blocking remain available.
+4. Apply `0011_geegle_forward_privacy.sql` and `0012_geegle_presence.sql` after
+   0009/0010, then deploy the matching client.
+5. After deploy, re-run the browser journey against production; the local stack
+   cannot verify hosted storage or Realtime.
+
+## 10. Follow-up corrections (branch `feature/geegle-run4-1-final-corrections`)
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| Production project identifier | CORRECTED | This document said `oizdbkxnzwytxcrvoo`; the verified production ref (`.env.prod.local`, `docs/RUN4_VERIFICATION.md`, Render history) is `oizdbkxnzwatytxcrvoo`. All three references corrected. |
+| Forwarded-preview metadata leak | FIXED AND VERIFIED (isolated stack) | `0011`: when the source is unavailable the forwarded object is now `{"available":false}` only — no source message id, conversation id, original author or original timestamp. `scripts/qa/run41b-forward-privacy.mjs` covers authorised read, unsend, delete-for-me, leaving the source group, and a direct table read (column grant narrowed, pointer unreadable). 14 checks pass. |
+| Presence identity | FIXED AND VERIFIED (isolated stack) | `0012`: authenticated visitors are counted from `geegle_presence`, written by a security-definer RPC from `auth.uid()`. A client cannot insert a row for another account or invent authenticated visitors; tabs and devices collapse to one row; stale rows expire. `tests/presence-identity.test.mjs` 5 pass, plus the full browser journey (visitor count still correct after sign-out). |
+| Rollback architecture | REWRITTEN AND EXECUTED | The old scripts dropped tables that live functions still read. `supabase/rollback/README.md` documents the forward-fix policy, the irreversible data transformations (emptied forward copies) and the backup requirement. All four guards execute cleanly and leave chat, friends and presence working. |
+| Moderator requirement | REMOVED | No moderator is created or appointed; setup instructions are gone from this document and the PR body. Reporting and blocking are unchanged. |
+| Real DM image upload | BLOCKED (environment) | The hosted isolated project `wkdlsaydqyymynoipmhl` no longer has the social/chat schema — `geegle_list_social`, `geegle_chat_overview` and `geegle_presence_ping` are all absent, so it cannot host this test, and only anonymous credentials are available locally. The local stack has no Storage service and its Kong has no `/storage/v1` route. `scripts/qa/run41c-upload-ambient.mjs` is written and will run unchanged against any project with Storage plus the 0008+ schema; it has not been executed successfully, so the upload path remains **IMPLEMENTED, UNVERIFIED**. |
+| Image-derived ambient | IMPLEMENTED, UNVERIFIED | Same blocker as the upload: no image can be stored in this environment. Solid-colour conversation ambient is verified (`run41-chat-ambient.mjs`). |
+| Cross-device appearance sync | IMPLEMENTED, UNVERIFIED | The settings path is shared with the preset; two-context synchronisation is not exercised in this environment. |
