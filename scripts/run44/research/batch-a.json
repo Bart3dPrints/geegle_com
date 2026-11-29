@@ -1,0 +1,147 @@
+{
+  "batch": "a",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "cl1v1lol",
+      "aliases": ["1v1 LOL", "1v1"],
+      "singleplayer": null,
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": true,
+      "competitive": true,
+      "inputs": ["keyboard", "mouse"],
+      "status": "partial",
+      "sources": [
+        { "kind": "publisher", "url": "https://store.steampowered.com/app/2305790", "title": "1v1.LOL on Steam" },
+        { "kind": "reference", "url": "https://www.crazygames.com/game/1v1-lol", "title": "1v1 LOL on CrazyGames" }
+      ],
+      "notes": "Online building battle royale; documented online multiplayer, competitive matchmaking and keyboard/mouse play. A supported overall player-count range is not documented, so it stays unknown."
+    },
+    {
+      "id": "cl2048",
+      "aliases": ["2048 game"],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": ["keyboard", "touch"],
+      "status": "verified",
+      "sources": [
+        { "kind": "official", "url": "https://classic.play2048.co/", "title": "2048 Classic Edition by Gabriele Cirulli" },
+        { "kind": "reference", "url": "https://en.wikipedia.org/wiki/2048_(video_game)", "title": "2048 (video game) - Wikipedia" }
+      ],
+      "notes": "Single-player tile-merging puzzle; the official classic edition documents arrow keys and swipe."
+    },
+    {
+      "id": "clcrossyroad",
+      "aliases": ["Crossy Road Hopper"],
+      "singleplayer": null,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": null,
+      "status": "partial",
+      "sources": [
+        { "kind": "official", "url": "https://www.crossyroad.com/about", "title": "Crossy Road - About" },
+        { "kind": "official", "url": "https://www.hipsterwhale.com/crossy-road-support", "title": "Hipster Whale - Crossy Road Support" }
+      ],
+      "notes": "Official pages document same-device multiplayer and that Wi-Fi multiplayer is no longer offered. Player counts and input devices are not documented."
+    },
+    {
+      "id": "clflappybird",
+      "aliases": ["Flappy Bird 1"],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": ["touch"],
+      "status": "verified",
+      "sources": [
+        { "kind": "reference", "url": "https://en.wikipedia.org/wiki/Flappy_Bird", "title": "Flappy Bird - Wikipedia" }
+      ],
+      "notes": "Single-player tap-control game."
+    },
+    {
+      "id": "cltunnelrush",
+      "aliases": ["Tunnel Rush 1"],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": ["keyboard"],
+      "status": "partial",
+      "sources": [
+        { "kind": "publisher", "url": "https://poki.com/en/g/tunnel-rush", "title": "Tunnel Rush - Poki" }
+      ],
+      "notes": "Documented two-player same-keyboard race mode alongside single-player. Networked multiplayer was not verified."
+    },
+    {
+      "id": "clbitlife",
+      "aliases": ["BitLife Life Simulator"],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "partial",
+      "sources": [
+        { "kind": "official", "url": "https://play.google.com/store/apps/details?hl=en&id=com.candywriter.bitlife", "title": "BitLife - Life Simulator on Google Play" }
+      ],
+      "notes": "Text-based single-player life simulator; a specific input device is not documented."
+    },
+    {
+      "id": "clretrobowl",
+      "aliases": ["Retro Bowl Football"],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": ["touch", "controller"],
+      "status": "partial",
+      "sources": [
+        { "kind": "official", "url": "https://www.newstargames.com/post/09-feb-2023-exhibition-mode-for-retro-bowl", "title": "Exhibition Mode for Retro Bowl - New Star Games" },
+        { "kind": "official", "url": "https://www.nintendo.com/store/products/retro-bowl-switch", "title": "Retro Bowl for Nintendo Switch" }
+      ],
+      "notes": "The developer documents pass-and-play Exhibition Mode against the AI or another player. Networked multiplayer was not verified."
+    },
+    {
+      "id": "clmotox3mm",
+      "aliases": ["Moto X3M Bike Race Game", "Moto X3M 1"],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "inputs": ["keyboard", "touch"],
+      "status": "partial",
+      "sources": [
+        { "kind": "publisher", "url": "https://poki.com/en/g/moto-x3m", "title": "Moto X3M - Poki" },
+        { "kind": "official", "url": "https://play.google.com/store/apps/details?id=air.com.aceviral.motox3m", "title": "Moto X3M Bike Race Game on Google Play" }
+      ],
+      "notes": "Time-trial bike racing with arrow keys or on-screen controls. Multiplayer support was not verified."
+    }
+  ]
+}

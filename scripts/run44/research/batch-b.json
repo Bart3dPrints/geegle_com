@@ -1,0 +1,174 @@
+{
+  "batch": "b",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clbloonstd5",
+      "aliases": ["BTD5", "Bloons Tower Defense 5"],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": true,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "partial",
+      "sources": [
+        { "kind": "publisher", "url": "https://store.steampowered.com/app/306020/Bloons_TD_5", "title": "Bloons TD 5 on Steam" },
+        { "kind": "publisher", "url": "https://www.nintendo.com/us/store/products/bloons-td-5-switch", "title": "Bloons TD 5 for Nintendo Switch" }
+      ],
+      "notes": "Tower defence game with documented single-player and two-player online co-op. Input devices for the original browser build were not verified; local same-device multiplayer is not documented for this kind of release, so it stays unknown."
+    },
+    {
+      "id": "clbtd1",
+      "aliases": ["Bloons TD", "BTD1", "Bloons Tower Defense"],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": ["mouse", "keyboard"],
+      "status": "verified",
+      "sources": [
+        { "kind": "reference", "url": "https://www.mobygames.com/game/83864/bloons-tower-defense", "title": "Bloons Tower Defense - MobyGames" },
+        { "kind": "publisher", "url": "https://www.kongregate.com/en/games/ninjakiwi/bloons-tower-defense", "title": "Bloons Tower Defense on Kongregate" }
+      ],
+      "notes": "Single-player Flash tower defence; mouse placement with the Escape key documented."
+    },
+    {
+      "id": "clducklife",
+      "aliases": ["Duck Life 1"],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": ["keyboard", "mouse"],
+      "status": "verified",
+      "sources": [
+        { "kind": "publisher", "url": "https://ducklife.games/ducklife/duck-life-1", "title": "Duck Life 1 - Wix Games" },
+        { "kind": "publisher", "url": "https://poki.com/en/g/duck-life", "title": "Duck Life - Poki" }
+      ],
+      "notes": "The original Duck Life is a single-player raising/racing game with mouse and arrow-key controls."
+    },
+    {
+      "id": "clfireboyandwatergirl",
+      "aliases": ["Fireboy and Watergirl 1", "Fireboy and Watergirl: The Forest Temple", "Fireboy & Watergirl"],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": true,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": ["keyboard"],
+      "status": "verified",
+      "sources": [
+        { "kind": "official", "url": "https://www.fireboynwatergirl.com/?id=3&p=page", "title": "Fireboy and Watergirl FAQ" },
+        { "kind": "official", "url": "https://www.fireboynwatergirl.com/?id=1&p=game", "title": "Forest Temple - Fireboy and Watergirl 1" }
+      ],
+      "notes": "The official FAQ documents solo play, two players on one computer, cooperative puzzle solving and arrow-key plus A/W/D controls. Networked play is not offered."
+    },
+    {
+      "id": "clraftwars",
+      "aliases": [],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": ["mouse"],
+      "status": "verified",
+      "sources": [
+        { "kind": "reference", "url": "https://www.mobygames.com/game/156224/raft-wars", "title": "Raft Wars - MobyGames" },
+        { "kind": "publisher", "url": "https://bubblebox.com/raft-wars-classic", "title": "Raft Wars Classic - Bubblebox" }
+      ],
+      "notes": "Single-player artillery game with mouse aiming and firing."
+    },
+    {
+      "id": "clhappywheels",
+      "aliases": ["Happy Wheels Full Version"],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        { "kind": "official", "url": "https://totaljerkface.com/happy_wheels.tjf", "title": "Happy Wheels - Totaljerkface.com" },
+        { "kind": "publisher", "url": "https://store.steampowered.com/app/4705510/Happy_Wheels", "title": "Happy Wheels on Steam" }
+      ],
+      "notes": "Single-player physics racer. A specific input device was not documented by the cited sources."
+    },
+    {
+      "id": "clbaldisbasics",
+      "aliases": ["Baldi's Basics in Education and Learning", "Baldi's Basics Classic", "Baldi"],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": ["keyboard", "mouse"],
+      "status": "verified",
+      "sources": [
+        { "kind": "official", "url": "https://basically-games.itch.io/baldis-basics", "title": "Baldi's Basics in Education and Learning - Basically Games" },
+        { "kind": "publisher", "url": "https://store.steampowered.com/app/1712830", "title": "Baldi's Basics Classic Remastered on Steam" }
+      ],
+      "notes": "The developer documents WASD and mouse controls; the Classic Remastered edition is single-player."
+    },
+    {
+      "id": "clgranny",
+      "aliases": ["Granny 1", "Granny Horror"],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        { "kind": "official", "url": "https://play.google.com/store/apps/details?id=com.dvloper.granny&hl=en_US", "title": "Granny on Google Play" },
+        { "kind": "publisher", "url": "https://store.steampowered.com/app/962400/Granny", "title": "Granny on Steam" }
+      ],
+      "notes": "Single-player horror escape game. Input devices were not documented by the cited listings."
+    },
+    {
+      "id": "clcuttherope",
+      "aliases": ["Cut the Rope 1"],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": ["touch"],
+      "status": "verified",
+      "sources": [
+        { "kind": "official", "url": "https://www.zeptolab.com/games/cut-the-rope", "title": "Cut The Rope - ZeptoLab" },
+        { "kind": "reference", "url": "https://en.wikipedia.org/wiki/Cut_the_Rope_(video_game)", "title": "Cut the Rope - Wikipedia" }
+      ],
+      "notes": "Single-player physics puzzle; touch-based play is documented for the original release."
+    }
+  ]
+}
