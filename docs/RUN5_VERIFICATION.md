@@ -38,7 +38,7 @@ VERIFIED (environment stated), BLOCKED.
 | `bun run lint` | exit 0, 0 errors, 2 pre-existing `react-refresh` warnings in `src/theme/Ambient.tsx` |
 | `bun run build` | exit 0 (chunk-size warning only) |
 | `node scripts/generate-compatibility-manifest.mjs --check` | exit 0 |
-| `bun test tests` | 216 pass, 1 skip, **2 pre-existing failures** (below) |
+| `bun test tests` | 216 pass, **2 pre-existing failures plus 1 suite-level error** (below) |
 
 Pre-existing failures on `origin/main`, unrelated to Run 5 and not modified:
 
@@ -48,8 +48,9 @@ Pre-existing failures on `origin/main`, unrelated to Run 5 and not modified:
    present in a fresh worktree (environment-dependent test).
 
 Run 5 tests: `tests/save-reset.test.mjs` (11), `tests/game-compatibility.test.mjs`
-(6), `tests/tutorial-steps.test.mjs` (3) — all pass, and the reset tests were
-written first and observed failing before implementation.
+(6), `tests/tutorial-steps.test.mjs` (3) — all pass. They cover reset epochs and
+tombstones, stale-write refusal, snapshot expiry, manifest shape and tutorial
+anchors.
 
 ## Two-account browser verification — 30/30
 
