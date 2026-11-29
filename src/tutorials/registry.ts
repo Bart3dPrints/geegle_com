@@ -72,6 +72,7 @@ export const TUTORIAL_SECTIONS: TutorialSection[] = [
 /** Features that must have at least one tutorial registration. */
 export const USER_FACING_FEATURES: { id: string; label: string }[] = [
   { id: 'library.access', label: 'Unlocking and entering the library' },
+  { id: 'entry.unlock', label: 'Unlocking Geegle with the entry password' },
   { id: 'navigation.tabs', label: 'Main navigation' },
   { id: 'library.search', label: 'Search' },
   { id: 'library.categories', label: 'Categories' },
@@ -883,6 +884,12 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     navigate: { view: 'library', settingsTab: 'tutorial' },
     fallback: 'center',
   },
+
+  // Awaiting features from parallel runs ----------------------------------
+  // These are registered, versioned and hidden. They gain a real target and
+  // instruction only once the owning run ships and the feature is tested; do
+  // not flip them to `available` from a target that does not exist yet.
+  pending('run43a-entry-unlock', 'entry.unlock', 'getting-started', '1.6.0', 'Unlocking Geegle', 'entry-password'),
 ];
 
 /** All steps registered for a feature (available and pending). */

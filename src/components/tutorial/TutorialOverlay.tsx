@@ -223,7 +223,10 @@ export function TutorialOverlay({
                 left: '50%',
                 top: '50%',
                 width,
-                transform: 'translate(-50%, -50%)',
+                // Centring uses the standalone translate property so the
+                // Motion entrance animation, which owns `transform`, cannot
+                // override it and push the fallback card off-centre.
+                translate: '-50% -50%',
               }
         }
         initial={reduceMotion ? false : { opacity: 0, y: 6 }}
