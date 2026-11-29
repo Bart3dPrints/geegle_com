@@ -16,6 +16,20 @@ import {
 } from './navigationShortcut';
 import { DEFAULT_THEME_ID, THEME_PRESETS } from '../theme/palette';
 import {
+  DEFAULT_ADVANCED_APPEARANCE,
+  parseAdvancedAppearance,
+  type AdvancedAppearance,
+} from './appearanceAdvanced';
+import {
+  DEFAULT_PERFORMANCE_SETTINGS,
+  parsePerformanceSettings,
+  type PerformanceSettings,
+} from './performanceSettings';
+import { DEFAULT_DOCK, parseDock, type DockShortcut } from './dock';
+import { parseRatingSort, type RatingSort } from './gameMeta';
+import type { CardSize, LibraryView } from './layouts';
+import type { TutorialProgress } from '../tutorials/types';
+import {
   DEFAULT_TAB_IDENTITY,
   readTabIdentityLocal,
   validateTabIdentity,
@@ -190,6 +204,10 @@ export interface AppearanceSettings extends Personalization {
   theme: string;
   /** Ambient lighting around Geegle-owned surfaces. */
   ambient: boolean;
+  /** Shape, density, wallpaper treatment and optional day/night themes. */
+  advanced: AdvancedAppearance;
+  /** Rendering preferences; kept with appearance so they sync together. */
+  performance: PerformanceSettings;
   /** Individual overrides on top of the preset. */
   background: string | null;
   card: string | null;
@@ -206,6 +224,8 @@ export const DEFAULT_APPEARANCE_SETTINGS: AppearanceSettings = {
   mode: 'system',
   theme: DEFAULT_THEME_ID,
   ambient: true,
+  advanced: DEFAULT_ADVANCED_APPEARANCE,
+  performance: DEFAULT_PERFORMANCE_SETTINGS,
   background: null,
   card: null,
   header: null,
@@ -229,6 +249,8 @@ export function parseAppearanceSettings(value: unknown): AppearanceSettings {
     theme: known ? (record.theme as string) : DEFAULT_THEME_ID,
     // Ambient lighting is on by default; an explicit false turns it off.
     ambient: record.ambient !== false,
+    advanced: parseAdvancedAppearance(record.advanced),
+    performance: parsePerformanceSettings(record.performance),
     background: color(record.background),
     card: color(record.card),
     header: color(record.header),
@@ -257,6 +279,96 @@ export async function loadAppearanceSettings(userId: string | null): Promise<OpR
   if (!userId || !isSupabaseConfigured) return { ok: true, data: readLocalAppearance() };
   const { data, error } = await supabase.from(T.settings).select('value:settings->appearance').eq('id', userId).maybeSingle();
   return error ? { ok: false, error: error.message } : { ok: true, data: parseAppearanceSettings(data?.value) };
+}
+
+/**
+ * Library presentation that is not part of the theme: which view and card size
+ * each section uses, the chosen rating sort, and the one quick-access dock.
+ * Loading a saved layout writes these fields only; theme and typography are
+ * never touched by a layout.
+ */
+export interface LibraryPreferences {
+  gamesView: LibraryView;
+  gamesSize: CardSize;
+  appsView: LibraryView;
+  appsSize: CardSize;
+  ratingSort: RatingSort;
+  dock: DockShortcut[];
+  /** Layout element ids the visitor hid, shared by both devices. */
+  hiddenSections: string[];
+  /** Layout element ids in display order. */
+  sectionOrder: string[];
+  layoutLocked: boolean;
+}
+
+export const LIBRARY_PREFERENCES_KEY = 'geegle-library-preferences';
+
+export const DEFAULT_LIBRARY_PREFERENCES: LibraryPreferences = {
+  gamesView: 'grid',
+  gamesSize: 'default',
+  appsView: 'grid',
+  appsSize: 'default',
+  ratingSort: 'default',
+  dock: DEFAULT_DOCK,
+  hiddenSections: [],
+  sectionOrder: [],
+  layoutLocked: false,
+};
+
+const VIEW_VALUES = new Set(['grid', 'list']);
+const SIZE_VALUES = new Set(['compact', 'default', 'large']);
+const SECTION_VALUES = new Set([
+  'starred', 'recent', 'categories', 'letter-rail', 'dock', 'clock', 'announcement', 'footer',
+]);
+
+function cleanSections(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  return value.filter(
+    (item): item is string =>
+      typeof item === 'string' && SECTION_VALUES.has(item) && !seen.has(item) && Boolean(seen.add(item)),
+  );
+}
+
+export function parseLibraryPreferences(value: unknown): LibraryPreferences {
+  const record = settingsObject(value);
+  return {
+    gamesView: VIEW_VALUES.has(record.gamesView as string) ? (record.gamesView as LibraryView) : 'grid',
+    gamesSize: SIZE_VALUES.has(record.gamesSize as string) ? (record.gamesSize as CardSize) : 'default',
+    appsView: VIEW_VALUES.has(record.appsView as string) ? (record.appsView as LibraryView) : 'grid',
+    appsSize: SIZE_VALUES.has(record.appsSize as string) ? (record.appsSize as CardSize) : 'default',
+    ratingSort: parseRatingSort(record.ratingSort),
+    dock: parseDock(record.dock),
+    hiddenSections: cleanSections(record.hiddenSections),
+    sectionOrder: cleanSections(record.sectionOrder),
+    layoutLocked: record.layoutLocked === true,
+  };
+}
+
+export function readLocalLibraryPreferences(): LibraryPreferences {
+  return parseLibraryPreferences(readJson(LIBRARY_PREFERENCES_KEY));
+}
+
+export async function saveLibraryPreferences(
+  value: LibraryPreferences,
+  userId: string | null,
+): Promise<OpResult<null>> {
+  const prefs = parseLibraryPreferences(value);
+  writeJson(LIBRARY_PREFERENCES_KEY, prefs);
+  if (!userId || !isSupabaseConfigured) return { ok: true };
+  return updateSettings(userId, (settings) => ({ ...settings, libraryPreferences: prefs }));
+}
+
+export async function loadLibraryPreferences(userId: string | null): Promise<OpResult<LibraryPreferences>> {
+  if (!userId || !isSupabaseConfigured) return { ok: true, data: readLocalLibraryPreferences() };
+  const { data, error } = await supabase
+    .from(T.settings)
+    .select('value:settings->libraryPreferences')
+    .eq('id', userId)
+    .maybeSingle();
+  return error
+    ? { ok: false, error: error.message }
+    : { ok: true, data: parseLibraryPreferences(data?.value) };
 }
 
 export function parseTabIdentity(value: unknown): TabIdentity {
@@ -311,4 +423,81 @@ export async function loadNavigationShortcut(userId: string | null): Promise<OpR
   if (!userId || !isSupabaseConfigured) return { ok: true, data: readShortcutLocal() };
   const { data, error } = await supabase.from(T.settings).select('value:settings->navigationShortcut').eq('id', userId).maybeSingle();
   return error ? { ok: false, error: error.message } : { ok: true, data: parseShortcut(data?.value) };
+}
+
+// Tutorial progress and release acknowledgment ---------------------------------
+// Both are owned by one identity. Local records are keyed by that identity, so
+// a guest's progress never appears inside an account; signed-in progress also
+// syncs through the account settings object.
+const TUTORIAL_PROGRESS_KEY = 'geegle-tutorial-progress';
+const RELEASE_ACK_KEY = 'geegle-release-ack';
+
+function ownerKey(base: string, userId: string | null): string {
+  return `${base}:${userId ?? 'guest'}`;
+}
+
+function parseTutorialProgress(value: unknown): TutorialProgress {
+  const record = settingsObject(value);
+  return Object.fromEntries(
+    Object.entries(record).filter(
+      (entry): entry is [string, string] =>
+        typeof entry[1] === 'string' && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(entry[1]),
+    ),
+  );
+}
+
+export function readLocalTutorialProgress(userId: string | null): TutorialProgress {
+  return parseTutorialProgress(readJson(ownerKey(TUTORIAL_PROGRESS_KEY, userId)));
+}
+
+export async function loadTutorialProgress(userId: string | null): Promise<OpResult<TutorialProgress>> {
+  const local = readLocalTutorialProgress(userId);
+  if (!userId || !isSupabaseConfigured) return { ok: true, data: local };
+  const { data, error } = await supabase
+    .from(T.settings)
+    .select('value:settings->tutorialProgress')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) return { ok: false, error: error.message };
+  const server = parseTutorialProgress(data?.value);
+  // A first save from another device may not exist yet; the local record is
+  // then the truthful one.
+  return { ok: true, data: Object.keys(server).length > 0 ? server : local };
+}
+
+export async function saveTutorialProgress(
+  progress: TutorialProgress,
+  userId: string | null,
+): Promise<OpResult<null>> {
+  writeJson(ownerKey(TUTORIAL_PROGRESS_KEY, userId), parseTutorialProgress(progress));
+  if (!userId || !isSupabaseConfigured) return { ok: true };
+  return updateSettings(userId, (settings) => ({ ...settings, tutorialProgress: progress }));
+}
+
+export function readLocalReleaseAcknowledged(userId: string | null): string | null {
+  const value = readJson(ownerKey(RELEASE_ACK_KEY, userId));
+  return typeof value === 'string' ? value : null;
+}
+
+export async function loadReleaseAcknowledged(
+  userId: string | null,
+): Promise<OpResult<string | null>> {
+  const local = readLocalReleaseAcknowledged(userId);
+  if (!userId || !isSupabaseConfigured) return { ok: true, data: local };
+  const { data, error } = await supabase
+    .from(T.settings)
+    .select('value:settings->releaseAcknowledged')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, data: typeof data?.value === 'string' ? data.value : local };
+}
+
+export async function saveReleaseAcknowledged(
+  version: string,
+  userId: string | null,
+): Promise<OpResult<null>> {
+  writeJson(ownerKey(RELEASE_ACK_KEY, userId), version);
+  if (!userId || !isSupabaseConfigured) return { ok: true };
+  return updateSettings(userId, (settings) => ({ ...settings, releaseAcknowledged: version }));
 }

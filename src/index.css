@@ -24,6 +24,8 @@
 @layer base {
   html {
     color-scheme: light;
+    /* Font size control scales every rem-based size in the interface. */
+    font-size: calc(16px * var(--geegle-font-scale, 1));
   }
   html.dark {
     color-scheme: dark;
@@ -69,6 +71,18 @@
     --geegle-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --geegle-scrim: rgba(250, 250, 250, 0.84);
     --geegle-header-fade: 14px;
+    /* Advanced appearance defaults: the untouched design. */
+    --geegle-radius-card: 8px;
+    --geegle-radius-control: 6px;
+    --geegle-space: 1;
+    --geegle-font-scale: 1;
+    --geegle-card-transparency: 0%;
+    --geegle-header-transparency: 0%;
+    --geegle-field-transparency: 0%;
+    --geegle-chat-transparency: 0%;
+    --geegle-ambient-intensity: 0.26;
+    --geegle-ambient-spread: 1;
+    --geegle-ambient-duration: 340ms;
   }
   html.dark {
     --geegle-n-50: 0 0% 9%;
@@ -148,10 +162,36 @@
     background-color: var(--geegle-card);
   }
   .card {
-    @apply rounded-lg border border-neutral-200 dark:border-[var(--geegle-border)];
-    background-color: var(--geegle-card);
+    @apply border border-neutral-200 dark:border-[var(--geegle-border)];
+    border-radius: var(--geegle-radius-card);
+    background-color: color-mix(
+      in srgb,
+      var(--geegle-card) calc(100% - var(--geegle-card-transparency)),
+      transparent
+    );
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 16px -10px rgba(0, 0, 0, 0.25);
     transition: background-color 260ms ease, border-color 260ms ease;
+  }
+  .btn {
+    border-radius: var(--geegle-radius-control);
+  }
+  .input {
+    border-radius: var(--geegle-radius-control);
+    background-color: color-mix(
+      in srgb,
+      var(--geegle-field) calc(100% - var(--geegle-field-transparency)),
+      transparent
+    );
+  }
+  .chip {
+    border-radius: var(--geegle-radius-control);
+  }
+  /* Library spacing follows the interface spacing control. */
+  [data-library-grid='grid'] {
+    gap: calc(1rem * var(--geegle-space, 1));
+  }
+  [data-library-grid='list'] {
+    gap: calc(0.5rem * var(--geegle-space, 1));
   }
   /* Text entry follows the active theme: a field surface with its own ink, so
      no input stays glaring white in a dark theme. */
@@ -278,4 +318,138 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Post-unlock startup sequence ------------------------------------------- */
+/* The handwritten wordmark is drawn stroke by stroke, then the shell fades in
+   and the first visible rows of cards rise a few pixels. Nothing offscreen is
+   animated. */
+@keyframes geegle-draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.geegle-draw-path {
+  stroke-dashoffset: 1;
+  animation-name: geegle-draw-stroke;
+  animation-timing-function: cubic-bezier(0.33, 0.1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes geegle-chrome-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.geegle-reveal-chrome {
+  animation: geegle-chrome-in 300ms ease-out both;
+}
+
+@keyframes geegle-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.geegle-card-in {
+  animation: geegle-card-rise 380ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 32ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geegle-draw-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .geegle-card-in,
+  .geegle-reveal-chrome {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Advanced appearance: surface styles, glass blur, transparency, reduced
+ * animation and deferred painting. All values come from CSS variables written
+ * by applyAdvancedAppearance (src/theme/advanced.ts).
+ * ------------------------------------------------------------------------- */
+
+html[data-geegle-surface='glass'] .card,
+html[data-geegle-surface='glass'] .geegle-header {
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+}
+
+html[data-geegle-surface='transparent'] .card {
+  background-color: color-mix(
+    in srgb,
+    var(--geegle-card) calc(100% - var(--geegle-card-transparency) - 12%),
+    transparent
+  );
+}
+
+html[data-geegle-surface='transparent'] .geegle-header {
+  background-color: color-mix(
+    in srgb,
+    var(--geegle-header) calc(100% - var(--geegle-header-transparency) - 8%),
+    transparent
+  ) !important;
+}
+
+/* Dialogs: dark mode darkens and blurs the interface behind the dialog; light
+   mode gently brightens and blurs it. Applies to every authored dialog. */
+html.dark [role='dialog'].fixed.inset-0 {
+  background-color: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+html:not(.dark) [role='dialog'].fixed.inset-0 {
+  background-color: rgba(250, 250, 250, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Post-startup card reveal; offscreen cards never animate. */
+@keyframes geegle-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.geegle-card-in {
+  animation: geegle-card-reveal 260ms ease-out both;
+  animation-delay: calc(var(--stagger, 0) * 18ms);
+}
+
+/* Deferred offscreen painting for long libraries. */
+html[data-geegle-defer-paint='on'] main section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+/* Performance: animations off means no transitions or animations at all. */
+html[data-geegle-animations='off'] *,
+html[data-geegle-animations='off'] *::before,
+html[data-geegle-animations='off'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
