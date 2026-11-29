@@ -1,0 +1,207 @@
+{
+  "batch": "g",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clmariokartds",
+      "aliases": [
+        "MKDS"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 8,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_MarioKartDS_EN.pdf",
+          "title": "Mario Kart DS instruction booklet"
+        }
+      ],
+      "notes": "The manual documents single-player and local wireless play for up to eight. The original Nintendo Wi-Fi Connection service closed in 2014, so online play is left unknown rather than claimed."
+    },
+    {
+      "id": "clstreetfighteralpha3",
+      "aliases": [
+        "SFA3",
+        "Street Fighter Zero 3 Upper"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://gamesdb.launchbox-app.com/games/details/3535-street-fighter-alpha-3",
+          "title": "Street Fighter Alpha 3 - LaunchBox Games Database"
+        }
+      ],
+      "notes": "Two-player versus fighting game linked locally; no cooperative mode."
+    },
+    {
+      "id": "clmortalkombat2",
+      "aliases": [
+        "MK2",
+        "MKII"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://gamesdb.launchbox-app.com/games/details/2670-mortal-kombat-ii",
+          "title": "Mortal Kombat II - LaunchBox Games Database"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.gamesdatabase.org/game/nintendo-snes/mortal-kombat-2",
+          "title": "Mortal Kombat 2 - Games Database"
+        }
+      ],
+      "notes": "One-on-one fighting for one or two players on the same console; no cooperative mode."
+    },
+    {
+      "id": "cltetrisattack",
+      "aliases": [
+        "Panel de Pon"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.gamesdatabase.org/Media/SYSTEM/Nintendo_SNES/Manual/formated/Tetris_Attack_-_1995_-_Nintendo.pdf",
+          "title": "Tetris Attack - Nintendo SNES manual"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Tetris_Attack",
+          "title": "Tetris Attack - Wikipedia"
+        }
+      ],
+      "notes": "The manual documents one- and two-player modes; the Japanese release is Panel de Pon."
+    },
+    {
+      "id": "clsupersmashflash",
+      "aliases": [
+        "SSF"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Super_Smash_Flash",
+          "title": "Super Smash Flash - Wikipedia"
+        }
+      ],
+      "notes": "McLeodGaming fan game: single-player modes plus same-machine multiplayer for two human players."
+    },
+    {
+      "id": "clsupersmashflash2",
+      "aliases": [
+        "SSF2"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": true,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 4,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://www.mobygames.com/game/169263/super-smash-flash-2",
+          "title": "Super Smash Flash 2 - MobyGames"
+        },
+        {
+          "kind": "official",
+          "url": "https://www.supersmashflash.com/play/ssf2",
+          "title": "Super Smash Flash 2 official page"
+        }
+      ],
+      "notes": "MobyGames documents 1-4 offline players plus online play for the downloadable release. The official FAQ limits gamepad support to that release and the browser build's networking is unverified, so online multiplayer stays unknown here."
+    },
+    {
+      "id": "clslope2player",
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://slope3.com/slope-2-player",
+          "title": "Slope 2 Player - Slope3"
+        }
+      ],
+      "notes": "The hosting site documents one- and two-player same-screen play with keyboard controls. It is not the original Slope release, so no facts from that game are attributed to it."
+    },
+    {
+      "id": "clmotox3m2",
+      "singleplayer": true,
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.play-games.com/game/15163/moto-x3m-2.html",
+          "title": "Moto X3M 2 - Play Games"
+        }
+      ],
+      "notes": "Time-trial bike racing on desktop and mobile; no player count or multiplayer mode was documented."
+    }
+  ]
+}

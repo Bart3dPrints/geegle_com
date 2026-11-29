@@ -4,41 +4,70 @@
   "games": [
     {
       "id": "clFNAF",
-      "aliases": ["FNaF", "FNAF 1", "Five Nights at Freddy's 1"],
+      "aliases": [
+        "FNaF",
+        "FNAF 1",
+        "Five Nights at Freddy's 1"
+      ],
       "singleplayer": true,
       "multiplayer": null,
       "localMultiplayer": null,
       "onlineMultiplayer": null,
       "coop": null,
       "competitive": null,
-      "inputs": ["mouse"],
+      "inputs": [
+        "mouse"
+      ],
       "status": "partial",
       "sources": [
-        { "kind": "publisher", "url": "https://store.steampowered.com/app/319510", "title": "Five Nights at Freddy's on Steam" },
-        { "kind": "reference", "url": "https://www.mobygames.com/game/68564/five-nights-at-freddys", "title": "Five Nights at Freddy's - MobyGames" }
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/319510",
+          "title": "Five Nights at Freddy's on Steam"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.mobygames.com/game/68564/five-nights-at-freddys",
+          "title": "Five Nights at Freddy's - MobyGames"
+        }
       ],
       "notes": "Single-player survival horror controlled with the mouse. Multiplayer modes are not documented for this release."
     },
     {
       "id": "clcookieclicker",
-      "aliases": ["Cookie Clicker Classic"],
+      "aliases": [
+        "Cookie Clicker Classic"
+      ],
       "singleplayer": true,
       "multiplayer": null,
       "localMultiplayer": null,
       "onlineMultiplayer": null,
       "coop": null,
       "competitive": null,
-      "inputs": ["mouse"],
+      "inputs": [
+        "mouse"
+      ],
       "status": "partial",
       "sources": [
-        { "kind": "official", "url": "https://www.nintendo.com/us/store/products/cookie-clicker-switch/", "title": "Cookie Clicker for Nintendo Switch" },
-        { "kind": "reference", "url": "https://en.wikipedia.org/wiki/Cookie_Clicker", "title": "Cookie Clicker - Wikipedia" }
+        {
+          "kind": "official",
+          "url": "https://www.nintendo.com/us/store/products/cookie-clicker-switch/",
+          "title": "Cookie Clicker for Nintendo Switch"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Cookie_Clicker",
+          "title": "Cookie Clicker - Wikipedia"
+        }
       ],
       "notes": "Single-player incremental game driven by mouse clicks."
     },
     {
       "id": "clslitherio",
-      "aliases": ["slither io", "slither"],
+      "aliases": [
+        "slither io",
+        "slither"
+      ],
       "singleplayer": null,
       "multiplayer": true,
       "localMultiplayer": null,
@@ -47,64 +76,103 @@
       "competitive": true,
       "status": "verified",
       "sources": [
-        { "kind": "official", "url": "https://apps.apple.com/us/app/slither-io/id1091944550", "title": "slither.io on the App Store" }
+        {
+          "kind": "official",
+          "url": "https://apps.apple.com/us/app/slither-io/id1091944550",
+          "title": "slither.io on the App Store"
+        }
       ],
       "notes": "Massively multiplayer online snake game; play is competitive and networked."
     },
     {
       "id": "cldoodlejump",
-      "aliases": ["Doodle Jump 1"],
+      "aliases": [
+        "Doodle Jump 1"
+      ],
       "singleplayer": true,
       "multiplayer": true,
       "localMultiplayer": null,
       "onlineMultiplayer": true,
       "coop": null,
       "competitive": true,
-      "inputs": ["touch"],
+      "inputs": [
+        "touch"
+      ],
       "status": "partial",
       "sources": [
-        { "kind": "official", "url": "https://play.google.com/store/apps/details?id=com.lima.doodlejump", "title": "Doodle Jump on Google Play" },
-        { "kind": "publisher", "url": "https://play.google.com/store/apps/details?id=com.lima.doodlejump", "title": "Doodle Jump multiplayer announcement" }
+        {
+          "kind": "official",
+          "url": "https://play.google.com/store/apps/details?id=com.lima.doodlejump",
+          "title": "Doodle Jump on Google Play"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://play.google.com/store/apps/details?id=com.lima.doodlejump",
+          "title": "Doodle Jump multiplayer announcement"
+        }
       ],
       "notes": "Single-player vertical platformer with tilt/touch control; a documented multiplayer update exists for the mobile release, while the browser build's modes are not verified."
     },
     {
       "id": "cljetpackjoyride",
-      "aliases": ["Jetpack Joyride 1"],
+      "aliases": [
+        "Jetpack Joyride 1"
+      ],
       "singleplayer": true,
       "multiplayer": null,
       "localMultiplayer": null,
       "onlineMultiplayer": null,
       "coop": null,
       "competitive": null,
-      "inputs": ["touch"],
+      "inputs": [
+        "touch"
+      ],
       "status": "partial",
       "sources": [
-        { "kind": "official", "url": "https://play.google.com/store/apps/details?id=com.halfbrick.jetpackjoyride&hl=en_US&gl=US", "title": "Jetpack Joyride on Google Play" },
-        { "kind": "official", "url": "https://apps.apple.com/us/app/jetpack-joyride/id457446957", "title": "Jetpack Joyride on the App Store" }
+        {
+          "kind": "official",
+          "url": "https://play.google.com/store/apps/details?id=com.halfbrick.jetpackjoyride&hl=en_US&gl=US",
+          "title": "Jetpack Joyride on Google Play"
+        },
+        {
+          "kind": "official",
+          "url": "https://apps.apple.com/us/app/jetpack-joyride/id457446957",
+          "title": "Jetpack Joyride on the App Store"
+        }
       ],
       "notes": "Single-player endless runner with touch controls on mobile."
     },
     {
       "id": "cltemplerun2",
-      "aliases": ["Temple Run 2 1"],
       "singleplayer": true,
       "multiplayer": null,
       "localMultiplayer": null,
       "onlineMultiplayer": null,
       "coop": null,
       "competitive": null,
-      "inputs": ["touch"],
+      "inputs": [
+        "touch"
+      ],
       "status": "partial",
       "sources": [
-        { "kind": "official", "url": "https://apps.apple.com/us/app/temple-run-2/id572395608", "title": "Temple Run 2 on the App Store" },
-        { "kind": "reference", "url": "https://en.wikipedia.org/wiki/Temple_Run_2", "title": "Temple Run 2 - Wikipedia" }
+        {
+          "kind": "official",
+          "url": "https://apps.apple.com/us/app/temple-run-2/id572395608",
+          "title": "Temple Run 2 on the App Store"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Temple_Run_2",
+          "title": "Temple Run 2 - Wikipedia"
+        }
       ],
       "notes": "Offline single-player endless runner with leaderboards; leaderboards are not treated as multiplayer."
     },
     {
       "id": "clslope",
-      "aliases": ["Slope Game", "Slope 1"],
+      "aliases": [
+        "Slope Game"
+      ],
       "singleplayer": null,
       "multiplayer": null,
       "localMultiplayer": null,
@@ -114,16 +182,26 @@
       "inputs": [],
       "status": "partial",
       "sources": [
-        { "kind": "publisher", "url": "https://www.y8.com/games/slope", "title": "Slope - Y8.com" }
+        {
+          "kind": "publisher",
+          "url": "https://www.y8.com/games/slope",
+          "title": "Slope - Y8.com"
+        }
       ],
       "notes": "The publisher page identifies the original Slope. Modes and a specific input device are not documented there, so they stay unknown; Slope Multiplayer is a separate listing."
     },
     {
       "id": "clagariolite",
-      "aliases": ["Agar.io"],
+      "aliases": [
+        "Agar.io"
+      ],
       "status": "unknown",
       "sources": [
-        { "kind": "publisher", "url": "https://support.miniclip.com/hc/en-us/articles/4404685562641-How-to-start-playing-Agar-io", "title": "How to start playing Agar.io - Miniclip Support" }
+        {
+          "kind": "publisher",
+          "url": "https://support.miniclip.com/hc/en-us/articles/4404685562641-How-to-start-playing-Agar-io",
+          "title": "How to start playing Agar.io - Miniclip Support"
+        }
       ],
       "notes": "This catalog entry is a third-party lite variant. Facts about the official Agar.io were not applied to it; its own capabilities are unverified."
     },
@@ -132,7 +210,11 @@
       "aliases": [],
       "status": "unknown",
       "sources": [
-        { "kind": "official", "url": "https://www.robtopgames.com/files/GDEditor.pdf", "title": "Geometry Dash Editor Guide" }
+        {
+          "kind": "official",
+          "url": "https://www.robtopgames.com/files/GDEditor.pdf",
+          "title": "Geometry Dash Editor Guide"
+        }
       ],
       "notes": "This entry is a fan-made wave-mode browser game, not the original Geometry Dash. Only the original game's Wave mechanic is documented at the source, so no capability claims are made for this build."
     }

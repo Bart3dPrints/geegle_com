@@ -25,6 +25,24 @@
       "batch": "d",
       "researchedOn": "2026-11-29",
       "games": 9
+    },
+    {
+      "file": "batch-e.json",
+      "batch": "e",
+      "researchedOn": "2026-11-29",
+      "games": 8
+    },
+    {
+      "file": "batch-f.json",
+      "batch": "f",
+      "researchedOn": "2026-11-29",
+      "games": 8
+    },
+    {
+      "file": "batch-g.json",
+      "batch": "g",
+      "researchedOn": "2026-11-29",
+      "games": 8
     }
   ],
   "researched": {
@@ -61,9 +79,6 @@
       "status": "partial"
     },
     "cl2048": {
-      "aliases": [
-        "2048 game"
-      ],
       "batch": "a",
       "competitive": false,
       "coop": false,
@@ -93,6 +108,27 @@
       ],
       "status": "verified"
     },
+    "cl2048cupcakes": {
+      "batch": "f",
+      "id": "cl2048cupcakes",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "A documented spin-off of 2048. Facts about the original 2048 are not attributed to this variant.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "2048 Cupcakes",
+          "url": "https://0x0800.github.io/2048-CUPCAKES"
+        },
+        {
+          "kind": "official",
+          "title": "2048-Cupcakes repository",
+          "url": "https://github.com/henry7720/2048-Cupcakes"
+        }
+      ],
+      "status": "partial"
+    },
     "clFNAF": {
       "aliases": [
         "FNaF",
@@ -121,6 +157,89 @@
           "kind": "reference",
           "title": "Five Nights at Freddy's - MobyGames",
           "url": "https://www.mobygames.com/game/68564/five-nights-at-freddys"
+        }
+      ],
+      "status": "partial"
+    },
+    "clFNAF2": {
+      "aliases": [
+        "FNaF 2",
+        "FNAF2"
+      ],
+      "batch": "e",
+      "competitive": false,
+      "coop": false,
+      "id": "clFNAF2",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player survival horror with keyboard and mouse controls. Console storefronts also list controller support for their ports, which is not claimed for this browser build.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Five Nights at Freddy's 2 on Steam",
+          "url": "https://store.steampowered.com/app/332800"
+        }
+      ],
+      "status": "verified"
+    },
+    "clFNAF3": {
+      "aliases": [
+        "FNaF 3",
+        "FNAF3"
+      ],
+      "batch": "e",
+      "competitive": false,
+      "coop": false,
+      "id": "clFNAF3",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player survival horror; a documented player-count range is absent, so only the mode is recorded.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Five Nights at Freddy's 3 on Steam",
+          "url": "https://store.steampowered.com/app/354140"
+        }
+      ],
+      "status": "partial"
+    },
+    "clFNAF4": {
+      "aliases": [
+        "FNaF 4",
+        "FNAF4"
+      ],
+      "batch": "e",
+      "competitive": false,
+      "coop": false,
+      "id": "clFNAF4",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player survival horror; no player-count range documented in the cited listing.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Five Nights at Freddy's 4 on Steam",
+          "url": "https://store.steampowered.com/app/388090"
         }
       ],
       "status": "partial"
@@ -196,6 +315,50 @@
           "kind": "official",
           "title": "BitLife - Life Simulator on Google Play",
           "url": "https://play.google.com/store/apps/details?hl=en&id=com.candywriter.bitlife"
+        }
+      ],
+      "status": "partial"
+    },
+    "clbloonstd3": {
+      "aliases": [
+        "BTD3",
+        "Bloons Tower Defense 3"
+      ],
+      "batch": "f",
+      "id": "clbloonstd3",
+      "notes": "Identified as the Flash Bloons TD 3 release; no capability claims were documented.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Ninja Kiwi Archive",
+          "url": "https://ninjakiwi.com/archive"
+        },
+        {
+          "kind": "reference",
+          "title": "Bloons TD series - Blooncyclopedia",
+          "url": "https://www.bloonswiki.com/Bloons_TD_series"
+        }
+      ],
+      "status": "partial"
+    },
+    "clbloonstd4": {
+      "aliases": [
+        "BTD4",
+        "Bloons Tower Defense 4"
+      ],
+      "batch": "f",
+      "id": "clbloonstd4",
+      "notes": "Identified as the Flash Bloons TD 4 release. Modes were not documented by the cited sources and stay unknown.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Ninja Kiwi Archive",
+          "url": "https://ninjakiwi.com/archive"
+        },
+        {
+          "kind": "reference",
+          "title": "Bloons TD 4 (Flash) - Blooncyclopedia",
+          "url": "https://www.bloonswiki.com/Bloons_TD_4_(Flash)"
         }
       ],
       "status": "partial"
@@ -296,9 +459,6 @@
       "status": "partial"
     },
     "clcrossyroad": {
-      "aliases": [
-        "Crossy Road Hopper"
-      ],
       "batch": "a",
       "competitive": null,
       "coop": null,
@@ -323,9 +483,6 @@
       "status": "partial"
     },
     "clcuttherope": {
-      "aliases": [
-        "Cut the Rope 1"
-      ],
       "batch": "b",
       "competitive": false,
       "coop": false,
@@ -410,9 +567,6 @@
       "status": "verified"
     },
     "clducklife": {
-      "aliases": [
-        "Duck Life 1"
-      ],
       "batch": "b",
       "competitive": false,
       "coop": false,
@@ -441,6 +595,71 @@
         }
       ],
       "status": "verified"
+    },
+    "clducklife2": {
+      "aliases": [
+        "Duck Life 2: World Champion"
+      ],
+      "batch": "f",
+      "id": "clducklife2",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "The published title is Duck Life 2: World Champion. Modes and player counts were not documented by the cited source.",
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Duck Life 2: World Champion - Coolmath Games",
+          "url": "https://www.coolmathgames.com/0-duck-life-2-world-champion"
+        }
+      ],
+      "status": "partial"
+    },
+    "clducklife3": {
+      "aliases": [
+        "Duck Life 3: Evolution"
+      ],
+      "batch": "f",
+      "id": "clducklife3",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "The published title is Duck Life 3: Evolution.",
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Duck Life 3: Evolution - Coolmath Games",
+          "url": "https://www.coolmathgames.com/0-duck-life-3-evolution"
+        }
+      ],
+      "status": "partial"
+    },
+    "clducklifespace": {
+      "aliases": [
+        "Duck Life: Space",
+        "Duck Life 6: Space"
+      ],
+      "batch": "f",
+      "id": "clducklifespace",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Single-player raising/racing game in the Duck Life series.",
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Duck Life 6: Space on Steam",
+          "url": "https://store.steampowered.com/app/606490/Duck_Life_6_Space"
+        },
+        {
+          "kind": "publisher",
+          "title": "Duck Life: Space - CrazyGames",
+          "url": "https://www.crazygames.com/game/duck-life-space"
+        }
+      ],
+      "status": "partial"
     },
     "clfireboyandwatergirl": {
       "aliases": [
@@ -477,9 +696,6 @@
       "status": "verified"
     },
     "clflappybird": {
-      "aliases": [
-        "Flappy Bird 1"
-      ],
       "batch": "a",
       "competitive": false,
       "coop": false,
@@ -503,6 +719,59 @@
       ],
       "status": "verified"
     },
+    "clfnafsl": {
+      "aliases": [
+        "Five Nights at Freddy's: Sister Location",
+        "FNaF: Sister Location",
+        "FNaF SL"
+      ],
+      "batch": "e",
+      "competitive": false,
+      "coop": false,
+      "id": "clfnafsl",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player survival horror.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Five Nights at Freddy's: Sister Location on Steam",
+          "url": "https://store.steampowered.com/app/506610"
+        }
+      ],
+      "status": "partial"
+    },
+    "clfnafworldd": {
+      "aliases": [
+        "Five Nights at Freddy's World",
+        "FNaF World"
+      ],
+      "batch": "e",
+      "competitive": false,
+      "coop": false,
+      "id": "clfnafworldd",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player role-playing spin-off released by the series creator.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "FNaF World by Scott Cawthon - Game Jolt",
+          "url": "https://gamejolt.com/games/fnaf-world/124921"
+        }
+      ],
+      "status": "verified"
+    },
     "clgeometrydashwave": {
       "aliases": [],
       "batch": "c",
@@ -518,10 +787,6 @@
       "status": "unknown"
     },
     "clgranny": {
-      "aliases": [
-        "Granny 1",
-        "Granny Horror"
-      ],
       "batch": "b",
       "competitive": false,
       "coop": false,
@@ -543,6 +808,71 @@
           "kind": "publisher",
           "title": "Granny on Steam",
           "url": "https://store.steampowered.com/app/962400/Granny"
+        }
+      ],
+      "status": "verified"
+    },
+    "clgranny2": {
+      "aliases": [
+        "Granny: Chapter Two"
+      ],
+      "batch": "e",
+      "competitive": false,
+      "coop": false,
+      "id": "clgranny2",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player horror escape game; the official title is Granny: Chapter Two.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Granny Horror Game by DVloper",
+          "url": "https://www.grannyhorror.com/"
+        },
+        {
+          "kind": "publisher",
+          "title": "Granny: Chapter Two on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.dvloper.grannychaptertwo&hl=en&gl=us"
+        }
+      ],
+      "status": "verified"
+    },
+    "clgranny22": {
+      "aliases": [],
+      "batch": "e",
+      "id": "clgranny22",
+      "notes": "No documented distinct game titled Granny 22 was found. The official site lists Granny and Granny: Chapter Two; no facts from those games are attributed to this entry.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Granny Horror Game by DVloper",
+          "url": "https://www.grannyhorror.com/"
+        }
+      ],
+      "status": "unknown"
+    },
+    "clgranny3": {
+      "batch": "e",
+      "competitive": false,
+      "coop": false,
+      "id": "clgranny3",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player horror escape game.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Granny 3 on Steam",
+          "url": "https://store.steampowered.com/app/1707550"
+        },
+        {
+          "kind": "publisher",
+          "title": "Granny 3 on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.DVloper.Granny3"
         }
       ],
       "status": "verified"
@@ -608,8 +938,7 @@
     },
     "clmariokart64": {
       "aliases": [
-        "MK64",
-        "Mario Kart 64 1"
+        "MK64"
       ],
       "batch": "d",
       "competitive": true,
@@ -631,11 +960,34 @@
       ],
       "status": "verified"
     },
+    "clmariokartds": {
+      "aliases": [
+        "MKDS"
+      ],
+      "batch": "g",
+      "competitive": true,
+      "coop": null,
+      "id": "clmariokartds",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The manual documents single-player and local wireless play for up to eight. The original Nintendo Wi-Fi Connection service closed in 2014, so online play is left unknown rather than claimed.",
+      "onlineMultiplayer": null,
+      "playersMax": 8,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Mario Kart DS instruction booklet",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_MarioKartDS_EN.pdf"
+        }
+      ],
+      "status": "verified"
+    },
     "clmortalkombat": {
       "aliases": [
         "MK",
-        "Mortal Kombat 1",
-        "Mortal Kombat 1993"
+        "Mortal Kombat 1"
       ],
       "batch": "d",
       "competitive": true,
@@ -662,10 +1014,57 @@
       ],
       "status": "verified"
     },
+    "clmortalkombat2": {
+      "aliases": [
+        "MK2",
+        "MKII"
+      ],
+      "batch": "g",
+      "competitive": true,
+      "coop": false,
+      "id": "clmortalkombat2",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "One-on-one fighting for one or two players on the same console; no cooperative mode.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Mortal Kombat II - LaunchBox Games Database",
+          "url": "https://gamesdb.launchbox-app.com/games/details/2670-mortal-kombat-ii"
+        },
+        {
+          "kind": "reference",
+          "title": "Mortal Kombat 2 - Games Database",
+          "url": "https://www.gamesdatabase.org/game/nintendo-snes/mortal-kombat-2"
+        }
+      ],
+      "status": "verified"
+    },
+    "clmotox3m2": {
+      "batch": "g",
+      "id": "clmotox3m2",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "notes": "Time-trial bike racing on desktop and mobile; no player count or multiplayer mode was documented.",
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Moto X3M 2 - Play Games",
+          "url": "https://www.play-games.com/game/15163/moto-x3m-2.html"
+        }
+      ],
+      "status": "partial"
+    },
     "clmotox3mm": {
       "aliases": [
-        "Moto X3M Bike Race Game",
-        "Moto X3M 1"
+        "Moto X3M Bike Race Game"
       ],
       "batch": "a",
       "competitive": null,
@@ -698,8 +1097,7 @@
       "aliases": [
         "Ocarina of Time",
         "OoT",
-        "Zelda 64",
-        "Zelda: Ocarina of Time"
+        "Zelda 64"
       ],
       "batch": "d",
       "competitive": false,
@@ -724,8 +1122,7 @@
     "clpokemonemerald": {
       "aliases": [
         "Pokemon Emerald Version",
-        "Pokémon Emerald",
-        "Emerald"
+        "Pokémon Emerald"
       ],
       "batch": "d",
       "competitive": true,
@@ -777,10 +1174,29 @@
       ],
       "status": "verified"
     },
-    "clretrobowl": {
-      "aliases": [
-        "Retro Bowl Football"
+    "clraftwars2": {
+      "aliases": [],
+      "batch": "f",
+      "id": "clraftwars2",
+      "inputs": [
+        "mouse"
       ],
+      "notes": "Sequel to Raft Wars with mouse aiming; modes were not documented by the cited sources.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "All Raft Wars game releases",
+          "url": "https://raft-wars.com/games"
+        },
+        {
+          "kind": "publisher",
+          "title": "Raft Wars 2 - Poki",
+          "url": "https://poki.com/en/g/raft-wars-2"
+        }
+      ],
+      "status": "partial"
+    },
+    "clretrobowl": {
       "batch": "a",
       "competitive": true,
       "coop": false,
@@ -810,6 +1226,29 @@
       ],
       "status": "partial"
     },
+    "clretrobowlcollege": {
+      "aliases": [],
+      "batch": "f",
+      "id": "clretrobowlcollege",
+      "inputs": [
+        "touch"
+      ],
+      "notes": "Single-player college football management game; a player range was not documented.",
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Retro Bowl College - New Star Games",
+          "url": "https://www.newstargames.com/retro-bowl-college"
+        },
+        {
+          "kind": "official",
+          "title": "Retro Bowl College on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.newstargames.retrobowlcollege"
+        }
+      ],
+      "status": "partial"
+    },
     "clslitherio": {
       "aliases": [
         "slither io",
@@ -835,8 +1274,7 @@
     },
     "clslope": {
       "aliases": [
-        "Slope Game",
-        "Slope 1"
+        "Slope Game"
       ],
       "batch": "c",
       "competitive": null,
@@ -853,6 +1291,30 @@
           "kind": "publisher",
           "title": "Slope - Y8.com",
           "url": "https://www.y8.com/games/slope"
+        }
+      ],
+      "status": "partial"
+    },
+    "clslope2player": {
+      "batch": "g",
+      "competitive": true,
+      "coop": null,
+      "id": "clslope2player",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The hosting site documents one- and two-player same-screen play with keyboard controls. It is not the original Slope release, so no facts from that game are attributed to it.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Slope 2 Player - Slope3",
+          "url": "https://slope3.com/slope-2-player"
         }
       ],
       "status": "partial"
@@ -914,6 +1376,31 @@
       ],
       "status": "verified"
     },
+    "clstreetfighteralpha3": {
+      "aliases": [
+        "SFA3",
+        "Street Fighter Zero 3 Upper"
+      ],
+      "batch": "g",
+      "competitive": true,
+      "coop": false,
+      "id": "clstreetfighteralpha3",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Two-player versus fighting game linked locally; no cooperative mode.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Street Fighter Alpha 3 - LaunchBox Games Database",
+          "url": "https://gamesdb.launchbox-app.com/games/details/3535-street-fighter-alpha-3"
+        }
+      ],
+      "status": "verified"
+    },
     "clsupersmashbros": {
       "aliases": [
         "Super Smash Bros.",
@@ -940,10 +1427,66 @@
       ],
       "status": "verified"
     },
-    "cltemplerun2": {
+    "clsupersmashflash": {
       "aliases": [
-        "Temple Run 2 1"
+        "SSF"
       ],
+      "batch": "g",
+      "competitive": true,
+      "coop": null,
+      "id": "clsupersmashflash",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "McLeodGaming fan game: single-player modes plus same-machine multiplayer for two human players.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Super Smash Flash - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Super_Smash_Flash"
+        }
+      ],
+      "status": "verified"
+    },
+    "clsupersmashflash2": {
+      "aliases": [
+        "SSF2"
+      ],
+      "batch": "g",
+      "competitive": true,
+      "coop": true,
+      "id": "clsupersmashflash2",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "MobyGames documents 1-4 offline players plus online play for the downloadable release. The official FAQ limits gamepad support to that release and the browser build's networking is unverified, so online multiplayer stays unknown here.",
+      "onlineMultiplayer": null,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Super Smash Flash 2 - MobyGames",
+          "url": "https://www.mobygames.com/game/169263/super-smash-flash-2"
+        },
+        {
+          "kind": "official",
+          "title": "Super Smash Flash 2 official page",
+          "url": "https://www.supersmashflash.com/play/ssf2"
+        }
+      ],
+      "status": "partial"
+    },
+    "cltemplerun2": {
       "batch": "c",
       "competitive": null,
       "coop": null,
@@ -972,7 +1515,6 @@
     },
     "cltetris": {
       "aliases": [
-        "Tetris NES",
         "NES Tetris"
       ],
       "batch": "d",
@@ -1000,10 +1542,36 @@
       ],
       "status": "verified"
     },
-    "cltunnelrush": {
+    "cltetrisattack": {
       "aliases": [
-        "Tunnel Rush 1"
+        "Panel de Pon"
       ],
+      "batch": "g",
+      "competitive": true,
+      "coop": false,
+      "id": "cltetrisattack",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The manual documents one- and two-player modes; the Japanese release is Panel de Pon.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Tetris Attack - Nintendo SNES manual",
+          "url": "https://www.gamesdatabase.org/Media/SYSTEM/Nintendo_SNES/Manual/formated/Tetris_Attack_-_1995_-_Nintendo.pdf"
+        },
+        {
+          "kind": "reference",
+          "title": "Tetris Attack - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tetris_Attack"
+        }
+      ],
+      "status": "verified"
+    },
+    "cltunnelrush": {
       "batch": "a",
       "competitive": true,
       "coop": null,
@@ -1343,9 +1911,8 @@
       "title": "2048",
       "status": "verified",
       "batch": "a",
-      "aliases": 1,
+      "aliases": 0,
       "verifiedFields": [
-        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
@@ -1363,22 +1930,23 @@
     {
       "id": "cl2048cupcakes",
       "title": "2048 Cupcakes",
-      "status": "unknown",
-      "batch": null,
+      "status": "partial",
+      "batch": "f",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "inputs"
+      ],
       "platform": "unknown",
       "unknownFields": [
         "platform",
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "A documented spin-off of 2048. Facts about the original 2048 are not attributed to this variant."
     },
     {
       "id": "cl20smallmazes",
@@ -1976,59 +2544,70 @@
     {
       "id": "clFNAF2",
       "title": "Five Nights at Freddy's 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "e",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Single-player survival horror with keyboard and mouse controls. Console storefronts also list controller support for their ports, which is not claimed for this browser build."
     },
     {
       "id": "clFNAF3",
       "title": "Five Nights at Freddy's 3",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "e",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [
+        "players"
+      ],
+      "sources": 1,
+      "outstanding": "Single-player survival horror; a documented player-count range is absent, so only the mode is recorded."
     },
     {
       "id": "clFNAF4",
       "title": "Five Nights at Freddy's 4",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "e",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [
+        "players"
+      ],
+      "sources": 1,
+      "outstanding": "Single-player survival horror; no player-count range documented in the cited listing."
     },
     {
       "id": "clGXclient",
@@ -6350,10 +6929,12 @@
     {
       "id": "clbloonstd3",
       "title": "Bloons TD 3",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "f",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -6363,16 +6944,18 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Identified as the Flash Bloons TD 3 release; no capability claims were documented."
     },
     {
       "id": "clbloonstd4",
       "title": "Bloons TD 4",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "f",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -6382,8 +6965,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Identified as the Flash Bloons TD 4 release. Modes were not documented by the cited sources and stay unknown."
     },
     {
       "id": "clbloonstd5",
@@ -10358,9 +10941,8 @@
       "title": "Crossy Road",
       "status": "partial",
       "batch": "a",
-      "aliases": 1,
+      "aliases": 0,
       "verifiedFields": [
-        "aliases",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
@@ -10550,9 +11132,8 @@
       "title": "Cut the Rope",
       "status": "verified",
       "batch": "b",
-      "aliases": 1,
+      "aliases": 0,
       "verifiedFields": [
-        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
@@ -12939,9 +13520,8 @@
       "title": "Duck Life",
       "status": "verified",
       "batch": "b",
-      "aliases": 1,
+      "aliases": 0,
       "verifiedFields": [
-        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
@@ -12959,40 +13539,44 @@
     {
       "id": "clducklife2",
       "title": "Duck Life 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "f",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The published title is Duck Life 2: World Champion. Modes and player counts were not documented by the cited source."
     },
     {
       "id": "clducklife3",
       "title": "Duck Life 3",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "f",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The published title is Duck Life 3: Evolution."
     },
     {
       "id": "clducklife4",
@@ -13035,21 +13619,23 @@
     {
       "id": "clducklifespace",
       "title": "Duck Life Space",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "f",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Single-player raising/racing game in the Duck Life series."
     },
     {
       "id": "clducklingsio",
@@ -16142,9 +16728,8 @@
       "title": "Flappy Bird",
       "status": "verified",
       "batch": "a",
-      "aliases": 1,
+      "aliases": 0,
       "verifiedFields": [
-        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
@@ -16390,21 +16975,25 @@
     {
       "id": "clfnafsl",
       "title": "FNAF Sister Location",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "e",
+      "aliases": 3,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [
+        "players"
+      ],
+      "sources": 1,
+      "outstanding": "Single-player survival horror."
     },
     {
       "id": "clfnafucn",
@@ -16428,21 +17017,25 @@
     {
       "id": "clfnafworldd",
       "title": "FNAF World",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "e",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "Single-player role-playing spin-off released by the series creator."
     },
     {
       "id": "clfnaw",
@@ -19797,9 +20390,8 @@
       "title": "Granny",
       "status": "verified",
       "batch": "b",
-      "aliases": 2,
+      "aliases": 0,
       "verifiedFields": [
-        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
@@ -19818,27 +20410,31 @@
     {
       "id": "clgranny2",
       "title": "Granny 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "e",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [
+        "players",
+        "inputs"
+      ],
+      "sources": 2,
+      "outstanding": "Single-player horror escape game; the official title is Granny: Chapter Two."
     },
     {
       "id": "clgranny22",
       "title": "Granny 22",
-      "status": "derived",
-      "batch": null,
+      "status": "unknown",
+      "batch": "e",
       "aliases": 0,
       "verifiedFields": [],
       "platform": "unity",
@@ -19850,27 +20446,30 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "No documented distinct game titled Granny 22 was found. The official site lists Granny and Granny: Chapter Two; no facts from those games are attributed to this entry."
     },
     {
       "id": "clgranny3",
       "title": "Granny 3",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "e",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [
+        "players",
+        "inputs"
+      ],
+      "sources": 2,
+      "outstanding": "Single-player horror escape game."
     },
     {
       "id": "clgrannycreepy",
@@ -25909,7 +26508,7 @@
       "title": "Mario Kart 64",
       "status": "verified",
       "batch": "d",
-      "aliases": 2,
+      "aliases": 1,
       "verifiedFields": [
         "aliases",
         "singleplayer",
@@ -25929,21 +26528,24 @@
     {
       "id": "clmariokartds",
       "title": "Mario Kart DS",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "nds",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "g",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "competitive",
+        "players"
+      ],
+      "platform": "nds",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The manual documents single-player and local wireless play for up to eight. The original Nintendo Wi-Fi Connection service closed in 2014, so online play is left unknown rather than claimed."
     },
     {
       "id": "clmariokartsupercircuit",
@@ -28501,7 +29103,7 @@
       "title": "Mortal Kombat",
       "status": "verified",
       "batch": "d",
-      "aliases": 3,
+      "aliases": 2,
       "verifiedFields": [
         "aliases",
         "singleplayer",
@@ -28522,21 +29124,25 @@
     {
       "id": "clmortalkombat2",
       "title": "Mortal Kombat 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "snes",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "g",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players"
+      ],
+      "platform": "snes",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "One-on-one fighting for one or two players on the same console; no cooperative mode."
     },
     {
       "id": "clmortalkombat2a",
@@ -28712,21 +29318,22 @@
     {
       "id": "clmotox3m2",
       "title": "Moto X3M 2",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "g",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Time-trial bike racing on desktop and mobile; no player count or multiplayer mode was documented."
     },
     {
       "id": "clmotox3m3",
@@ -28753,7 +29360,7 @@
       "title": "Moto X3M",
       "status": "partial",
       "batch": "a",
-      "aliases": 2,
+      "aliases": 1,
       "verifiedFields": [
         "aliases",
         "singleplayer",
@@ -30373,7 +30980,7 @@
       "title": "Zelda: Ocarina of Time",
       "status": "verified",
       "batch": "d",
-      "aliases": 4,
+      "aliases": 3,
       "verifiedFields": [
         "aliases",
         "singleplayer",
@@ -33839,7 +34446,7 @@
       "title": "Pokemon Emerald",
       "status": "verified",
       "batch": "d",
-      "aliases": 3,
+      "aliases": 2,
       "verifiedFields": [
         "aliases",
         "singleplayer",
@@ -36580,21 +37187,22 @@
     {
       "id": "clraftwars2",
       "title": "Raft Wars 2",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "f",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Sequel to Raft Wars with mouse aiming; modes were not documented by the cited sources."
     },
     {
       "id": "clragdoll-io",
@@ -37475,9 +38083,8 @@
       "title": "Retro Bowl",
       "status": "partial",
       "batch": "a",
-      "aliases": 1,
+      "aliases": 0,
       "verifiedFields": [
-        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
@@ -37496,21 +38103,22 @@
     {
       "id": "clretrobowlcollege",
       "title": "Retro Bowl College",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "f",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Single-player college football management game; a player range was not documented."
     },
     {
       "id": "clretrohighway",
@@ -40434,7 +41042,7 @@
       "title": "Slope",
       "status": "partial",
       "batch": "c",
-      "aliases": 2,
+      "aliases": 1,
       "verifiedFields": [
         "aliases"
       ],
@@ -40453,21 +41061,23 @@
     {
       "id": "clslope2player",
       "title": "Slope 2 Player",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "g",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
+      "platform": "unity",
+      "unknownFields": [
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The hosting site documents one- and two-player same-screen play with keyboard controls. It is not the original Slope release, so no facts from that game are attributed to it."
     },
     {
       "id": "clslope3",
@@ -44328,21 +44938,25 @@
     {
       "id": "clstreetfighteralpha3",
       "title": "Street Fighter Alpha 3",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "gba",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "g",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players"
+      ],
+      "platform": "gba",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Two-player versus fighting game linked locally; no cooperative mode."
     },
     {
       "id": "clstreetfighterumuhsomething",
@@ -46080,21 +46694,24 @@
     {
       "id": "clsupersmashflash",
       "title": "Super Smash Flash",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "g",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
+      "platform": "flash",
+      "unknownFields": [
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "McLeodGaming fan game: single-player modes plus same-machine multiplayer for two human players."
     },
     {
       "id": "clsupersmashflash0-8",
@@ -46118,21 +46735,25 @@
     {
       "id": "clsupersmashflash2",
       "title": "Super Smash Flash 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "g",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
+      ],
+      "platform": "flash",
+      "unknownFields": [
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "MobyGames documents 1-4 offline players plus online play for the downloadable release. The official FAQ limits gamepad support to that release and the browser build's networking is unverified, so online multiplayer stays unknown here."
     },
     {
       "id": "clsupersmashflash2butdifversion",
@@ -47166,9 +47787,8 @@
       "title": "Temple Run 2",
       "status": "partial",
       "batch": "c",
-      "aliases": 1,
+      "aliases": 0,
       "verifiedFields": [
-        "aliases",
         "singleplayer",
         "inputs"
       ],
@@ -47339,7 +47959,7 @@
       "title": "Tetris",
       "status": "verified",
       "batch": "d",
-      "aliases": 2,
+      "aliases": 1,
       "verifiedFields": [
         "aliases",
         "singleplayer",
@@ -47360,21 +47980,25 @@
     {
       "id": "cltetrisattack",
       "title": "Tetris Attack",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "snes",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "g",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players"
+      ],
+      "platform": "snes",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "The manual documents one- and two-player modes; the Japanese release is Panel de Pon."
     },
     {
       "id": "cltetrisgba",
@@ -49132,9 +49756,8 @@
       "title": "Tunnel Rush",
       "status": "partial",
       "batch": "a",
-      "aliases": 1,
+      "aliases": 0,
       "verifiedFields": [
-        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",

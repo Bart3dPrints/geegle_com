@@ -22,8 +22,8 @@ machine-readable source of truth is `docs/run44/progress.json`.
 | Entries with a local artifact | 2,704 |
 | Entries whose launch path is external | 4 |
 | Referenced files missing from disk | 5 |
-| Entries with a platform verified from the artifact | 2,612 (96.5%) |
-| Entries whose platform stays unknown | 96 |
+| Entries with a platform verified from the artifact | 2,617 (96.6%) |
+| Entries whose platform stays unknown | 91 |
 
 Missing local files (reported, not "fixed" by inventing a path):
 `clgdwaveover100mb`, `clkengriffeyjr`, `clprecisionclient`,
@@ -60,7 +60,7 @@ An earlier draft scanned loosely for `/gba/` and misclassified
 **Hill Climb Racing 2** as Game Boy Advance because its WebGL shader source
 contains the token `RGBA`. The detector now uses exact config values, and
 `tests/run44-metadata.test.mjs` locks that regression down. Entries without a
-marker are reported as `unknown` (96), never assigned the nearest guess.
+marker are reported as `unknown` (91), never assigned the nearest guess.
 
 ## 2. Researched metadata and alternative names
 
@@ -70,16 +70,16 @@ the artifact inventory.
 
 | Measure | Value |
 | --- | --- |
-| Games researched in this run | 35 |
-| — status `verified` (artifact or documented facts) | 20 |
-| — status `partial` (some fields still unknown) | 13 |
-| — status `unknown` (sources found, but nothing safe to claim) | 2 |
-| Games with verified alternative names | 33 |
-| Games with a player-count range | 207 (185 declared by the shipped wrapper config, 22 researched) |
-| Games with attributable input methods | 1,229 (Flash/Ruffle and EmulatorJS builds plus research) |
-| Games with verified single/multiplayer capability | 32 |
-| Catalog entries with platform verified | 2,612 |
-| Catalog entries not yet researched for gameplay metadata | 2,673 |
+| Games researched in this run | 59 |
+| — status `verified` (artifact or documented facts) | 29 |
+| — status `partial` (some fields still unknown) | 27 |
+| — status `unknown` (sources found, but nothing safe to claim) | 3 |
+| Games with verified alternative names | 41 |
+| Games with a player-count range | 216 (185 declared by the shipped wrapper config, 31 researched) |
+| Games with attributable input methods | 1,238 (Flash/Ruffle and EmulatorJS builds plus research) |
+| Games with verified single/multiplayer capability | 49 |
+| Catalog entries with platform verified | 2,617 |
+| Catalog entries not yet researched for gameplay metadata | 2,649 |
 
 Alternative names are additive only; existing curated aliases in
 `src/data/catalog.ts` are untouched. Examples now searchable: `BTD5`,
@@ -136,7 +136,7 @@ player, local/online, input method, platform family, co-op/competitive, plus
 | Measure | Baseline (`origin/main`) | Run 4.4 |
 | --- | --- | --- |
 | JS bundle, minified | 2,511.93 kB | 2,587.92 kB |
-| JS bundle, gzip | 410.26 kB | 435.44 kB |
+| JS bundle, gzip | 410.26 kB | 435.69 kB |
 | Added network requests | — | 0 |
 
 The +25 kB gzip is the compact metadata itself (platform id lists plus researched
@@ -182,13 +182,13 @@ server (start the server, then run the script). Actual output:
 | Cards before any filter | 2,708 |
 | Platform → Flash chip label | "Flash 513" |
 | Cards after Flash | 513 (matches the verified inventory) |
-| Flash + Multiplayer | 2 |
-| Remove the Flash chip only | 15 (multiplayer across all platforms) |
+| Flash + Multiplayer | 4 |
+| Remove the Flash chip only | 22 (multiplayer across all platforms) |
 | Clear all | 2,708 and the chip row disappears |
-| Multiplayer only | 15 |
-| Multiplayer + "include unverified details" | 2,696 (widens, as documented) |
-| Suggestions for "BTD5" | "BTD 5", "Bloons TD 5", "Bloons Tower Defense 1" |
-| Enter on "BTD5" | 3 results, status "3 results for “BTD5”" |
+| Multiplayer only | 22 |
+| Multiplayer + "include unverified details" | 2,689 (widens, as documented) |
+| Suggestions for "BTD5" | "BTD 5", "Bloons TD 5", "Bloons TD 3", "Bloons TD 4", "Bloons Tower Defense 1" |
+| Enter on "BTD5" | 5 results (BTD 3/4/5 plus the two full names), status "5 results for “BTD5”" |
 | Private nickname "the cone game" for the guest account | Slope is the first suggestion |
 | Console and page errors | none |
 
@@ -201,10 +201,10 @@ matches almost nothing and that "BTD5" keeps a short result set.
 
 ## 9. Known limitations
 
-- 2,673 of 2,708 catalog entries have no researched gameplay metadata beyond
+- 2,649 of 2,708 catalog entries have no researched gameplay metadata beyond
   platform and (where the wrapper declares it) a player range. They are marked
   unknown, and the interface treats them that way.
-- Only 32 games currently have a verified single/multiplayer flag, so the
+- Only 49 games currently have a verified single/multiplayer flag, so the
   play-mode facets are accurate but sparse; the counts make that visible.
 - Player ranges from `window.gameconfig` are declared by the shipped wrapper,
   not by the original game's manual. They are labelled as artifact-derived in
