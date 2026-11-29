@@ -1,11 +1,12 @@
 // One presence view for the whole library.
 //
-// Authenticated visitors are counted by the server: this module sends a small
-// heartbeat through `geegle_presence_ping()`, and the row it writes is keyed by
-// the verified account id inside a security-definer function. A client cannot
-// mark another account online or invent authenticated visitors, because the
-// identity never comes from the request body and the table is not writable by
-// ordinary roles. Tabs, devices and reconnects collapse into one row per
+// Every authenticated signal comes from the server. The signed-in visitor
+// count and the individual friend online list are read from `geegle_presence`,
+// a table written only by `geegle_presence_ping()` from the verified account in
+// the JWT. The client never sends who it is, cannot write the table, and cannot
+// choose a presence key that claims to be another account. A friend is
+// disclosed only while the caller's friendship is active, so presence never
+// leaks to strangers. Tabs, devices and reconnects collapse into one row per
 // account, and a row expires shortly after its last heartbeat.
 //
 // Guests have no verified identity, so they are counted through the anonymous
@@ -13,15 +14,16 @@
 // it is labelled that way in the interface.
 //
 // The channel is still joined for everyone, because a signed-in visitor also
-// wants to see how many anonymous sessions are around. Signed-in presence keys
-// are ignored when counting guests; the authenticated total comes from the
+// wants to see how many anonymous sessions are around. Keys beginning with `u`
+// are ignored by the guest count; the authenticated total comes from the
 // database.
 //
-// Teardown and identity rules from Run 4.1 are unchanged: the connection lives
-// in this module (React 18 mounts effects twice), the old join is retired with
-// a bounded await before a new key joins, and a failed join is retried a
-// bounded number of times. A stale status is never shown as green: the view
-// becomes `unavailable` once the last successful heartbeat or sync is old.
+// Lifecycle rules: the connection lives in this module (React 18 mounts effects
+// twice), the old join is retired with a bounded await before a new key joins,
+// event listeners and every timer are owned by one detach function, and a
+// failed heartbeat, poll or channel marks presence unavailable instead of
+// leaving a stale green dot. A stale status is never shown as online or
+// offline: the view becomes `unavailable` once the last success is too old.
 
 import { useEffect, useState } from 'react';
 import type { RealtimeChannel } from '@supabase/supabase-js';
@@ -41,8 +43,10 @@ const STALE_MS = 110_000;
 
 export interface SocialPresence {
   status: PresenceStatus;
-  /** Presence keys currently connected. */
+  /** Presence keys currently connected (used only for the guest estimate). */
   onlineKeys: Set<string>;
+  /** Friends the server reports as connected; empty when unknown. */
+  onlineFriendIds: Set<string>;
   /** People connected, including this visitor; null while unknown. */
   visitors: number | null;
   /** Verified authenticated visitors, as counted by the database. */
@@ -51,29 +55,36 @@ export interface SocialPresence {
 
 let channel: RealtimeChannel | null = null;
 let currentKey: string | null = null;
+let currentUserId: string | null = null;
 let generation = 0;
 let running: Promise<void> | null = null;
-let heartbeats: number[] = [];
+let heartbeatTimer: number | null = null;
+let staleTimer: number | null = null;
+let pollTimer: number | null = null;
+let detach: (() => void) | null = null;
+let lastLiveAt = 0;
 let state: SocialPresence = {
   status: 'connecting',
   onlineKeys: new Set(),
+  onlineFriendIds: new Set(),
   visitors: null,
   authenticated: null,
 };
 const listeners = new Set<() => void>();
 
+function sameSet(a: Set<string>, b: Set<string>): boolean {
+  return a === b || (a.size === b.size && [...b].every((value) => a.has(value)));
+}
+
 function publish(next: Partial<SocialPresence>) {
   const previous = state;
   const merged = { ...state, ...next };
-  const sameKeys =
-    previous.onlineKeys === merged.onlineKeys ||
-    (previous.onlineKeys.size === merged.onlineKeys.size &&
-      [...merged.onlineKeys].every((key) => previous.onlineKeys.has(key)));
   if (
     previous.status === merged.status &&
     previous.visitors === merged.visitors &&
     previous.authenticated === merged.authenticated &&
-    sameKeys
+    sameSet(previous.onlineKeys, merged.onlineKeys) &&
+    sameSet(previous.onlineFriendIds, merged.onlineFriendIds)
   ) {
     return;
   }
@@ -93,27 +104,60 @@ function recompute(status: PresenceStatus = state.status) {
   });
 }
 
+/** Unknown is not offline: clear every live-looking value. */
+function unavailable() {
+  publish({
+    status: 'unavailable',
+    onlineKeys: new Set(),
+    onlineFriendIds: new Set(),
+    visitors: null,
+    authenticated: null,
+  });
+}
+
 function clearTimers() {
-  for (const timer of heartbeats) window.clearInterval(timer);
-  heartbeats = [];
+  for (const timer of [heartbeatTimer, staleTimer, pollTimer]) {
+    if (timer !== null) window.clearInterval(timer);
+  }
+  heartbeatTimer = null;
+  staleTimer = null;
+  pollTimer = null;
+  detach?.();
+  detach = null;
+}
+
+function friendIdsFrom(data: unknown): Set<string> {
+  const raw = (data as { friends?: unknown } | null)?.friends;
+  if (!Array.isArray(raw)) return new Set();
+  return new Set(raw.filter((value): value is string => typeof value === 'string'));
 }
 
 async function heartbeat(myGeneration: number): Promise<boolean> {
   const { data, error } = await supabase.rpc('geegle_presence_ping');
   if (generation !== myGeneration) return true;
   if (error || !data) {
-    publish({ status: 'unavailable', visitors: null });
+    unavailable();
     return false;
   }
+  lastLiveAt = Date.now();
   const authenticated = Number((data as { authenticated?: number }).authenticated ?? 0);
-  publish({ status: 'live', authenticated });
+  publish({
+    status: 'live',
+    authenticated,
+    onlineFriendIds: friendIdsFrom(data),
+  });
   recompute('live');
   return true;
 }
 
 async function pollPublicCount(myGeneration: number): Promise<void> {
   const { data, error } = await supabase.rpc('geegle_visitor_count');
-  if (generation !== myGeneration || error || !data) return;
+  if (generation !== myGeneration) return;
+  if (error || !data) {
+    if (lastLiveAt === 0 || Date.now() - lastLiveAt > STALE_MS) unavailable();
+    return;
+  }
+  lastLiveAt = Date.now();
   const authenticated = Number((data as { authenticated?: number }).authenticated ?? 0);
   publish({ authenticated });
   recompute(state.status === 'connecting' ? 'live' : state.status);
@@ -141,10 +185,16 @@ function watch(next: RealtimeChannel, myGeneration: number) {
     recompute();
   });
   // A reconnect re-joins the topic; the server forgets the old track, so the
-  // visitor announces itself again and the guest count stays truthful.
+  // visitor announces itself again and the guest count stays truthful. A
+  // channel failure clears the live-looking state instead of leaving it green.
   next.on('system', {}, (payload: { status?: string }) => {
     if (generation !== myGeneration || channel !== next) return;
-    if (payload?.status === 'ok') void next.track({ v: 1 });
+    if (payload?.status === 'ok') {
+      void next.track({ v: 1 });
+      if (currentUserId) void heartbeat(myGeneration);
+      return;
+    }
+    unavailable();
   });
 }
 
@@ -178,27 +228,35 @@ function join(key: string, myGeneration: number): Promise<boolean> {
 }
 
 async function connect(userId: string | null, enabled: boolean) {
-  clearTimers();
   if (!enabled || !isSupabaseConfigured) {
+    clearTimers();
     generation += 1;
     const previous = channel;
     channel = null;
     currentKey = null;
+    currentUserId = null;
+    lastLiveAt = 0;
     retire(previous);
-    publish({ status: 'unavailable', onlineKeys: new Set(), visitors: null, authenticated: null });
+    unavailable();
     return;
   }
 
   const key = await presenceKeyFor(userId);
+  // Reusing a healthy connection must not tear down its timers or listeners.
+  // Only a key change (sign-in, sign-out, account switch) starts a new one.
   if (channel && currentKey === key && (state.status === 'live' || state.status === 'connecting')) {
+    currentUserId = userId;
     return;
   }
 
+  clearTimers();
   generation += 1;
   const myGeneration = generation;
   const previous = channel;
   channel = null;
   currentKey = key;
+  currentUserId = userId;
+  lastLiveAt = 0;
   publish({ status: 'connecting', visitors: null });
 
   // One topic is shared by every visitor, so the old join has to be closed
@@ -218,16 +276,30 @@ async function connect(userId: string | null, enabled: boolean) {
       await new Promise((resolve) => window.setTimeout(resolve, RETRY_DELAY_MS * attempt));
     } else if (generation === myGeneration) {
       // The guest channel is best effort; a signed-in count can still be live.
-      if (!userId) publish({ status: 'unavailable', visitors: null });
+      if (!userId) unavailable();
     }
   }
   if (generation !== myGeneration) return;
 
   if (userId) {
     await heartbeat(myGeneration);
-    const beat = window.setInterval(() => {
+    if (generation !== myGeneration) return;
+
+    heartbeatTimer = window.setInterval(() => {
+      if (generation !== myGeneration) return;
       if (document.visibilityState === 'visible') void heartbeat(myGeneration);
     }, HEARTBEAT_MS);
+
+    // If no heartbeat has succeeded inside the liveness window, show unknown
+    // and try once more. A recovery flips the view back to live.
+    staleTimer = window.setInterval(() => {
+      if (generation !== myGeneration) return;
+      if (Date.now() - lastLiveAt > STALE_MS) {
+        unavailable();
+        void heartbeat(myGeneration);
+      }
+    }, STALE_MS);
+
     // Visibility changes are the best moment to refresh: a background tab is
     // throttled by the browser, so its heartbeat can be late without being dead.
     const onVisible = () => {
@@ -236,29 +308,27 @@ async function connect(userId: string | null, enabled: boolean) {
     const onOnline = () => void heartbeat(myGeneration);
     document.addEventListener('visibilitychange', onVisible);
     window.addEventListener('online', onOnline);
-    heartbeats.push(beat);
-    heartbeats.push(window.setInterval(() => {
-      if (generation !== myGeneration) return;
-      if (state.status === 'live' && state.authenticated === null) return;
-      void heartbeat(myGeneration).then((ok) => {
-        if (!ok) publish({ status: 'unavailable', visitors: null });
-      });
-    }, STALE_MS));
+    detach = () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('online', onOnline);
+    };
     return;
   }
 
   // Guests cannot heartbeat. They poll the public authenticated total, which is
   // the only part of the count a server can vouch for.
   await pollPublicCount(myGeneration);
-  heartbeats.push(window.setInterval(() => {
+  if (generation !== myGeneration) return;
+  pollTimer = window.setInterval(() => {
+    if (generation !== myGeneration) return;
     if (document.visibilityState === 'visible') void pollPublicCount(myGeneration);
-  }, POLL_MS));
+  }, POLL_MS);
 }
 
 function ensure(userId: string | null, enabled: boolean) {
   running = (running ?? Promise.resolve())
     .then(() => connect(userId, enabled))
-    .catch(() => publish({ status: 'unavailable', visitors: null }));
+    .catch(() => unavailable());
   return running;
 }
 
@@ -272,7 +342,7 @@ export function useSocialPresence({
   const [snapshot, setSnapshot] = useState<SocialPresence>(state);
 
   useEffect(() => {
-    const listener = () => setSnapshot(state);
+    const listener = () => setSnapshot({ ...state });
     listeners.add(listener);
     listener();
     void ensure(userId, enabled);
@@ -288,9 +358,17 @@ export function useSocialPresence({
 export function resetPresenceForTests() {
   clearTimers();
   listeners.clear();
-  state = { status: 'connecting', onlineKeys: new Set(), visitors: null, authenticated: null };
+  state = {
+    status: 'connecting',
+    onlineKeys: new Set(),
+    onlineFriendIds: new Set(),
+    visitors: null,
+    authenticated: null,
+  };
   channel = null;
   currentKey = null;
+  currentUserId = null;
   running = null;
+  lastLiveAt = 0;
   generation = 0;
 }

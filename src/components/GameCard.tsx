@@ -40,7 +40,7 @@ export function GameCard({
           type="button"
           whileTap={{ scale: 0.86 }}
           transition={{ duration: 0.12, ease: 'easeOut' }}
-          className="absolute right-2 top-2 rounded-md border border-neutral-200 bg-white/95 p-1.5 dark:border-[var(--geegle-border)]"
+          className="absolute right-2 top-2 rounded-md border border-[var(--geegle-border)] bg-[var(--geegle-card)] p-1.5 shadow-sm transition-colors hover:bg-[var(--geegle-elevated)]"
           onClick={(e) => {
             e.stopPropagation();
             onToggleFavorite();
@@ -56,8 +56,8 @@ export function GameCard({
             size={16}
             className={
               isFavorite
-                ? 'fill-neutral-900 text-neutral-900'
-                : 'text-neutral-400'
+                ? 'fill-amber-400 text-amber-500'
+                : 'text-[var(--geegle-muted)]'
             }
           />
         </motion.button>

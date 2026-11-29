@@ -122,3 +122,14 @@ Status vocabulary: **VERIFIED** (with environment), **IMPLEMENTED, UNVERIFIED**,
 | Real DM image upload | BLOCKED (environment) | The hosted isolated project `wkdlsaydqyymynoipmhl` no longer has the social/chat schema — `geegle_list_social`, `geegle_chat_overview` and `geegle_presence_ping` are all absent, so it cannot host this test, and only anonymous credentials are available locally. The local stack has no Storage service and its Kong has no `/storage/v1` route. `scripts/qa/run41c-upload-ambient.mjs` is written and will run unchanged against any project with Storage plus the 0008+ schema; it has not been executed successfully, so the upload path remains **IMPLEMENTED, UNVERIFIED**. |
 | Image-derived ambient | IMPLEMENTED, UNVERIFIED | Same blocker as the upload: no image can be stored in this environment. Solid-colour conversation ambient is verified (`run41-chat-ambient.mjs`). |
 | Cross-device appearance sync | IMPLEMENTED, UNVERIFIED | The settings path is shared with the preset; two-context synchronisation is not exercised in this environment. |
+
+## Run 4 final status (2026-11-29)
+
+See `docs/RUN4_FINAL_COMPLETION.md` for the current matrix and evidence.
+Presence now uses server-authorized `geegle_presence_ping` (0013) and the
+forwarding Realtime publication/refresh is fixed by 0014. Verified this run:
+20/20 Realtime forwarding checks, 18/18 real upload/ambient checks, 34/34
+theme/star/category/cross-device checks, 204/204 unit tests, typecheck, lint and
+build. Presence failure/recovery across live browsers, group-leave/block
+forwarding, message-text contrast over images and reduced-motion emulation
+remain unverified. Production 0009–0014 requires owner approval.
