@@ -2,19 +2,24 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 23,
+      "mergedAt": "2026-11-29T02:48:58Z",
+      "summary": "Presence is now verified by the server, forwarding stays private after group and block changes, and cards and categories follow the theme."
+    },
+    {
       "pr": 22,
       "mergedAt": "2026-11-29T00:04:32Z",
-      "summary": "Run 4.2: Everythingle and GUST catalog entries"
+      "summary": "Everythingle opens as its own site in the player, and the GUST proxy entry returns with its normal interface."
     },
     {
       "pr": 21,
       "mergedAt": "2026-11-29T00:04:19Z",
-      "summary": "Run 4.1 final corrections: forwarding privacy, presence identity, recovery"
+      "summary": "Forwarding privacy, verified presence and a recovery path for the social schema, with clearer uploads and ambient lighting."
     },
     {
       "pr": 20,
       "mergedAt": "2026-11-28T22:49:36Z",
-      "summary": "Run 4.1: chat corrections and site-wide themes"
+      "summary": "Chat corrections and site-wide themes: roomier conversations, clearer controls, and every surface follows the chosen theme."
     },
     {
       "pr": 19,

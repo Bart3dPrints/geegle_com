@@ -65,7 +65,7 @@ import {
 import { Settings, type SettingsTab } from './components/Settings';
 import { SearchLanding } from './components/SearchLanding';
 import { PROXY_SERVICES, proxyUrl } from './data/proxies';
-import type { LandingAppearance } from './landing/appearance';
+import { DEFAULT_APPEARANCE, readCachedAppearance, type LandingAppearance } from './landing/appearance';
 import type { CloudSaveHandle } from './lib/cloudSaves';
 import { buildSearchIndex, searchIndex } from './lib/search';
 import { CATEGORIES } from './data/types';
@@ -238,6 +238,15 @@ export default function App() {
   const reduceMotion = useReducedMotion();
 
   const { theme, setTheme, dark } = useTheme();
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const update = () => setSystemDark(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recent, setRecent] = useState<string[]>([]);
   const [showRecent, setShowRecent] = useState(false);
@@ -340,10 +349,45 @@ export default function App() {
     return () => observer.disconnect();
   }, [showLanding, tab]);
 
+  // The landing's light/dark choice is its own: it reads the landing preference
+  // (account value first, then this device's cache) and the system setting, not
+  // the authenticated theme mode. The sign-in dialog uses a neutral palette in
+  // that same mode so it cannot inherit a custom accent either.
+  const landingPreference = useMemo(
+    () =>
+      (landingAppearance?.owner === userId ? landingAppearance.value : null)
+      ?? readCachedAppearance(userId ?? undefined)
+      ?? DEFAULT_APPEARANCE,
+    [landingAppearance, userId],
+  );
+  const landingDark =
+    landingPreference.mode === 'system' ? systemDark : landingPreference.mode === 'dark';
+
   // One pass per change: the preset resolves the whole palette (neutral ramp,
   // surfaces, chat colours, ambient wash), then explicit component overrides
   // are layered on top. CSS variables carry it to every authored surface.
   useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.geegleSurface = showLanding ? 'landing' : 'app';
+    root.dataset.geegleLandingMode = landingDark ? 'dark' : 'light';
+
+    if (showLanding) {
+      // The public page is a separate appearance system. Apply a neutral theme
+      // only so the shared sign-in dialog follows the landing's mode, and clear
+      // every document-level effect of the signed-in theme (wallpaper, font).
+      applyTheme('neutral', landingDark);
+      root.classList.toggle('dark', landingDark);
+      root.style.removeProperty('--geegle-font');
+      const body = document.body.style;
+      body.backgroundImage = '';
+      body.backgroundSize = '';
+      body.backgroundPosition = '';
+      body.backgroundAttachment = '';
+      body.backgroundRepeat = '';
+      return;
+    }
+
+    root.classList.toggle('dark', dark);
     applyTheme(appearance.theme, dark, {
       background: appearance.background,
       card: appearance.card,
@@ -357,7 +401,6 @@ export default function App() {
       bubbleOut: appearance.bubbleOut,
       bubbleIn: appearance.bubbleIn,
     });
-    const root = document.documentElement;
     if (appearance.font !== 'default') root.style.setProperty('--geegle-font', fontStack(appearance.font));
     else root.style.removeProperty('--geegle-font');
 
@@ -393,6 +436,8 @@ export default function App() {
     appearance.fontColor,
     appearance.wallpaper,
     dark,
+    showLanding,
+    landingDark,
   ]);
 
   // The ambient wash follows the preset (and any colour override), so turning
@@ -867,7 +912,6 @@ export default function App() {
   if (showLanding) {
     return (
       <>
-      {appearance.ambient && <AmbientLayer palette={ambientPalette} />}
       <SearchLanding
         signedIn={Boolean(userId)}
         onOpenLibrary={openLibrary}

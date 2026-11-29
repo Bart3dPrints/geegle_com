@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { Check, Globe2, Palette, Search, User, X } from 'lucide-react';
 import { AppearanceEditor } from '../landing/AppearanceEditor';
-import { DEFAULT_APPEARANCE, parseAppearance, readAppearanceCache, writeAppearance, darkInk, type LandingAppearance } from '../landing/appearance';
+import { DEFAULT_APPEARANCE, parseAppearance, readAppearanceCache, writeAppearance, darkInk, landingPalette, type LandingAppearance } from '../landing/appearance';
 import { externalSearch, searchAction, type LandingSearch, type SearchMode } from '../landing/search';
 import '../landing/landing.css';
 
@@ -50,9 +50,16 @@ function LandingSession({ account, onSearch, onOpenLibrary, onAvatarClick, signe
     return () => mq.removeEventListener('change', update);
   }, []);
   const dark = appearance.mode === 'system' ? systemDark : appearance.mode === 'dark';
+  // The document marker follows the visible landing mode, including an unsaved
+  // preview, so the body behind the page matches and no app colour shows
+  // through overscroll. App re-marks the document when the library returns.
+  useEffect(() => {
+    document.documentElement.dataset.geegleLandingMode = dark ? 'dark' : 'light';
+  }, [dark]);
   const background = appearance.color ?? (dark ? '#202124' : '#ffffff');
   const lightInk = appearance.image ? dark : !darkInk(background);
   const style = {
+    ...landingPalette(lightInk),
     '--gl-background': background,
     '--gl-image': appearance.image ? `url("${appearance.image}")` : 'none'
   } as CSSProperties;
