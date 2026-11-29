@@ -1,0 +1,188 @@
+{
+  "batch": "i",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clsubwaysurfersbeijing",
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://subwaysurfers.com/",
+          "title": "Subway Surfers - official site"
+        }
+      ],
+      "notes": "SYBO lists Beijing as a World Tour destination; the specific browser build's modes and inputs are unverified, so no capability is claimed."
+    },
+    {
+      "id": "clpaperio",
+      "status": "unknown",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://voodoo.io/games/paper-io",
+          "title": "Paper.io - Voodoo"
+        }
+      ],
+      "notes": "Voodoo's listing describes the mobile release; the catalog entry's browser build was not identified clearly enough to claim modes or inputs."
+    },
+    {
+      "id": "clsurvevio",
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": true,
+      "competitive": true,
+      "playersMin": 1,
+      "inputs": [],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://surviv.io/",
+          "title": "surviv.io - 2d battle royale"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://apps.apple.com/us/app/surviv-io/id1401727934",
+          "title": "Surviv.io - App Store"
+        }
+      ],
+      "notes": "Solo, Duo and Squad (four-player) modes are documented; maximum match size and input devices are not."
+    },
+    {
+      "id": "cllittlealchemy2",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": null,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://hints.littlealchemy2.com/",
+          "title": "Little Alchemy 2 official hints"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://poki.com/en/g/little-alchemy-2",
+          "title": "Little Alchemy 2 - Poki"
+        }
+      ],
+      "notes": "Single-player crafting game with drag controls."
+    },
+    {
+      "id": "clwordle",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://help.nytimes.com/en_US/360011158491-New-York-Times-Games/24611727334932-Wordle",
+          "title": "Wordle - New York Times Help"
+        }
+      ],
+      "notes": "The New York Times daily puzzle is a solo word game; no multiplayer mode exists."
+    },
+    {
+      "id": "clchess",
+      "status": "unknown",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://www.chess.com/",
+          "title": "Chess.com"
+        }
+      ],
+      "notes": "The catalog title does not identify a particular Chess implementation, so no mode or input claims are attributed to it."
+    },
+    {
+      "id": "clbasketballstars",
+      "aliases": [
+        "Basketball Stars: Multiplayer"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": [
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.miniclip.com/games/basketball-stars",
+          "title": "Basketball Stars - Miniclip"
+        }
+      ],
+      "notes": "Miniclip documents single-player career and online one-on-one play; local multiplayer is not established."
+    },
+    {
+      "id": "cl8ballpool",
+      "aliases": [
+        "8 Ball Pool"
+      ],
+      "singleplayer": null,
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 2,
+      "playersMax": 2,
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://support.miniclip.com/hc/en-us/articles/360020665798--How-to-start-playing-8-Ball-Pool",
+          "title": "How to start playing 8 Ball Pool - Miniclip"
+        },
+        {
+          "kind": "official",
+          "url": "https://support.miniclip.com/hc/en-us/articles/41871974058385-Tournament-with-Friends-Host-your-own-competition",
+          "title": "Tournament with Friends - Miniclip"
+        }
+      ],
+      "notes": "Matches are one-on-one; private tournaments host up to eight players but are not a single match, so playersMax stays 2."
+    },
+    {
+      "id": "clmadalinstuntcars",
+      "status": "unknown",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.madalingames.com/madalin-stunt-cars",
+          "title": "Madalin Stunt Cars - Madalin Games"
+        }
+      ],
+      "notes": "The developer page lists the game and its sequels but does not document modes, player counts or controls for this build."
+    }
+  ]
+}

@@ -180,9 +180,22 @@
           "kind": "publisher",
           "url": "https://store.steampowered.com/app/4705510/Happy_Wheels",
           "title": "Happy Wheels on Steam"
+        },
+        {
+          "kind": "official",
+          "url": "https://totaljerkface.com/happy_wheels.php",
+          "title": "Happy Wheels - Totaljerkface"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Happy_Wheels",
+          "title": "Happy Wheels - Wikipedia"
         }
       ],
-      "notes": "Single-player physics racer. A specific input device was not documented by the cited sources."
+      "notes": "Single-player physics racer. A specific input device was not documented by the cited sources. The browser release is single-player; no player-count range is stated.",
+      "inputs": [
+        "keyboard"
+      ]
     },
     {
       "id": "clbaldisbasics",
@@ -216,7 +229,7 @@
           "title": "Baldi's Basics Classic Remastered on Steam"
         }
       ],
-      "notes": "The developer documents WASD and mouse controls; the Classic Remastered edition is single-player."
+      "notes": "The developer documents WASD and mouse controls; the Classic Remastered edition is single-player. The original game is single-player with keyboard and mouse; other mode subtypes are undocumented."
     },
     {
       "id": "clgranny",
@@ -239,9 +252,14 @@
           "kind": "publisher",
           "url": "https://store.steampowered.com/app/962400/Granny",
           "title": "Granny on Steam"
+        },
+        {
+          "kind": "official",
+          "url": "https://play.google.com/store/apps/details?id=com.dvloper.granny",
+          "title": "Granny on Google Play"
         }
       ],
-      "notes": "Single-player horror escape game. Input devices were not documented by the cited listings."
+      "notes": "Single-player horror escape game. Input devices were not documented by the cited listings. The official listing identifies Granny as single-player and offline; browser controls are undocumented."
     },
     {
       "id": "clcuttherope",
@@ -269,7 +287,7 @@
           "title": "Cut the Rope - Wikipedia"
         }
       ],
-      "notes": "Single-player physics puzzle; touch-based play is documented for the original release."
+      "notes": "Single-player physics puzzle; touch-based play is documented for the original release. Single-player drag-and-cut puzzler; a browser-specific player range is not documented."
     }
   ]
 }

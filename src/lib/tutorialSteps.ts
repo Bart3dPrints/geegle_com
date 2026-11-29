@@ -1,52 +1,84 @@
 // Tutorial steps for Run 4.4 (alternative-name search and advanced filtering).
 //
-// Run 4.3C owns the centralized tutorial system. Until that registry lands this
-// module only declares the steps, with stable ids and real anchors that exist in
-// the library header, and exposes `registerRun44TutorialSteps` for the central
-// system to call. It renders nothing on its own.
+// Run 4.3C/4.3B own the centralized tutorial registry (`src/tutorials/registry.ts`
+// on the library-customization branch). This module declares Run 4.4's steps in
+// exactly that registry's shape — stable `feature` ids, a `target` that is the
+// value of a real `data-tutorial` attribute, and an explicit `status` — so the
+// central registry can re-export them verbatim instead of growing a second
+// tutorial engine. It renders nothing on its own.
+
+/** Registry vocabulary, redeclared structurally so this branch has no import
+ * cycle with a file that only exists once the tutorial branch lands. */
+export type TutorialSectionId = 'library' | 'new-features';
+export type TutorialStatus = 'available' | 'pending';
+export type TutorialFallback = 'skip' | 'center';
 
 export interface TutorialStepDefinition {
-  /** Stable id: the central tutorial registry stores completion by id. */
+  /** Stable step id. Never reused or renamed once shipped. */
   id: string;
+  /** Stable feature identifier the step demonstrates. */
+  feature: string;
+  section: TutorialSectionId;
+  /** Version the feature shipped in. */
+  featureVersion: string;
   title: string;
-  body: string;
-  /** CSS selector for the element the step points at. */
-  anchor: string;
-  /** Library tab that must be showing for the anchor to exist. */
-  surface: 'library-games';
+  /** Registry field name for the step body. */
+  instruction: string;
+  /** Value of a real `data-tutorial` attribute. */
+  target: string;
+  status: TutorialStatus;
+  navigate?: { view?: 'library'; tab?: 'games'; scrollTop?: boolean };
+  fallback: TutorialFallback;
 }
 
 export const ALTERNATIVE_NAME_STEP_ID = 'run4-4-alternative-name-search';
 export const ADVANCED_FILTER_STEP_ID = 'run4-4-advanced-filters';
 
+/** Real anchors in App.tsx; asserted by tests/run44-tutorial.test.mjs. */
+export const RUN4_4_TUTORIAL_TARGETS = {
+  search: 'library-search',
+  filters: 'library-filters',
+} as const;
+
 export const RUN4_4_TUTORIAL_STEPS: TutorialStepDefinition[] = [
   {
     id: ALTERNATIVE_NAME_STEP_ID,
+    feature: 'search-alternative-names',
+    section: 'library',
+    featureVersion: '4.4',
     title: 'Search by another name',
-    body:
+    instruction:
       'Games can be found by their full title, a common abbreviation or another ' +
       'verified name — try “BTD5”, “FNaF” or “1v1 lol”. Nicknames you add yourself ' +
       'are private to your account and also work in this search.',
-    anchor: '#library-search',
-    surface: 'library-games',
+    target: RUN4_4_TUTORIAL_TARGETS.search,
+    status: 'available',
+    navigate: { view: 'library', tab: 'games', scrollTop: true },
+    fallback: 'center',
   },
   {
     id: ADVANCED_FILTER_STEP_ID,
+    feature: 'filter-by-capabilities',
+    section: 'library',
+    featureVersion: '4.4',
     title: 'Filter by how you want to play',
-    body:
+    instruction:
       'Open Filters to narrow games by player count, singleplayer or multiplayer, ' +
       'local or online play, input method, platform and gameplay style. Filters ' +
       'combine, and each one can be removed on its own.',
-    anchor: '[data-filters-toggle]',
-    surface: 'library-games',
+    target: RUN4_4_TUTORIAL_TARGETS.filters,
+    status: 'available',
+    navigate: { view: 'library', tab: 'games', scrollTop: true },
+    fallback: 'center',
   },
 ];
 
 export type TutorialStepRegistrar = (steps: TutorialStepDefinition[]) => void;
 
 /**
- * Hand the steps to the central tutorial system. Safe to call once at startup;
- * a no-op until Run 4.3C's registry exists.
+ * Hand the steps to the central registry. A no-op until the registry exists, so
+ * this branch stays independently runnable; when the two branches merge the
+ * registry can call this with `(steps) => TUTORIAL_STEPS.push(...steps)`.
  */
 export function registerRun44TutorialSteps(register?: TutorialStepRegistrar): void {
   if (typeof register !== 'function') return;

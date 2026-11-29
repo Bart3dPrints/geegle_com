@@ -957,7 +957,7 @@ export default function App() {
             <SettingsIcon size={18} />
           </button>
 
-          <div className="order-last w-full md:order-none md:w-auto md:max-w-xl md:flex-1">
+          <div className="order-last w-full md:order-none md:w-auto md:max-w-xl md:flex-1" data-tutorial="library-search">
             <LibrarySearchBar
               input={searchInput}
               query={searchQuery}
@@ -1162,6 +1162,7 @@ export default function App() {
                 <button
                   type="button"
                   data-filters-toggle=""
+                  data-tutorial="library-filters"
                   aria-expanded={filtersOpen}
                   aria-controls="geegle-filter-panel"
                   onClick={() => setFiltersOpen((open) => !open)}

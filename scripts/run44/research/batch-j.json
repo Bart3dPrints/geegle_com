@@ -1,0 +1,224 @@
+{
+  "batch": "j",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clminecraft1-8-8",
+      "status": "unknown",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://github.com/Eaglercraft1-8/Eaglercraft1-8.github.io",
+          "title": "Eaglercraft 1.8.8 browser project"
+        }
+      ],
+      "notes": "The catalog wrapper is not identified as the cited browser port, so no Minecraft features are attributed to it."
+    },
+    {
+      "id": "clcuttheropeholiday",
+      "aliases": [
+        "Cut the Rope: Holiday Gift"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://www.igdb.com/games/cut-the-rope-holiday-gift",
+          "title": "Cut the Rope: Holiday Gift - IGDB"
+        }
+      ],
+      "notes": "The documented release is a single-player seasonal Cut the Rope; browser controls are unverified."
+    },
+    {
+      "id": "clpaperio3d",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://play.google.com/store/apps/details?id=io.voodoo.paper3",
+          "title": "Paper.io 3D on Google Play"
+        }
+      ],
+      "notes": "Voodoo's listing marks the game single-player and offline; input for the browser entry is undocumented."
+    },
+    {
+      "id": "clmotox3mpoolparty",
+      "aliases": [
+        "Moto X3M 5: Pool Party"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.crazygames.com/game/moto-x3m-pool-party",
+          "title": "Moto X3M 5: Pool Party - CrazyGames"
+        }
+      ],
+      "notes": "The hosting site documents the installment title and one-player category."
+    },
+    {
+      "id": "clmotox3mwinter",
+      "aliases": [
+        "Moto X3M 4: Winter"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://poki.com/en/g/moto-x3m-4-winter",
+          "title": "Moto X3M 4: Winter - Poki"
+        }
+      ],
+      "notes": "The hosting site documents the installment title and keyboard controls."
+    },
+    {
+      "id": "clmotox3mspookyland",
+      "aliases": [
+        "Moto X3M 6: Spooky Land"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.crazygames.com/game/moto-x3m-spooky-land",
+          "title": "Moto X3M 6: Spooky Land - CrazyGames"
+        }
+      ],
+      "notes": "The hosting site documents the installment title and one-player category."
+    },
+    {
+      "id": "clslopeplus",
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://coweggs.itch.io/slope-plus",
+          "title": "Slope Plus by coweggs"
+        }
+      ],
+      "notes": "The developer page identifies a browser-playable Slope Plus and keyboard input; modes are undocumented."
+    },
+    {
+      "id": "clcactusmccoy-1",
+      "aliases": [
+        "Cactus McCoy and the Curse of Thorns"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.flipline.com/games/cactusmccoycot/info.html",
+          "title": "Cactus McCoy and the Curse of Thorns - Flipline"
+        }
+      ],
+      "notes": "Flipline documents the full title and keyboard controls."
+    },
+    {
+      "id": "clcactusmccoy2-1",
+      "aliases": [
+        "Cactus McCoy 2: The Ruins of Calavera"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.flipline.com/games/cactusmccoy2/info.html",
+          "title": "Cactus McCoy 2: The Ruins of Calavera - Flipline"
+        }
+      ],
+      "notes": "Flipline documents the subtitle and keyboard controls."
+    },
+    {
+      "id": "clsubwaysurfershavana",
+      "aliases": [
+        "Subway Surfers World Tour: Havana"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.youtube.com/playlist?list=PLkbOtJRBRtQpSoJlz5PdgAPZoslFCzlDQ",
+          "title": "Subway Surfers World Tour destinations"
+        }
+      ],
+      "notes": "The official listing verifies the Havana World Tour name; this city build's modes and inputs are undocumented, so none are claimed."
+    }
+  ]
+}

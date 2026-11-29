@@ -58,9 +58,19 @@
           "kind": "reference",
           "url": "https://en.wikipedia.org/wiki/2048_(video_game)",
           "title": "2048 (video game) - Wikipedia"
+        },
+        {
+          "kind": "official",
+          "url": "https://play2048.co/about",
+          "title": "About 2048"
+        },
+        {
+          "kind": "official",
+          "url": "https://gabrielecirulli.github.io/2048/",
+          "title": "2048 by Gabriele Cirulli"
         }
       ],
-      "notes": "Single-player tile-merging puzzle; the official classic edition documents arrow keys and swipe."
+      "notes": "Single-player tile-merging puzzle; the official classic edition documents arrow keys and swipe. Identified as Gabriele Cirulli's original single-player 2048."
     },
     {
       "id": "clcrossyroad",
@@ -179,9 +189,19 @@
           "kind": "official",
           "url": "https://www.nintendo.com/store/products/retro-bowl-switch",
           "title": "Retro Bowl for Nintendo Switch"
+        },
+        {
+          "kind": "official",
+          "url": "https://www.newstargames.com/retro-bowl",
+          "title": "Retro Bowl - New Star Games"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://play.google.com/store/apps/details?id=com.newstargames.retrobowl",
+          "title": "Retro Bowl on Google Play"
         }
       ],
-      "notes": "The developer documents pass-and-play Exhibition Mode against the AI or another player. Networked multiplayer was not verified."
+      "notes": "The developer documents pass-and-play Exhibition Mode against the AI or another player. Networked multiplayer was not verified. Single-player football management; browser-specific input support is unverified, so only touch is claimed."
     },
     {
       "id": "clmotox3mm",

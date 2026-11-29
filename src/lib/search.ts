@@ -146,7 +146,9 @@ function tokenFuzzyScore(
           best = Math.min(best, 1);
           continue;
         }
-        if (qt.length >= 3 && ft.length >= 3) {
+        // Four characters minimum: at three, one edit reaches a large share of
+        // unrelated short words ("zzz" could match "izz" inside a long title).
+        if (qt.length >= 4 && ft.length >= 4) {
           const d = editDistance(qt, ft, budget);
           if (d < best) best = d;
         }

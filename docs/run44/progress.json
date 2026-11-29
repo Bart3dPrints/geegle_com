@@ -43,6 +43,24 @@
       "batch": "g",
       "researchedOn": "2026-11-29",
       "games": 8
+    },
+    {
+      "file": "batch-h.json",
+      "batch": "h",
+      "researchedOn": "2026-11-29",
+      "games": 8
+    },
+    {
+      "file": "batch-i.json",
+      "batch": "i",
+      "researchedOn": "2026-11-29",
+      "games": 9
+    },
+    {
+      "file": "batch-j.json",
+      "batch": "j",
+      "researchedOn": "2026-11-29",
+      "games": 10
     }
   ],
   "researched": {
@@ -89,7 +107,7 @@
       ],
       "localMultiplayer": false,
       "multiplayer": false,
-      "notes": "Single-player tile-merging puzzle; the official classic edition documents arrow keys and swipe.",
+      "notes": "Single-player tile-merging puzzle; the official classic edition documents arrow keys and swipe. Identified as Gabriele Cirulli's original single-player 2048.",
       "onlineMultiplayer": false,
       "playersMax": 1,
       "playersMin": 1,
@@ -104,6 +122,16 @@
           "kind": "reference",
           "title": "2048 (video game) - Wikipedia",
           "url": "https://en.wikipedia.org/wiki/2048_(video_game)"
+        },
+        {
+          "kind": "official",
+          "title": "About 2048",
+          "url": "https://play2048.co/about"
+        },
+        {
+          "kind": "official",
+          "title": "2048 by Gabriele Cirulli",
+          "url": "https://gabrielecirulli.github.io/2048/"
         }
       ],
       "status": "verified"
@@ -125,6 +153,39 @@
           "kind": "official",
           "title": "2048-Cupcakes repository",
           "url": "https://github.com/henry7720/2048-Cupcakes"
+        }
+      ],
+      "status": "partial"
+    },
+    "cl8ballpool": {
+      "aliases": [
+        "8 Ball Pool"
+      ],
+      "batch": "i",
+      "competitive": true,
+      "coop": null,
+      "id": "cl8ballpool",
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Matches are one-on-one; private tournaments host up to eight players but are not a single match, so playersMax stays 2.",
+      "onlineMultiplayer": true,
+      "playersMax": 2,
+      "playersMin": 2,
+      "singleplayer": null,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "How to start playing 8 Ball Pool - Miniclip",
+          "url": "https://support.miniclip.com/hc/en-us/articles/360020665798--How-to-start-playing-8-Ball-Pool"
+        },
+        {
+          "kind": "official",
+          "title": "Tournament with Friends - Miniclip",
+          "url": "https://support.miniclip.com/hc/en-us/articles/41871974058385-Tournament-with-Friends-Host-your-own-competition"
         }
       ],
       "status": "partial"
@@ -260,6 +321,52 @@
       ],
       "status": "unknown"
     },
+    "clageofwar": {
+      "batch": "h",
+      "competitive": false,
+      "coop": false,
+      "id": "clageofwar",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Player-versus-CPU strategy with mouse controls; no numeric player range documented.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Age of War - LaunchBox Games Database",
+          "url": "https://gamesdb.launchbox-app.com/games/details/372577-age-of-war"
+        }
+      ],
+      "status": "partial"
+    },
+    "clageofwar2": {
+      "batch": "h",
+      "competitive": false,
+      "coop": false,
+      "id": "clageofwar2",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Armor Games documents mouse controls; the database records one player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Age of War 2 - Armor Games",
+          "url": "https://armorgames.com/play/5933/age-of-war-2"
+        }
+      ],
+      "status": "partial"
+    },
     "clbaldisbasics": {
       "aliases": [
         "Baldi's Basics in Education and Learning",
@@ -276,7 +383,7 @@
       ],
       "localMultiplayer": false,
       "multiplayer": false,
-      "notes": "The developer documents WASD and mouse controls; the Classic Remastered edition is single-player.",
+      "notes": "The developer documents WASD and mouse controls; the Classic Remastered edition is single-player. The original game is single-player with keyboard and mouse; other mode subtypes are undocumented.",
       "onlineMultiplayer": false,
       "playersMax": 1,
       "playersMin": 1,
@@ -294,6 +401,33 @@
         }
       ],
       "status": "verified"
+    },
+    "clbasketballstars": {
+      "aliases": [
+        "Basketball Stars: Multiplayer"
+      ],
+      "batch": "i",
+      "competitive": true,
+      "coop": null,
+      "id": "clbasketballstars",
+      "inputs": [
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Miniclip documents single-player career and online one-on-one play; local multiplayer is not established.",
+      "onlineMultiplayer": true,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Basketball Stars - Miniclip",
+          "url": "https://www.miniclip.com/games/basketball-stars"
+        }
+      ],
+      "status": "partial"
     },
     "clbitlife": {
       "aliases": [
@@ -428,6 +562,93 @@
       ],
       "status": "verified"
     },
+    "clbubbleshooter": {
+      "batch": "h",
+      "competitive": false,
+      "coop": false,
+      "id": "clbubbleshooter",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The catalog title is generic; the cited sources document the classic browser Bubble Shooter, not a specific build.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Bubble Shooter - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bubble_Shooter"
+        }
+      ],
+      "status": "partial"
+    },
+    "clcactusmccoy-1": {
+      "aliases": [
+        "Cactus McCoy and the Curse of Thorns"
+      ],
+      "batch": "j",
+      "competitive": null,
+      "coop": null,
+      "id": "clcactusmccoy-1",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Flipline documents the full title and keyboard controls.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Cactus McCoy and the Curse of Thorns - Flipline",
+          "url": "https://www.flipline.com/games/cactusmccoycot/info.html"
+        }
+      ],
+      "status": "partial"
+    },
+    "clcactusmccoy2-1": {
+      "aliases": [
+        "Cactus McCoy 2: The Ruins of Calavera"
+      ],
+      "batch": "j",
+      "competitive": null,
+      "coop": null,
+      "id": "clcactusmccoy2-1",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Flipline documents the subtitle and keyboard controls.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Cactus McCoy 2: The Ruins of Calavera - Flipline",
+          "url": "https://www.flipline.com/games/cactusmccoy2/info.html"
+        }
+      ],
+      "status": "partial"
+    },
+    "clchess": {
+      "batch": "i",
+      "id": "clchess",
+      "notes": "The catalog title does not identify a particular Chess implementation, so no mode or input claims are attributed to it.",
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Chess.com",
+          "url": "https://www.chess.com/"
+        }
+      ],
+      "status": "unknown"
+    },
     "clcookieclicker": {
       "aliases": [
         "Cookie Clicker Classic"
@@ -492,7 +713,7 @@
       ],
       "localMultiplayer": false,
       "multiplayer": false,
-      "notes": "Single-player physics puzzle; touch-based play is documented for the original release.",
+      "notes": "Single-player physics puzzle; touch-based play is documented for the original release. Single-player drag-and-cut puzzler; a browser-specific player range is not documented.",
       "onlineMultiplayer": false,
       "playersMax": 1,
       "playersMin": 1,
@@ -511,6 +732,33 @@
       ],
       "status": "verified"
     },
+    "clcuttheropeholiday": {
+      "aliases": [
+        "Cut the Rope: Holiday Gift"
+      ],
+      "batch": "j",
+      "competitive": null,
+      "coop": null,
+      "id": "clcuttheropeholiday",
+      "inputs": [
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "The documented release is a single-player seasonal Cut the Rope; browser controls are unverified.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Cut the Rope: Holiday Gift - IGDB",
+          "url": "https://www.igdb.com/games/cut-the-rope-holiday-gift"
+        }
+      ],
+      "status": "partial"
+    },
     "cldoodlejump": {
       "aliases": [
         "Doodle Jump 1"
@@ -524,7 +772,7 @@
       ],
       "localMultiplayer": null,
       "multiplayer": true,
-      "notes": "Single-player vertical platformer with tilt/touch control; a documented multiplayer update exists for the mobile release, while the browser build's modes are not verified.",
+      "notes": "Single-player vertical platformer with tilt/touch control; a documented multiplayer update exists for the mobile release, while the browser build's modes are not verified. The web listing documents arrow keys and mouse aiming; touch support for this build is unverified.",
       "onlineMultiplayer": true,
       "singleplayer": true,
       "sources": [
@@ -537,6 +785,16 @@
           "kind": "publisher",
           "title": "Doodle Jump multiplayer announcement",
           "url": "https://play.google.com/store/apps/details?id=com.lima.doodlejump"
+        },
+        {
+          "kind": "publisher",
+          "title": "Doodle Jump - CrazyGames",
+          "url": "https://www.crazygames.com/game/doodle-jump"
+        },
+        {
+          "kind": "reference",
+          "title": "Doodle Jump - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Doodle_Jump"
         }
       ],
       "status": "partial"
@@ -793,7 +1051,7 @@
       "id": "clgranny",
       "localMultiplayer": false,
       "multiplayer": false,
-      "notes": "Single-player horror escape game. Input devices were not documented by the cited listings.",
+      "notes": "Single-player horror escape game. Input devices were not documented by the cited listings. The official listing identifies Granny as single-player and offline; browser controls are undocumented.",
       "onlineMultiplayer": false,
       "playersMax": 1,
       "playersMin": 1,
@@ -808,6 +1066,11 @@
           "kind": "publisher",
           "title": "Granny on Steam",
           "url": "https://store.steampowered.com/app/962400/Granny"
+        },
+        {
+          "kind": "official",
+          "title": "Granny on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.dvloper.granny"
         }
       ],
       "status": "verified"
@@ -885,9 +1148,12 @@
       "competitive": false,
       "coop": false,
       "id": "clhappywheels",
+      "inputs": [
+        "keyboard"
+      ],
       "localMultiplayer": false,
       "multiplayer": false,
-      "notes": "Single-player physics racer. A specific input device was not documented by the cited sources.",
+      "notes": "Single-player physics racer. A specific input device was not documented by the cited sources. The browser release is single-player; no player-count range is stated.",
       "onlineMultiplayer": false,
       "playersMax": 1,
       "playersMin": 1,
@@ -902,13 +1168,24 @@
           "kind": "publisher",
           "title": "Happy Wheels on Steam",
           "url": "https://store.steampowered.com/app/4705510/Happy_Wheels"
+        },
+        {
+          "kind": "official",
+          "title": "Happy Wheels - Totaljerkface",
+          "url": "https://totaljerkface.com/happy_wheels.php"
+        },
+        {
+          "kind": "reference",
+          "title": "Happy Wheels - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Happy_Wheels"
         }
       ],
       "status": "verified"
     },
     "cljetpackjoyride": {
       "aliases": [
-        "Jetpack Joyride 1"
+        "Jetpack Joyride 1",
+        "Machine Gun Jetpack"
       ],
       "batch": "c",
       "competitive": null,
@@ -919,7 +1196,7 @@
       ],
       "localMultiplayer": null,
       "multiplayer": null,
-      "notes": "Single-player endless runner with touch controls on mobile.",
+      "notes": "Single-player endless runner with touch controls on mobile. Halfbrick documents the former name Machine Gun Jetpack; the browser build is single-player.",
       "onlineMultiplayer": null,
       "singleplayer": true,
       "sources": [
@@ -932,9 +1209,62 @@
           "kind": "official",
           "title": "Jetpack Joyride on the App Store",
           "url": "https://apps.apple.com/us/app/jetpack-joyride/id457446957"
+        },
+        {
+          "kind": "official",
+          "title": "Announcing Jetpack Joyride - Halfbrick",
+          "url": "https://www.halfbrick.com/blog/jetpack-joyride-sep-1st"
+        },
+        {
+          "kind": "reference",
+          "title": "Jetpack Joyride - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jetpack_Joyride"
         }
       ],
       "status": "partial"
+    },
+    "cllittlealchemy2": {
+      "batch": "i",
+      "competitive": false,
+      "coop": null,
+      "id": "cllittlealchemy2",
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": false,
+      "notes": "Single-player crafting game with drag controls.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Little Alchemy 2 official hints",
+          "url": "https://hints.littlealchemy2.com/"
+        },
+        {
+          "kind": "publisher",
+          "title": "Little Alchemy 2 - Poki",
+          "url": "https://poki.com/en/g/little-alchemy-2"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmadalinstuntcars": {
+      "batch": "i",
+      "id": "clmadalinstuntcars",
+      "notes": "The developer page lists the game and its sequels but does not document modes, player counts or controls for this build.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Madalin Stunt Cars - Madalin Games",
+          "url": "https://www.madalingames.com/madalin-stunt-cars"
+        }
+      ],
+      "status": "unknown"
     },
     "clmariokart64": {
       "aliases": [
@@ -983,6 +1313,19 @@
         }
       ],
       "status": "verified"
+    },
+    "clminecraft1-8-8": {
+      "batch": "j",
+      "id": "clminecraft1-8-8",
+      "notes": "The catalog wrapper is not identified as the cited browser port, so no Minecraft features are attributed to it.",
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Eaglercraft 1.8.8 browser project",
+          "url": "https://github.com/Eaglercraft1-8/Eaglercraft1-8.github.io"
+        }
+      ],
+      "status": "unknown"
     },
     "clmortalkombat": {
       "aliases": [
@@ -1093,6 +1436,89 @@
       ],
       "status": "partial"
     },
+    "clmotox3mpoolparty": {
+      "aliases": [
+        "Moto X3M 5: Pool Party"
+      ],
+      "batch": "j",
+      "competitive": null,
+      "coop": null,
+      "id": "clmotox3mpoolparty",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "The hosting site documents the installment title and one-player category.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Moto X3M 5: Pool Party - CrazyGames",
+          "url": "https://www.crazygames.com/game/moto-x3m-pool-party"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmotox3mspookyland": {
+      "aliases": [
+        "Moto X3M 6: Spooky Land"
+      ],
+      "batch": "j",
+      "competitive": null,
+      "coop": null,
+      "id": "clmotox3mspookyland",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "The hosting site documents the installment title and one-player category.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Moto X3M 6: Spooky Land - CrazyGames",
+          "url": "https://www.crazygames.com/game/moto-x3m-spooky-land"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmotox3mwinter": {
+      "aliases": [
+        "Moto X3M 4: Winter"
+      ],
+      "batch": "j",
+      "competitive": null,
+      "coop": null,
+      "id": "clmotox3mwinter",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "The hosting site documents the installment title and keyboard controls.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Moto X3M 4: Winter - Poki",
+          "url": "https://poki.com/en/g/moto-x3m-4-winter"
+        }
+      ],
+      "status": "partial"
+    },
     "clocarinaoftime": {
       "aliases": [
         "Ocarina of Time",
@@ -1118,6 +1544,40 @@
         }
       ],
       "status": "verified"
+    },
+    "clpaperio": {
+      "batch": "i",
+      "id": "clpaperio",
+      "notes": "Voodoo's listing describes the mobile release; the catalog entry's browser build was not identified clearly enough to claim modes or inputs.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Paper.io - Voodoo",
+          "url": "https://voodoo.io/games/paper-io"
+        }
+      ],
+      "status": "unknown"
+    },
+    "clpaperio3d": {
+      "batch": "j",
+      "competitive": null,
+      "coop": null,
+      "id": "clpaperio3d",
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Voodoo's listing marks the game single-player and offline; input for the browser entry is undocumented.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Paper.io 3D on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=io.voodoo.paper3"
+        }
+      ],
+      "status": "partial"
     },
     "clpokemonemerald": {
       "aliases": [
@@ -1196,6 +1656,57 @@
       ],
       "status": "partial"
     },
+    "clraze": {
+      "batch": "h",
+      "competitive": true,
+      "coop": false,
+      "id": "clraze",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": true,
+      "notes": "Gameflare documents single-player and online multiplayer; the exact player range and co-op support are undocumented.",
+      "onlineMultiplayer": true,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Raze - Armor Games",
+          "url": "https://armorgames.com/play/5395/raze"
+        },
+        {
+          "kind": "publisher",
+          "title": "Raze - Gameflare",
+          "url": "https://www.gameflare.com/online-game/raze"
+        }
+      ],
+      "status": "partial"
+    },
+    "clraze2": {
+      "batch": "h",
+      "competitive": false,
+      "coop": false,
+      "id": "clraze2",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Armor Games documents the browser controls; no player-versus-player mode is documented for this release.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Raze 2 - Armor Games",
+          "url": "https://armorgames.com/play/12275/raze-2"
+        }
+      ],
+      "status": "partial"
+    },
     "clretrobowl": {
       "batch": "a",
       "competitive": true,
@@ -1207,7 +1718,7 @@
       ],
       "localMultiplayer": true,
       "multiplayer": true,
-      "notes": "The developer documents pass-and-play Exhibition Mode against the AI or another player. Networked multiplayer was not verified.",
+      "notes": "The developer documents pass-and-play Exhibition Mode against the AI or another player. Networked multiplayer was not verified. Single-player football management; browser-specific input support is unverified, so only touch is claimed.",
       "onlineMultiplayer": null,
       "playersMax": 2,
       "playersMin": 1,
@@ -1222,6 +1733,16 @@
           "kind": "official",
           "title": "Retro Bowl for Nintendo Switch",
           "url": "https://www.nintendo.com/store/products/retro-bowl-switch"
+        },
+        {
+          "kind": "official",
+          "title": "Retro Bowl - New Star Games",
+          "url": "https://www.newstargames.com/retro-bowl"
+        },
+        {
+          "kind": "publisher",
+          "title": "Retro Bowl on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.newstargames.retrobowl"
         }
       ],
       "status": "partial"
@@ -1258,9 +1779,14 @@
       "competitive": true,
       "coop": null,
       "id": "clslitherio",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
       "localMultiplayer": null,
       "multiplayer": true,
-      "notes": "Massively multiplayer online snake game; play is competitive and networked.",
+      "notes": "Massively multiplayer online snake game; play is competitive and networked. Online play and competitive multiplayer are documented; no player-count limits are published.",
       "onlineMultiplayer": true,
       "singleplayer": null,
       "sources": [
@@ -1268,6 +1794,16 @@
           "kind": "official",
           "title": "slither.io on the App Store",
           "url": "https://apps.apple.com/us/app/slither-io/id1091944550"
+        },
+        {
+          "kind": "official",
+          "title": "slither.io",
+          "url": "http://slither.io/"
+        },
+        {
+          "kind": "publisher",
+          "title": "slither.io on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=air.com.hypah.io.slither"
         }
       ],
       "status": "verified"
@@ -1319,6 +1855,22 @@
       ],
       "status": "partial"
     },
+    "clslopeplus": {
+      "batch": "j",
+      "id": "clslopeplus",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "The developer page identifies a browser-playable Slope Plus and keyboard input; modes are undocumented.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Slope Plus by coweggs",
+          "url": "https://coweggs.itch.io/slope-plus"
+        }
+      ],
+      "status": "partial"
+    },
     "clsmadvance2": {
       "aliases": [
         "Super Mario World: Super Mario Advance 2",
@@ -1349,6 +1901,67 @@
         }
       ],
       "status": "verified"
+    },
+    "clstickwar": {
+      "batch": "h",
+      "competitive": false,
+      "coop": false,
+      "id": "clstickwar",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The original browser campaign is one-player with keyboard and mouse controls.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Stick War - official site",
+          "url": "https://www.stickwar.com/"
+        },
+        {
+          "kind": "publisher",
+          "title": "Stick War - Max Games",
+          "url": "https://www.maxgames.com/game/stick-war.html"
+        }
+      ],
+      "status": "partial"
+    },
+    "clstickwar2": {
+      "aliases": [
+        "Order Empire"
+      ],
+      "batch": "h",
+      "competitive": false,
+      "coop": false,
+      "id": "clstickwar2",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The browser sequel is subtitled Order Empire and uses keyboard and mouse; no player range is stated.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Stick War 2 - Order Empire - Stickpage",
+          "url": "https://www.stickpage.com/stickwar2game.shtml"
+        },
+        {
+          "kind": "publisher",
+          "title": "Stick War 2 - Max Games",
+          "url": "https://www.maxgames.com/game/stick-war-2.html"
+        }
+      ],
+      "status": "partial"
     },
     "clstreetfighter2": {
       "aliases": [
@@ -1400,6 +2013,35 @@
         }
       ],
       "status": "verified"
+    },
+    "clsubwaysurfersbeijing": {
+      "batch": "i",
+      "id": "clsubwaysurfersbeijing",
+      "notes": "SYBO lists Beijing as a World Tour destination; the specific browser build's modes and inputs are unverified, so no capability is claimed.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Subway Surfers - official site",
+          "url": "https://subwaysurfers.com/"
+        }
+      ],
+      "status": "partial"
+    },
+    "clsubwaysurfershavana": {
+      "aliases": [
+        "Subway Surfers World Tour: Havana"
+      ],
+      "batch": "j",
+      "id": "clsubwaysurfershavana",
+      "notes": "The official listing verifies the Havana World Tour name; this city build's modes and inputs are undocumented, so none are claimed.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Subway Surfers World Tour destinations",
+          "url": "https://www.youtube.com/playlist?list=PLkbOtJRBRtQpSoJlz5PdgAPZoslFCzlDQ"
+        }
+      ],
+      "status": "partial"
     },
     "clsupersmashbros": {
       "aliases": [
@@ -1482,6 +2124,32 @@
           "kind": "official",
           "title": "Super Smash Flash 2 official page",
           "url": "https://www.supersmashflash.com/play/ssf2"
+        }
+      ],
+      "status": "partial"
+    },
+    "clsurvevio": {
+      "batch": "i",
+      "competitive": true,
+      "coop": true,
+      "id": "clsurvevio",
+      "inputs": [],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Solo, Duo and Squad (four-player) modes are documented; maximum match size and input devices are not.",
+      "onlineMultiplayer": true,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "surviv.io - 2d battle royale",
+          "url": "https://surviv.io/"
+        },
+        {
+          "kind": "publisher",
+          "title": "Surviv.io - App Store",
+          "url": "https://apps.apple.com/us/app/surviv-io/id1401727934"
         }
       ],
       "status": "partial"
@@ -1591,6 +2259,51 @@
           "kind": "publisher",
           "title": "Tunnel Rush - Poki",
           "url": "https://poki.com/en/g/tunnel-rush"
+        }
+      ],
+      "status": "partial"
+    },
+    "clwordle": {
+      "batch": "i",
+      "competitive": null,
+      "coop": null,
+      "id": "clwordle",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "The New York Times daily puzzle is a solo word game; no multiplayer mode exists.",
+      "onlineMultiplayer": null,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Wordle - New York Times Help",
+          "url": "https://help.nytimes.com/en_US/360011158491-New-York-Times-Games/24611727334932-Wordle"
+        }
+      ],
+      "status": "verified"
+    },
+    "clzuma": {
+      "batch": "h",
+      "competitive": false,
+      "coop": false,
+      "id": "clzuma",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Zuma Deluxe is a separate enhanced release and is not recorded as an alias.",
+      "onlineMultiplayer": false,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Zuma (video game) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Zuma_(video_game)"
         }
       ],
       "status": "partial"
@@ -1924,8 +2637,8 @@
       ],
       "platform": "html5",
       "unknownFields": [],
-      "sources": 2,
-      "outstanding": "Single-player tile-merging puzzle; the official classic edition documents arrow keys and swipe."
+      "sources": 4,
+      "outstanding": "Single-player tile-merging puzzle; the official classic edition documents arrow keys and swipe. Identified as Gabriele Cirulli's original single-player 2048."
     },
     {
       "id": "cl2048cupcakes",
@@ -2331,21 +3044,24 @@
     {
       "id": "cl8ballpool",
       "title": "8 Ball Pool",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "i",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Matches are one-on-one; private tournaments host up to eight players but are not a single match, so playersMax stays 2."
     },
     {
       "id": "cl9007199254740992",
@@ -3052,40 +3768,45 @@
     {
       "id": "clageofwar",
       "title": "Age of War",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "h",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [
+        "players"
+      ],
+      "sources": 1,
+      "outstanding": "Player-versus-CPU strategy with mouse controls; no numeric player range documented."
     },
     {
       "id": "clageofwar2",
       "title": "Age of War 2",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "h",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Armor Games documents mouse controls; the database records one player."
     },
     {
       "id": "clagesofconflict",
@@ -5107,7 +5828,7 @@
       "platform": "unity",
       "unknownFields": [],
       "sources": 2,
-      "outstanding": "The developer documents WASD and mouse controls; the Classic Remastered edition is single-player."
+      "outstanding": "The developer documents WASD and mouse controls; the Classic Remastered edition is single-player. The original game is single-player with keyboard and mouse; other mode subtypes are undocumented."
     },
     {
       "id": "clbaldisbasicsremaster",
@@ -5532,21 +6253,24 @@
     {
       "id": "clbasketballstars",
       "title": "Basketball Stars",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "i",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [
+        "localMultiplayer"
+      ],
+      "sources": 1,
+      "outstanding": "Miniclip documents single-player career and online one-on-one play; local multiplayer is not established."
     },
     {
       "id": "clbasketballsuperstars",
@@ -7798,21 +8522,24 @@
     {
       "id": "clbubbleshooter",
       "title": "Bubble Shooter",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "h",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [
+        "players"
+      ],
+      "sources": 1,
+      "outstanding": "The catalog title is generic; the cited sources document the classic browser Bubble Shooter, not a specific build."
     },
     {
       "id": "clbubbleshooterpirate",
@@ -8179,40 +8906,44 @@
     {
       "id": "clcactusmccoy-1",
       "title": "Cactus McCoy",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "j",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Flipline documents the full title and keyboard controls."
     },
     {
       "id": "clcactusmccoy2-1",
       "title": "Cactus McCoy 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "j",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Flipline documents the subtitle and keyboard controls."
     },
     {
       "id": "clcallofbattle",
@@ -9092,8 +9823,8 @@
     {
       "id": "clchess",
       "title": "Chess",
-      "status": "derived",
-      "batch": null,
+      "status": "unknown",
+      "batch": "i",
       "aliases": 0,
       "verifiedFields": [],
       "platform": "html5",
@@ -9105,8 +9836,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The catalog title does not identify a particular Chess implementation, so no mode or input claims are attributed to it."
     },
     {
       "id": "clchessclassic",
@@ -11146,26 +11877,28 @@
       "platform": "html5",
       "unknownFields": [],
       "sources": 2,
-      "outstanding": "Single-player physics puzzle; touch-based play is documented for the original release."
+      "outstanding": "Single-player physics puzzle; touch-based play is documented for the original release. Single-player drag-and-cut puzzler; a browser-specific player range is not documented."
     },
     {
       "id": "clcuttheropeholiday",
       "title": "Cut the Rope Holiday",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "j",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The documented release is a single-player seasonal Cut the Rope; browser controls are unverified."
     },
     {
       "id": "clcuttheropetimetravel",
@@ -12765,8 +13498,8 @@
         "players",
         "localMultiplayer"
       ],
-      "sources": 2,
-      "outstanding": "Single-player vertical platformer with tilt/touch control; a documented multiplayer update exists for the mobile release, while the browser build's modes are not verified."
+      "sources": 4,
+      "outstanding": "Single-player vertical platformer with tilt/touch control; a documented multiplayer update exists for the mobile release, while the browser build's modes are not verified. The web listing documents arrow keys and mouse aiming; touch support for this build is unverified."
     },
     {
       "id": "cldoodlejumpgoober",
@@ -20404,8 +21137,8 @@
       "unknownFields": [
         "inputs"
       ],
-      "sources": 2,
-      "outstanding": "Single-player horror escape game. Input devices were not documented by the cited listings."
+      "sources": 3,
+      "outstanding": "Single-player horror escape game. Input devices were not documented by the cited listings. The official listing identifies Granny as single-player and offline; browser controls are undocumented."
     },
     {
       "id": "clgranny2",
@@ -21436,14 +22169,13 @@
         "onlineMultiplayer",
         "coop",
         "competitive",
-        "players"
-      ],
-      "platform": "flash",
-      "unknownFields": [
+        "players",
         "inputs"
       ],
-      "sources": 2,
-      "outstanding": "Single-player physics racer. A specific input device was not documented by the cited sources."
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 4,
+      "outstanding": "Single-player physics racer. A specific input device was not documented by the cited sources. The browser release is single-player; no player-count range is stated."
     },
     {
       "id": "clhardwaretycoon",
@@ -23426,7 +24158,7 @@
       "title": "Jetpack Joyride",
       "status": "partial",
       "batch": "c",
-      "aliases": 1,
+      "aliases": 2,
       "verifiedFields": [
         "aliases",
         "singleplayer",
@@ -23439,8 +24171,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 2,
-      "outstanding": "Single-player endless runner with touch controls on mobile."
+      "sources": 4,
+      "outstanding": "Single-player endless runner with touch controls on mobile. Halfbrick documents the former name Machine Gun Jetpack; the browser build is single-player."
     },
     {
       "id": "cljetrush",
@@ -25309,21 +26041,23 @@
     {
       "id": "cllittlealchemy2",
       "title": "Little Alchemy 2",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "i",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [
+        "localMultiplayer"
+      ],
+      "sources": 2,
+      "outstanding": "Single-player crafting game with drag controls."
     },
     {
       "id": "cllittlerunmo",
@@ -25632,8 +26366,8 @@
     {
       "id": "clmadalinstuntcars",
       "title": "Madalin Stunt Cars",
-      "status": "derived",
-      "batch": null,
+      "status": "unknown",
+      "batch": "i",
       "aliases": 0,
       "verifiedFields": [],
       "platform": "unity",
@@ -25645,8 +26379,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The developer page lists the game and its sequels but does not document modes, player counts or controls for this build."
     },
     {
       "id": "clmadalinstuntcarsgood",
@@ -28243,7 +28977,7 @@
       "id": "clminecraft1-8-8",
       "title": "Minecraft 1 8 8",
       "status": "unknown",
-      "batch": null,
+      "batch": "j",
       "aliases": 0,
       "verifiedFields": [],
       "platform": "unknown",
@@ -28256,8 +28990,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The catalog wrapper is not identified as the cited browser port, so no Minecraft features are attributed to it."
     },
     {
       "id": "clminecraftcasesim",
@@ -29379,59 +30113,65 @@
     {
       "id": "clmotox3mpoolparty",
       "title": "Moto X3M Pool Party",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "j",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The hosting site documents the installment title and one-player category."
     },
     {
       "id": "clmotox3mspookyland",
       "title": "Moto X3M Spooky Land",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "j",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The hosting site documents the installment title and one-player category."
     },
     {
       "id": "clmotox3mwinter",
       "title": "Moto X3M Winter",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "j",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The hosting site documents the installment title and keyboard controls."
     },
     {
       "id": "clmountainbikeracer",
@@ -32161,8 +32901,8 @@
     {
       "id": "clpaperio",
       "title": "Paper.io",
-      "status": "derived",
-      "batch": null,
+      "status": "unknown",
+      "batch": "i",
       "aliases": 0,
       "verifiedFields": [],
       "platform": "html5",
@@ -32174,27 +32914,28 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Voodoo's listing describes the mobile release; the catalog entry's browser build was not identified clearly enough to claim modes or inputs."
     },
     {
       "id": "clpaperio3d",
       "title": "Paper.io 3D",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "j",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "players"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
         "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Voodoo's listing marks the game single-player and offline; input for the browser entry is undocumented."
     },
     {
       "id": "clpaperiomania",
@@ -37492,40 +38233,46 @@
     {
       "id": "clraze",
       "title": "Raze",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "h",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [
+        "players"
+      ],
+      "sources": 2,
+      "outstanding": "Gameflare documents single-player and online multiplayer; the exact player range and co-op support are undocumented."
     },
     {
       "id": "clraze2",
       "title": "Raze 2",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "h",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [
+        "players"
+      ],
+      "sources": 1,
+      "outstanding": "Armor Games documents the browser controls; no player-versus-player mode is documented for this release."
     },
     {
       "id": "clraze3",
@@ -38097,8 +38844,8 @@
       "unknownFields": [
         "onlineMultiplayer"
       ],
-      "sources": 2,
-      "outstanding": "The developer documents pass-and-play Exhibition Mode against the AI or another player. Networked multiplayer was not verified."
+      "sources": 4,
+      "outstanding": "The developer documents pass-and-play Exhibition Mode against the AI or another player. Networked multiplayer was not verified. Single-player football management; browser-specific input support is unverified, so only touch is claimed."
     },
     {
       "id": "clretrobowlcollege",
@@ -41025,17 +41772,17 @@
         "aliases",
         "multiplayer",
         "onlineMultiplayer",
-        "competitive"
+        "competitive",
+        "inputs"
       ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "localMultiplayer"
       ],
-      "sources": 1,
-      "outstanding": "Massively multiplayer online snake game; play is competitive and networked."
+      "sources": 3,
+      "outstanding": "Massively multiplayer online snake game; play is competitive and networked. Online play and competitive multiplayer are documented; no player-count limits are published."
     },
     {
       "id": "clslope",
@@ -41101,21 +41848,22 @@
     {
       "id": "clslopeplus",
       "title": "Slope Plus",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "j",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The developer page identifies a browser-playable Slope Plus and keyboard input; modes are undocumented."
     },
     {
       "id": "clslotornot",
@@ -44668,40 +45416,46 @@
     {
       "id": "clstickwar",
       "title": "Stick War",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "h",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 2,
+      "outstanding": "The original browser campaign is one-player with keyboard and mouse controls."
     },
     {
       "id": "clstickwar2",
       "title": "Stick War 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "h",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [
+        "players"
+      ],
+      "sources": 2,
+      "outstanding": "The browser sequel is subtitled Order Empire and uses keyboard and mouse; no player range is stated."
     },
     {
       "id": "clstickwithit",
@@ -45132,8 +45886,8 @@
     {
       "id": "clsubwaysurfersbeijing",
       "title": "Subway Surfers: Beijing",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "i",
       "aliases": 0,
       "verifiedFields": [],
       "platform": "unity",
@@ -45145,8 +45899,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "SYBO lists Beijing as a World Tour destination; the specific browser build's modes and inputs are unverified, so no capability is claimed."
     },
     {
       "id": "clsubwaysurfersberlin",
@@ -45189,10 +45943,12 @@
     {
       "id": "clsubwaysurfershavana",
       "title": "Subway Surfers: Havana",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "j",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -45202,8 +45958,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The official listing verifies the Havana World Tour name; this city build's modes and inputs are undocumented, so none are claimed."
     },
     {
       "id": "clsubwaysurfershouston",
@@ -46872,21 +47628,24 @@
     {
       "id": "clsurvevio",
       "title": "Surviv.io",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "i",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [
+        "inputs",
+        "localMultiplayer"
+      ],
+      "sources": 2,
+      "outstanding": "Solo, Duo and Squad (four-player) modes are documented; maximum match size and input devices are not."
     },
     {
       "id": "clsurvivalracev2",
@@ -51927,22 +52686,23 @@
     {
       "id": "clwordle",
       "title": "Wordle",
-      "status": "unknown",
-      "batch": null,
+      "status": "verified",
+      "batch": "i",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "inputs"
+      ],
       "platform": "unknown",
       "unknownFields": [
         "platform",
         "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The New York Times daily puzzle is a solo word game; no multiplayer mode exists."
     },
     {
       "id": "clworldcup98",
@@ -52747,21 +53507,24 @@
     {
       "id": "clzuma",
       "title": "Zuma",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "h",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [
+        "players"
+      ],
+      "sources": 1,
+      "outstanding": "Zuma Deluxe is a separate enhanced release and is not recorded as an alias."
     },
     {
       "id": "clzumashooter",

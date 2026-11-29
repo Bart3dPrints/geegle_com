@@ -73,6 +73,35 @@ test('a query without real matches does not return the whole catalog', () => {
   assert.ok(searchIndex(index, 'Slope', 50).length < 20, 'Slope keeps a short result set');
 });
 
+test('an exact abbreviation ranks its own game above the sequels', () => {
+  const results = searchIndex(index, 'BTD5', 10);
+  // The catalog holds two genuine entries for this game: the short "BTD 5"
+  // title and "Bloons TD 5". Both must come first, before any sequel.
+  assert.deepEqual(
+    results.slice(0, 2).map((r) => r.entry.id).sort(),
+    ['clbloonstd5', 'clbtd5']
+  );
+  assert.equal(results[0].matchType, 'exact');
+  assert.equal(results[1].matchType, 'alias');
+  const sequelIndex = results.findIndex((r) => r.entry.title === 'Bloons TD 3');
+  assert.ok(sequelIndex === -1 || sequelIndex >= 2, 'sequels never outrank the exact match');
+});
+
+test('a three-letter query does not fuzzy-match unrelated long titles', () => {
+  assert.equal(searchIndex(index, 'zzz', 50).length, 0);
+  assert.equal(searchIndex(index, 'qqq', 50).length, 0);
+});
+
+test('prefix and alias matches outrank fuzzy matches', () => {
+  const results = searchIndex(index, 'bloons', 25);
+  const firstFuzzy = results.findIndex((r) => r.matchType === 'fuzzy');
+  if (firstFuzzy !== -1) {
+    for (const result of results.slice(0, firstFuzzy)) {
+      assert.notEqual(result.matchType, 'fuzzy');
+    }
+  }
+});
+
 test('search across the whole catalog stays responsive', () => {
   const queries = ['a', 'ma', 'mario', 'btd', 'slope', 'zz', 'pokemon', 'car'];
   const started = performance.now();

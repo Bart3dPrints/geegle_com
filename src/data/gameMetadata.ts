@@ -823,6 +823,23 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "cl8ballpool": {
+    "aliases": [
+      "8 Ball Pool"
+    ],
+    "playersMin": 2,
+    "playersMax": 2,
+    "singleplayer": null,
+    "multiplayer": true,
+    "localMultiplayer": null,
+    "onlineMultiplayer": true,
+    "coop": null,
+    "competitive": true,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
   "clFNAF": {
     "aliases": [
       "FNaF",
@@ -894,6 +911,30 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "Agar.io"
     ]
   },
+  "clageofwar": {
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clageofwar2": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
   "clbaldisbasics": {
     "aliases": [
       "Baldi's Basics in Education and Learning",
@@ -911,6 +952,22 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard",
       "mouse"
+    ]
+  },
+  "clbasketballstars": {
+    "aliases": [
+      "Basketball Stars: Multiplayer"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": null,
+    "onlineMultiplayer": true,
+    "coop": null,
+    "competitive": true,
+    "inputs": [
+      "touch"
     ]
   },
   "clbitlife": {
@@ -971,6 +1028,48 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clbubbleshooter": {
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clcactusmccoy-1": {
+    "aliases": [
+      "Cactus McCoy and the Curse of Thorns"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clcactusmccoy2-1": {
+    "aliases": [
+      "Cactus McCoy 2: The Ruins of Calavera"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clchess": {},
   "clcookieclicker": {
     "aliases": [
       "Cookie Clicker Classic"
@@ -1002,6 +1101,22 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": false,
     "coop": false,
     "competitive": false,
+    "inputs": [
+      "touch"
+    ]
+  },
+  "clcuttheropeholiday": {
+    "aliases": [
+      "Cut the Rope: Holiday Gift"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
     "inputs": [
       "touch"
     ]
@@ -1179,11 +1294,15 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "localMultiplayer": false,
     "onlineMultiplayer": false,
     "coop": false,
-    "competitive": false
+    "competitive": false,
+    "inputs": [
+      "keyboard"
+    ]
   },
   "cljetpackjoyride": {
     "aliases": [
-      "Jetpack Joyride 1"
+      "Jetpack Joyride 1",
+      "Machine Gun Jetpack"
     ],
     "singleplayer": true,
     "multiplayer": null,
@@ -1195,6 +1314,21 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "touch"
     ]
   },
+  "cllittlealchemy2": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": null,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": false,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clmadalinstuntcars": {},
   "clmariokart64": {
     "aliases": [
       "MK64"
@@ -1221,6 +1355,7 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clminecraft1-8-8": {},
   "clmortalkombat": {
     "aliases": [
       "MK",
@@ -1271,6 +1406,56 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "touch"
     ]
   },
+  "clmotox3mpoolparty": {
+    "aliases": [
+      "Moto X3M 5: Pool Party"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "touch"
+    ]
+  },
+  "clmotox3mspookyland": {
+    "aliases": [
+      "Moto X3M 6: Spooky Land"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clmotox3mwinter": {
+    "aliases": [
+      "Moto X3M 4: Winter"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "touch"
+    ]
+  },
   "clocarinaoftime": {
     "aliases": [
       "Ocarina of Time",
@@ -1285,6 +1470,17 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": null,
     "coop": false,
     "competitive": false
+  },
+  "clpaperio": {},
+  "clpaperio3d": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null
   },
   "clpokemonemerald": {
     "aliases": [
@@ -1318,6 +1514,30 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clraze": {
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": false,
+    "onlineMultiplayer": true,
+    "coop": false,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clraze2": {
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
   "clretrobowl": {
     "playersMin": 1,
     "playersMax": 2,
@@ -1348,7 +1568,12 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "localMultiplayer": null,
     "onlineMultiplayer": true,
     "coop": null,
-    "competitive": true
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
   },
   "clslope": {
     "aliases": [
@@ -1374,6 +1599,11 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clslopeplus": {
+    "inputs": [
+      "keyboard"
+    ]
+  },
   "clsmadvance2": {
     "aliases": [
       "Super Mario World: Super Mario Advance 2",
@@ -1388,6 +1618,35 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": null,
     "coop": null,
     "competitive": true
+  },
+  "clstickwar": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clstickwar2": {
+    "aliases": [
+      "Order Empire"
+    ],
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
   },
   "clstreetfighter2": {
     "aliases": [
@@ -1417,6 +1676,12 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": null,
     "coop": false,
     "competitive": true
+  },
+  "clsubwaysurfersbeijing": {},
+  "clsubwaysurfershavana": {
+    "aliases": [
+      "Subway Surfers World Tour: Havana"
+    ]
   },
   "clsupersmashbros": {
     "aliases": [
@@ -1464,6 +1729,15 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard"
     ]
+  },
+  "clsurvevio": {
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": null,
+    "onlineMultiplayer": true,
+    "coop": true,
+    "competitive": true
   },
   "cltemplerun2": {
     "singleplayer": true,
@@ -1513,6 +1787,29 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": true,
     "inputs": [
       "keyboard"
+    ]
+  },
+  "clwordle": {
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "touch"
+    ]
+  },
+  "clzuma": {
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
     ]
   }
 };

@@ -80,9 +80,24 @@
           "kind": "official",
           "url": "https://apps.apple.com/us/app/slither-io/id1091944550",
           "title": "slither.io on the App Store"
+        },
+        {
+          "kind": "official",
+          "url": "http://slither.io/",
+          "title": "slither.io"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://play.google.com/store/apps/details?id=air.com.hypah.io.slither",
+          "title": "slither.io on Google Play"
         }
       ],
-      "notes": "Massively multiplayer online snake game; play is competitive and networked."
+      "notes": "Massively multiplayer online snake game; play is competitive and networked. Online play and competitive multiplayer are documented; no player-count limits are published.",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ]
     },
     {
       "id": "cldoodlejump",
@@ -109,14 +124,25 @@
           "kind": "publisher",
           "url": "https://play.google.com/store/apps/details?id=com.lima.doodlejump",
           "title": "Doodle Jump multiplayer announcement"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://www.crazygames.com/game/doodle-jump",
+          "title": "Doodle Jump - CrazyGames"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Doodle_Jump",
+          "title": "Doodle Jump - Wikipedia"
         }
       ],
-      "notes": "Single-player vertical platformer with tilt/touch control; a documented multiplayer update exists for the mobile release, while the browser build's modes are not verified."
+      "notes": "Single-player vertical platformer with tilt/touch control; a documented multiplayer update exists for the mobile release, while the browser build's modes are not verified. The web listing documents arrow keys and mouse aiming; touch support for this build is unverified."
     },
     {
       "id": "cljetpackjoyride",
       "aliases": [
-        "Jetpack Joyride 1"
+        "Jetpack Joyride 1",
+        "Machine Gun Jetpack"
       ],
       "singleplayer": true,
       "multiplayer": null,
@@ -138,9 +164,19 @@
           "kind": "official",
           "url": "https://apps.apple.com/us/app/jetpack-joyride/id457446957",
           "title": "Jetpack Joyride on the App Store"
+        },
+        {
+          "kind": "official",
+          "url": "https://www.halfbrick.com/blog/jetpack-joyride-sep-1st",
+          "title": "Announcing Jetpack Joyride - Halfbrick"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Jetpack_Joyride",
+          "title": "Jetpack Joyride - Wikipedia"
         }
       ],
-      "notes": "Single-player endless runner with touch controls on mobile."
+      "notes": "Single-player endless runner with touch controls on mobile. Halfbrick documents the former name Machine Gun Jetpack; the browser build is single-player."
     },
     {
       "id": "cltemplerun2",
