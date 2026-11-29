@@ -129,6 +129,14 @@ export const PROXY_SERVICES: ProxyService[] = [
       remote('Server 19', 'https://galaxystars.twilightparadox.com/'),
     ],
   },
+  {
+    id: 'gust',
+    // The normal GUST browser interface, embedded like the other providers.
+    // One endpoint: GUST has a single official hosted deployment, so a server
+    // selector with invented mirrors would be misleading.
+    name: 'GUST',
+    endpoints: [remote('Server 1', 'https://gust-browser.vercel.app/')],
+  },
 ];
 
 export function proxyUrl(service: ProxyService, endpointIndex: number): string {

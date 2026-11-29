@@ -21,4 +21,5 @@ export const SERVICE_ARTWORK: Record<string, ServiceArtwork> = {
   achroma: { url: '/artwork/services/achroma.webp', alt: 'Achroma Proxy home screen with its search bar' },
   'bull-33': { url: '/artwork/services/bull-33.webp', alt: 'Bull-33 home screen with its search bar and shortcuts' },
   xylora: { url: '/artwork/services/xylora.webp', alt: 'Xylora home screen over a dark forest background' },
+  gust: { url: '/artwork/gust.jpg', alt: 'GUST browser home screen with its address bar' },
 };
