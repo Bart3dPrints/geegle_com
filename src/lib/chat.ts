@@ -541,6 +541,39 @@ export function dayLabel(iso: string, now = new Date()): string {
   return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+/**
+ * A same-day pause this long is treated as a new conversational section, so a
+ * time separator is shown even though the calendar day has not changed. Kept
+ * here as the single testable rule instead of a number in the JSX.
+ */
+export const SEPARATOR_INACTIVITY_MS = 30 * 60 * 1000;
+
+export type MessageSeparator = { kind: 'date' | 'time'; label: string } | null;
+
+/**
+ * The separator to render before `currentIso`, given the previous message.
+ * Date changes always separate; a same-day gap of at least the inactivity
+ * threshold separates by time. Invalid timestamps never produce a separator.
+ */
+export function messageSeparator(
+  previousIso: string | null,
+  currentIso: string,
+  now = new Date(),
+): MessageSeparator {
+  const current = new Date(currentIso).getTime();
+  if (Number.isNaN(current)) return null;
+  if (!previousIso) return { kind: 'date', label: dayLabel(currentIso, now) };
+  const previous = new Date(previousIso).getTime();
+  if (Number.isNaN(previous)) return null;
+  if (dayKey(previousIso) !== dayKey(currentIso)) {
+    return { kind: 'date', label: dayLabel(currentIso, now) };
+  }
+  if (current - previous >= SEPARATOR_INACTIVITY_MS) {
+    return { kind: 'time', label: messageTime(currentIso) };
+  }
+  return null;
+}
+
 /** Short "3m", "2h", "4d" stamp for the conversation list. */
 export function relativeStamp(iso: string, now = Date.now()): string {
   const time = new Date(iso).getTime();
@@ -551,6 +584,81 @@ export function relativeStamp(iso: string, now = Date.now()): string {
   if (seconds < 86_400) return `${Math.floor(seconds / 3600)}h`;
   if (seconds < 604_800) return `${Math.floor(seconds / 86_400)}d`;
   return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+}
+
+// --- conversation list width ----------------------------------------------
+//
+// The resizable sidebar is an account preference, so it follows the user to
+// another device. The local cache is written first (instant, offline-safe) and
+// the account copy is best-effort: a failed sync never loses the local width.
+
+export const CHAT_SIDEBAR_KEY = 'geegle-chat-sidebar-width';
+export const CHAT_SIDEBAR_MIN = 200;
+export const CHAT_SIDEBAR_MAX = 420;
+export const CHAT_SIDEBAR_DEFAULT = 256;
+
+export function clampChatSidebarWidth(value: unknown): number {
+  const width = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(width)) return CHAT_SIDEBAR_DEFAULT;
+  return Math.min(CHAT_SIDEBAR_MAX, Math.max(CHAT_SIDEBAR_MIN, Math.round(width)));
+}
+
+export function readChatSidebarWidth(): number {
+  try {
+    const raw = localStorage.getItem(CHAT_SIDEBAR_KEY);
+    return raw ? clampChatSidebarWidth(raw) : CHAT_SIDEBAR_DEFAULT;
+  } catch {
+    return CHAT_SIDEBAR_DEFAULT;
+  }
+}
+
+export async function loadChatSidebarWidth(userId: string | null): Promise<number> {
+  const local = readChatSidebarWidth();
+  if (!userId || !isSupabaseConfigured) return local;
+  try {
+    const { data, error } = await supabase
+      .from('geegle_user_settings')
+      .select('settings')
+      .eq('id', userId)
+      .maybeSingle();
+    if (error || !data) return local;
+    const settings = data.settings;
+    const remote = settings && typeof settings === 'object'
+      ? (settings as Record<string, unknown>).chatSidebarWidth
+      : null;
+    return typeof remote === 'number' || typeof remote === 'string'
+      ? clampChatSidebarWidth(remote)
+      : local;
+  } catch {
+    return local;
+  }
+}
+
+export async function saveChatSidebarWidth(userId: string | null, value: number): Promise<boolean> {
+  const width = clampChatSidebarWidth(value);
+  try {
+    localStorage.setItem(CHAT_SIDEBAR_KEY, String(width));
+  } catch {
+    /* local storage may be unavailable; the account copy is still attempted */
+  }
+  if (!userId || !isSupabaseConfigured) return true;
+  try {
+    const { data } = await supabase
+      .from('geegle_user_settings')
+      .select('settings')
+      .eq('id', userId)
+      .maybeSingle();
+    const current = data && data.settings && typeof data.settings === 'object'
+      ? (data.settings as Record<string, unknown>)
+      : {};
+    const { error } = await supabase
+      .from('geegle_user_settings')
+      .update({ settings: { ...current, chatSidebarWidth: width } })
+      .eq('id', userId);
+    return !error;
+  } catch {
+    return false;
+  }
 }
 
 // --- unread summary -------------------------------------------------------

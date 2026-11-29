@@ -33,6 +33,7 @@ import { previewTheme } from '../theme/apply';
 import { prepareWallpaper } from '../lib/wallpaper';
 import { PasswordInput } from './PasswordInput';
 import { Changelog } from './Changelog';
+import { BlockedAccounts } from './BlockedAccounts';
 import {
   DEFAULT_SHORTCUT,
   isAllowedShortcutKey,
@@ -909,6 +910,8 @@ export function Settings({
                     </button>
                   )}
                 </section>
+
+                <BlockedAccounts username={username} />
 
                 <section className="mb-6" aria-label="Guest reminder">
                   <p className="mb-2 text-xs text-[var(--geegle-muted)]">

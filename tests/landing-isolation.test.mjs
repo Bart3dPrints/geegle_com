@@ -36,7 +36,9 @@ describe('landing appearance isolation', () => {
   });
 
   it('keeps the authenticated ambient layer out of the landing surface', () => {
-    const landingBranch = appSource.slice(appSource.indexOf('if (showLanding) {'), appSource.indexOf('return (\n    <div\n      className="relative isolate min-h-screen"'));
+    const start = appSource.indexOf('if (showLanding) {');
+    const end = appSource.indexOf('<div\n      className="relative isolate', start);
+    const landingBranch = appSource.slice(start, end);
     assert.ok(landingBranch.length > 0, 'the landing branch is identifiable');
     assert.equal(landingBranch.includes('<AmbientLayer'), false);
   });

@@ -115,11 +115,11 @@ const APPS: GameEntry[] = [
   EVERYTHINGLE,
   {
     id: 'suggestions',
-    title: 'Suggestions',
+    title: 'Feedback',
     path: '/games/suggestions.html',
     categories: [],
     kind: 'app',
-    aliases: ['request', 'feedback', 'ideas'],
+    aliases: ['request', 'feedback', 'ideas', 'suggestions'],
   },
   {
     id: 'code-editor',
@@ -941,7 +941,7 @@ export default function App() {
 
   return (
     <div
-      className="relative isolate min-h-screen"
+      className="relative isolate flex min-h-screen flex-col"
       style={{ backgroundColor: appearance.wallpaper ? 'transparent' : 'var(--geegle-bg)' }}
     >
       {appearance.ambient && <AmbientLayer palette={ambientPalette} />}
@@ -1338,7 +1338,13 @@ export default function App() {
         />
       )}
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <main
+        className={
+          tab === 'chat'
+            ? 'mx-auto flex min-h-0 w-full max-w-none flex-1 flex-col px-2 py-2 sm:px-3'
+            : 'mx-auto max-w-7xl px-4 py-8 sm:px-6'
+        }
+      >
         <AnimatePresence>
           {announcementOpen && !showLanding && (
             <DevelopmentNotice
@@ -1420,9 +1426,11 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-neutral-200 py-6 text-center text-sm text-[var(--geegle-muted)] dark:border-[var(--geegle-border)]">
-        {FOOTER_TEXT}
-      </footer>
+      {tab !== 'chat' && (
+        <footer className="border-t border-neutral-200 py-6 text-center text-sm text-[var(--geegle-muted)] dark:border-[var(--geegle-border)]">
+          {FOOTER_TEXT}
+        </footer>
+      )}
     </div>
   );
 }

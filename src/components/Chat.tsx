@@ -5,7 +5,7 @@
 // even if the client asks. Guests are asked to sign in; nothing private is
 // fetched until an account exists.
 
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   ArrowLeft,
   Forward,
@@ -28,8 +28,7 @@ import {
   amModerator,
   backgroundImageUrl,
   createGroup,
-  dayKey,
-  dayLabel,
+  clampChatSidebarWidth,
   editMessage,
   forwardMessage,
   hideMessage,
@@ -41,8 +40,12 @@ import {
   loadModerationQueue,
   loadConversations,
   loadMessages,
+  loadChatSidebarWidth,
   markRead,
+  messageSeparator,
   messageTime,
+  readChatSidebarWidth,
+  saveChatSidebarWidth,
   openDirectMessage,
   relativeStamp,
   muteUserAsModerator,
@@ -418,6 +421,22 @@ export function Chat({
   const [modQueue, setModQueue] = useState<ModerationReport[]>([]);
   const [modHistory, setModHistory] = useState<ModerationAction[]>([]);
   const [modBusy, setModBusy] = useState(false);
+  // The conversation list width is draggable and remembered per account.
+  const [sidebarWidth, setSidebarWidth] = useState(readChatSidebarWidth);
+  const sidebarWidthRef = useRef(sidebarWidth);
+  sidebarWidthRef.current = sidebarWidth;
+  const resizeStart = useRef<{ x: number; width: number } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!userId) return;
+    void loadChatSidebarWidth(userId).then((width) => {
+      if (!cancelled) setSidebarWidth(width);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
 
   const threadRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef({ selectedId, hasMore });
@@ -887,7 +906,12 @@ export function Chat({
   const friendIds = new Set(members.map((member) => member.userId));
 
   return (
-    <section aria-label="Chat" className="relative mx-auto w-full max-w-5xl">
+    <section
+      aria-label="Chat"
+      className="relative flex min-h-0 w-full flex-1 flex-col"
+      style={{ minHeight: 380 }}
+      data-tutorial="chat-panel"
+    >
       {/* The conversation glow belongs behind the panel, not inside it: the
           card clips its children, so an inner layer could never reach the
           surrounding surface. */}
@@ -939,13 +963,17 @@ export function Chat({
           </button>
         </div>
       ) : (
-        <div className="card flex h-[min(72vh,620px)] min-h-[340px] overflow-hidden p-0">
+        <div
+          className="card flex min-h-0 flex-1 overflow-hidden p-0"
+          style={{ '--chat-sidebar-width': `${sidebarWidth}px` } as CSSProperties}
+        >
           {/* Conversation list */}
           <div
-            className={`w-full shrink-0 flex-col border-r border-neutral-200 bg-[var(--geegle-chat)] transition-colors dark:border-[var(--geegle-border)] md:flex md:w-64 ${
+            className={`w-full shrink-0 flex-col border-r border-neutral-200 bg-[var(--geegle-chat)] transition-colors dark:border-[var(--geegle-border)] md:flex md:w-[var(--chat-sidebar-width)] ${
               selectedId ? 'hidden md:flex' : 'flex'
             }`}
             aria-label="Conversations"
+            data-tutorial="chat-conversations"
           >
             <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
               {conversations.length === 0 ? (
@@ -1035,6 +1063,49 @@ export function Chat({
               )}
             </div>
           </div>
+
+          {/* Draggable divider: pointer and keyboard both resize the list. */}
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize conversations"
+            aria-valuenow={sidebarWidth}
+            aria-valuemin={200}
+            aria-valuemax={420}
+            tabIndex={0}
+            data-chat-resizer
+            data-tutorial="chat-resizer"
+            className="hidden w-1.5 shrink-0 cursor-col-resize touch-none select-none border-r border-neutral-200 bg-[var(--geegle-chat)] hover:bg-[var(--geegle-selected)] focus-visible:bg-[var(--geegle-selected)] md:block dark:border-[var(--geegle-border)]"
+            onPointerDown={(event) => {
+              event.preventDefault();
+              event.currentTarget.setPointerCapture(event.pointerId);
+              resizeStart.current = { x: event.clientX, width: sidebarWidthRef.current };
+            }}
+            onPointerMove={(event) => {
+              if (!resizeStart.current) return;
+              setSidebarWidth(clampChatSidebarWidth(resizeStart.current.width + event.clientX - resizeStart.current.x));
+            }}
+            onPointerUp={(event) => {
+              if (!resizeStart.current) return;
+              resizeStart.current = null;
+              event.currentTarget.releasePointerCapture(event.pointerId);
+              void saveChatSidebarWidth(userId, sidebarWidthRef.current);
+            }}
+            onPointerCancel={() => {
+              resizeStart.current = null;
+            }}
+            onDoubleClick={() => {
+              setSidebarWidth(256);
+              void saveChatSidebarWidth(userId, 256);
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+              event.preventDefault();
+              const next = clampChatSidebarWidth(sidebarWidthRef.current + (event.key === 'ArrowLeft' ? -16 : 16));
+              setSidebarWidth(next);
+              void saveChatSidebarWidth(userId, next);
+            }}
+          />
 
           {/* Thread */}
           <div className={`min-w-0 flex-1 flex-col md:flex ${selectedId ? 'flex' : 'hidden md:flex'}`}>
@@ -1179,17 +1250,20 @@ export function Chat({
                     ) : (
                       messages.map((message, index) => {
                         const previous = messages[index - 1];
-                        const newDay = !previous || dayKey(previous.createdAt) !== dayKey(message.createdAt);
+                        const separator = messageSeparator(previous?.createdAt ?? null, message.createdAt);
                         const showAuthor =
-                          newDay ||
+                          Boolean(separator) ||
                           !previous ||
                           previous.authorId !== message.authorId ||
                           previous.unsent !== message.unsent;
                         return (
                           <Fragment key={message.id}>
-                            {newDay && (
-                              <div className="my-2 text-center text-[10px] uppercase tracking-wide text-[var(--geegle-muted)]">
-                                {dayLabel(message.createdAt)}
+                            {separator && (
+                              <div
+                                className="my-2 text-center text-[10px] uppercase tracking-wide text-[var(--geegle-muted)]"
+                                data-chat-separator={separator.kind}
+                              >
+                                {separator.kind === 'date' ? separator.label : `— ${separator.label} —`}
                               </div>
                             )}
                             <MessageRow
@@ -1227,6 +1301,7 @@ export function Chat({
 
                 <form
                   className="flex items-end gap-1.5 border-t border-neutral-200 p-2 dark:border-[var(--geegle-border)]"
+                  data-tutorial="chat-composer"
                   onSubmit={(event) => {
                     event.preventDefault();
                     void submit();
