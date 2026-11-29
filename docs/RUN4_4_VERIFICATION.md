@@ -70,16 +70,16 @@ the artifact inventory.
 
 | Measure | Value |
 | --- | --- |
-| Games researched in this run | 59 |
-| — status `verified` (artifact or documented facts) | 29 |
-| — status `partial` (some fields still unknown) | 27 |
-| — status `unknown` (sources found, but nothing safe to claim) | 3 |
-| Games with verified alternative names | 41 |
-| Games with a player-count range | 216 (185 declared by the shipped wrapper config, 31 researched) |
-| Games with attributable input methods | 1,238 (Flash/Ruffle and EmulatorJS builds plus research) |
-| Games with verified single/multiplayer capability | 49 |
+| Games researched in this run | 145 |
+| — status `verified` (artifact or documented facts) | 61 |
+| — status `partial` (some fields still unknown) | 75 |
+| — status `unknown` (sources found, but nothing safe to claim) | 9 |
+| Games with verified alternative names | 85 |
+| Games with a player-count range | 277 (185 declared by the shipped wrapper config, 92 researched) |
+| Games with attributable input methods | 1,252 (Flash/Ruffle and EmulatorJS builds plus research) |
+| Games with verified single/multiplayer capability | 123 |
 | Catalog entries with platform verified | 2,617 |
-| Catalog entries not yet researched for gameplay metadata | 2,649 |
+| Catalog entries not yet researched for gameplay metadata | 2,563 |
 
 Alternative names are additive only; existing curated aliases in
 `src/data/catalog.ts` are untouched. Examples now searchable: `BTD5`,
@@ -87,12 +87,32 @@ Alternative names are additive only; existing curated aliases in
 `Street Fighter II`, `SSB`, `MK64`, `SMA2`, `1v1 LOL`. Generic keywords and
 invented spelling variants are **not** added — only documented names are present.
 
-Ambiguous entries were deliberately left unresolved rather than credited with the
-original game's facts:
+Research ran in twelve independent batches (`scripts/run44/research/batch-a…o.json`),
+each validated by the shared schema before it can be merged. When a later batch
+re-described an already-researched id, the fields were merged into the original
+sourced record instead of creating a duplicate or silently overwriting it.
 
-- `clagariolite` — a third-party "lite" variant; official Agar.io facts not applied.
-- `clgeometrydashwave` — a fan-made wave game; Geometry Dash facts not applied.
-- `clslope` — the publisher page identifies the original but documents no modes.
+### Unresolved entries (9) and why
+
+These were investigated and deliberately left `unknown`; none inherits another
+game's capabilities:
+
+- `clagariolite` — third-party "lite" variant; official Agar.io facts not applied.
+- `clchess` — the catalog title identifies no particular implementation.
+- `clgeometrydashwave` — fan-made wave game; Geometry Dash facts not applied.
+- `clgranny22` — no documented game with that title; DVloper's listed games are Granny and Granny: Chapter Two.
+- `clgta2` — no Game Boy Advance release of GTA 2 exists; the GBA Grand Theft Auto is *Advance*, a different game.
+- `clmadalinstuntcars` — the developer page lists the game but documents no modes, counts or controls.
+- `clmegaman2gba` — no GBA release of Mega Man 2 exists; the planned cartridge was cancelled.
+- `clminecraft1-8-8` — the wrapper is not identifiable as the documented Eaglercraft build.
+- `clpaperio` — the official listing describes the mobile release, not this browser build.
+
+Two of these (`clgta2`, `clmegaman2gba`) also mean the catalog's *platform* label
+for those rows is unverified — the artifact inventory, not the title, still
+decides what the UI shows, and the research notes record the mismatch.
+
+Known-good facts remain findable for the rest: `clslope` and similar records that
+the publisher identifies but does not describe carry no invented modes.
 
 `sources` and `notes` for every record live in `docs/run44/progress.json`; they
 are not shipped in the browser bundle.
@@ -131,12 +151,12 @@ player, local/online, input method, platform family, co-op/competitive, plus
 - Facet counts are computed from the current search + category result, not the
   whole catalog, so the numbers describe what the visitor is looking at.
 
-## 5. Performance
+## 5. Bundle size
 
 | Measure | Baseline (`origin/main`) | Run 4.4 |
 | --- | --- | --- |
-| JS bundle, minified | 2,511.93 kB | 2,587.92 kB |
-| JS bundle, gzip | 410.26 kB | 435.69 kB |
+| JS bundle, minified | 2,511.93 kB | 2,604.32 kB |
+| JS bundle, gzip | 410.26 kB | 437.28 kB |
 | Added network requests | — | 0 |
 
 The +25 kB gzip is the compact metadata itself (platform id lists plus researched
@@ -148,26 +168,31 @@ search index only rebuilds when the account's nicknames change. A test performs
 
 ## 6. Tutorial integration
 
-`src/lib/tutorialSteps.ts` declares two steps with stable ids and real anchors
-(`#library-search`, `[data-filters-toggle]`) and exposes
-`registerRun44TutorialSteps(register)` for Run 4.3C's centralized registry. No
-tutorial UI is rendered by this run.
+`src/lib/tutorialSteps.ts` declares two steps in Run 4.3C/4.3B's registry shape
+(`src/tutorials/registry.ts` on the library-customization branch): `id`,
+`feature`, `section`, `featureVersion`, `title`, `instruction`, `target`,
+`status`, `navigate`, `fallback`. The targets are real `data-tutorial` values —
+`library-search` and `library-filters` — added to the shell, not CSS selectors.
+`registerRun44TutorialSteps(register)` hands the steps to the central registry
+and is a no-op when it is absent, so no second tutorial engine exists and no
+tutorial UI is rendered by this run. `tests/run44-tutorial.test.mjs` asserts the
+shape and that every target still exists in `src/App.tsx`.
 
 ## 7. Verification actually run
 
 | Check | Result |
 | --- | --- |
 | `npm run typecheck` | exit 0 |
-| `npm run lint` | exit 0 (2 pre-existing `react-refresh` warnings in `src/theme/Ambient.tsx`) |
-| `npm run build` | exit 0, 2,116 modules transformed |
-| `bun test tests` | 217 pass, 1 skip, 2 fail, 1 error |
-| `bun test tests/run44-*.test.mjs` | 20 pass, 0 fail |
+| `npm run lint` | exit 0 (2 `react-refresh` warnings in `src/theme/Ambient.tsx`, pre-existing) |
+| `npm run build` | exit 0, 2,604.32 kB (437.28 kB gzip) |
+| `bun test tests` | 223 pass, 2 fail, 1 error (changelog history, pre-existing) |
+| `bun test tests/run44-*.test.mjs` | 26 pass, 0 fail |
 | `node scripts/qa/run44-filter-check.mjs` (headless Chromium, dev server) | pass, 0 console/page errors |
 
 The failures and the suite-level error are **pre-existing and unrelated**:
 "the committed changelog holds the real merged history" fails identically on a
 clean `origin/main` checkout (`/tmp/geegle-main-check`), which also reports
-`2 fail, 1 error`. The Run 4.4 files pass in isolation (20/20), and nothing in
+`2 fail, 1 error`. The Run 4.4 files pass in isolation (26/26), and nothing in
 Run 4.4 touches the changelog.
 
 Browser check of the filter panel: see section 8.
@@ -182,11 +207,11 @@ server (start the server, then run the script). Actual output:
 | Cards before any filter | 2,708 |
 | Platform → Flash chip label | "Flash 513" |
 | Cards after Flash | 513 (matches the verified inventory) |
-| Flash + Multiplayer | 4 |
-| Remove the Flash chip only | 22 (multiplayer across all platforms) |
+| Flash + Multiplayer | 10 |
+| Remove the Flash chip only | 46 (multiplayer across all platforms) |
 | Clear all | 2,708 and the chip row disappears |
-| Multiplayer only | 22 |
-| Multiplayer + "include unverified details" | 2,689 (widens, as documented) |
+| Multiplayer only | 46 |
+| Multiplayer + "include unverified details" | 2,659 (widens, as documented) |
 | Suggestions for "BTD5" | "BTD 5", "Bloons TD 5", "Bloons TD 3", "Bloons TD 4", "Bloons Tower Defense 1" |
 | Enter on "BTD5" | 5 results (BTD 3/4/5 plus the two full names), status "5 results for “BTD5”" |
 | Private nickname "the cone game" for the guest account | Slope is the first suggestion |
@@ -199,12 +224,78 @@ compared against the global threshold and **every** entry matched every query
 `searchIndex`/`tokenFuzzyScore`, and a regression test now asserts that "zzz"
 matches almost nothing and that "BTD5" keeps a short result set.
 
-## 9. Known limitations
+## 9. Missing game files
 
-- 2,649 of 2,708 catalog entries have no researched gameplay metadata beyond
+Five catalog rows point at a `/games/*.html` file that is not in the repository.
+None was deleted, and no launch path was invented. Investigation results:
+
+| Entry | Path | Finding |
+| --- | --- | --- |
+| `clgdwaveover100mb` | `clgdwaveover100mb.html` | No file and no same-named asset anywhere in `public/games`. |
+| `clkengriffeyjr` | `clkengriffeyjr.html` | Missing. The catalog also has a *different* row, `clkengriffeyjrpresentsmajorleaguebaseball`, whose file exists; the two are distinct games (N64 vs SNES), so the existing file was **not** substituted. |
+| `clprecisionclient` | `clprecisionclient.html` | No file and no related asset. |
+| `clu-can-t-believe` | `clu-can-t-believe.html` | No file and no related asset. |
+| `clundertale-gameboy-1` | `clundertale-gameboy-1.html` | Missing. Other Undertale variants exist as separate entries with their own files; none is the Game Boy fan port, so none was reused. |
+
+These rows stay visible and honest: Run 5 owns restoring or retiring catalog
+entries, and this run reports the gap instead of hiding it. Restoring a file
+requires the legitimate original asset; nothing was downloaded or reconstructed.
+
+## 10. Coordination with Run 4.3B (PR #27)
+
+PR #27 (`feature/geegle-run4-3b-library-customization`, draft, unmerged) was
+inspected at commit `04d6086`. The interface split holds:
+
+- **Run 4.4 owns** the global catalog metadata, verified alternative names, the
+  search ranking index, the advanced filter engine and its panel.
+- **Run 4.3B owns** personal nicknames, notes, collections, ratings, layouts and
+  library presentation.
+
+No duplicate engine is introduced on either side:
+
+- The search index takes nicknames as an argument —
+  `buildSearchIndex(entries, nicknames)` — so 4.3B's private nicknames are
+  searched by the same ranking function instead of a second search engine. The
+  index never reads account data itself, so a nickname cannot leak between
+  accounts (`tests/run44-search.test.mjs` covers this).
+- 4.4's tutorial steps were rewritten into 4.3B/4.3C's registry shape
+  (`src/tutorials/registry.ts` there): stable `feature` ids, `section`,
+  `featureVersion`, `instruction`, `status`, `fallback`, and a `target` that is
+  a real `data-tutorial` value. `src/App.tsx` now carries
+  `data-tutorial="library-search"` and `data-tutorial="library-filters"`, and
+  `tests/run44-tutorial.test.mjs` fails if a declared target disappears.
+  `registerRun44TutorialSteps(register)` hands the two steps to the central
+  registry; it is a no-op until that registry is present, so this branch still
+  runs alone.
+- Filters and search state live in `App.tsx` above the grid/list switch, so a
+  view change in 4.3B keeps both. No 4.3B file was modified or overwritten.
+
+## 11. Performance measurements
+
+Measured on this machine with `bun` over the real 2,708-entry catalog
+(`buildSearchIndex`, `searchIndex`, `applyAdvancedFilters`, `countFacets`):
+
+| Operation | Result |
+| --- | --- |
+| Build the search index (2,708 entries, aliases included) | ~13 ms, once per catalog/nickname change |
+| Search a query, average of 10 representative queries | ~12.8 ms |
+| Worst measured query (`grand theft auto`) | ~42.6 ms |
+| Apply an advanced filter across the whole catalog | ~5.3 ms |
+| Count all facet values | ~11 ms |
+| Browser bundle (gzip) | 437.28 kB total, +~27 kB over the 410.26 kB baseline |
+
+No network requests are added: metadata, aliases and research citations are
+bundled at build time, and only the compact fields ship (citations and notes
+stay in `docs/run44/progress.json`). Search and filter work happen in memory on
+the already-rendered catalog, so the honest limitation is that the worst
+three-token query is in the tens of milliseconds rather than single digits.
+
+## 12. Known limitations
+
+- 2,563 of 2,708 catalog entries have no researched gameplay metadata beyond
   platform and (where the wrapper declares it) a player range. They are marked
   unknown, and the interface treats them that way.
-- Only 49 games currently have a verified single/multiplayer flag, so the
+- Only 123 games currently have a verified single/multiplayer flag, so the
   play-mode facets are accurate but sparse; the counts make that visible.
 - Player ranges from `window.gameconfig` are declared by the shipped wrapper,
   not by the original game's manual. They are labelled as artifact-derived in

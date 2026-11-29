@@ -1,0 +1,285 @@
+{
+  "batch": "k",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clsupermarioworld",
+      "aliases": [
+        "SMW",
+        "Super Mario World: Super Mario Bros. 4"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.nintendo.co.jp/clvs/manuals/common/pdf/CLV-P-SAAAE.pdf",
+          "title": "Super Mario World instruction manual"
+        }
+      ],
+      "notes": "One-player and alternating two-player play are documented; the two-player mode is turn-taking, not simultaneous co-op, and no online mode is documented."
+    },
+    {
+      "id": "clsupermariobros3",
+      "aliases": [
+        "Super Mario Advance 4",
+        "SMB3",
+        "Super Mario Advance 4: Super Mario Bros. 3"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 4,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Super-Mario-Advance-4-Super-Mario-Bros-3-267398.html",
+          "title": "Super Mario Advance 4 - Nintendo UK"
+        }
+      ],
+      "notes": "This is the GBA release: turn-taking SMB3 play plus a four-player Mario Bros. mode over link play."
+    },
+    {
+      "id": "clsupermario64",
+      "aliases": [
+        "SM64"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "url": "https://www.videogamemanual.com/n64/Super%20Mario%2064%20(USA).pdf",
+          "title": "Super Mario 64 (USA) instruction manual"
+        }
+      ],
+      "notes": "The N64 manual specifies one player; no network or multiplayer mode exists in this release."
+    },
+    {
+      "id": "clsonicthehedgehog2",
+      "aliases": [
+        "Sonic 2"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": true,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://manuals.sega.com/genesismini/pdf/SONIC_THE_HEDGEHOG2.pdf",
+          "title": "Sonic the Hedgehog 2 instruction manual"
+        }
+      ],
+      "notes": "The manual documents a second player controlling Tails plus a two-player versus mode; online play is not documented."
+    },
+    {
+      "id": "clcontra",
+      "aliases": [
+        "Probotector"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": true,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "url": "https://www.digitpress.com/library/manuals/nes/Contra.pdf",
+          "title": "Contra NES instruction manual"
+        }
+      ],
+      "notes": "The NES manual verifies one- or two-player simultaneous team play; online support is not documented."
+    },
+    {
+      "id": "clmegaman2",
+      "aliases": [
+        "Mega Man II",
+        "Rockman 2: Dr. Wily no Nazo",
+        "Rockman 2"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.nintendo.com/en-gb/Games/NES/Mega-Man-2-720216.html",
+          "title": "Mega Man 2 - Nintendo UK"
+        }
+      ],
+      "notes": "The NES release is single-player only."
+    },
+    {
+      "id": "cldonkeykongcountry",
+      "aliases": [
+        "DKC",
+        "Super Donkey Kong"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": true,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "url": "http://www.world-of-nintendo.com/manuals/super_nes/donkey_kong_country.shtml",
+          "title": "Donkey Kong Country SNES instruction manual"
+        }
+      ],
+      "notes": "The SNES manual documents Team and Contest two-player modes; online support is not documented."
+    },
+    {
+      "id": "clkirbyandtheamzingmirror",
+      "aliases": [
+        "Hoshi no Kirby: Kagami no Daimeikyu"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": true,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 4,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Kirby-The-Amazing-Mirror-266914.html",
+          "title": "Kirby & The Amazing Mirror - Nintendo UK"
+        }
+      ],
+      "notes": "The GBA release supports up to four players over link play for cooperative exploration; competitive play and online support are not established."
+    },
+    {
+      "id": "clmetroidfusion",
+      "aliases": [
+        "Metroid 4"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/game_boy_advance_8/Manual_GameBoyAdvance_MetroidFusion_EN_DE_FR_ES_IT.pdf",
+          "title": "Metroid Fusion GBA instruction manual"
+        }
+      ],
+      "notes": "Single-player; the GBA link cable connects to Metroid Prime for bonus content, not multiplayer."
+    },
+    {
+      "id": "clmortalkombat3",
+      "aliases": [
+        "MK3",
+        "Mortal Kombat III"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "url": "https://segaretro.org/images/4/4f/Mortal_Kombat_3_MD_US_Manual.pdf",
+          "title": "Mortal Kombat 3 Genesis instruction manual"
+        }
+      ],
+      "notes": "The Genesis manual documents two-player versus play; online support is not documented."
+    },
+    {
+      "id": "clcrashbandicoot--1",
+      "aliases": [],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://psxdatacenter.com/games/U/C/SCUS-94900.html",
+          "title": "Crash Bandicoot (NTSC-U) - PSX DataCenter"
+        }
+      ],
+      "notes": "The original PlayStation release is single-player; the remakes are separate entries."
+    },
+    {
+      "id": "cltekken3ps1",
+      "aliases": [],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "local-artifact",
+          "url": "https://ia801903.us.archive.org/8/items/Tekken_3_1998_Namco_US_SLUS-00402/Tekken_3_1998_Namco_US_SLUS-00402_text.pdf",
+          "title": "Tekken 3 PlayStation manual"
+        }
+      ],
+      "notes": "The PS1 release supports local two-player versus; no online play exists in this version."
+    }
+  ]
+}

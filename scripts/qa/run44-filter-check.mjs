@@ -7,9 +7,9 @@ page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
 page.on('console', (message) => {
   if (message.type() === 'error') errors.push(`console: ${message.text()}`);
 });
-await page.goto('http://127.0.0.1:5199/', { waitUntil: 'domcontentloaded' });
-await page.evaluate(() => { history.replaceState({ geegleView: 'library' }, '', '/'); });
-await page.reload({ waitUntil: 'networkidle' });
+// `#games` is the canonical library entry point, so the check never depends on
+// a previous visit's history state.
+await page.goto('http://127.0.0.1:5199/#games', { waitUntil: 'networkidle' });
 await page.waitForSelector('[data-filters-toggle]', { timeout: 15000 });
 // The guest library notice is modal on first visit; dismiss it once.
 const gotIt = page.locator('button', { hasText: 'Got it' });

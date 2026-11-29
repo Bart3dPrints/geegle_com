@@ -1039,6 +1039,32 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clburritobison": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clburritobisonrevenge": {
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "mouse",
+      "keyboard"
+    ]
+  },
   "clcactusmccoy-1": {
     "aliases": [
       "Cactus McCoy and the Curse of Thorns"
@@ -1070,6 +1096,19 @@ export const RESEARCH: Record<string, GameMetadata> = {
     ]
   },
   "clchess": {},
+  "clcontra": {
+    "aliases": [
+      "Probotector"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": true,
+    "competitive": false
+  },
   "clcookieclicker": {
     "aliases": [
       "Cookie Clicker Classic"
@@ -1083,6 +1122,29 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "mouse"
     ]
+  },
+  "clcrashbandicoot--1": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false
+  },
+  "clcrashbandicoot2": {
+    "aliases": [
+      "Crash Bandicoot XS"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false
   },
   "clcrossyroad": {
     "singleplayer": null,
@@ -1120,6 +1182,36 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "touch"
     ]
+  },
+  "cldonkeykongcountry": {
+    "aliases": [
+      "DKC",
+      "Super Donkey Kong"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": true,
+    "competitive": true
+  },
+  "cldonkeykongcountry2": {
+    "aliases": [
+      "Donkey Kong Country 2: Diddy's Kong Quest",
+      "DKC2",
+      "Diddy's Kong Quest",
+      "Super Donkey Kong 2: Dixie & Diddy"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": true,
+    "competitive": true
   },
   "cldoodlejump": {
     "aliases": [
@@ -1179,12 +1271,82 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clducklife4": {
+    "aliases": [
+      "DuckLife 4"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
   "clducklifespace": {
     "aliases": [
       "Duck Life: Space",
       "Duck Life 6: Space"
     ],
     "singleplayer": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clfancypantsadventure": {
+    "aliases": [
+      "The Fancy Pants Adventure: World 1",
+      "FPA: World 1"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clfancypantsadventure2": {
+    "aliases": [
+      "The Fancy Pants Adventure: World 2",
+      "FPA: World 2"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clfancypantsadventure3": {
+    "aliases": [
+      "The Fancy Pants Adventures: World 3",
+      "Fancy Pants Adventure: World 3",
+      "FPA: World 3",
+      "Fancy Pants 3"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
     "inputs": [
       "keyboard",
       "mouse"
@@ -1202,6 +1364,24 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "multiplayer": true,
     "localMultiplayer": true,
     "onlineMultiplayer": null,
+    "coop": true,
+    "competitive": false,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clfireboyandwatergirl3": {
+    "aliases": [
+      "Fireboy & Watergirl 3: In the Ice Temple",
+      "Fireboy and Watergirl 3: Ice Temple",
+      "Fireboy & Watergirl 3: The Ice Temple"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
     "coop": true,
     "competitive": false,
     "inputs": [
@@ -1283,6 +1463,21 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": false
   },
+  "clgta": {
+    "aliases": [
+      "Grand Theft Auto",
+      "GTA 1"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false
+  },
+  "clgta2": {},
   "clhappywheels": {
     "aliases": [
       "Happy Wheels Full Version"
@@ -1312,6 +1507,105 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": null,
     "inputs": [
       "touch"
+    ]
+  },
+  "clkirby64": {
+    "aliases": [
+      "Kirby 64: The Crystal Shards"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": true
+  },
+  "clkirbyandtheamzingmirror": {
+    "aliases": [
+      "Hoshi no Kirby: Kagami no Daimeikyu"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": true,
+    "competitive": null
+  },
+  "clknightmaretower": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cllearntofly": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cllearntofly2": {
+    "aliases": [
+      "Learn 2 Fly: The Emperor Strikes Back"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cllearntofly3": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": null,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cllinerider": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "mouse",
+      "keyboard"
     ]
   },
   "cllittlealchemy2": {
@@ -1355,6 +1649,59 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clmegaman2": {
+    "aliases": [
+      "Mega Man II",
+      "Rockman 2: Dr. Wily no Nazo",
+      "Rockman 2"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false
+  },
+  "clmegaman2gba": {},
+  "clmetroid": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false
+  },
+  "clmetroidfusion": {
+    "aliases": [
+      "Metroid 4"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false
+  },
+  "clmetroidprimehunters": {
+    "aliases": [
+      "MPH",
+      "Metroid Prime: Hunters"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": true
+  },
   "clminecraft1-8-8": {},
   "clmortalkombat": {
     "aliases": [
@@ -1374,6 +1721,20 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "aliases": [
       "MK2",
       "MKII"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": false,
+    "competitive": true
+  },
+  "clmortalkombat3": {
+    "aliases": [
+      "MK3",
+      "Mortal Kombat III"
     ],
     "playersMin": 1,
     "playersMax": 2,
@@ -1471,6 +1832,31 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": false
   },
+  "clpapapizzagood": {
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clpapasfreezeria": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "mouse"
+    ]
+  },
   "clpaperio": {},
   "clpaperio3d": {
     "playersMin": 1,
@@ -1538,6 +1924,64 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clredball": {
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clredball2": {
+    "aliases": [
+      "Red Ball 2: The King"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clredball3": {
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clredball4": {
+    "aliases": [
+      "Red Ball 4 Vol. 1",
+      "Red Ball 4: Volume 1"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch",
+      "controller"
+    ]
+  },
   "clretrobowl": {
     "playersMin": 1,
     "playersMax": 2,
@@ -1556,6 +2000,44 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "singleplayer": true,
     "inputs": [
       "touch"
+    ]
+  },
+  "clriddleschool": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clriddleschool2": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clriddleschool3": {
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "mouse"
     ]
   },
   "clslitherio": {
@@ -1619,6 +2101,34 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clsonicthehedgehog2": {
+    "aliases": [
+      "Sonic 2"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": true,
+    "competitive": true
+  },
+  "clssf2arcade": {
+    "aliases": [
+      "Super Street Fighter II: The New Challengers",
+      "SSF2",
+      "SSFII"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": true
+  },
   "clstickwar": {
     "playersMin": 1,
     "playersMax": 1,
@@ -1648,11 +2158,54 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clstormthehouse": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clstormthehouse2": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clstormthehouse3": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": false,
+    "competitive": null,
+    "inputs": [
+      "mouse",
+      "keyboard"
+    ]
+  },
   "clstreetfighter2": {
     "aliases": [
       "Street Fighter II",
       "Street Fighter II: The World Warrior",
-      "SF2"
+      "SF2",
+      "SFII"
     ],
     "playersMin": 1,
     "playersMax": 2,
@@ -1682,6 +2235,62 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "aliases": [
       "Subway Surfers World Tour: Havana"
     ]
+  },
+  "clsupermario64": {
+    "aliases": [
+      "SM64"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false
+  },
+  "clsupermario64ds": {
+    "aliases": [
+      "SM64DS",
+      "Super Mario 64 DS"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": true
+  },
+  "clsupermariobros3": {
+    "aliases": [
+      "Super Mario Advance 4",
+      "SMB3",
+      "Super Mario Advance 4: Super Mario Bros. 3"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": false,
+    "competitive": true
+  },
+  "clsupermarioworld": {
+    "aliases": [
+      "SMW",
+      "Super Mario World: Super Mario Bros. 4"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": false,
+    "competitive": false
   },
   "clsupersmashbros": {
     "aliases": [
@@ -1739,6 +2348,46 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": true,
     "competitive": true
   },
+  "cltanktrouble": {
+    "aliases": [
+      "TankTrouble"
+    ],
+    "playersMin": 1,
+    "playersMax": 3,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cltekken2ps1": {
+    "aliases": [
+      "Tekken 2"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": true
+  },
+  "cltekken3ps1": {
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": true
+  },
   "cltemplerun2": {
     "singleplayer": true,
     "multiplayer": null,
@@ -1748,6 +2397,44 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": null,
     "inputs": [
       "touch"
+    ]
+  },
+  "clterritorywar": {
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clterritorywar2": {
+    "aliases": [
+      "Territory WAR 2"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": true
+  },
+  "clterritorywar3": {
+    "multiplayer": true,
+    "localMultiplayer": null,
+    "onlineMultiplayer": true,
+    "coop": null,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
     ]
   },
   "cltetris": {
@@ -1776,6 +2463,20 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": true
   },
+  "clthelaststand": {
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
   "cltunnelrush": {
     "playersMin": 1,
     "playersMax": 2,
@@ -1789,6 +2490,20 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clultimatemortalkombat3": {
+    "aliases": [
+      "UMK3",
+      "Ultimate Mortal Kombat"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": true
+  },
   "clwordle": {
     "singleplayer": true,
     "multiplayer": null,
@@ -1799,6 +2514,81 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard",
       "touch"
+    ]
+  },
+  "clworldshardestgame": {
+    "aliases": [
+      "The World's Hardest Game",
+      "TWHG"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clworldshardestgame2": {
+    "aliases": [
+      "The World's Hardest Game #2"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clworldshardestgame3": {
+    "aliases": [
+      "The World's Hardest Game 3",
+      "TWHG3"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clzombotron": {
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clzombotron2": {
+    "aliases": [
+      "Zombotron 2: Time Machine",
+      "Zombotron II: Time Machine"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clzombotronreboot": {
+    "aliases": [
+      "Zombotron Re-Boot"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": null,
+    "localMultiplayer": null,
+    "onlineMultiplayer": null,
+    "coop": null,
+    "competitive": null,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch",
+      "controller"
     ]
   },
   "clzuma": {

@@ -61,6 +61,36 @@
       "batch": "j",
       "researchedOn": "2026-11-29",
       "games": 10
+    },
+    {
+      "file": "batch-k.json",
+      "batch": "k",
+      "researchedOn": "2026-11-29",
+      "games": 12
+    },
+    {
+      "file": "batch-l.json",
+      "batch": "l",
+      "researchedOn": "2026-11-29",
+      "games": 12
+    },
+    {
+      "file": "batch-m.json",
+      "batch": "m",
+      "researchedOn": "2026-11-29",
+      "games": 12
+    },
+    {
+      "file": "batch-n.json",
+      "batch": "n",
+      "researchedOn": "2026-11-29",
+      "games": 11
+    },
+    {
+      "file": "batch-o.json",
+      "batch": "o",
+      "researchedOn": "2026-11-29",
+      "games": 12
     }
   ],
   "researched": {
@@ -584,6 +614,54 @@
       ],
       "status": "partial"
     },
+    "clburritobison": {
+      "batch": "m",
+      "competitive": false,
+      "coop": false,
+      "id": "clburritobison",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "XGen documents a single-player launch game played with the left mouse button.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Burrito Bison - XGen Studios",
+          "url": "http://www.xgenstudios.com/play/burrito-bison"
+        }
+      ],
+      "status": "verified"
+    },
+    "clburritobisonrevenge": {
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "clburritobisonrevenge",
+      "inputs": [
+        "mouse",
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Launch and slam are a single mouse click (space on the HTML5 port); no player count or multiplayer mode is documented.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Burrito Bison Revenge - Kongregate",
+          "url": "https://www.kongregate.com/en/games/juicybeast/burrito-bison-revenge"
+        }
+      ],
+      "status": "verified"
+    },
     "clcactusmccoy-1": {
       "aliases": [
         "Cactus McCoy and the Curse of Thorns"
@@ -649,6 +727,30 @@
       ],
       "status": "unknown"
     },
+    "clcontra": {
+      "aliases": [
+        "Probotector"
+      ],
+      "batch": "k",
+      "competitive": false,
+      "coop": true,
+      "id": "clcontra",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The NES manual verifies one- or two-player simultaneous team play; online support is not documented.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "title": "Contra NES instruction manual",
+          "url": "https://www.digitpress.com/library/manuals/nes/Contra.pdf"
+        }
+      ],
+      "status": "partial"
+    },
     "clcookieclicker": {
       "aliases": [
         "Cookie Clicker Classic"
@@ -678,6 +780,52 @@
         }
       ],
       "status": "partial"
+    },
+    "clcrashbandicoot--1": {
+      "aliases": [],
+      "batch": "k",
+      "competitive": false,
+      "coop": false,
+      "id": "clcrashbandicoot--1",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The original PlayStation release is single-player; the remakes are separate entries.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Crash Bandicoot (NTSC-U) - PSX DataCenter",
+          "url": "https://psxdatacenter.com/games/U/C/SCUS-94900.html"
+        }
+      ],
+      "status": "verified"
+    },
+    "clcrashbandicoot2": {
+      "aliases": [
+        "Crash Bandicoot XS"
+      ],
+      "batch": "n",
+      "competitive": false,
+      "coop": false,
+      "id": "clcrashbandicoot2",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "This catalog entry is the 2002 GBA game (Crash Bandicoot XS in Europe), not the PlayStation Crash Bandicoot 2; its link cable option only copies saves.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Crash Bandicoot: The Huge Adventure - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Crash_Bandicoot%3A_The_Huge_Adventure"
+        }
+      ],
+      "status": "verified"
     },
     "clcrossyroad": {
       "batch": "a",
@@ -758,6 +906,63 @@
         }
       ],
       "status": "partial"
+    },
+    "cldonkeykongcountry": {
+      "aliases": [
+        "DKC",
+        "Super Donkey Kong"
+      ],
+      "batch": "k",
+      "competitive": true,
+      "coop": true,
+      "id": "cldonkeykongcountry",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The SNES manual documents Team and Contest two-player modes; online support is not documented.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "title": "Donkey Kong Country SNES instruction manual",
+          "url": "http://www.world-of-nintendo.com/manuals/super_nes/donkey_kong_country.shtml"
+        }
+      ],
+      "status": "partial"
+    },
+    "cldonkeykongcountry2": {
+      "aliases": [
+        "Donkey Kong Country 2: Diddy's Kong Quest",
+        "DKC2",
+        "Diddy's Kong Quest",
+        "Super Donkey Kong 2: Dixie & Diddy"
+      ],
+      "batch": "m",
+      "competitive": true,
+      "coop": true,
+      "id": "cldonkeykongcountry2",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The manual documents solo play plus Team and competitive Contest two-player modes; no online mode is documented.",
+      "onlineMultiplayer": false,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Donkey Kong Country 2 - Nintendo",
+          "url": "https://www.nintendo.com/en-gb/Games/Super-Nintendo/Donkey-Kong-Country-2-Diddy-s-Kong-Quest-276907.html"
+        },
+        {
+          "kind": "official",
+          "title": "Donkey Kong Country 2 SNES instruction booklet",
+          "url": "http://www.gamesdatabase.org/Media/SYSTEM/Nintendo_SNES//Manual/formated/Donkey_Kong_Country_2_-_Diddy-s_Kong_Quest_-_1995_-_Nintendo.pdf"
+        }
+      ],
+      "status": "verified"
     },
     "cldoodlejump": {
       "aliases": [
@@ -892,6 +1097,34 @@
       ],
       "status": "partial"
     },
+    "clducklife4": {
+      "aliases": [
+        "DuckLife 4"
+      ],
+      "batch": "m",
+      "competitive": false,
+      "coop": false,
+      "id": "clducklife4",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The Steam release is single-player; the browser build's input listing is not from the developer.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Duck Life 4 on Steam",
+          "url": "https://store.steampowered.com/app/1461200/Duck_Life_4"
+        }
+      ],
+      "status": "partial"
+    },
     "clducklifespace": {
       "aliases": [
         "Duck Life: Space",
@@ -918,6 +1151,102 @@
         }
       ],
       "status": "partial"
+    },
+    "clfancypantsadventure": {
+      "aliases": [
+        "The Fancy Pants Adventure: World 1",
+        "FPA: World 1"
+      ],
+      "batch": "l",
+      "competitive": null,
+      "coop": null,
+      "id": "clfancypantsadventure",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The 2006 Flash release is single-player with keyboard controls; the 2011 console game of the same name is a separate release.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Fancy Pants Adventures - Armor Games",
+          "url": "https://armorgames.com/play/301/fancy-pants-adventures"
+        },
+        {
+          "kind": "reference",
+          "title": "The Fancy Pants Adventure: World 1 - MobyGames",
+          "url": "https://www.mobygames.com/game/35321/the-fancy-pants-adventure-world-1"
+        }
+      ],
+      "status": "verified"
+    },
+    "clfancypantsadventure2": {
+      "aliases": [
+        "The Fancy Pants Adventure: World 2",
+        "FPA: World 2"
+      ],
+      "batch": "m",
+      "competitive": false,
+      "coop": false,
+      "id": "clfancypantsadventure2",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player platformer with keyboard controls.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "The Fancy Pants Adventure World 2 - Armor Games",
+          "url": "https://armorgames.com/play/553/the-fancy-pants-adventure-world-2"
+        }
+      ],
+      "status": "verified"
+    },
+    "clfancypantsadventure3": {
+      "aliases": [
+        "The Fancy Pants Adventures: World 3",
+        "Fancy Pants Adventure: World 3",
+        "FPA: World 3",
+        "Fancy Pants 3"
+      ],
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "clfancypantsadventure3",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "The browser World 3 is solo keyboard play; the 1-4 player multiplayer belongs to the separate 2011 console release.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Play World 3 - Borne Games",
+          "url": "https://www.bornegames.com/games/fpa-world-3/play"
+        },
+        {
+          "kind": "reference",
+          "title": "Fancy Pants (video game series) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fancy_Pants_(video_game_series)"
+        }
+      ],
+      "status": "verified"
     },
     "clfireboyandwatergirl": {
       "aliases": [
@@ -949,6 +1278,35 @@
           "kind": "official",
           "title": "Forest Temple - Fireboy and Watergirl 1",
           "url": "https://www.fireboynwatergirl.com/?id=1&p=game"
+        }
+      ],
+      "status": "verified"
+    },
+    "clfireboyandwatergirl3": {
+      "aliases": [
+        "Fireboy & Watergirl 3: In the Ice Temple",
+        "Fireboy and Watergirl 3: Ice Temple",
+        "Fireboy & Watergirl 3: The Ice Temple"
+      ],
+      "batch": "m",
+      "competitive": false,
+      "coop": true,
+      "id": "clfireboyandwatergirl3",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Solo or two-player cooperative play on one keyboard; no online mode is documented.",
+      "onlineMultiplayer": false,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Ice Temple - Fireboy and Watergirl 3",
+          "url": "https://www.fireboynwatergirl.com/?id=3&p=game"
         }
       ],
       "status": "verified"
@@ -1140,6 +1498,49 @@
       ],
       "status": "verified"
     },
+    "clgta": {
+      "aliases": [
+        "Grand Theft Auto",
+        "GTA 1"
+      ],
+      "batch": "n",
+      "competitive": false,
+      "coop": false,
+      "id": "clgta",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The Deathmatch and Cannonball Run multiplayer modes are documented for the PC/DOS releases only; the PlayStation port is treated as single-player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Grand Theft Auto (video game) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)"
+        }
+      ],
+      "status": "partial"
+    },
+    "clgta2": {
+      "batch": "n",
+      "id": "clgta2",
+      "notes": "No Game Boy Advance release of Grand Theft Auto 2 is documented: GTA 2 shipped on PlayStation, Windows, Dreamcast and Game Boy Color, and the GBA title is the separate 2004 game Grand Theft Auto Advance. The catalog's platform label is therefore unverified and no GBA facts are claimed.",
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Grand Theft Auto 2 - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_2"
+        },
+        {
+          "kind": "reference",
+          "title": "Grand Theft Auto Advance - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(Game_Boy_Advance)"
+        }
+      ],
+      "status": "unknown"
+    },
     "clhappywheels": {
       "aliases": [
         "Happy Wheels Full Version"
@@ -1219,6 +1620,187 @@
           "kind": "reference",
           "title": "Jetpack Joyride - Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Jetpack_Joyride"
+        }
+      ],
+      "status": "partial"
+    },
+    "clkirby64": {
+      "aliases": [
+        "Kirby 64: The Crystal Shards"
+      ],
+      "batch": "n",
+      "competitive": true,
+      "coop": false,
+      "id": "clkirby64",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Four-player support applies to the competitive mini-games only; the adventure itself is single-player.",
+      "onlineMultiplayer": false,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Kirby 64 instruction manual",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_8/Manual_Nintendo64_Kirby64TheCrystalShards_EN.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    "clkirbyandtheamzingmirror": {
+      "aliases": [
+        "Hoshi no Kirby: Kagami no Daimeikyu"
+      ],
+      "batch": "k",
+      "competitive": null,
+      "coop": true,
+      "id": "clkirbyandtheamzingmirror",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The GBA release supports up to four players over link play for cooperative exploration; competitive play and online support are not established.",
+      "onlineMultiplayer": null,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Kirby & The Amazing Mirror - Nintendo UK",
+          "url": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Kirby-The-Amazing-Mirror-266914.html"
+        }
+      ],
+      "status": "partial"
+    },
+    "clknightmaretower": {
+      "batch": "l",
+      "competitive": null,
+      "coop": null,
+      "id": "clknightmaretower",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player launch game playable with keyboard or mouse.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Knightmare Tower - Juicy Beast press sheet",
+          "url": "https://juicybeast.com/press/sheet.php?p=knightmare_tower"
+        },
+        {
+          "kind": "official",
+          "title": "Knightmare Tower - Armor Games",
+          "url": "https://armorgames.com/play/13831/knightmare-tower"
+        }
+      ],
+      "status": "verified"
+    },
+    "cllearntofly": {
+      "batch": "l",
+      "competitive": null,
+      "coop": null,
+      "id": "cllearntofly",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Arrow keys and space steer, menus use the mouse; no player-count range is published.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Learn to Fly - Armor Games",
+          "url": "https://armorgames.com/play/3789/learn-to-fly"
+        }
+      ],
+      "status": "partial"
+    },
+    "cllearntofly2": {
+      "aliases": [
+        "Learn 2 Fly: The Emperor Strikes Back"
+      ],
+      "batch": "m",
+      "competitive": false,
+      "coop": false,
+      "id": "cllearntofly2",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player with keyboard steering and mouse menus; the subtitle comes from an archival listing.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Learn to Fly 2 - Armor Games",
+          "url": "https://armorgames.com/play/11967/learn-to-fly-2"
+        }
+      ],
+      "status": "partial"
+    },
+    "cllearntofly3": {
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "cllearntofly3",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": false,
+      "notes": "The Steam release is single-player only; mouse drives menus and the keys steer the flight stages.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Learn to Fly 3 on Steam",
+          "url": "https://store.steampowered.com/app/589870/Learn_to_Fly_3"
+        }
+      ],
+      "status": "verified"
+    },
+    "cllinerider": {
+      "batch": "l",
+      "competitive": null,
+      "coop": null,
+      "id": "cllinerider",
+      "inputs": [
+        "mouse",
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Track drawing is mouse-driven with keyboard tool shortcuts; the dual-sled mode arrived in later Betas and ports, not this Flash original.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Line Rider - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Line_Rider"
         }
       ],
       "status": "partial"
@@ -1314,6 +1896,121 @@
       ],
       "status": "verified"
     },
+    "clmegaman2": {
+      "aliases": [
+        "Mega Man II",
+        "Rockman 2: Dr. Wily no Nazo",
+        "Rockman 2"
+      ],
+      "batch": "k",
+      "competitive": false,
+      "coop": false,
+      "id": "clmegaman2",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The NES release is single-player only.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Mega Man 2 - Nintendo UK",
+          "url": "https://www.nintendo.com/en-gb/Games/NES/Mega-Man-2-720216.html"
+        }
+      ],
+      "status": "verified"
+    },
+    "clmegaman2gba": {
+      "batch": "n",
+      "id": "clmegaman2gba",
+      "notes": "No Game Boy Advance release of Mega Man 2 is documented; the only planned GBA cartridge carrying it was cancelled, so the platform label is unverified and no GBA facts are claimed.",
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Mega Man 2 - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mega_Man_2"
+        },
+        {
+          "kind": "reference",
+          "title": "Mega Man Anniversary Collection GBA - Unseen64",
+          "url": "https://www.unseen64.net/2008/04/07/megaman-anniversary-collection-gba-unreleased"
+        }
+      ],
+      "status": "unknown"
+    },
+    "clmetroid": {
+      "aliases": [],
+      "batch": "n",
+      "competitive": false,
+      "coop": false,
+      "id": "clmetroid",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Only a single-player mode is documented; no two-player version exists.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Metroid - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Metroid_(video_game)"
+        }
+      ],
+      "status": "verified"
+    },
+    "clmetroidfusion": {
+      "aliases": [
+        "Metroid 4"
+      ],
+      "batch": "k",
+      "competitive": false,
+      "coop": false,
+      "id": "clmetroidfusion",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Single-player; the GBA link cable connects to Metroid Prime for bonus content, not multiplayer.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "title": "Metroid Fusion GBA instruction manual",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/game_boy_advance_8/Manual_GameBoyAdvance_MetroidFusion_EN_DE_FR_ES_IT.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    "clmetroidprimehunters": {
+      "aliases": [
+        "MPH",
+        "Metroid Prime: Hunters"
+      ],
+      "batch": "n",
+      "competitive": true,
+      "coop": null,
+      "id": "clmetroidprimehunters",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Online play ran on Nintendo Wi-Fi Connection, discontinued in 2014, so it is left unknown rather than claimed; local wireless supports up to four.",
+      "onlineMultiplayer": null,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Metroid Prime Hunters instruction manual",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_MetroidPrimeHunters_EN.pdf"
+        }
+      ],
+      "status": "partial"
+    },
     "clminecraft1-8-8": {
       "batch": "j",
       "id": "clminecraft1-8-8",
@@ -1386,6 +2083,31 @@
         }
       ],
       "status": "verified"
+    },
+    "clmortalkombat3": {
+      "aliases": [
+        "MK3",
+        "Mortal Kombat III"
+      ],
+      "batch": "k",
+      "competitive": true,
+      "coop": false,
+      "id": "clmortalkombat3",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The Genesis manual documents two-player versus play; online support is not documented.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "title": "Mortal Kombat 3 Genesis instruction manual",
+          "url": "https://segaretro.org/images/4/4f/Mortal_Kombat_3_MD_US_Manual.pdf"
+        }
+      ],
+      "status": "partial"
     },
     "clmotox3m2": {
       "batch": "g",
@@ -1544,6 +2266,58 @@
         }
       ],
       "status": "verified"
+    },
+    "clpapapizzagood": {
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "clpapapizzagood",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Flipline documents a solo pizzeria simulation with mouse-only controls; the HD, To Go! and Deluxe versions are separate releases, not aliases.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Papa's Pizzeria - Flipline Studios",
+          "url": "https://www.flipline.com/games/papaspizzeria/info.html"
+        },
+        {
+          "kind": "official",
+          "title": "Papa's Pizzeria FAQ - Flipline Studios",
+          "url": "https://i.flipline.com/games/papaspizzeria/faq.html"
+        }
+      ],
+      "status": "verified"
+    },
+    "clpapasfreezeria": {
+      "batch": "l",
+      "competitive": null,
+      "coop": null,
+      "id": "clpapasfreezeria",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Flipline documents mouse controls and a single-player service game.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Papa's Freezeria - Flipline Studios",
+          "url": "https://www.flipline.com/games/papasfreezeria/info.html"
+        }
+      ],
+      "status": "partial"
     },
     "clpaperio": {
       "batch": "i",
@@ -1707,6 +2481,113 @@
       ],
       "status": "partial"
     },
+    "clredball": {
+      "batch": "m",
+      "competitive": null,
+      "coop": null,
+      "id": "clredball",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Arrow-key movement is documented by the hosting page; multiplayer support and a player range are not verified.",
+      "onlineMultiplayer": null,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Red Ball - play the original",
+          "url": "https://redball.one/"
+        }
+      ],
+      "status": "partial"
+    },
+    "clredball2": {
+      "aliases": [
+        "Red Ball 2: The King"
+      ],
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "clredball2",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Keyboard-only platformer; the 'The King' subtitle appears in archive listings rather than the Newgrounds page.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Red Ball 2 - Newgrounds",
+          "url": "https://www.newgrounds.com/portal/view/513845"
+        },
+        {
+          "kind": "publisher",
+          "title": "Red Ball 2 - Kongregate",
+          "url": "https://www.kongregate.com/en/games/kingdotcom/red-ball-2"
+        }
+      ],
+      "status": "verified"
+    },
+    "clredball3": {
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "clredball3",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Arrow-key controls and solo play rest on archived portal copies; no developer spec sheet survives.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Red Ball 3 - Internet Archive",
+          "url": "https://archive.org/details/red-ball-3"
+        }
+      ],
+      "status": "partial"
+    },
+    "clredball4": {
+      "aliases": [
+        "Red Ball 4 Vol. 1",
+        "Red Ball 4: Volume 1"
+      ],
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "clredball4",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "controller"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": false,
+      "notes": "FDG documents one player; the browser release shipped as three chapters that were later compiled for mobile.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Red Ball 4 - FDG Entertainment",
+          "url": "https://www.fdg-entertainment.com/games/red-ball-4"
+        }
+      ],
+      "status": "verified"
+    },
     "clretrobowl": {
       "batch": "a",
       "competitive": true,
@@ -1769,6 +2650,77 @@
         }
       ],
       "status": "partial"
+    },
+    "clriddleschool": {
+      "batch": "l",
+      "competitive": null,
+      "coop": null,
+      "id": "clriddleschool",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "A mouse-only point-and-click adventure for one player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Riddle School - Newgrounds",
+          "url": "https://www.newgrounds.com/portal/view/314680"
+        }
+      ],
+      "status": "verified"
+    },
+    "clriddleschool2": {
+      "batch": "m",
+      "competitive": false,
+      "coop": false,
+      "id": "clriddleschool2",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "A one-player mouse-driven point-and-click game.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Riddle School 2 - GameFAQs",
+          "url": "https://gamefaqs.gamespot.com/flash/202825-riddle-school-2"
+        }
+      ],
+      "status": "verified"
+    },
+    "clriddleschool3": {
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "clriddleschool3",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "A solo point-and-click adventure with mouse interaction only.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Riddle School 3 - Newgrounds",
+          "url": "https://www.newgrounds.com/portal/view/430459"
+        }
+      ],
+      "status": "verified"
     },
     "clslitherio": {
       "aliases": [
@@ -1902,6 +2854,56 @@
       ],
       "status": "verified"
     },
+    "clsonicthehedgehog2": {
+      "aliases": [
+        "Sonic 2"
+      ],
+      "batch": "k",
+      "competitive": true,
+      "coop": true,
+      "id": "clsonicthehedgehog2",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The manual documents a second player controlling Tails plus a two-player versus mode; online play is not documented.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Sonic the Hedgehog 2 instruction manual",
+          "url": "https://manuals.sega.com/genesismini/pdf/SONIC_THE_HEDGEHOG2.pdf"
+        }
+      ],
+      "status": "partial"
+    },
+    "clssf2arcade": {
+      "aliases": [
+        "Super Street Fighter II: The New Challengers",
+        "SSF2",
+        "SSFII"
+      ],
+      "batch": "n",
+      "competitive": true,
+      "coop": false,
+      "id": "clssf2arcade",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Read as the 1993 arcade Super Street Fighter II: The New Challengers with two simultaneous players per cabinet; the linked-cabinet Tournament Battle variant is a separate release.",
+      "onlineMultiplayer": false,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Super Street Fighter II - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Super_Street_Fighter_II"
+        }
+      ],
+      "status": "partial"
+    },
     "clstickwar": {
       "batch": "h",
       "competitive": false,
@@ -1963,11 +2965,87 @@
       ],
       "status": "partial"
     },
+    "clstormthehouse": {
+      "batch": "l",
+      "competitive": null,
+      "coop": null,
+      "id": "clstormthehouse",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Mouse aims and fires, space reloads; the single-player classification comes from the game's own listing.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Storm the House - Armor Games",
+          "url": "https://armorgames.com/play/347/storm-the-house"
+        }
+      ],
+      "status": "partial"
+    },
+    "clstormthehouse2": {
+      "batch": "m",
+      "competitive": false,
+      "coop": false,
+      "id": "clstormthehouse2",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Mouse aims and fires with keyboard reload and pause; single-player is documented by its listing.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Storm the House 2 - Armor Games",
+          "url": "https://armorgames.com/play/348/storm-the-house-2"
+        }
+      ],
+      "status": "verified"
+    },
+    "clstormthehouse3": {
+      "batch": "o",
+      "competitive": null,
+      "coop": false,
+      "id": "clstormthehouse3",
+      "inputs": [
+        "mouse",
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": false,
+      "notes": "The Armor Games host page now only shows a Flash-unavailable notice, so the facts come from the Kongregate release page.",
+      "onlineMultiplayer": null,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Storm the House 3 - Kongregate",
+          "url": "https://www.kongregate.com/en/games/ivory/storm-the-house-3"
+        }
+      ],
+      "status": "verified"
+    },
     "clstreetfighter2": {
       "aliases": [
         "Street Fighter II",
         "Street Fighter II: The World Warrior",
-        "SF2"
+        "SF2",
+        "SFII"
       ],
       "batch": "d",
       "competitive": true,
@@ -1975,7 +3053,7 @@
       "id": "clstreetfighter2",
       "localMultiplayer": true,
       "multiplayer": true,
-      "notes": "Nintendo lists one to two players with simultaneous versus play on one console.",
+      "notes": "Nintendo lists one to two players with simultaneous versus play on one console. The SNES cartridge is the 1992 conversion with two-controller V.S. Battle only.",
       "onlineMultiplayer": null,
       "playersMax": 2,
       "playersMin": 1,
@@ -1985,6 +3063,16 @@
           "kind": "publisher",
           "title": "Street Fighter II: The World Warrior - Nintendo UK",
           "url": "https://www.nintendo.com/en-gb/Games/Super-Nintendo/Street-Fighter-II-The-World-Warrior-793127.html"
+        },
+        {
+          "kind": "reference",
+          "title": "Street Fighter II: The World Warrior - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Street_Fighter_II%3A_The_World_Warrior"
+        },
+        {
+          "kind": "official",
+          "title": "Street Fighter II SNES instruction manual",
+          "url": "https://bdjogos.com.br/manuais/218-street-fighter-ii-super-nintendo-manual-usa.pdf"
         }
       ],
       "status": "verified"
@@ -2039,6 +3127,106 @@
           "kind": "official",
           "title": "Subway Surfers World Tour destinations",
           "url": "https://www.youtube.com/playlist?list=PLkbOtJRBRtQpSoJlz5PdgAPZoslFCzlDQ"
+        }
+      ],
+      "status": "partial"
+    },
+    "clsupermario64": {
+      "aliases": [
+        "SM64"
+      ],
+      "batch": "k",
+      "competitive": false,
+      "coop": false,
+      "id": "clsupermario64",
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "The N64 manual specifies one player; no network or multiplayer mode exists in this release.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "platform-docs",
+          "title": "Super Mario 64 (USA) instruction manual",
+          "url": "https://www.videogamemanual.com/n64/Super%20Mario%2064%20(USA).pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    "clsupermario64ds": {
+      "aliases": [
+        "SM64DS",
+        "Super Mario 64 DS"
+      ],
+      "batch": "n",
+      "competitive": true,
+      "coop": null,
+      "id": "clsupermario64ds",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The only multiplayer mode is local wireless VS for 2-4 players; no online mode is documented.",
+      "onlineMultiplayer": false,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Super Mario 64 DS instruction manual",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_SuperMario64DS_EN.pdf"
+        }
+      ],
+      "status": "verified"
+    },
+    "clsupermariobros3": {
+      "aliases": [
+        "Super Mario Advance 4",
+        "SMB3",
+        "Super Mario Advance 4: Super Mario Bros. 3"
+      ],
+      "batch": "k",
+      "competitive": true,
+      "coop": false,
+      "id": "clsupermariobros3",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "This is the GBA release: turn-taking SMB3 play plus a four-player Mario Bros. mode over link play.",
+      "onlineMultiplayer": null,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Super Mario Advance 4 - Nintendo UK",
+          "url": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Super-Mario-Advance-4-Super-Mario-Bros-3-267398.html"
+        }
+      ],
+      "status": "partial"
+    },
+    "clsupermarioworld": {
+      "aliases": [
+        "SMW",
+        "Super Mario World: Super Mario Bros. 4"
+      ],
+      "batch": "k",
+      "competitive": false,
+      "coop": false,
+      "id": "clsupermarioworld",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "One-player and alternating two-player play are documented; the two-player mode is turn-taking, not simultaneous co-op, and no online mode is documented.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Super Mario World instruction manual",
+          "url": "https://www.nintendo.co.jp/clvs/manuals/common/pdf/CLV-P-SAAAE.pdf"
         }
       ],
       "status": "partial"
@@ -2154,6 +3342,80 @@
       ],
       "status": "partial"
     },
+    "cltanktrouble": {
+      "aliases": [
+        "TankTrouble"
+      ],
+      "batch": "l",
+      "competitive": true,
+      "coop": null,
+      "id": "cltanktrouble",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The 2007 Flash release is shared-keyboard for up to three local players; the later HTML5 version added online servers, which is not claimed here.",
+      "onlineMultiplayer": false,
+      "playersMax": 3,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Tank Trouble (Purup, 2007) - Internet Archive",
+          "url": "https://archive.org/details/tank-trouble_flash"
+        }
+      ],
+      "status": "partial"
+    },
+    "cltekken2ps1": {
+      "aliases": [
+        "Tekken 2"
+      ],
+      "batch": "n",
+      "competitive": true,
+      "coop": false,
+      "id": "cltekken2ps1",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Versus play is local head-to-head only on the 1996 PlayStation release; no online mode exists.",
+      "onlineMultiplayer": false,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "Tekken 2 - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tekken_2"
+        }
+      ],
+      "status": "verified"
+    },
+    "cltekken3ps1": {
+      "aliases": [],
+      "batch": "k",
+      "competitive": true,
+      "coop": false,
+      "id": "cltekken3ps1",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The PS1 release supports local two-player versus; no online play exists in this version.",
+      "onlineMultiplayer": false,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "local-artifact",
+          "title": "Tekken 3 PlayStation manual",
+          "url": "https://ia801903.us.archive.org/8/items/Tekken_3_1998_Namco_US_SLUS-00402/Tekken_3_1998_Namco_US_SLUS-00402_text.pdf"
+        }
+      ],
+      "status": "verified"
+    },
     "cltemplerun2": {
       "batch": "c",
       "competitive": null,
@@ -2177,6 +3439,87 @@
           "kind": "reference",
           "title": "Temple Run 2 - Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Temple_Run_2"
+        }
+      ],
+      "status": "partial"
+    },
+    "clterritorywar": {
+      "batch": "l",
+      "competitive": true,
+      "coop": null,
+      "id": "clterritorywar",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Custom Battle supports the CPU or a second human on the same machine; online play belongs to the separate Territory WAR Online.",
+      "onlineMultiplayer": false,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Territory WAR - Newgrounds",
+          "url": "https://www.newgrounds.com/portal/view/302830"
+        },
+        {
+          "kind": "official",
+          "title": "Territory WAR - Armor Games",
+          "url": "https://armorgames.com/play/279/territory-war"
+        }
+      ],
+      "status": "verified"
+    },
+    "clterritorywar2": {
+      "aliases": [
+        "Territory WAR 2"
+      ],
+      "batch": "m",
+      "competitive": true,
+      "coop": null,
+      "id": "clterritorywar2",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Offline play against the computer or a local friend is documented; an announced online mode is not verified as shipped.",
+      "onlineMultiplayer": null,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Territory War 2",
+          "url": "https://www.twoplayergames.org/game/territory-war-2"
+        }
+      ],
+      "status": "partial"
+    },
+    "clterritorywar3": {
+      "batch": "o",
+      "competitive": true,
+      "coop": null,
+      "id": "clterritorywar3",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": true,
+      "notes": "Online team-versus-team play is documented; sources disagree on offline CPU play and no page gives player counts.",
+      "onlineMultiplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "title": "Territory War 3 - XGen Studios",
+          "url": "http://www.xgenstudios.com/play/territory-war-online-3"
+        },
+        {
+          "kind": "official",
+          "title": "Territory War 3 - Newgrounds",
+          "url": "https://www.newgrounds.com/portal/view/611151"
         }
       ],
       "status": "partial"
@@ -2239,6 +3582,36 @@
       ],
       "status": "verified"
     },
+    "clthelaststand": {
+      "batch": "l",
+      "competitive": null,
+      "coop": null,
+      "id": "clthelaststand",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "A single-player survival game with keyboard and mouse controls.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "The Last Stand - Armor Games",
+          "url": "https://armorgames.com/play/269/the-last-stand"
+        },
+        {
+          "kind": "reference",
+          "title": "The Last Stand (2007) - MobyGames",
+          "url": "https://www.mobygames.com/game/34876/the-last-stand"
+        }
+      ],
+      "status": "verified"
+    },
     "cltunnelrush": {
       "batch": "a",
       "competitive": true,
@@ -2259,6 +3632,31 @@
           "kind": "publisher",
           "title": "Tunnel Rush - Poki",
           "url": "https://poki.com/en/g/tunnel-rush"
+        }
+      ],
+      "status": "partial"
+    },
+    "clultimatemortalkombat3": {
+      "aliases": [
+        "UMK3",
+        "Ultimate Mortal Kombat"
+      ],
+      "batch": "n",
+      "competitive": true,
+      "coop": null,
+      "id": "clultimatemortalkombat3",
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "The Genesis release is a two-controller, two-player game; the arcade's 4-player and 8-player tournament labels do not apply to the 16-bit port.",
+      "onlineMultiplayer": false,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Ultimate Mortal Kombat 3 Genesis manual",
+          "url": "https://www.gamesdatabase.org/Media/SYSTEM/Sega_Genesis/manual/Formated/Ultimate_Mortal_Kombat_3_-_1996_-_Acclaim.pdf"
         }
       ],
       "status": "partial"
@@ -2285,6 +3683,147 @@
         }
       ],
       "status": "verified"
+    },
+    "clworldshardestgame": {
+      "aliases": [
+        "The World's Hardest Game",
+        "TWHG"
+      ],
+      "batch": "l",
+      "competitive": null,
+      "coop": null,
+      "id": "clworldshardestgame",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Keyboard-controlled single-player maze game.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "The World's Hardest Game - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_World%27s_Hardest_Game"
+        }
+      ],
+      "status": "verified"
+    },
+    "clworldshardestgame2": {
+      "aliases": [
+        "The World's Hardest Game #2"
+      ],
+      "batch": "m",
+      "id": "clworldshardestgame2",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Arrow-key controls are documented; the page does not establish player modes or a player count.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "The Worlds Hardest Game 2 - Armor Games",
+          "url": "https://armorgames.com/play/1982/the-worlds-hardest-game-2"
+        }
+      ],
+      "status": "partial"
+    },
+    "clworldshardestgame3": {
+      "aliases": [
+        "The World's Hardest Game 3",
+        "TWHG3"
+      ],
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "clworldshardestgame3",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "Arrow-key input and the 2014 release are documented; no source states a player count.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "title": "The World's Hardest Game index - Flashpoint Datahub",
+          "url": "https://flashpointarchive.org/datahub/Game_indexes/The_World%27s_Hardest_Game"
+        }
+      ],
+      "status": "verified"
+    },
+    "clzombotron": {
+      "batch": "l",
+      "id": "clzombotron",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "WASD and mouse aim are documented; the 2011 Flash release's player modes are not stated by an official page.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Zombotron - Armor Games",
+          "url": "https://armorgames.com/play/12000/zombotron"
+        }
+      ],
+      "status": "partial"
+    },
+    "clzombotron2": {
+      "aliases": [
+        "Zombotron 2: Time Machine",
+        "Zombotron II: Time Machine"
+      ],
+      "batch": "m",
+      "id": "clzombotron2",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "The official site verifies the subtitle; player modes and counts are not documented.",
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Zombotron II: Time Machine - official site",
+          "url": "http://zombotron.com/zombotron-two-time-machine.html"
+        }
+      ],
+      "status": "partial"
+    },
+    "clzombotronreboot": {
+      "aliases": [
+        "Zombotron Re-Boot"
+      ],
+      "batch": "o",
+      "competitive": null,
+      "coop": null,
+      "id": "clzombotronreboot",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "controller"
+      ],
+      "localMultiplayer": null,
+      "multiplayer": null,
+      "notes": "The Unity remake supports gamepad and on-screen touch controls; the developer publishes no player-count or multiplayer statement.",
+      "onlineMultiplayer": null,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "official",
+          "title": "Zombotron Re-Boot - AntKarlov",
+          "url": "https://antkarlov.itch.io/zombotron-reboot"
+        }
+      ],
+      "status": "partial"
     },
     "clzuma": {
       "batch": "h",
@@ -8811,21 +10350,23 @@
     {
       "id": "clburritobison",
       "title": "Burrito Bison",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "m",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "XGen documents a single-player launch game played with the left mouse button."
     },
     {
       "id": "clburritobisonlaunchalibre",
@@ -8849,21 +10390,22 @@
     {
       "id": "clburritobisonrevenge",
       "title": "Burrito Bison Revenge",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "o",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Launch and slam are a single mouse click (space on the HTML5 port); no player count or multiplayer mode is documented."
     },
     {
       "id": "clbushidoblade",
@@ -10851,21 +12393,25 @@
     {
       "id": "clcontra",
       "title": "Contra",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "nes",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "k",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players"
+      ],
+      "platform": "nes",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The NES manual verifies one- or two-player simultaneous team play; online support is not documented."
     },
     {
       "id": "clcontra3",
@@ -11347,40 +12893,47 @@
     {
       "id": "clcrashbandicoot--1",
       "title": "Crash Bandicoot",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "k",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "psx",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "psx",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "The original PlayStation release is single-player; the remakes are separate entries."
     },
     {
       "id": "clcrashbandicoot2",
       "title": "Crash Bandicoot: The Huge Adventure",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "gba",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "n",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "gba",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "This catalog entry is the 2002 GBA game (Crash Bandicoot XS in Europe), not the PlayStation Crash Bandicoot 2; its link cable option only copies saves."
     },
     {
       "id": "clcrashteamracing",
@@ -13330,40 +14883,48 @@
     {
       "id": "cldonkeykongcountry",
       "title": "Donkey Kong Country",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "snes",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "k",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players"
+      ],
+      "platform": "snes",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The SNES manual documents Team and Contest two-player modes; online support is not documented."
     },
     {
       "id": "cldonkeykongcountry2",
       "title": "Donkey Kong Country 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "snes",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "m",
+      "aliases": 4,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "snes",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 2,
+      "outstanding": "The manual documents solo play plus Team and competitive Contest two-player modes; no online mode is documented."
     },
     {
       "id": "cldonkeykongcountry3",
@@ -14314,21 +15875,24 @@
     {
       "id": "clducklife4",
       "title": "Duck Life 4",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "m",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "The Steam release is single-player; the browser build's input listing is not from the developer."
     },
     {
       "id": "clducklifebattle",
@@ -16199,59 +17763,65 @@
     {
       "id": "clfancypantsadventure",
       "title": "Fancy Pants Adventure",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "l",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 2,
+      "outstanding": "The 2006 Flash release is single-player with keyboard controls; the 2011 console game of the same name is a separate release."
     },
     {
       "id": "clfancypantsadventure2",
       "title": "Fancy Pants Adventure 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "m",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Single-player platformer with keyboard controls."
     },
     {
       "id": "clfancypantsadventure3",
       "title": "Fancy Pants Adventure 3",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "verified",
+      "batch": "o",
+      "aliases": 4,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "The browser World 3 is solo keyboard play; the 1-4 player multiplayer belongs to the separate 2011 console release."
     },
     {
       "id": "clfancysnowboarding",
@@ -17249,22 +18819,26 @@
     {
       "id": "clfireboyandwatergirl3",
       "title": "Fireboy and Watergirl 3",
-      "status": "unknown",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unknown",
-      "unknownFields": [
-        "platform",
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "m",
+      "aliases": 3,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unknown",
+      "unknownFields": [
+        "platform"
+      ],
+      "sources": 1,
+      "outstanding": "Solo or two-player cooperative play on one keyboard; no online mode is documented."
     },
     {
       "id": "clfireboyandwatergirl5",
@@ -21530,27 +23104,31 @@
     {
       "id": "clgta",
       "title": "GTA",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "psx",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "n",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "psx",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "The Deathmatch and Cannonball Run multiplayer modes are documented for the PC/DOS releases only; the PlayStation port is treated as single-player."
     },
     {
       "id": "clgta2",
       "title": "GTA 2",
-      "status": "derived",
-      "batch": null,
+      "status": "unknown",
+      "batch": "n",
       "aliases": 0,
       "verifiedFields": [],
       "platform": "gba",
@@ -21562,8 +23140,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "No Game Boy Advance release of Grand Theft Auto 2 is documented: GTA 2 shipped on PlayStation, Windows, Dreamcast and Game Boy Color, and the GBA title is the separate 2004 game Grand Theft Auto Advance. The catalog's platform label is therefore unverified and no GBA facts are claimed."
     },
     {
       "id": "clgta22",
@@ -24939,21 +26517,25 @@
     {
       "id": "clkirby64",
       "title": "Kirby 64",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "n64",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "n",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "n64",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "Four-player support applies to the competitive mini-games only; the adventure itself is single-player."
     },
     {
       "id": "clkirby64crystalshards",
@@ -24977,21 +26559,24 @@
     {
       "id": "clkirbyandtheamzingmirror",
       "title": "Kirby & the Amazing Mirror",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "gba",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "k",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "players"
+      ],
+      "platform": "gba",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The GBA release supports up to four players over link play for cooperative exploration; competitive play and online support are not established."
     },
     {
       "id": "clkirbycanvascurse",
@@ -25224,21 +26809,21 @@
     {
       "id": "clknightmaretower",
       "title": "Knightmare Tower",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "l",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 2,
+      "outstanding": "Single-player launch game playable with keyboard or mouse."
     },
     {
       "id": "clknockknock",
@@ -25528,40 +27113,44 @@
     {
       "id": "cllearntofly",
       "title": "Learn to Fly",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "l",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Arrow keys and space steer, menus use the mouse; no player-count range is published."
     },
     {
       "id": "cllearntofly2",
       "title": "Learn to Fly 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "m",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Single-player with keyboard steering and mouse menus; the subtitle comes from an archival listing."
     },
     {
       "id": "cllearntofly2hacked",
@@ -25585,21 +27174,22 @@
     {
       "id": "cllearntofly3",
       "title": "Learn to Fly 3",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "o",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [
+        "localMultiplayer"
+      ],
+      "sources": 1,
+      "outstanding": "The Steam release is single-player only; mouse drives menus and the keys steer the flight stages."
     },
     {
       "id": "cllearntofly3debug",
@@ -25984,21 +27574,22 @@
     {
       "id": "cllinerider",
       "title": "Line Rider",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "l",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Track drawing is mouse-driven with keyboard tool shortcuts; the dual-sled mode arrived in later Betas and ports, not this Flash original."
     },
     {
       "id": "cllinksawakeningdx",
@@ -27949,27 +29540,31 @@
     {
       "id": "clmegaman2",
       "title": "Mega Man 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "nes",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "k",
+      "aliases": 3,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "nes",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "The NES release is single-player only."
     },
     {
       "id": "clmegaman2gba",
       "title": "Mega Man 2 (GBA)",
-      "status": "derived",
-      "batch": null,
+      "status": "unknown",
+      "batch": "n",
       "aliases": 0,
       "verifiedFields": [],
       "platform": "gba",
@@ -27981,8 +29576,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "No Game Boy Advance release of Mega Man 2 is documented; the only planned GBA cartridge carrying it was cancelled, so the platform label is unverified and no GBA facts are claimed."
     },
     {
       "id": "clmegaman3",
@@ -28653,21 +30248,24 @@
     {
       "id": "clmetroid",
       "title": "Metroid",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "n",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "nes",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "nes",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "Only a single-player mode is documented; no two-player version exists."
     },
     {
       "id": "clmetroid2",
@@ -28691,40 +30289,47 @@
     {
       "id": "clmetroidfusion",
       "title": "Metroid Fusion",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "gba",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "k",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "gba",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "Single-player; the GBA link cable connects to Metroid Prime for bonus content, not multiplayer."
     },
     {
       "id": "clmetroidprimehunters",
       "title": "Metroid Prime Hunters",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "nds",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "n",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "competitive",
+        "players"
+      ],
+      "platform": "nds",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Online play ran on Nintendo Wi-Fi Connection, discontinued in 2014, so it is left unknown rather than claimed; local wireless supports up to four."
     },
     {
       "id": "clmetroidzeromission",
@@ -29900,21 +31505,25 @@
     {
       "id": "clmortalkombat3",
       "title": "Mortal Kombat 3",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "genesis",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "k",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players"
+      ],
+      "platform": "genesis",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The Genesis manual documents two-player versus play; online support is not documented."
     },
     {
       "id": "clmortalkombat3a",
@@ -32635,21 +34244,22 @@
     {
       "id": "clpapapizzagood",
       "title": "Papa's Pizzeria",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "o",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Flipline documents a solo pizzeria simulation with mouse-only controls; the HD, To Go! and Deluxe versions are separate releases, not aliases."
     },
     {
       "id": "clpapapizzagoody",
@@ -32749,21 +34359,22 @@
     {
       "id": "clpapasfreezeria",
       "title": "Papa's Freezeria",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "l",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Flipline documents mouse controls and a single-player service game."
     },
     {
       "id": "clpapashotdoggeria",
@@ -38467,78 +40078,84 @@
     {
       "id": "clredball",
       "title": "Red Ball",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "m",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Arrow-key movement is documented by the hosting page; multiplayer support and a player range are not verified."
     },
     {
       "id": "clredball2",
       "title": "Red Ball 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "verified",
+      "batch": "o",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Keyboard-only platformer; the 'The King' subtitle appears in archive listings rather than the Newgrounds page."
     },
     {
       "id": "clredball3",
       "title": "Red Ball 3",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "o",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Arrow-key controls and solo play rest on archived portal copies; no developer spec sheet survives."
     },
     {
       "id": "clredball4",
       "title": "Red Ball 4",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "o",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
+        "players",
+        "inputs"
+      ],
+      "platform": "unity",
+      "unknownFields": [
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "FDG documents one player; the browser release shipped as three chapters that were later compiled for mobile."
     },
     {
       "id": "clredball4vol2",
@@ -39117,59 +40734,62 @@
     {
       "id": "clriddleschool",
       "title": "Riddle School",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "l",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "A mouse-only point-and-click adventure for one player."
     },
     {
       "id": "clriddleschool2",
       "title": "Riddle School 2",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "m",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "A one-player mouse-driven point-and-click game."
     },
     {
       "id": "clriddleschool3",
       "title": "Riddle School 3",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "o",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "A solo point-and-click adventure with mouse interaction only."
     },
     {
       "id": "clriddleschool445544444--444-444",
@@ -44002,21 +45622,25 @@
     {
       "id": "clsonicthehedgehog2",
       "title": "Sonic the Hedgehog 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "genesis",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "k",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players"
+      ],
+      "platform": "genesis",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The manual documents a second player controlling Tails plus a two-player versus mode; online play is not documented."
     },
     {
       "id": "clsonicthehedgehog3",
@@ -44671,21 +46295,25 @@
     {
       "id": "clssf2arcade",
       "title": "Super Street Fighter 2 Arcade",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "arcade",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "n",
+      "aliases": 3,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "arcade",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "Read as the 1993 arcade Super Street Fighter II: The New Challengers with two simultaneous players per cabinet; the linked-cabinet Tournament Battle variant is a separate release."
     },
     {
       "id": "clssf2tarcade",
@@ -45479,59 +47107,63 @@
     {
       "id": "clstormthehouse",
       "title": "Storm the House",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "l",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Mouse aims and fires, space reloads; the single-player classification comes from the game's own listing."
     },
     {
       "id": "clstormthehouse2",
       "title": "Storm the House 2",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "m",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Mouse aims and fires with keyboard reload and pause; single-player is documented by its listing."
     },
     {
       "id": "clstormthehouse3",
       "title": "Storm the House 3",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "o",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
+        "coop",
+        "players",
+        "inputs"
+      ],
+      "platform": "flash",
+      "unknownFields": [
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The Armor Games host page now only shows a Flash-unavailable notice, so the facts come from the Kongregate release page."
     },
     {
       "id": "clstrangejournet",
@@ -45595,7 +47227,7 @@
       "title": "Street Fighter 2",
       "status": "verified",
       "batch": "d",
-      "aliases": 3,
+      "aliases": 4,
       "verifiedFields": [
         "aliases",
         "singleplayer",
@@ -45610,8 +47242,8 @@
         "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 1,
-      "outstanding": "Nintendo lists one to two players with simultaneous versus play on one console."
+      "sources": 3,
+      "outstanding": "Nintendo lists one to two players with simultaneous versus play on one console. The SNES cartridge is the 1992 conversion with two-controller V.S. Battle only."
     },
     {
       "id": "clstreetfighter2arcade",
@@ -46762,40 +48394,47 @@
     {
       "id": "clsupermario64",
       "title": "Super Mario 64",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "n64",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "k",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "n64",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "The N64 manual specifies one player; no network or multiplayer mode exists in this release."
     },
     {
       "id": "clsupermario64ds",
       "title": "Super Mario 64 DS",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "nds",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "n",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "nds",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "The only multiplayer mode is local wireless VS for 2-4 players; no online mode is documented."
     },
     {
       "id": "clsupermario74",
@@ -46895,21 +48534,25 @@
     {
       "id": "clsupermariobros3",
       "title": "Super Mario Bros 3",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "gba",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "k",
+      "aliases": 3,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players"
+      ],
+      "platform": "gba",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "This is the GBA release: turn-taking SMB3 play plus a four-player Mario Bros. mode over link play."
     },
     {
       "id": "clsupermariobros3real",
@@ -47123,21 +48766,25 @@
     {
       "id": "clsupermarioworld",
       "title": "Super Mario World",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "snes",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "k",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "coop",
+        "competitive",
+        "players"
+      ],
+      "platform": "snes",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "One-player and alternating two-player play are documented; the two-player mode is turn-taking, not simultaneous co-op, and no online mode is documented."
     },
     {
       "id": "clsupermarioworld2",
@@ -48259,21 +49906,23 @@
     {
       "id": "cltanktrouble",
       "title": "Tank Trouble",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "l",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "The 2007 Flash release is shared-keyboard for up to three local players; the later HTML5 version added online servers, which is not claimed here."
     },
     {
       "id": "cltanukisunset",
@@ -48430,40 +50079,47 @@
     {
       "id": "cltekken2ps1",
       "title": "Tekken 2 (PS1)",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "psx",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "n",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "psx",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "Versus play is local head-to-head only on the 1996 PlayStation release; no online mode exists."
     },
     {
       "id": "cltekken3ps1",
       "title": "Tekken 3 (PS1)",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "k",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "psx",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "psx",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "The PS1 release supports local two-player versus; no online play exists in this version."
     },
     {
       "id": "cltelephonetrouble",
@@ -48659,59 +50315,65 @@
     {
       "id": "clterritorywar",
       "title": "Territory War",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "l",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 2,
+      "outstanding": "Custom Battle supports the CPU or a second human on the same machine; online play belongs to the separate Territory WAR Online."
     },
     {
       "id": "clterritorywar2",
       "title": "Territory War 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "m",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
+        "competitive",
+        "players"
+      ],
+      "platform": "flash",
+      "unknownFields": [
+        "inputs",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Offline play against the computer or a local friend is documented; an announced online mode is not verified as shipped."
     },
     {
       "id": "clterritorywar3",
       "title": "Territory War 3",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "o",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 2,
+      "outstanding": "Online team-versus-team play is documented; sources disagree on offline CPU play and no page gives player counts."
     },
     {
       "id": "cltetris",
@@ -48990,21 +50652,21 @@
     {
       "id": "clthelaststand",
       "title": "The Last Stand",
-      "status": "derived",
-      "batch": null,
+      "status": "verified",
+      "batch": "l",
       "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "verifiedFields": [
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 2,
+      "outstanding": "A single-player survival game with keyboard and mouse controls."
     },
     {
       "id": "clthelaststandunioncity--1",
@@ -50820,21 +52482,24 @@
     {
       "id": "clultimatemortalkombat3",
       "title": "Ultimate Mortal Kombat 3",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "genesis",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "n",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "competitive",
+        "players"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "genesis",
+      "unknownFields": [
+        "inputs"
+      ],
+      "sources": 1,
+      "outstanding": "The Genesis release is a two-controller, two-player game; the arcade's 4-player and 8-player tournament labels do not apply to the 16-bit port."
     },
     {
       "id": "clultrakill",
@@ -52726,59 +54391,64 @@
     {
       "id": "clworldshardestgame",
       "title": "World's Hardest Game",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "l",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Keyboard-controlled single-player maze game."
     },
     {
       "id": "clworldshardestgame2",
       "title": "World's Hardest Game 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "m",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Arrow-key controls are documented; the page does not establish player modes or a player count."
     },
     {
       "id": "clworldshardestgame3",
       "title": "World's Hardest Game 3",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "verified",
+      "batch": "o",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Arrow-key input and the 2014 release are documented; no source states a player count."
     },
     {
       "id": "clworldshardestgame4",
@@ -53431,59 +55101,64 @@
     {
       "id": "clzombotron",
       "title": "Zombotron",
-      "status": "derived",
-      "batch": null,
+      "status": "partial",
+      "batch": "l",
       "aliases": 0,
-      "verifiedFields": [],
+      "verifiedFields": [
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "WASD and mouse aim are documented; the 2011 Flash release's player modes are not stated by an official page."
     },
     {
       "id": "clzombotron2",
       "title": "Zombotron 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "m",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The official site verifies the subtitle; player modes and counts are not documented."
     },
     {
       "id": "clzombotronreboot",
       "title": "Zombotron Reboot",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "o",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "The Unity remake supports gamepad and on-screen touch controls; the developer publishes no player-count or multiplayer statement."
     },
     {
       "id": "clzrist",

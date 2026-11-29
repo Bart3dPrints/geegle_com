@@ -1,0 +1,313 @@
+{
+  "batch": "l",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clfancypantsadventure",
+      "aliases": [
+        "The Fancy Pants Adventure: World 1",
+        "FPA: World 1"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/301/fancy-pants-adventures",
+          "title": "Fancy Pants Adventures - Armor Games"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.mobygames.com/game/35321/the-fancy-pants-adventure-world-1",
+          "title": "The Fancy Pants Adventure: World 1 - MobyGames"
+        }
+      ],
+      "notes": "The 2006 Flash release is single-player with keyboard controls; the 2011 console game of the same name is a separate release."
+    },
+    {
+      "id": "clpapasfreezeria",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.flipline.com/games/papasfreezeria/info.html",
+          "title": "Papa's Freezeria - Flipline Studios"
+        }
+      ],
+      "notes": "Flipline documents mouse controls and a single-player service game."
+    },
+    {
+      "id": "clriddleschool",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.newgrounds.com/portal/view/314680",
+          "title": "Riddle School - Newgrounds"
+        }
+      ],
+      "notes": "A mouse-only point-and-click adventure for one player."
+    },
+    {
+      "id": "cllearntofly",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/3789/learn-to-fly",
+          "title": "Learn to Fly - Armor Games"
+        }
+      ],
+      "notes": "Arrow keys and space steer, menus use the mouse; no player-count range is published."
+    },
+    {
+      "id": "clstormthehouse",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/347/storm-the-house",
+          "title": "Storm the House - Armor Games"
+        }
+      ],
+      "notes": "Mouse aims and fires, space reloads; the single-player classification comes from the game's own listing."
+    },
+    {
+      "id": "clworldshardestgame",
+      "aliases": [
+        "The World's Hardest Game",
+        "TWHG"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/The_World%27s_Hardest_Game",
+          "title": "The World's Hardest Game - Wikipedia"
+        }
+      ],
+      "notes": "Keyboard-controlled single-player maze game."
+    },
+    {
+      "id": "cllinerider",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "mouse",
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Line_Rider",
+          "title": "Line Rider - Wikipedia"
+        }
+      ],
+      "notes": "Track drawing is mouse-driven with keyboard tool shortcuts; the dual-sled mode arrived in later Betas and ports, not this Flash original."
+    },
+    {
+      "id": "cltanktrouble",
+      "aliases": [
+        "TankTrouble"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 3,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://archive.org/details/tank-trouble_flash",
+          "title": "Tank Trouble (Purup, 2007) - Internet Archive"
+        }
+      ],
+      "notes": "The 2007 Flash release is shared-keyboard for up to three local players; the later HTML5 version added online servers, which is not claimed here."
+    },
+    {
+      "id": "clterritorywar",
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.newgrounds.com/portal/view/302830",
+          "title": "Territory WAR - Newgrounds"
+        },
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/279/territory-war",
+          "title": "Territory WAR - Armor Games"
+        }
+      ],
+      "notes": "Custom Battle supports the CPU or a second human on the same machine; online play belongs to the separate Territory WAR Online."
+    },
+    {
+      "id": "clzombotron",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/12000/zombotron",
+          "title": "Zombotron - Armor Games"
+        }
+      ],
+      "notes": "WASD and mouse aim are documented; the 2011 Flash release's player modes are not stated by an official page."
+    },
+    {
+      "id": "clthelaststand",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/269/the-last-stand",
+          "title": "The Last Stand - Armor Games"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.mobygames.com/game/34876/the-last-stand",
+          "title": "The Last Stand (2007) - MobyGames"
+        }
+      ],
+      "notes": "A single-player survival game with keyboard and mouse controls."
+    },
+    {
+      "id": "clknightmaretower",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://juicybeast.com/press/sheet.php?p=knightmare_tower",
+          "title": "Knightmare Tower - Juicy Beast press sheet"
+        },
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/13831/knightmare-tower",
+          "title": "Knightmare Tower - Armor Games"
+        }
+      ],
+      "notes": "Single-player launch game playable with keyboard or mouse."
+    }
+  ]
+}

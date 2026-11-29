@@ -161,7 +161,8 @@
       "aliases": [
         "Street Fighter II",
         "Street Fighter II: The World Warrior",
-        "SF2"
+        "SF2",
+        "SFII"
       ],
       "singleplayer": true,
       "multiplayer": true,
@@ -177,9 +178,19 @@
           "kind": "publisher",
           "url": "https://www.nintendo.com/en-gb/Games/Super-Nintendo/Street-Fighter-II-The-World-Warrior-793127.html",
           "title": "Street Fighter II: The World Warrior - Nintendo UK"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Street_Fighter_II%3A_The_World_Warrior",
+          "title": "Street Fighter II: The World Warrior - Wikipedia"
+        },
+        {
+          "kind": "official",
+          "url": "https://bdjogos.com.br/manuais/218-street-fighter-ii-super-nintendo-manual-usa.pdf",
+          "title": "Street Fighter II SNES instruction manual"
         }
       ],
-      "notes": "Nintendo lists one to two players with simultaneous versus play on one console."
+      "notes": "Nintendo lists one to two players with simultaneous versus play on one console. The SNES cartridge is the 1992 conversion with two-controller V.S. Battle only."
     },
     {
       "id": "clsupersmashbros",
