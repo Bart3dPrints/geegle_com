@@ -1258,3 +1258,13 @@ PR #20 (draft). Full evidence is in `docs/RUN4_1_VERIFICATION.md`.
 - Production has not been migrated to 0009/0010, and the branch is not deployed.
 - Local upload storage is unavailable, so the DM image upload and image-derived
   ambient remain verified only by code and the hosted isolated project from Run 4.
+
+## Run 4 final completion (2026-11-29)
+
+Branch `feature/geegle-run4-final-completion`, draft PR #23. Current evidence
+and remaining gaps are in `docs/RUN4_FINAL_COMPLETION.md`. Local verification:
+204/204 tests, typecheck, lint (0 errors), build, 20/20 forwarding, 18/18
+upload/ambient, 34/34 UI/appearance, 12/12 Run 4.2. Production migrations
+0009–0014 are still not applied and require explicit owner approval; the hosted
+isolated project still lacks the social/chat schema. No merge, moderator
+appointment, purchase or Run 5 work was done.

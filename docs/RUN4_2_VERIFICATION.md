@@ -56,3 +56,13 @@ Status vocabulary: **VERIFIED**, **IMPLEMENTED, UNVERIFIED**, **PARTIAL**,
    was loaded in a probe, and no game was played.
 3. If a separate security origin is required, host the two destinations on a
    distinct subdomain and embed that; do not weaken CSP to fake isolation.
+
+## Run 4 final status (2026-11-29)
+
+`scripts/qa/run42-live-check.mjs` now passes 12/12 on the local stack:
+Everythingle opens `https://everythingle.com/` chrome-free at 1440×900, GUST
+opens `https://gust-browser.vercel.app/` with its normal interface and visible
+content, each appears exactly once, the Geegle exit control remains, and all
+9/9 proxy selectors have options and a default. The old meaningless
+`combobox.count() >= 0` assertion was replaced. Five-game Everythingle gameplay
+and the favorites/recents/reopen entry paths were not exercised.
