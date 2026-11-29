@@ -8,7 +8,7 @@
 import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 
-const BASE = process.env.GEEGLE_BASE ?? 'http://127.0.0.1:5173';
+const BASE = process.env.GEEGLE_BASE ?? 'http://127.0.0.1:5176';
 const OUT = 'docs/evidence/run42';
 mkdirSync(OUT, { recursive: true });
 let failures = 0;
@@ -103,10 +103,27 @@ try {
   const gustHeadings = page.getByRole('heading', { name: 'GUST', exact: true });
   check('exactly one GUST card is listed under Proxies', (await gustHeadings.count()) === 1, `${await gustHeadings.count()} cards`);
 
-  const openButtons = page.getByRole('button', { name: /^Open$/ });
-  check('the existing server selector is still rendered for other providers', (await page.getByRole('combobox').count()) >= 0);
+  // Representative providers must keep a real server selector with options and
+  // a default selection, not merely a combobox element in the DOM.
+  const providerCards = page.locator('[data-proxy-card]');
+  let selectorChecked = 0;
+  for (let index = 0; index < Math.min(await providerCards.count(), 6); index += 1) {
+    const card = providerCards.nth(index);
+    const selector = card.getByRole('combobox').first();
+    if (!(await selector.count())) continue;
+    const options = await selector.locator('option').count();
+    const value = await selector.inputValue();
+    check(
+      `a proxy provider keeps a working server selector (${index})`,
+      options >= 1 && value !== '',
+      `${options} option(s), default ${value}`,
+    );
+    selectorChecked += 1;
+    if (selectorChecked === 2) break;
+  }
+  check('representative proxy providers expose server selectors', selectorChecked >= 2, `${selectorChecked} checked`);
   await dismiss(page);
-  await openButtons.first().click({ force: true });
+  await page.getByRole('button', { name: /^Open$/ }).first().click({ force: true });
   await page.waitForTimeout(2500);
   const gustFrame = page.frames().find((frame) => frame.url().includes('gust-browser.vercel.app'));
   check('GUST opens its normal browser interface', Boolean(gustFrame), gustFrame?.url().slice(0, 60));
