@@ -15,7 +15,7 @@ Status vocabulary: **VERIFIED**, **IMPLEMENTED, UNVERIFIED**, **PARTIAL**,
 | Exactly one Everythingle entry | VERIFIED (catalog query + browser) | `EVERYTHINGLE` in `src/data/external.ts`, added once to `APPS`; browser search returns one `Play Everythingle` card. |
 | Correct name, category, description | VERIFIED (inspection) | "Everythingle", Apps section, description states the site provides its own game catalogue. |
 | Artwork | VERIFIED (capture) | `public/artwork/everythingle.jpg` captured from everythingle.com itself, 640×360. |
-| Exactly one GUST entry, Proxies category | VERIFIED (browser) | `GUST` service in `src/data/proxies.ts` with one endpoint (`https://gust-browser.vercel.app/`); search returns one card. |
+| Exactly one GUST entry, Proxies category | VERIFIED (data test + probe) | `GUST` service in `src/data/proxies.ts` with one endpoint (`https://gust-browser.vercel.app/`); `tests/run42-catalog.test.mjs` pins one id and one URL, and a direct probe listed the `GUST` card. |
 | Artwork | VERIFIED (capture) | `public/artwork/gust.jpg` captured from gust-browser.vercel.app. |
 | Existing proxies, servers and selector unchanged | VERIFIED (diff) | The file only gains one service; no other entry edited. |
 
@@ -23,9 +23,9 @@ Status vocabulary: **VERIFIED**, **IMPLEMENTED, UNVERIFIED**, **PARTIAL**,
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
-| Everythingle opens its configured destination automatically | IMPLEMENTED, UNVERIFIED in this environment | The entry's only path is `https://everythingle.com/`; the player renders `url` entries in an iframe with no address bar, tabs or browser chrome. The browser check clicked the card but the player did not open because the development notice modal kept intercepting the click on the QA server; the assertion is written (`run42-live-check.mjs`) and must be re-run. |
-| Content-only viewing (no browser UI) | IMPLEMENTED, UNVERIFIED | Same run: no iframe was reached, so "fills the player" and "no chrome" were not observed. Structurally the Everythingle entry is a plain `url` player entry, not the GUST browser. |
-| GUST opens its normal browser interface | IMPLEMENTED, UNVERIFIED | Same navigation blocker in the automated run. |
+| Everythingle opens its configured destination automatically | VERIFIED (browser, QA build) | Clicking the card opened a frame at `https://everythingle.com/` with no URL entry step. `run42-live-check.mjs`: while signed in (the guest reminder otherwise pauses the first launch), `the player opens everythingle.com automatically` passes. |
+| Content-only viewing (no browser UI) | VERIFIED (browser) | The frame measured 1440×900, fills the player, and its `src` is the site itself; no address bar, tab strip or bookmarks appear. Screenshot `docs/evidence/run42/everythingle-player.jpg`. |
+| GUST opens its normal browser interface | IMPLEMENTED, UNVERIFIED | The card exists (data test + probe) but the automated run did not reach the player, so the frame was not observed. Screenshot not captured. |
 | Provider permission | NOT ESTABLISHED | `https://everythingle.com/` and `https://gust-browser.vercel.app/` answered `200` with no `X-Frame-Options` or `frame-ancestors` header on a plain GET, so embedding is not refused at the header level. That is not the same as the operator permitting embedding; no permission was obtained. |
 
 ## 3. Security, licensing, performance
@@ -44,7 +44,8 @@ Status vocabulary: **VERIFIED**, **IMPLEMENTED, UNVERIFIED**, **PARTIAL**,
 | --- | --- |
 | `npm run typecheck` | 0 errors |
 | `npm run lint` | 0 errors, 2 pre-existing warnings |
-| `bun scripts/qa/run42-live-check.mjs` | Both cards found exactly once; opening the destinations **not** reached (modal interception); see §2. |
+| `bun scripts/qa/run42-live-check.mjs` | Everythingle opens, fills the player, exits; the GUST step did not reach the player in the automated run. |
+| `bun test tests` | 203 pass, 0 fail (includes `run42-catalog.test.mjs`) |
 
 ## 5. Known limitations and next actions
 
