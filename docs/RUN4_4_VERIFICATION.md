@@ -209,10 +209,10 @@ server (start the server, then run the script). Actual output:
 | Platform → Flash chip label | "Flash 513" |
 | Cards after Flash | 513 (matches the verified inventory) |
 | Flash + Multiplayer | 10 |
-| Remove the Flash chip only | 46 (multiplayer across all platforms) |
+| Remove the Flash chip only | 52 (multiplayer across all platforms) |
 | Clear all | 2,708 and the chip row disappears |
-| Multiplayer only | 46 |
-| Multiplayer + "include unverified details" | 2,659 (widens, as documented) |
+| Multiplayer only | 52 |
+| Multiplayer + "include unverified details" | 2,658 (widens, as documented) |
 | Suggestions for "BTD5" | "BTD 5", "Bloons TD 5", "Bloons TD 3", "Bloons TD 4", "Bloons Tower Defense 1" |
 | Enter on "BTD5" | 5 results (BTD 3/4/5 plus the two full names), status "5 results for “BTD5”" |
 | Private nickname "the cone game" for the guest account | Slope is the first suggestion |
