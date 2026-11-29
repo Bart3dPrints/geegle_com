@@ -90,43 +90,63 @@ try {
   }
 
   // --- GUST ---------------------------------------------------------------
-  // Start the proxies section from a clean library state; the search above was
-  // scoped to Apps and the grid is virtualised, so reusing it can miss cards.
   await page.goto(`${BASE}/#games`, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(1500);
   await dismiss(page);
+  const searchField = page.getByLabel('Search games, apps and proxies');
+  await searchField.fill('');
+  await searchField.press('Enter');
+  await page.waitForTimeout(500);
   await page.locator('nav[aria-label="Sections"] [data-tab="proxies"]').first().click({ force: true });
   await page.waitForTimeout(1200);
   await dismiss(page);
-  await search(page, 'gust').fill('gust');
-  await page.waitForTimeout(800);
+
   const gustHeadings = page.getByRole('heading', { name: 'GUST', exact: true });
   check('exactly one GUST card is listed under Proxies', (await gustHeadings.count()) === 1, `${await gustHeadings.count()} cards`);
+  const gustCard = page.locator('.card').filter({ has: gustHeadings.first() });
+  const gustSelector = gustCard.getByRole('combobox');
+  if (await gustSelector.count()) {
+    const options = await gustSelector.locator('option').count();
+    const value = await gustSelector.inputValue();
+    check('GUST keeps its server selector and default', options >= 1 && value !== '', `${options} option(s), default ${value}`);
+  } else {
+    check('GUST keeps its server selector and default', false, 'no selector');
+  }
 
-  // Representative providers must keep a real server selector with options and
-  // a default selection, not merely a combobox element in the DOM.
-  const providerCards = page.locator('[data-proxy-card]');
-  let selectorChecked = 0;
-  for (let index = 0; index < Math.min(await providerCards.count(), 6); index += 1) {
-    const card = providerCards.nth(index);
-    const selector = card.getByRole('combobox').first();
-    if (!(await selector.count())) continue;
+  // Representative existing providers keep a real, populated selector.
+  const serverSelectors = page.locator('select[aria-label^="Server for"]');
+  const selectorCount = await serverSelectors.count();
+  let usable = 0;
+  for (let index = 0; index < selectorCount; index += 1) {
+    const selector = serverSelectors.nth(index);
     const options = await selector.locator('option').count();
     const value = await selector.inputValue();
-    check(
-      `a proxy provider keeps a working server selector (${index})`,
-      options >= 1 && value !== '',
-      `${options} option(s), default ${value}`,
-    );
-    selectorChecked += 1;
-    if (selectorChecked === 2) break;
+    if (options >= 1 && value !== '') usable += 1;
   }
-  check('representative proxy providers expose server selectors', selectorChecked >= 2, `${selectorChecked} checked`);
-  await dismiss(page);
-  await page.getByRole('button', { name: /^Open$/ }).first().click({ force: true });
-  await page.waitForTimeout(2500);
+  check('representative proxy providers expose working server selectors', usable >= 2 && usable === selectorCount, `${usable}/${selectorCount} usable`);
+  await page.screenshot({ path: `${OUT}/proxies-catalog.jpg`, type: 'jpeg', quality: 76 });
+
+  const gotIt = page.getByRole('button', { name: 'Got it', exact: true });
+  if (await gotIt.count()) {
+    await gotIt.click();
+    await page.waitForTimeout(500);
+  }
+  await gustCard.getByRole('button', { name: 'Open', exact: true }).click({ force: true });
+  await page.waitForTimeout(900);
+  if (await gotIt.count() && await gotIt.isVisible().catch(() => false)) {
+    await gotIt.click();
+  }
+  await page.waitForTimeout(3500);
+  if (!(await page.getByRole('button', { name: 'Back to library', exact: true }).count())) {
+    console.log('DIAG body', (await page.locator('body').innerText()).slice(0, 200).replace(/\n/g, ' | '));
+  }
   const gustFrame = page.frames().find((frame) => frame.url().includes('gust-browser.vercel.app'));
   check('GUST opens its normal browser interface', Boolean(gustFrame), gustFrame?.url().slice(0, 60));
+  if (gustFrame) {
+    const heading = await gustFrame.locator('body').innerText({ timeout: 5000 }).catch(() => '');
+    check('the GUST frame renders visible content', heading.trim().length > 20, `${heading.trim().slice(0, 60)}`);
+  }
+  check('the Geegle exit control remains available', (await page.getByRole('button', { name: 'Back to library', exact: true }).count()) === 1);
   await page.screenshot({ path: `${OUT}/gust-player.jpg`, type: 'jpeg', quality: 76 });
 
   check('no page errors during the journey', errors.length === 0, errors.slice(0, 2).join(' | '));
