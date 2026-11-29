@@ -174,6 +174,16 @@ export function GamePlayer({
     return () => clearTimeout(timer);
   }, [isExternal, loaded, loadFailed, reloadNonce]);
 
+  /**
+   * Removing the frame closes the game's own IndexedDB connections. Reset and
+   * recovery delete/replace databases, so they must not run while the game
+   * still holds them open or the browser reports the delete as blocked.
+   */
+  const releaseGameFrame = async () => {
+    flushSync(() => setRestoreReady(false));
+    await new Promise((resolve) => setTimeout(resolve, 80));
+  };
+
   const reloadFrame = () => {
     setLoaded(false);
     setLoadFailed(false);
@@ -214,12 +224,10 @@ export function GamePlayer({
   const manualRestore = async () => {
     const handle = saveHandleRef.current;
     if (busy || !handle || !window.confirm('Load cloud progress? If it differs, this device’s current save will be kept as a local backup.')) return;
-    flushSync(() => {
-      setBusy(true);
-      setRestoreReady(false);
-      setManualMsg(null);
-    });
+    setBusy(true);
+    setManualMsg(null);
     try {
+      await releaseGameFrame();
       const result = await handle.restore();
       setManualMsg(result.restored ? 'Cloud save restored.' : result.error ?? 'No cloud save found for this game yet.');
       setLoaded(false);
@@ -241,12 +249,10 @@ export function GamePlayer({
     if (busy || !handle || !supported) return;
     const note = 'A recovery copy is kept for 30 days and can be restored from this player.';
     if (!window.confirm(`Reset ${title} for this account? This clears progress for this game only. ${note}`)) return;
-    flushSync(() => {
-      setBusy(true);
-      setManualMsg(null);
-      setRestoreReady(false);
-    });
+    setBusy(true);
+    setManualMsg(null);
     try {
+      await releaseGameFrame();
       const result = await handle.reset();
       if (!result.ok) {
         setManualMsg(result.error ?? 'Reset failed.');
@@ -269,6 +275,7 @@ export function GamePlayer({
     if (!window.confirm('Restore the progress from just before this reset? The current progress for this game is replaced.')) return;
     setBusy(true);
     try {
+      await releaseGameFrame();
       const result = await handle.restoreSnapshot(recoverySnapshotId);
       if (result.ok) {
         setRecoverySnapshotId(null);
@@ -279,6 +286,7 @@ export function GamePlayer({
       }
     } finally {
       setBusy(false);
+      setRestoreReady(true);
     }
   };
 

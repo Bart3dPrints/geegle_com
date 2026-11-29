@@ -287,6 +287,14 @@ export function createSaveSession(
     canUpload = false;
     try {
       await adapter.clear(userId);
+    } catch (error) {
+      // A running game frame in this same tab holds its IndexedDB open, so the
+      // database delete is blocked. The local keys are already gone and the
+      // next launch clears the databases before the game opens; the reset is
+      // still adopted, otherwise a stale page could keep writing old progress.
+      if (!(error instanceof Error) || !/Close other tabs|blocked/i.test(error.message)) return fail(error);
+    }
+    try {
       await remember(cloud.revision, null, cloud.epoch);
       setStatus('idle');
     } catch (error) {

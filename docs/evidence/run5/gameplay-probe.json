@@ -1,0 +1,107 @@
+{
+  "run": "RUN5",
+  "generatedAt": "2026-11-29T04:24:35.150Z",
+  "environment": {
+    "kind": "local",
+    "baseUrl": "http://127.0.0.1:5199",
+    "note": "Isolated local backend; no production data touched."
+  },
+  "method": "Programmatic pointer/keyboard events inside each game frame. Only storage the game itself wrote is recorded; no key is written by this script.",
+  "account": "run5pmx1c4a6s",
+  "games": [
+    {
+      "id": "cl2048",
+      "title": "2048",
+      "runtime": "html5",
+      "launch": "ok",
+      "loadMs": 988,
+      "keysWritten": [],
+      "keys": {},
+      "errors": [],
+      "outcome": "no-storage-observed"
+    },
+    {
+      "id": "clspacebarclicker",
+      "title": "Spacebar Clicker",
+      "runtime": "html5",
+      "launch": "ok",
+      "loadMs": 635,
+      "keysWritten": [],
+      "keys": {
+        "gd_midroll": "0",
+        "gd_debug": "true",
+        "gd_tag": "https://pubads.g.doubleclick.net/gampad/ads?sz=640x480&iu=/124319096/external/single_ad_samples&ciu_szs=300x250&impl=s&g"
+      },
+      "errors": [
+        "Permissions policy violation: unload is not allowed in this document.",
+        "The Cross-Origin-Opener-Policy header has been ignored, because the URL's origin was untrustworthy. It was defined either in the final response or a redirect. Please deliver the response using the HTTPS protocol. You can also use the 'localhost' origin instead. See https://www.w3.org/TR/powerful-fea"
+      ],
+      "outcome": "no-storage-observed"
+    },
+    {
+      "id": "clblockblast",
+      "title": "Block Blast",
+      "runtime": "unity",
+      "launch": "ok",
+      "loadMs": 579,
+      "keysWritten": [],
+      "keys": {},
+      "errors": [],
+      "outcome": "no-storage-observed"
+    },
+    {
+      "id": "cl3dash",
+      "title": "3 Dash",
+      "runtime": "unity",
+      "launch": "ok",
+      "loadMs": 706,
+      "keysWritten": [],
+      "keys": {},
+      "errors": [
+        "Permissions policy violation: unload is not allowed in this document.",
+        "Failed init player data\n",
+        "CRASH Init Leaderboard:  Cannot read properties of null (reading 'getLeaderboards')",
+        "Failed - Game Ready"
+      ],
+      "outcome": "no-storage-observed"
+    },
+    {
+      "id": "cl10bullets",
+      "title": "10 Bullets",
+      "runtime": "ruffle",
+      "launch": "ok",
+      "loadMs": 391,
+      "keysWritten": [],
+      "keys": {},
+      "errors": [
+        "Failed to load resource: net::ERR_CONNECTION_RESET",
+        "Access to fetch at 'http://games.mochiads.com/c/p/10-bullets/bcf2c53a83a384721a5a483fcba365ad262448cd.swf' from origin 'http://127.0.0.1:5199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "outcome": "no-storage-observed"
+    },
+    {
+      "id": "cl13bones",
+      "title": "13 Bones",
+      "runtime": "emscripten",
+      "launch": "ok",
+      "loadMs": 444,
+      "keysWritten": [],
+      "keys": {},
+      "errors": [
+        "WARNING: 2D MSAA is not yet supported for GLES3.",
+        "   at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2758)",
+        "ERROR: Screen space AA is currently unavailable on the Compatibility renderer.",
+        "   at: viewport_set_screen_space_aa (servers/rendering/renderer_viewport.cpp:1377)"
+      ],
+      "outcome": "no-storage-observed"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "storageWriteObserved": 0,
+    "noStorageObserved": 6,
+    "failed": 0,
+    "restoredInNewSession": 0
+  }
+}

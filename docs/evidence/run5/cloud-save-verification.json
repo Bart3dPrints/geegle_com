@@ -1,0 +1,172 @@
+{
+  "run": "RUN5",
+  "generatedAt": "2026-11-29T04:18:54.023Z",
+  "environment": {
+    "kind": "local",
+    "api": "http://127.0.0.1:55321",
+    "baseUrl": "http://127.0.0.1:5199",
+    "note": "Isolated local Supabase stack; no production database was touched."
+  },
+  "game": {
+    "id": "clthedude",
+    "title": "The Dude"
+  },
+  "accounts": {
+    "a": "run5amx1bwzr7wes5",
+    "b": "run5bmx1bwzr7wes5"
+  },
+  "probeNote": "The probe key is written by this script inside the game frame; it proves the save mechanism, not that the game itself saves.",
+  "results": [
+    {
+      "name": "account A signs up and receives a permanent UUID",
+      "ok": true,
+      "detail": "c9018671-3d9a-4a63-b636-650f4f2a985c"
+    },
+    {
+      "name": "game launches in the player (The Dude)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the game frame writes only into the account namespace",
+      "ok": true,
+      "detail": "geegle-game:clthedude:c9018671-3d9a-4a63-b636-650f4f2a985c:run5probe"
+    },
+    {
+      "name": "platform credentials are not readable by page scripts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manual save reports success",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the save row is stored for the account and game",
+      "ok": true,
+      "detail": "908fdba3-e68a-4afb-8588-f99dc4800368"
+    },
+    {
+      "name": "the save row carries a reset epoch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a second session restores the same progress before play",
+      "ok": true,
+      "detail": "level-7"
+    },
+    {
+      "name": "account B signs up with its own UUID",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "account B does not see account A’s local progress",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "RLS blocks account B from reading A’s saves",
+      "ok": true,
+      "detail": "200 rows=0"
+    },
+    {
+      "name": "RLS rejects a write with another account’s user_id",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "an offline save fails without losing local progress",
+      "ok": true,
+      "detail": "offline message shown"
+    },
+    {
+      "name": "the same save succeeds after reconnecting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reconnected sync stored the newer progress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reset reports that the game starts from scratch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reset clears this game’s local progress",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "reset leaves a tombstone in the cloud",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reset keeps exactly one recoverable snapshot",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "the recovery snapshot expires after 30 days",
+      "ok": true,
+      "detail": "30.000000555555555 days"
+    },
+    {
+      "name": "reset leaves another game’s data untouched",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the stale session is still open before the retry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a stale device is told the progress was reset",
+      "ok": true,
+      "detail": "This game’s progress was reset on another device. This device’s older progress was discarded."
+    },
+    {
+      "name": "stale progress is discarded, not uploaded",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "the reset tombstone survives the stale write attempt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the recovery snapshot is restored",
+      "ok": true,
+      "detail": "Previous progress restored."
+    },
+    {
+      "name": "the pre-reset progress is back in the game frame",
+      "ok": true,
+      "detail": "level-8"
+    },
+    {
+      "name": "the restored progress is written back to the cloud",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "switching accounts never shows the previous account’s progress",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "signing back in restores the account’s own save",
+      "ok": true,
+      "detail": "level-8"
+    }
+  ],
+  "failures": 0
+}
