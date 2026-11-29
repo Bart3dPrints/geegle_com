@@ -8,6 +8,7 @@ import {
   Clock3,
   Dices,
   Grid3X3,
+  History,
   LayoutDashboard,
   List,
   ListOrdered,
@@ -75,6 +76,7 @@ export function LibraryToolbar({
   collectionCount,
   onOpenLayouts,
   layoutLocked,
+  onOpenHistory,
 }: {
   view: CardView;
   size: CardSize;
@@ -93,6 +95,7 @@ export function LibraryToolbar({
   collectionCount: number;
   onOpenLayouts: () => void;
   layoutLocked: boolean;
+  onOpenHistory: () => void;
 }) {
   return (
     <div className="mb-4 flex flex-wrap items-center gap-2" data-library-toolbar>
@@ -152,6 +155,16 @@ export function LibraryToolbar({
           title={`Random game in ${categoryLabel}`}
         >
           <Dices size={14} /> {categoryLabel}
+        </button>
+        <button
+          type="button"
+          className="btn-secondary py-1.5 text-xs"
+          onClick={onOpenHistory}
+          data-history-open
+          data-tutorial="library-history"
+          title="Games you have launched on this account"
+        >
+          <History size={14} /> History
         </button>
         <button
           type="button"

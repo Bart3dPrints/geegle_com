@@ -1,9 +1,92 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
-    </head>
-    <body>
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfjOZWlYqoxI-wwxf7BaKjXYN7IGCc1ksge9FME5LBv852Jew/viewform?usp=publish-editorl" style="width: 100vw; height: 100vh; border: none;" frameborder="0" allow="fullscreen" object-fit:screen;></iframe>
-        </body>
-        </html>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Geegle Feedback</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #fafafa; }
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #171717;
+    }
+    #context {
+      display: none;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.75rem 1rem;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+    #context.visible { display: flex; }
+    #context strong { font-weight: 600; }
+    #context code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      background: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      border-radius: 4px;
+      padding: 0.05rem 0.3rem;
+    }
+    #context button {
+      margin-left: auto;
+      flex-shrink: 0;
+      font: inherit;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #d4d4d4;
+      background: #fafafa;
+      cursor: pointer;
+    }
+    iframe { flex: 1 1 auto; width: 100%; border: none; min-height: 0; }
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #171717; }
+      body { color: #f5f5f5; }
+      #context { background: #262626; border-color: #404040; }
+      #context code { background: #171717; border-color: #404040; }
+      #context button { background: #333333; border-color: #525252; color: #f5f5f5; }
+    }
+  </style>
+</head>
+<body>
+  <!-- The Geegle shell opens this page with ?game=<id>&name=<title>. The Google
+       Form itself cannot accept prefilled answers, so the identifier is shown
+       here, ready to copy, instead of pretending the form knows about it. -->
+  <div id="context" role="status" aria-live="polite">
+    <div>
+      Reporting about <strong id="game-name"></strong> (<code id="game-id"></code>).
+      Use “Copy details” in the dialog so the identifier is included in your answer.
+    </div>
+    <button type="button" id="copy">Copy identifier</button>
+  </div>
+  <iframe
+    title="Geegle feedback form"
+    src="https://docs.google.com/forms/d/e/1FAIpQLSfjOZWlYqoxI-wwxf7BaKjXYN7IGCc1ksge9FME5LBv852Jew/viewform?usp=publish-editorl"
+    allow="fullscreen"
+  ></iframe>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('game');
+      if (!id) return;
+      var name = params.get('name') || id;
+      document.getElementById('game-name').textContent = name;
+      document.getElementById('game-id').textContent = id;
+      document.getElementById('context').classList.add('visible');
+      document.title = 'Report an issue with ' + name + ' — Geegle Feedback';
+      document.getElementById('copy').addEventListener('click', function () {
+        var text = 'Feedback about: ' + name + '\nIdentifier: ' + id;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(function () {
+            document.getElementById('copy').textContent = 'Copied';
+          }, function () {});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

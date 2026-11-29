@@ -107,6 +107,39 @@ export async function loadRecent(userId: string | null): Promise<OpResult<string
   const { data, error } = await supabase.from(T.recent).select('game_id').eq('user_id', userId).order('played_at', { ascending: false }).limit(RECENT_CAP + 1);
   return error ? { ok: false, error: error.message } : { ok: true, data: libraryIds((data ?? []).map((row) => row.game_id)).slice(0, RECENT_CAP) };
 }
+export interface HistoryEntry {
+  id: string;
+  /** ISO timestamp of the last genuine launch, when the account recorded one. */
+  playedAt: string | null;
+}
+
+/**
+ * The account's gameplay history: one row per game, newest launch first.
+ * Rows come only from `trackPlay`, which the shell calls when a game actually
+ * launches, so favourites, the queue and search results never appear here.
+ */
+export async function loadRecentHistory(userId: string | null): Promise<OpResult<HistoryEntry[]>> {
+  if (!userId || !isSupabaseConfigured) {
+    return { ok: true, data: readStringArray(RECENT_KEY).map((id) => ({ id, playedAt: null })) };
+  }
+  const { data, error } = await supabase
+    .from(T.recent)
+    .select('game_id,played_at')
+    .eq('user_id', userId)
+    .order('played_at', { ascending: false })
+    .limit(RECENT_CAP + 1);
+  if (error) return { ok: false, error: error.message };
+  const seen = new Set<string>();
+  const rows: HistoryEntry[] = [];
+  for (const row of data ?? []) {
+    const id = stableGameId(row.game_id as string);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    rows.push({ id, playedAt: (row.played_at as string | null) ?? null });
+  }
+  return { ok: true, data: rows.slice(0, RECENT_CAP) };
+}
+
 export function writeThemeLocal(theme: ThemePreference) { try { localStorage.setItem(THEME_KEY, theme); } catch { /* Storage may be disabled. */ } }
 export async function saveTheme(theme: ThemePreference, userId: string | null): Promise<OpResult<null>> { if (!userId || !isSupabaseConfigured) { writeThemeLocal(theme); return { ok: true }; } const { error } = await supabase.from(T.settings).upsert({ id: userId, theme }); return error ? { ok: false, error: error.message } : { ok: true }; }
 export async function loadTheme(userId: string | null): Promise<OpResult<string | null>> { if (!userId || !isSupabaseConfigured) { try { return { ok: true, data: localStorage.getItem(THEME_KEY) }; } catch { return { ok: true, data: null }; } } const { data, error } = await supabase.from(T.settings).select('theme').eq('id', userId).maybeSingle(); return error ? { ok: false, error: error.message } : { ok: true, data: data?.theme ?? null }; }

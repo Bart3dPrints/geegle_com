@@ -23,6 +23,7 @@ import {
   loadFavorites,
   trackPlay,
   loadRecent,
+  loadRecentHistory,
   loadTheme,
   saveServerDefault,
   loadServerDefaults,
@@ -44,6 +45,7 @@ import { Library } from './components/Library';
 import { GameCard } from './components/GameCard';
 import { LibraryToolbar } from './components/LibraryToolbar';
 import { QueuePanel } from './components/QueuePanel';
+import { HistoryPanel, type HistoryRow } from './components/HistoryPanel';
 import { CollectionsPanel } from './components/CollectionsPanel';
 import { DockEditor, LayoutEditor } from './components/LayoutEditor';
 import { QuickDock } from './components/QuickDock';
@@ -262,6 +264,8 @@ export default function App() {
   const [appearance, setAppearance] = useState<AppearanceSettings>(DEFAULT_APPEARANCE_SETTINGS);
   const [solarNow, setSolarNow] = useState(() => new Date());
   const [queueOpen, setQueueOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyRows, setHistoryRows] = useState<HistoryRow[]>([]);
   const [collectionsOpen, setCollectionsOpen] = useState(false);
   const [layoutOpen, setLayoutOpen] = useState(false);
   const [dockEditorOpen, setDockEditorOpen] = useState(false);
@@ -1447,6 +1451,17 @@ export default function App() {
 
       {youtubeOpen && <YouTubeApp onExit={() => setYoutubeOpen(false)} />}
 
+      {historyOpen && (
+        <HistoryPanel
+          rows={historyRows}
+          onLaunch={(game) => {
+            setHistoryOpen(false);
+            void launch(game);
+          }}
+          onClose={() => setHistoryOpen(false)}
+        />
+      )}
+
       {queueOpen && (
         <QueuePanel
           entries={custom.queueEntries}
@@ -1573,6 +1588,20 @@ export default function App() {
                   : CATEGORIES.find((entry) => entry.key === category)?.label ?? 'category'
               }
               onOpenQueue={() => setQueueOpen(true)}
+              onOpenHistory={() => {
+                setHistoryOpen(true);
+                void loadRecentHistory(userId).then((result) => {
+                  if (!result.ok || !result.data) {
+                    if (result.error) setSyncError(`Could not load gameplay history: ${result.error}`);
+                    return;
+                  }
+                  const rows = result.data.flatMap((row) => {
+                    const game = SEARCHABLE.find((candidate) => candidate.id === row.id);
+                    return game ? [{ game, playedAt: row.playedAt }] : [];
+                  });
+                  setHistoryRows(rows);
+                });
+              }}
               queueCount={custom.queue.length}
               onOpenCollections={() => setCollectionsOpen(true)}
               collectionCount={custom.collections.filter((entry) => !entry.collection.deletedAt).length}

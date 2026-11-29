@@ -1,7 +1,9 @@
 // Report an issue with a game or application through the existing Feedback
-// form. The stable catalog identifier is included automatically in the copied
-// summary, so a report can never be about the wrong entry. No new reporting
-// platform is created and no internal role is named.
+// form. The stable catalog identifier travels with the link
+// (?game=<id>&name=<title>), so the form page shows exactly which entry is
+// being reported, and the same details are one click away on the clipboard
+// because the external Google Form cannot accept prefilled answers. No new
+// reporting platform is created and no internal role is named.
 
 import { useState } from 'react';
 import { Check, Copy, ExternalLink, X } from 'lucide-react';
@@ -50,7 +52,8 @@ export function ReportIssueDialog({ game, onClose }: { game: GameEntry; onClose:
           </button>
         </div>
         <p className="mb-2 text-xs text-[var(--geegle-muted)]">
-          This opens Geegle's existing feedback form. Copy the details first so the game identifier is included.
+          This opens Geegle's existing feedback form with {game.title} and its identifier attached. The form cannot accept
+          pre-filled answers, so copy the details and paste them into the form.
         </p>
         <textarea
           className="input mb-2 min-h-[120px] font-mono text-[11px]"
@@ -65,7 +68,7 @@ export function ReportIssueDialog({ game, onClose }: { game: GameEntry; onClose:
           </button>
           <a
             className="btn-primary py-1.5 text-sm"
-            href="/games/suggestions.html"
+            href={`/games/suggestions.html?game=${encodeURIComponent(game.id)}&name=${encodeURIComponent(game.title)}`}
             target="_blank"
             rel="noopener noreferrer"
           >

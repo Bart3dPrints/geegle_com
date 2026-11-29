@@ -927,9 +927,9 @@ const RUN_4_3B_STEPS: Record<string, { target: string; instruction: string }> = 
       'Pick a random game from the whole library, or use the second button to pick one from the category you selected.',
   },
   'library.history': {
-    target: 'recently-played',
+    target: 'library-history',
     instruction:
-      'Recently Played is built only from games you actually launched. Turn it on in Preferences, where it is off by default.',
+      'Open History to see the games you actually launched on this account, newest first, with the time of the last launch. Continue is still available in the toolbar.',
   },
   'library.continue': {
     target: 'continue-playing',
