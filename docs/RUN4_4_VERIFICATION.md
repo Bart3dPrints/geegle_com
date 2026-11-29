@@ -87,7 +87,7 @@ Alternative names are additive only; existing curated aliases in
 `Street Fighter II`, `SSB`, `MK64`, `SMA2`, `1v1 LOL`. Generic keywords and
 invented spelling variants are **not** added — only documented names are present.
 
-Research ran in twelve independent batches (`scripts/run44/research/batch-a…o.json`),
+Research ran in sixteen independent batches (`scripts/run44/research/batch-a…p.json`),
 each validated by the shared schema before it can be merged. When a later batch
 re-described an already-researched id, the fields were merged into the original
 sourced record instead of creating a duplicate or silently overwriting it.
