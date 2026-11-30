@@ -19,6 +19,29 @@ export interface PerformanceSettings {
   prioritizeVisibleArtwork: boolean;
   /** Let the browser skip painting offscreen sections. */
   deferOffscreenSections: boolean;
+  /**
+   * Low-end device mode: one switch for the combination that actually matters
+   * on a weak Chromebook (no blur, no ambient wash, no wallpaper filtering, no
+   * decorative animation, a smaller virtualized overscan). An explicit choice
+   * always wins; the initial value is a cautious capability guess.
+   */
+  lowEndMode: boolean;
+}
+
+/**
+ * A deliberately conservative guess: only devices that report very little
+ * memory or very few cores are suggested low-end mode. Nothing is fingerprinted
+ * and the visitor can switch it off at any time.
+ */
+export function suggestsLowEndMode(): boolean {
+  try {
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    const cores = navigator.hardwareConcurrency;
+    return (typeof memory === 'number' && memory > 0 && memory <= 4) ||
+      (typeof cores === 'number' && cores > 0 && cores <= 4);
+  } catch {
+    return false;
+  }
 }
 
 export const DEFAULT_PERFORMANCE_SETTINGS: PerformanceSettings = {
@@ -29,6 +52,7 @@ export const DEFAULT_PERFORMANCE_SETTINGS: PerformanceSettings = {
   simplified: false,
   prioritizeVisibleArtwork: true,
   deferOffscreenSections: false,
+  lowEndMode: false,
 };
 
 function record(value: unknown): Record<string, unknown> {
@@ -49,6 +73,7 @@ export function parsePerformanceSettings(value: unknown): PerformanceSettings {
     // Visible-first artwork is the safer default (fewer bytes offscreen).
     prioritizeVisibleArtwork: row.prioritizeVisibleArtwork !== false,
     deferOffscreenSections: flag('deferOffscreenSections'),
+    lowEndMode: typeof row.lowEndMode === 'boolean' ? row.lowEndMode : suggestsLowEndMode(),
   };
 }
 
@@ -68,6 +93,10 @@ export interface ResolvedRendering {
   advanced: AdvancedAppearance;
   /** True when the chosen wallpaper exists but is intentionally not drawn. */
   wallpaperSuppressed: boolean;
+  /** True when low-end device mode is active. */
+  lowEnd: boolean;
+  /** Cards kept mounted above and below the viewport. */
+  overscanCards: number;
 }
 
 /**
@@ -90,11 +119,16 @@ export function resolveRendering({
   systemReducedMotion: boolean;
   defaultAdvanced: AdvancedAppearance;
 }): ResolvedRendering {
-  const effectiveAdvanced = performance.simplified ? defaultAdvanced : advanced;
-  const wallpaperSuppressed = Boolean(wallpaper) && (performance.disableWallpaper || performance.simplified);
-  const blur = !performance.reduceBlur && !performance.simplified;
+  const lowEnd = performance.lowEndMode;
+  const base = performance.simplified ? defaultAdvanced : advanced;
+  // Low-end mode keeps the visitor's shape and colour choices but removes the
+  // filters that cost the most on weak integrated graphics.
+  const effectiveAdvanced = lowEnd ? { ...base, wallpaperBlur: 0 } : base;
+  const wallpaperSuppressed =
+    Boolean(wallpaper) && (performance.disableWallpaper || performance.simplified || lowEnd);
+  const blur = !performance.reduceBlur && !performance.simplified && !lowEnd;
   return {
-    animations: !(performance.reduceAnimations || performance.simplified || systemReducedMotion),
+    animations: !(performance.reduceAnimations || performance.simplified || systemReducedMotion || lowEnd),
     blur,
     ambient: ambientEnabled && !performance.disableAmbient && !performance.simplified && blur,
     wallpaper: Boolean(wallpaper) && !wallpaperSuppressed,
@@ -104,5 +138,7 @@ export function resolveRendering({
     systemReducedMotion,
     advanced: effectiveAdvanced,
     wallpaperSuppressed,
+    lowEnd,
+    overscanCards: lowEnd ? 16 : 50,
   };
 }

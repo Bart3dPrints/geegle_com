@@ -24,3 +24,6 @@ dist-ssr
 .secrets/
 
 supabase/.temp/
+
+# Run 7A performance screenshots are reproducible from scripts/perf
+scripts/perf/results/*.png

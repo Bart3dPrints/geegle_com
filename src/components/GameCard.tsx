@@ -9,7 +9,7 @@
 // theme. Artwork is only loaded when visible-first loading is enabled and the
 // card is near the viewport.
 
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { Info, Star } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { GameEntry } from '../types';
@@ -24,7 +24,7 @@ export type CardSize = 'compact' | 'default' | 'large';
 
 const INFO_DELAY_MS = 3000;
 
-export function GameCard({
+function GameCardImpl({
   game,
   onLaunch,
   isFavorite,
@@ -38,7 +38,8 @@ export function GameCard({
   aggregate,
   info,
   prioritizeArtwork = false,
-  reduceAnimations = false,}: {
+  reduceAnimations = false,
+  probe = false,}: {
   game: GameEntry;
   onLaunch: () => void;
   isFavorite?: boolean;
@@ -57,7 +58,9 @@ export function GameCard({
   /** Load artwork only once the card is near the viewport. */
   prioritizeArtwork?: boolean;
   /** Skip the hover lift when animations are reduced. */
-  reduceAnimations?: boolean;}) {
+  reduceAnimations?: boolean;
+  /** Offscreen measuring copy: it must never appear in card counts or queries. */
+  probe?: boolean;}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [nearViewport, setNearViewport] = useState(!prioritizeArtwork);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -133,6 +136,7 @@ export function GameCard({
     <button
       className="flex w-full items-center gap-3 text-left"
       onClick={onLaunch}
+      data-card-focus=""
       aria-label={`${game.kind === 'app' ? 'Open' : 'Play'} ${game.title}`}
     >
       <span
@@ -157,6 +161,7 @@ export function GameCard({
     <button
       className="block w-full text-left"
       onClick={onLaunch}
+      data-card-focus=""
       aria-label={`${game.kind === 'app' ? 'Open' : 'Play'} ${game.title}`}
     >
       <div className={`flex items-center justify-center overflow-hidden bg-neutral-200 ${gridAspect}`}>
@@ -180,8 +185,9 @@ export function GameCard({
   return (
     <div
       ref={cardRef}
-      data-card=""
-      data-card-id={game.id}
+      data-card={probe ? undefined : ''}
+      data-card-id={probe ? undefined : game.id}
+      data-probe={probe ? '' : undefined}
       data-tutorial={dataTutorial}
       onPointerEnter={startHoverTimer}
       onPointerLeave={stopHoverTimer}
@@ -255,6 +261,13 @@ export function GameCard({
     </div>
   );
 }
+
+/**
+ * Cards re-receive identical props while the visitor scrolls (stable handlers,
+ * cached information actions and stable data maps), so memoization turns every
+ * scroll frame into a no-op for mounted cards.
+ */
+export const GameCard = memo(GameCardImpl);
 
 export function EmptyState({ title, body }: { title: string; body: string }) {
   return (

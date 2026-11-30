@@ -4,7 +4,7 @@
 // secondary password page. Logout awaits the running game's real final save.
 
 import { flushSync } from 'react-dom';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import {
   User as UserIcon,
   LogOut,
@@ -48,16 +48,53 @@ import {
   type AppearanceSettings,
 } from './lib/userData';
 import { FOOTER_TEXT, SITE_TITLE } from './lib/brand';
-import { Library } from './components/Library';
-import { GameCard } from './components/GameCard';
+/** Wraps a lazily loaded feature so its chunk loads on first use, not at boot. */
+function deferred<P extends object>(Component: ComponentType<P>) {
+  return function DeferredFeature(props: P) {
+    return (
+      <Suspense fallback={null}>
+        <Component {...props} />
+      </Suspense>
+    );
+  };
+}
+const Library = deferred(
+  lazy(() => import('./components/Library').then((module) => ({ default: module.Library }))),
+);
+const AppsGrid = deferred(
+  lazy(() => import('./components/AppsGrid').then((module) => ({ default: module.AppsGrid }))),
+);
+const GamePlayer = deferred(
+  lazy(() => import('./components/GamePlayer').then((module) => ({ default: module.GamePlayer }))),
+);
+const YouTubeApp = deferred(
+  lazy(() => import('./components/YouTubeApp').then((module) => ({ default: module.YouTubeApp }))),
+);
+
 import { LibraryToolbar } from './components/LibraryToolbar';
-import { QueuePanel } from './components/QueuePanel';
-import { HistoryPanel, type HistoryRow } from './components/HistoryPanel';
-import { CollectionsPanel } from './components/CollectionsPanel';
-import { DockEditor, LayoutEditor } from './components/LayoutEditor';
+import type { HistoryRow } from './components/HistoryPanel';
+const QueuePanel = deferred(
+  lazy(() => import('./components/QueuePanel').then((module) => ({ default: module.QueuePanel }))),
+);
+const HistoryPanel = deferred(
+  lazy(() => import('./components/HistoryPanel').then((module) => ({ default: module.HistoryPanel }))),
+);
+const CollectionsPanel = deferred(
+  lazy(() => import('./components/CollectionsPanel').then((module) => ({ default: module.CollectionsPanel }))),
+);
+const LayoutEditor = deferred(
+  lazy(() => import('./components/LayoutEditor').then((module) => ({ default: module.LayoutEditor }))),
+);
+const DockEditor = deferred(
+  lazy(() => import('./components/LayoutEditor').then((module) => ({ default: module.DockEditor }))),
+);
 import { QuickDock } from './components/QuickDock';
-import { ShareDialog } from './components/ShareDialog';
-import { ReportIssueDialog } from './components/ReportIssueDialog';
+const ShareDialog = deferred(
+  lazy(() => import('./components/ShareDialog').then((module) => ({ default: module.ShareDialog }))),
+);
+const ReportIssueDialog = deferred(
+  lazy(() => import('./components/ReportIssueDialog').then((module) => ({ default: module.ReportIssueDialog }))),
+);
 import { WallpaperLayer } from './components/WallpaperLayer';
 import { useLibraryCustomization } from './hooks/useLibraryCustomization';
 import { applyAdvancedAppearance } from './theme/advanced';
@@ -65,14 +102,18 @@ import { resolveRendering } from './lib/performanceSettings';
 import { DEFAULT_ADVANCED_APPEARANCE } from './lib/appearanceAdvanced';
 import { daylightAt, solarEvents } from './lib/sun';
 import { loadSocial } from './lib/friends';
-import { GamePlayer } from './components/GamePlayer';
 import { LibraryNotice } from './components/LibraryNotice';
 import { ProxyNotice } from './components/ProxyNotice';
 import { ProxyCard } from './components/ProxyCard';
-import { YouTubeApp } from './components/YouTubeApp';
-import { Friends } from './components/Friends';
-import { Chat } from './components/Chat';
-import { Notifications } from './components/Notifications';
+const Friends = deferred(
+  lazy(() => import('./components/Friends').then((module) => ({ default: module.Friends }))),
+);
+const Chat = deferred(
+  lazy(() => import('./components/Chat').then((module) => ({ default: module.Chat }))),
+);
+const Notifications = deferred(
+  lazy(() => import('./components/Notifications').then((module) => ({ default: module.Notifications }))),
+);
 import { VisitorCounter } from './components/VisitorCounter';
 import { useSocialPresence } from './hooks/useSocialPresence';
 import { DevelopmentNotice } from './components/DevelopmentNotice';
@@ -86,19 +127,24 @@ import {
   shortcutMatches,
   type NavigationShortcut,
 } from './lib/navigationShortcut';
-import { Settings, type SettingsTab } from './components/Settings';
+import type { SettingsTab } from './components/Settings';
+const Settings = deferred(
+  lazy(() => import('./components/Settings').then((module) => ({ default: module.Settings }))),
+);
 import { SearchLanding } from './components/SearchLanding';
 import { PROXY_SERVICES, proxyUrl } from './data/proxies';
 import { DEFAULT_APPEARANCE, readCachedAppearance, type LandingAppearance } from './landing/appearance';
 import type { CloudSaveHandle } from './lib/cloudSaves';
-import { buildSearchIndex, searchIndex } from './lib/search';
-import { AdvancedFilters } from './components/AdvancedFilters';
+import { searchIndex } from './lib/search';
+import { appIndex, gameIndex, warmCatalogIndexes } from './lib/catalogSearchIndex';
+const AdvancedFilters = deferred(
+  lazy(() => import('./components/AdvancedFilters').then((module) => ({ default: module.AdvancedFilters }))),
+);
 import {
   EMPTY_FILTERS,
   activeFilterCount,
   applyAdvancedFilters,
   countFacets,
-  filtersActive,
   type AdvancedFilters as AdvancedFilterState,
 } from './lib/catalogFilters';
 import { capabilitiesOf } from './lib/gameMetadata';
@@ -108,9 +154,13 @@ import { LibrarySearchBar } from './components/LibrarySearchBar';
 import { PasswordInput } from './components/PasswordInput';
 import { AccountReminder } from './components/AccountReminder';
 import { VersionBadge } from './components/VersionBadge';
-import { ReleaseAnnouncement } from './components/ReleaseAnnouncement';
+const ReleaseAnnouncement = deferred(
+  lazy(() => import('./components/ReleaseAnnouncement').then((module) => ({ default: module.ReleaseAnnouncement }))),
+);
 import { StartupAnimation } from './components/StartupAnimation';
-import { TutorialOverlay } from './components/tutorial/TutorialOverlay';
+const TutorialOverlay = deferred(
+  lazy(() => import('./components/tutorial/TutorialOverlay').then((module) => ({ default: module.TutorialOverlay }))),
+);
 import { useTutorial } from './tutorials/useTutorial';
 import type {
   TutorialNavigation,
@@ -139,7 +189,6 @@ import { loadTabIdentity, saveTabIdentity } from './lib/userData';
 import { forgetSavedAccount, rememberSession, refreshRememberedToken } from './lib/accounts';
 import { fontStack, timeSettingsOf } from './lib/personalization';
 import { applyTheme } from './theme/apply';
-import type { CardSize, CardView } from './components/GameCard';
 import { resolveTheme } from './theme/palette';
 import { AmbientLayer } from './theme/Ambient';
 import {
@@ -359,6 +408,10 @@ export default function App() {
   const [releaseDismissed, setReleaseDismissed] = useState(false);
   const [startupStage, setStartupStage] = useState<'off' | 'wordmark' | 'reveal'>('off');
   const startupTimer = useRef<number | undefined>(undefined);
+  // The catalog is mounted only after the startup overlay has had a painted
+  // frame. Mounting 2,700 cards in the same commit as the wordmark is what used
+  // to turn the unlock into a multi-second gray screen.
+  const [contentReady, setContentReady] = useState(true);
 
   const [tab, setTab] = useState<Tab>('games');
   const [chatTarget, setChatTarget] = useState<{
@@ -397,7 +450,9 @@ export default function App() {
     setReleaseAck(null);
     setReleaseLoaded(false);
     setReleaseDismissed(false);
-    setStartupStage('off');
+    // The startup stage belongs to the entry sequence alone. Resetting it here
+    // killed the wordmark whenever the auth session resolved just after the
+    // visitor had already unlocked the library.
     setTheme('system');
     setSyncError(null);
     setNicknames(loadNicknames(userId));
@@ -636,7 +691,7 @@ export default function App() {
   const dateText = formatDate(now, timeSettings);
 
   // One presence subscription serves both the visitor counter and Friends.
-  const presence = useSocialPresence({ userId, enabled: !showLanding });
+  const presence = useSocialPresence({ userId, enabled: !showLanding && startupStage === 'off' });
 
   // The library notice appears on entry unless the user opted out permanently.
   useEffect(() => {
@@ -786,11 +841,30 @@ export default function App() {
     consumeStartupPending();
     if (reduceMotion || !startupAnimation) {
       setStartupStage('off');
+      setContentReady(true);
       return;
     }
     window.clearTimeout(startupTimer.current);
+    setContentReady(false);
     setStartupStage('wordmark');
+    // Fetch (never mount) the catalog chunk while the ink is being drawn, so
+    // the library is ready the moment the wordmark hands over.
+    void import('./components/Library');
   }, [reduceMotion, startupAnimation]);
+
+  // Two frames: the first commits the overlay, the second lands after it has
+  // been painted. Only then may the expensive catalog work begin.
+  useEffect(() => {
+    if (startupStage !== 'wordmark' || contentReady) return;
+    let second = 0;
+    const first = window.requestAnimationFrame(() => {
+      second = window.requestAnimationFrame(() => setContentReady(true));
+    });
+    return () => {
+      window.cancelAnimationFrame(first);
+      window.cancelAnimationFrame(second);
+    };
+  }, [startupStage, contentReady]);
 
   // Popups wait for the startup screen: an entry notice, release note, tour or
   // reminder must not cover the wordmark or the reveal it is part of.
@@ -806,7 +880,10 @@ export default function App() {
     const landingVisible = showLanding;
     const trigger = () => {
       if (landingVisible) return;
-      if (consumeStartupPending()) setStartupStage('wordmark');
+      if (consumeStartupPending()) {
+        setContentReady(false);
+        setStartupStage('wordmark');
+      }
     };
     trigger();
     return onEntryUnlock(trigger);
@@ -923,14 +1000,30 @@ export default function App() {
     return () => window.removeEventListener('popstate', navigate);
   }, [showLanding, openLanding]);
 
-  // The search indexes are rebuilt only when this account's nicknames change,
-  // never per keystroke.
-  const gameSearchIndex = useMemo(() => buildSearchIndex(SEARCHABLE, nicknames), [nicknames]);
-  const appSearchIndex = useMemo(() => buildSearchIndex(APPS_GRID, nicknames), [nicknames]);
+  // Search indexes are built the first time a search needs them and reused
+  // until this account's nicknames change. The landing page never builds them.
+  const gameSearchIndex = useCallback(
+    () => gameIndex(SEARCHABLE, nicknames),
+    [nicknames],
+  );
+  const appSearchIndex = useCallback(() => appIndex(APPS_GRID, nicknames), [nicknames]);
+
+  // Warm both indexes as separate idle tasks once the library is on screen.
+  useEffect(() => {
+    if (showLanding) return;
+    let cancel: (() => void) | null = null;
+    const timer = window.setTimeout(() => {
+      cancel = warmCatalogIndexes(SEARCHABLE, APPS_GRID, nicknames);
+    }, 900);
+    return () => {
+      window.clearTimeout(timer);
+      cancel?.();
+    };
+  }, [showLanding, nicknames]);
 
   const suggestions = useMemo(
     () => (searchOpen && searchInput.trim()
-      ? searchIndex(gameSearchIndex, searchInput, 6).map((result) => result.entry)
+      ? searchIndex(gameSearchIndex(), searchInput, 6).map((result) => result.entry)
       : []),
     [searchOpen, searchInput, gameSearchIndex]
   );
@@ -939,7 +1032,7 @@ export default function App() {
   // facets then narrow that result, so their counts describe the current view.
   const searchedGames = useMemo(() => {
     const base = searchQuery
-      ? searchIndex(gameSearchIndex, searchQuery, GAME_ENTRIES.length).map((result) => result.entry)
+      ? searchIndex(gameSearchIndex(), searchQuery, GAME_ENTRIES.length).map((result) => result.entry)
       : GAME_ENTRIES;
     return category === 'all' ? base : base.filter((entry) => entry.categories.includes(category as never));
   }, [searchQuery, category, gameSearchIndex]);
@@ -953,7 +1046,7 @@ export default function App() {
 
   const filteredApps = useMemo(
     () => (searchQuery
-      ? searchIndex(appSearchIndex, searchQuery, APPS_GRID.length).map((result) => result.entry)
+      ? searchIndex(appSearchIndex(), searchQuery, APPS_GRID.length).map((result) => result.entry)
       : APPS_GRID),
     [searchQuery, appSearchIndex]
   );
@@ -1101,6 +1194,11 @@ export default function App() {
     signedIn: Boolean(userId),
   });
   const layoutHidden = custom.prefs.hiddenSections;
+
+  // The catalog is sorted once per data change; sorting 2,700 entries during
+  // every render (and on every scroll frame) was pure waste.
+  const { sortGames } = custom;
+  const sortedGames = useMemo(() => sortGames(filteredGames), [sortGames, filteredGames]);
 
   // Friends available for collection collaboration. Loaded only for accounts.
   useEffect(() => {
@@ -1871,7 +1969,7 @@ export default function App() {
             />
           )}
         </AnimatePresence>
-        {tab === 'games' && (
+        {tab === 'games' && contentReady && (
           <>
             <LibraryToolbar
               view={custom.prefs.gamesView}
@@ -1919,12 +2017,11 @@ export default function App() {
               layoutLocked={custom.prefs.layoutLocked}
             />
             <Library
-              games={custom.sortGames(filteredGames)}
+              games={sortedGames}
               favorites={favorites}
               recent={recentEntries}
               showRecent={showRecent}
               query={searchQuery}
-              filtered={filtersActive(filters)}
               headerOffset={headerOffset}
               onLaunch={launch}
               onToggleFavorite={toggleFav}
@@ -1937,72 +2034,27 @@ export default function App() {
               prioritizeArtwork={rendering.prioritizeVisibleArtwork}
               reduceAnimations={!rendering.animations}
               hiddenSections={layoutHidden}
+              overscanCards={rendering.overscanCards}
             />
           </>
         )}
 
         {tab === 'apps' && (
-          <section aria-label="Apps">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-0.5 rounded-md border border-[var(--geegle-border)] p-0.5" role="group" aria-label="Applications view">
-                {(['grid', 'list'] as CardView[]).map((value) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={custom.prefs.appsView === value}
-                    className={`rounded px-2 py-1 text-xs capitalize ${custom.prefs.appsView === value ? 'accent-surface' : 'hover:bg-[var(--geegle-elevated)]'}`}
-                    onClick={() => custom.setAppsView(value)}
-                  >
-                    {value}
-                  </button>
-                ))}
-              </div>
-              <div className="flex items-center gap-0.5 rounded-md border border-[var(--geegle-border)] p-0.5" role="group" aria-label="Applications card size">
-                {(['compact', 'default', 'large'] as CardSize[]).map((value) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={custom.prefs.appsSize === value}
-                    className={`rounded px-2 py-1 text-xs capitalize ${custom.prefs.appsSize === value ? 'accent-surface' : 'hover:bg-[var(--geegle-elevated)]'}`}
-                    onClick={() => custom.setAppsSize(value)}
-                  >
-                    {value}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div
-              className={
-                custom.prefs.appsView === 'list'
-                  ? 'flex flex-col gap-2'
-                  : custom.prefs.appsSize === 'compact'
-                    ? 'grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8'
-                    : custom.prefs.appsSize === 'large'
-                      ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
-                      : 'grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6'
-              }
-            >
-              {filteredApps.map((g, index) => (
-                <GameCard
-                  key={g.id}
-                  game={g}
-                  onLaunch={() => launch(g)}
-                  dataTutorial={
-                    g.id === 'youtube' ? 'youtube-card' : index === 0 ? 'app-card' : undefined
-                  }
-                  isFavorite={favorites.includes(g.id)}
-                  onToggleFavorite={() => toggleFav(g.id)}
-                  view={custom.prefs.appsView}
-                  size={custom.prefs.appsSize}
-                  nickname={custom.nicknames[g.id] ?? null}
-                  aggregate={custom.ratings.get(g.id)}
-                  info={custom.infoFor(g)}
-                  prioritizeArtwork={rendering.prioritizeVisibleArtwork}
-                  reduceAnimations={!rendering.animations}
-                />
-              ))}
-            </div>
-          </section>
+          <AppsGrid
+            apps={filteredApps}
+            view={custom.prefs.appsView}
+            size={custom.prefs.appsSize}
+            favorites={favorites}
+            nicknames={custom.nicknames}
+            ratings={custom.ratings}
+            infoFor={custom.infoFor}
+            onLaunch={launch}
+            onToggleFavorite={toggleFav}
+            prioritizeArtwork={rendering.prioritizeVisibleArtwork}
+            reduceAnimations={!rendering.animations}
+            onView={custom.setAppsView}
+            onSize={custom.setAppsSize}
+          />
         )}
 
         {tab === 'friends' && (
