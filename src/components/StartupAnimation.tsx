@@ -5,6 +5,9 @@
 // and easing. Long sweeps speed up through the middle, bars leave the pen
 // quickly, and there is a short pen-lift between letters. The finished word is
 // held, then fades while the library and its cards rise into place.
+//
+// The screen is deliberately independent of the site theme: a solid medium-dark
+// gray field and pure white ink, no wallpaper, gradient or blur showing through.
 
 import { useEffect, useState } from 'react';
 import {
@@ -14,6 +17,11 @@ import {
   WORDMARK_WIDTH_PX,
   WORDMARK_WRITING_MS,
 } from '../lib/startupWordmark';
+
+/** Solid medium-dark gray; 14.7:1 against the white wordmark. */
+const STARTUP_BACKGROUND = '#3a3a3a';
+/** Pure white ink in every theme. */
+const STARTUP_INK = '#ffffff';
 
 export function StartupAnimation({ onDone }: { onDone: () => void }) {
   const [leaving, setLeaving] = useState(false);
@@ -29,11 +37,12 @@ export function StartupAnimation({ onDone }: { onDone: () => void }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[90] flex items-center justify-center bg-[var(--geegle-bg)] transition-opacity ease-in ${
+      className={`fixed inset-0 z-[90] flex items-center justify-center transition-opacity ease-in ${
         leaving ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
-      style={{ transitionDuration: `${WORDMARK_FADE_MS}ms` }}
+      style={{ transitionDuration: `${WORDMARK_FADE_MS}ms`, backgroundColor: STARTUP_BACKGROUND }}
       data-startup-animation=""
+      data-startup-background={STARTUP_BACKGROUND}
     >
       <p className="sr-only" role="status">
         Geegle is opening.
@@ -42,7 +51,7 @@ export function StartupAnimation({ onDone }: { onDone: () => void }) {
         viewBox="0 0 640 240"
         role="img"
         aria-label="Geegle"
-        className="overflow-visible"
+        className="block overflow-visible"
         style={{ width: `min(${WORDMARK_WIDTH_PX}px, 86vw)` }}
       >
         {WORDMARK_STROKES.map((stroke, index) => (
@@ -57,7 +66,7 @@ export function StartupAnimation({ onDone }: { onDone: () => void }) {
               d={stroke.d}
               pathLength={1}
               fill="none"
-              stroke="var(--geegle-text)"
+              stroke={STARTUP_INK}
               strokeWidth={7}
               strokeLinecap="round"
               strokeLinejoin="round"
