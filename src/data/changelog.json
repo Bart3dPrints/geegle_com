@@ -2,6 +2,16 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 29,
+      "mergedAt": "2026-11-30T01:03:33Z",
+      "summary": "The handwritten startup wordmark now plays when you actually enter the library, and the finished word stays put instead of flashing away."
+    },
+    {
+      "pr": 28,
+      "mergedAt": "2026-11-30T00:03:08Z",
+      "summary": "A guided tour now walks through the library the first time you arrive, and each release gets a note you can reopen from Settings."
+    },
+    {
       "pr": 23,
       "mergedAt": "2026-11-29T02:48:58Z",
       "summary": "Presence is now verified by the server, forwarding stays private after group and block changes, and cards and categories follow the theme."

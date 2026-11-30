@@ -42,12 +42,20 @@ test('only the library entry requests the sequence', () => {
   );
   const start = declaration(app, 'startStartup');
   assert.match(start, /setStartupStage\('wordmark'\)/, 'the entry sets the wordmark stage');
-  assert.match(start, /if \(reduceMotion\) return;/, 'reduced motion skips the sequence');
+  assert.match(
+    start,
+    /if \(reduceMotion \|\| !startupAnimation\)/,
+    'reduced motion or the Startup Animation preference skips the sequence',
+  );
+  assert.match(start, /setStartupStage\('off'\)/, 'skipping leaves no startup overlay behind');
 });
 
 test('the startup screen is theme independent: solid gray, pure white ink', () => {
   assert.doesNotMatch(animation, /--geegle-/, 'no theme variables may colour the startup screen');
-  assert.doesNotMatch(animation, /backdrop-blur|bg-gradient|url\(/, 'no gradient, blur or wallpaper showing through');
+  assert.doesNotMatch(animation, /backdrop-blur|bg-gradient/, 'no gradient or blur behind the word');
+  // The only url() a stroke may reference is its own local ink mask.
+  const externalRefs = animation.match(/url\((?!#)[^)]*\)/g) ?? [];
+  assert.deepEqual(externalRefs, [], 'no wallpaper or theme image showing through');
   assert.match(animation, /STARTUP_BACKGROUND = '#3a3a3a'/, 'a fixed medium-dark gray field');
   assert.match(animation, /STARTUP_INK = '#ffffff'/, 'pure white lettering');
   assert.match(animation, /backgroundColor: STARTUP_BACKGROUND/, 'the field is painted opaquely');

@@ -32,6 +32,8 @@ import {
   saveLandingAppearance,
   loadRecentVisible,
   saveRecentVisible,
+  loadStartupAnimation,
+  saveStartupAnimation,
   loadLibraryNoticeDismissed,
   saveLibraryNoticeDismissed,
   loadAppearanceSettings,
@@ -326,6 +328,9 @@ export default function App() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recent, setRecent] = useState<string[]>([]);
   const [showRecent, setShowRecent] = useState(false);
+  // The startup wordmark is on by default and restored before any entry
+  // transition can run, so turning it off takes effect on the next entry.
+  const [startupAnimation, setStartupAnimation] = useState(true);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
@@ -409,7 +414,8 @@ export default function App() {
       loadLibraryNoticeDismissed(userId),
       loadAppearanceSettings(userId),
       loadNavigationShortcut(userId),
-    ]).then(([f, r, servers, savedTheme, recentVisible, notice, savedAppearance, savedShortcut]) => {
+      loadStartupAnimation(userId),
+    ]).then(([f, r, servers, savedTheme, recentVisible, notice, savedAppearance, savedShortcut, startup]) => {
       if (cancelled) return;
       setFavorites(f.data ?? []);
       setRecent(r.data ?? []);
@@ -419,10 +425,14 @@ export default function App() {
       const saved = savedAppearance.data ?? DEFAULT_APPEARANCE_SETTINGS;
       setAppearance(saved);
       if (savedShortcut.data) setShortcut(savedShortcut.data);
+      setStartupAnimation(startup.data !== false);
       const t = saved.mode !== 'system' ? saved.mode : savedTheme.data;
       setTheme(t === 'dark' || t === 'light' ? t : 'system');
       setSettingsLoaded(true);
-      setSyncError(f.error ?? r.error ?? servers.error ?? savedTheme.error ?? recentVisible.error ?? notice.error ?? savedAppearance.error ?? savedShortcut.error ?? null);
+      setSyncError(
+        f.error ?? r.error ?? servers.error ?? savedTheme.error ?? recentVisible.error ?? notice.error ??
+        savedAppearance.error ?? savedShortcut.error ?? startup.error ?? null,
+      );
     });
     return () => { cancelled = true; };
   }, [auth.loading, userId, setTheme]);
@@ -774,10 +784,13 @@ export default function App() {
     // A password unlock queued by the entry gate is this same visit; consume it
     // so the sequence cannot play a second time.
     consumeStartupPending();
-    if (reduceMotion) return;
+    if (reduceMotion || !startupAnimation) {
+      setStartupStage('off');
+      return;
+    }
     window.clearTimeout(startupTimer.current);
     setStartupStage('wordmark');
-  }, [reduceMotion]);
+  }, [reduceMotion, startupAnimation]);
 
   // Popups wait for the startup screen: an entry notice, release note, tour or
   // reminder must not cover the wordmark or the reveal it is part of.
@@ -786,7 +799,7 @@ export default function App() {
   // One animation per successful entry-password unlock. The pending flag is set
   // by the gate and consumed exactly once; reduced motion skips it entirely.
   useEffect(() => {
-    if (reduceMotion) {
+    if (reduceMotion || !startupAnimation) {
       consumeStartupPending();
       return;
     }
@@ -797,7 +810,16 @@ export default function App() {
     };
     trigger();
     return onEntryUnlock(trigger);
-  }, [showLanding, reduceMotion]);
+  }, [showLanding, reduceMotion, startupAnimation]);
+
+  const handleStartupAnimation = (enabled: boolean) => {
+    setStartupAnimation(enabled);
+    void saveStartupAnimation(enabled, userId).then((res) => {
+      if (ownerRef.current === userId && !res.ok && res.error) {
+        setSyncError(`Setting not synced: ${res.error}`);
+      }
+    });
+  };
 
   const acknowledgeRelease = useCallback(async () => {
     setReleaseDismissed(true);
@@ -1634,6 +1656,8 @@ export default function App() {
             username={auth.user ? auth.username : null}
             userId={userId}
             showRecent={showRecent}
+            startupAnimation={startupAnimation}
+            onStartupAnimationChange={handleStartupAnimation}
             onShowRecentChange={handleShowRecent}
             tabIdentity={tabIdentity}
             onSaveTabIdentity={handleSaveTabIdentity}

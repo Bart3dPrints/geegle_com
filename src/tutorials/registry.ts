@@ -136,6 +136,7 @@ export const USER_FACING_FEATURES: { id: string; label: string }[] = [
   { id: 'notifications.mute', label: 'Muting and Do Not Disturb' },
   { id: 'notifications.previews', label: 'Notification previews' },
   { id: 'appearance.themes', label: 'Theme presets' },
+  { id: 'appearance.startup-animation', label: 'Startup animation preference' },
   { id: 'appearance.colors', label: 'Custom colours' },
   { id: 'appearance.wallpaper', label: 'Wallpapers' },
   { id: 'appearance.ambient', label: 'Ambient lighting' },
@@ -418,6 +419,19 @@ const REGISTERED_STEPS: TutorialStep[] = [
     'Resetting supported games',
     'player-reset',
   ),
+  {
+    id: 'lib-startup-animation',
+    feature: 'appearance.startup-animation',
+    section: 'appearance',
+    featureVersion: '1.6.0',
+    title: 'The startup animation',
+    instruction:
+      'The handwritten wordmark plays once when you enter the library. Preferences turns it off for this account, and the change takes effect the next time you enter.',
+    target: 'setting-startup-animation',
+    status: 'available',
+    navigate: { view: 'library', settingsTab: 'preferences' },
+    fallback: 'center',
+  },
   // Advanced filtering is registered by the Run 4.4 step spread in above.
   pending(
     'lib-cloud-saves',

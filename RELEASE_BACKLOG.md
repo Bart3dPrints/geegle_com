@@ -1,0 +1,93 @@
+# Geegle release backlog
+
+Last updated: 30 November 2026, Run 6 integration
+(`feature/geegle-run6-integration`).
+
+Nothing here is cancelled. Each item keeps the workstream that owns it, what is
+actually missing, how to reproduce the gap, what it depends on, and what would
+count as verification. Status vocabulary: **NOT STARTED**, **IN PROGRESS**,
+**IMPLEMENTED BUT UNVERIFIED**, **VERIFIED**, **BLOCKED**.
+
+---
+
+## A. Blocking verification for this release
+
+| # | Item | Status | Owner | How to reproduce / what is missing |
+| --- | --- | --- | --- | --- |
+| A1 | Live Supabase suites (presence, auth, cloud save) | BLOCKED | 4.3A / Run 5 | `bun test tests` skips 6 suites because `.env.qa.local` does not exist. Needs an isolated project fixture (authoring reference: `wkdlsaydqyymynoipmhl`), then re-run with real, disposable accounts. |
+| A2 | In-app startup sequence end-to-end | IMPLEMENTED BUT UNVERIFIED | 4.3C / Run 6 | Type `games` on the landing page and submit. In this session scripted clicks did not reach `openLibrary`, so the wordmark, hold, fade, chrome reveal, staggered cards and popup gating were not observed in the running app. Only unit tests cover the wiring. |
+| A3 | Startup Animation toggle in the running app | IMPLEMENTED BUT UNVERIFIED | Run 6 | Settings → Preferences → Startup Animation. Toggling off should open the library with no overlay; toggling on should play it on the next entry; signing in on a second device should show the same value. Unit-tested persistence only (`saveStartupAnimation`/`loadStartupAnimation`). |
+| A4 | Migrations `0015`–`0018` | NOT STARTED | 4.3A / 4.3B / Run 5 | Apply the chain to an empty database, then to a copy of the production schema level. Check RLS, grants, `SECURITY DEFINER`, `search_path`, recovery expiry, scheduled cleanup. No Postgres fixture was available in this environment. |
+| A5 | `vite dev` renders a blank page | NOT STARTED | Run 6 | `npx vite --host 127.0.0.1 --port 57123` loads every module with 200 but `#root` stays empty; `vite preview` of the production build renders fine. Needs triage of `installStorageGuard()` and the module graph in dev mode. |
+
+## B. Run 4.3A — social, accounts, chat
+
+| # | Item | Status | Notes |
+| --- | --- | --- | --- |
+| B1 | Authenticated Realtime delivery | BLOCKED | Requires a properly signed JWT against the hosted project; authentication must not be weakened to make it pass. |
+| B2 | Storage-backed chat backgrounds | IMPLEMENTED BUT UNVERIFIED | Custom colour, upload, replace, remove, cross-device sync and authorization on the storage object were not exercised without a live project. |
+| B3 | Image-derived ambient lighting | IMPLEMENTED BUT UNVERIFIED | Needs a real uploaded image; check readabilty and that no stripes or rectangular boundaries appear, and that Performance settings can disable it. |
+| B4 | Palette caching | NOT STARTED | No cache was added; palettes are recomputed. Low priority. |
+| B5 | Forwarding concurrency | IMPLEMENTED BUT UNVERIFIED | Two simultaneous forwards of the same message were not tested. |
+| B6 | Recovery flows after network interruption | IMPLEMENTED BUT UNVERIFIED | Presence recovery, reconnect and concurrent membership change during blocking or group departure. |
+| B7 | One-hour edit window and unsend | IMPLEMENTED BUT UNVERIFIED | Server-enforced window; unsent messages must leave no placeholder and leak nothing through replies, pins, forwards or saved messages. |
+| B8 | Management UUIDs for Bart / Bart1 | BLOCKED | Must be confirmed through authorized account information, never guessed. No production privilege was granted. |
+
+## C. Run 4.3B — customization, collections, layouts
+
+| # | Item | Status | Notes |
+| --- | --- | --- | --- |
+| C1 | Collections end-to-end | IMPLEMENTED BUT UNVERIFIED | Create, rename, add/remove, delete, restore, share with an accepted friend, contributor permissions, cross-account isolation. Previously reported as "created but not appearing"; needs a browser pass. |
+| C2 | Private notes 500 / Settings PATCH 406 | NOT STARTED | Reported HTTP errors were never reproduced against a live project; cannot be fixed blind. |
+| C3 | Queue drag reordering | IMPLEMENTED BUT UNVERIFIED | Order, persistence, sync and launching from the queue. |
+| C4 | Sharing clipboard + destination | IMPLEMENTED BUT UNVERIFIED | One sharing contract across 4.3A/4.3B; verify the card carries name, artwork, stable id and opens the exact game in public, private and group chat. |
+| C5 | Layout editor matrix | IMPLEMENTED BUT UNVERIFIED | Create/save/load/rename/duplicate/delete/restore, undo/redo, lock, reorder, hide, desktop vs mobile, overwrite confirmation, one dock. |
+| C6 | Day/night scheduling | IMPLEMENTED BUT UNVERIFIED | Manhasset, New York, `America/New_York`, DST boundaries, independent day/night themes and wallpapers, manual override, midnight crossing, reload. Verify with a controlled clock. |
+| C7 | 22 theme presets × surfaces | IMPLEMENTED BUT UNVERIFIED | Presets are intact (`neutral`…`black`, 22 total). Every surface list in the run brief (header, cards, chat, dialogs, player, collections…) still needs a visual pass in White/Gray/Black and one colour theme. |
+| C8 | YouTube keepouts | BLOCKED | Restricted API key unavailable; keyword search must keep its explicit unavailable state. URL playback is preserved. |
+
+## D. Run 4.3C / Run 6 — tutorials, startup, accessibility
+
+| # | Item | Status | Notes |
+| --- | --- | --- | --- |
+| D1 | 2 pending tutorial steps | NOT STARTED | `src/tutorials/registry.ts` still has 2 `status: 'pending'` steps whose features/targets do not exist yet. Activate only with a real target. |
+| D2 | Tutorial accessibility matrix | IMPLEMENTED BUT UNVERIFIED | Keyboard navigation, focus restoration, missing-target fallback, compact card inside the viewport, mobile positioning, dim+blur with a sharp target. |
+| D3 | Section and full replay | IMPLEMENTED BUT UNVERIFIED | Progress tracking and cross-device sync require an account. |
+| D4 | Startup recording | NOT DONE | A full entry-to-reveal recording was not captured this session; only static frames of the wordmark harness exist. |
+| D5 | Wordmark timing polish | VERIFIED (geometry) | Writing is 2640 ms with per-stroke easing; if the owner wants the `g` descender or the final `e` to read more distinctly, that is a design iteration, not a defect. |
+
+## E. Run 4.4 — catalogue research and search
+
+| # | Item | Status | Notes |
+| --- | --- | --- | --- |
+| E1 | Unresearched games | IN PROGRESS | 2,146 unresearched at checkpoint `346a488`, reduced by the later batches merged in (405 + 270 recorded in the merged commits). The exact remainder must be recomputed from the metadata coverage report before the next research pass. |
+| E2 | Derived-only research slice bias | NOT STARTED | The slice generator over-selects entries that only have derived aliases; needs a provenance-weighted selection rule. |
+| E3 | Incomplete gameplay metadata | IN PROGRESS | Unknown metadata is explicitly included in filters rather than fabricated. Keep it that way. |
+| E4 | 26 shared-build groups | NOT STARTED | Groups reported as sharing one build; each needs a decision (keep, split, or mark) with source evidence. |
+| E5 | 122 placeholder asset references | NOT STARTED | Placeholder artwork references; replace with real art where licensing allows. |
+| E6 | 5 missing game files | NOT STARTED | `tests/reset-capability.test.mjs` pins the current missing-file manifest; the five missing sources stay documented rather than silently reassigned. |
+| E7 | BTD5 and short-query relevance | IMPLEMENTED BUT UNVERIFIED | Verify in a browser that "btd5" ranks Bloons TD 5 first and that short unrelated queries do not return thousands of rows. |
+| E8 | Grid/list doesn't reset search or filters | IMPLEMENTED BUT UNVERIFIED | Needs one interaction check. |
+
+## F. Run 5 — player and cloud saves
+
+| # | Item | Status | Notes |
+| --- | --- | --- | --- |
+| F1 | Per-game gameplay verification | NOT STARTED | Only Quantum Clicker has genuine game-level cloud-save verification. Every other title is "mechanism compatible", not verified. |
+| F2 | 914 EmulatorJS wrappers | NOT STARTED | Untested as a class. |
+| F3 | Emulator battery saves and save states | NOT STARTED | Not handled; must not be claimed. |
+| F4 | Spacebar Clicker initialisation failure | NOT STARTED | Reproducible initialisation failure; needs a player-side diagnosis. |
+| F5 | Reset isolation | IMPLEMENTED BUT UNVERIFIED | Resetting one game must not erase another game's saves; account switching must not carry progress over. |
+| F6 | Legitimate external loading failures | DOCUMENTED | Some embeds fail for network/permission reasons; they must keep accurate error text rather than a fake success. |
+
+## G. Cross-cutting
+
+| # | Item | Status | Notes |
+| --- | --- | --- | --- |
+| G1 | Memory and network profiling | NOT STARTED | No detailed profile was taken; only the build size is known (JS 2.9 MB, CSS 55 kB). |
+| G2 | Performance settings actually reducing work | IMPLEMENTED BUT UNVERIFIED | Verify that reduced animation/blur/ambient/wallpaper settings change rendering, and that leaving a game cleans up. |
+| G3 | Xylora configuration | BLOCKED | External dependency; needs authorized owner work. Do not invent endpoints. |
+| G4 | Cloudflare deployment failures | BLOCKED | Historical deploy failures; no deploy was attempted in this run. |
+| G5 | Changelog contiguity | RESOLVED BY DESIGN | #28/#29 merged out of order, so PR numbers can never be contiguous again. The guard now requires the 1–23 series to be complete and no repeats. Recorded so this is not "fixed" later by deleting entries. |
+| G6 | Production migration rollout | NOT STARTED | See `docs/RUN6_COMPREHENSIVE_AUDIT.md` §12. Requires owner authorization and a verified backup. |
+| G7 | Remaining integration and security review | IN PROGRESS | RLS, grant and auth review of `0015`–`0018` is pending a database. |

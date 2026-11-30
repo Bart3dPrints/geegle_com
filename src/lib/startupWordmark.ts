@@ -1,136 +1,182 @@
 // Startup wordmark geometry and pen rhythm.
 //
-// One handwritten "Geegle", split into the individual strokes a person would
-// actually draw. Each stroke has its own delay, duration and easing: long
-// sweeps accelerate through the middle, bars leave the pen quickly, curves
-// settle, and each letter waits for a short pen-lift before the next one.
-// Keeping the numbers here (instead of in the component) lets tests guard the
-// pacing without rendering React.
+// This is an original cursive "Geegle", not a font: every letterform is drawn as
+// vector strokes in the order a hand would write it, so the animation is real
+// handwriting rather than typed text being revealed.
+//
+// The skeleton is deliberately regular: one x-height, one baseline, one italic
+// slant. Each glyph is described upright and then slanted, which keeps the
+// letterforms even while the connecting strokes still flow into one another.
+//
+// Pacing is per stroke, not per pixel: upstrokes and long sweeps run quickly,
+// bowls and loops slow through their curves. Durations are in milliseconds so
+// tests can guard both the total (~2.5s) and the ordering.
 
 export type WordmarkStroke = {
+  /** Glyph the stroke belongs to, for tests and the accessible label. */
   letter: 'G' | 'e' | 'g' | 'l';
+  /** Which part of the glyph this stroke draws. */
   part: string;
+  /** SVG path data. Consecutive strokes share their start/end point. */
   d: string;
   delay: number;
   duration: number;
   easing: string;
 };
 
-/** Long sweeps: slower start as the pen settles, quick middle, eased finish. */
-const GLIDE = 'cubic-bezier(0.42, 0.02, 0.26, 1)';
-/** Crossbars and joins: the pen moves briskly and lifts. */
-const BAR = 'cubic-bezier(0.58, 0.02, 0.86, 0.42)';
-/** Bowls and loops: slow around the tight turns, faster across the belly. */
-const BOWL = 'cubic-bezier(0.46, 0.06, 0.3, 0.96)';
-/** Descenders and tails: gravity takes over, then the hook slows. */
-const TAIL = 'cubic-bezier(0.52, 0.01, 0.22, 1)';
-/** A single quick downstroke. */
-const DROP = 'cubic-bezier(0.6, 0.02, 0.3, 1)';
+/** Long sweeps and upstrokes: the pen settles, speeds through, eases out. */
+const SWEEP = 'cubic-bezier(0.4, 0.05, 0.24, 1)';
+/** Bowls and loops: slower around the tight turns. */
+const LOOP = 'cubic-bezier(0.46, 0.08, 0.3, 0.96)';
+/** Descenders: gravity takes over, then the hook slows. */
+const TAIL = 'cubic-bezier(0.5, 0.04, 0.26, 1)';
+/** The short bar inside the G. */
+const BAR = 'cubic-bezier(0.55, 0.06, 0.5, 0.95)';
 
-// Baseline 147, x-height top 104, capital top 58, descender 190.
+const BASELINE = 170;
+/** Italic slant: horizontal offset grows with height above the baseline. */
+const SLANT = 0.16;
+
+type Point = readonly [number, number];
+
+/** Slants an upright point so every glyph leans by the same angle. */
+function at([x, y]: Point, originX = 0): string {
+  const lean = (BASELINE - y) * SLANT;
+  return `${round(x + lean + originX)} ${round(y)}`;
+}
+
+function round(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
+/** Builds a path from an explicit anchor list, as cubic segments in groups. */
+function curve(start: Point, originX: number, segments: Point[][], absoluteStart = false): string {
+  // An entry point comes from the previous stroke, so it is already absolute.
+  const parts = [absoluteStart ? `M ${start[0]} ${start[1]}` : `M ${at(start, originX)}`];
+  for (const [controlA, controlB, end] of segments) {
+    parts.push(
+      `C ${at(controlA, originX)} ${at(controlB, originX)} ${at(end, originX)}`,
+    );
+  }
+  return parts.join(' ');
+}
+
+/**
+ * A cursive "e": round the bowl from the bottom-left, over the top and down the
+ * right, then the bar through the middle that leaves the pen at x-height. That
+ * bar is what separates an e from an a or an o.
+ */
+function eStroke(originX: number, entry?: Point): string {
+  const cx = 18;
+  const ligature: Point[][] = entry ? [[[cx - 15, 144], [cx - 13, 150], [cx - 8, 152]]] : [];
+  return curve(entry ?? [cx - 8, 152], originX, [
+    ...ligature,
+    [[cx - 15, 140], [cx - 15, 121], [cx - 2, 113]],
+    [[cx + 9, 107], [cx + 15, 120], [cx + 15, 137]],
+    [[cx + 15, 153], [cx + 4, 163], [cx - 5, 156]],
+    [[cx - 4, 143], [cx + 8, 137], [cx + 20, 134]],
+    [[cx + 30, 132], [cx + 34, 128], [cx + 36, 123]],
+  ], Boolean(entry));
+}
+
+/**
+ * A cursive "g": the bowl at x-height, then the stem and the loop below the
+ * baseline. Two strokes, like a hand.
+ */
+function gBowlStroke(originX: number, entry?: Point): string {
+  const cx = 18;
+  const ligature: Point[][] = entry ? [[[cx - 15, 144], [cx - 13, 150], [cx - 8, 152]]] : [];
+  return curve(entry ?? [cx - 8, 152], originX, [
+    ...ligature,
+    [[cx - 15, 140], [cx - 15, 121], [cx - 2, 113]],
+    [[cx + 9, 107], [cx + 15, 120], [cx + 15, 137]],
+    [[cx + 15, 153], [cx + 4, 163], [cx - 5, 156]],
+    [[cx - 7, 149], [cx - 7, 145], [cx - 5, 141]],
+  ], Boolean(entry));
+}
+
+function gTailStroke(originX: number, entry?: Point): string {
+  const cx = 18;
+  const ligature: Point[][] = entry ? [[[cx + 2, 152], [cx + 8, 150], [cx + 13, 146]]] : [];
+  return curve(entry ?? [cx + 13, 146], originX, [
+    ...ligature,
+    [[cx + 14, 170], [cx + 12, 188], [cx + 6, 196]],
+    [[cx, 208], [cx - 14, 206], [cx - 16, 194]],
+  ], Boolean(entry));
+}
+
+/**
+ * A cursive "l": a tall loop above the x-height that crosses itself, then a
+ * straight fall to the baseline with a small exit flick.
+ */
+function lStroke(originX: number, entry?: Point): string {
+  const ligature: Point[][] = entry
+    ? [[[-8, BASELINE - 14], [-2, BASELINE - 4], [0, BASELINE]]]
+    : [];
+  return curve(entry ?? [0, BASELINE], originX, [
+    ...ligature,
+    [[2, 142], [2, 116], [4, 92]],
+    [[6, 70], [16, 62], [21, 74]],
+    [[27, 92], [17, 124], [13, 146]],
+    [[11, 160], [15, 168], [24, 170]],
+  ], Boolean(entry));
+}
+
+/** The capital G: an open bowl whose terminal rises into the bar. */
+const G_BOWL = curve([150, 72], 0, [
+  [[128, 50], [86, 54], [66, 88]],
+  [[48, 122], [60, 158], [94, 170]],
+  [[118, 178], [142, 168], [152, 148]],
+]);
+
+/** The G bar is drawn from the bowl's own terminal inwards, so it cannot read
+ * as a C: the pen lifts only after the bar, never inside the bowl. */
+const G_BAR = curve([152, 148], 0, [
+  [[157, 136], [154, 126], [146, 121]],
+  [[132, 115], [116, 116], [104, 121]],
+]);
+
 export const WORDMARK_STROKES: WordmarkStroke[] = [
-  // G — bowl first, then the crossbar into the centre.
-  {
-    letter: 'G',
-    part: 'bowl',
-    d: 'M 157 79 C 141 61 107 57 87 75 C 65 95 65 127 85 141 C 105 153 137 147 151 127',
-    delay: 60,
-    duration: 470,
-    easing: GLIDE,
-  },
-  { letter: 'G', part: 'bar', d: 'M 151 109 L 115 109', delay: 540, duration: 105, easing: BAR },
-
-  // e — the bar, then the open bowl beneath it.
+  { letter: 'G', part: 'bowl', d: G_BOWL, delay: 40, duration: 430, easing: SWEEP },
+  { letter: 'G', part: 'bar', d: G_BAR, delay: 490, duration: 100, easing: BAR },
+  // Each following stroke starts where the previous one finished, including a
+  // short ligature, so the pen never jumps between letters.
+  { letter: 'e', part: 'loop', d: eStroke(148), delay: 610, duration: 300, easing: LOOP },
+  { letter: 'e', part: 'loop', d: eStroke(200, [209.5, 123]), delay: 930, duration: 300, easing: LOOP },
+  { letter: 'g', part: 'bowl', d: gBowlStroke(250, [261.5, 123]), delay: 1250, duration: 280, easing: LOOP },
+  { letter: 'g', part: 'tail', d: gTailStroke(250, [267.6, 141]), delay: 1540, duration: 260, easing: TAIL },
+  { letter: 'l', part: 'loop', d: lStroke(290, [252, 194]), delay: 1820, duration: 340, easing: SWEEP },
+  { letter: 'e', part: 'loop', d: eStroke(322, [314, 170]), delay: 2180, duration: 300, easing: LOOP },
   {
     letter: 'e',
-    part: 'bar',
-    d: 'M 188 106 L 236 106',
-    delay: 715,
-    duration: 100,
+    part: 'flourish',
+    d: curve([383.5, 123], 0, [
+      [[392, 128], [400, 132], [408, 126]],
+    ], true),
+    delay: 2490,
+    duration: 150,
     easing: BAR,
-  },
-  {
-    letter: 'e',
-    part: 'bowl',
-    d: 'M 236 106 C 240 97 229 91 216 94 C 201 99 195 114 202 128 C 210 143 228 145 241 134',
-    delay: 825,
-    duration: 250,
-    easing: BOWL,
-  },
-
-  // e
-  {
-    letter: 'e',
-    part: 'bar',
-    d: 'M 272 106 L 320 106',
-    delay: 1145,
-    duration: 100,
-    easing: BAR,
-  },
-  {
-    letter: 'e',
-    part: 'bowl',
-    d: 'M 320 106 C 324 97 313 91 300 94 C 285 99 279 114 286 128 C 294 143 312 145 325 134',
-    delay: 1255,
-    duration: 250,
-    easing: BOWL,
-  },
-
-  // g — the bowl lifts into a stem that falls below the baseline.
-  {
-    letter: 'g',
-    part: 'bowl',
-    d: 'M 415 113 C 401 95 375 97 367 115 C 359 134 377 148 396 140 C 405 136 411 129 413 121',
-    delay: 1585,
-    duration: 280,
-    easing: BOWL,
-  },
-  {
-    letter: 'g',
-    part: 'tail',
-    d: 'M 413 101 L 409 157 C 405 181 385 191 365 183',
-    delay: 1880,
-    duration: 270,
-    easing: TAIL,
-  },
-
-  // l — one tall downstroke with a small exit flick.
-  {
-    letter: 'l',
-    part: 'stem',
-    d: 'M 481 63 C 475 95 471 124 473 143 C 475 153 482 155 489 147',
-    delay: 2225,
-    duration: 240,
-    easing: DROP,
-  },
-
-  // e
-  {
-    letter: 'e',
-    part: 'bar',
-    d: 'M 518 106 L 566 106',
-    delay: 2540,
-    duration: 100,
-    easing: BAR,
-  },
-  {
-    letter: 'e',
-    part: 'bowl',
-    d: 'M 566 106 C 570 97 559 91 546 94 C 531 99 525 114 532 128 C 540 143 558 145 571 134',
-    delay: 2650,
-    duration: 250,
-    easing: BOWL,
   },
 ];
 
-/** The finished word stays put long enough to be read. */
-export const WORDMARK_HOLD_MS = 280;
-/** Then it fades out while the library is revealed. */
-export const WORDMARK_FADE_MS = 420;
-
-/** Display width in CSS pixels; ~23% larger than the first version's 560px. */
-export const WORDMARK_WIDTH_PX = 690;
-
+/** Writing finishes on the last stroke's end. */
 export const WORDMARK_WRITING_MS = Math.max(
   ...WORDMARK_STROKES.map((stroke) => stroke.delay + stroke.duration),
 );
+
+/** The finished word is held before the startup screen fades. */
+export const WORDMARK_HOLD_MS = 420;
+
+/** Cross-fade to the library. */
+export const WORDMARK_FADE_MS = 460;
+/** Ink weight in the viewBox. */
+export const WORDMARK_STROKE_WIDTH = 7;
+
+/**
+ * The strokes span roughly x=50..425, y=60..210; the viewBox frames them with
+ * room for the round caps and keeps the word centred on any screen.
+ */
+export const WORDMARK_VIEWBOX = '30 30 410 200';
+
+/** Rendered width: large, but never wider than the viewport. */
+export const WORDMARK_WIDTH_PX = 760;

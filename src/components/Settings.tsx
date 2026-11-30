@@ -162,6 +162,8 @@ export function Settings({
   username,
   userId,
   showRecent,
+  startupAnimation,
+  onStartupAnimationChange,
   onShowRecentChange,
   appearance,
   onPreviewAppearance,
@@ -184,6 +186,8 @@ export function Settings({
   username: string | null;
   userId: string | null;
   showRecent: boolean;
+  startupAnimation: boolean;
+  onStartupAnimationChange: (enabled: boolean) => void;
   onShowRecentChange: (visible: boolean) => void;
   appearance: AppearanceSettings;
   /** Applies the draft to the page without writing to the account yet. */
@@ -949,6 +953,21 @@ export function Settings({
                       Show Recently Played
                       <span className="mt-0.5 block text-xs text-[var(--geegle-muted)]">
                         Adds a Recently Played row to the Games library.
+                      </span>
+                    </span>
+                  </label>
+                  <label data-tutorial="setting-startup-animation" className="flex items-start gap-3 text-sm">
+                    <input
+                      type="checkbox"
+                      className="mt-0.5"
+                      checked={startupAnimation}
+                      onChange={(e) => onStartupAnimationChange(e.target.checked)}
+                    />
+                    <span>
+                      Startup Animation
+                      <span className="mt-0.5 block text-xs text-[var(--geegle-muted)]">
+                        Plays the handwritten Geegle wordmark once when you enter the library. Turning it off opens the
+                        library immediately; it never affects tours or release notes.
                       </span>
                     </span>
                   </label>

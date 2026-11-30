@@ -45,6 +45,7 @@ export const RECENT_KEY = 'geegle-recently-played';
 export const THEME_KEY = 'geegle-theme';
 export const SERVERS_KEY = 'geegle-default-servers';
 export const RECENT_VISIBLE_KEY = 'geegle-recent-visible';
+export const STARTUP_ANIMATION_KEY = 'geegle-startup-animation';
 export const LIBRARY_NOTICE_KEY = 'geegle-library-notice-dismissed';
 export const APPEARANCE_KEY = 'geegle-appearance';
 export const SOCIAL_VISIBLE_KEY = 'geegle-social-visible';
@@ -211,6 +212,29 @@ export async function loadRecentVisible(userId: string | null): Promise<OpResult
   if (!userId || !isSupabaseConfigured) return { ok: true, data: readJson(RECENT_VISIBLE_KEY) === true };
   const { data, error } = await supabase.from(T.settings).select('value:settings->recentVisible').eq('id', userId).maybeSingle();
   return error ? { ok: false, error: error.message } : { ok: true, data: data?.value === true };
+}
+
+/**
+ * The startup wordmark is a preference, not a theme: it is on unless the owner
+ * of the settings turned it off, it is mirrored locally so guests and
+ * signed-out reloads keep it, and it syncs with the account when signed in.
+ */
+export async function saveStartupAnimation(enabled: boolean, userId: string | null): Promise<OpResult<null>> {
+  writeJson(STARTUP_ANIMATION_KEY, enabled);
+  if (!userId || !isSupabaseConfigured) return { ok: true };
+  return updateSettings(userId, (settings) => ({ ...settings, startupAnimation: enabled }));
+}
+
+export async function loadStartupAnimation(userId: string | null): Promise<OpResult<boolean>> {
+  const local = readJson(STARTUP_ANIMATION_KEY) !== false;
+  if (!userId || !isSupabaseConfigured) return { ok: true, data: local };
+  const { data, error } = await supabase
+    .from(T.settings)
+    .select('value:settings->startupAnimation')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, data: data?.value !== false };
 }
 
 /** Library loading notice: dismissed permanently only when the user opted in. */
