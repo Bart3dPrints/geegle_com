@@ -4,23 +4,19 @@
     {
       "pr": 23,
       "mergedAt": "2026-11-29T02:48:58Z",
-      "summary": "Live friend presence, shared game cards, uploads and verified external services."
-    },
+      "summary": "Presence is now verified by the server, forwarding stays private after group and block changes, and cards and categories follow the theme."    },
     {
       "pr": 22,
       "mergedAt": "2026-11-29T00:04:32Z",
-      "summary": "Everythingle and GUST join the catalogue as verified external services."
-    },
+      "summary": "Everythingle opens as its own site in the player, and the GUST proxy entry returns with its normal interface."    },
     {
       "pr": 21,
       "mergedAt": "2026-11-29T00:04:19Z",
-      "summary": "Forwarding privacy, presence identity and recovery fixes after the chat release."
-    },
+      "summary": "Forwarding privacy, verified presence and a recovery path for the social schema, with clearer uploads and ambient lighting."    },
     {
       "pr": 20,
       "mergedAt": "2026-11-28T22:49:36Z",
-      "summary": "Site-wide custom themes, chat corrections and steadier presence across tabs."
-    },
+      "summary": "Chat corrections and site-wide themes: roomier conversations, clearer controls, and every surface follows the chosen theme."    },
     {
       "pr": 19,
       "mergedAt": "2026-11-28T18:37:06Z",

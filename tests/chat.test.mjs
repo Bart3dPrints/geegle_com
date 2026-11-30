@@ -44,8 +44,8 @@ test('a conversation keeps only permitted fields', () => {
     },
   ]);
   assert.deepEqual(Object.keys(row).sort(), [
-    'id', 'kind', 'lastActivityAt', 'lastMessage', 'memberCount',
-    'otherUserId', 'pinned', 'role', 'title', 'unread',
+    'iconPath', 'id', 'kind', 'lastActivityAt', 'lastMessage', 'memberCount',
+    'muted', 'otherAvatarPath', 'otherUserId', 'pinned', 'role', 'title', 'unread',
   ]);
   assert.deepEqual(Object.keys(row.lastMessage).sort(), [
     'authorName', 'body', 'createdAt', 'forwarded', 'id', 'mine', 'unsent',

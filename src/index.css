@@ -115,6 +115,18 @@
     background-color: var(--geegle-bg);
     transition: background-color 260ms ease, color 260ms ease;
   }
+  /* While the public landing owns the document, no signed-in surface effect may
+     reach it: no theme colour, wallpaper, ambient wash or theme font. */
+  html[data-geegle-surface='landing'] body {
+    background-color: #ffffff;
+    background-image: none !important;
+    color: #202124;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  html[data-geegle-surface='landing'][data-geegle-landing-mode='dark'] body {
+    background-color: #202124;
+    color: #e8eaed;
+  }
   input[type='checkbox'] {
     accent-color: var(--geegle-accent);
   }

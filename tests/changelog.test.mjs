@@ -104,6 +104,7 @@ test('the committed changelog holds the real merged history', () => {
   assert.equal(beforePrevious.pr, 21);
   assert.deepEqual(formatEastern(beforePrevious.mergedAt), { date: 'November 28, 2026', time: '7:04 PM EST' });
   assert.ok(!/^Run \d/i.test(previous.summary), 'no raw development PR title is shown');
+  assert.ok(!/^Run \d/i.test(beforePrevious.summary), 'no raw development PR title is shown');
 });
 
 test('the Changelog offers both sort directions and no sorting explanation', () => {
@@ -122,7 +123,7 @@ test('Changelog is the last Settings tab and its own component renders the list'
   const labels = [...tabs.matchAll(/label: '([^']+)'/g)].map((match) => match[1]);
   assert.equal(labels.at(-1), 'Changelog');
   assert.ok(labels.length >= 4, 'existing tabs are preserved');
-  assert.deepEqual(labels.slice(0, 3), ['Theme', 'Appearance', 'Preferences']);
+  assert.deepEqual(labels.slice(0, 4), ['Theme', 'Profile', 'Appearance', 'Preferences']);
 
   const component = readFileSync('src/components/Changelog.tsx', 'utf8');
   assert.match(component, /formatEastern/);

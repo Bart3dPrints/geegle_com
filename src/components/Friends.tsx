@@ -21,6 +21,8 @@ import {
   type SocialSnapshot,
 } from '../lib/friends';
 import type { PresenceStatus } from '../hooks/useSocialPresence';
+import { Avatar } from './Avatar';
+import { ProfileView } from './ProfileView';
 
 const EMPTY: SocialSnapshot = { friends: [], incoming: [], outgoing: [], blocked: [] };
 
@@ -96,6 +98,7 @@ export function Friends({
   const [error, setError] = useState<string | null>(null);
   // A failed request must never be presented as an empty friend list.
   const [loadFailed, setLoadFailed] = useState(false);
+  const [profileUser, setProfileUser] = useState<string | null>(null);
   const mounted = useRef(true);
 
   useEffect(() => {
@@ -251,8 +254,16 @@ export function Friends({
             const incoming = social.incoming.find((r) => r.userId === user.userId);
             const blocked = blockedIds.has(user.userId);
             return (
-              <div key={user.userId} className={row} data-search-result={user.userId}>
-                <span className={name}>{user.username}</span>
+              <div key={user.userId} className={row} data-search-result={user.userId} data-search-alias={user.alias ?? ''}>
+                <button className={`${name} text-left hover:underline`} onClick={() => setProfileUser(user.userId)}>
+                  {user.alias ? (
+                    <>
+                      {user.alias} <span className="text-xs text-[var(--geegle-muted)]">@{user.username}</span>
+                    </>
+                  ) : (
+                    <>@{user.username}</>
+                  )}
+                </button>
                 {friend ? (
                   <span className="text-xs text-[var(--geegle-muted)]">Friends</span>
                 ) : blocked ? (
@@ -326,11 +337,18 @@ export function Friends({
 
       <Section title="Friends" empty="No friends yet." showEmpty={social.friends.length === 0}>
         {social.friends.map((friend) => (
-          <div key={friend.userId} className={row} data-friend={friend.userId}>
-            <span className={`${name} flex items-center`}>
+          <div key={friend.userId} className={row} data-friend={friend.userId} data-friend-alias={friend.alias ?? ''}>
+            <button
+              className={`${name} flex items-center text-left hover:underline`}
+              onClick={() => setProfileUser(friend.userId)}
+            >
               <StatusDot online={onlineFriendIds.has(friend.userId)} status={presenceStatus} />
-              {friend.username}
-            </span>
+              <Avatar path={friend.avatarPath} name={friend.alias ?? friend.username} size={22} className="mr-1.5" />
+              {friend.alias ?? friend.username}
+              {friend.alias && (
+                <span className="ml-1 text-xs font-normal text-[var(--geegle-muted)]">@{friend.username}</span>
+              )}
+            </button>
             <span className="flex shrink-0 gap-1">
               <button
                 className={action}
@@ -384,6 +402,16 @@ export function Friends({
         </Section>
       )}
 
+      {profileUser && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/50 p-4"
+          onClick={() => setProfileUser(null)}
+        >
+          <div className="w-full max-w-lg" onClick={(event) => event.stopPropagation()}>
+            <ProfileView userId={profileUser} onClose={() => setProfileUser(null)} />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

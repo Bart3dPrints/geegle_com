@@ -3,12 +3,21 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { SQL } from 'bun';
 import { createClient } from '@supabase/supabase-js';
 
+// This suite talks to a real local Supabase/Postgres fixture. Without the QA
+// env file it reports a visible skip rather than pretending to have passed.
+const QA_ENV_FILE = '.env.qa.local';
+const hasQaEnv = existsSync(QA_ENV_FILE);
+const suite = hasQaEnv
+  ? test
+  : (name) =>
+      test(name, { skip: `${QA_ENV_FILE} is absent, so the live presence suite did not run` }, () => {});
+
 const env = Object.fromEntries(
-  readFileSync('.env.qa.local', 'utf8')
+  (hasQaEnv ? readFileSync(QA_ENV_FILE, 'utf8') : '')
     .split('\n')
     .filter((line) => line.includes('='))
     .map((line) => [line.slice(0, line.indexOf('=')).trim(), line.slice(line.indexOf('=') + 1).trim()]),
@@ -33,7 +42,7 @@ async function account(label) {
   return { id: data.user.id, client };
 }
 
-test('a heartbeat writes the verified account, and one account counts once', async () => {
+suite('a heartbeat writes the verified account, and one account counts once', async () => {
   const a = await account('pa');
   await sql`delete from public.geegle_presence`;
   const first = await a.client.rpc('geegle_presence_ping');
@@ -45,7 +54,7 @@ test('a heartbeat writes the verified account, and one account counts once', asy
   assert.equal(Number(first.data.authenticated), 1);
 });
 
-test('two accounts count as two authenticated visitors', async () => {
+suite('two accounts count as two authenticated visitors', async () => {
   const [a, b] = await Promise.all([account('pb'), account('pc')]);
   await sql`delete from public.geegle_presence`;
   await a.client.rpc('geegle_presence_ping');
@@ -53,7 +62,7 @@ test('two accounts count as two authenticated visitors', async () => {
   assert.equal(Number(second.data.authenticated), 2);
 });
 
-test('the count is readable by guests and lists nobody', async () => {
+suite('the count is readable by guests and lists nobody', async () => {
   const guest = createClient(URL_, KEY, { auth: { persistSession: false } });
   const { data, error } = await guest.rpc('geegle_visitor_count');
   assert.equal(error, null);
@@ -61,7 +70,7 @@ test('the count is readable by guests and lists nobody', async () => {
   assert.equal(Object.keys(data).length, 1, 'the public count carries a total only');
 });
 
-test('an ordinary client cannot write another account into presence', async () => {
+suite('an ordinary client cannot write another account into presence', async () => {
   const a = await account('pd');
   const b = await account('pe');
   await sql`delete from public.geegle_presence`;
@@ -73,7 +82,7 @@ test('an ordinary client cannot write another account into presence', async () =
   assert.equal(rows.length, 0, 'no row was created for the other account');
 });
 
-test('friend presence is disclosed only for accepted friends', async () => {
+suite('friend presence is disclosed only for accepted friends', async () => {
   const [a, b, c] = await Promise.all([account('pg'), account('ph'), account('pi')]);
   await sql`delete from public.geegle_presence`;
   await b.client.rpc('geegle_presence_ping');
@@ -102,7 +111,7 @@ test('friend presence is disclosed only for accepted friends', async () => {
   assert.deepEqual(removed.data.friends, [], 'a removed friendship stops disclosing presence');
 });
 
-test('expired heartbeats stop counting', async () => {
+suite('expired heartbeats stop counting', async () => {
   const a = await account('pf');
   await sql`delete from public.geegle_presence`;
   const { data, error } = await a.client.rpc('geegle_presence_ping');
