@@ -1,11 +1,21 @@
 // Tutorial steps for Run 4.4 (alternative-name search and advanced filtering).
 //
-// Run 4.3C/4.3B own the centralized tutorial registry (`src/tutorials/registry.ts`
-// on the library-customization branch). This module declares Run 4.4's steps in
-// exactly that registry's shape — stable `feature` ids, a `target` that is the
-// value of a real `data-tutorial` attribute, and an explicit `status` — so the
-// central registry can re-export them verbatim instead of growing a second
-// tutorial engine. It renders nothing on its own.
+// Run 4.3C owns the centralized tutorial registry and **merged** it to main on
+// 2026-11-30 (`src/tutorials/registry.ts`, merge 151f7d8). This module declares
+// Run 4.4's two steps in exactly that registry's shape so the fold-in is a
+// spread inside `TUTORIAL_STEPS` — no second engine, no duplicate step ids:
+//
+//     import { RUN4_4_TUTORIAL_STEPS } from '../lib/tutorialSteps';
+//     export const TUTORIAL_STEPS: TutorialStep[] = [
+//       ...RUN4_4_TUTORIAL_STEPS,   // <- the only integration line needed
+//       ...EXISTING_STEPS,
+//     ];
+//
+// The vocabulary is redeclared structurally rather than imported so this branch
+// still compiles before that merge reaches it; both step objects are assignable
+// to the merged `TutorialStep` (verified field by field against registry.ts:
+// id, feature, section, featureVersion, title, instruction, target, status,
+// navigate, fallback). It renders nothing on its own.
 
 /** Registry vocabulary, redeclared structurally so this branch has no import
  * cycle with a file that only exists once the tutorial branch lands. */
