@@ -17,6 +17,7 @@ export type TutorialViewTab = 'games' | 'apps' | 'proxies' | 'friends' | 'chat';
 export type TutorialSettingsTab =
   | 'theme'
   | 'appearance'
+  | 'performance'
   | 'preferences'
   | 'time'
   | 'tab'

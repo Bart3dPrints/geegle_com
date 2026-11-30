@@ -31,6 +31,9 @@ import {
 import { DEFAULT_THEME_ID, THEME_PRESETS } from '../theme/palette';
 import { previewTheme } from '../theme/apply';
 import { prepareWallpaper } from '../lib/wallpaper';
+import { AdvancedAppearance } from './settings/AdvancedAppearance';
+import { DayNightSettings } from './settings/DayNightSettings';
+import { PerformancePanel } from './settings/PerformancePanel';
 import { PasswordInput } from './PasswordInput';
 import { Changelog } from './Changelog';
 import { TutorialSettings } from './tutorial/TutorialSettings';
@@ -40,8 +43,7 @@ import { ProfileSettings } from './ProfileSettings';
 import { AccountPanel } from './settings/AccountPanel';
 import { DeletedItems } from './settings/DeletedItems';
 import { ReportsPanel } from './settings/ReportsPanel';
-import { recordDeletion } from '../lib/recovery';
-import {
+import { recordDeletion } from '../lib/recovery';import {
   DEFAULT_SHORTCUT,
   isAllowedShortcutKey,
   parseDestination,
@@ -70,6 +72,7 @@ const TABS = [
   { key: 'theme', label: 'Theme' },
   { key: 'profile', label: 'Profile' },
   { key: 'appearance', label: 'Appearance' },
+  { key: 'performance', label: 'Performance' },
   { key: 'preferences', label: 'Preferences' },
   { key: 'time', label: 'Time & Date' },
   { key: 'tab', label: 'Tab appearance' },
@@ -174,8 +177,7 @@ export function Settings({
   announcementDismissed,
   onShowAnnouncement,
   tutorialProgress,
-  onStartTutorial,
-  initialTab = 'theme',
+  onStartTutorial,  initialTab = 'theme',
   onClose,
   onSignedOut,
 }: {
@@ -198,8 +200,7 @@ export function Settings({
   announcementDismissed: boolean;
   onShowAnnouncement: () => void;
   tutorialProgress: TutorialProgress;
-  onStartTutorial: (section: TutorialSectionId | 'all') => void;
-  initialTab?: SettingsTab;
+  onStartTutorial: (section: TutorialSectionId | 'all') => void;  initialTab?: SettingsTab;
   onClose: () => void;
   onSignedOut: () => Promise<void>;
 }) {
@@ -582,6 +583,8 @@ export function Settings({
                   </button>
                 </div>
 
+                <DayNightSettings draft={draft} applyDraft={applyDraft} />
+
                 <button
                   type="button"
                   className="btn-secondary"
@@ -614,6 +617,9 @@ export function Settings({
                   Appearance
                 </h3>
 
+                <div data-tutorial="appearance-typography">
+                  <AdvancedAppearance draft={draft} applyDraft={applyDraft} />
+                </div>
                 <div data-tutorial="appearance-colors">
                   <GroupHeading
                     onReset={() => applyDraft({ background: null, card: null })}
@@ -905,6 +911,30 @@ export function Settings({
               </section>
             )}
 
+            {tab === 'performance' && (
+              <section aria-labelledby="settings-performance" className="space-y-4">
+                <h3 id="settings-performance" className="text-sm font-medium">
+                  Performance
+                </h3>
+                <PerformancePanel
+                  draft={draft}
+                  applyDraft={applyDraft}
+                  ambientActive={
+                    draft.ambient &&
+                    !draft.performance.disableAmbient &&
+                    !draft.performance.simplified &&
+                    !draft.performance.reduceBlur
+                  }
+                  wallpaperActive={
+                    Boolean(draft.wallpaper) &&
+                    !draft.performance.disableWallpaper &&
+                    !draft.performance.simplified
+                  }
+                  wallpaperBytes={draft.wallpaper ? Math.round(draft.wallpaper.length * 0.75) : 0}
+                />
+              </section>
+            )}
+
             {tab === 'preferences' && (
               <>
                 <section className="mb-6 space-y-3" aria-label="Library">
@@ -1023,8 +1053,7 @@ export function Settings({
                   </section>
                 )}
 
-                {username && userId ? (
-                  <section aria-label="Account" data-tutorial="settings-account">
+                {username && userId ? (                  <section aria-label="Account" data-tutorial="settings-account">
                     <p className="mb-4 text-sm text-[var(--geegle-muted)]">
                       Signed in as <b className="text-neutral-900">{username}</b>.
                     </p>
@@ -1271,7 +1300,6 @@ export function Settings({
                 }}
               />
             )}
-
             {tab === 'changelog' && <Changelog />}
           </div>
         </div>

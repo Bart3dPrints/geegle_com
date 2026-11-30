@@ -4,6 +4,8 @@ import test from 'node:test';
 import ts from 'typescript';
 
 const source = await readFile(new URL('../src/lib/entryGate.ts', import.meta.url), 'utf8');
+// The gate is exercised in isolation: the Supabase client and the startup
+// marker are both replaced so the module can load from a data URL.
 const script = ts.transpileModule(source
   .replace(
     "import { isSupabaseConfigured, supabase } from './supabase';",

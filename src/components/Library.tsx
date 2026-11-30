@@ -14,7 +14,17 @@ import { animate } from 'animejs';
 import { ChevronDown } from 'lucide-react';
 import type { GameEntry } from '../types';
 import { groupByLetter } from '../lib/alphabet';
-import { GameCard, EmptyState } from './GameCard';
+import { GameCard, EmptyState, type CardSize, type CardView } from './GameCard';
+import type { InfoMenuActions } from './GameInfoMenu';
+import type { RatingAggregate } from '../lib/gameMeta';
+
+/** Grid columns per size; the list has one column at every width. */
+function gridClass(view: CardView, size: CardSize): string {
+  if (view === 'list') return 'flex flex-col gap-2';
+  if (size === 'compact') return 'grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8';
+  if (size === 'large') return 'grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
+  return 'grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6';
+}
 
 /** FAV, #, and every letter: 28 entries, in that order. */
 const RAIL_ENTRIES = [
@@ -116,7 +126,14 @@ export function Library({
   onLaunch,
   onToggleFavorite,
   animateIn = false,
-}: {
+  view = 'grid',
+  size = 'default',
+  nicknames = {},
+  ratings,
+  infoFor,
+  prioritizeArtwork = false,
+  reduceAnimations = false,
+  hiddenSections = [],}: {
   games: GameEntry[];
   favorites: string[];
   recent: GameEntry[];
@@ -129,7 +146,15 @@ export function Library({
   onToggleFavorite: (id: string) => void;
   /** Short post-startup reveal for the first visible cards only. */
   animateIn?: boolean;
-}) {
+  view?: CardView;
+  size?: CardSize;
+  nicknames?: Record<string, string>;
+  ratings?: Map<string, RatingAggregate>;
+  infoFor?: (game: GameEntry) => InfoMenuActions;
+  prioritizeArtwork?: boolean;
+  reduceAnimations?: boolean;
+  /** Optional sections the visitor hid through the layout editor. */
+  hiddenSections?: string[];}) {
   const [activeLetter, setActiveLetter] = useState('');
   const [collapsed, setCollapsed] = useState<string[]>([]);
   const [railHeight, setRailHeight] = useState(0);
@@ -216,10 +241,10 @@ export function Library({
 
   return (
     <div>
-      {favoriteEntries.length > 0 && (
+      {favoriteEntries.length > 0 && !hiddenSections.includes('starred') && (
         <section id="starred" className="mb-8 scroll-mt-40" aria-label="Starred">
           <h2 className="mb-3">Starred</h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <div className={gridClass(view, size)} data-library-grid={view}>
             {favoriteEntries.slice(0, 18).map((game) => (
               <GameCard
                 key={game.id}
@@ -227,6 +252,13 @@ export function Library({
                 onLaunch={() => onLaunch(game)}
                 isFavorite
                 onToggleFavorite={() => onToggleFavorite(game.id)}
+                view={view}
+                size={size}
+                nickname={nicknames[game.id] ?? null}
+                aggregate={ratings?.get(game.id)}
+                info={infoFor?.(game)}
+                prioritizeArtwork={prioritizeArtwork}
+                reduceAnimations={reduceAnimations}
               />
             ))}
           </div>
@@ -234,17 +266,18 @@ export function Library({
       )}
 
       <AnimatePresence initial={false}>
-        {showRecent && recent.length > 0 && (
+        {showRecent && recent.length > 0 && !hiddenSections.includes('recent') && (
           <motion.section
             className="mb-8"
             aria-label="Recently played"
+            data-tutorial="recently-played"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
           >
             <h2 className="mb-3">Recently Played</h2>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            <div className={gridClass(view, size)} data-library-grid={view}>
               {recent.slice(0, 12).map((game) => (
                 <GameCard
                   key={game.id}
@@ -252,6 +285,13 @@ export function Library({
                   onLaunch={() => onLaunch(game)}
                   isFavorite={favorites.includes(game.id)}
                   onToggleFavorite={() => onToggleFavorite(game.id)}
+                  view={view}
+                  size={size}
+                  nickname={nicknames[game.id] ?? null}
+                  aggregate={ratings?.get(game.id)}
+                  info={infoFor?.(game)}
+                  prioritizeArtwork={prioritizeArtwork}
+                  reduceAnimations={reduceAnimations}
                 />
               ))}
             </div>
@@ -348,8 +388,7 @@ export function Library({
                         exit={reduceMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
                         transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
                       >
-                        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                          {section.entries.map((game, cardIndex) => (
+                        <div className={gridClass(view, size)} data-library-grid={view}>                          {section.entries.map((game, cardIndex) => (
                             <GameCard
                               key={game.id}
                               game={game}
@@ -363,7 +402,13 @@ export function Library({
                               // offscreen cards stay completely still.
                               animateIn={animateIn && sectionIndex === 0 && cardIndex < 12}
                               staggerIndex={cardIndex}
-                            />
+                              view={view}
+                              size={size}
+                              nickname={nicknames[game.id] ?? null}
+                              aggregate={ratings?.get(game.id)}
+                              info={infoFor?.(game)}
+                              prioritizeArtwork={prioritizeArtwork}
+                              reduceAnimations={reduceAnimations}                            />
                           ))}
                         </div>
                       </motion.div>

@@ -123,7 +123,7 @@ test('Changelog is the last Settings tab and its own component renders the list'
   const labels = [...tabs.matchAll(/label: '([^']+)'/g)].map((match) => match[1]);
   assert.equal(labels.at(-1), 'Changelog');
   assert.ok(labels.length >= 4, 'existing tabs are preserved');
-  assert.deepEqual(labels.slice(0, 4), ['Theme', 'Profile', 'Appearance', 'Preferences']);
+  assert.deepEqual(labels.slice(0, 5), ['Theme', 'Profile', 'Appearance', 'Performance', 'Preferences']);
 
   const component = readFileSync('src/components/Changelog.tsx', 'utf8');
   assert.match(component, /formatEastern/);
