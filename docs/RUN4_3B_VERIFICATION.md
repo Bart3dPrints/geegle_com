@@ -232,6 +232,7 @@ part of main, so no duplicate reset implementation was added.
 | --- | --- |
 | Note saves, panel stays open | live region `note saved`, dialog still mounted |
 | Note survives reload | textarea contains the saved note after reload |
+| Quick settings burst | applied `black`, reloaded `black` (after the serialised writer) |
 | Final theme in a quick burst persists | applied `black`, reloaded `black`; account row `settings.appearance.theme = black` |
 | Layout section toggle, undo, redo | checkbox state changes, Undo restores, Redo reapplies |
 | Share copies Run 4.3A contract | `geegle-game:cl1|1 (Classic)` captured from the clipboard |
@@ -239,9 +240,19 @@ part of main, so no duplicate reset implementation was added.
 
 ### Not yet verified / failed in the grouped run
 
-Collections creation passed, but adding a game and reloading did not finish.
-Saved-layout persistence, dock ordering, automatic day/night and queue drag did
-not complete: the grouped run hit the same local 8 s statement timeouts and
-settings-dialog flakiness after reloads. They are **not** reported as verified.
+Layout toggle, undo and redo passed. Collections creation passed, but adding a
+game and reloading did not finish. Saved-layout *storage* was confirmed in the
+database (`geegle_layouts` rows for the test account), but the editor did not
+reopen in the harness after reload. Dock ordering, automatic day/night and queue
+drag did not complete: the grouped run hit the local 8 s statement timeouts,
+the Run 4.3C startup wordmark/release-note overlays and settings-dialog timing
+after reloads. They are **not** reported as verified.
 YouTube live search remains deferred (no API key); exhaustive profiling was not
 run.
+
+After the App reconciliation, `tsc`, `npm run build`, `npm run lint` (0 errors)
+and `bun test tests` (271 pass; the changelog expectation and the missing
+`.env.qa.local` error are pre-existing) pass. Run 4.3C's tutorial overlay,
+startup wordmark, release announcement and version badge are wired again, and
+the Run 4.3B library toolbar, history, queue, dock, layouts, collections and
+appearance/performance panels remain in the same App.

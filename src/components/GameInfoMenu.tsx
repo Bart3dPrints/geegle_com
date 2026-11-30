@@ -102,7 +102,11 @@ export function GameInfoMenu({
     };
     // Page scrolling would leave the panel floating away from its card, but
     // the panel scrolls internally on small screens; that must not close it.
+    const openedAt = Date.now();
     const onScroll = (event: Event) => {
+      // The browser scrolls the card into view as the panel opens; that scroll
+      // must not immediately dismiss the panel the visitor just asked for.
+      if (Date.now() - openedAt < 300) return;
       if (panelRef.current?.contains(event.target as Node)) return;
       onClose();
     };

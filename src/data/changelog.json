@@ -2,6 +2,16 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 29,
+      "mergedAt": "2026-11-30T01:03:33Z",
+      "summary": "Hotfix: play the startup sequence on the real library entry"
+    },
+    {
+      "pr": 28,
+      "mergedAt": "2026-11-30T00:03:08Z",
+      "summary": "Run 4.3C: onboarding, spotlight tutorials and release announcements"
+    },
+    {
       "pr": 23,
       "mergedAt": "2026-11-29T02:48:58Z",
       "summary": "Live friend presence, shared game cards, uploads and verified external services."

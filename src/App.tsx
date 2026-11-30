@@ -34,6 +34,10 @@ import {
   loadLibraryNoticeDismissed,
   saveLibraryNoticeDismissed,
   loadAppearanceSettings,
+  loadTutorialProgress,
+  saveTutorialProgress,
+  loadReleaseAcknowledged,
+  saveReleaseAcknowledged,
   saveAppearanceSettings,
   loadNavigationShortcut,
   saveNavigationShortcut,
@@ -68,6 +72,13 @@ import { Chat } from './components/Chat';
 import { VisitorCounter } from './components/VisitorCounter';
 import { useSocialPresence } from './hooks/useSocialPresence';
 import { DevelopmentNotice } from './components/DevelopmentNotice';
+import { VersionBadge } from './components/VersionBadge';
+import { ReleaseAnnouncement } from './components/ReleaseAnnouncement';
+import { StartupAnimation } from './components/StartupAnimation';
+import { TutorialOverlay } from './components/tutorial/TutorialOverlay';
+import { useTutorial } from './tutorials/useTutorial';
+import type { TutorialNavigation, TutorialProgress, TutorialStep } from './tutorials/types';
+import { NEW_FEATURE_TUTORIAL_SECTION, RELEASE_VERSION, shouldAnnounceRelease } from './release/release';
 import {
   announcementDismissed,
   dismissAnnouncement,
@@ -276,6 +287,14 @@ export default function App() {
   const [shortcut, setShortcut] = useState<NavigationShortcut>(DEFAULT_SHORTCUT);
   const [announcementOpen, setAnnouncementOpen] = useState(false);
 
+  const [tutorialProgress, setTutorialProgress] = useState<TutorialProgress>({});
+  const tutorialProgressRef = useRef(tutorialProgress);
+  tutorialProgressRef.current = tutorialProgress;
+  const [releaseAck, setReleaseAck] = useState<string | null>(null);
+  const [releaseLoaded, setReleaseLoaded] = useState(false);
+  const [releaseDismissed, setReleaseDismissed] = useState(false);
+  const [startupStage, setStartupStage] = useState<'off' | 'wordmark' | 'reveal'>('off');
+  const startupTimer = useRef<number | undefined>(undefined);
   const [tab, setTab] = useState<Tab>('games');
   const [unread, setUnread] = useState<ChatUnreadSummary>(() => getUnreadSummary());
   const [active, setActive] = useState<GameEntry | null>(null);
@@ -589,8 +608,81 @@ export default function App() {
     return () => { current = false; };
   }, [showLanding, auth.loading, userId]);
 
+  // Run 4.3C onboarding: per-feature tutorial progress, the once-per-release
+  // acknowledgement, and the post-unlock startup stage.
+  useEffect(() => {
+    if (auth.loading) return;
+    let cancelled = false;
+    void loadTutorialProgress(userId).then((result) => {
+      if (!cancelled && result.ok && result.data) setTutorialProgress(result.data);
+    });
+    void loadReleaseAcknowledged(userId).then((result) => {
+      if (cancelled) return;
+      setReleaseAck(result.ok ? result.data ?? null : null);
+      setReleaseLoaded(true);
+    });
+    return () => { cancelled = true; };
+  }, [auth.loading, userId]);
+
+  const tutorialNavigate = useCallback((navigation: TutorialNavigation | undefined) => {
+    if (!navigation) return;
+    setNoticeOpen(false);
+    setReminderOpen(false);
+    if (navigation.view === 'library') setShowLanding(false);
+    if (navigation.scrollTop) window.scrollTo({ top: 0 });
+    if (navigation.expandCategories) setCategoriesCollapsed(false);
+    if (navigation.tab) {
+      setTab(navigation.tab);
+      setSearchQuery('');
+      setSearchInput('');
+      setSearchOpen(false);
+    }
+    if (navigation.settingsTab) {
+      setSettingsTab(navigation.settingsTab);
+      setSettingsOpen(true);
+    } else if (navigation.closeSettings) {
+      setSettingsOpen(false);
+    }
+  }, []);
+
+  const completeTutorialStep = useCallback((step: TutorialStep) => {
+    const previous = tutorialProgressRef.current;
+    if (previous[step.feature] === step.featureVersion) return;
+    const next = { ...previous, [step.feature]: step.featureVersion };
+    tutorialProgressRef.current = next;
+    setTutorialProgress(next);
+    void saveTutorialProgress(next, userId).then((result) => {
+      if (!result.ok && result.error) setSyncError(`Tutorial progress not synced: ${result.error}`);
+    });
+  }, [userId]);
+
+  const tutorial = useTutorial({
+    signedIn: Boolean(userId),
+    reduceMotion: Boolean(reduceMotion),
+    onNavigate: tutorialNavigate,
+    onStepComplete: completeTutorialStep,
+  });
+
+  const finishStartup = useCallback(() => {
+    setStartupStage('reveal');
+    window.clearTimeout(startupTimer.current);
+    startupTimer.current = window.setTimeout(() => setStartupStage('off'), 1200);
+  }, []);
+
+  useEffect(() => () => window.clearTimeout(startupTimer.current), []);
+
+  const acknowledgeRelease = useCallback(async () => {
+    setReleaseDismissed(true);
+    setReleaseAck(RELEASE_VERSION);
+    const result = await saveReleaseAcknowledged(RELEASE_VERSION, userId);
+    if (!result.ok && result.error) setSyncError(`Release note not synced: ${result.error}`);
+  }, [userId]);
+
+  const startupRunning = startupStage !== 'off';
+
   const openLibrary = () => {
     noticeShownRef.current = false;
+    if (!reduceMotion && startupStage === 'off') setStartupStage('wordmark');
     if (history.state?.geegleView !== 'library') {
       history.pushState({ geegleView: 'library' }, '', location.pathname + location.search);
     }
@@ -1413,7 +1505,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {reminderOpen && pendingLaunch && (
+        {reminderOpen && pendingLaunch && !tutorial.active && !startupRunning && (
           <AccountReminder
             onSignIn={() => {
               authFromReminderRef.current = true;
@@ -1440,7 +1532,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {noticeOpen && !showLanding && (
+        {noticeOpen && !showLanding && !tutorial.active && !startupRunning && (
           <LibraryNotice
             onDismiss={() => setNoticeOpen(false)}
             onDismissForever={() => {
@@ -1557,7 +1649,19 @@ export default function App() {
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <AnimatePresence>
-          {announcementOpen && !showLanding && (
+          {releaseLoaded && !releaseDismissed && !startupRunning && shouldAnnounceRelease(releaseAck, RELEASE_VERSION) && (
+            <ReleaseAnnouncement
+              onDismiss={() => void acknowledgeRelease()}
+              onStartTutorial={() => {
+                void acknowledgeRelease();
+                setTab('games');
+                tutorial.start(NEW_FEATURE_TUTORIAL_SECTION);
+              }}
+            />
+          )}
+        </AnimatePresence>
+        <AnimatePresence>
+          {announcementOpen && !showLanding && !startupRunning && (
             <DevelopmentNotice
               onDismiss={() => {
                 setAnnouncementOpen(false);
@@ -1747,6 +1851,27 @@ export default function App() {
       <footer className="border-t border-neutral-200 py-6 text-center text-sm text-[var(--geegle-muted)] dark:border-[var(--geegle-border)]">
         {FOOTER_TEXT}
       </footer>
+
+      {startupStage === 'wordmark' && <StartupAnimation onDone={finishStartup} />}
+
+      {!startupRunning && tutorial.active && tutorial.step && (
+        <TutorialOverlay
+          section={tutorial.run?.section ?? 'all'}
+          step={tutorial.step}
+          index={tutorial.index}
+          total={tutorial.total}
+          rect={tutorial.rect}
+          centered={tutorial.centered}
+          onSkip={tutorial.skip}
+          onBack={tutorial.back}
+          onNext={tutorial.next}
+          onFinish={tutorial.finish}
+        />
+      )}
+
+      {tab !== 'chat' && !active && !activeProxy && !youtubeOpen && !settingsOpen && !authOpen && !reminderOpen && !startupRunning && (
+        <VersionBadge />
+      )}
     </div>
   );
 }

@@ -32,7 +32,7 @@ async function shot(page, name) {
 }
 
 async function dismissNotices(page) {
-  for (const label of ['Got it', 'Dismiss']) {
+  for (const label of ['Got it', 'Dismiss', 'Dismiss release notes', 'Start exploring', 'Continue', 'Not now']) {
     const button = page.getByRole('button', { name: label });
     if (await button.count()) await button.first().click({ force: true }).catch(() => {});
   }
@@ -46,6 +46,8 @@ async function openLibrary(page) {
   await page.keyboard.press('Escape');
   await dismissNotices(page);
   await page.waitForSelector('[data-card]', { timeout: 20000 });
+  // Run 4.3C plays the startup wordmark on entry; controls are usable after it.
+  await page.locator('[data-startup-animation]').waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
 }
 
 async function openSection(page, section) {
@@ -76,7 +78,7 @@ async function openSettings(page) {
     if (await page.getByRole('dialog').count()) {
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
-      for (const label of ['Got it', 'Dismiss', 'Close', 'Not now']) {
+      for (const label of ['Got it', 'Dismiss', 'Dismiss release notes', 'Start exploring', 'Continue', 'Close', 'Not now']) {
         const button = page.getByRole('button', { name: label });
         if (await button.count()) await button.first().click({ force: true }).catch(() => {});
       }
@@ -95,6 +97,7 @@ async function closeSettings(page) {
 async function clearDialogs(page) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     if ((await page.getByRole('dialog').count()) === 0) return;
+    await dismissNotices(page);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(250);
     const close = page.getByRole('button', { name: /^Close/ }).first();
@@ -279,6 +282,7 @@ await group('theme', { width: 1440, height: 900 }, async (page) => {
 // ---------------------------------------------------------------------------
 await group('appearance', { width: 1280, height: 900 }, async (page) => {
   await openLibrary(page);
+  await clearDialogs(page);
   const settings = await openSettings(page);
   await tap(settings.getByRole('tab', { name: 'Appearance', exact: true }));
   await page.waitForTimeout(400);
@@ -873,6 +877,7 @@ await group('collections', { width: 1280, height: 900 }, async (page) => {
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(3000);
   await openLibrary(page);
+  await clearDialogs(page);
   await page.getByRole('button', { name: /Collections/ }).first().click({ force: true });
   const panel2 = page.getByRole('dialog', { name: 'Collections' });
   await panel2.waitFor({ timeout: 6000 });
@@ -913,6 +918,7 @@ await group('layouts', { width: 1280, height: 900 }, async (page) => {
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(7000);
   await openLibrary(page);
+  await clearDialogs(page);
   await page.getByRole('button', { name: /^Layout/ }).first().click({ force: true });
   const reopened = page.getByRole('dialog', { name: 'Layout editor' });
   await reopened.waitFor({ timeout: 6000 });
@@ -947,6 +953,7 @@ await group('dock', { width: 1280, height: 900 }, async (page) => {
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(3000);
   await openLibrary(page);
+  await clearDialogs(page);
   const order = await page.locator('[data-quick-dock]').innerText({ timeout: 8000 });
   check('dock order persists after a reload', order.indexOf(labels[1]) < order.indexOf(labels[0]), order.replace(/\n/g, ' '));
   await shot(page, '23-dock');
@@ -958,6 +965,7 @@ await group('daynight', { width: 1280, height: 900 }, async (page) => {
   await page.clock.setFixedTime(noon);
   await signedInLibrary(page, USER_A);
   await openLibrary(page);
+  await clearDialogs(page);
   const settings = await openSettings(page);
   await tap(settings.getByRole('tab', { name: 'Appearance', exact: true }));
   await page.waitForTimeout(400);
@@ -1033,6 +1041,7 @@ await group('queue-drag', { width: 1280, height: 900 }, async (page) => {
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(3000);
   await openLibrary(page);
+  await clearDialogs(page);
   await page.getByRole('button', { name: /^Queue/ }).first().click({ force: true });
   const reopened = page.getByRole('dialog', { name: 'Game queue' });
   await reopened.waitFor({ timeout: 6000 });
