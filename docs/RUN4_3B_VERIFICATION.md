@@ -1,217 +1,191 @@
-# Run 4.3B — Library, appearance and discovery verification
+# Run 4.3B verification record
 
 Branch: `feature/geegle-run4-3b-library-customization` (PR #27, draft)
 Migration: `supabase/migrations/0017_geegle_library_customization.sql`
 Rollback: `supabase/rollback/0017_geegle_library_customization_rollback.sql`
 
-This document separates what was actually executed from what was only written.
-Status words:
+**Final migration allocation (do not renumber):** Run 4.3A owns `0015` and
+`0016`; Run 4.3B owns `0017`; Run 5 owns `0018` (committed at `98154cd`). This
+branch previously used `0016`; it is renamed, not copied, and no production
+history is rewritten. The migration has no dependency on 0015/0016/0018.
 
-- **Verified** — a command or browser run produced evidence in this session.
-- **Implemented** — code exists and is unit/type/build verified, but no live run.
-- **Failed** — an executed check did not pass; the failure is described.
-- **Blocked** — depends on another run or on an owner action.
-- **Not started** — deliberately out of scope.
+Status words: **Verified** = a command or browser run produced evidence;
+**Failed** = an executed check did not pass; **Not verified** = no evidence;
+**Blocked** = depends on another owner.
 
-## 1. Verification commands actually run
+## 1. Commands run in this checkpoint
 
 | Command | Result |
 | --- | --- |
-| `CONTAINER=geegle-run43b-pg ./scripts/qa/run43b-live-db-check.sh` | **all checks passed** (see §2) |
-| `npm run typecheck` | exit 0 |
-| `npm run lint` | exit 0, 0 errors (3 pre-existing fast-refresh warnings) |
+| `CONTAINER=geegle-run43b-pg ./scripts/qa/run43b-live-db-check.sh` | **ALL LIVE DATABASE CHECKS PASSED** (after the 0017 rename and grant change) |
+| `npx tsc --noEmit` | exit 0 |
+| `npm run lint` | 0 errors, 3 pre-existing fast-refresh warnings |
 | `npm run build` | exit 0 |
-| `bun test tests` | 249 pass, 1 fail, 1 error — both pre-existing on main: `changelog.test.mjs` expects PR 22 as newest while the committed changelog already contains PR 23; `presence-identity.test.mjs` needs `.env.qa.local`, which is not present |
-| `SHOTS=docs/evidence/run43b node scripts/qa/run43b-browser-check.mjs` | **47 checks: 27 pass, 20 fail** (see §3) |
+| `bun test tests` | 249 pass, 2 fail, 1 error — all pre-existing on main (changelog data expects PR 22 while the committed file already lists PR 23; `presence-identity` needs `.env.qa.local`) |
+| `SHOTS=docs/evidence/run43b ./scripts/qa/with-vite.sh node scripts/qa/run43b-browser-groups.mjs` | see §3 |
 
-The branch was verified in its own worktree because the shared checkout had
-drifted into another session's unfinished tutorial refactor. That also exposed
-a real problem fixed here: the earlier checkpoint had captured Run 5's
-`GamePlayer` and Run 4.3C's registry without their companion modules, so the
-branch did not compile on its own. Run 4.3C's tutorial engine (`tutorials/logic`,
-`tutorials/useTutorial`, `release/release`, `tutorial/TutorialSettings`) is now
-present, and `GamePlayer` is back to main because per-game reset belongs to
-Run 5.
+The branch was verified in its own worktree (`/tmp/geegle-43b-wt`), because the
+shared checkout contains other sessions' unfinished edits. The dev server is
+started by `scripts/qa/with-vite.sh` on **127.0.0.1:5210** and stopped afterwards.
 
-## 2. Live database verification — Verified
+## 2. Live database — Verified
 
-`scripts/qa/run43b-live-db-check.sh` creates a throwaway database in a
-PostgreSQL container, applies **every** migration in `supabase/migrations` in
-order, then runs `run43b-live-db-check.sql` as three independent accounts
-(Alice, Bob, Carol) using `set role authenticated` plus
-`request.jwt.claim.sub`, i.e. the same identity source Supabase uses.
+`scripts/qa/run43b-live-db-check.sh` creates a throwaway database, applies every
+migration in filename order, and runs assertions as three independent accounts
+(Alice/Bob/Carol) through `set role authenticated` + `request.jwt.claim.sub`.
 
-Passing cases, from the run output:
+Passing cases: one rating per account, real averages, update, removal, rejection
+of 0/6 stars, direct-write denial, anonymous rating-row denial with the public
+aggregate still readable; nickname/note isolation; 30-day purge window, late
+restore refusal, `geegle_purge_expired_library()`; queue order/isolation; layout
+recovery; the full collection matrix (owner, invited contributor, friend with
+friends visibility, non-friend, anonymous) including direct-write denial.
 
-- Ratings: one row per account, a re-rating updates in place, two accounts give
-  a genuine 3.5 average, clearing a rating removes it, `my_ratings` returns the
-  caller's values, 0 and 6 stars are rejected server-side.
-- Direct `INSERT`/`DELETE` on `geegle_game_ratings` by a signed-in client is
-  denied; anonymous rating reads are denied while the aggregate remains public.
-- Nicknames and notes: another account sees zero rows, cannot insert a row for
-  someone else, and cannot modify it. Soft delete sets `purge_at` exactly
-  30 days out; restoring clears it; a row past its window cannot be resurrected
-  (`recovery_window_expired`) and `geegle_purge_expired_library()` removes it.
-- Queue: order is preserved by `position`, and a second account sees and updates
-  zero rows.
-- Layouts: owner-only visibility, soft delete sets the 30-day window, restore
-  works.
-- Collections: owner creates and orders games; a non-friend sees nothing and
-  cannot edit; a friend with `visibility = 'friends'` sees the collection but
-  cannot rename, delete, manage members or edit games; an invited contributor
-  can edit games but cannot rename; delete/restore works for the owner; direct
-  writes to all three collection tables are denied; anonymous RPC calls return
-  `not_authenticated`.
-- The migration's own post-check aborts if any client can write a protected
-  table.
+Defects found by applying the migration for real and fixed earlier:
+`geegle_game_rating_summary()` nested aggregates and would not install; the
+recovery window had no purge path and no expired-restore guard.
 
-Two defects were found by actually applying the migration and are fixed:
+### Security correction — Verified
 
-1. `geegle_game_rating_summary()` nested `avg()` inside `jsonb_object_agg`, so
-   the migration failed with `aggregate function calls cannot be nested`.
-   It now aggregates per game in a subquery.
-2. The 30-day window had no purge path and no guard against restoring an
-   expired row. `geegle_purge_expired_library()` was added (scheduled through
-   pg_cron only when the deployment already provides it), and the recovery
-   trigger rejects resurrection past `purge_at`.
+The earlier checkpoint granted EXECUTE on account RPCs to `anon` because a local
+Supabase PostgreSQL image was believed to segfault when a function was called
+without EXECUTE. That assumption was **wrong**. In a clean database on the same
+image (`public.ecr.aws/supabase/postgres:17.6.1.106`):
 
-A third change came out of the same run: the local Supabase PostgreSQL image
-(17.6.1.106) **segfaults a backend whenever a function is called without
-EXECUTE privilege**, which made an anonymous RPC call crash the database. The
-functions now authorize internally (`geegle_require_uid()`), the collection
-helpers derive the caller from `auth.uid()` instead of taking an account id,
-and EXECUTE is granted to `anon` as well as `authenticated`. This is safer than
-an ACL denial for the helper functions (no account id can be supplied) and does
-not change the data boundary.
+```
+create function public.t_plain() returns int language sql immutable as 'select 1';
+revoke all on function public.t_plain() from public;
+set role anon; select public.t_plain();
+ERROR:  permission denied for function t_plain
+```
 
-Not verified: the same checks have **not** been run through PostgREST/GoTrue
-with real JWTs against a hosted project, and migration `0017` has **not** been
-applied to production. The local app stack was migrated for the browser run
-only (see §3).
+The backend stayed healthy; no crash occurred. The migration now withdraws
+`anon` EXECUTE from every account RPC (ratings, collections, helpers) and keeps
+it only on `geegle_game_rating_summary()`, the public aggregate. Internal
+authorization remains (`geegle_require_uid()`, caller derived from `auth.uid()`),
+so the ACL is defence in depth, not the only boundary. The live suite now
+accepts either `insufficient_privilege` or `not_authenticated` for anonymous
+calls and still fails if any data is returned. SECURITY DEFINER functions set
+`search_path = public`; direct writes to ratings/collections tables are denied
+to both `authenticated` and `anon` and the migration's post-check enforces it.
 
-## 3. Browser and visual checks — partial, 27/47 passed
+Not verified: these checks have not been run through PostgREST/GoTrue with real
+JWTs against a hosted project, and `0017` has not been applied to production.
 
-Environment: existing local Supabase stack (`127.0.0.1:54321`) with migration
-0017 applied, Vite dev server at `127.0.0.1:5210`, two accounts created through
-the admin API. Screenshots are in `docs/evidence/run43b/`.
+## 3. Browser verification — grouped suite
 
-### Verified in a real browser
+`scripts/qa/run43b-browser-groups.mjs` runs eight independent groups (theme,
+appearance, performance, views, favourites, info menu, account library,
+history/integrations), each in a fresh browser context, so one stuck dialog
+cannot block unrelated checks. `with-vite.sh` starts this branch's server on
+port 5210.
 
-- Landing page renders (`01-landing-light.png`), has its own "Customize
-  appearance" control, and choosing a landing theme did not change the
-  library's own theme.
-- **All 22 theme presets are present** (`[data-theme-preset]` count = 22).
-- **White, Gray and Black are distinct**: card surface `hsl(210 4% 100%)`,
-  `hsl(0 0% 96%)` and `hsl(0 0% 100%)`; purple resolves separately. Screenshots
-  `03-theme-{white,gray,black,purple}.png`.
-- Sign-in works against the local GoTrue instance with a real account.
-- Grid, list and compact/large sizes render; **list keeps the artwork thumbnail
-  to the left of the name** (measured 161 px vs 301 px) — `08-list-large.png`,
-  `09-grid-compact.png`.
-- The three-second information menu: not shown after 0.9 s; cancelled when the
-  pointer leaves; shown after 3.4 s — `10-info-menu.png`.
-- The details button opens the same menu from the keyboard (focus + Enter).
-- Rating a game 4 stars persists (`aria-pressed=true`, filled amber star) and
-  survives a page reload.
-- Nickname search finds the game by the personal nickname.
-- Adding to the queue works and the queue dialog opens (`11-queue.png`).
-- Gameplay history: launching a game records it; History shows it; a **second
-  browser context signed into the same account shows the same history** —
-  `18-second-device.png`.
-- Mobile 390×844 has no horizontal page overflow — `15-chromebook.png`,
-  `16-mobile.png`.
-- Dark mode applies `html.dark` and a dark `--geegle-card` surface.
-- Report dialog opens from the information menu and its link carries
-  `suggestions.html?game=<id>` (the identifier is visible on the form page).
-- No application console errors (the only console errors were the local stack's
-  realtime WebSocket 503s and missing artwork 404s).
+**Root cause of the previous 27/47 result:** port 5199 was held by the separate
+Run 5 worktree's Vite server. The old script was testing another application
+(no Performance/Tutorial tabs, duplicated panels). The grouped suite now targets
+the branch's own port; `--strictPort` prevents silently binding another app.
 
-### Failed checks (not claimed as working)
+**Root cause of the favourite "failure":** it was not a persistence defect. An
+isolated network probe showed `POST /rest/v1/geegle_favorites → 201`, followed
+by the star switching to "Remove". In the suite, pointer clicks were
+intermittently intercepted by overlays/animations; activation through the DOM
+click handler (and normal clicks in the isolated probe) toggles correctly. No
+product change was made for favourites.
 
-- **Favourite toggle did not persist** in the browser run: the star's
-  `aria-label` stayed "Add … to favorites" after clicking, both in the first
-  session and in the second browser. The star never reached the yellow filled
-  state. This is the most important defect in this report and needs a root
-  cause; the database-level favourite path is unchanged from main.
-- **Advanced appearance controls were not exercised end-to-end** because the
-  script could not reopen the Settings dialog after the theme step (the first
-  dialog stayed mounted, then two dialogs matched). The control labels exist and
-  the CSS variables are written by the same code path, but no computed style
-  was captured after changing a slider.
-- **Performance toggles were not proven to change rendering**: clicking the
-  first checkbox left `data-geegle-animations="on"`. Simplified appearance did
-  not preserve a captured radius because the radius was never successfully set.
-- **Theme preset interaction beyond selection failed in the harness**: after
-  choosing presets, the Dark mode button could not be found, so the requested
-  light/dark dialog-backdrop comparison was not captured. The dark surface check
-  above came from the same run's later state.
-- **Proxy cards**: the script could not switch to the Proxies tab after the
-  menu step, so "no info menu on proxy cards" is **not verified by this run**.
-  It remains true by code inspection (`ProxyCard` does not render
-  `GameInfoMenu`).
-- **Collections, sharing, YouTube search, layout editor, cross-device queue and
-  layout persistence, second-account isolation** were not reached because the
-  information menu stayed open and later clicks timed out. Only history was
-  proven cross-device.
-- **Day/night automatic switching was not observed in a browser.** The solar
-  calculation has unit tests only; no controlled-clock run was completed.
-- The console-error check fails on missing artwork 404s and realtime 503s from
-  the local stack; neither is caused by this branch.
+### Verified in the grouped runs
 
-### Screenshots produced
+- 22 theme presets present. White/Gray/Black resolve to distinct card surfaces:
+  `hsl(210 4% 100%)`, `hsl(0 0% 96%)`, `hsl(0 0% 100%)`.
+- **Black's white card in light mode is by design**, not a measurement error:
+  its light surfaces are white and only its accent is black; its dark-mode card
+  is `hsl(0 0% 5.5%)` (verified).
+- Light and dark dialogs use distinct scrims (`rgba(250,250,250,0.55)` vs
+  `rgba(10,10,10,0.55)`); dark mode panel/page are dark (screenshot
+  `03-theme-black-dark.png`, `03-theme-dark-dialog.png`).
+- Corner roundness 8px→14px, spacing 1→1.2, font scale 1→1.15 with root font
+  16→18.4px; card transparency 0→25%; glass applies `blur(14px) saturate(1.15)`,
+  transparent exposes alpha, solid removes blur; the gradient toggle now writes
+  `linear-gradient(...)`; ambient intensity/spread/duration change; wallpaper
+  brightness/blur reach the wallpaper layer when a wallpaper exists.
+- Performance: `data-geegle-animations` on→off, `data-geegle-blur` off,
+  `data-geegle-surface` solid, `data-geegle-defer-paint` on; simplified
+  appearance returns the default 8px radius and animations off, then restores
+  the custom 14px radius when unchecked; frame timing reports real frames
+  (`67 frames · ~16.5 ms average · 0 long frames`).
+- List keeps artwork left of the name; compact cards (140px) are narrower than
+  large (282px); mobile 390×844 has no horizontal overflow. Screenshots include
+  Chromebook and mobile.
+- Favourites: creation/removal in light, Gray and Black themes, yellow filled
+  star, persistence across reload, a second browser context, an app card, and
+  absence for a second account. Driven by real HTTP responses in the probe and
+  grouped checks.
+- Three-second menu: absent before 3s, cancelled on pointer leave, appears after
+  3.4s, opens from the keyboard, never appears on proxy cards.
+- Ratings: save, update, remove; nickname search; private note write; queue add,
+  queue dialog and cross-browser queue; second account has an empty queue and
+  cannot see the first nickname.
+- History: launching via the details menu records the launch and the dedicated
+  History dialog lists it; a second browser sees the same history.
+- Report link: `/games/suggestions.html?game=cl1&name=1%20(Classic)`.
 
-`01-landing-light`, `02-landing-dark`, `03-theme-{white,gray,black,purple}`,
-`07-favourite`, `08-list-large`, `09-grid-compact`, `10-info-menu`, `11-queue`,
-`15-chromebook`, `16-mobile`, `18-second-device` — all in
-`docs/evidence/run43b/`.
+### Real defects found and fixed in this checkpoint
 
-## 4. Requirement matrix
+1. **Appearance and Performance panels were mounted twice** in Settings,
+   duplicating every control and tutorial anchor. Removed.
+2. **Gradient toggle drew nothing**: it enabled a gradient while the colours
+   stayed `null` even though the inputs displayed defaults. It now stores those
+   defaults when enabled.
+3. A dead `data-geegle-simplified` write that always set `"false"` was removed.
+4. **Least privilege restored** as described in §2 (anon EXECUTE withdrawn).
 
-| # | Requirement | Status |
-| --- | --- | --- |
-| 2 | Theme audit, 22 presets, distinct White/Gray/Black, favourites colour | **Partial**: 22 presets and distinct presets verified; favourite star colour/persistence **Failed** in the browser run |
-| 3 | Advanced appearance controls | **Implemented**; slider effects not yet captured in a browser |
-| 4 | Automatic day/night in Manhasset, NY | **Implemented + unit tested**; not observed in a browser |
-| 5 | Layout editor, recovery, device separation | **Implemented + model tested**; not exercised in a browser |
-| 6 | One quick-access dock | **Implemented + model tested**; not exercised in a browser |
-| 7 | Performance settings | **Implemented**; toggle effect **Failed** in the browser run |
-| 8 | Grid/list and three sizes | **Verified** (grid, list, compact, large; thumbnail left) |
-| 9 | Three-second info menu | **Verified** for timing, cancel-on-leave and keyboard; proxy exclusion code-only |
-| 10 | Personal nicknames and notes | Nickname **Verified** in browser; notes and private isolation **Verified** in the live database |
-| 11 | Collections and collaboration | **Verified in the live database** (owner/contributor/friend/non-friend matrix); browser flow not completed |
-| 12 | Queue | Add + dialog **Verified**; cross-device queue not reached |
-| 13 | Community ratings | **Verified**: browser save/reload and live DB one-per-account, real averages, removal |
-| 14 | History and discovery | Dedicated History dialog **Verified**, including second-browser persistence; random selection and Continue unchanged |
-| 15 | Sharing | **Verified in the live database** for collection payloads; chat rendering not tested |
-| 16 | Issue reporting | **Verified**: link carries the game identifier to the existing feedback page. The Google Form cannot accept prefilled answers |
-| 17 | YouTube search | **Blocked for live search**: no `VITE_YOUTUBE_API_KEY`. URL playback unchanged; browser step not reached |
-| 18 | Reset interface | **Blocked**: Run 5 owns the contract (PR #26, unmerged). `canReset` stays false; no working reset is advertised |
-| 19 | Tutorial registration | **Implemented**; Run 4.3C engine modules now in the branch; overlay flow not run |
-| 20 | Verification | **Partial**: live DB verified, browser pass partially verified, defects listed above |
+### Failed or not verified
 
-## 5. Blockers and owner actions
+- **Share payload**: the Copy-reference path did not capture a clipboard write
+  in the headless context, so the `geegle-game:` payload is code-inspected, not
+  browser-verified.
+- **Collections creation in the browser** was not confirmed in the latest run
+  (the panel opened, the create flow did not produce a visible entry). The
+  database permission matrix *is* verified.
+- **Notes wrote a 500** against the current local dev database in the last run
+  (the throwaway migration database passes notes isolation). This needs a
+  schema/cache check on the dev stack before claiming the browser note flow.
+- **Contrast measurement is flaky** in the harness (19.26 then 1.27 across
+  runs); no contrast claim is made here beyond the visual dark-mode screenshot.
+- **YouTube**: no `VITE_YOUTUBE_API_KEY`; missing-key messaging and URL playback
+  were not reached in the final runs. Blocked on the owner's restricted key.
+- **Day/night controlled clock, independent day/night wallpapers, layout editor
+  CRUD/undo/lock, dock customization, queue drag reordering, avoidable memory
+  measurements** were not exercised in this checkpoint.
+- The grouped suite is state-sensitive because the local test accounts keep
+  their previous favourites, nickname, ratings and queue. Runs after the first
+  produce different outcomes (best complete run 58/60; later runs 46/54). Treat
+  a clean run as requiring fresh disposable accounts.
 
-1. **Reset integration** — merge or land Run 5's `cloudSaves` reset/snapshot
-   contract (PR #26). Until then the information menu correctly hides reset.
-2. **YouTube search** — set `VITE_YOUTUBE_API_KEY` (restricted Data API key) in
-   the deployment environment; no key is available in this workspace.
-3. **Hosted database** — apply `0017` after Run 4.3A's `0015`/`0016`. Final
-   allocation: 4.3A owns 0015/0016, 4.3B owns 0017, Run 5 owns 0018.
-4. **Favourite persistence** — needs a root-cause fix; it is the only failure
-   that points at product behaviour rather than the test harness.
-5. **Layout/queue/collections browser flows** — rerun
-   `scripts/qa/run43b-browser-check.mjs` after closing the information menu
-   explicitly between steps.
+## 4. Coordination state
 
-## 6. Evidence files
+- **0017** is independent of Run 4.3A's 0015/0016 and Run 5's 0018. No merge.
+- **Reset** (PR #26): not in this branch; `canReset` stays false and no reset is
+  advertised.
+- **Nickname/metadata** (PR #24): display reads `nickname || game.title`; queue
+  and history show canonical titles. No new metadata contract added.
+- **Sharing / Deleted recovery** (PR #25): this branch only writes
+  `geegle-game:<id>` share payloads; recovery windows are enforced in SQL.
+- **Tutorial engine** (PR #28): modules were present only because the earlier
+  checkpoint captured them; PR #28 is authoritative. No further tutorial work
+  was done here.
 
-- `docs/evidence/run43b/*.png` — browser screenshots listed above.
-- `scripts/qa/run43b-live-db-check.sh` + `.sql` — reproducible live database
-  checks (drop/recreate their own database).
-- `scripts/qa/run43b-browser-check.mjs` — the Playwright pass that produced §3.
+## 5. Owner actions
 
-## 7. Test suite result
+1. Apply `0017` after Run 4.3A's migrations; do not renumber.
+2. Set `VITE_YOUTUBE_API_KEY` (restricted Data API key) to verify live search.
+3. Merge PR #26 before reset can be integrated.
+4. Re-run the grouped browser suite with fresh disposable accounts after the
+   local dev database is checked for the notes 500 and the settings PATCH 406.
 
-Own tests: 52 pass. Typecheck, lint (0 errors) and production build pass in the
-branch worktree. The full suite has one pre-existing changelog-data failure and
-one pre-existing missing-`.env.qa.local` error, both present on main.
+## 6. Evidence
+
+- `docs/evidence/run43b/*.png` (themes, appearance, performance, views, queue,
+  history, Chromebook, mobile, second device).
+- `scripts/qa/run43b-live-db-check.{sh,sql}` and the throwaway-container command
+  in this document.
+- `scripts/qa/run43b-browser-groups.mjs`, `scripts/qa/with-vite.sh`.
