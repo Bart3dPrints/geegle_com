@@ -46,7 +46,16 @@ export const T = {
   favorites: 'geegle_favorites',
   recent: 'geegle_recently_played',
   saves: 'geegle_game_saves',
+  saveSnapshots: 'geegle_game_save_snapshots',
   entryAttempts: 'geegle_entry_attempts',
+  ratings: 'geegle_game_ratings',
+  nicknames: 'geegle_game_nicknames',
+  notes: 'geegle_game_notes',
+  queue: 'geegle_game_queue',
+  layouts: 'geegle_layouts',
+  collections: 'geegle_collections',
+  collectionMembers: 'geegle_collection_members',
+  collectionGames: 'geegle_collection_games',
 } as const;
 
 /**

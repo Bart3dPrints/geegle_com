@@ -1,0 +1,366 @@
+{
+ "index": 7,
+ "count": 45,
+ "games": [
+  {
+   "id": "clhitstunfly",
+   "title": "Hitstun Fly",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clhl2doom",
+   "title": "HL2 Doom",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clhobo",
+   "title": "HOBO",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clhobo2",
+   "title": "HOBO 2: Prison Brawl",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clhobo3",
+   "title": "HOBO 3: Wanted",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clhobo4",
+   "title": "HOBO 4: Total War",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clhobo5",
+   "title": "HOBO 5: Space Brawls",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clhobo6",
+   "title": "HOBO 6: Hell",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clhobo7",
+   "title": "HOBO 7: Heaven",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clhobovszombies",
+   "title": "Hobo vs Zombies",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clholebattle",
+   "title": "Hole Battle",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clholeio",
+   "title": "Hole.io",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cllowknight",
+   "title": "Hollow Knight (Alt)",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clhotwax",
+   "title": "Hotwax",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clhouseofhazards",
+   "title": "House of Hazards",
+   "categories": [
+    "multiplayer"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clhungryknight",
+   "title": "Hungry Knight",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clhungrylamu",
+   "title": "Hungry Lamu",
+   "categories": [
+    "horror"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clhyppersandbox",
+   "title": "Hypper Sandbox",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clicantbelievegoogleflaggedmeforthenameofthefilelol",
+   "title": "Icant Believe Google Flagged Me for the Name of the File LOL",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clicefishing",
+   "title": "Ice Fishing",
+   "categories": [
+    "sports"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clicedodo",
+   "title": "Icedodo",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clidlebreakout",
+   "title": "Idle Breakout",
+   "categories": [
+    "casual"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clidledice",
+   "title": "Idle Dice",
+   "categories": [
+    "casual"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "climpossiblequiz--1",
+   "title": "Impossible Quiz",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clinfinitecraft",
+   "title": "Infinite Craft",
+   "categories": [
+    "casual"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clinkgame",
+   "title": "Ink Game",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clinnkeeper",
+   "title": "Innkeeper",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clinsomniary",
+   "title": "Insomniary",
+   "categories": [
+    "horror"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clintellisphere",
+   "title": "Intellisphere",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clintoruins",
+   "title": "Into Ruins",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clintospace",
+   "title": "Into Space",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clintrusion",
+   "title": "Intrusion",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cliqball",
+   "title": "IQ Ball",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clironsnout",
+   "title": "Iron Snout",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clirori",
+   "title": "Irori",
+   "categories": [
+    "adventure"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cliwbtg",
+   "title": "IWBTG",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cljacksmith",
+   "title": "Jacksmith",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cljailbreakobbbobob",
+   "title": "Jailbreak Obby",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cljazzjackrabbit",
+   "title": "Jazz Jackrabbit",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cljefflings",
+   "title": "Jefflings",
+   "categories": [
+    "adventure"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cljellydrift",
+   "title": "Jelly Drift",
+   "categories": [
+    "racing"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cljellymario",
+   "title": "Jelly Mario",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cljellytruck",
+   "title": "Jelly Truck",
+   "categories": [
+    "racing"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cljetrush",
+   "title": "Jetrush",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cljmocraft",
+   "title": "JMO Craft",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  }
+ ]
+}

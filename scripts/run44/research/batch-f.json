@@ -1,0 +1,173 @@
+{
+  "batch": "f",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clducklife2",
+      "aliases": [
+        "Duck Life 2: World Champion"
+      ],
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.coolmathgames.com/0-duck-life-2-world-champion",
+          "title": "Duck Life 2: World Champion - Coolmath Games"
+        }
+      ],
+      "notes": "The published title is Duck Life 2: World Champion. Modes and player counts were not documented by the cited source."
+    },
+    {
+      "id": "clducklife3",
+      "aliases": [
+        "Duck Life 3: Evolution"
+      ],
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.coolmathgames.com/0-duck-life-3-evolution",
+          "title": "Duck Life 3: Evolution - Coolmath Games"
+        }
+      ],
+      "notes": "The published title is Duck Life 3: Evolution."
+    },
+    {
+      "id": "clducklifespace",
+      "aliases": [
+        "Duck Life: Space",
+        "Duck Life 6: Space"
+      ],
+      "singleplayer": true,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/606490/Duck_Life_6_Space",
+          "title": "Duck Life 6: Space on Steam"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://www.crazygames.com/game/duck-life-space",
+          "title": "Duck Life: Space - CrazyGames"
+        }
+      ],
+      "notes": "Single-player raising/racing game in the Duck Life series."
+    },
+    {
+      "id": "clbloonstd4",
+      "aliases": [
+        "BTD4",
+        "Bloons Tower Defense 4"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://ninjakiwi.com/archive",
+          "title": "Ninja Kiwi Archive"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.bloonswiki.com/Bloons_TD_4_(Flash)",
+          "title": "Bloons TD 4 (Flash) - Blooncyclopedia"
+        }
+      ],
+      "notes": "Identified as the Flash Bloons TD 4 release. Modes were not documented by the cited sources and stay unknown."
+    },
+    {
+      "id": "clbloonstd3",
+      "aliases": [
+        "BTD3",
+        "Bloons Tower Defense 3"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://ninjakiwi.com/archive",
+          "title": "Ninja Kiwi Archive"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.bloonswiki.com/Bloons_TD_series",
+          "title": "Bloons TD series - Blooncyclopedia"
+        }
+      ],
+      "notes": "Identified as the Flash Bloons TD 3 release; no capability claims were documented."
+    },
+    {
+      "id": "clraftwars2",
+      "aliases": [],
+      "inputs": [
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://raft-wars.com/games",
+          "title": "All Raft Wars game releases"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://poki.com/en/g/raft-wars-2",
+          "title": "Raft Wars 2 - Poki"
+        }
+      ],
+      "notes": "Sequel to Raft Wars with mouse aiming; modes were not documented by the cited sources."
+    },
+    {
+      "id": "clretrobowlcollege",
+      "aliases": [],
+      "singleplayer": true,
+      "inputs": [
+        "touch"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.newstargames.com/retro-bowl-college",
+          "title": "Retro Bowl College - New Star Games"
+        },
+        {
+          "kind": "official",
+          "url": "https://play.google.com/store/apps/details?id=com.newstargames.retrobowlcollege",
+          "title": "Retro Bowl College on Google Play"
+        }
+      ],
+      "notes": "Single-player college football management game; a player range was not documented."
+    },
+    {
+      "id": "cl2048cupcakes",
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://0x0800.github.io/2048-CUPCAKES",
+          "title": "2048 Cupcakes"
+        },
+        {
+          "kind": "official",
+          "url": "https://github.com/henry7720/2048-Cupcakes",
+          "title": "2048-Cupcakes repository"
+        }
+      ],
+      "notes": "A documented spin-off of 2048. Facts about the original 2048 are not attributed to this variant."
+    }
+  ]
+}

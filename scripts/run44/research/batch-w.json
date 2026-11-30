@@ -1,0 +1,961 @@
+{
+ "batch": "batch-w",
+ "researchedOn": "2026-11-29",
+ "games": [
+  {
+   "id": "clhitstunfly",
+   "aliases": [
+    "HitStunFly",
+    "Hitstun Fly"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://fortythreesam.itch.io/hitstunfly",
+     "note": "Creator lists local 1v1 plus CPU opponents; online is only planned."
+    }
+   ],
+   "notes": "Creator lists local 1v1 plus CPU opponents; online is only planned."
+  },
+  {
+   "id": "clhl2doom",
+   "aliases": [
+    "HL2 Doom",
+    "Half-Life 2: Doom"
+   ],
+   "status": "unknown",
+   "notes": "HL2 Doom;Half-Life 2: Doom - ------ unknown The two candidates are a Source mod and an HTML5 remake; the portal build is unconfirmed."
+  },
+  {
+   "id": "clhobo",
+   "aliases": [
+    "Hobo",
+    "Hobo 1"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/2529/hobo",
+     "note": "Publisher documents keyboard-only controls and no multiplayer."
+    }
+   ],
+   "notes": "Publisher documents keyboard-only controls and no multiplayer."
+  },
+  {
+   "id": "clhobo2",
+   "aliases": [
+    "Hobo 2: Prison Brawl",
+    "Hobo Prison Brawl"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.gameflare.com/online-game/hobo-prison-brawl",
+     "note": "Portal documents arrow keys with A/S actions and no multiplayer."
+    }
+   ],
+   "notes": "Portal documents arrow keys with A/S actions and no multiplayer."
+  },
+  {
+   "id": "clhobo3",
+   "aliases": [
+    "Hobo3 - Wanted",
+    "Hobo 3: Wanted"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/5673/hobo3-wanted",
+     "note": "Publisher documents keyboard-only controls."
+    }
+   ],
+   "notes": "Publisher documents keyboard-only controls."
+  },
+  {
+   "id": "clhobo4",
+   "aliases": [
+    "Hobo 4: Total War"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/7491/hobo-4-total-war",
+     "note": "Publisher documents keyboard-only controls."
+    }
+   ],
+   "notes": "Publisher documents keyboard-only controls."
+  },
+  {
+   "id": "clhobo5",
+   "aliases": [
+    "Hobo 5: Space Brawls",
+    "Hobo 5 Space Brawls: Attack of the Hobo Clones"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/11410/hobo-5-space-brawls-attack-of-the-hobo-clones",
+     "note": "Publisher documents keyboard-only controls."
+    }
+   ],
+   "notes": "Publisher documents keyboard-only controls."
+  },
+  {
+   "id": "clhobo6",
+   "aliases": [
+    "Hobo 6: Hell",
+    "Hobo 6 - HELL"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/13640/hobo-6-hell",
+     "note": "Publisher documents keyboard-only controls."
+    }
+   ],
+   "notes": "Publisher documents keyboard-only controls."
+  },
+  {
+   "id": "clhobo7",
+   "aliases": [
+    "Hobo 7: Heaven",
+    "Hobo 7 - HEAVEN"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/14404/hobo-7-heaven",
+     "note": "Publisher documents keyboard-only controls."
+    }
+   ],
+   "notes": "Publisher documents keyboard-only controls."
+  },
+  {
+   "id": "clhobovszombies",
+   "aliases": [
+    "Hobo vs Zombies",
+    "Hobo 8"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/ageofwind/hobo-vs-zombies",
+     "note": "Kongregate credits AgeOfWind; player count not published."
+    }
+   ],
+   "notes": "Kongregate credits AgeOfWind; player count not published."
+  },
+  {
+   "id": "clholebattle",
+   "aliases": [
+    "Hole Battle.io",
+    "Hole Battle Arena"
+   ],
+   "playersMin": 2,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://gamedistribution.com/games/hole-battle.io",
+     "note": "Publisher lists a multiplayer .io build; lobby size not published."
+    }
+   ],
+   "notes": "Publisher lists a multiplayer .io build; lobby size not published."
+  },
+  {
+   "id": "clholeio",
+   "aliases": [
+    "Hole.io",
+    "holeio"
+   ],
+   "playersMin": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://holeio.com/info.php",
+     "note": "Official site states browser multiplayer against real players in 2-minute rounds."
+    }
+   ],
+   "notes": "Official site states browser multiplayer against real players in 2-minute rounds."
+  },
+  {
+   "id": "cllowknight",
+   "aliases": [
+    "Hollow Knight",
+    "Hollow Knight (Alt)"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://www.nintendo.com/games/detail/hollow-knight-switch/",
+     "note": "Official game is strictly single-player; this alt build looks like an unofficial port."
+    }
+   ],
+   "notes": "Official game is strictly single-player; this alt build looks like an unofficial port."
+  },
+  {
+   "id": "clhotwax",
+   "aliases": [
+    "Hot Wax",
+    "Hotwax"
+   ],
+   "status": "unknown",
+   "notes": "Hot Wax;Hotwax - ------ unknown Only a desktop itch.io puzzler shares the name; no browser build found."
+  },
+  {
+   "id": "clhouseofhazards",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 4,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/house-of-hazards",
+     "note": "Publisher states 1-4 local players, two keyboard and two gamepad seats."
+    }
+   ],
+   "notes": "Publisher states 1-4 local players, two keyboard and two gamepad seats."
+  },
+  {
+   "id": "clhungryknight",
+   "aliases": [
+    "Hungry Knight!",
+    "Hungry Knight"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://hollowknight.wiki/w/Hungry_Knight",
+     "note": "Team Cherry jam game; wiki documents keyboard play only."
+    }
+   ],
+   "notes": "Team Cherry jam game; wiki documents keyboard play only."
+  },
+  {
+   "id": "clhungrylamu",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://kulurc.itch.io/hungry-lamu",
+     "note": "Developer page lists HTML5 and Windows with no multiplayer."
+    }
+   ],
+   "notes": "Developer page lists HTML5 and Windows with no multiplayer."
+  },
+  {
+   "id": "clhyppersandbox",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/hypper-sandbox",
+     "note": "Publisher lists solo and online play; max player count not published."
+    }
+   ],
+   "notes": "Publisher lists solo and online play; max player count not published."
+  },
+  {
+   "id": "clicantbelievegoogleflaggedmeforthenameofthefilelol",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No developer, store or wiki page for this title exists."
+  },
+  {
+   "id": "clicefishing",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/ice-fishing",
+     "note": "Publisher documents a single-player fishing sim with reel controls."
+    }
+   ],
+   "notes": "Publisher documents a single-player fishing sim with reel controls."
+  },
+  {
+   "id": "clicedodo",
+   "aliases": [
+    "Ice Dodo",
+    "Icedodo"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/ice-dodo",
+     "note": "Publisher tags 1 Player; official site documents WASD/Space steering."
+    }
+   ],
+   "notes": "Publisher tags 1 Player; official site documents WASD/Space steering."
+  },
+  {
+   "id": "clidlebreakout",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://kodiqi.itch.io/idle-breakout",
+     "note": "Creator lists Mouse as the only input for this idle game."
+    }
+   ],
+   "notes": "Creator lists Mouse as the only input for this idle game."
+  },
+  {
+   "id": "clidledice",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/luts91/idle-dice",
+     "note": "Publisher documents mouse and Space; a dice-duel mode muddies the multiplayer flag."
+    }
+   ],
+   "notes": "Publisher documents mouse and Space; a dice-duel mode muddies the multiplayer flag."
+  },
+  {
+   "id": "climpossiblequiz--1",
+   "aliases": [
+    "The Impossible Quiz",
+    "Impossible Quiz"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/The_Impossible_Quiz",
+     "note": "Encyclopedia lists single-player point-and-click play."
+    }
+   ],
+   "notes": "Encyclopedia lists single-player point-and-click play."
+  },
+  {
+   "id": "clinfinitecraft",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://neal.fun/infinite-craft",
+     "note": "Official page: drag elements together to craft, single-player."
+    }
+   ],
+   "notes": "Official page: drag elements together to craft, single-player."
+  },
+  {
+   "id": "clinkgame",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://duckmath.org/class/ink-game",
+     "note": "Only school portals document it; developer credit Lxenardoo."
+    }
+   ],
+   "notes": "Only school portals document it; developer credit Lxenardoo."
+  },
+  {
+   "id": "clinnkeeper",
+   "aliases": [
+    "InnKeeper",
+    "Innkeeper"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/13050/innkeeper",
+     "note": "Publisher documents mouse-first controls with W/S scrolling."
+    }
+   ],
+   "notes": "Publisher documents mouse-first controls with W/S scrolling."
+  },
+  {
+   "id": "clinsomniary",
+   "aliases": [
+    "INSOMNIARY"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://mookalh.com/games/insomniary",
+     "note": "Developer page states Players 1, keyboard control, browser platform."
+    }
+   ],
+   "notes": "Developer page states Players 1, keyboard control, browser platform."
+  },
+  {
+   "id": "clintellisphere",
+   "aliases": [
+    "Project: Intellisphere",
+    "Intellisphere"
+   ],
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://stylemistake.itch.io/intellisphere",
+     "note": "Developer documents keyboard and gamepad flight controls."
+    }
+   ],
+   "notes": "Developer documents keyboard and gamepad flight controls."
+  },
+  {
+   "id": "clintoruins",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://sparsegamedev.itch.io/into-ruins",
+     "note": "Developer documents turn-based keyboard play; web build gained touch in v1.06."
+    }
+   ],
+   "notes": "Developer documents turn-based keyboard play; web build gained touch in v1.06."
+  },
+  {
+   "id": "clintospace",
+   "aliases": [
+    "IntoSpace!",
+    "Into Space"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/7338/intospace",
+     "note": "Publisher documents arrow or mouse steering."
+    }
+   ],
+   "notes": "Publisher documents arrow or mouse steering."
+  },
+  {
+   "id": "clintrusion",
+   "aliases": [
+    "Intrusion",
+    "INTRUSION"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://flashgaming.fandom.com/wiki/Intrusion",
+     "note": "Wiki documents single-player and keyboard/mouse for the 2008 Flash original."
+    }
+   ],
+   "notes": "Wiki documents single-player and keyboard/mouse for the 2008 Flash original."
+  },
+  {
+   "id": "cliqball",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.coolmathgames.com/0-iq-ball",
+     "note": "Publisher documents browser and mobile with tap or mouse grappling."
+    }
+   ],
+   "notes": "Publisher documents browser and mobile with tap or mouse grappling."
+  },
+  {
+   "id": "clironsnout",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "touch",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://snoutup.itch.io/iron-snout",
+     "note": "Browser build is one-player; console ports add local two-player."
+    }
+   ],
+   "notes": "Browser build is one-player; console ports add local two-player."
+  },
+  {
+   "id": "clirori",
+   "aliases": [
+    "irori"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://pomepomelo.itch.io/irori",
+     "note": "Developer lists a solo narrative prototype."
+    }
+   ],
+   "notes": "Developer lists a solo narrative prototype."
+  },
+  {
+   "id": "cliwbtg",
+   "aliases": [
+    "I Wanna Be The Guy",
+    "IWBTG"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/I_Wanna_Be_the_Guy",
+     "note": "Original is a Windows single-player keyboard release."
+    }
+   ],
+   "notes": "Original is a Windows single-player keyboard release."
+  },
+  {
+   "id": "cljacksmith",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "mouse",
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://poki.com/en/g/jacksmith",
+     "note": "Publisher documents click-and-drag crafting with number keys."
+    }
+   ],
+   "notes": "Publisher documents click-and-drag crafting with number keys."
+  },
+  {
+   "id": "cljailbreakobbbobob",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No developer, store or wiki page for this exact title exists."
+  },
+  {
+   "id": "cljazzjackrabbit",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Jazz_Jackrabbit_(1994_video_game)",
+     "note": "Encyclopedia lists the 1994 original as single-player with keyboard and gamepad."
+    }
+   ],
+   "notes": "Encyclopedia lists the 1994 original as single-player with keyboard and gamepad."
+  },
+  {
+   "id": "cljefflings",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only unrelated Jeff games were found."
+  },
+  {
+   "id": "cljellydrift",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://danidev.itch.io/jelly-drift",
+     "note": "Official build is a desktop download, so the browser copy is unverified."
+    }
+   ],
+   "notes": "Official build is a desktop download, so the browser copy is unverified."
+  },
+  {
+   "id": "cljellymario",
+   "aliases": [
+    "Jelly Mario",
+    "Jelly Mario Bros"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://jellymar.io/",
+     "note": "Official page confirms a desktop browser build with arrow keys and no mobile support."
+    }
+   ],
+   "notes": "Official page confirms a desktop browser build with arrow keys and no mobile support."
+  },
+  {
+   "id": "cljellytruck",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://jelly-truck.github.io/",
+     "note": "Portal documents arrow-key driving; no original developer page."
+    }
+   ],
+   "notes": "Portal documents arrow-key driving; no original developer page."
+  },
+  {
+   "id": "cljetrush",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/jet-rush",
+     "note": "Publisher tags 1 Player; the two-player mode belongs to the sequel."
+    }
+   ],
+   "notes": "Publisher tags 1 Player; the two-player mode belongs to the sequel."
+  },
+  {
+   "id": "cljmocraft",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No page for this title found."
+  }
+ ]
+}

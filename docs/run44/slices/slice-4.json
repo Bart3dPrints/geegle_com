@@ -1,0 +1,366 @@
+{
+ "index": 4,
+ "count": 45,
+ "games": [
+  {
+   "id": "clbobtherobber",
+   "title": "Bob the Robber",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clbobasimulator",
+   "title": "Boba Simulator",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbollybeat",
+   "title": "Bollybeat",
+   "categories": [
+    "rhythm"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clboomslingers",
+   "title": "Boom Slingers",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbottlecracks",
+   "title": "Bottle Cracks",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbottleflip3d",
+   "title": "Bottle Flip 3D",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbounceback",
+   "title": "Bounce Back",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbouncemasters",
+   "title": "Bounce Masters",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbouncybasketball",
+   "title": "Bouncy Basketball",
+   "categories": [
+    "sports"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbouncymotors",
+   "title": "Bouncy Motors",
+   "categories": [
+    "racing"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbountyofone",
+   "title": "Bounty of One",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbowmaster",
+   "title": "Bow Master",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbowlalt",
+   "title": "Bowlalt",
+   "categories": [
+    "sports"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "bowmasters",
+   "title": "Bowmasters",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clboxhead2playrooms",
+   "title": "Boxhead 2 Playrooms",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clboxheadnightmare",
+   "title": "Boxhead Nightmare",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clboxinglive-2",
+   "title": "Boxinglive 2",
+   "categories": [
+    "sports"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clbrainrot",
+   "title": "Brain Rot",
+   "categories": [
+    "casual"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbrawlsimulator3d",
+   "title": "Brawl Simulator 3D",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbrawlstars",
+   "title": "Brawl Stars",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbreadskate",
+   "title": "Bread Skate",
+   "categories": [
+    "sports"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbrotato",
+   "title": "Brotato",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbtd5",
+   "title": "BTD 5",
+   "categories": [
+    "strategy"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clbtts",
+   "title": "Btts",
+   "categories": [
+    "casual"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbubbletanks",
+   "title": "Bubble Tanks",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clbubbletankstd",
+   "title": "Bubble Tanks TD",
+   "categories": [
+    "strategy"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clbuckshotroulette",
+   "title": "Buckshot Roulette",
+   "categories": [
+    "horror"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbuildnowgg",
+   "title": "BuildNow GG",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbulletforce",
+   "title": "Bullet Force",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clburgerandfrights",
+   "title": "Burger and Frights",
+   "categories": [
+    "horror"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbusterjam",
+   "title": "Buster Jam",
+   "categories": [
+    "rhythm"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clcallofbattle",
+   "title": "Call of Battle",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clcamilla",
+   "title": "Camilla",
+   "categories": [
+    "adventure"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clcannonballs3d",
+   "title": "Cannonballs 3D",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clcaptchaware",
+   "title": "Captcha Ware",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clcapybaraclicker",
+   "title": "Capybara Clicker",
+   "categories": [
+    "casual"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clcareatscar2deluxe",
+   "title": "Care at Scar 2 Deluxe",
+   "categories": [
+    "racing"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clcarmods",
+   "title": "Carmods",
+   "categories": [
+    "racing"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clcastaway",
+   "title": "Castaway",
+   "categories": [
+    "adventure"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clcatmario",
+   "title": "Cat Mario",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clcavecrawler",
+   "title": "Cave Crawler",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clcavestory",
+   "title": "Cave Story",
+   "categories": [
+    "adventure"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clceleste",
+   "title": "Celeste",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clceleste2",
+   "title": "Celeste 2",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clcelltosingularity",
+   "title": "Cell to Singularity",
+   "categories": [
+    "casual"
+   ],
+   "platform": "unity"
+  }
+ ]
+}

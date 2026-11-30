@@ -1,0 +1,366 @@
+{
+ "index": 2,
+ "count": 45,
+ "games": [
+  {
+   "id": "clamigopancho",
+   "title": "Amigo Pancho",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clamorphous",
+   "title": "Amorphous",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clancientsins",
+   "title": "Ancient Sins",
+   "categories": [
+    "adventure"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clanemonesfall",
+   "title": "Anemone Fall",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clangrybirds",
+   "title": "Angry Birds",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clantarttycoon",
+   "title": "Antart Tycoon",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clantimatterdimensions",
+   "title": "Antimatter Dimensions",
+   "categories": [
+    "casual"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clapesvshelium",
+   "title": "Apes vs Helium",
+   "categories": [
+    "casual"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clappleshooter",
+   "title": "Apple Shooter",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clappleworm",
+   "title": "Apple Worm",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "claquaparkio",
+   "title": "Aqua Park IO",
+   "categories": [
+    "racing"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clarcadevolley",
+   "title": "Arcade Volley",
+   "categories": [
+    "sports"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clarchimedesclient",
+   "title": "Archimedes Client",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clarchesspelago",
+   "title": "Archipelago",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clarena",
+   "title": "Arena",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clarsonate",
+   "title": "Arsonate",
+   "categories": [
+    "strategy"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clarthursnightmare",
+   "title": "Arthur's Nightmare",
+   "categories": [
+    "horror"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clascent",
+   "title": "Ascent",
+   "categories": [
+    "adventure"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "classessmentexamination",
+   "title": "Assessment Examination",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clasteroidsalt",
+   "title": "Asteroids Alt",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clastraclient",
+   "title": "Astra Client",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clastrawasm",
+   "title": "Astra WASM",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clattackhole",
+   "title": "Attack Hole",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clavalanche",
+   "title": "Avalanche",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "claviamasters",
+   "title": "Avia Masters",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clawesomepirates",
+   "title": "Awesome Pirates",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clawesomeplanes",
+   "title": "Awesome Planes",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clawesometanks",
+   "title": "Awesome Tanks",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clbabeltower",
+   "title": "Babel Tower",
+   "categories": [
+    "strategy"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbackrooms",
+   "title": "Back Rooms",
+   "categories": [
+    "horror"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbackyardbaseball",
+   "title": "Backyard Baseball",
+   "categories": [
+    "sports"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clbadbodyguards",
+   "title": "Bad Bodyguards",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbadparenting",
+   "title": "Bad Parenting",
+   "categories": [
+    "horror"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbadpiggies",
+   "title": "Bad Piggies",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clbaldiepstein",
+   "title": "Bald Iepstein",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clballblast",
+   "title": "Ball Blast",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clballistic",
+   "title": "Ballistic",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clballsandbricks",
+   "title": "Balls and Bricks",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clballz",
+   "title": "Ballz",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbanbuds",
+   "title": "Banbuds",
+   "categories": [
+    "rhythm"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbanditgunslingers",
+   "title": "Bandit Gunslingers",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "bank-robbery",
+   "title": "Bank Robbery",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clbartblast",
+   "title": "Bart Blast",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbas",
+   "title": "Bas",
+   "categories": [
+    "casual"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clbaseballbros",
+   "title": "Baseball Bros",
+   "categories": [
+    "sports"
+   ],
+   "platform": "html5"
+  }
+ ]
+}

@@ -4,6 +4,19 @@ import { adapterFor, IsolationError, type SaveSnapshot } from './saveAdapters';
 export type SyncStatus = 'idle' | 'saving' | 'saved' | 'restoring' | 'restored' | 'offline' | 'error' | 'conflict' | 'unsupported';
 export interface SaveResult { ok: boolean; error?: string }
 export interface RestoreResult extends SaveResult { restored: boolean }
+export interface ResetResult extends SaveResult {
+  /** A recovery copy was stored before the reset and can be restored for 30 days. */
+  recoverable: boolean;
+  snapshotId?: string;
+}
+export interface SaveSnapshotRecord {
+  id: string;
+  save_data: unknown;
+  created_at: string;
+  expires_at: string;
+}
+export interface SnapshotListResult extends SaveResult { data: SaveSnapshotRecord[] }
+
 export interface CloudSaveHandle {
   restored: Promise<void>;
   close(): Promise<SaveResult>;
@@ -11,6 +24,11 @@ export interface CloudSaveHandle {
   saveNow(): Promise<SaveResult>;
   restore(): Promise<RestoreResult>;
   keepLocal(): Promise<SaveResult>;
+  /** Reset only this game for this account, keeping a recoverable copy when possible. */
+  reset(): Promise<ResetResult>;
+  /** Recoverable copies kept for this game and account (30 days at most). */
+  listSnapshots(): Promise<SnapshotListResult>;
+  restoreSnapshot(id: string): Promise<RestoreResult>;
   /** Download this account's save as a JSON file; null when nothing is stored. */
   exportSave(): Promise<SaveResult & { json?: string }>;
   /** Import a previously exported save file and sync it to the cloud. */
@@ -23,10 +41,21 @@ export interface CloudSaveHandle {
 }
 
 type Adapter = NonNullable<ReturnType<typeof adapterFor>>;
-interface CloudRow { revision: string; save_data: unknown }
+interface CloudRow { revision: string; epoch: string | null; save_data: unknown }
+interface WriteReceipt { revision: string; epoch: string | null }
 interface SaveRemote {
   read(): Promise<CloudRow | null>;
-  write(snapshot: SaveSnapshot, revision: string | null): Promise<string | null>;
+  write(snapshot: SaveSnapshot, revision: string | null, epoch: string | null): Promise<string | null>;
+  /** Optional: a backend that cannot reset honestly reports reset as unsupported. */
+  writeReset?(marker: unknown, revision: string | null, epoch: string | null, nextEpoch: string): Promise<WriteReceipt | null>;
+  /**
+   * Preferred: snapshot + tombstone in one server transaction. Returns null on
+   * a clean revision conflict, so the caller can report it without guessing.
+   */
+  resetAtomic?(expectedRevision: string): Promise<{ revision: string; epoch: string; snapshotId?: string } | null>;
+  createSnapshot?(saveData: unknown, createdAt?: string): Promise<string | null>;
+  listSnapshots?(): Promise<SaveSnapshotRecord[]>;
+  restoreSnapshot?(id: string, revision: string | null, epoch: string | null): Promise<WriteReceipt | null>;
 }
 
 // IndexedDB dumps (Unity IDBFS, Ruffle shared objects) are larger than plain
@@ -34,32 +63,112 @@ interface SaveRemote {
 const MAX_SNAPSHOT_BYTES = 4 * 1024 * 1024;
 const SYNC_INTERVAL_MS = 15_000;
 const conflictMessage = 'Cloud progress changed on another device. Choose Restore from Cloud or Keep This Device.';
+const resetMessage = 'This game’s progress was reset on another device. This device’s older progress was discarded.';
+const resetUnavailable = 'Reset is unavailable for this game.';
 // Isolation failures are the one condition that must stop a game from opening.
 const isIsolationError = (error: unknown) => error instanceof IsolationError;
 const success = { ok: true };
 const describe = (error: unknown) => error instanceof Error ? error.message : 'Cloud sync failed.';
 
+/** A reset leaves a tombstone instead of deleting the row, so a stale device
+ *  can never re-create the old progress as a brand-new save. */
+export function isResetMarker(data: unknown): boolean {
+  return Boolean(data && typeof data === 'object' && (data as { geegleReset?: unknown }).geegleReset === true);
+}
+
+function isExpired(record: SaveSnapshotRecord, now = Date.now()): boolean {
+  const expires = new Date(record.expires_at).getTime();
+  return !Number.isFinite(expires) || expires <= now;
+}
+
 function saveRemote(userId: string, gameId: string): SaveRemote {
   const identity = { user_id: userId, game_id: gameId, save_key: 'default' };
+  const timeout = () => AbortSignal.timeout(10_000);
   return {
     async read() {
-      const { data, error } = await supabase.from(T.saves).select('revision,save_data').match(identity)
-        .abortSignal(AbortSignal.timeout(10_000)).maybeSingle();
+      const { data, error } = await supabase.from(T.saves).select('revision,epoch,save_data').match(identity)
+        .abortSignal(timeout()).maybeSingle();
       if (error) throw new Error(error.message);
-      return data;
+      return data ? { revision: data.revision, epoch: data.epoch ?? null, save_data: data.save_data } : null;
     },
-    async write(save_data, revision) {
+    async write(save_data, revision, epoch) {
       const table = supabase.from(T.saves);
       const query = revision === null
         ? table.insert({ ...identity, save_data })
-        : table.update({ save_data }).match({ ...identity, revision });
-      const { data, error } = await query.select('revision').abortSignal(AbortSignal.timeout(10_000)).maybeSingle();
+        : table.update({ save_data }).match({ ...identity, revision, ...(epoch ? { epoch } : {}) });
+      const { data, error } = await query.select('revision').abortSignal(timeout()).maybeSingle();
       if (error?.code === '23505' && revision === null) return null;
       if (error) throw new Error(error.message);
       return data?.revision ?? null;
     },
+    async writeReset(marker, revision, epoch, nextEpoch) {
+      const table = supabase.from(T.saves);
+      const query = revision === null
+        ? table.insert({ ...identity, save_data: marker, epoch: nextEpoch })
+        : table.update({ save_data: marker, epoch: nextEpoch })
+          .match({ ...identity, revision, ...(epoch ? { epoch } : {}) });
+      const { data, error } = await query.select('revision,epoch').abortSignal(timeout()).maybeSingle();
+      if (error?.code === '23505' && revision === null) return null;
+      if (error) throw new Error(error.message);
+      return data ? { revision: data.revision, epoch: data.epoch ?? nextEpoch } : null;
+    },
+    async resetAtomic(expectedRevision) {
+      const { data, error } = await supabase.rpc('geegle_reset_game_save', {
+        p_game_id: gameId,
+        p_save_key: 'default',
+        p_expected_revision: expectedRevision,
+      }).abortSignal(timeout()).maybeSingle();
+      if (error) {
+        if (/revision_conflict|save_not_found/i.test(error.message)) return null;
+        throw new Error(error.message);
+      }
+      if (!data) return null;
+      const receipt = data as { revision: string; epoch: string; snapshot_id: string | null };
+      return {
+        revision: receipt.revision,
+        epoch: receipt.epoch,
+        snapshotId: receipt.snapshot_id ?? undefined,
+      };
+    },
+    async createSnapshot(saveData) {
+      // created_at/expires_at are database-authoritative; the RPC above is the
+      // normal path. This fallback exists for backends without it.
+      const { data, error } = await supabase.from(T.saveSnapshots)
+        .insert({ ...identity, save_data: saveData, reason: 'reset' })
+        .select('id').abortSignal(timeout()).maybeSingle();
+      if (error) throw new Error(error.message);
+      return data?.id ?? null;
+    },
+    async listSnapshots() {
+      const { data, error } = await supabase.from(T.saveSnapshots)
+        .select('id,save_data,created_at,expires_at').match(identity)
+        .order('created_at', { ascending: false }).limit(20).abortSignal(timeout());
+      if (error) throw new Error(error.message);
+      // Expiry is disclosed to the player, so expired copies are hidden even
+      // before the scheduled purge removes them.
+      return (data ?? []).filter((row) => !isExpired(row as SaveSnapshotRecord));
+    },
+    async restoreSnapshot(id, revision, epoch) {
+      const snap = await supabase.from(T.saveSnapshots)
+        .select('save_data,created_at,expires_at').match({ ...identity, id })
+        .abortSignal(timeout()).maybeSingle();
+      if (snap.error) throw new Error(snap.error.message);
+      if (!snap.data) return null;
+      if (isExpired(snap.data as SaveSnapshotRecord)) return null;
+      const table = supabase.from(T.saves);
+      const query = revision === null
+        ? table.insert({ ...identity, save_data: snap.data.save_data })
+        : table.update({ save_data: snap.data.save_data })
+          .match({ ...identity, revision, ...(epoch ? { epoch } : {}) });
+      const { data, error } = await query.select('revision,epoch').abortSignal(timeout()).maybeSingle();
+      if (error?.code === '23505' && revision === null) return null;
+      if (error) throw new Error(error.message);
+      return data ? { revision: data.revision, epoch: data.epoch ?? null } : null;
+    },
   };
 }
+
+interface Checkpoint { revision: string; epoch: string | null; digest: string | null }
 
 export function createSaveSession(
   gameId: string,
@@ -69,14 +178,21 @@ export function createSaveSession(
   onStatus?: (s: SyncStatus) => void,
 ): CloudSaveHandle {
   const checkpointKey = `geegle-save-checkpoint:${gameId}:${userId}`;
-  const checkpoint = (): { revision: string; digest: string | null } | null => {
-    const value = localStorage.getItem(checkpointKey);
-    return value ? JSON.parse(value) : null;
+  const checkpoint = (): Checkpoint | null => {
+    try {
+      const value = localStorage.getItem(checkpointKey);
+      if (!value) return null;
+      const parsed = JSON.parse(value) as Partial<Checkpoint>;
+      return typeof parsed?.revision === 'string' ? { revision: parsed.revision, epoch: parsed.epoch ?? null, digest: parsed.digest ?? null } : null;
+    } catch {
+      return null;
+    }
   };
   const digest = async (value: string | null) => value === null ? null
     : Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))))
       .map((byte) => byte.toString(16).padStart(2, '0')).join('');
   let revision: string | null = null;
+  let epoch: string | null = null;
   let base: string | null = null;
   let canUpload = false;
   let status: SyncStatus = 'idle';
@@ -87,10 +203,14 @@ export function createSaveSession(
   const setStatus = (next: SyncStatus) => { status = next; onStatus?.(next); };
   const unavailable = () => navigator.onLine ? 'error' : 'offline';
   const serialize = (snapshot: SaveSnapshot | null) => snapshot ? JSON.stringify(snapshot) : null;
-  const remember = async (remoteRevision: string | null, data: string | null) => {
-    if (remoteRevision) localStorage.setItem(checkpointKey, JSON.stringify({ revision: remoteRevision, digest: await digest(data) }));
-    else localStorage.removeItem(checkpointKey);
+  const remember = async (remoteRevision: string | null, data: string | null, remoteEpoch: string | null) => {
+    if (remoteRevision) {
+      localStorage.setItem(checkpointKey, JSON.stringify({ revision: remoteRevision, epoch: remoteEpoch, digest: await digest(data) }));
+    } else {
+      localStorage.removeItem(checkpointKey);
+    }
     revision = remoteRevision;
+    epoch = remoteEpoch;
     base = data;
     canUpload = true;
     conflictingRevision = undefined;
@@ -111,9 +231,17 @@ export function createSaveSession(
     return result;
   };
 
-  const read = async () => {
+  interface CloudRead { revision: string | null; epoch: string | null; snapshot: SaveSnapshot | null; reset: boolean; raw: unknown }
+  const read = async (): Promise<CloudRead> => {
     const row = await remote.read();
-    return { revision: row?.revision ?? null, snapshot: row ? adapter.validate(row.save_data, userId) : null };
+    const reset = isResetMarker(row?.save_data);
+    return {
+      revision: row?.revision ?? null,
+      epoch: row?.epoch ?? null,
+      raw: row?.save_data ?? null,
+      reset,
+      snapshot: row && !reset ? adapter.validate(row.save_data, userId) : null,
+    };
   };
 
   let retryRead = false;
@@ -128,15 +256,27 @@ export function createSaveSession(
       if (disposed) return;
       const cloud = await read();
       if (disposed) return;
-      const local = serialize(await adapter.capture(userId));
-      const cloudData = serialize(cloud.snapshot);
       const previous = checkpoint();
+      const local = serialize(await adapter.capture(userId));
+      // A reset tombstone, or a save written under a newer epoch, is
+      // authoritative: a device that still holds pre-reset progress must adopt
+      // it instead of opening a conflict. This is what stops an old device
+      // from resurrecting progress the player already reset.
+      const epochChanged = Boolean(previous?.epoch && cloud.epoch && previous.epoch !== cloud.epoch);
+      retryRead = false;
+      if (cloud.reset || epochChanged) {
+        if (cloud.snapshot) await adapter.restore(userId, cloud.snapshot);
+        else await adapter.clear(userId);
+        await remember(cloud.revision, serialize(cloud.snapshot), cloud.epoch);
+        setStatus(cloud.snapshot ? 'restored' : 'idle');
+        return;
+      }
+      const cloudData = serialize(cloud.snapshot);
       if (!cloud.snapshot && previous && local) {
         conflict(cloud.revision);
         return;
       }
       const localUnchanged = previous && await digest(local) === previous.digest;
-      retryRead = false;
       if (local !== cloudData && previous?.revision !== cloud.revision) {
         if (local && !localUnchanged && (cloud.snapshot || previous)) {
           conflict(cloud.revision);
@@ -156,7 +296,7 @@ export function createSaveSession(
         }
         await adapter.restore(userId, cloud.snapshot);
       }
-      await remember(cloud.revision, cloudData);
+      await remember(cloud.revision, cloudData, cloud.epoch);
       setStatus(cloud.snapshot && (cloudData === local || !local || localUnchanged) ? 'restored' : 'idle');
     } catch (error) {
       retryRead = !navigator.onLine;
@@ -167,6 +307,26 @@ export function createSaveSession(
     }
   };
   const restored = schedule(() => initialize(true));
+
+  const adoptReset = async (cloud: CloudRead): Promise<SaveResult> => {
+    canUpload = false;
+    try {
+      await adapter.clear(userId);
+    } catch (error) {
+      // A running game frame in this same tab holds its IndexedDB open, so the
+      // database delete is blocked. The local keys are already gone and the
+      // next launch clears the databases before the game opens; the reset is
+      // still adopted, otherwise a stale page could keep writing old progress.
+      if (!(error instanceof Error) || !/Close other tabs|blocked/i.test(error.message)) return fail(error);
+    }
+    try {
+      await remember(cloud.revision, null, cloud.epoch);
+      setStatus('idle');
+    } catch (error) {
+      return fail(error);
+    }
+    return { ok: false, error: resetMessage };
+  };
 
   const upload = async (): Promise<SaveResult> => {
     if (disposed) return success;
@@ -187,14 +347,17 @@ export function createSaveSession(
         return fail(new Error('Save data exceeds the 4 MB limit.'));
       }
       setStatus('saving');
-      const next = await remote.write(snapshot, revision);
+      const next = await remote.write(snapshot, revision, epoch);
       if (!next) {
         canUpload = false;
         const latest = await read();
+        // A stale write against a reset must adopt the reset, never offer to
+        // overwrite it with progress the player deliberately removed.
+        if (latest.reset) return adoptReset(latest);
         if (serialize(latest.snapshot) !== body) return conflict(latest.revision);
-        await remember(latest.revision, body);
+        await remember(latest.revision, body, latest.epoch);
       } else {
-        await remember(next, body);
+        await remember(next, body, epoch);
       }
       setStatus('saved');
       return success;
@@ -233,7 +396,8 @@ export function createSaveSession(
       const cloud = await read();
       retryRead = false;
       if (cloud.snapshot) await adapter.restore(userId, cloud.snapshot);
-      await remember(cloud.revision, serialize(cloud.snapshot));
+      else if (cloud.reset) await adapter.clear(userId);
+      await remember(cloud.revision, serialize(cloud.snapshot), cloud.epoch);
       setStatus(cloud.snapshot ? 'restored' : 'idle');
       return { ok: true, restored: Boolean(cloud.snapshot) };
     } catch (error) {
@@ -245,9 +409,11 @@ export function createSaveSession(
     if (disposed || status !== 'conflict' || conflictingRevision === undefined) return { ok: false, error: 'No cloud conflict to resolve.' };
     try {
       const cloud = await read();
+      if (cloud.reset) return adoptReset(cloud);
       if (cloud.revision !== conflictingRevision) return conflict(cloud.revision);
       if (!(await adapter.capture(userId))) return { ok: false, error: 'No saved progress on this device.' };
       revision = cloud.revision;
+      epoch = cloud.epoch;
       base = serialize(cloud.snapshot);
       canUpload = true;
       const result = await upload();
@@ -255,6 +421,119 @@ export function createSaveSession(
       return result;
     } catch (error) {
       return fail(error);
+    }
+  });
+
+  const reset = (): Promise<ResetResult> => schedule(async () => {
+    const unavailableResult = { ok: false, recoverable: false, error: resetUnavailable };
+    if (disposed) return { ok: false, recoverable: false, error: 'This game is closing.' };
+    if (!remote.listSnapshots || !remote.restoreSnapshot || !adapter.clear) {
+      return unavailableResult;
+    }
+    const resetAtomic = remote.resetAtomic;
+    const writeReset = remote.writeReset;
+    const createSnapshot = remote.createSnapshot;
+    if (!resetAtomic && (!writeReset || !createSnapshot)) return unavailableResult;
+    try {
+      const cloud = await read();
+      // Reset must act on the progress this session last saw. If another device
+      // wrote since then, refuse instead of silently destroying its save.
+      if (cloud.revision !== revision) {
+        return { ok: false, recoverable: false, error: 'Cloud progress changed on another device. Reload the game and try again.' };
+      }
+      if (cloud.reset) {
+        await adapter.clear(userId);
+        await remember(cloud.revision, null, cloud.epoch);
+        setStatus('idle');
+        return { ok: true, recoverable: false };
+      }
+      if (resetAtomic && cloud.revision) {
+        const receipt = await resetAtomic(cloud.revision);
+        if (!receipt) {
+          return { ok: false, recoverable: false, error: 'Cloud progress changed on another device. Reload the game and try again.' };
+        }
+        try {
+          await adapter.clear(userId);
+        } catch (error) {
+          // The cloud reset is already committed. Local keys were removed first;
+          // a running frame can block only the database delete, which the next
+          // launch retries before the game opens.
+          if (!(error instanceof Error) || !/Close other tabs|blocked/i.test(error.message)) throw error;
+        }
+        await remember(receipt.revision, null, receipt.epoch);
+        setStatus('idle');
+        return { ok: true, recoverable: Boolean(receipt.snapshotId), snapshotId: receipt.snapshotId };
+      }
+      const legacyWriteReset = writeReset;
+      const legacyCreateSnapshot = createSnapshot;
+      if (!legacyWriteReset || !legacyCreateSnapshot) {
+        return { ok: false, recoverable: false, error: resetUnavailable };
+      }
+      let snapshotId: string | undefined;
+      if (cloud.snapshot) {
+        // Snapshot first: if the recovery copy cannot be stored, nothing is
+        // reset and the existing progress stays exactly as it was.
+        try {
+          snapshotId = (await legacyCreateSnapshot(JSON.parse(JSON.stringify(cloud.raw)), new Date().toISOString())) ?? undefined;
+        } catch (error) {
+          return { ok: false, recoverable: false, error: `Could not keep a recovery copy: ${describe(error)}` };
+        }
+        if (!snapshotId) return { ok: false, recoverable: false, error: 'Could not keep a recovery copy, so nothing was reset.' };
+      }
+      const marker = { geegleReset: true, at: new Date().toISOString() };
+      const written = await legacyWriteReset(marker, cloud.revision, cloud.epoch, crypto.randomUUID());
+      if (!written) {
+        return { ok: false, recoverable: Boolean(snapshotId), error: 'Cloud progress changed on another device. Reload the game and try again.' };
+      }
+      await adapter.clear(userId);
+      await remember(written.revision, null, written.epoch);
+      setStatus('idle');
+      return { ok: true, recoverable: Boolean(snapshotId), snapshotId };
+    } catch (error) {
+      return { ok: false, recoverable: false, error: describe(error) };
+    }
+  });
+
+  const listSnapshots = (): Promise<SnapshotListResult> => schedule(async () => {
+    if (!remote.listSnapshots) return { ok: false, data: [], error: 'Recovery is unavailable for this game.' };
+    try {
+      const records = await remote.listSnapshots();
+      const valid: SaveSnapshotRecord[] = [];
+      for (const record of records) {
+        if (isExpired(record) || isResetMarker(record.save_data)) continue;
+        try {
+          // Only copies that pass this game's and account's validation are
+          // offered; a foreign or corrupted copy is never restored.
+          adapter.validate(record.save_data, userId);
+          valid.push(record);
+        } catch {
+          // Skip it rather than presenting an unrestorable copy.
+        }
+      }
+      return { ok: true, data: valid };
+    } catch (error) {
+      return { ok: false, data: [], error: describe(error) };
+    }
+  });
+
+  const restoreSnapshot = (id: string): Promise<RestoreResult> => schedule(async () => {
+    const failed = (error: string) => ({ ok: false, restored: false, error });
+    if (disposed) return failed('This game is closing.');
+    if (!remote.restoreSnapshot || !remote.listSnapshots) return failed('Recovery is unavailable for this game.');
+    try {
+      const records = await remote.listSnapshots();
+      const record = records.find((entry) => entry.id === id);
+      if (!record || isExpired(record)) return failed('That recovery copy is no longer available.');
+      const snapshot = adapter.validate(record.save_data, userId);
+      const cloud = await read();
+      const written = await remote.restoreSnapshot(id, cloud.revision, cloud.epoch);
+      if (!written) return failed('Cloud progress changed on another device. Reload the game and try again.');
+      await adapter.restore(userId, snapshot);
+      await remember(written.revision, JSON.stringify(snapshot), written.epoch);
+      setStatus('restored');
+      return { ok: true, restored: true };
+    } catch (error) {
+      return { ...fail(error), restored: false };
     }
   });
 
@@ -288,7 +567,8 @@ export function createSaveSession(
   };
 
   return {
-    restored, close, saveNow, restore, keepLocal, exportSave, importSave,
+    restored, close, saveNow, restore, keepLocal, reset, listSnapshots, restoreSnapshot,
+    exportSave, importSave,
     getStatus: () => status, canLaunch: () => !launchBlocked,
     launchPath: adapter.launchPath(userId), supported: true, dispose,
   };
@@ -302,7 +582,11 @@ export function startCloudSync(gameId: string, launchPath: string, userId: strin
   const result = { ok: false, error: adapter ? 'Sign in to use cloud saves.' : 'Cloud saves are unavailable for this game.' };
   return {
     restored: Promise.resolve(), close: async () => success, saveNow: async () => result,
-    restore: async () => ({ ...result, restored: false }), keepLocal: async () => result,
+    restore: async () => ({ ...result, restored: false }),
+    keepLocal: async () => result,
+    reset: async () => ({ ...result, recoverable: false, error: adapter ? 'Sign in to reset game data.' : resetUnavailable }),
+    listSnapshots: async () => ({ ...result, data: [] }),
+    restoreSnapshot: async () => ({ ...result, restored: false }),
     exportSave: async () => result, importSave: async () => result,
     getStatus: () => userId ? 'unsupported' : 'idle', canLaunch: () => true,
     launchPath, supported: false, dispose: async () => {},

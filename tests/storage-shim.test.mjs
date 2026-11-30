@@ -211,3 +211,37 @@ test('a key written through geegleSaveKey lands in this account namespace', () =
     '{"v":13}'
   );
 });
+
+test('an already-namespaced geegleSaveKey is not prefixed twice', () => {
+  const store = shared();
+  const user = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const win = install(`?geegle_profile=${user}&geegle_game=clsomegame`, store);
+  const key = `geegle-game:clsomegame:${user}:qcSave`;
+  win.localStorage.setItem(key, '{"c":25}');
+
+  assert.equal(store.local.getItem(key), '{"c":25}');
+  assert.equal(store.local.getItem(`geegle-game:clsomegame:${user}:${key}`), null);
+  assert.equal(win.localStorage.getItem(key), '{"c":25}');
+});
+
+test('an absolute key from another game or account is not readable or writable', () => {
+  const store = shared();
+  const user = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const win = install(`?geegle_profile=${user}&geegle_game=clsomegame`, store);
+  const foreign = 'geegle-game:clother:bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb:slot';
+  store.local.setItem(foreign, 'theirs');
+
+  assert.equal(win.localStorage.getItem(foreign), null);
+  win.localStorage.setItem(foreign, 'overwritten');
+  assert.equal(store.local.getItem(foreign), 'theirs');
+});
+
+test('progress written by an older double-prefixed build is still readable', () => {
+  const store = shared();
+  const user = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const win = install(`?geegle_profile=${user}&geegle_game=clsomegame`, store);
+  const key = `geegle-game:clsomegame:${user}:qcSave`;
+  store.local.setItem(`geegle-game:clsomegame:${user}:${key}`, 'legacy');
+
+  assert.equal(win.localStorage.getItem(key), 'legacy');
+});

@@ -1,0 +1,250 @@
+{
+  "batch": "d",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clpokemonemerald",
+      "aliases": [
+        "Pokemon Emerald Version",
+        "Pokémon Emerald"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Pokemon-Emerald-Version-267112.html",
+          "title": "Pokemon Emerald Version - Nintendo UK"
+        }
+      ],
+      "notes": "Nintendo documents one to two players; trading and battling use a Game Link Cable or Wireless Adapter, so multiplayer is same-room rather than internet play."
+    },
+    {
+      "id": "clmariokart64",
+      "aliases": [
+        "MK64"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 4,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://m1.nintendo.net/docvc/NUS/USA/NKTE/NKTE_E.pdf",
+          "title": "Mario Kart 64 instruction booklet"
+        }
+      ],
+      "notes": "Nintendo's instruction booklet documents one to four players and two to four player VS play on one console."
+    },
+    {
+      "id": "clocarinaoftime",
+      "aliases": [
+        "Ocarina of Time",
+        "OoT",
+        "Zelda 64"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/The-Legend-of-Zelda-Ocarina-of-Time-269536.html",
+          "title": "The Legend of Zelda: Ocarina of Time - Nintendo UK"
+        }
+      ],
+      "notes": "Nintendo lists one player."
+    },
+    {
+      "id": "clsmadvance2",
+      "aliases": [
+        "Super Mario World: Super Mario Advance 2",
+        "Super Mario Advance 2: Super Mario World",
+        "SMA2"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 4,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/game_boy_advance_8/Manual_GameBoyAdvance_SuperMarioWorldSuperMarioAdvance2_EN_DE_FR_ES_IT.pdf",
+          "title": "Super Mario Advance 2 instruction manual"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Super-Mario-World-Super-Mario-Advance-2-267409.html",
+          "title": "Super Mario World: Super Mario Advance 2 - Nintendo UK"
+        }
+      ],
+      "notes": "The main game is single-player; the included Mario Bros. adds two to four player Battle mode over link cables."
+    },
+    {
+      "id": "cldoom",
+      "aliases": [
+        "DOOM 1993",
+        "Doom 1"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": true,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.gamesdatabase.org/Media/SYSTEM/Atari_Jaguar//Manual/formated/Doom_-_1994_-_Atari.pdf",
+          "title": "DOOM Atari Jaguar instruction manual"
+        }
+      ],
+      "notes": "The Jaguar manual documents single-player, two-player co-op and two-player Deathmatch over a JagLink cable."
+    },
+    {
+      "id": "cltetris",
+      "aliases": [
+        "NES Tetris"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Tetris_(NES_video_game)",
+          "title": "Tetris (NES video game) - Wikipedia"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.mobygames.com/game/42120/tetris",
+          "title": "Tetris (1989) - MobyGames"
+        }
+      ],
+      "notes": "Nintendo's NES Tetris is single-player and has no two-player mode."
+    },
+    {
+      "id": "clstreetfighter2",
+      "aliases": [
+        "Street Fighter II",
+        "Street Fighter II: The World Warrior",
+        "SF2",
+        "SFII"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.nintendo.com/en-gb/Games/Super-Nintendo/Street-Fighter-II-The-World-Warrior-793127.html",
+          "title": "Street Fighter II: The World Warrior - Nintendo UK"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Street_Fighter_II%3A_The_World_Warrior",
+          "title": "Street Fighter II: The World Warrior - Wikipedia"
+        },
+        {
+          "kind": "official",
+          "url": "https://bdjogos.com.br/manuais/218-street-fighter-ii-super-nintendo-manual-usa.pdf",
+          "title": "Street Fighter II SNES instruction manual"
+        }
+      ],
+      "notes": "Nintendo lists one to two players with simultaneous versus play on one console. The SNES cartridge is the 1992 conversion with two-controller V.S. Battle only."
+    },
+    {
+      "id": "clsupersmashbros",
+      "aliases": [
+        "Super Smash Bros.",
+        "SSB",
+        "Smash 64"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 4,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.nintendo.com/en-gb/Games/Nintendo-64/Super-Smash-Bros-269756.html",
+          "title": "Super Smash Bros. - Nintendo UK"
+        }
+      ],
+      "notes": "Nintendo documents one to four players, with two to four player simultaneous battles on one screen."
+    },
+    {
+      "id": "clmortalkombat",
+      "aliases": [
+        "MK",
+        "Mortal Kombat 1"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://www.timeextension.com/games/snes/mortal_kombat",
+          "title": "Mortal Kombat (1993) - Time Extension"
+        },
+        {
+          "kind": "reference",
+          "url": "http://www.gamesdatabase.org/game/nintendo-snes/mortal-kombat",
+          "title": "Mortal Kombat - Nintendo SNES - Games Database"
+        }
+      ],
+      "notes": "One-on-one fighting game for one or two players on the same console."
+    }
+  ]
+}

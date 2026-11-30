@@ -12,6 +12,8 @@ import type { OpResult } from '../types';
 export interface SocialFriend {
   userId: string;
   username: string;
+  alias: string | null;
+  avatarPath: string | null;
   since: string;
 }
 
@@ -19,12 +21,15 @@ export interface SocialRequest {
   requestId: string;
   userId: string;
   username: string;
+  alias: string | null;
+  avatarPath: string | null;
   createdAt: string;
 }
 
 export interface SocialBlocked {
   userId: string;
   username: string;
+  alias: string | null;
 }
 
 export interface SocialSnapshot {
@@ -37,6 +42,7 @@ export interface SocialSnapshot {
 export interface SearchUser {
   userId: string;
   username: string;
+  alias: string | null;
 }
 
 const EMPTY: SocialSnapshot = { friends: [], incoming: [], outgoing: [], blocked: [] };
@@ -50,7 +56,14 @@ function requestFrom(value: unknown): SocialRequest | null {
   const userId = text(row.userId);
   const username = text(row.username);
   if (!requestId || !userId || !username) return null;
-  return { requestId, userId, username, createdAt: text(row.createdAt) };
+  return {
+    requestId,
+    userId,
+    username,
+    alias: text(row.alias) || null,
+    avatarPath: text(row.avatarPath) || null,
+    createdAt: text(row.createdAt),
+  };
 }
 
 /** Keeps only the fields the Friends surface is allowed to show. */
@@ -67,7 +80,13 @@ export function parseSocialSnapshot(value: unknown): SocialSnapshot {
         const userId = text(row.userId);
         const username = text(row.username);
         if (!userId || !username) return null;
-        return { userId, username, since: text(row.since) };
+        return {
+          userId,
+          username,
+          alias: text(row.alias) || null,
+          avatarPath: text(row.avatarPath) || null,
+          since: text(row.since),
+        };
       })
       .filter((entry): entry is SocialFriend => Boolean(entry)),
     incoming: list(record.incoming)
@@ -83,7 +102,7 @@ export function parseSocialSnapshot(value: unknown): SocialSnapshot {
         const userId = text(row.userId);
         const username = text(row.username);
         if (!userId || !username) return null;
-        return { userId, username };
+        return { userId, username, alias: text(row.alias) || null };
       })
       .filter((entry): entry is SocialBlocked => Boolean(entry)),
   };
@@ -258,7 +277,8 @@ export async function searchAccounts(raw: string): Promise<OpResult<SearchUser[]
         const row = entry as Record<string, unknown>;
         const userId = text(row.user_id);
         const username = text(row.username);
-        return userId && username ? { userId, username } : null;
+        const alias = text(row.alias) || null;
+        return userId && username ? { userId, username, alias } : null;
       })
       .filter((entry): entry is SearchUser => Boolean(entry)),
   };

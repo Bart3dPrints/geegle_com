@@ -18,8 +18,10 @@
   "17": "Time & Date settings add a configurable clock and date to the library header, and the site has a fresh icon.",
   "18": "Friends: add people by username, accept requests, block, report, and see who is online beside a live visitor count.",
   "19": "Chat: a public room, private messages between friends, groups, forwarding, and your own message backgrounds.",
-  "20": "Site-wide custom themes, chat corrections and steadier presence across tabs.",
-  "21": "Forwarding privacy, presence identity and recovery fixes after the chat release.",
-  "22": "Everythingle and GUST join the catalogue as verified external services.",
-  "23": "Live friend presence, shared game cards, uploads and verified external services."
+  "20": "Chat corrections and site-wide themes: roomier conversations, clearer controls, and every surface follows the chosen theme.",
+  "21": "Forwarding privacy, verified presence and a recovery path for the social schema, with clearer uploads and ambient lighting.",
+  "22": "Everythingle opens as its own site in the player, and the GUST proxy entry returns with its normal interface.",
+  "23": "Presence is now verified by the server, forwarding stays private after group and block changes, and cards and categories follow the theme.",
+  "28": "A guided tour now walks through the library the first time you arrive, and each release gets a note you can reopen from Settings.",
+  "29": "The handwritten startup wordmark now plays when you actually enter the library, and the finished word stays put instead of flashing away."
 }

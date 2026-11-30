@@ -1,0 +1,720 @@
+{
+ "batch": "batch-r",
+ "researchedOn": "2026-11-29",
+ "games": [
+  {
+   "id": "clamigopancho",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/conmergame/amigo-pancho",
+     "note": "Documents mouse controls only."
+    }
+   ],
+   "notes": "Documents mouse controls only."
+  },
+  {
+   "id": "clamorphous",
+   "aliases": [
+    "Amorphous+"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/innocuousgames/amorphous",
+     "note": "Page titled Amorphous+ documents mouse and keyboard shortcuts."
+    }
+   ],
+   "notes": "Page titled Amorphous+ documents mouse and keyboard shortcuts."
+  },
+  {
+   "id": "clancientsins",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clanemonesfall",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clangrybirds",
+   "aliases": [
+    "Angry Birds Classic",
+    "Angry Birds HD"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.twoplayergames.org/game/angry-birds",
+     "note": "Hosted browser build listed as 1 player with mouse controls."
+    }
+   ],
+   "notes": "Hosted browser build listed as 1 player with mouse controls."
+  },
+  {
+   "id": "clantarttycoon",
+   "aliases": [
+    "Ant Art Tycoon"
+   ],
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.y8.com/games/ant_art_tycoon",
+     "note": "Documents click/tap interaction."
+    }
+   ],
+   "notes": "Documents click/tap interaction."
+  },
+  {
+   "id": "clantimatterdimensions",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/hevipelle/antimatter-dimensions",
+     "note": "Browser page documents keyboard bindings; single-player per app listing."
+    }
+   ],
+   "notes": "Browser page documents keyboard bindings; single-player per app listing."
+  },
+  {
+   "id": "clapesvshelium",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.y8.com/games/apes_vs_helium",
+     "note": "Documents controls only."
+    }
+   ],
+   "notes": "Documents controls only."
+  },
+  {
+   "id": "clappleshooter",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://pexy.io/game/apple-shooter",
+     "note": "Describes single-player mouse aiming."
+    }
+   ],
+   "notes": "Describes single-player mouse aiming."
+  },
+  {
+   "id": "clappleworm",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://gamedistribution.com/games/apple-worm/",
+     "note": "Publisher documents WASD/arrow keys and mobile joystick."
+    }
+   ],
+   "notes": "Publisher documents WASD/arrow keys and mobile joystick."
+  },
+  {
+   "id": "claquaparkio",
+   "aliases": [
+    "AquaPark.io",
+    "Aquapark.io"
+   ],
+   "multiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.y8.com/games/aquapark_io",
+     "note": "Tags Multiplayer and describes racing other players; count not stated."
+    }
+   ],
+   "notes": "Tags Multiplayer and describes racing other players; count not stated."
+  },
+  {
+   "id": "clarcadevolley",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 2,
+   "playersMax": 2,
+   "multiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://agaronline.io/arcade-volley",
+     "note": "One-on-one matches with A/D and W controls."
+    }
+   ],
+   "notes": "One-on-one matches with A/D and W controls."
+  },
+  {
+   "id": "clarchimedesclient",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Result is a client project, not a verifiable game."
+  },
+  {
+   "id": "clarchesspelago",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clarena",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Title too ambiguous to identify a game."
+  },
+  {
+   "id": "clarsonate",
+   "aliases": [
+    "ARSONATE (Demo)"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://nashset.itch.io/arsonate-demo",
+     "note": "Creator page documents single-player and all three inputs."
+    }
+   ],
+   "notes": "Creator page documents single-player and all three inputs."
+  },
+  {
+   "id": "clarthursnightmare",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clascent",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Title too ambiguous to identify a game."
+  },
+  {
+   "id": "classessmentexamination",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://wenderlygames.itch.io/assessment-examination",
+     "note": "Creator page tags Singleplayer and mouse."
+    }
+   ],
+   "notes": "Creator page tags Singleplayer and mouse."
+  },
+  {
+   "id": "clasteroidsalt",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page for this build."
+  },
+  {
+   "id": "clastraclient",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Result is an Eaglercraft client, not a game page."
+  },
+  {
+   "id": "clastrawasm",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Result is a client build, not a game page."
+  },
+  {
+   "id": "clattackhole",
+   "aliases": [
+    "Attack Hole - Black Hole Games"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.gamepix.com/play/attack-hole-online",
+     "note": "Controls documented for a similarly titled build; modes vary by listing."
+    }
+   ],
+   "notes": "Controls documented for a similarly titled build; modes vary by listing."
+  },
+  {
+   "id": "clavalanche",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://browsergameshq.com/en/g/avalanche-html5",
+     "note": "Documents keyboard controls and story/survival modes."
+    }
+   ],
+   "notes": "Documents keyboard controls and story/survival modes."
+  },
+  {
+   "id": "claviamasters",
+   "aliases": [
+    "Avia Masters",
+    "Aviamasters"
+   ],
+   "status": "unknown",
+   "notes": "Avia Masters;Aviamasters - ------ unknown No official page verified for this build."
+  },
+  {
+   "id": "clawesomepirates",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/emittercritter/awesome-pirates",
+     "note": "Documents mouse and space shortcut."
+    }
+   ],
+   "notes": "Documents mouse and space shortcut."
+  },
+  {
+   "id": "clawesomeplanes",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/13204/awesome-planes",
+     "note": "Documents mouse and keyboard controls."
+    }
+   ],
+   "notes": "Documents mouse and keyboard controls."
+  },
+  {
+   "id": "clawesometanks",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/12812/awesome-tanks",
+     "note": "Documents WASD movement and mouse aiming."
+    }
+   ],
+   "notes": "Documents WASD movement and mouse aiming."
+  },
+  {
+   "id": "clbabeltower",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://poki.com/en/g/babel-tower",
+     "note": "Single-player browser game with click controls and phone/tablet support."
+    }
+   ],
+   "notes": "Single-player browser game with click controls and phone/tablet support."
+  },
+  {
+   "id": "clbackrooms",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Generic title does not identify one game."
+  },
+  {
+   "id": "clbackyardbaseball",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Official sources describe a newer release, not this browser listing."
+  },
+  {
+   "id": "clbadbodyguards",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://kindanice.itch.io/bad-bodyguards",
+     "note": "Creator tags Singleplayer with keyboard and mouse."
+    }
+   ],
+   "notes": "Creator tags Singleplayer with keyboard and mouse."
+  },
+  {
+   "id": "clbadparenting",
+   "aliases": [
+    "Bad Parenting 1: Mr Red Face"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://2oo2.itch.io/bad-parenting-1",
+     "note": "Creator documents WASD and click interaction."
+    }
+   ],
+   "notes": "Creator documents WASD and click interaction."
+  },
+  {
+   "id": "clbadpiggies",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.pcgamingwiki.com/wiki/Bad_Piggies",
+     "note": "Lists Singleplayer with keyboard, mouse and touch."
+    }
+   ],
+   "notes": "Lists Singleplayer with keyboard, mouse and touch."
+  },
+  {
+   "id": "clbaldiepstein",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clballblast",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/ball-blast",
+     "note": "Documents mouse drag controls."
+    }
+   ],
+   "notes": "Documents mouse drag controls."
+  },
+  {
+   "id": "clballistic",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Could not match the title to one game."
+  },
+  {
+   "id": "clballsandbricks",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only similarly named games found."
+  },
+  {
+   "id": "clballz",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only unrelated games named Ballz found."
+  },
+  {
+   "id": "clbanbuds",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbanditgunslingers",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "bank-robbery",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 2,
+   "playersMax": 2,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.construct.net/en/free-online-games/bank-robbery-521/play",
+     "note": "Documents separate player 1 and player 2 keyboard controls."
+    }
+   ],
+   "notes": "Documents separate player 1 and player 2 keyboard controls."
+  },
+  {
+   "id": "clbartblast",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbas",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Title too ambiguous to identify a game."
+  },
+  {
+   "id": "clbaseballbros",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": true,
+   "coop": false,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://baseballbros.io/",
+     "note": "Official site documents online multiplayer and arrow-key/WASD controls."
+    }
+   ],
+   "notes": "Official site documents online multiplayer and arrow-key/WASD controls."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "generatedAt": "2026-11-29T23:33:41.866Z",
+ "remaining": 1748,
+ "sliceSize": 45,
+ "slices": [
+  {
+   "index": 1,
+   "count": 45,
+   "first": "1 on 1 Soccer",
+   "last": "Amidst the Sky"
+  },
+  {
+   "index": 2,
+   "count": 45,
+   "first": "Amigo Pancho",
+   "last": "Baseball Bros"
+  },
+  {
+   "index": 3,
+   "count": 45,
+   "first": "Basket Battle",
+   "last": "Blumgi Rocket"
+  },
+  {
+   "index": 4,
+   "count": 45,
+   "first": "Bob the Robber",
+   "last": "Cell to Singularity"
+  },
+  {
+   "index": 5,
+   "count": 45,
+   "first": "Cellar Door",
+   "last": "CS 6"
+  },
+  {
+   "index": 6,
+   "count": 45,
+   "first": "CS:GO Clicker",
+   "last": "Doom 2D (DOS)"
+  }
+ ]
+}

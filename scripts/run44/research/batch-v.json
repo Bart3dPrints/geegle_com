@@ -1,0 +1,834 @@
+{
+ "batch": "batch-v",
+ "researchedOn": "2026-11-29",
+ "games": [
+  {
+   "id": "clcsgoclicker",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://iogamesweb.com/csgo-clicker",
+     "note": "Aggregator lists click controls for an incremental case-opening game."
+    }
+   ],
+   "notes": "Aggregator lists click controls for an incremental case-opening game."
+  },
+  {
+   "id": "clcurveball-1",
+   "aliases": [
+    "Curveball"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://pexy.io/game/curveball",
+     "note": "Flash 3D pong tagged Single-player and AI Opponent."
+    }
+   ],
+   "notes": "Flash 3D pong tagged Single-player and AI Opponent."
+  },
+  {
+   "id": "clcustomersupport",
+   "aliases": [
+    "partial"
+   ],
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://slqntdevs.itch.io/customersupport",
+     "note": "Browser port documents WASD and mouse; original is a Windows download."
+    }
+   ],
+   "notes": "Browser port documents WASD and mouse; original is a Windows download."
+  },
+  {
+   "id": "clcybersensation",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Two unrelated products share the name."
+  },
+  {
+   "id": "clcyberbungracing",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only appears in aggregator link lists."
+  },
+  {
+   "id": "cldadish",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://poki.com/en/g/dadish",
+     "note": "Official browser build documents WASD/arrows and Space."
+    }
+   ],
+   "notes": "Official browser build documents WASD/arrows and Space."
+  },
+  {
+   "id": "cldaggerfall",
+   "aliases": [
+    "The Elder Scrolls II: Daggerfall",
+    "TES: Daggerfall"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.mobygames.com/game/778/the-elder-scrolls-chapter-ii-daggerfall",
+     "note": "MobyGames lists one offline player with keyboard and mouse."
+    }
+   ],
+   "notes": "MobyGames lists one offline player with keyboard and mouse."
+  },
+  {
+   "id": "cldanktomb",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://krajzeg.itch.io/dank-tomb",
+     "note": "Creator documents arrows, Z/C and X/V plus gamepad support."
+    }
+   ],
+   "notes": "Creator documents arrows, Z/C and X/V plus gamepad support."
+  },
+  {
+   "id": "cldasharena",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown At least three unrelated games share this title."
+  },
+  {
+   "id": "cldashio",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game page for this title found."
+  },
+  {
+   "id": "cldashmetry",
+   "aliases": [
+    "Challenge Rush"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://1games.io/dashmetry",
+     "note": "Developer documents endless and race modes against a bot."
+    }
+   ],
+   "notes": "Developer documents endless and race modes against a bot."
+  },
+  {
+   "id": "cldatewithiraq",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No page for this title found."
+  },
+  {
+   "id": "cldbsniper",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Could not match to any specific game page."
+  },
+  {
+   "id": "cldbzdevolution",
+   "aliases": [
+    "Dragon Ball Z Devolution",
+    "DBZ Devolution",
+    "Dragon Ball Z Tribute"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.twoplayergames.org/game/dragon-ball-z-devolution",
+     "note": "Documents 2-player local controls on one keyboard."
+    }
+   ],
+   "notes": "Documents 2-player local controls on one keyboard."
+  },
+  {
+   "id": "cldeadestate",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "controller"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://milkbar-lads.itch.io/dead-estate-classic",
+     "note": "Original browser release documents controls; Steam lists Single-player only."
+    }
+   ],
+   "notes": "Original browser release documents controls; Steam lists Single-player only."
+  },
+  {
+   "id": "cldeadplate",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://deadplate.app/",
+     "note": "Fan-hosted browser embed documents arrow keys and Z/X."
+    }
+   ],
+   "notes": "Fan-hosted browser embed documents arrow keys and Z/X."
+  },
+  {
+   "id": "cldeadseat",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Cannot confirm which of two similarly named games this row is."
+  },
+  {
+   "id": "cldeadzed",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/14717/dead-zed",
+     "note": "Publisher documents mouse aiming and weapon keys."
+    }
+   ],
+   "notes": "Publisher documents mouse aiming and weapon keys."
+  },
+  {
+   "id": "cldeadair",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Multiple unrelated games share the name."
+  },
+  {
+   "id": "cldeadlydescent",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://yandex.com/games/app/deadly-descent-274415",
+     "note": "Yandex build documents WASD and on-screen mobile controls; feature list states no multiplayer."
+    }
+   ],
+   "notes": "Yandex build documents WASD and on-screen mobile controls; feature list states no multiplayer."
+  },
+  {
+   "id": "cldeathchase",
+   "aliases": [
+    "Deathchase"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.silvergames.com/en/death-chase",
+     "note": "Publisher documents WASD/arrows and Z/X actions."
+    }
+   ],
+   "notes": "Publisher documents WASD/arrows and Z/X actions."
+  },
+  {
+   "id": "cldeathrun",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Several unrelated games share the title."
+  },
+  {
+   "id": "cldecision",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://decision-game.fandom.com/wiki/Decision",
+     "note": "Wiki documents follow-mouse and keyboard-plus-mouse schemes."
+    }
+   ],
+   "notes": "Wiki documents follow-mouse and keyboard-plus-mouse schemes."
+  },
+  {
+   "id": "cldecision2",
+   "aliases": [
+    "Decision 2: New City"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/13701/decision-2",
+     "note": "Publisher documents WASD movement with mouse aiming."
+    }
+   ],
+   "notes": "Publisher documents WASD movement with mouse aiming."
+  },
+  {
+   "id": "cldecision3",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Publisher page defers all controls to in-game text."
+  },
+  {
+   "id": "cldecisionmedieval",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://bubblebox.com/decision-medieval",
+     "note": "Instructions state mouse controls with number keys for spells."
+    }
+   ],
+   "notes": "Instructions state mouse controls with number keys for spells."
+  },
+  {
+   "id": "cldeepersleep",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://scriptwelder.wiki.gg/wiki/Deeper_Sleep",
+     "note": "Fan wiki documents left click and Tab."
+    }
+   ],
+   "notes": "Fan wiki documents left click and Tab."
+  },
+  {
+   "id": "cldeepestsword",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://cosmicadventuresquad.itch.io/deepest-sword",
+     "note": "Creator tags Singleplayer with keyboard and mouse."
+    }
+   ],
+   "notes": "Creator tags Singleplayer with keyboard and mouse."
+  },
+  {
+   "id": "cldeltatraveler",
+   "aliases": [
+    "DELTATRAVELER Neo"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://deltatraveler.vyletbunni.com/",
+     "note": "Official site offers desktop downloads; patch notes document controller support."
+    }
+   ],
+   "notes": "Official site offers desktop downloads; patch notes document controller support."
+  },
+  {
+   "id": "cldemonbluff",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://uzabiart.itch.io/demon-bluff",
+     "note": "Developer describes a single-player social deduction game with click controls."
+    }
+   ],
+   "notes": "Developer describes a single-player social deduction game with click controls."
+  },
+  {
+   "id": "cldiamondhollow",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "http://www.xgenstudios.com/play/diamond-hollow",
+     "note": "Publisher lists the game as Single Player."
+    }
+   ],
+   "notes": "Publisher lists the game as Single Player."
+  },
+  {
+   "id": "cldieinthedungeon",
+   "aliases": [
+    "Die in the Dungeon: Classic",
+    "Die in the Dungeon: PROLOGUE"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/die-in-the-dungeon",
+     "note": "Browser build documents left mouse button only; Steam lists single-player."
+    }
+   ],
+   "notes": "Browser build documents left mouse button only; Steam lists single-player."
+  },
+  {
+   "id": "cldigdeep",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown At least four unrelated games are called Dig Deep."
+  },
+  {
+   "id": "cldigtochina",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.coolmathgames.com/0-dig-to-china",
+     "note": "Publisher documents mouse or arrow keys to dig."
+    }
+   ],
+   "notes": "Publisher documents mouse or arrow keys to dig."
+  },
+  {
+   "id": "cldimensionalincident",
+   "aliases": [
+    "Dimension Incident"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://biznesbear.itch.io/dimensionincident",
+     "note": "Developer documents WASD, mouse and touch inventory controls."
+    }
+   ],
+   "notes": "Developer documents WASD, mouse and touch inventory controls."
+  },
+  {
+   "id": "cldinorun",
+   "aliases": [
+    "Dino Run Escape Extinction!"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.newgrounds.com/portal/view/443828",
+     "note": "Author notes point online multiplayer to a separate XGen build."
+    }
+   ],
+   "notes": "Author notes point online multiplayer to a separate XGen build."
+  },
+  {
+   "id": "cldiredecks",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://kindanice.itch.io/dire-decks",
+     "note": "Creator page tags Singleplayer; inputs not listed."
+    }
+   ],
+   "notes": "Creator page tags Singleplayer; inputs not listed."
+  },
+  {
+   "id": "cldoblox",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only aggregator link-list entries found."
+  },
+  {
+   "id": "cldodecadragons",
+   "aliases": [
+    "Dodeca Dragons"
+   ],
+   "status": "unknown",
+   "notes": "Dodeca Dragons - ------ unknown Browser incremental identified, but no player-mode source."
+  },
+  {
+   "id": "cldomeromantik",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://bippinbits.itch.io/dome-romantik",
+     "note": "Creator documents arrow keys and space."
+    }
+   ],
+   "notes": "Creator documents arrow keys and space."
+  },
+  {
+   "id": "cldontescape",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/15214/dont-escape",
+     "note": "Publisher documents mouse-only interaction; trilogy is single-player."
+    }
+   ],
+   "notes": "Publisher documents mouse-only interaction; trilogy is single-player."
+  },
+  {
+   "id": "cldoomemscripten",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Emscripten Doom ports differ; this row does not identify one build."
+  },
+  {
+   "id": "cldoom2dos",
+   "aliases": [
+    "DOOM II: Hell on Earth",
+    "Doom II"
+   ],
+   "playersMin": 1,
+   "playersMax": 4,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "coop": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.retrogames.cz/manualy/DOS/Doom_II_-_Manual_-_PC.pdf",
+     "note": "Original manual states two to four players in co-op and deathmatch."
+    }
+   ],
+   "notes": "Original manual states two to four players in co-op and deathmatch."
+  },
+  {
+   "id": "cldoom2d",
+   "aliases": [
+    "Doom 2D"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://doomwiki.org/wiki/Doom_2D",
+     "note": "Splitscreen co-op or deathmatch for two on one keyboard."
+    }
+   ],
+   "notes": "Splitscreen co-op or deathmatch for two on one keyboard."
+  },
+  {
+   "id": "cldoom2ddos",
+   "aliases": [
+    "Doom 2D (DOS)"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.retrogames.cz/play_1630-DOS.php",
+     "note": "MS-DOS release of the same two-player split-screen game."
+    }
+   ],
+   "notes": "MS-DOS release of the same two-player split-screen game."
+  }
+ ]
+}

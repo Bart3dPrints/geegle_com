@@ -1,0 +1,200 @@
+{
+  "batch": "h",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clbubbleshooter",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Bubble_Shooter",
+          "title": "Bubble Shooter - Wikipedia"
+        }
+      ],
+      "notes": "The catalog title is generic; the cited sources document the classic browser Bubble Shooter, not a specific build."
+    },
+    {
+      "id": "clzuma",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Zuma_(video_game)",
+          "title": "Zuma (video game) - Wikipedia"
+        }
+      ],
+      "notes": "Zuma Deluxe is a separate enhanced release and is not recorded as an alias."
+    },
+    {
+      "id": "clageofwar",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://gamesdb.launchbox-app.com/games/details/372577-age-of-war",
+          "title": "Age of War - LaunchBox Games Database"
+        }
+      ],
+      "notes": "Player-versus-CPU strategy with mouse controls; no numeric player range documented."
+    },
+    {
+      "id": "clageofwar2",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://armorgames.com/play/5933/age-of-war-2",
+          "title": "Age of War 2 - Armor Games"
+        }
+      ],
+      "notes": "Armor Games documents mouse controls; the database records one player."
+    },
+    {
+      "id": "clstickwar",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.stickwar.com/",
+          "title": "Stick War - official site"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://www.maxgames.com/game/stick-war.html",
+          "title": "Stick War - Max Games"
+        }
+      ],
+      "notes": "The original browser campaign is one-player with keyboard and mouse controls."
+    },
+    {
+      "id": "clstickwar2",
+      "aliases": [
+        "Order Empire"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.stickpage.com/stickwar2game.shtml",
+          "title": "Stick War 2 - Order Empire - Stickpage"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://www.maxgames.com/game/stick-war-2.html",
+          "title": "Stick War 2 - Max Games"
+        }
+      ],
+      "notes": "The browser sequel is subtitled Order Empire and uses keyboard and mouse; no player range is stated."
+    },
+    {
+      "id": "clraze",
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": false,
+      "onlineMultiplayer": true,
+      "coop": false,
+      "competitive": true,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://armorgames.com/play/5395/raze",
+          "title": "Raze - Armor Games"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://www.gameflare.com/online-game/raze",
+          "title": "Raze - Gameflare"
+        }
+      ],
+      "notes": "Gameflare documents single-player and online multiplayer; the exact player range and co-op support are undocumented."
+    },
+    {
+      "id": "clraze2",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://armorgames.com/play/12275/raze-2",
+          "title": "Raze 2 - Armor Games"
+        }
+      ],
+      "notes": "Armor Games documents the browser controls; no player-versus-player mode is documented for this release."
+    }
+  ]
+}

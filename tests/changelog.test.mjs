@@ -77,9 +77,13 @@ test('the committed changelog holds the real merged history', () => {
   const entries = data.entries ?? [];
   assert.ok(entries.length >= 9, `only ${entries.length} entries`);
   const prNumbers = [...entries].map((entry) => entry.pr).sort((a, b) => a - b);
+  // The early run is a complete merged series. It stops being contiguous from
+  // PR 24 on because #28 and #29 merged while #24-#27 were still open, and the
+  // Run 6 release PR folds their content into one release. The record therefore
+  // only requires the historical series to be complete, never a filled gap.
   assert.deepEqual(
-    prNumbers,
-    Array.from({ length: Math.max(...prNumbers) }, (_, index) => index + 1)
+    prNumbers.filter((number) => number <= 23),
+    Array.from({ length: 23 }, (_, index) => index + 1),
   );
   assert.ok(prNumbers.includes(9), 'the first post-restoration merged PR is present');
   const prs = entries.map((entry) => entry.pr);
@@ -94,16 +98,17 @@ test('the committed changelog holds the real merged history', () => {
   // Each release carries a written note rather than its development
   // pull-request title.
   const latest = entries[0];
-  assert.equal(latest.pr, 23);
-  assert.deepEqual(formatEastern(latest.mergedAt), { date: 'November 28, 2026', time: '9:48 PM EST' });
+  assert.equal(latest.pr, 29);
+  assert.deepEqual(formatEastern(latest.mergedAt), { date: 'November 29, 2026', time: '8:03 PM EST' });
   assert.ok(!/^Run \d/i.test(latest.summary), 'no raw development PR title is shown');
   const previous = entries[1];
-  assert.equal(previous.pr, 22);
-  assert.deepEqual(formatEastern(previous.mergedAt), { date: 'November 28, 2026', time: '7:04 PM EST' });
-  const beforePrevious = entries[2];
-  assert.equal(beforePrevious.pr, 21);
-  assert.deepEqual(formatEastern(beforePrevious.mergedAt), { date: 'November 28, 2026', time: '7:04 PM EST' });
+  assert.equal(previous.pr, 28);
+  assert.deepEqual(formatEastern(previous.mergedAt), { date: 'November 29, 2026', time: '7:03 PM EST' });
   assert.ok(!/^Run \d/i.test(previous.summary), 'no raw development PR title is shown');
+  const beforePrevious = entries[2];
+  assert.equal(beforePrevious.pr, 23);
+  assert.deepEqual(formatEastern(beforePrevious.mergedAt), { date: 'November 28, 2026', time: '9:48 PM EST' });
+  assert.ok(!/^Run \d/i.test(beforePrevious.summary), 'no raw development PR title is shown');
 });
 
 test('the Changelog offers both sort directions and no sorting explanation', () => {
@@ -122,7 +127,7 @@ test('Changelog is the last Settings tab and its own component renders the list'
   const labels = [...tabs.matchAll(/label: '([^']+)'/g)].map((match) => match[1]);
   assert.equal(labels.at(-1), 'Changelog');
   assert.ok(labels.length >= 4, 'existing tabs are preserved');
-  assert.deepEqual(labels.slice(0, 3), ['Theme', 'Appearance', 'Preferences']);
+  assert.deepEqual(labels.slice(0, 5), ['Theme', 'Profile', 'Appearance', 'Performance', 'Preferences']);
 
   const component = readFileSync('src/components/Changelog.tsx', 'utf8');
   assert.match(component, /formatEastern/);

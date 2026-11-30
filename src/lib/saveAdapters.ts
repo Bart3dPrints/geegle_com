@@ -36,6 +36,11 @@ export interface SaveAdapter {
   validate(snapshot: unknown, userId: string): SaveSnapshot;
   restore(userId: string, snapshot: SaveSnapshot): Promise<void>;
   /**
+   * Remove this game's progress for one account, and nothing else. Used by the
+   * per-game reset; backups are deliberately left in place.
+   */
+  clear(userId: string): Promise<void>;
+  /**
    * Called before launch. With per-account database names there is nothing to
    * delete to keep accounts apart, so isolation is structural; this hook only
    * verifies the namespace contract and reports a failure instead of swallowing
@@ -191,6 +196,9 @@ function explicitAdapter(game: typeof games[number]) {
         else localStorage.setItem(scoped, value);
       }
     },
+    async clear(userId: string) {
+      for (const key of keys) localStorage.removeItem(`geegle-game:${gameId}:${userId}:${key}`);
+    },
     async isolate() { /* Explicit adapters only touch account-scoped keys. */ },
     async databases() { return [] as string[]; },
   };
@@ -271,6 +279,12 @@ function genericAdapter(gameId: string, path: string): SaveAdapter {
           await deleteDatabase(name);
         }
       }
+    },
+    async clear(userId) {
+      // Scoped keys and databases only: another account's data, another game's
+      // data and platform keys are unreachable by construction.
+      for (const key of scopedKeys(gameId, userId)) localStorage.removeItem(key);
+      for (const name of await ownedDatabases(userId)) await deleteDatabase(name);
     },
     async isolate(userId) {
       // Every database this game writes carries the account in its name, so

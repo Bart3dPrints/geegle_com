@@ -15,7 +15,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { X, KeyRound, LogOut, Loader2, Check, Upload, Image as ImageIcon } from 'lucide-react';
+import { X, KeyRound, Loader2, Check, Upload, Image as ImageIcon } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import {
   DEFAULT_APPEARANCE_SETTINGS,
@@ -31,11 +31,19 @@ import {
 import { DEFAULT_THEME_ID, THEME_PRESETS } from '../theme/palette';
 import { previewTheme } from '../theme/apply';
 import { prepareWallpaper } from '../lib/wallpaper';
+import { AdvancedAppearance } from './settings/AdvancedAppearance';
+import { DayNightSettings } from './settings/DayNightSettings';
+import { PerformancePanel } from './settings/PerformancePanel';
 import { PasswordInput } from './PasswordInput';
 import { Changelog } from './Changelog';
 import { TutorialSettings } from './tutorial/TutorialSettings';
 import type { TutorialProgress, TutorialSectionId } from '../tutorials/types';
-import {
+import { BlockedAccounts } from './BlockedAccounts';
+import { ProfileSettings } from './ProfileSettings';
+import { AccountPanel } from './settings/AccountPanel';
+import { DeletedItems } from './settings/DeletedItems';
+import { ReportsPanel } from './settings/ReportsPanel';
+import { recordDeletion } from '../lib/recovery';import {
   DEFAULT_SHORTCUT,
   isAllowedShortcutKey,
   parseDestination,
@@ -62,11 +70,14 @@ const BACKGROUNDS = ['#fafafa', '#ffffff', '#e5e5e5', '#202020', '#181818'];
 const CARDS = ['#ffffff', '#f5f5f5', '#e5e5e5', '#2c2c2c', '#252525'];
 const TABS = [
   { key: 'theme', label: 'Theme' },
+  { key: 'profile', label: 'Profile' },
   { key: 'appearance', label: 'Appearance' },
+  { key: 'performance', label: 'Performance' },
   { key: 'preferences', label: 'Preferences' },
   { key: 'time', label: 'Time & Date' },
   { key: 'tab', label: 'Tab appearance' },
   { key: 'tutorial', label: 'Tutorial' },
+  { key: 'deleted', label: 'Deleted' },
   // The changelog is always the last section.
   { key: 'changelog', label: 'Changelog' },
 ] as const;
@@ -149,7 +160,10 @@ function GroupHeading({
 
 export function Settings({
   username,
+  userId,
   showRecent,
+  startupAnimation,
+  onStartupAnimationChange,
   onShowRecentChange,
   appearance,
   onPreviewAppearance,
@@ -165,13 +179,15 @@ export function Settings({
   announcementDismissed,
   onShowAnnouncement,
   tutorialProgress,
-  onStartTutorial,
-  initialTab = 'theme',
+  onStartTutorial,  initialTab = 'theme',
   onClose,
   onSignedOut,
 }: {
   username: string | null;
+  userId: string | null;
   showRecent: boolean;
+  startupAnimation: boolean;
+  onStartupAnimationChange: (enabled: boolean) => void;
   onShowRecentChange: (visible: boolean) => void;
   appearance: AppearanceSettings;
   /** Applies the draft to the page without writing to the account yet. */
@@ -188,8 +204,7 @@ export function Settings({
   announcementDismissed: boolean;
   onShowAnnouncement: () => void;
   tutorialProgress: TutorialProgress;
-  onStartTutorial: (section: TutorialSectionId | 'all') => void;
-  initialTab?: SettingsTab;
+  onStartTutorial: (section: TutorialSectionId | 'all') => void;  initialTab?: SettingsTab;
   onClose: () => void;
   onSignedOut: () => Promise<void>;
 }) {
@@ -390,6 +405,8 @@ export function Settings({
   };
 
   const resetAll = () => {
+    // A replaced layout is recoverable for 30 days from Settings → Deleted.
+    if (userId) void recordDeletion('appearance', 'Appearance settings', { ...draft });
     queue({ ...DEFAULT_APPEARANCE_SETTINGS });
     setMessage(null);
   };
@@ -570,6 +587,8 @@ export function Settings({
                   </button>
                 </div>
 
+                <DayNightSettings draft={draft} applyDraft={applyDraft} />
+
                 <button
                   type="button"
                   className="btn-secondary"
@@ -602,6 +621,9 @@ export function Settings({
                   Appearance
                 </h3>
 
+                <div data-tutorial="appearance-typography">
+                  <AdvancedAppearance draft={draft} applyDraft={applyDraft} />
+                </div>
                 <div data-tutorial="appearance-colors">
                   <GroupHeading
                     onReset={() => applyDraft({ background: null, card: null })}
@@ -893,6 +915,30 @@ export function Settings({
               </section>
             )}
 
+            {tab === 'performance' && (
+              <section aria-labelledby="settings-performance" className="space-y-4">
+                <h3 id="settings-performance" className="text-sm font-medium">
+                  Performance
+                </h3>
+                <PerformancePanel
+                  draft={draft}
+                  applyDraft={applyDraft}
+                  ambientActive={
+                    draft.ambient &&
+                    !draft.performance.disableAmbient &&
+                    !draft.performance.simplified &&
+                    !draft.performance.reduceBlur
+                  }
+                  wallpaperActive={
+                    Boolean(draft.wallpaper) &&
+                    !draft.performance.disableWallpaper &&
+                    !draft.performance.simplified
+                  }
+                  wallpaperBytes={draft.wallpaper ? Math.round(draft.wallpaper.length * 0.75) : 0}
+                />
+              </section>
+            )}
+
             {tab === 'preferences' && (
               <>
                 <section className="mb-6 space-y-3" aria-label="Library">
@@ -910,6 +956,21 @@ export function Settings({
                       </span>
                     </span>
                   </label>
+                  <label data-tutorial="setting-startup-animation" className="flex items-start gap-3 text-sm">
+                    <input
+                      type="checkbox"
+                      className="mt-0.5"
+                      checked={startupAnimation}
+                      onChange={(e) => onStartupAnimationChange(e.target.checked)}
+                    />
+                    <span>
+                      Startup Animation
+                      <span className="mt-0.5 block text-xs text-[var(--geegle-muted)]">
+                        Plays the handwritten Geegle wordmark once when you enter the library. Turning it off opens the
+                        library immediately; it never affects tours or release notes.
+                      </span>
+                    </span>
+                  </label>
                   {noticeDismissed && (
                     <button
                       type="button"
@@ -920,6 +981,10 @@ export function Settings({
                     </button>
                   )}
                 </section>
+
+                <BlockedAccounts username={username} />
+
+                <ReportsPanel userId={userId} />
 
                 <section className="mb-6" aria-label="Guest reminder">
                   <p className="mb-2 text-xs text-[var(--geegle-muted)]">
@@ -1007,8 +1072,7 @@ export function Settings({
                   </section>
                 )}
 
-                {username ? (
-                  <section aria-label="Account" data-tutorial="settings-account">
+                {username && userId ? (                  <section aria-label="Account" data-tutorial="settings-account">
                     <p className="mb-4 text-sm text-[var(--geegle-muted)]">
                       Signed in as <b className="text-neutral-900">{username}</b>.
                     </p>
@@ -1038,9 +1102,7 @@ export function Settings({
                         {busy ? <Loader2 className="animate-spin" size={16} /> : <Check size={16} />} Update password
                       </button>
                     </form>
-                    <button className="btn-secondary w-full" onClick={onSignedOut}>
-                      <LogOut size={16} /> Log out
-                    </button>
+                    <AccountPanel userId={userId} username={username} onSignedOut={onSignedOut} />
                   </section>
                 ) : (
                   <p className="text-sm text-[var(--geegle-muted)]">
@@ -1049,6 +1111,8 @@ export function Settings({
                 )}
               </>
             )}
+
+            {tab === 'profile' && <ProfileSettings userId={userId} />}
 
             {tab === 'time' && (
               <section aria-labelledby="settings-time" data-tutorial="settings-time" className="space-y-5">
@@ -1241,6 +1305,20 @@ export function Settings({
               />
             )}
 
+            {tab === 'deleted' && (
+              <DeletedItems
+                userId={userId}
+                onRestored={async (item) => {
+                  if (item.itemType !== 'appearance') return;
+                  const next = {
+                    ...DEFAULT_APPEARANCE_SETTINGS,
+                    ...(item.payload as Partial<AppearanceSettings>),
+                  };
+                  setDraft(next);
+                  await onSaveAppearance(next);
+                }}
+              />
+            )}
             {tab === 'changelog' && <Changelog />}
           </div>
         </div>

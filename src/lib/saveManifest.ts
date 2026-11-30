@@ -39,7 +39,7 @@ export type SaveSupport =
  * never existed outside the page. The earlier evidence came from a key written
  * by the test itself, which proved the shim, not the game.
  */
-export const VERIFIED_GAMES = new Set<string>([]);
+export const VERIFIED_GAMES = new Set<string>(['clquantumclicker']);
 
 /**
  * Storage mechanisms whose capture-and-restore path is exercised by the save

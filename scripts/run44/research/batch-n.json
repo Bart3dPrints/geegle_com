@@ -1,0 +1,251 @@
+{
+  "batch": "n",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clsupermario64ds",
+      "aliases": [
+        "SM64DS",
+        "Super Mario 64 DS"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 4,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_SuperMario64DS_EN.pdf",
+          "title": "Super Mario 64 DS instruction manual"
+        }
+      ],
+      "notes": "The only multiplayer mode is local wireless VS for 2-4 players; no online mode is documented."
+    },
+    {
+      "id": "clkirby64",
+      "aliases": [
+        "Kirby 64: The Crystal Shards"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 4,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_8/Manual_Nintendo64_Kirby64TheCrystalShards_EN.pdf",
+          "title": "Kirby 64 instruction manual"
+        }
+      ],
+      "notes": "Four-player support applies to the competitive mini-games only; the adventure itself is single-player."
+    },
+    {
+      "id": "clmetroidprimehunters",
+      "aliases": [
+        "MPH",
+        "Metroid Prime: Hunters"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 4,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_MetroidPrimeHunters_EN.pdf",
+          "title": "Metroid Prime Hunters instruction manual"
+        }
+      ],
+      "notes": "Online play ran on Nintendo Wi-Fi Connection, discontinued in 2014, so it is left unknown rather than claimed; local wireless supports up to four."
+    },
+    {
+      "id": "clgta",
+      "aliases": [
+        "Grand Theft Auto",
+        "GTA 1"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)",
+          "title": "Grand Theft Auto (video game) - Wikipedia"
+        }
+      ],
+      "notes": "The Deathmatch and Cannonball Run multiplayer modes are documented for the PC/DOS releases only; the PlayStation port is treated as single-player."
+    },
+    {
+      "id": "clgta2",
+      "status": "unknown",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_2",
+          "title": "Grand Theft Auto 2 - Wikipedia"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(Game_Boy_Advance)",
+          "title": "Grand Theft Auto Advance - Wikipedia"
+        }
+      ],
+      "notes": "No Game Boy Advance release of Grand Theft Auto 2 is documented: GTA 2 shipped on PlayStation, Windows, Dreamcast and Game Boy Color, and the GBA title is the separate 2004 game Grand Theft Auto Advance. The catalog's platform label is therefore unverified and no GBA facts are claimed."
+    },
+    {
+      "id": "cltekken2ps1",
+      "aliases": [
+        "Tekken 2"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Tekken_2",
+          "title": "Tekken 2 - Wikipedia"
+        }
+      ],
+      "notes": "Versus play is local head-to-head only on the 1996 PlayStation release; no online mode exists."
+    },
+    {
+      "id": "clcrashbandicoot2",
+      "aliases": [
+        "Crash Bandicoot XS"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Crash_Bandicoot%3A_The_Huge_Adventure",
+          "title": "Crash Bandicoot: The Huge Adventure - Wikipedia"
+        }
+      ],
+      "notes": "This catalog entry is the 2002 GBA game (Crash Bandicoot XS in Europe), not the PlayStation Crash Bandicoot 2; its link cable option only copies saves."
+    },
+    {
+      "id": "clssf2arcade",
+      "aliases": [
+        "Super Street Fighter II: The New Challengers",
+        "SSF2",
+        "SSFII"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Super_Street_Fighter_II",
+          "title": "Super Street Fighter II - Wikipedia"
+        }
+      ],
+      "notes": "Read as the 1993 arcade Super Street Fighter II: The New Challengers with two simultaneous players per cabinet; the linked-cabinet Tournament Battle variant is a separate release."
+    },
+    {
+      "id": "clultimatemortalkombat3",
+      "aliases": [
+        "UMK3",
+        "Ultimate Mortal Kombat"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.gamesdatabase.org/Media/SYSTEM/Sega_Genesis/manual/Formated/Ultimate_Mortal_Kombat_3_-_1996_-_Acclaim.pdf",
+          "title": "Ultimate Mortal Kombat 3 Genesis manual"
+        }
+      ],
+      "notes": "The Genesis release is a two-controller, two-player game; the arcade's 4-player and 8-player tournament labels do not apply to the 16-bit port."
+    },
+    {
+      "id": "clmetroid",
+      "aliases": [],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Metroid_(video_game)",
+          "title": "Metroid - Wikipedia"
+        }
+      ],
+      "notes": "Only a single-player mode is documented; no two-player version exists."
+    },
+    {
+      "id": "clmegaman2gba",
+      "status": "unknown",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Mega_Man_2",
+          "title": "Mega Man 2 - Wikipedia"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.unseen64.net/2008/04/07/megaman-anniversary-collection-gba-unreleased",
+          "title": "Mega Man Anniversary Collection GBA - Unseen64"
+        }
+      ],
+      "notes": "No Game Boy Advance release of Mega Man 2 is documented; the only planned GBA cartridge carrying it was cancelled, so the platform label is unverified and no GBA facts are claimed."
+    }
+  ]
+}

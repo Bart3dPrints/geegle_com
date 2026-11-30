@@ -1,0 +1,322 @@
+{
+  "batch": "o",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clpapapizzagood",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.flipline.com/games/papaspizzeria/info.html",
+          "title": "Papa's Pizzeria - Flipline Studios"
+        },
+        {
+          "kind": "official",
+          "url": "https://i.flipline.com/games/papaspizzeria/faq.html",
+          "title": "Papa's Pizzeria FAQ - Flipline Studios"
+        }
+      ],
+      "notes": "Flipline documents a solo pizzeria simulation with mouse-only controls; the HD, To Go! and Deluxe versions are separate releases, not aliases."
+    },
+    {
+      "id": "clfancypantsadventure3",
+      "aliases": [
+        "The Fancy Pants Adventures: World 3",
+        "Fancy Pants Adventure: World 3",
+        "FPA: World 3",
+        "Fancy Pants 3"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.bornegames.com/games/fpa-world-3/play",
+          "title": "Play World 3 - Borne Games"
+        },
+        {
+          "kind": "reference",
+          "url": "https://en.wikipedia.org/wiki/Fancy_Pants_(video_game_series)",
+          "title": "Fancy Pants (video game series) - Wikipedia"
+        }
+      ],
+      "notes": "The browser World 3 is solo keyboard play; the 1-4 player multiplayer belongs to the separate 2011 console release."
+    },
+    {
+      "id": "clzombotronreboot",
+      "aliases": [
+        "Zombotron Re-Boot"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "controller"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://antkarlov.itch.io/zombotron-reboot",
+          "title": "Zombotron Re-Boot - AntKarlov"
+        }
+      ],
+      "notes": "The Unity remake supports gamepad and on-screen touch controls; the developer publishes no player-count or multiplayer statement."
+    },
+    {
+      "id": "clredball2",
+      "aliases": [
+        "Red Ball 2: The King"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.newgrounds.com/portal/view/513845",
+          "title": "Red Ball 2 - Newgrounds"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://www.kongregate.com/en/games/kingdotcom/red-ball-2",
+          "title": "Red Ball 2 - Kongregate"
+        }
+      ],
+      "notes": "Keyboard-only platformer; the 'The King' subtitle appears in archive listings rather than the Newgrounds page."
+    },
+    {
+      "id": "clredball3",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://archive.org/details/red-ball-3",
+          "title": "Red Ball 3 - Internet Archive"
+        }
+      ],
+      "notes": "Arrow-key controls and solo play rest on archived portal copies; no developer spec sheet survives."
+    },
+    {
+      "id": "clredball4",
+      "aliases": [
+        "Red Ball 4 Vol. 1",
+        "Red Ball 4: Volume 1"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "controller"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.fdg-entertainment.com/games/red-ball-4",
+          "title": "Red Ball 4 - FDG Entertainment"
+        }
+      ],
+      "notes": "FDG documents one player; the browser release shipped as three chapters that were later compiled for mobile."
+    },
+    {
+      "id": "clburritobisonrevenge",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "mouse",
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.kongregate.com/en/games/juicybeast/burrito-bison-revenge",
+          "title": "Burrito Bison Revenge - Kongregate"
+        }
+      ],
+      "notes": "Launch and slam are a single mouse click (space on the HTML5 port); no player count or multiplayer mode is documented."
+    },
+    {
+      "id": "cllearntofly3",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": null,
+      "onlineMultiplayer": false,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/589870/Learn_to_Fly_3",
+          "title": "Learn to Fly 3 on Steam"
+        }
+      ],
+      "notes": "The Steam release is single-player only; mouse drives menus and the keys steer the flight stages."
+    },
+    {
+      "id": "clstormthehouse3",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": false,
+      "competitive": null,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "mouse",
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.kongregate.com/en/games/ivory/storm-the-house-3",
+          "title": "Storm the House 3 - Kongregate"
+        }
+      ],
+      "notes": "The Armor Games host page now only shows a Flash-unavailable notice, so the facts come from the Kongregate release page."
+    },
+    {
+      "id": "clworldshardestgame3",
+      "aliases": [
+        "The World's Hardest Game 3",
+        "TWHG3"
+      ],
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://flashpointarchive.org/datahub/Game_indexes/The_World%27s_Hardest_Game",
+          "title": "The World's Hardest Game index - Flashpoint Datahub"
+        }
+      ],
+      "notes": "Arrow-key input and the 2014 release are documented; no source states a player count."
+    },
+    {
+      "id": "clterritorywar3",
+      "multiplayer": true,
+      "localMultiplayer": null,
+      "onlineMultiplayer": true,
+      "coop": null,
+      "competitive": true,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "http://www.xgenstudios.com/play/territory-war-online-3",
+          "title": "Territory War 3 - XGen Studios"
+        },
+        {
+          "kind": "official",
+          "url": "https://www.newgrounds.com/portal/view/611151",
+          "title": "Territory War 3 - Newgrounds"
+        }
+      ],
+      "notes": "Online team-versus-team play is documented; sources disagree on offline CPU play and no page gives player counts."
+    },
+    {
+      "id": "clriddleschool3",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "playersMin": 1,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.newgrounds.com/portal/view/430459",
+          "title": "Riddle School 3 - Newgrounds"
+        }
+      ],
+      "notes": "A solo point-and-click adventure with mouse interaction only."
+    }
+  ]
+}

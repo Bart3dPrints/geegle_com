@@ -1,0 +1,715 @@
+{
+ "batch": "batch-q",
+ "researchedOn": "2026-11-29",
+ "games": [
+  {
+   "id": "cl1on1soccer",
+   "aliases": [
+    "1 On 1 Soccer"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": false,
+   "coop": false,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.pacogames.com/sports/1-on-1-soccer",
+     "note": "Page states play against AI or a friend locally; online play not documented."
+    }
+   ],
+   "notes": "Page states play against AI or a friend locally; online play not documented."
+  },
+  {
+   "id": "cl10bullets",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/sushistory/10-bullets-html5",
+     "note": "Click or spacebar to shoot; player modes not documented."
+    }
+   ],
+   "notes": "Click or spacebar to shoot; player modes not documented."
+  },
+  {
+   "id": "cl10minutestildawn",
+   "aliases": [
+    "partial"
+   ],
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/1888430/10_Minutes_Till_Dawn/",
+     "note": "Steam lists Single-player only."
+    }
+   ],
+   "notes": "Steam lists Single-player only."
+  },
+  {
+   "id": "cl10morebullets",
+   "aliases": [
+    "partial"
+   ],
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/sushistory/10-more-bullets",
+     "note": "Kongregate tags 2 Player; minimum count not stated."
+    }
+   ],
+   "notes": "Kongregate tags 2 Player; minimum count not stated."
+  },
+  {
+   "id": "cl12minibattles",
+   "aliases": [
+    "12 MiniBattles"
+   ],
+   "playersMin": 2,
+   "playersMax": 2,
+   "singleplayer": false,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://poki.com/en/g/12-minibattles",
+     "note": "Local two-player battles; phone and tablet supported by the browser build."
+    }
+   ],
+   "notes": "Local two-player battles; phone and tablet supported by the browser build."
+  },
+  {
+   "id": "cl13bones",
+   "aliases": [
+    "13 BONES"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://solroo.itch.io/13-bones",
+     "note": "Developer page says mouse only."
+    }
+   ],
+   "notes": "Developer page says mouse only."
+  },
+  {
+   "id": "cl2doom",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No source distinguishes which 2 Doom build this row is."
+  },
+  {
+   "id": "cl234playergame",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Search matched differently titled games only."
+  },
+  {
+   "id": "cl20smallmazes",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/2570630/20_Small_Mazes",
+     "note": "Steam lists Single-player and basic controller support."
+    }
+   ],
+   "notes": "Steam lists Single-player and basic controller support."
+  },
+  {
+   "id": "cl2dshooting",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific page verified."
+  },
+  {
+   "id": "cl3dash",
+   "aliases": [
+    "3Dash"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://delugedrop.itch.io/3dash",
+     "note": "Developer documents click/space jump; browser-specific mode not verified."
+    }
+   ],
+   "notes": "Developer documents click/space jump; browser-specific mode not verified."
+  },
+  {
+   "id": "cl3dasheditor",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page for the editor build."
+  },
+  {
+   "id": "cl3pandas",
+   "aliases": [
+    "Three Pandas"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.twoplayergames.org/game/3-pandas",
+     "note": "Lists 1 player and left-click controls."
+    }
+   ],
+   "notes": "Lists 1 player and left-click controls."
+  },
+  {
+   "id": "cl3pandasfantasy",
+   "aliases": [
+    "3 Pandas in Fantasy"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://gamesrix.com/game/3-pandas-in-fantasy",
+     "note": "Mouse on desktop, touch on mobile."
+    }
+   ],
+   "notes": "Mouse on desktop, touch on mobile."
+  },
+  {
+   "id": "cl3pandasbrazil",
+   "aliases": [
+    "3 Pandas in Brazil"
+   ],
+   "status": "unknown",
+   "notes": "3 Pandas in Brazil - ------ unknown No verifiable page found for this edition."
+  },
+  {
+   "id": "cl3pandasjapan",
+   "aliases": [
+    "3 Pandas in Japan"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://gamesrix.com/game/3-pandas-in-japan",
+     "note": "Mouse on desktop, touch on mobile."
+    }
+   ],
+   "notes": "Mouse on desktop, touch on mobile."
+  },
+  {
+   "id": "cl3pandasnight",
+   "aliases": [
+    "3 Pandas 2 Night",
+    "3 Pandas 2: Night"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.play123.com/game/3-pandas-2-night",
+     "note": "Documents mouse movement; player modes not stated."
+    }
+   ],
+   "notes": "Documents mouse movement; player modes not stated."
+  },
+  {
+   "id": "cl3slices2",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only the original 3 Slices was found."
+  },
+  {
+   "id": "cl40xescape",
+   "aliases": [
+    "Escape 40x"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://idev.games/game/escape-40x",
+     "note": "Identifies the title only."
+    }
+   ],
+   "notes": "Identifies the title only."
+  },
+  {
+   "id": "cl4thandgoal",
+   "aliases": [
+    "partial"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.glowmonkey.com/4thandgoal.php",
+     "note": "Developer page describes play calling; modes not stated."
+    }
+   ],
+   "notes": "Developer page describes play calling; modes not stated."
+  },
+  {
+   "id": "cl500calibercontractz",
+   "aliases": [
+    "500 Caliber Contractz (DEMO)"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.newgrounds.com/portal/view/983612",
+     "note": "Creator states gamepad support."
+    }
+   ],
+   "notes": "Creator states gamepad support."
+  },
+  {
+   "id": "cl60secondsburgerrun",
+   "aliases": [
+    "60 seconds Burger Run"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/gameshot/60-seconds-burger-run",
+     "note": "Arrow keys to run and jump."
+    }
+   ],
+   "notes": "Arrow keys to run and jump."
+  },
+  {
+   "id": "cl60secondssantarun",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "cl8ballclassic",
+   "aliases": [
+    "8 Ball Billiards Classic"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "coop": false,
+   "competitive": true,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "http://famobi.com/8-ball-billiards-classic?locale=en",
+     "note": "Publisher states one or two players, against the computer or a friend on one phone."
+    }
+   ],
+   "notes": "Publisher states one or two players, against the computer or a friend on one phone."
+  },
+  {
+   "id": "cl99balls",
+   "aliases": [
+    "99 Balls"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/99-balls",
+     "note": "Documents mouse aiming and a single-player arcade."
+    }
+   ],
+   "notes": "Documents mouse aiming and a single-player arcade."
+  },
+  {
+   "id": "cl99nightsitf",
+   "aliases": [
+    "99 Nights in the Forest"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/99-nights-online",
+     "note": "Only a differently titled page found; exact-game modes unverified."
+    }
+   ],
+   "notes": "Only a differently titled page found; exact-game modes unverified."
+  },
+  {
+   "id": "cladatewithdeath",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/2415010/A_Date_with_Death",
+     "note": "Steam lists Single-player; inputs not stated."
+    }
+   ],
+   "notes": "Steam lists Single-player; inputs not stated."
+  },
+  {
+   "id": "cladayintheoffice",
+   "aliases": [
+    "A Day in the Office"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://thewinrawr.itch.io/a-day-in-the-office",
+     "note": "Developer lists point-and-click mouse play."
+    }
+   ],
+   "notes": "Developer lists point-and-click mouse play."
+  },
+  {
+   "id": "clabandoned3",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clabsolutemadness",
+   "aliases": [
+    "absolute.Madness"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://andkon.com/arcade/adventureaction/absolutemadness/",
+     "note": "Documents WASD and mouse aiming; single player."
+    }
+   ],
+   "notes": "Documents WASD and mouse aiming; single player."
+  },
+  {
+   "id": "clachievementunlocked",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.mobygames.com/game/38300/achievement-unlocked",
+     "note": "MobyGames lists one player and keyboard/mouse."
+    }
+   ],
+   "notes": "MobyGames lists one player and keyboard/mouse."
+  },
+  {
+   "id": "clachillies",
+   "aliases": [
+    "Achilles",
+    "Achilles (Flash game)"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://archive.org/details/achilles-flash-game-series",
+     "note": "Archive identifies the series and records the Achillies spelling."
+    }
+   ],
+   "notes": "Archive identifies the series and records the Achillies spelling."
+  },
+  {
+   "id": "clachillies2",
+   "aliases": [
+    "Achilles 2"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://archive.org/details/achilles-flash-game-series",
+     "note": "Archive identifies the sequel; capabilities not documented."
+    }
+   ],
+   "notes": "Archive identifies the sequel; capabilities not documented."
+  },
+  {
+   "id": "cladventneon",
+   "aliases": [
+    "Advent NEON",
+    "AdventNEON"
+   ],
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/adventneon",
+     "note": "Documents keyboard and full gamepad support."
+    }
+   ],
+   "notes": "Documents keyboard and full gamepad support."
+  },
+  {
+   "id": "cladventurecapitalist",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Browser build capabilities not verifiable."
+  },
+  {
+   "id": "claflac",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "claftertheweek",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clagesofconflict",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Browser build capabilities not verifiable."
+  },
+  {
+   "id": "clalienhominid",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Sources cover Alien Hominid HD / Invasion, different products."
+  },
+  {
+   "id": "clormmimastickwithclsoitcanberememberedoyeahclalienhominid",
+   "aliases": [
+    "Alien Hominid (Classic)"
+   ],
+   "status": "unknown",
+   "notes": "Alien Hominid (Classic) - ------ unknown No verifiable page for the classic browser edition."
+  },
+  {
+   "id": "clalientransporter",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clallocation",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clamaze",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clambulencearush",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clamidstthesky",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  }
+ ]
+}

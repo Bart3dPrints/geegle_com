@@ -1,0 +1,845 @@
+{
+ "batch": "batch-y",
+ "researchedOn": "2026-11-29",
+ "games": [
+  {
+   "id": "clclmadnessambulation",
+   "aliases": [
+    "Madness Ambulation"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://flashstorage.games/madness-ambulation.html",
+     "note": "Only a Flash archive listing; players and controls not stated."
+    }
+   ],
+   "notes": "Only a Flash archive listing; players and controls not stated."
+  },
+  {
+   "id": "clmadnessgemini",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No reliable source found for this title."
+  },
+  {
+   "id": "clmadnesshydraulic",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "http://www.xgenstudios.com/play/madness-hydraulic",
+     "note": "Publisher lists the game as Single Player."
+    }
+   ],
+   "notes": "Publisher lists the game as Single Player."
+  },
+  {
+   "id": "clmadnessinteractive",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://madnesscombat.wiki/wiki/Madness_Interactive",
+     "note": "Wiki documents story, challenge and experiment modes with keyboard bindings."
+    }
+   ],
+   "notes": "Wiki documents story, challenge and experiment modes with keyboard bindings."
+  },
+  {
+   "id": "clmadnesspremediation",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No reliable source found for this title."
+  },
+  {
+   "id": "clmadnessretaliation",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "http://www.xgenstudios.com/play/madness-retaliation",
+     "note": "Publisher lists the game as Single Player."
+    }
+   ],
+   "notes": "Publisher lists the game as Single Player."
+  },
+  {
+   "id": "clmadnessstand",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No reliable source found for this title."
+  },
+  {
+   "id": "clmami",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No reliable source found for this title."
+  },
+  {
+   "id": "clmanagod",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No reliable source found for this title."
+  },
+  {
+   "id": "clmari0",
+   "aliases": [
+    "Mari0",
+    "Mari0 (Stabyourself)"
+   ],
+   "playersMin": 1,
+   "playersMax": 4,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "coop": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "controller"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://stabyourself.net/mari0",
+     "note": "Official feature list states 4-player simultaneous co-op."
+    }
+   ],
+   "notes": "Official feature list states 4-player simultaneous co-op."
+  },
+  {
+   "id": "clmario64webgl",
+   "aliases": [
+    "Mario 64 WebGL",
+    "Super Mario 64 browser port",
+    "sm64js"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "controller",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.inbrowsergames.org/super-mario-64",
+     "note": "Several unrelated browser ports exist, so features vary by build."
+    }
+   ],
+   "notes": "Several unrelated browser ports exist, so features vary by build."
+  },
+  {
+   "id": "clmariocombat",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://pexy.io/game/mario-combat",
+     "note": "Portal tags the 2008 Flash brawler Single-player."
+    }
+   ],
+   "notes": "Portal tags the 2008 Flash brawler Single-player."
+  },
+  {
+   "id": "clmariomadness",
+   "aliases": [
+    "MARIO MADNESS",
+    "Mario Madness (Blackthornprod)"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://blackthornprod-games.itch.io/mario-madness",
+     "note": "HTML5 top-down shooter; an FNF mod shares the name."
+    }
+   ],
+   "notes": "HTML5 top-down shooter; an FNF mod shares the name."
+  },
+  {
+   "id": "clmariovsluigi",
+   "aliases": [
+    "Mario vs Luigi",
+    "NSMB - Mario Vs Luigi Online"
+   ],
+   "playersMin": 2,
+   "playersMax": 10,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://ipodtouch0218.itch.io/nsmb-mariovsluigi",
+     "note": "Creator states 2-10 player online remake; a DS homebrew shares the name."
+    }
+   ],
+   "notes": "Creator states 2-10 player online remake; a DS homebrew shares the name."
+  },
+  {
+   "id": "clmatrixrampage",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.mobygames.com/game/35561/matrix-rampage",
+     "note": "MobyGames lists one player with keyboard and mouse."
+    }
+   ],
+   "notes": "MobyGames lists one player with keyboard and mouse."
+  },
+  {
+   "id": "clmattv2",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No reliable source found for this title."
+  },
+  {
+   "id": "clmcfpsfbhd",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Abbreviation could not be matched to any game."
+  },
+  {
+   "id": "clmeatboyflash",
+   "aliases": [
+    "Meat Boy",
+    "Meat Boy (Flash)"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/edmund/meat-boy",
+     "note": "Tagged Keyboard Only; this is the 2008 Flash prototype."
+    }
+   ],
+   "notes": "Tagged Keyboard Only; this is the 2008 Flash prototype."
+  },
+  {
+   "id": "clmedievalshark",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/14007/medieval-shark",
+     "note": "Publisher documents arrow keys and an attack key."
+    }
+   ],
+   "notes": "Publisher documents arrow keys and an attack key."
+  },
+  {
+   "id": "clmegachess",
+   "aliases": [
+    "Megachess.io",
+    "Mega Chess"
+   ],
+   "playersMin": 2,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.miniplay.com/game/mega-chess-io",
+     "note": "Portal describes a multiplayer turn-based chess battle royale."
+    }
+   ],
+   "notes": "Portal describes a multiplayer turn-based chess battle royale."
+  },
+  {
+   "id": "clmegaclient",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Could not be matched to a verifiable game."
+  },
+  {
+   "id": "clmegaminer",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://browsercraft.com/game/mega-miner",
+     "note": "Tagged Single player; publisher documents arrow keys and space."
+    }
+   ],
+   "notes": "Tagged Single player; publisher documents arrow keys and space."
+  },
+  {
+   "id": "clmegacd",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only emulator documentation matches this name."
+  },
+  {
+   "id": "clmelonplayground",
+   "aliases": [
+    "Melon Playground",
+    "Melon Sandbox"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "inputs": [
+    "touch",
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://play.google.com/store/apps/details?id=com.studio27.MelonPlayground",
+     "note": "Store tags single-player; a later version added multiplayer per the wiki."
+    }
+   ],
+   "notes": "Store tags single-player; a later version added multiplayer per the wiki."
+  },
+  {
+   "id": "clmiamishark",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://flashgaming.fandom.com/wiki/Miami_Shark",
+     "note": "Wiki states single-player with arrow keys and Ctrl."
+    }
+   ],
+   "notes": "Wiki states single-player with arrow keys and Ctrl."
+  },
+  {
+   "id": "clmicrolife",
+   "aliases": [
+    "Micro Life",
+    "Microlife"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/microlife",
+     "note": "Publisher documents click-and-drag feeding; another Micro Life exists."
+    }
+   ],
+   "notes": "Publisher documents click-and-drag feeding; another Micro Life exists."
+  },
+  {
+   "id": "clmightyknight",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/15904/mighty-knight",
+     "note": "Publisher documents keyboard controls only."
+    }
+   ],
+   "notes": "Publisher documents keyboard controls only."
+  },
+  {
+   "id": "clmimic",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Two unrelated games share the name; which build this row is is unconfirmed."
+  },
+  {
+   "id": "clmindwave",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only an unreleased Steam title matches."
+  },
+  {
+   "id": "clmindscape",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Identity uncertain; no player modes published."
+  },
+  {
+   "id": "clminecaves",
+   "aliases": [
+    "Mine Caves",
+    "MineCaves"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/17891/mine-caves",
+     "note": "Publisher documents mouse or arrow/WASD controls."
+    }
+   ],
+   "notes": "Publisher documents mouse or arrow/WASD controls."
+  },
+  {
+   "id": "clmineshooter",
+   "aliases": [
+    "Mine Shooter",
+    "Mine Shooter: Save Your World"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.hahagames.com/game/mine-shooter",
+     "note": "Page describes a single-player first-person shooter with WASD and mouse."
+    }
+   ],
+   "notes": "Page describes a single-player first-person shooter with WASD and mouse."
+  },
+  {
+   "id": "clminecraftshooter",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.y8.com/games/minecraft_shooter_3d",
+     "note": "Portal documents keyboard/mouse and mobile support."
+    }
+   ],
+   "notes": "Portal documents keyboard/mouse and mobile support."
+  },
+  {
+   "id": "clminesweeperplus",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://minesweeperplus.app/",
+     "note": "Browser build documents left-click reveal and right-click flag."
+    }
+   ],
+   "notes": "Browser build documents left-click reveal and right-click flag."
+  },
+  {
+   "id": "clminhero",
+   "aliases": [
+    "Min Hero: Tower of Sages"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/toychestgames/min-hero-tower-of-sages",
+     "note": "Publisher documents arrow/WASD movement and space."
+    }
+   ],
+   "notes": "Publisher documents arrow/WASD movement and space."
+  },
+  {
+   "id": "clminicrossword",
+   "aliases": [
+    "The Mini Crossword",
+    "NYT Mini Crossword"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://help.nytimes.com/360011158491-New-York-Times-Games/360025912452-The-Mini-Crossword",
+     "note": "Official help page documents web and app play of a single-solver puzzle."
+    }
+   ],
+   "notes": "Official help page documents web and app play of a single-solver puzzle."
+  },
+  {
+   "id": "clminiflips",
+   "aliases": [
+    "Mini Flips",
+    "Mini Flips Plus"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/mini-flips",
+     "note": "Publisher tags one player and documents keyboard, mouse and touch."
+    }
+   ],
+   "notes": "Publisher tags one player and documents keyboard, mouse and touch."
+  },
+  {
+   "id": "clminimart",
+   "aliases": [
+    "Mini Mart",
+    "My Mini Mart"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://iogamesweb.com/my-mini-mart",
+     "note": "Only My Mini Mart is verifiable; click-and-drag shop management."
+    }
+   ],
+   "notes": "Only My Mini Mart is verifiable; click-and-drag shop management."
+  },
+  {
+   "id": "clmomoscrushers",
+   "aliases": [
+    "Super Momos Crushers",
+    "Momo Crushers"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://sz-games.online/games/super-momos-crushers",
+     "note": "Web build is Unity with keyboard and mouse; player mode unstated."
+    }
+   ],
+   "notes": "Web build is Unity with keyboard and mouse; player mode unstated."
+  },
+  {
+   "id": "clmoneyrush",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.y8.com/games/money_rush_",
+     "note": "Portal documents a one-player mouse runner; several runners share the name."
+    }
+   ],
+   "notes": "Portal documents a one-player mouse runner; several runners share the name."
+  },
+  {
+   "id": "clmonkeymart",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://play.google.com/store/apps/details?id=com.tinydobbins.monkeymart",
+     "note": "Store tags Single player."
+    }
+   ],
+   "notes": "Store tags Single player."
+  },
+  {
+   "id": "clmonsterderby",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only a 1994 board game is verifiable."
+  },
+  {
+   "id": "clmonstertracks",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://poki.com/en/g/monster-tracks",
+     "note": "Publisher documents keyboard, mouse and touch controls for one vehicle."
+    }
+   ],
+   "notes": "Publisher documents keyboard, mouse and touch controls for one vehicle."
+  },
+  {
+   "id": "clmonsterswing",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No reliable source found for this title."
+  },
+  {
+   "id": "clmotherload",
+   "aliases": [
+    "Motherload",
+    "MotherLoad"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "http://www.xgenstudios.com/play/motherload",
+     "note": "Publisher lists the game as Single Player."
+    }
+   ],
+   "notes": "Publisher lists the game as Single Player."
+  }
+ ]
+}
