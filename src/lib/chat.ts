@@ -431,12 +431,43 @@ export const transferOwnership = (conversationId: string, userId: string) =>
     p_user: userId,
   });
 
-export const sendMessage = (conversationId: string, body: string, replyTo: string | null = null) =>
-  call<{ messageId: string }>('geegle_chat_send', {
+/**
+ * A database that predates migration 0016 exposes `geegle_chat_send(uuid, text)`. PostgREST
+ * cannot match the newer three-argument call, so it answers PGRST202 naming `p_reply_to`.
+ * Detecting that exact shape lets a plain message still send instead of failing the room.
+ */
+export function isLegacySendSignature(
+  error: { message?: string; code?: string } | null | undefined,
+): boolean {
+  const raw = error?.message ?? '';
+  return /p_reply_to/i.test(raw) || /geegle_chat_send\(p_conversation uuid, p_body text\)/i.test(raw);
+}
+
+export async function sendMessage(
+  conversationId: string,
+  body: string,
+  replyTo: string | null = null,
+): Promise<OpResult<{ messageId: string }>> {
+  if (!isSupabaseConfigured) return unavailable<{ messageId: string }>();
+  const { data, error } = await supabase.rpc('geegle_chat_send', {
     p_conversation: conversationId,
     p_body: body,
     p_reply_to: replyTo,
   });
+  if (!error) return { ok: true, data: data as { messageId: string } };
+
+  // Backward compatibility: send without the reply link on an older database.
+  if (isLegacySendSignature(error)) {
+    const legacy = await supabase.rpc('geegle_chat_send', {
+      p_conversation: conversationId,
+      p_body: body,
+    });
+    if (!legacy.error) return { ok: true, data: legacy.data as { messageId: string } };
+    return { ok: false, error: failure(legacy.error) };
+  }
+
+  return { ok: false, error: failure(error) };
+}
 
 export const reactToMessage = (messageId: string, emoji: string) =>
   call<{ added: boolean; emoji: string }>('geegle_chat_react', { p_message: messageId, p_emoji: emoji });
