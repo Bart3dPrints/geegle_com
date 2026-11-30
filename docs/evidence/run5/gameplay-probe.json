@@ -1,0 +1,57 @@
+{
+  "run": "RUN5",
+  "batch": 2,
+  "generatedAt": "2026-11-29T23:02:15.437Z",
+  "environment": {
+    "kind": "local",
+    "baseUrl": "http://127.0.0.1:5199",
+    "note": "Isolated local backend; no production data touched."
+  },
+  "method": "Playwright pointer and keyboard events inside each real game frame. The probe writes no storage key. Rendering change is detected from frame screenshots; it proves activity, not playability.",
+  "account": "run5pmx2g1t41",
+  "games": [
+    {
+      "id": "clquantumclicker",
+      "title": "Quantum Clicker",
+      "runtime": "html5",
+      "launch": "ok",
+      "loadMs": 583,
+      "canvas": false,
+      "renderingChanged": true,
+      "audioElements": 0,
+      "keysAtLoad": [
+        "geegle-game:clquantumclicker:8fcd39e3-77c0-4bc1-9dd2-ed0d5915138f:geegle-game:clquantumclicker:8fcd39e3-77c0-4bc1-9dd2-ed0d5915138f:qcSave"
+      ],
+      "keysWritten": [],
+      "databasesAtLoad": [],
+      "databasesWritten": [],
+      "keys": {
+        "geegle-game:clquantumclicker:8fcd39e3-77c0-4bc1-9dd2-ed0d5915138f:qcSave": "{\"c\":8,\"totalCoins\":8,\"quantumGems\":0,\"totalPrestige\":0,\"tap\":1,\"tapCost\":20,\"coder\":0,\"coderCost\":60,\"qcomp\":0,\"qcompCo"
+      },
+      "errors": [
+        "WebSocket connection to 'ws://127.0.0.1:55321/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0&vsn=1.0.0' failed: Error during WebSocket handshake: Unexpected respons",
+        "WebSocket connection to 'ws://127.0.0.1:55321/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0&vsn=1.0.0' failed: Error during WebSocket handshake: Unexpected respons",
+        "WebSocket connection to 'ws://127.0.0.1:55321/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0&vsn=1.0.0' failed: Error during WebSocket handshake: Unexpected respons",
+        "WebSocket connection to 'ws://127.0.0.1:55321/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0&vsn=1.0.0' failed: Error during WebSocket handshake: Unexpected respons"
+      ],
+      "outcome": "storage-write-observed",
+      "gameKeysAtLoad": [
+        "geegle-game:clquantumclicker:8fcd39e3-77c0-4bc1-9dd2-ed0d5915138f:qcSave"
+      ],
+      "restoredInNewSession": false,
+      "restoredKeys": {
+        "geegle-game:clquantumclicker:8fcd39e3-77c0-4bc1-9dd2-ed0d5915138f:qcSave": "{\"c\":0,\"totalCoins\":0,\"quantumGems\":0,\"totalPrestige\":0,\"tap\":1,\"tapCost\":20,\"coder\":0,\"coderCost\":60,\"qcomp\":0,\"qcompCo"
+      }
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "wrapperLoaded": 1,
+    "activeRendering": 1,
+    "gameStorageObserved": 1,
+    "activeRenderingWithNoSave": 0,
+    "noVisibleChange": 0,
+    "failed": 0,
+    "restoredInNewSession": 0
+  }
+}
