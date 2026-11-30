@@ -2,6 +2,16 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 28,
+      "mergedAt": "2026-11-30T00:03:08Z",
+      "summary": "Run 4.3C: onboarding, spotlight tutorials and release announcements"
+    },
+    {
+      "pr": 23,
+      "mergedAt": "2026-11-29T02:48:58Z",
+      "summary": "Run 4 final completion: presence, sharing, uploads, themes, Everythingle/GUST"
+    },
+    {
       "pr": 22,
       "mergedAt": "2026-11-29T00:04:32Z",
       "summary": "Run 4.2: Everythingle and GUST catalog entries"

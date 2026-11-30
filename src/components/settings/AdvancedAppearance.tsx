@@ -253,7 +253,19 @@ export function AdvancedAppearance({
           <input
             type="checkbox"
             checked={advanced.gradient.enabled}
-            onChange={(event) => patch({ gradient: { ...advanced.gradient, enabled: event.target.checked } })}
+            onChange={(event) => {
+              const enabled = event.target.checked;
+              // The colour inputs show these defaults, so store them when the
+              // gradient is switched on; otherwise enabling it draws nothing.
+              patch({
+                gradient: {
+                  ...advanced.gradient,
+                  enabled,
+                  from: advanced.gradient.from ?? '#f5f5f5',
+                  to: advanced.gradient.to ?? '#e5e5e5',
+                },
+              });
+            }}
           />
           Use a gradient behind the interface
         </label>

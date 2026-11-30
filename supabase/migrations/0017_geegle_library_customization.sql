@@ -1,16 +1,14 @@
--- 0016: Library customization (Run 4.3B)
+-- 0017: Library customization (Run 4.3B)
 --
 -- DEPENDENCIES
 --   * 0001: auth profiles, settings, favorites and recently played.
 --   * 0007: friendships, blocks and the shared rate limiter.
 --
--- NUMBERING
---   Run 4.3B owns 0016. Runs 4.3A and Run 5 both introduced a 0015
---   (`0015_geegle_profile_fields.sql` and
---   `0015_geegle_run5_reset_snapshots.sql`); those two must be reconciled by
---   their owners, and every later run must use 0017+ so two branches cannot
---   produce two different migrations for the same number. This migration has
---   no dependency on either 0015. The 30-day Deleted section owned by Run 4.3A
+-- NUMBERING (final owner allocation; do not renumber)
+--   Run 4.3A retains 0015 and 0016. Run 4.3B owns 0017 (this migration).
+--   Run 5 owns 0018 (`0018_...`, committed at 98154cd). This migration has no
+--   dependency on Run 4.3A's 0015/0016 or Run 5's 0018. The 30-day Deleted
+--   section owned by Run 4.3A
 --   must include rows from this migration (`geegle_game_notes`,
 --   `geegle_layouts`, `geegle_collections`) that have `deleted_at` set; the
 --   purge timestamp is enforced by trigger, not by the client, and
@@ -772,30 +770,28 @@ $$;
 revoke execute on function public.geegle_are_friends(uuid, uuid) from public, anon, authenticated;
 revoke execute on function public.geegle_enforce_recovery_window() from public, anon, authenticated;
 
--- Authorization lives INSIDE these functions: every write calls
--- geegle_require_uid(), which raises not_authenticated when there is no session,
--- and both boolean helpers derive the caller from auth.uid() and report false
--- for anonymous callers. EXECUTE is therefore granted to anon as well.
--- This is also deliberate robustness: the Supabase PostgreSQL image used for
--- local verification (17.6.1.106) segfaults a backend when a function is
--- called without EXECUTE privilege, so relying on an ACL denial for
--- authorization would turn an unauthenticated RPC call into a server crash.
--- The actual data boundary is the RLS/grant model on the tables plus the
--- auth.uid() checks here, not the presence of an ACL error.
-grant execute on function public.geegle_can_view_collection(uuid) to anon, authenticated;
-grant execute on function public.geegle_can_edit_collection(uuid) to anon, authenticated;
+-- Least privilege: anonymous callers may not execute the account RPCs at all.
+-- Every one of these functions also authorizes internally (geegle_require_uid()
+-- raises not_authenticated; the boolean helpers derive auth.uid() and answer
+-- false), so this ACL is defence in depth rather than the only boundary.
+-- The earlier grant to anon was based on a suspected PostgreSQL crash on ACL
+-- denial; a clean-container reproduction showed the engine returns the normal
+-- `permission denied for function` error, so the grant was unnecessary and is
+-- withdrawn. Only the public community aggregate is executable by anon.
+grant execute on function public.geegle_can_view_collection(uuid) to authenticated;
+grant execute on function public.geegle_can_edit_collection(uuid) to authenticated;
 
-grant execute on function public.geegle_rate_game(text, int) to anon, authenticated;
-grant execute on function public.geegle_clear_rating(text) to anon, authenticated;
-grant execute on function public.geegle_my_ratings() to anon, authenticated;
-grant execute on function public.geegle_create_collection(text, text, text) to anon, authenticated;
-grant execute on function public.geegle_update_collection(uuid, text, text, text) to anon, authenticated;
-grant execute on function public.geegle_set_collection_games(uuid, text[]) to anon, authenticated;
-grant execute on function public.geegle_delete_collection(uuid) to anon, authenticated;
-grant execute on function public.geegle_restore_collection(uuid) to anon, authenticated;
-grant execute on function public.geegle_add_collection_member(uuid, uuid) to anon, authenticated;
-grant execute on function public.geegle_remove_collection_member(uuid, uuid) to anon, authenticated;
-grant execute on function public.geegle_list_collections() to anon, authenticated;
+grant execute on function public.geegle_rate_game(text, int) to authenticated, service_role;
+grant execute on function public.geegle_clear_rating(text) to authenticated, service_role;
+grant execute on function public.geegle_my_ratings() to authenticated, service_role;
+grant execute on function public.geegle_create_collection(text, text, text) to authenticated, service_role;
+grant execute on function public.geegle_update_collection(uuid, text, text, text) to authenticated, service_role;
+grant execute on function public.geegle_set_collection_games(uuid, text[]) to authenticated, service_role;
+grant execute on function public.geegle_delete_collection(uuid) to authenticated, service_role;
+grant execute on function public.geegle_restore_collection(uuid) to authenticated, service_role;
+grant execute on function public.geegle_add_collection_member(uuid, uuid) to authenticated, service_role;
+grant execute on function public.geegle_remove_collection_member(uuid, uuid) to authenticated, service_role;
+grant execute on function public.geegle_list_collections() to authenticated, service_role;
 revoke execute on function public.geegle_purge_expired_library() from public, anon, authenticated;
 
 -- Community averages are public data; voter identities never are.

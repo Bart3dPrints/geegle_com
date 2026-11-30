@@ -1,8 +1,8 @@
 # Run 4.3B — Library, appearance and discovery verification
 
 Branch: `feature/geegle-run4-3b-library-customization` (PR #27, draft)
-Migration: `supabase/migrations/0016_geegle_library_customization.sql`
-Rollback: `supabase/rollback/0016_geegle_library_customization_rollback.sql`
+Migration: `supabase/migrations/0017_geegle_library_customization.sql`
+Rollback: `supabase/rollback/0017_geegle_library_customization_rollback.sql`
 
 This document separates what was actually executed from what was only written.
 Status words:
@@ -85,14 +85,14 @@ an ACL denial for the helper functions (no account id can be supplied) and does
 not change the data boundary.
 
 Not verified: the same checks have **not** been run through PostgREST/GoTrue
-with real JWTs against a hosted project, and migration `0016` has **not** been
+with real JWTs against a hosted project, and migration `0017` has **not** been
 applied to production. The local app stack was migrated for the browser run
 only (see §3).
 
 ## 3. Browser and visual checks — partial, 27/47 passed
 
 Environment: existing local Supabase stack (`127.0.0.1:54321`) with migration
-0016 applied, Vite dev server at `127.0.0.1:5199`, two accounts created through
+0017 applied, Vite dev server at `127.0.0.1:5210`, two accounts created through
 the admin API. Screenshots are in `docs/evidence/run43b/`.
 
 ### Verified in a real browser
@@ -195,10 +195,8 @@ the admin API. Screenshots are in `docs/evidence/run43b/`.
    contract (PR #26). Until then the information menu correctly hides reset.
 2. **YouTube search** — set `VITE_YOUTUBE_API_KEY` (restricted Data API key) in
    the deployment environment; no key is available in this workspace.
-3. **Hosted database** — apply `0016` (and reconcile the two competing `0015`
-   migrations: `0015_geegle_profile_fields.sql` from Run 4.3A and
-   `0015_geegle_run5_reset_snapshots.sql` from Run 5) before relying on the new
-   tables in production.
+3. **Hosted database** — apply `0017` after Run 4.3A's `0015`/`0016`. Final
+   allocation: 4.3A owns 0015/0016, 4.3B owns 0017, Run 5 owns 0018.
 4. **Favourite persistence** — needs a root-cause fix; it is the only failure
    that points at product behaviour rather than the test harness.
 5. **Layout/queue/collections browser flows** — rerun

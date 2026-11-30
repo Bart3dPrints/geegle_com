@@ -1,4 +1,4 @@
--- Rollback for 0015_geegle_library_customization.sql.
+-- Rollback for 0017_geegle_library_customization.sql.
 --
 -- Destructive by design: it removes only the tables and functions this
 -- migration created. Existing accounts, favorites, saves, friends and chat are

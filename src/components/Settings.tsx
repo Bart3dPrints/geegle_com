@@ -576,8 +576,6 @@ export function Settings({
 
                 <DayNightSettings draft={draft} applyDraft={applyDraft} />
 
-                <DayNightSettings draft={draft} applyDraft={applyDraft} />
-
                 <button
                   type="button"
                   className="btn-secondary"
@@ -609,10 +607,6 @@ export function Settings({
                 <h3 id="settings-appearance" className="text-sm font-medium">
                   Appearance
                 </h3>
-
-                <div data-tutorial="appearance-typography">
-                  <AdvancedAppearance draft={draft} applyDraft={applyDraft} />
-                </div>
 
                 <div data-tutorial="appearance-typography">
                   <AdvancedAppearance draft={draft} applyDraft={applyDraft} />
@@ -906,30 +900,6 @@ export function Settings({
                     </p>
                   )}
                 </div>
-              </section>
-            )}
-
-            {tab === 'performance' && (
-              <section aria-labelledby="settings-performance" className="space-y-4">
-                <h3 id="settings-performance" className="text-sm font-medium">
-                  Performance
-                </h3>
-                <PerformancePanel
-                  draft={draft}
-                  applyDraft={applyDraft}
-                  ambientActive={
-                    draft.ambient &&
-                    !draft.performance.disableAmbient &&
-                    !draft.performance.simplified &&
-                    !draft.performance.reduceBlur
-                  }
-                  wallpaperActive={
-                    Boolean(draft.wallpaper) &&
-                    !draft.performance.disableWallpaper &&
-                    !draft.performance.simplified
-                  }
-                  wallpaperBytes={draft.wallpaper ? Math.round(draft.wallpaper.length * 0.75) : 0}
-                />
               </section>
             )}
 

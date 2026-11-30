@@ -43,7 +43,6 @@ export function applyAdvancedAppearance(
   style.setProperty('--geegle-ambient-duration', `${Math.round(340 / effective.ambientSpeed)}ms`);
 
   element.dataset.geegleSurface = rendering.blur ? effective.surfaceStyle : 'solid';
-  element.dataset.geegleSimplified = rendering.advanced === advanced && rendering.wallpaperSuppressed ? 'false' : 'false';
   element.dataset.geegleAnimations = rendering.animations ? 'on' : 'off';
   element.dataset.geegleBlur = rendering.blur ? 'on' : 'off';
   element.dataset.geegleDeferPaint = rendering.deferOffscreenSections ? 'on' : 'off';

@@ -102,9 +102,12 @@ begin
   begin
     perform public.geegle_rate_game('game-alpha', 5);
     raise exception 'SECURITY: anonymous caller rated a game';
-  exception when others then
-    if sqlerrm <> 'not_authenticated' then raise; end if;
-    raise notice 'PASS anonymous rate_game rejected as not_authenticated';
+  exception
+    when insufficient_privilege then
+      raise notice 'PASS anonymous rate_game denied by ACL';
+    when others then
+      if sqlerrm <> 'not_authenticated' then raise; end if;
+      raise notice 'PASS anonymous rate_game rejected as not_authenticated';
   end;
   begin
     perform count(*) from public.geegle_game_ratings;
@@ -497,23 +500,39 @@ begin
   begin
     perform public.geegle_list_collections();
     raise exception 'SECURITY: anonymous list_collections allowed';
-  exception when others then
-    if sqlerrm <> 'not_authenticated' then raise; end if;
-    raise notice 'PASS anon list_collections rejected as not_authenticated';
+  exception
+    when insufficient_privilege then
+      raise notice 'PASS anon list_collections denied by ACL';
+    when others then
+      if sqlerrm <> 'not_authenticated' then raise; end if;
+      raise notice 'PASS anon list_collections rejected as not_authenticated';
   end;
   begin
     perform public.geegle_create_collection('x');
     raise exception 'SECURITY: anonymous create_collection allowed';
-  exception when others then
-    if sqlerrm <> 'not_authenticated' then raise; end if;
-    raise notice 'PASS anon create_collection rejected as not_authenticated';
+  exception
+    when insufficient_privilege then
+      raise notice 'PASS anon create_collection denied by ACL';
+    when others then
+      if sqlerrm <> 'not_authenticated' then raise; end if;
+      raise notice 'PASS anon create_collection rejected as not_authenticated';
   end;
-  if public.geegle_can_view_collection('00000000-0000-4000-8000-000000000000') then
-    raise exception 'SECURITY: anonymous caller can view a collection';
-  end if;
-  if public.geegle_my_ratings() <> '{}'::jsonb then
-    raise exception 'anonymous caller received ratings';
-  end if;
+  begin
+    if public.geegle_can_view_collection('00000000-0000-4000-8000-000000000000') then
+      raise exception 'SECURITY: anonymous caller can view a collection';
+    end if;
+    raise notice 'PASS anon collection helper answered false';
+  exception when insufficient_privilege then
+    raise notice 'PASS anon collection helper denied by ACL';
+  end;
+  begin
+    if public.geegle_my_ratings() <> '{}'::jsonb then
+      raise exception 'anonymous caller received ratings';
+    end if;
+    raise notice 'PASS anon my_ratings returned nothing';
+  exception when insufficient_privilege then
+    raise notice 'PASS anon my_ratings denied by ACL';
+  end;
 end $$;
 rollback;
 
