@@ -261,16 +261,29 @@ export function Settings({
   const draftRef = useRef(draft);
   const pendingRef = useRef<AppearanceSettings | null>(null);
   const timerRef = useRef<number | null>(null);
+  const inFlightRef = useRef(false);
   const saveRef = useRef(onSaveAppearance);
   saveRef.current = onSaveAppearance;
   const previewRef = useRef(onPreviewAppearance);
   previewRef.current = onPreviewAppearance;
 
+  // Writes are serialised and coalesced: an older queued payload must never
+  // finish after a newer one, which previously left the previous theme in the
+  // account even though the last choice was on screen.
   const persist = useCallback(async (value: AppearanceSettings) => {
-    pendingRef.current = null;
+    if (inFlightRef.current) {
+      pendingRef.current = value;
+      return;
+    }
+    inFlightRef.current = true;
     setSaving(true);
+    let next: AppearanceSettings | null = value;
     try {
-      await saveRef.current(value);
+      while (next) {
+        await saveRef.current(next);
+        next = pendingRef.current;
+        pendingRef.current = null;
+      }
       setMessage(null);
     } catch (error) {
       setMessage({
@@ -278,6 +291,7 @@ export function Settings({
         text: error instanceof Error ? error.message : 'Could not save your appearance.',
       });
     } finally {
+      inFlightRef.current = false;
       setSaving(false);
     }
   }, []);

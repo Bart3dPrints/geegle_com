@@ -27,5 +27,6 @@
   "24": "Alternative names, richer catalogue details and advanced filters make it easier to find a game by how you remember it.",
   "26": "Games can be reset to a clean save, with a 30-day recovery copy and more reliable in-game controls.",
   "30": "The handwritten Geegle wordmark now plays once when you enter, and the library, appearance and account work from four development runs ships together.",
-  "31": "Chat sending works again on the live site: messages, edits and replies reach the real database while the schema catches up."
+  "31": "Chat sending works again on the live site: messages, edits and replies reach the real database while the schema catches up.",
+  "32": "Cleanup after the integration release: duplicate interface code removed, the header compiled into one row, and the handwritten wordmark made unmistakable."
 }
