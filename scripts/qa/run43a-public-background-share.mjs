@@ -91,15 +91,36 @@ for (const page of [pageA, pageB]) page.on('pageerror', (error) => errors.push(S
 
 async function dismiss(page) {
   for (let i = 0; i < 12; i += 1) {
-    const overlay = page.locator('div.fixed.inset-0.z-50').first();
+    // The first-visit notice and the auth dialog share these classes; only the
+    // notice may be dismissed here or the sign-in form would close underneath us.
+    const overlay = page.locator('div.fixed.inset-0.z-50:not([role="dialog"])').first();
     if (!(await overlay.isVisible().catch(() => false))) {
       await page.waitForTimeout(200);
       continue;
     }
-    const named = overlay.getByRole('button', { name: /Got it|Close|Dismiss|Later|No thanks/i }).first();
-    if (await named.count()) await named.click({ force: true }).catch(() => {});
-    else await overlay.locator('button').last().click({ force: true }).catch(() => {});
+    // Only dismiss with a known safe button. Never fall back to "last button":
+    // the guest reminder's last button is "Sign in", which would open the auth
+    // dialog and block the page underneath this harness.
+    const named = overlay
+      .getByRole('button', { name: /Got it|Continue as guest|Close|Dismiss|Later|No thanks/i })
+      .first();
+    if (!(await named.count())) break;
+    await named.click({ force: true }).catch(() => {});
     await page.waitForTimeout(300);
+  }
+}
+
+
+async function dismissAndClick(page, target) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    await dismiss(page);
+    try {
+      await target.click({ timeout: 5000 });
+      return;
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await page.waitForTimeout(500);
+    }
   }
 }
 
@@ -109,28 +130,38 @@ async function login(page, username) {
   await dismiss(page);
   await dismiss(page);
   if (!(await page.locator('#auth-username').isVisible().catch(() => false))) {
-    await page.getByRole('button', { name: 'Sign in', exact: true }).first().click({ timeout: 8000 });
+    await dismissAndClick(page, page.getByRole('button', { name: 'Sign in', exact: true }).first());
   }
   await page.locator('#auth-username').fill(username);
   await page.locator('#auth-password').fill(password);
-  await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
-  await page.waitForTimeout(2200);
+  await dismissAndClick(
+    page,
+    page.locator('[role="dialog"][aria-label="Sign in"]').getByRole('button', { name: 'Sign in', exact: true }).last(),
+  );
+  await page.locator('[role="dialog"][aria-label="Sign in"]').waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(1200);
   await dismiss(page);
 }
 
 async function openConversation(page, title) {
-  await page.locator('[data-tab="chat"]').click();
+  await dismiss(page);
+  await page.waitForTimeout(300);
+  await dismissAndClick(page, page.locator('[data-tab="chat"]'));
   await page.waitForSelector('[data-tutorial="chat-panel"]', { timeout: 15000 });
   await page.waitForTimeout(600);
-  await page.locator('[aria-label="Conversations"]').getByText(title, { exact: false }).first().click({ timeout: 10000 });
+  const item = page.locator('[aria-label="Conversations"]').getByText(title, { exact: false }).first();
+  await item.waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
+  await dismissAndClick(page, item);
   await page.waitForTimeout(900);
 }
 
 async function openPublic(page) {
-  await page.locator('[data-tab="chat"]').click();
+  await dismiss(page);
+  await page.waitForTimeout(300);
+  await dismissAndClick(page, page.locator('[data-tab="chat"]'));
   await page.waitForSelector('[data-tutorial="chat-panel"]', { timeout: 15000 });
   await page.waitForTimeout(600);
-  await page.locator('[data-conversation-kind="public"] button').first().click({ timeout: 10000 });
+  await dismissAndClick(page, page.locator('[data-conversation-kind="public"] button').first());
   await page.waitForTimeout(900);
 }
 

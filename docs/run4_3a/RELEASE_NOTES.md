@@ -26,7 +26,7 @@
   with no layer of its own.
 - Shared game cards using Run 4.3B's exact stable payload: real artwork and name
   in public, private and group conversations, opening the exact catalog entry.
-- Cohesive migration sequence across the active runs (0017 Run 5, 0018 Run 4.3B)
+- Final migration allocation: 0017 belongs to Run 4.3B and 0018 to Run 5 (`98154cd`); 0019 adds scheduled cleanup and hardening
   proven on an empty isolated database.
 - Stable tutorial hooks for every new surface (tutorial engine is Run 4.3C).
 

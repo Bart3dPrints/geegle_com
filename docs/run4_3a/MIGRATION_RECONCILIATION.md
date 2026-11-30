@@ -163,56 +163,51 @@ publication additions are idempotent. The receipts table grants author-only
 SELECT so Realtime can deliver receipt changes; recipients still cannot read
 another account's receipts.
 
-Scheduling: `geegle_purge_expired_public()` must be scheduled by the owner's
-database scheduler (pg_cron or an equivalent) after deployment. This repository
-does not create production schedules.
+Scheduling: `0019_geegle_recovery_cleanup.sql` installs the `pg_cron` jobs
+`geegle-purge-expired-public` (hourly at :17) and `geegle-purge-expired-deleted`
+(daily at 03:47) when the database provides `pg_cron`. Where the migration role
+cannot enable the extension, the migration raises a notice and the owner's
+deployment must enable `pg_cron` from the dashboard; the purge functions are
+callable either way.
 
-## Cross-run version collision and resolved sequence (2026-11-29)
+## Final cross-run allocation (owner decision, 2026-11-29)
 
-The four active branches did not share one numbering scheme:
+The earlier reconciliation proposed 0017 for Run 5 and 0018 for Run 4.3B.
+**That is superseded.** The final allocation is:
 
-| Branch | File |
-|---|---|
-| Run 4.3A | `0015_geegle_profile_fields.sql` |
-| Run 5 | `0015_geegle_run5_reset_snapshots.sql` |
-| Run 4.3A | `0016_geegle_run43a_social.sql` |
-| Run 4.3B | `0016_geegle_library_customization.sql` |
+| Version | Owner | File |
+|---|---|---|
+| 0015 | Run 4.3A | `0015_geegle_profile_fields.sql` |
+| 0016 | Run 4.3A | `0016_geegle_run43a_social.sql` |
+| 0017 | Run 4.3B | `0017_geegle_library_customization.sql` |
+| 0018 | Run 5 | `0018_geegle_run5_reset_snapshots.sql` (committed on Run 5 at `98154cd`) |
+| 0019 | Run 4.3A | `0019_geegle_recovery_cleanup.sql` |
 
-Both 0015 files and both 0016 files claim the same version. Nothing has been
-applied to production, so no history has to be rewritten; only the unapplied
-branches need renumbering at integration time.
+Run 4.3A retains 0015 and 0016. Run 4.3B renumbers its own file to 0017 and Run 5
+renumbers its own file to 0018; each owning branch performs its own `git mv`, and
+Run 4.3A never edits or renames another run's migration. This allocation is final
+and must not be renumbered again. `0019` sorts after both and is the only new
+number this branch adds.
 
-Resolved order (each file's own dependencies checked):
+### Isolated chain proof in the final order
 
-1. `0001`–`0014` unchanged, in order.
-2. `0015_geegle_profile_fields.sql` — Run 4.3A (already applied locally).
-3. `0016_geegle_run43a_social.sql` — Run 4.3A (already applied locally).
-4. `0017_geegle_run5_reset_snapshots.sql` — **rename of Run 5's 0015**.
-   Depends only on `0001` (`geegle_game_saves`), so the move is content-neutral.
-5. `0018_geegle_library_customization.sql` — **rename of Run 4.3B's 0016**.
-   Its header already names 0001/0007 as dependencies; it also states that
-   later runs must use 0017+ and that Run 4.3A's Deleted surface owns its
-   `deleted_at` rows.
+Fresh database `geegle_chain_final` in the recovery Postgres container, with the
+reusable shim in `scripts/qa/run43a-integration-bootstrap.sql`:
 
-Rename with `git mv` on the owning branch (Run 5 / Run 4.3B), never by editing
-an applied file. Run 4.3A does not modify another session's migration.
-
-### Isolated chain proof
-
-A fresh `geegle_chain_verify` database was created in the recovery Postgres
-container with the minimal `auth.users`, `auth.sessions`, `auth.uid()` and
-`supabase_realtime` publication objects the migrations require. Results on
-2026-11-29:
-
-- `0001`–`0016` applied in order with `ON_ERROR_STOP=1`, every file `OK`.
-- The renumbered `0017_geegle_run5_reset_snapshots.sql` and
-  `0018_geegle_library_customization.sql` applied on top, both `OK`.
+- `0001`–`0016` applied in order with `ON_ERROR_STOP=1`, every file accepted.
+- `0017` = Run 4.3B `0017_geegle_library_customization.sql`, applied next: OK.
+- `0018` = Run 5 `0018_geegle_run5_reset_snapshots.sql`, applied next: OK.
+- `0019_geegle_recovery_cleanup.sql`, applied last: OK.
 - Probe: 44 tables in `public`; `geegle_message_receipts`,
-  `geegle_game_save_snapshots` and `geegle_collections` exist;
-  `geegle_chat_acknowledge(p_conversation uuid, p_seen boolean)` exists.
-- The first attempt failed at `0005` only because the shim lacked
-  `auth.users.email_confirmed_at`; adding the real column fixed it. That is a
-  test-harness gap, not a migration defect.
+  `geegle_game_save_snapshots`, `geegle_collections`, `geegle_layouts` and
+  `geegle_game_notes` exist; `geegle_chat_acknowledge(p_conversation uuid,
+  p_seen boolean)` exists.
+- `scripts/qa/run43a-recovery-integration.sql` on that database:
+  `ALL RUN 4.3A RECOVERY INTEGRATION CHECKS PASSED`.
+
+The shim is only for disposable databases: it creates `auth.users` (including
+`email_confirmed_at`), `auth.uid()` and the `anon`/`authenticated` roles. It is
+never run against a hosted project.
 
 This proves ordering and dependency compatibility on an empty database. It is
 not a production rehearsal: RLS behaviour, data volume and the real auth schema

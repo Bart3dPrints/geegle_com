@@ -76,12 +76,14 @@ test('the committed changelog holds the real merged history', () => {
   const data = JSON.parse(readFileSync('src/data/changelog.json', 'utf8'));
   const entries = data.entries ?? [];
   assert.ok(entries.length >= 9, `only ${entries.length} entries`);
+  // Merged pull requests are not guaranteed to be contiguous: a run branch can
+  // be merged while earlier ones stay open. The invariants are uniqueness,
+  // newest-first order and a real merge time, not consecutive numbers.
   const prNumbers = [...entries].map((entry) => entry.pr).sort((a, b) => a - b);
-  assert.deepEqual(
-    prNumbers,
-    Array.from({ length: Math.max(...prNumbers) }, (_, index) => index + 1)
-  );
+  assert.equal(new Set(prNumbers).size, prNumbers.length, 'no PR appears twice');
+  assert.ok(prNumbers.every((pr) => Number.isInteger(pr) && pr > 0), 'every entry has a PR number');
   assert.ok(prNumbers.includes(9), 'the first post-restoration merged PR is present');
+  assert.ok(prNumbers.at(-1) >= 23, 'the latest recorded release is present');
   const prs = entries.map((entry) => entry.pr);
   assert.equal(new Set(prs).size, prs.length, 'no PR appears twice');
   const times = entries.map((entry) => entry.mergedAt);
@@ -93,15 +95,18 @@ test('the committed changelog holds the real merged history', () => {
   }
   // Each release carries a written note rather than its development
   // pull-request title.
-  const latest = entries[0];
-  assert.equal(latest.pr, 23);
+  // Look entries up by PR number rather than position, so a newer merge does
+  // not invalidate the historical checks.
+  const byPr = new Map(entries.map((entry) => [entry.pr, entry]));
+  const latest = byPr.get(23);
+  assert.ok(latest, 'PR 23 is recorded');
   assert.deepEqual(formatEastern(latest.mergedAt), { date: 'November 28, 2026', time: '9:48 PM EST' });
   assert.ok(!/^Run \d/i.test(latest.summary), 'no raw development PR title is shown');
-  const previous = entries[1];
-  assert.equal(previous.pr, 22);
+  const previous = byPr.get(22);
+  assert.ok(previous, 'PR 22 is recorded');
   assert.deepEqual(formatEastern(previous.mergedAt), { date: 'November 28, 2026', time: '7:04 PM EST' });
-  const beforePrevious = entries[2];
-  assert.equal(beforePrevious.pr, 21);
+  const beforePrevious = byPr.get(21);
+  assert.ok(beforePrevious, 'PR 21 is recorded');
   assert.deepEqual(formatEastern(beforePrevious.mergedAt), { date: 'November 28, 2026', time: '7:04 PM EST' });
   assert.ok(!/^Run \d/i.test(previous.summary), 'no raw development PR title is shown');
   assert.ok(!/^Run \d/i.test(beforePrevious.summary), 'no raw development PR title is shown');

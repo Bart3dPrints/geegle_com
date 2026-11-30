@@ -19,7 +19,8 @@ in `docs/RUN4_3A_VERIFICATION.md`.
   authorization.
 - Current gates: 238 tests pass, typecheck pass, lint 0 errors, production build
   pass, database suite 12/12 sections, two-account messaging suite 30/30,
-  background/shared-card suite 15/15, isolated migration chain 0001→0018.
+  background/shared-card suite 15/15, storage suite 15/15, forward-privacy 14/14,
+  concurrency 13/13, recovery integration and final chain 0001→0019 (0017 Run 4.3B, 0018 Run 5).
 
 ## Workstreams
 
@@ -39,12 +40,12 @@ in `docs/RUN4_3A_VERIFICATION.md`.
 | 13 | Groups | VERIFIED (browser + DB) | Icons, member search, invitation card, acceptance creates membership, repeated/declined/revoked/expired handling |
 | 14 | Notification centre | VERIFIED (browser + DB) | Left of Chat; all categories; navigation, read state, filter, mark-all, mute/DND/previews; DND does not stop delivery |
 | 15 | Feedback + server reports | VERIFIED (local) | Report form, rate limit, manager review/resolve, audit; no routing changes |
-| 16 | Deleted recovery | IMPLEMENTED + SERVER-VERIFIED; restore UI browser-checked | 30-day expiry, Restore/Permanent delete, purge, ownership/withdrawal checks; appearance restore wired; asset/save contracts await 4.3B/5 |
+| 16 | Deleted recovery | VERIFIED (final chain) | 30-day expiry, Restore/Permanent delete, ownership/withdrawal; 4.3B notes/layouts/collections listed and restored through the same RPCs; `run43a-recovery-integration.sql` passes |
 | 17 | External applications | PRESERVED (decision) | GUST review, no unreviewed HTML in authenticated origin, no selfbot/token paths, catalogue and server controls kept |
-| 18 | Outstanding Run 4 gaps | PARTIAL | Multi-tab presence collapse and post-outage presence recovery verified; uploaded-background readability blocked by the missing storage service; palette cache and external-player failure not rerun |
-| 19 | Database/deployment | LOCAL + CHAIN VERIFIED; production BLOCKED | 0001→0016 applied to an empty isolated database; cohesive 0017 (Run 5) and 0018 (Run 4.3B) applied on top; production needs approval + backup; Cloudflare logs missing |
+| 18 | Outstanding Run 4 gaps | PARTIAL | Presence collapse/recovery verified; uploaded backgrounds 15/15 with signed URLs; palette cache measured (1 pixel read per URL); forwarding after departure/blocking 14/14; external-player failure handling unreachable in this environment (documented limitation) |
+| 19 | Database/deployment | LOCAL + CHAIN VERIFIED; production BLOCKED | Final allocation: 0015/0016 4.3A, **0017 4.3B**, **0018 Run 5**, 0019 cleanup — all applied to `geegle_chain_final`; production needs approval, backup and pg_cron; Cloudflare logs missing |
 | 20 | Theme + tutorial hooks | PARTIAL | Theme tokens on new surfaces; stable `data-tutorial` hooks added including chat sidebar and composer; tutorial engine is Run 4.3C |
-| 21 | Final verification | PARTIAL | Fresh 238 tests/typecheck/lint/build/DB/30-check messaging/15-check background+share pass; Realtime subscription, typing and presence verified, message INSERT delivery blocked by ES256/JWKS and a 2 GB Docker OOM; production grant and Cloudflare remain |
+| 21 | Final verification | PARTIAL | Fresh tests/typecheck/lint/build, DB, messaging 30, background+share 15, storage 15, privacy 14, concurrency 13 and recovery integration pass; ES256 JWKS fixed, authenticated Realtime delivery blocked by the shared 1.9 GB VM; grants and Cloudflare remain owner actions |
 
 ## Blockers
 

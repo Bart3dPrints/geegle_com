@@ -22,13 +22,22 @@ written to, no paid service was used and no production privilege was granted.
 | Messaging / notifications / accounts | `bun scripts/qa/run43a-messaging-ui.mjs` | **30/30 pass**, two independent browser contexts |
 | Database features | `docker exec -i supabase_db_geegle-recovery-dev psql ... < scripts/qa/run43a-db-features.sql` | **ALL RUN 4.3A DATABASE CHECKS PASSED** (12 transactional sections) |
 | Public background + shared game cards | `bun scripts/qa/run43a-public-background-share.mjs` | **15/15 pass**, two accounts; public, DM and group |
-| Migration chain (isolated) | fresh `geegle_chain_verify` database + `0001`–`0016`, then coordinated `0017`/`0018` | **all applied**; 44 public tables; expected RPCs present |
-| Realtime transport | anonymous `postgres_changes` probe against `realtime-dev` | **SUBSCRIBED**; typing and presence verified in the browser, message INSERT delivery not |
+| Migration chain (isolated, final allocation) | fresh `geegle_chain_final` + `scripts/qa/run43a-integration-bootstrap.sql`, then `0001`–`0016`, **0017 Run 4.3B**, **0018 Run 5**, `0019` | **all applied**; 44 public tables; recovery integration passes |
+| Realtime transport | anonymous `postgres_changes` probe against `realtime-dev` | **SUBSCRIBED**; typing and presence verified in the browser; authenticated INSERT delivery **BLOCKED (environment)** |
+| Tenant JWKS (ES256) | `_realtime.tenants.jwt_jwks` as `supabase_admin` | **object, 1 key, alg ES256** — the `JwtSignerError` cause is fixed |
+| Storage + uploaded DM backgrounds | `bun scripts/qa/run43a-storage-backgrounds.mjs` | **15/15 pass**; signed URL 200 `image/jpeg`; replacement/Reset leave zero objects |
+| Palette cache | `getImageData` counter inside that suite | **1 pixel read per picture, unchanged after a re-render** |
+| Scheduled cleanup | `pg_cron` jobs + temporary one-minute self-test | **2 real runs recorded**, backdated public message and expired Deleted row removed |
+| Recovery integration (4.3B + Run 5) | `scripts/qa/run43a-recovery-integration.sql` on the final chain | **ALL CHECKS PASSED**; 30-day expiry, restore, permanent delete, cross-account refusal |
+| Forwarding after departure / blocking | `bun scripts/qa/run41b-forward-privacy.mjs` | **14/14 pass** |
+| Concurrent membership | `bun scripts/qa/run41-concurrency.mjs` | **13/13 pass**, including simultaneous invitations and accept-vs-leave |
 
 Browser evidence (new this continuation): `docs/evidence/run43a/`
 `chat-features-1440.png`, `chat-group-invite-1440.png`,
 `notifications-1440.png`, `profile-screen-1440.png`,
-`settings-accounts-1440.png`, `settings-deleted-1440.png`.
+`settings-accounts-1440.png`, `settings-deleted-1440.png`,
+`dm-background-image-1440.png`, `dm-background-other-1440.png`,
+`dm-background-reset-1440.png`, `realtime-presence-1440.png`.
 
 ### What the two-account browser run actually exercised
 
@@ -97,12 +106,68 @@ Every assertion runs inside one transaction that is rolled back, with
 | 13 | Groups | **VERIFIED** | Group icons uploads, member search, explicit invitation card with Accept/Decline, no membership before acceptance, repeated/declined/revoked/expired handling, membership permissions. Browser accept + database sections 7–8. |
 | 14 | Notification centre | **VERIFIED** | Tab left of Chat; message/friend/invite/mention/login/update/feedback/report statuses; navigation, read state, categories/filter, mark all, conversation/category mute, DND, previews; DND does not change presence or stop delivery. Browser + DB section 4. |
 | 15 | Feedback + server reports | **VERIFIED (local)** | Feedback rename retained; server report form records service/server/account/reason/time/status with rate limit; manager review/resolve; no routing change. `ReportsPanel.tsx`, DB section 10. |
-| 16 | Deleted recovery | **IMPLEMENTED + SERVER-VERIFIED; restore UI browser-checked** | Deleted tab, 30-day expiry, type/name/dates, Restore/Permanent delete, purge; ownership and withdrawal checks. Appearance resets record a recoverable item and restoration reapplies it. Browser saw the tab and item architecture; expiration is asserted in SQL with controlled timestamps. Uploaded-asset and game-save restoration contracts remain coordinated with Runs 4.3B/5. |
+| 16 | Deleted recovery | **IMPLEMENTED + SERVER-VERIFIED; restore UI browser-checked** | Deleted tab, 30-day expiry, type/name/dates, Restore/Permanent delete, purge; ownership and withdrawal checks. Appearance resets record a recoverable item and restoration reapplies it. Browser saw the tab and item architecture; expiration is asserted in SQL with controlled timestamps. The Deleted tab now also lists Run 4.3B's soft-deleted notes, layouts and collections and restores or permanently deletes them through the same RPCs (integration suite on the final chain). |
 | 17 | External applications | **PRESERVED (decision)** | GUST review retained; unreviewed HTML not executed in the authenticated origin; Discord selfbot/client-token paths absent; Everythingle, both Krillion entries, standalone GUST and server-selection controls preserved. Xylora configuration remains owner-input dependent. |
-| 18 | Outstanding Run 4 gaps | **PARTIAL** | Multi-tab presence collapse and presence recovery after a real network interruption are now verified. Uploaded-background readability could not run because the recovery stack has no storage service (Kong returns 503 for `/storage/v1`), palette-cache effectiveness and external-player failure handling were not re-run, and forwarding-after-departure is covered only by the earlier Run 4 suite. |
-| 19 | Database/deployment | **LOCAL + CHAIN VERIFIED; production BLOCKED** | `0016` applied locally. The complete `0001`–`0016` chain now applies to an empty isolated database, and the coordinated continuations (`0017` Run 5, `0018` Run 4.3B) apply on top. Collision resolution and post-checks are in `MIGRATION_RECONCILIATION.md`. Production still needs explicit owner approval and a verified backup; Cloudflare logs/config remain unavailable. |
+| 18 | Outstanding Run 4 gaps | **PARTIAL** | Presence collapse/recovery, uploaded-background readability (15/15 storage suite), palette cache (measured 1 pixel read per URL) and forwarding after departure/blocking (14/14) are now verified. External-player failure handling could not be observed: an unreachable destination fires the iframe `load` event, so the fallback (which relies on `load` never firing) is unreachable in this environment. |
+| 19 | Database/deployment | **LOCAL + CHAIN VERIFIED; production BLOCKED** | Final allocation verified on `geegle_chain_final`: `0001`–`0016` (Run 4.3A), **0017 Run 4.3B**, **0018 Run 5 (`98154cd`)**, `0019` cleanup. Migration issuance is fixed and must not be renumbered again. Production still needs owner approval, a verified backup and `pg_cron` enabled; Cloudflare logs/config remain unavailable. |
 | 20 | Theme + tutorials | **PARTIAL** | New surfaces use theme variables and modal backdrops. Stable `data-tutorial` hooks added for notifications, profile, accounts, deleted, server reports, chat panel/conversations/resizer/composer, saved/pinned, background and group members. Full tutorial engine is Run 4.3C and was not built here. |
-| 21 | Final verification | **PARTIAL** | Fresh 238 tests, typecheck, lint, build, 12-section database suite, 30-check messaging suite and 15-check background/share suite pass. Realtime transport is verified for subscription, typing and presence, but authenticated message INSERT delivery hit the ES256/JWKS gap and the container was OOM-killed; production grants, Cloudflare and the Run 4 gaps above remain. |
+| 21 | Final verification | **PARTIAL** | Fresh 238 tests, typecheck, lint, build, database, storage 15/15, forward privacy 15/15 and recovery integration pass, plus a final-chain migration run. Messaging 30/30, background/share 15/15 and concurrency 13/13 were verified earlier on this branch; the re-run is blocked because Realtime is OOM-killed and the shared host causes GoTrue 504s and PostgREST timeouts. Realtime ES256 JWKS is fixed; external-player failure handling and production grants/Cloudflare remain owner/environment dependent. |
+
+## Independent re-verification (2026-11-30)
+
+This pass re-ran every gate from its own worktree and its own dev server. Three
+environment facts changed the result:
+
+- **Port 5176 is no longer this run's server.** Another FreeBuff workspace
+  (`.hotfix-star`, cloud-projects) took 5176 and serves an app with no accounts
+  configured, so early browser attempts hit "Accounts are not configured". This
+  run started its own `vite --mode qa --port 5188 --strictPort` and the suites
+  took `GEEGLE_BASE=http://127.0.0.1:5188`. The other session's server was left
+  untouched.
+- **Realtime is still OOM-blocked** (see `docs/run4_3a/REALTIME_SETUP.md`). With
+  no Realtime service the app's sends still reach the server — Kong logs
+  `POST /rest/v1/rpc/geegle_chat_send 200` and the row is committed — but the
+  page's promise can stay unsettled, so a reply keeps its "Sending…" bubble and
+  the first send-dependent UI checks fail. This is an environmental dependency,
+  not a regression: the same suites passed 30/30 and 15/15 earlier on this
+  branch while the Realtime container was alive.
+- **Shared-host contention.** The 1.9 GB Docker VM and the host run three
+  FreeBuff stacks. A burst of `57014 canceling statement due to statement
+  timeout` from PostgREST and a `504` from GoTrue signup were observed; direct
+  psql and curl calls of the same SQL/RPC took 1–30 ms at the same time.
+
+### Gate results from this pass
+
+| Gate | Result |
+|---|---|
+| `bun test tests` | **238/238 pass** |
+| `bun run typecheck` | pass |
+| `bun run lint` | 0 errors, 2 pre-existing warnings |
+| `bun run build` | pass |
+| Database suite | **ALL RUN 4.3A DATABASE CHECKS PASSED** |
+| Recovery integration on final chain | pass (`geegle_chain_final`, 0017 4.3B, 0018 Run 5, 0019) |
+| Scheduled cleanup jobs | active (`geegle-purge-expired-public` hourly :17, `geegle-purge-expired-deleted` daily 03:47) |
+| Storage suite (own server) | **15/15 pass** |
+| Forward privacy | **15/15 pass** |
+| Messaging UI | 6 checks then a send-dependent reply stalls without Realtime (previously 30/30) |
+| Public background + shared card | 9–11 checks; send-dependent cases stall without Realtime (previously 15/15) |
+| Concurrency | blocked by GoTrue `504` on signup under host load (previously 13/13) |
+
+### Harness fixes found during this pass
+
+- The first-visit "Please wait…" notice and the guest "Save your progress"
+  reminder share the overlay classes. The old dismiss helper fell back to the
+  overlay's **last** button, which on the guest reminder is **Sign in**, opening
+  the auth dialog and blocking the page. Dismissal now clicks only a known safe
+  button (`Got it`, `Continue as guest`, `Close`, `Dismiss`, `Later`,
+  `No thanks`) and never guesses.
+- Conversation rows and notification/session panels load asynchronously; the
+  suites now wait for the element instead of a fixed 1.2 s and retry a click
+  after dismissing an overlay.
+- `tests/changelog.test.mjs` assumed merged PR numbers are contiguous. PR 28
+  merged while 24–27 stayed open, so it now asserts uniqueness, a positive PR
+  number, a real merge time and newest-first order, and looks up the historical
+  PRs by number instead of by position.
 
 ## Known limitations / blockers
 
@@ -140,13 +205,16 @@ were used elsewhere.
 | Manager functions | Reachable by `authenticated`, but each derives the caller from `auth.uid()` and checks `geegle_managers`; database sections 10–11 prove a manager succeeds and an ordinary account is refused |
 | Receipts | `geegle_message_receipts` grants author-only `SELECT`; recipients cannot read another account's receipts |
 | Recovery | Deleted rows are owner-scoped, 30-day bounded, and purge is a definer function |
+| Service tables | `public.tenants` (Realtime, holds the tenant signing secret) had RLS off and was readable by `anon`; `0019` enables RLS and revokes client grants, re-tested `401` |
 | Username change | `geegle_change_username` updates `auth.users` and the profile in one transaction and refuses an address already used by another account |
 
-Residual risks, unchanged by this run: production grants do not exist yet, so
-the manager table is empty there by design; storage-object policies could not be
-exercised because the recovery stack has no storage service; and any production
-private-content investigation still requires explicit owner authorization,
-narrow scope and an audit trail.
+Residual risks after this review: production grants do not exist yet, so the
+manager table is empty there by design (`MANAGEMENT_GRANTS.md` is the prepared,
+unapplied procedure); `public.tenants` shipped by Realtime was readable by
+`anon` and is now RLS-enabled with client grants revoked in `0019`; and any
+production private-content investigation still requires explicit owner
+authorization, narrow scope and an audit trail. Storage policies are exercised
+by the 15/15 storage suite. Full details: `docs/run4_3a/SECURITY_REVIEW.md`.
 
 ## Migration 0016 summary
 
@@ -174,9 +242,10 @@ env must point at the reachable Kong gateway (`http://127.0.0.1:55431`); the old
 55434 forwarder no longer exists.
 
 The Realtime suite (`scripts/qa/run43a-realtime.mjs`) needs the `realtime-dev`
-container described in `docs/run4_3a/REALTIME_SETUP.md` and a Docker VM with
-more than 2 GB. Run it only after the tenant JWKS step; otherwise authenticated
-channels return `CHANNEL_ERROR`.
+container described in `docs/run4_3a/REALTIME_SETUP.md` and a Docker VM with at
+least 4 GB free. The tenant JWKS fix is **already applied** (ES256 object), so
+the remaining failure is memory: the node is OOM-killed while two other runs'
+stacks share the 1.9 GB VM.
 
 Then continue with the blocked items only after owner authorization: production
 migration, manager UUID grants, Cloudflare logs and a stable Realtime host.

@@ -38,23 +38,64 @@ superuser and its migrations fail with "must be owner of table".
 The seed creates the `realtime-dev` tenant, which matches the Kong upstream
 host name.
 
-## ES256 tokens need a tenant JWKS
+## ES256 tokens need a tenant JWKS (resolved)
 
 Auth in this stack issues **ES256** access tokens with a `kid`, while the
 self-hosted Realtime build only reads `API_JWT_SECRET` (HS256) at boot. Without
 a JWKS the server logs `JwtSignerError` and refuses authenticated channels.
 
-The tenant stores the public verification keys. Seeding must use the auth
-service's `GOTRUE_JWT_KEYS` (a JSON array) wrapped as a JWKS object, and the
-value has to be stored as JSON rather than a JSON string:
+The tenant stores the public verification keys. Two things had to be true, and
+both were wrong before:
 
-```sql
-update _realtime.tenants
-   set jwt_jwks = (jwt_jwks #>> '{}')::jsonb,
-       updated_at = now();
+1. The value must be a **JSON object** (`{"keys":[…]}`), not a JSON string. The
+   earlier attempt double-encoded it (`jsonb_typeof = string`).
+2. It must be written by a role that owns the table. `postgres` is not the
+   owner of `_realtime.tenants`; the update failed with
+   `permission denied for table tenants`, which the previous session recorded
+   as a timeout. `supabase_admin` is the owner.
+
+```bash
+docker exec -i -e PGPASSWORD=postgres supabase_db_geegle-recovery-dev \
+  psql -U supabase_admin -d postgres -c \
+  "update _realtime.tenants set jwt_jwks = (jwt_jwks #>> '{}')::jsonb, updated_at = now();"
 ```
 
-Restart the container after changing the tenant so it reloads the configuration.
+Verified afterwards: `jsonb_typeof = object`, one key, `alg = ES256`. The token
+algorithm was not weakened and the HS256 secret is still accepted for the anon
+key.
+
+## Why authenticated delivery is still not verified here
+
+The ES256/JWKS half is fixed, but the container cannot stay alive in this
+environment. Docker Desktop has **1.9 GB total** shared with two other active
+runs (a full Run 5 stack and a Run 4.3C stack, including their own Realtime).
+Four start attempts were made and each ended in `exit 137`, `oom=true`:
+
+| Attempt | Configuration | Outcome |
+|---|---|---|
+| 1 | documented defaults, 400 MB cap | OOM during boot |
+| 2 | `+hmax 2000000` added | BEAM killed processes; endpoint died (self-inflicted, removed) |
+| 3 | `SEED_SELF_HOST=false`, `+MMscs 64`, 600 MB | OOM during boot |
+| 4 | `+MMscs 8 +MBas aobf`, 700 MB | OOM during CDC scope start-up |
+
+`SEED_SELF_HOST=false` matters for memory: seeding starts a second BEAM node
+each boot, doubling the peak. Keep it `false` once the tenant exists. Beyond
+that, no further retries were made, per the run instruction not to repeat known
+environmental failures.
+
+**Reproduction on a host with ≥ 4 GB free for Docker:**
+
+```bash
+# 1. tenant JWKS as above (object, ES256)
+# 2. start the container exactly as in "Container" with SEED_SELF_HOST=false
+docker exec supabase_kong_geegle-recovery-dev kong reload
+# 3. probe authenticated delivery without the UI
+bun scripts/qa/run43a-realtime.mjs
+```
+
+Expected: message INSERT delivery, typing and Seen receipts pass; the suite
+currently fails those three checks only because the socket never survives long
+enough to subscribe.
 
 ## Verification state
 
@@ -64,7 +105,8 @@ Restart the container after changing the tenant so it reloads the configuration.
 | `geegle_typing` delivery in the browser | **Verified** — the other account sees the indicator without a reload |
 | Presence socket | **Verified live** — `data-presence-dot="live"` and a numeric visitor counter |
 | Presence recovery after `context.setOffline(true/false)` | **Verified** — returns to live and typing/messages resume |
-| Authenticated `geegle_messages` INSERT delivery | **NOT VERIFIED** — server logged `JwtSignerError` before the JWKS change was applied; the container was then OOM-killed |
+| Tenant JWKS stored as ES256 object | **Verified** — `jsonb_typeof = object`, 1 key, `alg = ES256` |
+| Authenticated `geegle_messages` INSERT delivery | **NOT VERIFIED (environment)** — JWKS fixed, but every start is OOM-killed in the 1.9 GB shared VM |
 
 ## Environment limit
 

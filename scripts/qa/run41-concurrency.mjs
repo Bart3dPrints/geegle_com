@@ -158,12 +158,20 @@ const settle = (promise) => promise.then((value) => ({ value }), (error) => ({ e
   const group = await a.client.rpc('geegle_chat_create_group', { p_title: 'concurrency group' });
   const groupId = group.data?.id ?? group.data?.conversationId;
   await a.client.rpc('geegle_chat_invite', { p_conversation: groupId, p_user: b.id });
+  // Membership exists only after acceptance (Run 4.3A), so accept first.
+  const invitation = (await sql`
+    select id from public.geegle_group_invitations
+    where conversation_id = ${groupId} and invitee_id = ${b.id} and status = 'pending'`)[0];
+  await b.client.rpc('geegle_group_invitation_respond', {
+    p_invitation: invitation.id,
+    p_accept: true,
+  });
   const message = await a.client.rpc('geegle_chat_send', { p_conversation: groupId, p_body: 'group secret' });
   const messageId = message.data?.id ?? message.data?.messageId;
   const dm = await a.client.rpc('geegle_chat_open_dm', { p_other: b.id });
   const dmId = dm.data?.id ?? dm.data?.conversationId ?? null;
   const forward = await settle(
-    a.client.rpc('geegle_chat_forward', { p_message: messageId, p_target: dmId ?? groupId }),
+    a.client.rpc('geegle_chat_forward', { p_message: messageId, p_conversation: dmId }),
   );
   await settle(a.client.rpc('geegle_chat_leave_group', { p_conversation: groupId }));
   const rows = await sql`
@@ -171,6 +179,54 @@ const settle = (promise) => promise.then((value) => ({ value }), (error) => ({ e
   const copied = rows.filter((row) => (row.body ?? '') !== '');
   check('forwarding stores a reference, never a copy of the original body', copied.length === 0, `${rows.length} forwards, ${copied.length} with copied bodies`);
   check('forwarding either succeeds under the membership rule or is refused', Boolean(forward.value?.data || forward.value?.error || forward.error), '');
+}
+
+// --- concurrent membership changes ----------------------------------------
+{
+  const [a, b] = await Promise.all([account('ma'), account('mb')]);
+  await a.client.rpc('geegle_send_friend_request', { p_recipient: b.id });
+  const request = (await sql`
+    select id from public.geegle_friend_requests
+    where sender_id = ${a.id} and recipient_id = ${b.id} and status = 'pending'`)[0];
+  await b.client.rpc('geegle_respond_friend_request', { p_request: request.id, p_accept: true });
+  const group = await a.client.rpc('geegle_chat_create_group', { p_title: 'membership race' });
+  const groupId = group.data?.id ?? group.data?.conversationId;
+
+  // Two invitations for the same person fired together.
+  await Promise.all([
+    settle(a.client.rpc('geegle_chat_invite', { p_conversation: groupId, p_user: b.id })),
+    settle(a.client.rpc('geegle_chat_invite', { p_conversation: groupId, p_user: b.id })),
+  ]);
+  const pending = await sql`
+    select count(*)::int as total from public.geegle_group_invitations
+    where conversation_id = ${groupId} and invitee_id = ${b.id} and status = 'pending'`;
+  check('simultaneous invitations leave exactly one pending invite', pending[0].total === 1, `${pending[0].total} pending`);
+
+  const invite = (await sql`
+    select id from public.geegle_group_invitations
+    where conversation_id = ${groupId} and invitee_id = ${b.id} and status = 'pending'`)[0];
+
+  // Accepting and leaving at the same instant.
+  const [accept, leave] = await Promise.all([
+    settle(b.client.rpc('geegle_group_invitation_respond', { p_invitation: invite.id, p_accept: true })),
+    settle(b.client.rpc('geegle_chat_leave_group', { p_conversation: groupId })),
+  ]);
+  const members = await sql`
+    select count(*)::int as total from public.geegle_conversation_members
+    where conversation_id = ${groupId} and user_id = ${b.id}`;
+  const status = (await sql`
+    select status from public.geegle_group_invitations where id = ${invite.id}`)[0]?.status;
+  check('a concurrent accept and leave never creates two membership rows', members[0].total <= 1, `${members[0].total} rows`);
+  check(
+    'a member row only exists for an accepted invitation',
+    members[0].total === 0 || status === 'accepted',
+    `members=${members[0].total} status=${status} accept=${accept.value?.error?.message ?? 'ok'} leave=${leave.value?.error?.message ?? 'ok'}`,
+  );
+  check(
+    'the group membership and invitation never disagree after the race',
+    (members[0].total === 1 && status === 'accepted') || members[0].total === 0,
+    '',
+  );
 }
 
 console.log(failures === 0 ? 'ALL CONCURRENCY CHECKS PASSED' : `${failures} CHECK(S) FAILED`);

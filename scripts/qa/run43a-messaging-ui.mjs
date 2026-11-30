@@ -101,15 +101,36 @@ for (const page of [pageA, pageB]) page.on('pageerror', (error) => errors.push(S
 async function dismiss(page) {
   // The guest reminder can appear a moment after first paint.
   for (let i = 0; i < 12; i += 1) {
-    const overlay = page.locator('div.fixed.inset-0.z-50').first();
+    // The first-visit notice and the auth dialog share these classes; only the
+    // notice may be dismissed here or the sign-in form would close underneath us.
+    const overlay = page.locator('div.fixed.inset-0.z-50:not([role="dialog"])').first();
     if (!(await overlay.isVisible().catch(() => false))) {
       await page.waitForTimeout(200);
       continue;
     }
-    const named = overlay.getByRole('button', { name: /Got it|Close|Dismiss|Later|No thanks/i }).first();
-    if (await named.count()) await named.click({ force: true }).catch(() => {});
-    else await overlay.locator('button').last().click({ force: true }).catch(() => {});
+    // Only dismiss with a known safe button. Never fall back to "last button":
+    // the guest reminder's last button is "Sign in", which would open the auth
+    // dialog and block the page underneath this harness.
+    const named = overlay
+      .getByRole('button', { name: /Got it|Continue as guest|Close|Dismiss|Later|No thanks/i })
+      .first();
+    if (!(await named.count())) break;
+    await named.click({ force: true }).catch(() => {});
     await page.waitForTimeout(300);
+  }
+}
+
+
+async function dismissAndClick(page, target) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    await dismiss(page);
+    try {
+      await target.click({ timeout: 5000 });
+      return;
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await page.waitForTimeout(500);
+    }
   }
 }
 
@@ -119,23 +140,34 @@ async function login(page, username) {
   await dismiss(page);
   await dismiss(page);
   if (!(await page.locator('#auth-username').isVisible().catch(() => false))) {
-    await page.getByRole('button', { name: 'Sign in', exact: true }).first().click({ timeout: 8000 });
+    await dismissAndClick(page, page.getByRole('button', { name: 'Sign in', exact: true }).first());
   }
   await page.locator('#auth-username').fill(username);
   await page.locator('#auth-password').fill(password);
-  await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
-  await page.waitForTimeout(2200);
+  await dismissAndClick(
+    page,
+    page.locator('[role="dialog"][aria-label="Sign in"]').getByRole('button', { name: 'Sign in', exact: true }).last(),
+  );
+  await page.locator('[role="dialog"][aria-label="Sign in"]').waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(1200);
   await dismiss(page);
 }
 
 async function openConversation(page, title) {
-  await page.locator('[data-tab="chat"]').click();
+  await dismiss(page);
+  await page.waitForTimeout(300);
+  await dismissAndClick(page, page.locator('[data-tab="chat"]'));
   await page.waitForSelector('[data-tutorial="chat-panel"]', { timeout: 15000 });
   await page.waitForTimeout(600);
-  await page.locator('[aria-label="Conversations"]').getByText(title, { exact: false }).first().click({ timeout: 10000 });
+  const item = page.locator('[aria-label="Conversations"]').getByText(title, { exact: false }).first();
+  await item.waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
+  await dismissAndClick(page, item);
   await page.waitForTimeout(900);
 }
 
+pageA.on('response', (r) => { if (/rpc\/geegle_chat_send/.test(r.url())) console.log('SEND-RESP', r.status(), r.url()); });
+pageA.on('requestfailed', (r) => { if (/rpc\/geegle_chat_send/.test(r.url())) console.log('SEND-FAIL', r.failure()?.errorText); });
+pageA.on('console', (m) => { if (m.type() === 'error') console.log('CONSOLE-ERR', m.text().slice(0, 200)); });
 await login(pageA, A.username);
 await openConversation(pageA, B.username);
 check(
@@ -157,7 +189,7 @@ check('the reply composer names the original', await pageA.locator('[data-reply-
 const replyBody = `ui-reply-${stamp}`;
 await pageA.locator('textarea[aria-label="Message text"]').fill(replyBody);
 await pageA.locator('button[aria-label="Send message"]').click();
-await pageA.waitForTimeout(1400);
+await pageA.locator('[data-chat-thread]').getByText(replyBody).first().waitFor({ state: 'visible', timeout: 12000 }).catch(() => {});
 check(
   'the reply renders with an authorised preview',
   (await pageA.locator(`[data-reply-to]`).count()) > 0 && (await pageA.locator('[data-chat-thread]').getByText(replyBody).count()) > 0,
@@ -167,6 +199,7 @@ check(
 const replyRow = pageA.locator('[data-chat-thread] [data-message]').last();
 await replyRow.locator('[data-message-menu]').evaluate((element) => element.click());
 await pageA.locator('[role="menu"]').waitFor({ state: 'visible', timeout: 10000 });
+await pageA.locator('[data-reaction-picker]').waitFor({ state: 'visible', timeout: 12000 });
 await pageA.locator('[data-reaction-picker] button[aria-label="React with ❤️"]').click();
 await pageA.waitForTimeout(1200);
 check('the reaction appears with a count', (await pageA.locator('[data-reaction="❤️"]').count()) > 0);
@@ -227,8 +260,8 @@ check('accepting the invitation makes the group available', joined > 0);
 await pageB.screenshot({ path: `${OUT}/chat-group-invite-1440.png` });
 
 // Notification centre: categories, mark-all and navigation.
-await pageB.locator('[data-tab="notifications"]').click();
-await pageB.waitForTimeout(1200);
+await dismissAndClick(pageB, pageB.locator('[data-tab="notifications"]'));
+await pageB.locator('[data-notification]').first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
 const notificationCount = await pageB.locator('[data-notification]').count();
 check('the notification centre lists the account activity', notificationCount > 0, String(notificationCount));
 check('notifications are categorised', (await pageB.locator('[data-category="group_invite"], [data-category="message"], [data-category="mention"]').count()) > 0);
@@ -261,7 +294,7 @@ await pageB.keyboard.press('Escape');
 await pageB.getByRole('button', { name: /settings/i }).first().click();
 await pageB.waitForTimeout(700);
 await pageB.getByRole('tab', { name: 'Preferences' }).click();
-await pageB.waitForTimeout(900);
+await pageB.locator('[data-session]').first().waitFor({ state: 'visible', timeout: 12000 }).catch(() => {});
 check('the active account appears in Switch accounts', (await pageB.locator('[data-saved-account]').count()) > 0);
 check('the current session is listed', (await pageB.locator('[data-session]').count()) > 0);
 await pageB.screenshot({ path: `${OUT}/settings-accounts-1440.png` });

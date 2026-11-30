@@ -126,6 +126,14 @@ try {
   await befriend(e, f);
   const group = await rpc(e.client, 'geegle_chat_create_group', { p_title: `grp ${tag()}` });
   await rpc(e.client, 'geegle_chat_invite', { p_conversation: group.conversationId, p_user: f.id });
+  // Since Run 4.3A an invitation creates membership only after acceptance.
+  const invitations = await rpc(f.client, 'geegle_group_invitations');
+  const pending = (invitations ?? []).find((entry) => entry.conversationId === group.conversationId);
+  if (!pending) throw new Error('group invitation missing');
+  await rpc(f.client, 'geegle_group_invitation_respond', {
+    p_invitation: pending.invitationId,
+    p_accept: true,
+  });
   const groupDm = await rpc(f.client, 'geegle_chat_open_dm', { p_other: e.id });
   const groupMsg = await rpc(e.client, 'geegle_chat_send', { p_conversation: group.conversationId, p_body: `group ${tag()}` });
   // f is a member of the group, so forwarding group -> DM is allowed for e (recipient f is a member).
@@ -148,6 +156,38 @@ try {
       !('messageId' in forwarded) && !('conversationId' in forwarded) && !('authorName' in forwarded) && !('createdAt' in forwarded),
       JSON.stringify(forwarded),
     );
+  }
+
+  // --- blocking refuses new forwards into that direct conversation -------
+  {
+    const [g, h] = await Promise.all([account('fpg'), account('fph')]);
+    await befriend(g, h);
+    const group = await rpc(g.client, 'geegle_chat_create_group', { p_title: `blk ${tag()}` });
+    await rpc(g.client, 'geegle_chat_invite', { p_conversation: group.conversationId, p_user: h.id });
+    const invitations = await rpc(h.client, 'geegle_group_invitations');
+    const pending = (invitations ?? []).find((entry) => entry.conversationId === group.conversationId);
+    await rpc(h.client, 'geegle_group_invitation_respond', { p_invitation: pending.invitationId, p_accept: true });
+    const source = await rpc(g.client, 'geegle_chat_send', { p_conversation: group.conversationId, p_body: `blocked ${tag()}` });
+    const dm = await rpc(g.client, 'geegle_chat_open_dm', { p_other: h.id });
+
+    await rpc(h.client, 'geegle_block_user', { p_other: g.id });
+    let refused = null;
+    try {
+      await rpc(g.client, 'geegle_chat_forward', { p_message: source.messageId, p_conversation: dm.conversationId });
+    } catch (error) {
+      refused = String(error.message ?? error);
+    }
+    // A blocked DM is no longer readable, so the refusal deliberately reports
+    // conversation_not_found rather than disclosing that the thread exists.
+    check(
+      'forwarding into a blocked direct conversation is refused',
+      Boolean(refused && /not_friends|forward_not_allowed|conversation_not_found/.test(refused)),
+      refused ?? 'forward accepted',
+    );
+    const rows = await sql`
+      select count(*)::int as total from public.geegle_messages
+      where conversation_id = ${dm.conversationId} and forwarded_from = ${source.messageId}`;
+    check('a refused forward stores no pointer', rows[0].total === 0, `${rows[0].total} rows`);
   }
 
   // --- direct table access cannot read the pointer ------------------------

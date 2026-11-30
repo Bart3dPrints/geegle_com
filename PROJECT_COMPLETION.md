@@ -1284,7 +1284,7 @@ Verification: 238/238 tests, typecheck pass, lint 0 errors, production build
 pass, 12/12 database sections, 30/30 two-account messaging checks and 15/15
 public-background/shared-game-card checks. The complete migration chain
 `0001`–`0016` applies to an empty isolated database, with the coordinated
-`0017` (Run 5) and `0018` (Run 4.3B) continuations on top. Shared game cards now
+`0017` (Run 4.3B) and `0018` (Run 5, `98154cd`) continuations on top, plus `0019` cleanup. Shared game cards now
 use PR #27's exact payload contract and open the exact catalog entry. Full
 per-requirement evidence is in `docs/RUN4_3A_VERIFICATION.md`.
 
