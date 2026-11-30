@@ -83,28 +83,37 @@ function eStroke(originX: number, entry?: Point): string {
 }
 
 /**
- * A cursive "g": the bowl at x-height, then the stem and the loop below the
- * baseline. Two strokes, like a hand.
+ * A cursive "g": a closed round bowl at x-height, then a descender that drops
+ * well below the baseline and hooks left. The closed bowl is what separates it
+ * from the "e" (whose crossbar and open lower-right aperture stay distinct even
+ * at small sizes); the descender is what separates it from an "o". Two strokes,
+ * like a hand.
  */
 function gBowlStroke(originX: number, entry?: Point): string {
   const cx = 18;
   const ligature: Point[][] = entry ? [[[cx - 15, 144], [cx - 13, 150], [cx - 8, 152]]] : [];
   return curve(entry ?? [cx - 8, 152], originX, [
     ...ligature,
-    [[cx - 15, 140], [cx - 15, 121], [cx - 2, 113]],
-    [[cx + 9, 107], [cx + 15, 120], [cx + 15, 137]],
-    [[cx + 15, 153], [cx + 4, 163], [cx - 5, 156]],
-    [[cx - 7, 149], [cx - 7, 145], [cx - 5, 141]],
+    // Up the left side of the bowl.
+    [[cx - 16, 142], [cx - 12, 118], [cx + 2, 108]],
+    // Over the top and down the right, closing the bowl.
+    [[cx + 14, 100], [cx + 26, 112], [cx + 26, 130]],
+    [[cx + 26, 150], [cx + 10, 162], [cx - 4, 158]],
+    [[cx - 16, 154], [cx - 20, 136], [cx - 10, 122]],
+    // Exit up and right, where the descender takes over.
+    [[cx - 2, 112], [cx + 10, 112], [cx + 16, 120]],
   ], Boolean(entry));
 }
 
 function gTailStroke(originX: number, entry?: Point): string {
   const cx = 18;
-  const ligature: Point[][] = entry ? [[[cx + 2, 152], [cx + 8, 150], [cx + 13, 146]]] : [];
-  return curve(entry ?? [cx + 13, 146], originX, [
-    ...ligature,
-    [[cx + 14, 170], [cx + 12, 188], [cx + 6, 196]],
-    [[cx, 208], [cx - 14, 206], [cx - 16, 194]],
+  return curve(entry ?? [cx + 16, 120], originX, [
+    // Down the right side, past the baseline.
+    [[cx + 24, 142], [cx + 26, 162], [cx + 26, 178]],
+    // Around the bottom of the descender.
+    [[cx + 26, 196], [cx + 18, 208], [cx + 6, 208]],
+    // Hook left and up: the pen never closes this loop.
+    [[cx - 6, 208], [cx - 14, 200], [cx - 12, 190]],
   ], Boolean(entry));
 }
 
@@ -147,8 +156,8 @@ export const WORDMARK_STROKES: WordmarkStroke[] = [
   { letter: 'e', part: 'loop', d: eStroke(150), delay: 610, duration: 300, easing: LOOP },
   { letter: 'e', part: 'loop', d: eStroke(215, [178.9, 152]), delay: 930, duration: 300, easing: LOOP },
   { letter: 'g', part: 'bowl', d: gBowlStroke(280, [243.5, 152]), delay: 1250, duration: 280, easing: LOOP },
-  { letter: 'g', part: 'tail', d: gTailStroke(280, [297.6, 141]), delay: 1540, duration: 260, easing: TAIL },
-  { letter: 'l', part: 'loop', d: lStroke(340, [282, 194]), delay: 1820, duration: 340, easing: SWEEP },
+  { letter: 'g', part: 'tail', d: gTailStroke(280, [322, 120]), delay: 1540, duration: 260, easing: TAIL },
+  { letter: 'l', part: 'loop', d: lStroke(340, [282.8, 190]), delay: 1820, duration: 340, easing: SWEEP },
   { letter: 'e', part: 'loop', d: eStroke(385, [364, 170]), delay: 2180, duration: 300, easing: LOOP },
   {
     letter: 'e',

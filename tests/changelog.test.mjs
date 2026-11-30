@@ -101,10 +101,12 @@ test('the committed changelog holds the real merged history', () => {
   // merges. Look releases up by number rather than by a fixed index; the
   // ordering and the written-note rules below still apply to every entry.
   const byPr = new Map(entries.map((entry) => [entry.pr, entry]));
-  for (const pr of [30, 29, 28, 26, 24, 23]) {
+  for (const pr of [31, 30, 29, 28, 26, 24, 23]) {
     assert.ok(byPr.has(pr), `PR ${pr} is in the merged history`);
   }
-  assert.ok([30, 26, 24].includes(entries[0].pr), 'the newest merge is a Run 6 merge');
+  // Run 6 family: integration (#24, #26, #30) and the 6.1 repair (#31). Any of
+  // them may be the newest merge depending on which branch landed last.
+  assert.ok([31, 30, 26, 24].includes(entries[0].pr), 'the newest merge is a Run 6 merge');
   const latest = byPr.get(29);
   assert.deepEqual(formatEastern(latest.mergedAt), { date: 'November 29, 2026', time: '8:03 PM EST' });
   assert.ok(!/^Run \d/i.test(latest.summary), 'no raw development PR title is shown');
