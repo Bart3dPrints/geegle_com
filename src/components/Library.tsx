@@ -45,6 +45,7 @@ function LetterRail({
   return (
     <nav
       aria-label="Alphabetical navigation"
+      data-tutorial="letter-rail"
       className={
         layout === 'column'
           ? 'sticky grid w-8 shrink-0 gap-0 overflow-y-auto'
@@ -113,6 +114,7 @@ export function Library({
   headerOffset,
   onLaunch,
   onToggleFavorite,
+  animateIn = false,
 }: {
   games: GameEntry[];
   favorites: string[];
@@ -122,6 +124,8 @@ export function Library({
   headerOffset: number;
   onLaunch: (game: GameEntry) => void;
   onToggleFavorite: (id: string) => void;
+  /** Short post-startup reveal for the first visible cards only. */
+  animateIn?: boolean;
 }) {
   const [activeLetter, setActiveLetter] = useState('');
   const [collapsed, setCollapsed] = useState<string[]>([]);
@@ -291,7 +295,7 @@ export function Library({
             />
           </aside>
           <div className="min-w-0 flex-1">
-            {sections.map((section) => {
+            {sections.map((section, sectionIndex) => {
               const isCollapsed = collapsed.includes(section.letter);
               return (
                 <section
@@ -332,13 +336,20 @@ export function Library({
                         transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
                       >
                         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                          {section.entries.map((game) => (
+                          {section.entries.map((game, cardIndex) => (
                             <GameCard
                               key={game.id}
                               game={game}
                               onLaunch={() => onLaunch(game)}
                               isFavorite={favorites.includes(game.id)}
                               onToggleFavorite={() => onToggleFavorite(game.id)}
+                              dataTutorial={
+                                sectionIndex === 0 && cardIndex === 0 ? 'game-card' : undefined
+                              }
+                              // Only the first visible rows animate; thousands of
+                              // offscreen cards stay completely still.
+                              animateIn={animateIn && sectionIndex === 0 && cardIndex < 12}
+                              staggerIndex={cardIndex}
                             />
                           ))}
                         </div>

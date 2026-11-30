@@ -12,16 +12,28 @@ export function GameCard({
   onLaunch,
   isFavorite,
   onToggleFavorite,
+  dataTutorial,
+  animateIn,
+  staggerIndex = 0,
 }: {
   game: GameEntry;
   onLaunch: () => void;
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
+  /** Stable tutorial target identifier for this card, when relevant. */
+  dataTutorial?: string;
+  /** Part of the short post-startup reveal; offscreen cards stay still. */
+  animateIn?: boolean;
+  staggerIndex?: number;
 }) {
   return (
     <div
       data-card=""
-      className="card group relative overflow-hidden transition-[transform,border-color,box-shadow,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-[0_1px_2px_rgba(0,0,0,0.16),0_6px_14px_-6px_rgba(0,0,0,0.28)]"
+      data-tutorial={dataTutorial}
+      className={`card group relative overflow-hidden transition-[transform,border-color,box-shadow,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-[0_1px_2px_rgba(0,0,0,0.16),0_6px_14px_-6px_rgba(0,0,0,0.28)] ${
+        animateIn ? 'geegle-card-in' : ''
+      }`}
+      style={animateIn ? ({ '--stagger': staggerIndex } as React.CSSProperties) : undefined}
     >
       <button
         className="block w-full text-left"
@@ -40,6 +52,7 @@ export function GameCard({
           type="button"
           whileTap={{ scale: 0.86 }}
           transition={{ duration: 0.12, ease: 'easeOut' }}
+          data-tutorial="card-favorite"
           className="absolute right-2 top-2 rounded-md border border-[var(--geegle-border)] bg-[var(--geegle-card)] p-1.5 shadow-sm transition-colors hover:bg-[var(--geegle-elevated)]"
           onClick={(e) => {
             e.stopPropagation();

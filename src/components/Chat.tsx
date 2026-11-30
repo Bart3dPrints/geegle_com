@@ -942,6 +942,7 @@ export function Chat({
         <div className="card flex h-[min(72vh,620px)] min-h-[340px] overflow-hidden p-0">
           {/* Conversation list */}
           <div
+            data-tutorial="chat-sidebar"
             className={`w-full shrink-0 flex-col border-r border-neutral-200 bg-[var(--geegle-chat)] transition-colors dark:border-[var(--geegle-border)] md:flex md:w-64 ${
               selectedId ? 'hidden md:flex' : 'flex'
             }`}
@@ -1226,6 +1227,7 @@ export function Chat({
                 </div>
 
                 <form
+                  data-tutorial="chat-composer"
                   className="flex items-end gap-1.5 border-t border-neutral-200 p-2 dark:border-[var(--geegle-border)]"
                   onSubmit={(event) => {
                     event.preventDefault();

@@ -37,6 +37,10 @@ import {
   loadNavigationShortcut,
   saveNavigationShortcut,
   DEFAULT_APPEARANCE_SETTINGS,
+  loadTutorialProgress,
+  saveTutorialProgress,
+  loadReleaseAcknowledged,
+  saveReleaseAcknowledged,
   type AppearanceSettings,
 } from './lib/userData';
 import { FOOTER_TEXT, SITE_TITLE } from './lib/brand';
@@ -72,6 +76,22 @@ import { CATEGORIES } from './data/types';
 import { LibrarySearchBar } from './components/LibrarySearchBar';
 import { PasswordInput } from './components/PasswordInput';
 import { AccountReminder } from './components/AccountReminder';
+import { VersionBadge } from './components/VersionBadge';
+import { ReleaseAnnouncement } from './components/ReleaseAnnouncement';
+import { StartupAnimation } from './components/StartupAnimation';
+import { TutorialOverlay } from './components/tutorial/TutorialOverlay';
+import { useTutorial } from './tutorials/useTutorial';
+import type {
+  TutorialNavigation,
+  TutorialProgress,
+  TutorialStep,
+} from './tutorials/types';
+import { consumeStartupPending, onEntryUnlock } from './lib/startup';
+import {
+  NEW_FEATURE_TUTORIAL_SECTION,
+  RELEASE_VERSION,
+  shouldAnnounceRelease,
+} from './release/release';
 import {
   dismissReminder,
   dismissReminderPermanently,
@@ -251,6 +271,17 @@ export default function App() {
   const [shortcut, setShortcut] = useState<NavigationShortcut>(DEFAULT_SHORTCUT);
   const [announcementOpen, setAnnouncementOpen] = useState(false);
 
+  // Onboarding state: tutorial progress per feature+version, the once-per-
+  // release acknowledgment, and the post-unlock startup stage.
+  const [tutorialProgress, setTutorialProgress] = useState<TutorialProgress>({});
+  const tutorialProgressRef = useRef(tutorialProgress);
+  tutorialProgressRef.current = tutorialProgress;
+  const [releaseAck, setReleaseAck] = useState<string | null>(null);
+  const [releaseLoaded, setReleaseLoaded] = useState(false);
+  const [releaseDismissed, setReleaseDismissed] = useState(false);
+  const [startupStage, setStartupStage] = useState<'off' | 'wordmark' | 'reveal'>('off');
+  const startupTimer = useRef<number | undefined>(undefined);
+
   const [tab, setTab] = useState<Tab>('games');
   const [unread, setUnread] = useState<ChatUnreadSummary>(() => getUnreadSummary());
   const [active, setActive] = useState<GameEntry | null>(null);
@@ -279,6 +310,11 @@ export default function App() {
     setTabIdentity(DEFAULT_TAB_IDENTITY);
     setShortcut(DEFAULT_SHORTCUT);
     setAnnouncementOpen(!announcementDismissed(userId));
+    setTutorialProgress({});
+    setReleaseAck(null);
+    setReleaseLoaded(false);
+    setReleaseDismissed(false);
+    setStartupStage('off');
     setTheme('system');
     setSyncError(null);
     // Notifications belong to the account that was signed in.
@@ -512,6 +548,98 @@ export default function App() {
       throw new Error(result.error ?? 'Could not save the shortcut.');
     }
   };
+
+  // Load onboarding progress and the release acknowledgment for this identity.
+  useEffect(() => {
+    if (auth.loading) return;
+    let cancelled = false;
+    void loadTutorialProgress(userId).then((result) => {
+      if (!cancelled && result.ok && result.data) setTutorialProgress(result.data);
+    });
+    void loadReleaseAcknowledged(userId).then((result) => {
+      if (cancelled) return;
+      setReleaseAck(result.ok ? result.data ?? null : null);
+      setReleaseLoaded(true);
+    });
+    return () => { cancelled = true; };
+  }, [auth.loading, userId]);
+
+  // Steps name the destination; the shell performs the real navigation.
+  const tutorialNavigate = useCallback((navigation: TutorialNavigation | undefined) => {
+    if (!navigation) return;
+    // A tour owns the screen. Transient dialogs from the library entry (the
+    // notice and the pending-launch reminder) would otherwise sit above the
+    // spotlight and make the highlighted control unclickable.
+    setNoticeOpen(false);
+    setReminderOpen(false);
+    if (navigation.view === 'library') setShowLanding(false);
+    if (navigation.scrollTop) window.scrollTo({ top: 0 });
+    if (navigation.expandCategories) setCategoriesCollapsed(false);
+    if (navigation.tab) {
+      setTab(navigation.tab);
+      setSearchQuery('');
+      setSearchInput('');
+      setSearchOpen(false);
+    }
+    if (navigation.settingsTab) {
+      setSettingsTab(navigation.settingsTab);
+      setSettingsOpen(true);
+    } else if (navigation.closeSettings) {
+      setSettingsOpen(false);
+    }
+  }, []);
+
+  const completeTutorialStep = useCallback(
+    (step: TutorialStep) => {
+      const previous = tutorialProgressRef.current;
+      if (previous[step.feature] === step.featureVersion) return;
+      const next = { ...previous, [step.feature]: step.featureVersion };
+      tutorialProgressRef.current = next;
+      setTutorialProgress(next);
+      void saveTutorialProgress(next, userId).then((result) => {
+        if (!result.ok && result.error) setSyncError(`Tutorial progress not synced: ${result.error}`);
+      });
+    },
+    [userId],
+  );
+
+  const tutorial = useTutorial({
+    signedIn: Boolean(userId),
+    reduceMotion: Boolean(reduceMotion),
+    onNavigate: tutorialNavigate,
+    onStepComplete: completeTutorialStep,
+  });
+
+  const finishStartup = useCallback(() => {
+    setStartupStage('reveal');
+    window.clearTimeout(startupTimer.current);
+    startupTimer.current = window.setTimeout(() => setStartupStage('off'), 1200);
+  }, []);
+
+  useEffect(() => () => window.clearTimeout(startupTimer.current), []);
+
+  // One animation per successful entry-password unlock. The pending flag is set
+  // by the gate and consumed exactly once; reduced motion skips it entirely.
+  useEffect(() => {
+    if (reduceMotion) {
+      consumeStartupPending();
+      return;
+    }
+    const landingVisible = showLanding;
+    const trigger = () => {
+      if (landingVisible) return;
+      if (consumeStartupPending()) setStartupStage('wordmark');
+    };
+    trigger();
+    return onEntryUnlock(trigger);
+  }, [showLanding, reduceMotion]);
+
+  const acknowledgeRelease = useCallback(async () => {
+    setReleaseDismissed(true);
+    setReleaseAck(RELEASE_VERSION);
+    const result = await saveReleaseAcknowledged(RELEASE_VERSION, userId);
+    if (!result.ok && result.error) setSyncError(`Release note not synced: ${result.error}`);
+  }, [userId]);
 
   const closeGame = useCallback(async () => {
     if (transitionRef.current) return false;
@@ -895,6 +1023,15 @@ export default function App() {
     );
   }
 
+  // The startup wordmark owns the screen until it leaves; the shell is revealed
+  // with a short fade rather than appearing underneath it mid-stroke.
+  const chromeClass =
+    startupStage === 'wordmark'
+      ? 'invisible'
+      : startupStage === 'reveal'
+        ? 'geegle-reveal-chrome'
+        : '';
+
   return (
     <div
       className="relative isolate min-h-screen"
@@ -903,7 +1040,7 @@ export default function App() {
       {appearance.ambient && <AmbientLayer palette={ambientPalette} />}
       <header
         ref={headerRef}
-        className="geegle-header top-0 z-40"
+        className={`geegle-header top-0 z-40 ${chromeClass}`}
         style={{ backgroundColor: 'var(--geegle-header)' }}
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2 sm:px-6">
@@ -921,6 +1058,7 @@ export default function App() {
               setSettingsTab('theme');
               setSettingsOpen(true);
             }}
+            data-tutorial="settings-open"
             aria-label="Settings"
             title="Settings"
           >
@@ -979,6 +1117,7 @@ export default function App() {
               <button
                 className="flex items-center gap-1.5 rounded-full border border-neutral-300 p-1 pr-2 dark:border-[var(--geegle-border)]"
                 onClick={() => setAccountMenuOpen((open) => !open)}
+                data-tutorial="account-button"
                 aria-label="Account"
                 aria-expanded={accountMenuOpen}
                 aria-haspopup="menu"
@@ -1024,6 +1163,7 @@ export default function App() {
           ) : (
             <button
               className="flex items-center gap-1.5 rounded-full border border-neutral-300 p-1 pr-2 dark:border-[var(--geegle-border)]"
+              data-tutorial="account-button"
               aria-label="Sign in"
               onClick={() => {
                 authFromReminderRef.current = false;
@@ -1044,6 +1184,7 @@ export default function App() {
         <nav
           className="border-t border-neutral-200/70 dark:border-[var(--geegle-border)]"
           aria-label="Sections"
+          data-tutorial="nav-tabs"
         >
           <div className="mx-auto flex max-w-7xl px-2 sm:px-4">
             {TABS.map((t) => (
@@ -1056,6 +1197,7 @@ export default function App() {
                 }`}
                 aria-current={tab === t ? 'page' : undefined}
                 data-tab={t}
+                data-tutorial={`nav-${t}`}
                 onClick={async () => {
                   if (!await closeGame()) return;
                   setTab(t);
@@ -1098,6 +1240,7 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
+                  data-tutorial="categories-toggle"
                   data-category-toggle=""
                   aria-expanded={!categoriesCollapsed}
                   aria-controls="geegle-category-panel"
@@ -1179,6 +1322,15 @@ export default function App() {
         {settingsOpen && (
           <Settings
             initialTab={settingsTab}
+            tutorialProgress={tutorialProgress}
+            onStartTutorial={(section) => {
+              // The tour runs over the library; leaving Settings (the button
+              // that started it) open would hide the very targets it points at.
+              setSettingsOpen(false);
+              setNoticeOpen(false);
+              setReminderOpen(false);
+              tutorial.start(section);
+            }}
             username={auth.user ? auth.username : null}
             showRecent={showRecent}
             onShowRecentChange={handleShowRecent}
@@ -1233,7 +1385,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {reminderOpen && pendingLaunch && (
+        {reminderOpen && pendingLaunch && !tutorial.active && (
           <AccountReminder
             onSignIn={() => {
               authFromReminderRef.current = true;
@@ -1260,7 +1412,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {noticeOpen && !showLanding && (
+        {noticeOpen && !showLanding && !tutorial.active && (
           <LibraryNotice
             onDismiss={() => setNoticeOpen(false)}
             onDismissForever={() => {
@@ -1294,7 +1446,19 @@ export default function App() {
         />
       )}
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <main className={`mx-auto max-w-7xl px-4 py-8 sm:px-6 ${chromeClass}`}>
+        <AnimatePresence>
+          {releaseLoaded && !releaseDismissed && shouldAnnounceRelease(releaseAck, RELEASE_VERSION) && (
+            <ReleaseAnnouncement
+              onDismiss={() => void acknowledgeRelease()}
+              onStartTutorial={() => {
+                void acknowledgeRelease();
+                setTab('games');
+                tutorial.start(NEW_FEATURE_TUTORIAL_SECTION);
+              }}
+            />
+          )}
+        </AnimatePresence>
         <AnimatePresence>
           {announcementOpen && !showLanding && (
             <DevelopmentNotice
@@ -1315,14 +1479,22 @@ export default function App() {
             headerOffset={headerOffset}
             onLaunch={launch}
             onToggleFavorite={toggleFav}
+            animateIn={startupStage === 'reveal'}
           />
         )}
 
         {tab === 'apps' && (
           <section aria-label="Apps">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {filteredApps.map((g) => (
-                <GameCard key={g.id} game={g} onLaunch={() => launch(g)} />
+              {filteredApps.map((g, index) => (
+                <GameCard
+                  key={g.id}
+                  game={g}
+                  onLaunch={() => launch(g)}
+                  dataTutorial={
+                    g.id === 'youtube' ? 'youtube-card' : index === 0 ? 'app-card' : undefined
+                  }
+                />
               ))}
             </div>
           </section>
@@ -1376,9 +1548,30 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-neutral-200 py-6 text-center text-sm text-[var(--geegle-muted)] dark:border-[var(--geegle-border)]">
+      {tab !== 'chat' && !active && !activeProxy && !youtubeOpen && !settingsOpen && !authOpen && !reminderOpen && startupStage === 'off' && (
+        <VersionBadge />
+      )}
+
+      <footer className={`border-t border-neutral-200 py-6 text-center text-sm text-[var(--geegle-muted)] dark:border-[var(--geegle-border)] ${chromeClass}`}>
         {FOOTER_TEXT}
       </footer>
+
+      {startupStage === 'wordmark' && <StartupAnimation onDone={finishStartup} />}
+
+      {tutorial.active && tutorial.step && (
+        <TutorialOverlay
+          section={tutorial.run?.section ?? 'all'}
+          step={tutorial.step}
+          index={tutorial.index}
+          total={tutorial.total}
+          rect={tutorial.rect}
+          centered={tutorial.centered}
+          onSkip={tutorial.skip}
+          onBack={tutorial.back}
+          onNext={tutorial.next}
+          onFinish={tutorial.finish}
+        />
+      )}
     </div>
   );
 }
