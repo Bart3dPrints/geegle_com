@@ -2001,7 +2001,7 @@ export function Chat({
 
                 <form
                   data-tutorial="chat-composer"
-                  className="flex items-end gap-1.5 border-t border-neutral-200 p-2 dark:border-[var(--geegle-border)]"
+                  className="border-t border-neutral-200 p-2 dark:border-[var(--geegle-border)]"
                   onSubmit={(event) => {
                     event.preventDefault();
                     void submit();
@@ -2018,7 +2018,8 @@ export function Chat({
                       </button>
                     </div>
                   )}
-                  <div className="relative flex items-end gap-1.5">
+                  <div className="flex items-end gap-1.5">
+                  <div className="relative flex min-w-0 flex-1 items-end gap-1.5">
                     {mentionQuery !== null && mentionCandidates.length > 0 && (
                       <div className="absolute bottom-full left-0 z-20 mb-1 w-56 rounded-md border border-neutral-200 bg-[var(--geegle-card)] p-1 shadow-lg dark:border-[var(--geegle-border)]" role="listbox" data-mentions>
                         {mentionCandidates.map((name, index) => (
@@ -2074,6 +2075,7 @@ export function Chat({
                     >
                       {busy === 'send' ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                     </button>
+                  </div>
                   </div>
                 </form>
               </>
