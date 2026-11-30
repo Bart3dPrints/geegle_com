@@ -133,6 +133,24 @@
       "batch": "batch-v",
       "researchedOn": "2026-11-29",
       "games": 45
+    },
+    {
+      "file": "batch-w.json",
+      "batch": "batch-w",
+      "researchedOn": "2026-11-29",
+      "games": 45
+    },
+    {
+      "file": "batch-x.json",
+      "batch": "batch-x",
+      "researchedOn": "2026-11-29",
+      "games": 45
+    },
+    {
+      "file": "batch-y.json",
+      "batch": "batch-y",
+      "researchedOn": "2026-11-29",
+      "games": 45
     }
   ],
   "researched": {
@@ -5780,6 +5798,22 @@
       ],
       "status": "derived"
     },
+    "clclmadnessambulation": {
+      "aliases": [
+        "Madness Ambulation"
+      ],
+      "batch": "batch-y",
+      "id": "clclmadnessambulation",
+      "notes": "Only a Flash archive listing; players and controls not stated.",
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Only a Flash archive listing; players and controls not stated.",
+          "url": "https://flashstorage.games/madness-ambulation.html"
+        }
+      ],
+      "status": "partial"
+    },
     "clclover": {
       "aliases": [
         "unknown"
@@ -10093,6 +10127,218 @@
       ],
       "status": "derived"
     },
+    "clhitstunfly": {
+      "aliases": [
+        "HitStunFly",
+        "Hitstun Fly"
+      ],
+      "batch": "batch-w",
+      "competitive": true,
+      "id": "clhitstunfly",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Creator lists local 1v1 plus CPU opponents; online is only planned.",
+      "onlineMultiplayer": false,
+      "playersMax": 2,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Creator lists local 1v1 plus CPU opponents; online is only planned.",
+          "url": "https://fortythreesam.itch.io/hitstunfly"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhl2doom": {
+      "aliases": [
+        "HL2 Doom",
+        "Half-Life 2: Doom"
+      ],
+      "batch": "batch-w",
+      "id": "clhl2doom",
+      "notes": "HL2 Doom;Half-Life 2: Doom - ------ unknown The two candidates are a Source mod and an HTML5 remake; the portal build is unconfirmed.",
+      "status": "unknown"
+    },
+    "clhobo": {
+      "aliases": [
+        "Hobo",
+        "Hobo 1"
+      ],
+      "batch": "batch-w",
+      "id": "clhobo",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Publisher documents keyboard-only controls and no multiplayer.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents keyboard-only controls and no multiplayer.",
+          "url": "https://armorgames.com/play/2529/hobo"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhobo2": {
+      "aliases": [
+        "Hobo 2: Prison Brawl",
+        "Hobo Prison Brawl"
+      ],
+      "batch": "batch-w",
+      "id": "clhobo2",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Portal documents arrow keys with A/S actions and no multiplayer.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Portal documents arrow keys with A/S actions and no multiplayer.",
+          "url": "https://www.gameflare.com/online-game/hobo-prison-brawl"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhobo3": {
+      "aliases": [
+        "Hobo3 - Wanted",
+        "Hobo 3: Wanted"
+      ],
+      "batch": "batch-w",
+      "id": "clhobo3",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Publisher documents keyboard-only controls.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents keyboard-only controls.",
+          "url": "https://armorgames.com/play/5673/hobo3-wanted"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhobo4": {
+      "aliases": [
+        "Hobo 4: Total War"
+      ],
+      "batch": "batch-w",
+      "id": "clhobo4",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Publisher documents keyboard-only controls.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents keyboard-only controls.",
+          "url": "https://armorgames.com/play/7491/hobo-4-total-war"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhobo5": {
+      "aliases": [
+        "Hobo 5: Space Brawls",
+        "Hobo 5 Space Brawls: Attack of the Hobo Clones"
+      ],
+      "batch": "batch-w",
+      "id": "clhobo5",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Publisher documents keyboard-only controls.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents keyboard-only controls.",
+          "url": "https://armorgames.com/play/11410/hobo-5-space-brawls-attack-of-the-hobo-clones"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhobo6": {
+      "aliases": [
+        "Hobo 6: Hell",
+        "Hobo 6 - HELL"
+      ],
+      "batch": "batch-w",
+      "id": "clhobo6",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Publisher documents keyboard-only controls.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents keyboard-only controls.",
+          "url": "https://armorgames.com/play/13640/hobo-6-hell"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhobo7": {
+      "aliases": [
+        "Hobo 7: Heaven",
+        "Hobo 7 - HEAVEN"
+      ],
+      "batch": "batch-w",
+      "id": "clhobo7",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Publisher documents keyboard-only controls.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents keyboard-only controls.",
+          "url": "https://armorgames.com/play/14404/hobo-7-heaven"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhobovszombies": {
+      "aliases": [
+        "Hobo vs Zombies",
+        "Hobo 8"
+      ],
+      "batch": "batch-w",
+      "id": "clhobovszombies",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Kongregate credits AgeOfWind; player count not published.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Kongregate credits AgeOfWind; player count not published.",
+          "url": "https://www.kongregate.com/en/games/ageofwind/hobo-vs-zombies"
+        }
+      ],
+      "status": "partial"
+    },
     "clhoennslastwish": {
       "aliases": [
         "HLW"
@@ -10106,6 +10352,57 @@
         }
       ],
       "status": "derived"
+    },
+    "clholebattle": {
+      "aliases": [
+        "Hole Battle.io",
+        "Hole Battle Arena"
+      ],
+      "batch": "batch-w",
+      "competitive": true,
+      "id": "clholebattle",
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "multiplayer": true,
+      "notes": "Publisher lists a multiplayer .io build; lobby size not published.",
+      "onlineMultiplayer": true,
+      "playersMin": 2,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher lists a multiplayer .io build; lobby size not published.",
+          "url": "https://gamedistribution.com/games/hole-battle.io"
+        }
+      ],
+      "status": "partial"
+    },
+    "clholeio": {
+      "aliases": [
+        "Hole.io",
+        "holeio"
+      ],
+      "batch": "batch-w",
+      "competitive": true,
+      "id": "clholeio",
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "multiplayer": true,
+      "notes": "Official site states browser multiplayer against real players in 2-minute rounds.",
+      "onlineMultiplayer": true,
+      "playersMin": 2,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Official site states browser multiplayer against real players in 2-minute rounds.",
+          "url": "https://holeio.com/info.php"
+        }
+      ],
+      "status": "partial"
     },
     "clhomesheephome": {
       "aliases": [
@@ -10148,6 +10445,43 @@
         }
       ],
       "status": "derived"
+    },
+    "clhotwax": {
+      "aliases": [
+        "Hot Wax",
+        "Hotwax"
+      ],
+      "batch": "batch-w",
+      "id": "clhotwax",
+      "notes": "Hot Wax;Hotwax - ------ unknown Only a desktop itch.io puzzler shares the name; no browser build found.",
+      "status": "unknown"
+    },
+    "clhouseofhazards": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-w",
+      "competitive": true,
+      "id": "clhouseofhazards",
+      "inputs": [
+        "keyboard",
+        "controller"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Publisher states 1-4 local players, two keyboard and two gamepad seats.",
+      "onlineMultiplayer": false,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher states 1-4 local players, two keyboard and two gamepad seats.",
+          "url": "https://www.crazygames.com/game/house-of-hazards"
+        }
+      ],
+      "status": "verified"
     },
     "clhoverracerdrive": {
       "aliases": [
@@ -10196,6 +10530,84 @@
       ],
       "status": "derived"
     },
+    "clhungryknight": {
+      "aliases": [
+        "Hungry Knight!",
+        "Hungry Knight"
+      ],
+      "batch": "batch-w",
+      "id": "clhungryknight",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Team Cherry jam game; wiki documents keyboard play only.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Team Cherry jam game; wiki documents keyboard play only.",
+          "url": "https://hollowknight.wiki/w/Hungry_Knight"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhungrylamu": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "clhungrylamu",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Developer page lists HTML5 and Windows with no multiplayer.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Developer page lists HTML5 and Windows with no multiplayer.",
+          "url": "https://kulurc.itch.io/hungry-lamu"
+        }
+      ],
+      "status": "partial"
+    },
+    "clhyppersandbox": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "clhyppersandbox",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "multiplayer": true,
+      "notes": "Publisher lists solo and online play; max player count not published.",
+      "onlineMultiplayer": true,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher lists solo and online play; max player count not published.",
+          "url": "https://www.crazygames.com/game/hypper-sandbox"
+        }
+      ],
+      "status": "partial"
+    },
+    "clicantbelievegoogleflaggedmeforthenameofthefilelol": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-w",
+      "id": "clicantbelievegoogleflaggedmeforthenameofthefilelol",
+      "notes": "- ------ unknown No developer, store or wiki page for this title exists.",
+      "status": "unknown"
+    },
     "clice-age-baby": {
       "aliases": [
         "IAB"
@@ -10210,6 +10622,56 @@
       ],
       "status": "derived"
     },
+    "clicedodo": {
+      "aliases": [
+        "Ice Dodo",
+        "Icedodo"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "clicedodo",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Publisher tags 1 Player; official site documents WASD/Space steering.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher tags 1 Player; official site documents WASD/Space steering.",
+          "url": "https://www.crazygames.com/game/ice-dodo"
+        }
+      ],
+      "status": "verified"
+    },
+    "clicefishing": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "clicefishing",
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "notes": "Publisher documents a single-player fishing sim with reel controls.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents a single-player fishing sim with reel controls.",
+          "url": "https://www.crazygames.com/game/ice-fishing"
+        }
+      ],
+      "status": "partial"
+    },
     "clicypurplehead": {
       "aliases": [
         "IPH"
@@ -10223,6 +10685,55 @@
         }
       ],
       "status": "derived"
+    },
+    "clidlebreakout": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "clidlebreakout",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Creator lists Mouse as the only input for this idle game.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Creator lists Mouse as the only input for this idle game.",
+          "url": "https://kodiqi.itch.io/idle-breakout"
+        }
+      ],
+      "status": "verified"
+    },
+    "clidledice": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "clidledice",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Publisher documents mouse and Space; a dice-duel mode muddies the multiplayer flag.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents mouse and Space; a dice-duel mode muddies the multiplayer flag.",
+          "url": "https://www.kongregate.com/en/games/luts91/idle-dice"
+        }
+      ],
+      "status": "partial"
     },
     "clidlefootballmanager": {
       "aliases": [
@@ -10294,6 +10805,34 @@
       ],
       "status": "derived"
     },
+    "climpossiblequiz--1": {
+      "aliases": [
+        "The Impossible Quiz",
+        "Impossible Quiz"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "climpossiblequiz--1",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Encyclopedia lists single-player point-and-click play.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Encyclopedia lists single-player point-and-click play.",
+          "url": "https://en.wikipedia.org/wiki/The_Impossible_Quiz"
+        }
+      ],
+      "status": "verified"
+    },
     "climpossiblequiz2": {
       "aliases": [
         "IQ2"
@@ -10321,6 +10860,171 @@
         }
       ],
       "status": "derived"
+    },
+    "clinfinitecraft": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "clinfinitecraft",
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Official page: drag elements together to craft, single-player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Official page: drag elements together to craft, single-player.",
+          "url": "https://neal.fun/infinite-craft"
+        }
+      ],
+      "status": "verified"
+    },
+    "clinkgame": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "clinkgame",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Only school portals document it; developer credit Lxenardoo.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Only school portals document it; developer credit Lxenardoo.",
+          "url": "https://duckmath.org/class/ink-game"
+        }
+      ],
+      "status": "partial"
+    },
+    "clinnkeeper": {
+      "aliases": [
+        "InnKeeper",
+        "Innkeeper"
+      ],
+      "batch": "batch-w",
+      "id": "clinnkeeper",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Publisher documents mouse-first controls with W/S scrolling.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents mouse-first controls with W/S scrolling.",
+          "url": "https://armorgames.com/play/13050/innkeeper"
+        }
+      ],
+      "status": "partial"
+    },
+    "clinsomniary": {
+      "aliases": [
+        "INSOMNIARY"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "clinsomniary",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Developer page states Players 1, keyboard control, browser platform.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Developer page states Players 1, keyboard control, browser platform.",
+          "url": "https://mookalh.com/games/insomniary"
+        }
+      ],
+      "status": "verified"
+    },
+    "clintellisphere": {
+      "aliases": [
+        "Project: Intellisphere",
+        "Intellisphere"
+      ],
+      "batch": "batch-w",
+      "id": "clintellisphere",
+      "inputs": [
+        "keyboard",
+        "controller"
+      ],
+      "notes": "Developer documents keyboard and gamepad flight controls.",
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Developer documents keyboard and gamepad flight controls.",
+          "url": "https://stylemistake.itch.io/intellisphere"
+        }
+      ],
+      "status": "partial"
+    },
+    "clintoruins": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "clintoruins",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "notes": "Developer documents turn-based keyboard play; web build gained touch in v1.06.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Developer documents turn-based keyboard play; web build gained touch in v1.06.",
+          "url": "https://sparsegamedev.itch.io/into-ruins"
+        }
+      ],
+      "status": "partial"
+    },
+    "clintospace": {
+      "aliases": [
+        "IntoSpace!",
+        "Into Space"
+      ],
+      "batch": "batch-w",
+      "id": "clintospace",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Publisher documents arrow or mouse steering.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents arrow or mouse steering.",
+          "url": "https://armorgames.com/play/7338/intospace"
+        }
+      ],
+      "status": "partial"
     },
     "clintospace2": {
       "aliases": [
@@ -10364,6 +11068,102 @@
       ],
       "status": "derived"
     },
+    "clintrusion": {
+      "aliases": [
+        "Intrusion",
+        "INTRUSION"
+      ],
+      "batch": "batch-w",
+      "id": "clintrusion",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Wiki documents single-player and keyboard/mouse for the 2008 Flash original.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Wiki documents single-player and keyboard/mouse for the 2008 Flash original.",
+          "url": "https://flashgaming.fandom.com/wiki/Intrusion"
+        }
+      ],
+      "status": "partial"
+    },
+    "cliqball": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "cliqball",
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Publisher documents browser and mobile with tap or mouse grappling.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents browser and mobile with tap or mouse grappling.",
+          "url": "https://www.coolmathgames.com/0-iq-ball"
+        }
+      ],
+      "status": "verified"
+    },
+    "clironsnout": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "clironsnout",
+      "inputs": [
+        "keyboard",
+        "touch",
+        "controller"
+      ],
+      "notes": "Browser build is one-player; console ports add local two-player.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Browser build is one-player; console ports add local two-player.",
+          "url": "https://snoutup.itch.io/iron-snout"
+        }
+      ],
+      "status": "partial"
+    },
+    "clirori": {
+      "aliases": [
+        "irori"
+      ],
+      "batch": "batch-w",
+      "id": "clirori",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Developer lists a solo narrative prototype.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Developer lists a solo narrative prototype.",
+          "url": "https://pomepomelo.itch.io/irori"
+        }
+      ],
+      "status": "partial"
+    },
     "clitgetssolonelyhere": {
       "aliases": [
         "IGSLH"
@@ -10377,6 +11177,56 @@
         }
       ],
       "status": "derived"
+    },
+    "cliwbtg": {
+      "aliases": [
+        "I Wanna Be The Guy",
+        "IWBTG"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "cliwbtg",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Original is a Windows single-player keyboard release.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Original is a Windows single-player keyboard release.",
+          "url": "https://en.wikipedia.org/wiki/I_Wanna_Be_the_Guy"
+        }
+      ],
+      "status": "partial"
+    },
+    "cljacksmith": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "cljacksmith",
+      "inputs": [
+        "mouse",
+        "keyboard"
+      ],
+      "notes": "Publisher documents click-and-drag crafting with number keys.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents click-and-drag crafting with number keys.",
+          "url": "https://poki.com/en/g/jacksmith"
+        }
+      ],
+      "status": "partial"
     },
     "cljacksmithencryptedorsmthn": {
       "aliases": [
@@ -10392,6 +11242,15 @@
       ],
       "status": "derived"
     },
+    "cljailbreakobbbobob": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-w",
+      "id": "cljailbreakobbbobob",
+      "notes": "- ------ unknown No developer, store or wiki page for this exact title exists.",
+      "status": "unknown"
+    },
     "cljamesbondjr": {
       "aliases": [
         "JBJ"
@@ -10405,6 +11264,34 @@
         }
       ],
       "status": "derived"
+    },
+    "cljazzjackrabbit": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "cljazzjackrabbit",
+      "inputs": [
+        "keyboard",
+        "controller"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Encyclopedia lists the 1994 original as single-player with keyboard and gamepad.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Encyclopedia lists the 1994 original as single-player with keyboard and gamepad.",
+          "url": "https://en.wikipedia.org/wiki/Jazz_Jackrabbit_(1994_video_game)"
+        }
+      ],
+      "status": "verified"
     },
     "cljazzjackrabbit2": {
       "aliases": [
@@ -10420,6 +11307,15 @@
       ],
       "status": "derived"
     },
+    "cljefflings": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-w",
+      "id": "cljefflings",
+      "notes": "- ------ unknown Only unrelated Jeff games were found.",
+      "status": "unknown"
+    },
     "cljellydadhero": {
       "aliases": [
         "JDH"
@@ -10433,6 +11329,78 @@
         }
       ],
       "status": "derived"
+    },
+    "cljellydrift": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "cljellydrift",
+      "inputs": [
+        "keyboard",
+        "controller"
+      ],
+      "notes": "Official build is a desktop download, so the browser copy is unverified.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Official build is a desktop download, so the browser copy is unverified.",
+          "url": "https://danidev.itch.io/jelly-drift"
+        }
+      ],
+      "status": "partial"
+    },
+    "cljellymario": {
+      "aliases": [
+        "Jelly Mario",
+        "Jelly Mario Bros"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "cljellymario",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Official page confirms a desktop browser build with arrow keys and no mobile support.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Official page confirms a desktop browser build with arrow keys and no mobile support.",
+          "url": "https://jellymar.io/"
+        }
+      ],
+      "status": "partial"
+    },
+    "cljellytruck": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "id": "cljellytruck",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "notes": "Portal documents arrow-key driving; no original developer page.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Portal documents arrow-key driving; no original developer page.",
+          "url": "https://jelly-truck.github.io/"
+        }
+      ],
+      "status": "partial"
     },
     "cljellytruckgood": {
       "aliases": [
@@ -10503,6 +11471,34 @@
       ],
       "status": "partial"
     },
+    "cljetrush": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "cljetrush",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Publisher tags 1 Player; the two-player mode belongs to the sequel.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher tags 1 Player; the two-player mode belongs to the sequel.",
+          "url": "https://www.crazygames.com/game/jet-rush"
+        }
+      ],
+      "status": "partial"
+    },
     "cljetskiracing": {
       "aliases": [
         "JSR"
@@ -10516,6 +11512,43 @@
         }
       ],
       "status": "derived"
+    },
+    "cljmocraft": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-w",
+      "id": "cljmocraft",
+      "notes": "- ------ unknown No page for this title found.",
+      "status": "unknown"
+    },
+    "cljohnnyupgrade": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-x",
+      "competitive": false,
+      "coop": false,
+      "id": "cljohnnyupgrade",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Publisher lists the game as Single Player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher lists the game as Single Player.",
+          "url": "http://www.xgenstudios.com/play/johnny-upgrade"
+        }
+      ],
+      "status": "verified"
     },
     "cljojobaps1": {
       "aliases": [
@@ -10531,6 +11564,53 @@
       ],
       "status": "derived"
     },
+    "cljourneydownhill": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cljourneydownhill",
+      "notes": "- ------ unknown No crawlable source identified this title.",
+      "status": "unknown"
+    },
+    "cljsvecx": {
+      "aliases": [
+        "JSVecX",
+        "JSVectX"
+      ],
+      "batch": "batch-x",
+      "id": "cljsvecx",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Author's repo describes a Vectrex emulator; modes depend on the loaded ROM.",
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Author's repo describes a Vectrex emulator; modes depend on the loaded ROM.",
+          "url": "https://github.com/raz0red/jsvecx"
+        }
+      ],
+      "status": "partial"
+    },
+    "cljumbomario": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cljumbomario",
+      "notes": "- ------ unknown Only a metadata-free embed page exists.",
+      "status": "unknown"
+    },
+    "cljumpingshell": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cljumpingshell",
+      "notes": "- ------ unknown No identifiable source found.",
+      "status": "unknown"
+    },
     "cljungledeerhunting": {
       "aliases": [
         "JDH"
@@ -10544,6 +11624,24 @@
         }
       ],
       "status": "derived"
+    },
+    "cljurassicpark": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cljurassicpark",
+      "notes": "- ------ unknown Name matches many unrelated titles across consoles and portals.",
+      "status": "unknown"
+    },
+    "cljustaplatformer": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cljustaplatformer",
+      "notes": "- ------ unknown Generic title with no uniquely matching documented release.",
+      "status": "unknown"
     },
     "cljustaplatformere": {
       "aliases": [
@@ -10573,6 +11671,33 @@
       ],
       "status": "derived"
     },
+    "cljustfalllol": {
+      "aliases": [
+        "Just Fall LOL",
+        "Just Fall",
+        "JustFall.LOL"
+      ],
+      "batch": "batch-x",
+      "competitive": true,
+      "id": "cljustfalllol",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "multiplayer": true,
+      "notes": "Casual, competitive and custom modes with matchmaking; cap unconfirmed by developer.",
+      "onlineMultiplayer": true,
+      "playersMax": 8,
+      "playersMin": 2,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Casual, competitive and custom modes with matchmaking; cap unconfirmed by developer.",
+          "url": "https://just-fall.com/"
+        }
+      ],
+      "status": "partial"
+    },
     "cljusthitthebutton": {
       "aliases": [
         "JHB"
@@ -10586,6 +11711,15 @@
         }
       ],
       "status": "derived"
+    },
+    "cljustinclient": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cljustinclient",
+      "notes": "- ------ unknown No verifiable game or tool found.",
+      "status": "unknown"
     },
     "cljustoneboss": {
       "aliases": [
@@ -10615,6 +11749,121 @@
       ],
       "status": "derived"
     },
+    "clkalikan": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-x",
+      "coop": false,
+      "id": "clkalikan",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Author documents a PICO-8 bullet-hell with keyboard controls; co-op marked no.",
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Author documents a PICO-8 bullet-hell with keyboard controls; co-op marked no.",
+          "url": "https://louiechapm.itch.io/kalikan"
+        }
+      ],
+      "status": "partial"
+    },
+    "clkanyezone": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-x",
+      "competitive": false,
+      "coop": false,
+      "id": "clkanyezone",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Encyclopedia lists a single-player browser game with arrow keys and space.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Encyclopedia lists a single-player browser game with arrow keys and space.",
+          "url": "https://en.wikipedia.org/wiki/Kanye_Zone"
+        }
+      ],
+      "status": "verified"
+    },
+    "clkapi": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clkapi",
+      "notes": "- ------ unknown No reliable match for this title.",
+      "status": "unknown"
+    },
+    "clkaratebros": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clkaratebros",
+      "notes": "- ------ unknown No documented release matched this title.",
+      "status": "unknown"
+    },
+    "clkarlson": {
+      "aliases": [
+        "KARLSON",
+        "Karlson 3D"
+      ],
+      "batch": "batch-x",
+      "id": "clkarlson",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "controller"
+      ],
+      "multiplayer": true,
+      "notes": "Store lists single-player and online PvP with partial controller support.",
+      "onlineMultiplayer": true,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Store lists single-player and online PvP with partial controller support.",
+          "url": "https://store.steampowered.com/app/1228610/Karlson"
+        }
+      ],
+      "status": "partial"
+    },
+    "clkartbros": {
+      "aliases": [
+        "Kart Bros",
+        "KartBros.io"
+      ],
+      "batch": "batch-x",
+      "competitive": true,
+      "id": "clkartbros",
+      "inputs": [
+        "keyboard"
+      ],
+      "multiplayer": true,
+      "notes": "Official site documents .io racing controls; secondary sources disagree on the cap.",
+      "onlineMultiplayer": true,
+      "playersMax": 6,
+      "playersMin": 2,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Official site documents .io racing controls; secondary sources disagree on the cap.",
+          "url": "https://kartbros.io/"
+        }
+      ],
+      "status": "partial"
+    },
     "clkengriffeyjr": {
       "aliases": [
         "KGJB"
@@ -10628,6 +11877,24 @@
         }
       ],
       "status": "derived"
+    },
+    "clkeroseneclient": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clkeroseneclient",
+      "notes": "- ------ unknown No verifiable client could be identified.",
+      "status": "unknown"
+    },
+    "clkillover": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clkillover",
+      "notes": "- ------ unknown No source matched this title.",
+      "status": "unknown"
     },
     "clkilltheiceagebabyadventure": {
       "aliases": [
@@ -10845,6 +12112,69 @@
       ],
       "status": "derived"
     },
+    "clkittencannon": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clkittencannon",
+      "notes": "- ------ unknown Only an unrelated VR game shares the name.",
+      "status": "unknown"
+    },
+    "clklifur": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-x",
+      "competitive": false,
+      "coop": false,
+      "id": "clklifur",
+      "inputs": [
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Original HTML5 build is mouse-only; the 2026 Steam version is a remake.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Original HTML5 build is mouse-only; the 2026 Steam version is a remake.",
+          "url": "https://torfi.itch.io/klifur"
+        }
+      ],
+      "status": "partial"
+    },
+    "clknifehit": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-x",
+      "competitive": false,
+      "coop": false,
+      "id": "clknifehit",
+      "inputs": [
+        "touch"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Ketchapp app tagged Single player and Offline; browser build unverified.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Ketchapp app tagged Single player and Offline; browser build unverified.",
+          "url": "https://play.google.com/store/apps/details?id=com.ketchapp.knifehit"
+        }
+      ],
+      "status": "partial"
+    },
     "clknightmaretower": {
       "batch": "l",
       "competitive": null,
@@ -10875,6 +12205,90 @@
       ],
       "status": "verified"
     },
+    "clknockknock": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clknockknock",
+      "notes": "- ------ unknown Multiple unrelated games share this name.",
+      "status": "unknown"
+    },
+    "clkonkrio": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clkonkrio",
+      "notes": "- ------ unknown No documented release matched this title.",
+      "status": "unknown"
+    },
+    "clkoopasrevenge": {
+      "aliases": [
+        "A Koopa's Revenge",
+        "Koopa's Revenge"
+      ],
+      "batch": "batch-x",
+      "id": "clkoopasrevenge",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Developer page links the Newgrounds release; two similar fan games share the name.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Developer page links the Newgrounds release; two similar fan games share the name.",
+          "url": "https://lambta.co/a-koopas-revenge"
+        }
+      ],
+      "status": "partial"
+    },
+    "clkourio": {
+      "aliases": [
+        "Kour.io",
+        "Kour"
+      ],
+      "batch": "batch-x",
+      "competitive": true,
+      "id": "clkourio",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "multiplayer": true,
+      "notes": "Official site states a free multiplayer online FPS; no per-match cap published.",
+      "onlineMultiplayer": true,
+      "playersMin": 2,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Official site states a free multiplayer online FPS; no per-match cap published.",
+          "url": "https://kour.io/"
+        }
+      ],
+      "status": "partial"
+    },
+    "clkrillion": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clkrillion",
+      "notes": "- ------ unknown No documented release matched this title.",
+      "status": "unknown"
+    },
+    "clks2teams": {
+      "aliases": [
+        "KS 2 Teams"
+      ],
+      "batch": "batch-x",
+      "id": "clks2teams",
+      "notes": "KS 2 Teams - ------ unknown Abbreviated title with no verifiable match.",
+      "status": "unknown"
+    },
     "cllaceysflashgames": {
       "aliases": [
         "LFG"
@@ -10889,6 +12303,33 @@
       ],
       "status": "derived"
     },
+    "cllambdaclient": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cllambdaclient",
+      "notes": "- ------ unknown The only match is a Minecraft Java mod, not a browser game.",
+      "status": "unknown"
+    },
+    "cllasthorizon": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cllasthorizon",
+      "notes": "- ------ unknown Several unrelated games share this name.",
+      "status": "unknown"
+    },
+    "cllaststand": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cllaststand",
+      "notes": "- ------ unknown Ambiguous name not tied to a specific build.",
+      "status": "unknown"
+    },
     "cllaststand2": {
       "aliases": [
         "LS2"
@@ -10902,6 +12343,30 @@
         }
       ],
       "status": "derived"
+    },
+    "clleaderstrike": {
+      "aliases": [
+        "Leader Strike"
+      ],
+      "batch": "batch-x",
+      "competitive": true,
+      "id": "clleaderstrike",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "multiplayer": true,
+      "notes": "Portal lists an online Unity shooter with keyboard and mouse only.",
+      "onlineMultiplayer": true,
+      "playersMin": 2,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Portal lists an online Unity shooter with keyboard and mouse only.",
+          "url": "https://bubblebox.com/leader-strike"
+        }
+      ],
+      "status": "partial"
     },
     "clleapandavoid2": {
       "aliases": [
@@ -10970,6 +12435,35 @@
       ],
       "status": "partial"
     },
+    "cllearntofly2hacked": {
+      "aliases": [
+        "Learn to Fly 2",
+        "Learn 2 Fly"
+      ],
+      "batch": "batch-x",
+      "competitive": false,
+      "coop": false,
+      "id": "cllearntofly2hacked",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Facts describe the official release; this hacked build's changes are undocumented.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Facts describe the official release; this hacked build's changes are undocumented.",
+          "url": "https://www.kongregate.com/en/games/light_bringer777/learn-to-fly-2"
+        }
+      ],
+      "status": "partial"
+    },
     "cllearntofly3": {
       "batch": "o",
       "competitive": null,
@@ -10994,6 +12488,34 @@
         }
       ],
       "status": "verified"
+    },
+    "cllearntofly3debug": {
+      "aliases": [
+        "Learn to Fly 3"
+      ],
+      "batch": "batch-x",
+      "competitive": false,
+      "coop": false,
+      "id": "cllearntofly3debug",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Facts describe the retail release; the debug build is undocumented.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Facts describe the retail release; the debug build is undocumented.",
+          "url": "https://armorgames.com/play/17987/learn-to-fly-3"
+        }
+      ],
+      "status": "partial"
     },
     "cllearntoflyidle": {
       "aliases": [
@@ -11065,6 +12587,38 @@
       ],
       "status": "derived"
     },
+    "clleveldevil": {
+      "aliases": [
+        "Level Devil",
+        "Level Devil - NOT A Troll Game"
+      ],
+      "batch": "batch-x",
+      "id": "clleveldevil",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "notes": "Browser builds are single-player; the split-screen versus mode exists only in the Steam release.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Browser builds are single-player; the split-screen versus mode exists only in the Steam release.",
+          "url": "https://playleveldevil.com/"
+        }
+      ],
+      "status": "partial"
+    },
+    "clleverwarriors": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clleverwarriors",
+      "notes": "- ------ unknown No documented release matched this title.",
+      "status": "unknown"
+    },
     "cllightitup": {
       "aliases": [
         "LIU"
@@ -11078,6 +12632,15 @@
         }
       ],
       "status": "derived"
+    },
+    "cllilrunmo": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cllilrunmo",
+      "notes": "- ------ unknown Abbreviation could refer to either fan game.",
+      "status": "unknown"
     },
     "cllinerider": {
       "batch": "l",
@@ -11148,6 +12711,46 @@
       ],
       "status": "partial"
     },
+    "cllittlerunmo": {
+      "aliases": [
+        "Little Runmo - The Game"
+      ],
+      "batch": "batch-x",
+      "id": "cllittlerunmo",
+      "inputs": [
+        "keyboard",
+        "controller"
+      ],
+      "notes": "Creator page documents keyboard and controller support.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Creator page documents keyboard and controller support.",
+          "url": "https://juhosprite.itch.io/little-runmo"
+        }
+      ],
+      "status": "partial"
+    },
+    "cllockthedoor": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cllockthedoor",
+      "notes": "- ------ unknown No documented release could be matched.",
+      "status": "unknown"
+    },
+    "cllonewolf": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cllonewolf",
+      "notes": "- ------ unknown Highly ambiguous name; a similarly titled browser game is a different product.",
+      "status": "unknown"
+    },
     "cllosangelesshark": {
       "aliases": [
         "LAS"
@@ -11161,6 +12764,35 @@
         }
       ],
       "status": "derived"
+    },
+    "cllowknight": {
+      "aliases": [
+        "Hollow Knight",
+        "Hollow Knight (Alt)"
+      ],
+      "batch": "batch-w",
+      "competitive": false,
+      "coop": false,
+      "id": "cllowknight",
+      "inputs": [
+        "keyboard",
+        "controller"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Official game is strictly single-player; this alt build looks like an unofficial port.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Official game is strictly single-player; this alt build looks like an unofficial port.",
+          "url": "https://www.nintendo.com/games/detail/hollow-knight-switch/"
+        }
+      ],
+      "status": "partial"
     },
     "cllozlinkawakening": {
       "aliases": [
@@ -11218,6 +12850,54 @@
       ],
       "status": "derived"
     },
+    "cllse": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cllse",
+      "notes": "- ------ unknown Acronym with no identifiable game behind it.",
+      "status": "unknown"
+    },
+    "clluckyblocks": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clluckyblocks",
+      "notes": "- ------ unknown Generic title shared by Minecraft minigames and clones.",
+      "status": "unknown"
+    },
+    "cllumberobby": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "cllumberobby",
+      "notes": "- ------ unknown No verifiable release matched this title.",
+      "status": "unknown"
+    },
+    "cllummm": {
+      "aliases": [
+        "LUMMM"
+      ],
+      "batch": "batch-x",
+      "id": "cllummm",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Creator page documents a Unity platformer with re-bindable controls.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Creator page documents a Unity platformer with re-bindable controls.",
+          "url": "https://bookwormkevin.itch.io/lummm"
+        }
+      ],
+      "status": "partial"
+    },
     "clmadalinstuntcars": {
       "batch": "i",
       "id": "clmadalinstuntcars",
@@ -11273,6 +12953,35 @@
       ],
       "status": "derived"
     },
+    "clmadnessaccelerant": {
+      "aliases": [
+        "Madness Accelerant",
+        "MADNESS: ACCELERANT"
+      ],
+      "batch": "batch-x",
+      "competitive": false,
+      "coop": false,
+      "id": "clmadnessaccelerant",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Newgrounds release notes document mouse aiming; single-player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Newgrounds release notes document mouse aiming; single-player.",
+          "url": "https://www.newgrounds.com/portal/view/512407"
+        }
+      ],
+      "status": "verified"
+    },
     "clmadnesscombatdefense": {
       "aliases": [
         "MCD"
@@ -11301,6 +13010,65 @@
       ],
       "status": "derived"
     },
+    "clmadnessgemini": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmadnessgemini",
+      "notes": "- ------ unknown No reliable source found for this title.",
+      "status": "unknown"
+    },
+    "clmadnesshydraulic": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clmadnesshydraulic",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Publisher lists the game as Single Player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher lists the game as Single Player.",
+          "url": "http://www.xgenstudios.com/play/madness-hydraulic"
+        }
+      ],
+      "status": "verified"
+    },
+    "clmadnessinteractive": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-y",
+      "id": "clmadnessinteractive",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Wiki documents story, challenge and experiment modes with keyboard bindings.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Wiki documents story, challenge and experiment modes with keyboard bindings.",
+          "url": "https://madnesscombat.wiki/wiki/Madness_Interactive"
+        }
+      ],
+      "status": "partial"
+    },
     "clmadnessoffcolor": {
       "aliases": [
         "MOC"
@@ -11315,6 +13083,52 @@
       ],
       "status": "derived"
     },
+    "clmadnesspremediation": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmadnesspremediation",
+      "notes": "- ------ unknown No reliable source found for this title.",
+      "status": "unknown"
+    },
+    "clmadnessretaliation": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-y",
+      "id": "clmadnessretaliation",
+      "notes": "Publisher lists the game as Single Player.",
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher lists the game as Single Player.",
+          "url": "http://www.xgenstudios.com/play/madness-retaliation"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmadnesss2010": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clmadnesss2010",
+      "notes": "- ------ unknown Likely a Madness Day 2010 entry; the exact game is unidentified.",
+      "status": "unknown"
+    },
+    "clmadnessstand": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmadnessstand",
+      "notes": "- ------ unknown No reliable source found for this title.",
+      "status": "unknown"
+    },
     "clmadskillsmotocross2": {
       "aliases": [
         "MSM2"
@@ -11328,6 +13142,15 @@
         }
       ],
       "status": "derived"
+    },
+    "clmadstick": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-x",
+      "id": "clmadstick",
+      "notes": "- ------ unknown No documented release matched this title.",
+      "status": "unknown"
     },
     "clmadstuntcars2": {
       "aliases": [
@@ -11399,6 +13222,24 @@
       ],
       "status": "derived"
     },
+    "clmami": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmami",
+      "notes": "- ------ unknown No reliable source found for this title.",
+      "status": "unknown"
+    },
+    "clmanagod": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmanagod",
+      "notes": "- ------ unknown No reliable source found for this title.",
+      "status": "unknown"
+    },
     "clmarbleracer-1": {
       "aliases": [
         "Marble Race Generator"
@@ -11418,6 +13259,35 @@
       ],
       "status": "derived"
     },
+    "clmari0": {
+      "aliases": [
+        "Mari0",
+        "Mari0 (Stabyourself)"
+      ],
+      "batch": "batch-y",
+      "coop": true,
+      "id": "clmari0",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "controller"
+      ],
+      "localMultiplayer": true,
+      "multiplayer": true,
+      "notes": "Official feature list states 4-player simultaneous co-op.",
+      "onlineMultiplayer": false,
+      "playersMax": 4,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Official feature list states 4-player simultaneous co-op.",
+          "url": "https://stabyourself.net/mari0"
+        }
+      ],
+      "status": "verified"
+    },
     "clmario-party-advance": {
       "aliases": [
         "MPA"
@@ -11431,6 +13301,31 @@
         }
       ],
       "status": "derived"
+    },
+    "clmario64webgl": {
+      "aliases": [
+        "Mario 64 WebGL",
+        "Super Mario 64 browser port",
+        "sm64js"
+      ],
+      "batch": "batch-y",
+      "id": "clmario64webgl",
+      "inputs": [
+        "keyboard",
+        "controller",
+        "touch"
+      ],
+      "notes": "Several unrelated browser ports exist, so features vary by build.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Several unrelated browser ports exist, so features vary by build.",
+          "url": "https://www.inbrowsergames.org/super-mario-64"
+        }
+      ],
+      "status": "partial"
     },
     "clmarioandluigisuperstarsaga": {
       "aliases": [
@@ -11459,6 +13354,34 @@
         }
       ],
       "status": "derived"
+    },
+    "clmariocombat": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clmariocombat",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Portal tags the 2008 Flash brawler Single-player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Portal tags the 2008 Flash brawler Single-player.",
+          "url": "https://pexy.io/game/mario-combat"
+        }
+      ],
+      "status": "partial"
     },
     "clmarioismissingdoneright": {
       "aliases": [
@@ -11550,6 +13473,29 @@
       ],
       "status": "derived"
     },
+    "clmariomadness": {
+      "aliases": [
+        "MARIO MADNESS",
+        "Mario Madness (Blackthornprod)"
+      ],
+      "batch": "batch-y",
+      "id": "clmariomadness",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "HTML5 top-down shooter; an FNF mod shares the name.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "HTML5 top-down shooter; an FNF mod shares the name.",
+          "url": "https://blackthornprod-games.itch.io/mario-madness"
+        }
+      ],
+      "status": "partial"
+    },
     "clmariominusrabbids": {
       "aliases": [
         "MMR"
@@ -11606,6 +13552,32 @@
       ],
       "status": "derived"
     },
+    "clmariovsluigi": {
+      "aliases": [
+        "Mario vs Luigi",
+        "NSMB - Mario Vs Luigi Online"
+      ],
+      "batch": "batch-y",
+      "competitive": true,
+      "id": "clmariovsluigi",
+      "inputs": [
+        "keyboard",
+        "controller"
+      ],
+      "multiplayer": true,
+      "notes": "Creator states 2-10 player online remake; a DS homebrew shares the name.",
+      "onlineMultiplayer": true,
+      "playersMax": 10,
+      "playersMin": 2,
+      "sources": [
+        {
+          "kind": "publisher",
+          "note": "Creator states 2-10 player online remake; a DS homebrew shares the name.",
+          "url": "https://ipodtouch0218.itch.io/nsmb-mariovsluigi"
+        }
+      ],
+      "status": "partial"
+    },
     "clmarvelsuperheroesarcade": {
       "aliases": [
         "MSHA"
@@ -11661,6 +13633,139 @@
         }
       ],
       "status": "derived"
+    },
+    "clmatrixrampage": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clmatrixrampage",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "MobyGames lists one player with keyboard and mouse.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "MobyGames lists one player with keyboard and mouse.",
+          "url": "https://www.mobygames.com/game/35561/matrix-rampage"
+        }
+      ],
+      "status": "verified"
+    },
+    "clmattv2": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmattv2",
+      "notes": "- ------ unknown No reliable source found for this title.",
+      "status": "unknown"
+    },
+    "clmcfpsfbhd": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmcfpsfbhd",
+      "notes": "- ------ unknown Abbreviation could not be matched to any game.",
+      "status": "unknown"
+    },
+    "clmeatboyflash": {
+      "aliases": [
+        "Meat Boy",
+        "Meat Boy (Flash)"
+      ],
+      "batch": "batch-y",
+      "id": "clmeatboyflash",
+      "inputs": [
+        "keyboard",
+        "controller"
+      ],
+      "notes": "Tagged Keyboard Only; this is the 2008 Flash prototype.",
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Tagged Keyboard Only; this is the 2008 Flash prototype.",
+          "url": "https://www.kongregate.com/en/games/edmund/meat-boy"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmedievalshark": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-y",
+      "id": "clmedievalshark",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Publisher documents arrow keys and an attack key.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents arrow keys and an attack key.",
+          "url": "https://armorgames.com/play/14007/medieval-shark"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmegacd": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmegacd",
+      "notes": "- ------ unknown Only emulator documentation matches this name.",
+      "status": "unknown"
+    },
+    "clmegachess": {
+      "aliases": [
+        "Megachess.io",
+        "Mega Chess"
+      ],
+      "batch": "batch-y",
+      "competitive": true,
+      "id": "clmegachess",
+      "inputs": [
+        "mouse"
+      ],
+      "multiplayer": true,
+      "notes": "Portal describes a multiplayer turn-based chess battle royale.",
+      "onlineMultiplayer": true,
+      "playersMin": 2,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Portal describes a multiplayer turn-based chess battle royale.",
+          "url": "https://www.miniplay.com/game/mega-chess-io"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmegaclient": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmegaclient",
+      "notes": "- ------ unknown Could not be matched to a verifiable game.",
+      "status": "unknown"
     },
     "clmegaman2": {
       "aliases": [
@@ -11944,6 +14049,59 @@
       ],
       "status": "derived"
     },
+    "clmegaminer": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clmegaminer",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Tagged Single player; publisher documents arrow keys and space.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Tagged Single player; publisher documents arrow keys and space.",
+          "url": "https://browsercraft.com/game/mega-miner"
+        }
+      ],
+      "status": "verified"
+    },
+    "clmelonplayground": {
+      "aliases": [
+        "Melon Playground",
+        "Melon Sandbox"
+      ],
+      "batch": "batch-y",
+      "id": "clmelonplayground",
+      "inputs": [
+        "touch",
+        "keyboard",
+        "mouse"
+      ],
+      "multiplayer": true,
+      "notes": "Store tags single-player; a later version added multiplayer per the wiki.",
+      "onlineMultiplayer": true,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Store tags single-player; a later version added multiplayer per the wiki.",
+          "url": "https://play.google.com/store/apps/details?id=com.studio27.MelonPlayground"
+        }
+      ],
+      "status": "partial"
+    },
     "clmergeroundracers": {
       "aliases": [
         "MRR"
@@ -12127,6 +14285,55 @@
       ],
       "status": "derived"
     },
+    "clmiamishark": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clmiamishark",
+      "inputs": [
+        "keyboard"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Wiki states single-player with arrow keys and Ctrl.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Wiki states single-player with arrow keys and Ctrl.",
+          "url": "https://flashgaming.fandom.com/wiki/Miami_Shark"
+        }
+      ],
+      "status": "verified"
+    },
+    "clmicrolife": {
+      "aliases": [
+        "Micro Life",
+        "Microlife"
+      ],
+      "batch": "batch-y",
+      "id": "clmicrolife",
+      "inputs": [
+        "mouse"
+      ],
+      "notes": "Publisher documents click-and-drag feeding; another Micro Life exists.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents click-and-drag feeding; another Micro Life exists.",
+          "url": "https://www.crazygames.com/game/microlife"
+        }
+      ],
+      "status": "partial"
+    },
     "clmidwaysgreatesthitsn64": {
       "aliases": [
         "MGHN"
@@ -12140,6 +14347,27 @@
         }
       ],
       "status": "derived"
+    },
+    "clmightyknight": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-y",
+      "id": "clmightyknight",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Publisher documents keyboard controls only.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents keyboard controls only.",
+          "url": "https://armorgames.com/play/15904/mighty-knight"
+        }
+      ],
+      "status": "partial"
     },
     "clmightyknight2": {
       "aliases": [
@@ -12155,6 +14383,15 @@
       ],
       "status": "derived"
     },
+    "clmimic": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmimic",
+      "notes": "- ------ unknown Two unrelated games share the name; which build this row is is unconfirmed.",
+      "status": "unknown"
+    },
     "clminceraft-i-notmine_v6-1": {
       "aliases": [
         "MINMV"
@@ -12168,6 +14405,47 @@
         }
       ],
       "status": "derived"
+    },
+    "clmindscape": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmindscape",
+      "notes": "- ------ unknown Identity uncertain; no player modes published.",
+      "status": "unknown"
+    },
+    "clmindwave": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmindwave",
+      "notes": "- ------ unknown Only an unreleased Steam title matches.",
+      "status": "unknown"
+    },
+    "clminecaves": {
+      "aliases": [
+        "Mine Caves",
+        "MineCaves"
+      ],
+      "batch": "batch-y",
+      "id": "clminecaves",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Publisher documents mouse or arrow/WASD controls.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents mouse or arrow/WASD controls.",
+          "url": "https://armorgames.com/play/17891/mine-caves"
+        }
+      ],
+      "status": "partial"
     },
     "clminecraft1-8-8": {
       "batch": "j",
@@ -12209,6 +14487,181 @@
         }
       ],
       "status": "derived"
+    },
+    "clminecraftshooter": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-y",
+      "id": "clminecraftshooter",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "notes": "Portal documents keyboard/mouse and mobile support.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Portal documents keyboard/mouse and mobile support.",
+          "url": "https://www.y8.com/games/minecraft_shooter_3d"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmineshooter": {
+      "aliases": [
+        "Mine Shooter",
+        "Mine Shooter: Save Your World"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clmineshooter",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Page describes a single-player first-person shooter with WASD and mouse.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Page describes a single-player first-person shooter with WASD and mouse.",
+          "url": "https://www.hahagames.com/game/mine-shooter"
+        }
+      ],
+      "status": "verified"
+    },
+    "clminesweeperplus": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-y",
+      "id": "clminesweeperplus",
+      "inputs": [
+        "mouse"
+      ],
+      "notes": "Browser build documents left-click reveal and right-click flag.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Browser build documents left-click reveal and right-click flag.",
+          "url": "https://minesweeperplus.app/"
+        }
+      ],
+      "status": "partial"
+    },
+    "clminhero": {
+      "aliases": [
+        "Min Hero: Tower of Sages"
+      ],
+      "batch": "batch-y",
+      "id": "clminhero",
+      "inputs": [
+        "keyboard"
+      ],
+      "notes": "Publisher documents arrow/WASD movement and space.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents arrow/WASD movement and space.",
+          "url": "https://www.kongregate.com/en/games/toychestgames/min-hero-tower-of-sages"
+        }
+      ],
+      "status": "partial"
+    },
+    "clminicrossword": {
+      "aliases": [
+        "The Mini Crossword",
+        "NYT Mini Crossword"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clminicrossword",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Official help page documents web and app play of a single-solver puzzle.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Official help page documents web and app play of a single-solver puzzle.",
+          "url": "https://help.nytimes.com/360011158491-New-York-Times-Games/360025912452-The-Mini-Crossword"
+        }
+      ],
+      "status": "verified"
+    },
+    "clminiflips": {
+      "aliases": [
+        "Mini Flips",
+        "Mini Flips Plus"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clminiflips",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Publisher tags one player and documents keyboard, mouse and touch.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher tags one player and documents keyboard, mouse and touch.",
+          "url": "https://www.crazygames.com/game/mini-flips"
+        }
+      ],
+      "status": "verified"
+    },
+    "clminimart": {
+      "aliases": [
+        "Mini Mart",
+        "My Mini Mart"
+      ],
+      "batch": "batch-y",
+      "id": "clminimart",
+      "inputs": [
+        "mouse"
+      ],
+      "notes": "Only My Mini Mart is verifiable; click-and-drag shop management.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Only My Mini Mart is verifiable; click-and-drag shop management.",
+          "url": "https://iogamesweb.com/my-mini-mart"
+        }
+      ],
+      "status": "partial"
     },
     "clmiraginewar": {
       "aliases": [
@@ -12308,6 +14761,78 @@
       ],
       "status": "derived"
     },
+    "clmomoscrushers": {
+      "aliases": [
+        "Super Momos Crushers",
+        "Momo Crushers"
+      ],
+      "batch": "batch-y",
+      "id": "clmomoscrushers",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "notes": "Web build is Unity with keyboard and mouse; player mode unstated.",
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Web build is Unity with keyboard and mouse; player mode unstated.",
+          "url": "https://sz-games.online/games/super-momos-crushers"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmoneyrush": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-y",
+      "id": "clmoneyrush",
+      "inputs": [
+        "mouse",
+        "touch"
+      ],
+      "notes": "Portal documents a one-player mouse runner; several runners share the name.",
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Portal documents a one-player mouse runner; several runners share the name.",
+          "url": "https://www.y8.com/games/money_rush_"
+        }
+      ],
+      "status": "partial"
+    },
+    "clmonkeymart": {
+      "aliases": [
+        "verified"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clmonkeymart",
+      "inputs": [
+        "keyboard",
+        "touch"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Store tags Single player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Store tags Single player.",
+          "url": "https://play.google.com/store/apps/details?id=com.tinydobbins.monkeymart"
+        }
+      ],
+      "status": "verified"
+    },
     "clmonkeymartenc": {
       "aliases": [
         "MME"
@@ -12321,6 +14846,47 @@
         }
       ],
       "status": "derived"
+    },
+    "clmonsterderby": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmonsterderby",
+      "notes": "- ------ unknown Only a 1994 board game is verifiable.",
+      "status": "unknown"
+    },
+    "clmonsterswing": {
+      "aliases": [
+        "unknown"
+      ],
+      "batch": "batch-y",
+      "id": "clmonsterswing",
+      "notes": "- ------ unknown No reliable source found for this title.",
+      "status": "unknown"
+    },
+    "clmonstertracks": {
+      "aliases": [
+        "partial"
+      ],
+      "batch": "batch-y",
+      "id": "clmonstertracks",
+      "inputs": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "notes": "Publisher documents keyboard, mouse and touch controls for one vehicle.",
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher documents keyboard, mouse and touch controls for one vehicle.",
+          "url": "https://poki.com/en/g/monster-tracks"
+        }
+      ],
+      "status": "partial"
     },
     "clmonstertruckcurfew": {
       "aliases": [
@@ -12523,6 +15089,35 @@
         }
       ],
       "status": "derived"
+    },
+    "clmotherload": {
+      "aliases": [
+        "Motherload",
+        "MotherLoad"
+      ],
+      "batch": "batch-y",
+      "competitive": false,
+      "coop": false,
+      "id": "clmotherload",
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "localMultiplayer": false,
+      "multiplayer": false,
+      "notes": "Publisher lists the game as Single Player.",
+      "onlineMultiplayer": false,
+      "playersMax": 1,
+      "playersMin": 1,
+      "singleplayer": true,
+      "sources": [
+        {
+          "kind": "reference",
+          "note": "Publisher lists the game as Single Player.",
+          "url": "http://www.xgenstudios.com/play/motherload"
+        }
+      ],
+      "status": "verified"
     },
     "clmotoroadrash": {
       "aliases": [
@@ -28713,10 +31308,12 @@
     {
       "id": "clclmadnessambulation",
       "title": "Madness Ambulation",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -28726,8 +31323,8 @@
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Only a Flash archive listing; players and controls not stated."
     },
     {
       "id": "clclover",
@@ -41669,29 +44266,33 @@
     {
       "id": "clhitstunfly",
       "title": "Hitstun Fly",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Creator lists local 1v1 plus CPU opponents; online is only planned."
     },
     {
       "id": "clhl2doom",
       "title": "HL2 Doom",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -41702,159 +44303,175 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "HL2 Doom;Half-Life 2: Doom - ------ unknown The two candidates are a Source mod and an HTML5 remake; the portal build is unconfirmed."
     },
     {
       "id": "clhobo",
       "title": "HOBO",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents keyboard-only controls and no multiplayer."
     },
     {
       "id": "clhobo2",
       "title": "HOBO 2: Prison Brawl",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Portal documents arrow keys with A/S actions and no multiplayer."
     },
     {
       "id": "clhobo3",
       "title": "HOBO 3: Wanted",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents keyboard-only controls."
     },
     {
       "id": "clhobo4",
       "title": "HOBO 4: Total War",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents keyboard-only controls."
     },
     {
       "id": "clhobo5",
       "title": "HOBO 5: Space Brawls",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents keyboard-only controls."
     },
     {
       "id": "clhobo6",
       "title": "HOBO 6: Hell",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents keyboard-only controls."
     },
     {
       "id": "clhobo7",
       "title": "HOBO 7: Heaven",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents keyboard-only controls."
     },
     {
       "id": "clhobovszombies",
       "title": "Hobo vs Zombies",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Kongregate credits AgeOfWind; player count not published."
     },
     {
       "id": "clhoennslastwish",
@@ -41880,40 +44497,46 @@
     {
       "id": "clholebattle",
       "title": "Hole Battle",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher lists a multiplayer .io build; lobby size not published."
     },
     {
       "id": "clholeio",
       "title": "Hole.io",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [
+        "localMultiplayer"
+      ],
+      "sources": 1,
+      "outstanding": "Official site states browser multiplayer against real players in 2-minute rounds."
     },
     {
       "id": "clhollowknight",
@@ -42000,10 +44623,12 @@
     {
       "id": "clhotwax",
       "title": "Hotwax",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -42014,26 +44639,28 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "Hot Wax;Hotwax - ------ unknown Only a desktop itch.io puzzler shares the name; no browser build found."
     },
     {
       "id": "clhouseofhazards",
       "title": "House of Hazards",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Publisher states 1-4 local players, two keyboard and two gamepad seats."
     },
     {
       "id": "clhoverracerdrive",
@@ -42101,67 +44728,75 @@
     {
       "id": "clhungryknight",
       "title": "Hungry Knight",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Team Cherry jam game; wiki documents keyboard play only."
     },
     {
       "id": "clhungrylamu",
       "title": "Hungry Lamu",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Developer page lists HTML5 and Windows with no multiplayer."
     },
     {
       "id": "clhyppersandbox",
       "title": "Hypper Sandbox",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [
+        "localMultiplayer"
+      ],
+      "sources": 1,
+      "outstanding": "Publisher lists solo and online play; max player count not published."
     },
     {
       "id": "clicantbelievegoogleflaggedmeforthenameofthefilelol",
       "title": "Icant Believe Google Flagged Me for the Name of the File LOL",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -42172,7 +44807,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No developer, store or wiki page for this title exists."
     },
     {
       "id": "clice-age-baby",
@@ -42217,40 +44852,45 @@
     {
       "id": "clicedodo",
       "title": "Icedodo",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Publisher tags 1 Player; official site documents WASD/Space steering."
     },
     {
       "id": "clicefishing",
       "title": "Ice Fishing",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents a single-player fishing sim with reel controls."
     },
     {
       "id": "clicypurplehead",
@@ -42276,40 +44916,45 @@
     {
       "id": "clidlebreakout",
       "title": "Idle Breakout",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Creator lists Mouse as the only input for this idle game."
     },
     {
       "id": "clidledice",
       "title": "Idle Dice",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents mouse and Space; a dice-duel mode muddies the multiplayer flag."
     },
     {
       "id": "clidlefootballmanager",
@@ -42419,21 +45064,24 @@
     {
       "id": "climpossiblequiz--1",
       "title": "Impossible Quiz",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Encyclopedia lists single-player point-and-click play."
     },
     {
       "id": "climpossiblequiz2",
@@ -42499,40 +45147,45 @@
     {
       "id": "clinfinitecraft",
       "title": "Infinite Craft",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Official page: drag elements together to craft, single-player."
     },
     {
       "id": "clinkgame",
       "title": "Ink Game",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Only school portals document it; developer credit Lxenardoo."
     },
     {
       "id": "clinkwell--v1-04",
@@ -42556,21 +45209,23 @@
     {
       "id": "clinnkeeper",
       "title": "Innkeeper",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents mouse-first controls with W/S scrolling."
     },
     {
       "id": "clinsidestory",
@@ -42594,78 +45249,87 @@
     {
       "id": "clinsomniary",
       "title": "Insomniary",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Developer page states Players 1, keyboard control, browser platform."
     },
     {
       "id": "clintellisphere",
       "title": "Intellisphere",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Developer documents keyboard and gamepad flight controls."
     },
     {
       "id": "clintoruins",
       "title": "Into Ruins",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Developer documents turn-based keyboard play; web build gained touch in v1.06."
     },
     {
       "id": "clintospace",
       "title": "Into Space",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents arrow or mouse steering."
     },
     {
       "id": "clintospace2",
@@ -42733,59 +45397,66 @@
     {
       "id": "clintrusion",
       "title": "Intrusion",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Wiki documents single-player and keyboard/mouse for the 2008 Flash original."
     },
     {
       "id": "cliqball",
       "title": "IQ Ball",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Publisher documents browser and mobile with tap or mouse grappling."
     },
     {
       "id": "clironsnout",
       "title": "Iron Snout",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Browser build is one-player; console ports add local two-player."
     },
     {
       "id": "clironsoldier",
@@ -42809,21 +45480,23 @@
     {
       "id": "clirori",
       "title": "Irori",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Developer lists a solo narrative prototype."
     },
     {
       "id": "clitgetssolonelyhere",
@@ -42849,40 +45522,45 @@
     {
       "id": "cliwbtg",
       "title": "IWBTG",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Original is a Windows single-player keyboard release."
     },
     {
       "id": "cljacksmith",
       "title": "Jacksmith",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents click-and-drag crafting with number keys."
     },
     {
       "id": "cljacksmithencryptedorsmthn",
@@ -42908,10 +45586,12 @@
     {
       "id": "cljailbreakobbbobob",
       "title": "Jailbreak Obby",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -42922,7 +45602,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No developer, store or wiki page for this exact title exists."
     },
     {
       "id": "cljamesbondjr",
@@ -42948,21 +45628,24 @@
     {
       "id": "cljazzjackrabbit",
       "title": "Jazz Jackrabbit",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Encyclopedia lists the 1994 original as single-player with keyboard and gamepad."
     },
     {
       "id": "cljazzjackrabbit2",
@@ -42988,10 +45671,12 @@
     {
       "id": "cljefflings",
       "title": "Jefflings",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -43002,7 +45687,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Only unrelated Jeff games were found."
     },
     {
       "id": "cljellydadhero",
@@ -43028,59 +45713,66 @@
     {
       "id": "cljellydrift",
       "title": "Jelly Drift",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Official build is a desktop download, so the browser copy is unverified."
     },
     {
       "id": "cljellymario",
       "title": "Jelly Mario",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Official page confirms a desktop browser build with arrow keys and no mobile support."
     },
     {
       "id": "cljellytruck",
       "title": "Jelly Truck",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Portal documents arrow-key driving; no original developer page."
     },
     {
       "id": "cljellytruckgood",
@@ -43148,21 +45840,24 @@
     {
       "id": "cljetrush",
       "title": "Jetrush",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Publisher tags 1 Player; the two-player mode belongs to the sequel."
     },
     {
       "id": "cljetskiracing",
@@ -43188,10 +45883,12 @@
     {
       "id": "cljmocraft",
       "title": "JMO Craft",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-w",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43202,7 +45899,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No page for this title found."
     },
     {
       "id": "cljohnnytrigger",
@@ -43227,21 +45924,24 @@
     {
       "id": "cljohnnyupgrade",
       "title": "Johnny Upgrade",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Publisher lists the game as Single Player."
     },
     {
       "id": "cljojobaps1",
@@ -43286,10 +45986,12 @@
     {
       "id": "cljourneydownhill",
       "title": "Journey Downhill",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -43300,7 +46002,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No crawlable source identified this title."
     },
     {
       "id": "cljoustarcade",
@@ -43324,29 +46026,33 @@
     {
       "id": "cljsvecx",
       "title": "JSVecx",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Author's repo describes a Vectrex emulator; modes depend on the loaded ROM."
     },
     {
       "id": "cljumbomario",
       "title": "Jumbo Mario",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43357,7 +46063,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Only a metadata-free embed page exists."
     },
     {
       "id": "cljump",
@@ -43381,10 +46087,12 @@
     {
       "id": "cljumpingshell",
       "title": "Jumping Shell",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43395,7 +46103,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No identifiable source found."
     },
     {
       "id": "cljunglebooksnes",
@@ -43440,10 +46148,12 @@
     {
       "id": "cljurassicpark",
       "title": "Jurassic Park",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43454,15 +46164,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Name matches many unrelated titles across consoles and portals."
     },
     {
       "id": "cljustaplatformer",
       "title": "Just a Platformer",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43473,7 +46185,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Generic title with no uniquely matching documented release."
     },
     {
       "id": "cljustaplatformere",
@@ -43520,21 +46232,24 @@
     {
       "id": "cljustfalllol",
       "title": "Just Fall LOL",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 3,
+      "verifiedFields": [
+        "aliases",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Casual, competitive and custom modes with matchmaking; cap unconfirmed by developer."
     },
     {
       "id": "cljusthitthebutton",
@@ -43560,10 +46275,12 @@
     {
       "id": "cljustinclient",
       "title": "Justin Client",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43574,7 +46291,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No verifiable game or tool found."
     },
     {
       "id": "cljustoneboss",
@@ -43621,48 +46338,56 @@
     {
       "id": "clkalikan",
       "title": "Kalikan",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "coop",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Author documents a PICO-8 bullet-hell with keyboard controls; co-op marked no."
     },
     {
       "id": "clkanyezone",
       "title": "Kanye Zone",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Encyclopedia lists a single-player browser game with arrow keys and space."
     },
     {
       "id": "clkapi",
       "title": "Kapi",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43673,15 +46398,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No reliable match for this title."
     },
     {
       "id": "clkaratebros",
       "title": "Karate Bros",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43692,45 +46419,50 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No documented release matched this title."
     },
     {
       "id": "clkarlson",
       "title": "Karlson",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "multiplayer",
+        "onlineMultiplayer",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Store lists single-player and online PvP with partial controller support."
     },
     {
       "id": "clkartbros",
       "title": "Kart Bros",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Official site documents .io racing controls; secondary sources disagree on the cap."
     },
     {
       "id": "clkengriffeyjr",
@@ -43776,10 +46508,12 @@
     {
       "id": "clkeroseneclient",
       "title": "Kerosene Client",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43790,7 +46524,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No verifiable client could be identified."
     },
     {
       "id": "clkillerinstinct",
@@ -43814,10 +46548,12 @@
     {
       "id": "clkillover",
       "title": "Kill Over",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -43828,7 +46564,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No source matched this title."
     },
     {
       "id": "clkilltheiceagebabyadventure",
@@ -44187,10 +46923,12 @@
     {
       "id": "clkittencannon",
       "title": "Kitten Cannon",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -44201,45 +46939,51 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Only an unrelated VR game shares the name."
     },
     {
       "id": "clklifur",
       "title": "Klifur",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Original HTML5 build is mouse-only; the 2026 Steam version is a remake."
     },
     {
       "id": "clknifehit",
       "title": "Knife Hit",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Ketchapp app tagged Single player and Offline; browser build unverified."
     },
     {
       "id": "clknightmaretower",
@@ -44263,10 +47007,12 @@
     {
       "id": "clknockknock",
       "title": "Knock Knock",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -44277,15 +47023,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Multiple unrelated games share this name."
     },
     {
       "id": "clkonkrio",
       "title": "Konkrio",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -44296,53 +47044,60 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No documented release matched this title."
     },
     {
       "id": "clkoopasrevenge",
       "title": "Koopa's Revenge",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Developer page links the Newgrounds release; two similar fan games share the name."
     },
     {
       "id": "clkourio",
       "title": "Kour.io",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Official site states a free multiplayer online FPS; no per-match cap published."
     },
     {
       "id": "clkrillion",
       "title": "Krillion",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -44353,7 +47108,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No documented release matched this title."
     },
     {
       "id": "clkrillion-backup",
@@ -44377,10 +47132,12 @@
     {
       "id": "clks2teams",
       "title": "KS 2 Teams",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -44391,7 +47148,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "KS 2 Teams - ------ unknown Abbreviated title with no verifiable match."
     },
     {
       "id": "cllaceysflashgames",
@@ -44417,10 +47174,12 @@
     {
       "id": "cllambdaclient",
       "title": "Lambda Client",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -44431,7 +47190,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown The only match is a Minecraft Java mod, not a browser game."
     },
     {
       "id": "cllastfirered",
@@ -44455,10 +47214,12 @@
     {
       "id": "cllasthorizon",
       "title": "Last Horizon",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -44469,15 +47230,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Several unrelated games share this name."
     },
     {
       "id": "cllaststand",
       "title": "Last Stand",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -44488,7 +47251,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Ambiguous name not tied to a specific build."
     },
     {
       "id": "cllaststand2",
@@ -44514,21 +47277,24 @@
     {
       "id": "clleaderstrike",
       "title": "Leader Strike",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Portal lists an online Unity shooter with keyboard and mouse only."
     },
     {
       "id": "clleapandavoid2",
@@ -44596,21 +47362,24 @@
     {
       "id": "cllearntofly2hacked",
       "title": "Learn to Fly 2 Hacked",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Facts describe the official release; this hacked build's changes are undocumented."
     },
     {
       "id": "cllearntofly3",
@@ -44635,21 +47404,24 @@
     {
       "id": "cllearntofly3debug",
       "title": "Learn to Fly 3 Debug",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Facts describe the retail release; the debug build is undocumented."
     },
     {
       "id": "cllearntoflyidle",
@@ -44949,29 +47721,33 @@
     {
       "id": "clleveldevil",
       "title": "Level Devil",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Browser builds are single-player; the split-screen versus mode exists only in the Steam release."
     },
     {
       "id": "clleverwarriors",
       "title": "Lever Warriors",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -44982,7 +47758,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No documented release matched this title."
     },
     {
       "id": "cllightitup",
@@ -45008,10 +47784,12 @@
     {
       "id": "cllilrunmo",
       "title": "Lil Runmo",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -45022,7 +47800,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Abbreviation could refer to either fan game."
     },
     {
       "id": "cllinerider",
@@ -45108,29 +47886,33 @@
     {
       "id": "cllittlerunmo",
       "title": "Little Runmo",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Creator page documents keyboard and controller support."
     },
     {
       "id": "cllockthedoor",
       "title": "Lock the Door",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -45141,7 +47923,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No documented release could be matched."
     },
     {
       "id": "clloderunner",
@@ -45165,10 +47947,12 @@
     {
       "id": "cllonewolf",
       "title": "Lone Wolf",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -45179,7 +47963,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Highly ambiguous name; a similarly titled browser game is a different product."
     },
     {
       "id": "cllosangelesshark",
@@ -45205,21 +47989,24 @@
     {
       "id": "cllowknight",
       "title": "Hollow Knight (Alt)",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-w",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Official game is strictly single-player; this alt build looks like an unofficial port."
     },
     {
       "id": "clloz1",
@@ -45327,10 +48114,12 @@
     {
       "id": "cllse",
       "title": "LSE",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -45341,15 +48130,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Acronym with no identifiable game behind it."
     },
     {
       "id": "clluckyblocks",
       "title": "Lucky Blocks",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -45360,15 +48151,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Generic title shared by Minecraft minigames and clones."
     },
     {
       "id": "cllumberobby",
       "title": "Lumber Obby",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -45379,26 +48172,28 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No verifiable release matched this title."
     },
     {
       "id": "cllummm",
       "title": "Lummm",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Creator page documents a Unity platformer with re-bindable controls."
     },
     {
       "id": "clmachrider",
@@ -45713,21 +48508,24 @@
     {
       "id": "clmadnessaccelerant",
       "title": "Madness Accelerant",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-x",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Newgrounds release notes document mouse aiming; single-player."
     },
     {
       "id": "clmadnesscombatdefense",
@@ -45774,10 +48572,12 @@
     {
       "id": "clmadnessgemini",
       "title": "Madness Gemini",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -45788,45 +48588,50 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No reliable source found for this title."
     },
     {
       "id": "clmadnesshydraulic",
       "title": "Madness Hydraulic",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Publisher lists the game as Single Player."
     },
     {
       "id": "clmadnessinteractive",
       "title": "Madness Interactive",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Wiki documents story, challenge and experiment modes with keyboard bindings."
     },
     {
       "id": "clmadnessoffcolor",
@@ -45852,10 +48657,12 @@
     {
       "id": "clmadnesspremediation",
       "title": "Madness Premediation",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -45866,34 +48673,38 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No reliable source found for this title."
     },
     {
       "id": "clmadnessretaliation",
       "title": "Madness Retaliation",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
         "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher lists the game as Single Player."
     },
     {
       "id": "clmadnesss2010",
       "title": "Madness 2010",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -45904,15 +48715,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Likely a Madness Day 2010 entry; the exact game is unidentified."
     },
     {
       "id": "clmadnessstand",
       "title": "Madness Stand",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -45923,7 +48736,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No reliable source found for this title."
     },
     {
       "id": "clmadskillsmotocross2",
@@ -45949,10 +48762,12 @@
     {
       "id": "clmadstick",
       "title": "Mad Stick",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-x",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -45963,7 +48778,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No documented release matched this title."
     },
     {
       "id": "clmadstuntcars2",
@@ -46073,10 +48888,12 @@
     {
       "id": "clmami",
       "title": "Mami",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -46087,15 +48904,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No reliable source found for this title."
     },
     {
       "id": "clmanagod",
       "title": "Managod",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -46106,7 +48925,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No reliable source found for this title."
     },
     {
       "id": "clmarbleracer-1",
@@ -46132,21 +48951,23 @@
     {
       "id": "clmari0",
       "title": "Mari0",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Official feature list states 4-player simultaneous co-op."
     },
     {
       "id": "clmario-party-advance",
@@ -46191,21 +49012,23 @@
     {
       "id": "clmario64webgl",
       "title": "Mario 64 WebGL",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 3,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Several unrelated browser ports exist, so features vary by build."
     },
     {
       "id": "clmarioandluigisuperstarsaga",
@@ -46271,21 +49094,24 @@
     {
       "id": "clmariocombat",
       "title": "Mario Combat",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Portal tags the 2008 Flash brawler Single-player."
     },
     {
       "id": "clmariogolf",
@@ -46416,21 +49242,23 @@
     {
       "id": "clmariomadness",
       "title": "Mario Madness",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "HTML5 top-down shooter; an FNF mod shares the name."
     },
     {
       "id": "clmariomakersnes",
@@ -46633,21 +49461,24 @@
     {
       "id": "clmariovsluigi",
       "title": "Mario vs Luigi",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Creator states 2-10 player online remake; a DS homebrew shares the name."
     },
     {
       "id": "clmarvelsuperheroesarcade",
@@ -46774,29 +49605,34 @@
     {
       "id": "clmatrixrampage",
       "title": "Matrix Rampage",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "MobyGames lists one player with keyboard and mouse."
     },
     {
       "id": "clmattv2",
       "title": "Matt V2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -46807,7 +49643,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No reliable source found for this title."
     },
     {
       "id": "clmauimallard",
@@ -46850,10 +49686,12 @@
     {
       "id": "clmcfpsfbhd",
       "title": "MCFP SF BHD",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -46864,7 +49702,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Abbreviation could not be matched to any game."
     },
     {
       "id": "clmcraerally",
@@ -46907,21 +49745,23 @@
     {
       "id": "clmeatboyflash",
       "title": "Meat Boy (Flash)",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Tagged Keyboard Only; this is the 2008 Flash prototype."
     },
     {
       "id": "clmedalofhonor-1",
@@ -46945,21 +49785,23 @@
     {
       "id": "clmedievalshark",
       "title": "Medieval Shark",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents arrow keys and an attack key."
     },
     {
       "id": "clmedievil",
@@ -46983,10 +49825,12 @@
     {
       "id": "clmegacd",
       "title": "Megacd",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -46997,34 +49841,39 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Only emulator documentation matches this name."
     },
     {
       "id": "clmegachess",
       "title": "Mega Chess",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "multiplayer",
+        "onlineMultiplayer",
+        "competitive",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
         "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "localMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Portal describes a multiplayer turn-based chess battle royale."
     },
     {
       "id": "clmegaclient",
       "title": "Mega Client",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -47035,7 +49884,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Could not be matched to a verifiable game."
     },
     {
       "id": "clmegaman",
@@ -47573,40 +50422,45 @@
     {
       "id": "clmegaminer",
       "title": "Mega Miner",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Tagged Single player; publisher documents arrow keys and space."
     },
     {
       "id": "clmelonplayground",
       "title": "Melon Playground",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [
+        "localMultiplayer"
+      ],
+      "sources": 1,
+      "outstanding": "Store tags single-player; a later version added multiplayer per the wiki."
     },
     {
       "id": "clmeowuwu",
@@ -47922,21 +50776,24 @@
     {
       "id": "clmiamishark",
       "title": "Miami Shark",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Wiki states single-player with arrow keys and Ctrl."
     },
     {
       "id": "clmickeymaniasnes",
@@ -47960,21 +50817,23 @@
     {
       "id": "clmicrolife",
       "title": "Micro Life",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents click-and-drag feeding; another Micro Life exists."
     },
     {
       "id": "clmicromages",
@@ -48019,21 +50878,23 @@
     {
       "id": "clmightyknight",
       "title": "Mighty Knight",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents keyboard controls only."
     },
     {
       "id": "clmightyknight2",
@@ -48059,10 +50920,12 @@
     {
       "id": "clmimic",
       "title": "Mimic",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -48073,7 +50936,7 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Two unrelated games share the name; which build this row is is unconfirmed."
     },
     {
       "id": "clminceraft-i-notmine_v6-1",
@@ -48099,10 +50962,12 @@
     {
       "id": "clmindscape",
       "title": "Mindscape",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "flash",
       "unknownFields": [
         "players",
@@ -48113,15 +50978,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Identity uncertain; no player modes published."
     },
     {
       "id": "clmindwave",
       "title": "Mind Wave",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -48132,26 +50999,28 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Only an unreleased Steam title matches."
     },
     {
       "id": "clminecaves",
       "title": "Mine Caves",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents mouse or arrow/WASD controls."
     },
     {
       "id": "clminecraft1-8-8",
@@ -48218,135 +51087,152 @@
     {
       "id": "clminecraftshooter",
       "title": "Minecraft Shooter",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Portal documents keyboard/mouse and mobile support."
     },
     {
       "id": "clmineshooter",
       "title": "Mine Shooter",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "unity",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Page describes a single-player first-person shooter with WASD and mouse."
     },
     {
       "id": "clminesweeperplus",
       "title": "Minesweeper Plus",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Browser build documents left-click reveal and right-click flag."
     },
     {
       "id": "clminhero",
       "title": "Minhero",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "flash",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents arrow/WASD movement and space."
     },
     {
       "id": "clminicrossword",
       "title": "Mini Crossword",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Official help page documents web and app play of a single-solver puzzle."
     },
     {
       "id": "clminiflips",
       "title": "Mini Flips",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Publisher tags one player and documents keyboard, mouse and touch."
     },
     {
       "id": "clminimart",
       "title": "Mini Mart",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Only My Mini Mart is verifiable; click-and-drag shop management."
     },
     {
       "id": "clminishooters",
@@ -48843,59 +51729,66 @@
     {
       "id": "clmomoscrushers",
       "title": "Momo Crushers",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
-        "inputs",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Web build is Unity with keyboard and mouse; player mode unstated."
     },
     {
       "id": "clmoneyrush",
       "title": "Money Rush",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "unity",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Portal documents a one-player mouse runner; several runners share the name."
     },
     {
       "id": "clmonkeymart",
       "title": "Monkey Mart",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "html5",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Store tags Single player."
     },
     {
       "id": "clmonkeymartenc",
@@ -48921,10 +51814,12 @@
     {
       "id": "clmonsterderby",
       "title": "Monster Derby",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "unity",
       "unknownFields": [
         "players",
@@ -48935,15 +51830,17 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown Only a 1994 board game is verifiable."
     },
     {
       "id": "clmonsterswing",
       "title": "Monsters Wing",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "unknown",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases"
+      ],
       "platform": "html5",
       "unknownFields": [
         "players",
@@ -48954,26 +51851,28 @@
         "onlineMultiplayer"
       ],
       "sources": 0,
-      "outstanding": null
+      "outstanding": "- ------ unknown No reliable source found for this title."
     },
     {
       "id": "clmonstertracks",
       "title": "Monster Tracks",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
+      "status": "partial",
+      "batch": "batch-y",
+      "aliases": 1,
+      "verifiedFields": [
+        "aliases",
+        "singleplayer",
+        "players",
+        "inputs"
+      ],
       "platform": "html5",
       "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
         "multiplayer",
         "localMultiplayer",
         "onlineMultiplayer"
       ],
-      "sources": 0,
-      "outstanding": null
+      "sources": 1,
+      "outstanding": "Publisher documents keyboard, mouse and touch controls for one vehicle."
     },
     {
       "id": "clmonstertruckcurfew",
@@ -49234,21 +52133,24 @@
     {
       "id": "clmotherload",
       "title": "Motherload",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
+      "status": "verified",
+      "batch": "batch-y",
+      "aliases": 2,
+      "verifiedFields": [
+        "aliases",
         "singleplayer",
         "multiplayer",
         "localMultiplayer",
-        "onlineMultiplayer"
+        "onlineMultiplayer",
+        "coop",
+        "competitive",
+        "players",
+        "inputs"
       ],
-      "sources": 0,
-      "outstanding": null
+      "platform": "flash",
+      "unknownFields": [],
+      "sources": 1,
+      "outstanding": "Publisher lists the game as Single Player."
     },
     {
       "id": "clmotoroadrash",

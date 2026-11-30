@@ -306,3 +306,94 @@ three-token query is in the tens of milliseconds rather than single digits.
 - 96 entries have no platform marker at all; 5 reference files that are not on
   disk.
 - No artwork was added, and no new third-party assets or services were used.
+
+## 13. Automated extraction layers (this session)
+
+Manual per-game research was the throughput bottleneck (12 subagents produced 98
+games). Two non-manual layers were added before more agents were dispatched.
+
+### 13.1 Artifact extractor — `scripts/run44/extract-artifacts.mjs`
+
+Reads every shipped wrapper and records what the wrapper itself declares, never
+what the title implies. Output: `docs/run44/artifacts.json` (provenance
+`local-artifact`).
+
+| Measure | Value |
+| --- | --- |
+| Catalog rows scanned | 2,708 |
+| Wrappers exposing an asset URL | 1,333 |
+| Asset filenames yielding a name | 1,311 |
+| Emulated ROMs yielding a region tag | 306 |
+| Unique Unity build manifests reachable | 53 (40 returned `productName`) |
+| Rows pointing at one *shared* asset URL | 26 groups |
+
+Two genuine catalog defects surfaced and were **not** silently repaired:
+
+- `clbloons`, `clbloons2`, `clbloonspp1`, `clbloonspp2`, `clbloonspp3` all load the
+  same `bloons.swf`; `cljetrush`/`clleaderstrike`/`clpixelcombat2`/`clslope3` share
+  one build. Five rows ship one game.
+- 122 rows reference an asset whose filename is a placeholder (`i-forgot`).
+
+Both belong to the missing-file work owned by the runtime-classification run, so
+they are recorded rather than repointed here.
+
+### 13.2 Derived metadata — `scripts/run44/derive-metadata.mjs`
+
+Deterministic, whole-catalog, and explicitly **not** research. Every value carries
+`status: "derived"`.
+
+- Title acronyms (`Bloons TD 5` → `BTD5`, `Super Mario World` → `SMW`) for 852 rows.
+- Unity build `productName` when it differs from the shelf title (16 rows).
+- Ambiguous inputs are refused: version-like numbers (`Famidash 1.2.8`), embedded
+  numerals (`Super Mario 3 Mix`) and all-caps initialisms (`Bloons TD 5`) produce no
+  acronym, because the result would be a name the game never has. `Five Nights at
+  Freddy's` correctly yields `FNF`, not `FNFS`.
+
+Derived records merge **below** research and are excluded from every researched or
+"verified alias" total, so the manifest cannot be inflated by them.
+
+### 13.3 Import sanitiser — `scripts/run44/import-tsv.mjs`
+
+Batch data is written as compact TSV (`docs/run44/research-tsv/`) and expanded into
+validated JSON. Columns are located by shape, not position, after a column-drift
+bug produced invalid batches. Three rules prevent overstatement:
+
+- a capability claim with no source URL is **dropped** and the record becomes `unknown`;
+- a note naming a port, remaster, re-release or "different game" demotes the record to
+  `partial`;
+- `verified` requires a player range plus both single/multiplayer set.
+
+7 of 270 imported records were demoted by these rules; 22 with claims and no source
+had those claims stripped.
+
+## 14. Coverage after this session
+
+| Field | Entries | Share of 2,708 |
+| --- | --- | --- |
+| Platform (verified from artifact) | 2,617 | 96.6% |
+| Researched record (any) | 562 | 20.8% |
+| Any alternative name (researched + derived) | 1,291 | 47.7% |
+| — researched alternative names only | 496 | 18.3% |
+| Player-count range | 263 | 9.7% |
+| Singleplayer flag | 282 | 10.4% |
+| Multiplayer flag | 219 | 8.1% |
+| Local multiplayer flag | 179 | 6.6% |
+| Online multiplayer flag | 171 | 6.3% |
+| Co-op flag | 148 | 5.5% |
+| Competitive flag | 185 | 6.8% |
+| Input methods (researched) | 328 | 12.1% |
+| Input methods (researched + runtime) | ~1,600 | Flash and EmulatorJS rows inherit documented runtime input |
+
+Research status split: 105 verified, 283 partial, 174 explicitly unresolved.
+
+## 15. Verification after the automated layers
+
+- `bun test tests/run44-*.test.mjs` — 26 pass, 0 fail.
+- `npm run typecheck` — exit 0.
+- `npm run build` — exit 0, 2,672.69 kB / 452.06 kB gzip (baseline 410.26 kB).
+- Headless Chromium (`scripts/qa/run44-filter-check.mjs`): 2,708 cards, Flash 513,
+  Flash + multiplayer 17, clear-one 102, clear-all 2,708 with chips gone,
+  `BTD5` → 5 results with `BTD 5` and `Bloons TD 5` first, 0 console errors.
+
+The multiplayer facet rising from 10 to 17 is the expected effect of sourced
+multiplayer flags for 219 entries; it is not a filter change.
