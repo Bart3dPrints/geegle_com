@@ -169,6 +169,43 @@ environment facts changed the result:
   number, a real merge time and newest-first order, and looks up the historical
   PRs by number instead of by position.
 
+## Integration notes for Run 6 (final checkpoint)
+
+`origin/main` is 8 commits ahead (PRs 24–28 merged). This branch is **6 commits
+ahead** and has not been rebased or merged into main, so PR #25 reports
+`mergeable_state: dirty`. The conflict surface is small and contains **no
+migrations**:
+
+```
+scripts/changelog-notes.json
+src/App.tsx
+src/components/Chat.tsx
+src/components/Settings.tsx
+src/data/changelog.json
+tests/changelog.test.mjs
+tests/personalization.test.mjs
+```
+
+Every migration file merged cleanly in a dry-run merge, and `0015`–`0019` exist
+only here plus the other run's branches, numbered as agreed. Integration order
+that keeps this branch's evidence valid:
+
+1. Merge main into `feature/geegle-run4-3a` (or rebase onto it) and resolve the
+   seven files above, keeping Run 4.3C's onboarding/spotlight code in `App.tsx`
+   and `Settings.tsx` alongside the Run 4.3A surfaces described in this file.
+2. Run `bun test tests`, `bun run typecheck`, `bun run lint`, `bun run build`,
+   then `scripts/qa/run43a-db-features.sql` and
+   `scripts/qa/run43a-recovery-integration.sql` on a fresh chain database.
+3. Re-run the browser suites with `GEEGLE_BASE` pointed at your own dev server
+   (5176 can be owned by another workspace) and, if a Realtime host with ≥ 4 GB
+   is available, `scripts/qa/run43a-realtime.mjs`.
+4. Nothing in this branch writes production. Migrations `0009`–`0019` still
+   await owner approval, a verified backup and `pg_cron`.
+
+No local-only work is required for the checkpoint: the working tree is clean
+apart from `src/data/changelog.json`, which is another run's in-flight
+generated data and was deliberately not committed.
+
 ## Known limitations / blockers
 
 - **Realtime is only partly verified.** The recovery stack had no Realtime
