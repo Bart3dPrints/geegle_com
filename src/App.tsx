@@ -1056,20 +1056,6 @@ export default function App() {
     void performLaunch(target);
   }, [pendingLaunch, performLaunch, userId]);
 
-  // A game card shared into a DM, group or public conversation carries only the
-  // permanent catalog id. Resolve it against the real catalog here, so a card
-  // opens the exact entry and an unknown id is ignored rather than guessed.
-  useEffect(() => {
-    const openSharedGame = (event: Event) => {
-      const gameId = (event as CustomEvent<string>).detail;
-      if (typeof gameId !== 'string') return;
-      const entry = SEARCHABLE.find((item) => item.id === gameId);
-      if (entry) void launch(entry);
-    };
-    window.addEventListener('geegle:open-game', openSharedGame);
-    return () => window.removeEventListener('geegle:open-game', openSharedGame);
-  }, [launch]);
-
   const continueAsGuest = (permanent = false) => {
     dismissReminder();
     if (permanent) {
@@ -1132,11 +1118,15 @@ export default function App() {
     };
   }, [userId]);
 
-  // Shared game and collection cards in Chat resolve through this shell. The
-  // stable identifier is looked up in the live catalog, never trusted as a URL.
+  // Shared game and collection cards in Chat resolve through this shell. A card
+  // carries only the permanent catalog id; it is looked up in the live catalog,
+  // never trusted as a URL, and an unknown id is ignored rather than guessed.
+  // This is the single listener for the event: a second one would launch the
+  // same game twice for every shared card click.
   useEffect(() => {
     const openGame = (event: Event) => {
       const id = (event as CustomEvent<string>).detail;
+      if (typeof id !== 'string') return;
       const game = SEARCHABLE.find((entry) => entry.id === id);
       if (game) void launch(game);
     };
@@ -1316,7 +1306,7 @@ export default function App() {
         className={`geegle-header top-0 z-40 ${chromeClass}`}
         style={{ backgroundColor: 'var(--geegle-header)' }}
       >
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-3 py-1 sm:gap-1.5 sm:px-5">
           <button
             className="geegle-wordmark mr-1"
             onClick={() => void openLanding()}
@@ -1463,7 +1453,7 @@ export default function App() {
             {TABS.map((t) => (
               <button
                 key={t}
-                className={`relative flex flex-1 items-center justify-center gap-1.5 px-3 py-3 text-[15px] font-medium capitalize transition-colors sm:flex-none sm:px-8 ${
+                className={`relative flex flex-1 items-center justify-center gap-1.5 px-2 py-1.5 text-sm font-medium capitalize transition-colors sm:flex-none sm:px-6 ${
                   tab === t
                     ? 'text-neutral-900'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -1534,7 +1524,7 @@ export default function App() {
 
         {tab === 'games' && !layoutHidden.includes('categories') && (
           <div className="border-t border-neutral-200 dark:border-[var(--geegle-border)]">
-            <div className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6">
+            <div className="mx-auto max-w-7xl px-3 py-1 sm:px-5">
               <div className="flex items-center gap-2">
                 <button
                   type="button"

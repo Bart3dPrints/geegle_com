@@ -1,3 +1,8 @@
+> **Archived 2026-11-30.** This is the Run 2 completion queue, kept as historical
+> evidence only. The single outstanding-issues list is `RELEASE_BACKLOG.md` at the
+> repository root. Per-run reports referenced below now live in `docs/archive/`,
+> so their `docs/…` links resolve to files in this folder.
+
 # Geegle project completion queue
 
 Track: project development.

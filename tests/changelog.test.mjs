@@ -97,18 +97,28 @@ test('the committed changelog holds the real merged history', () => {
   }
   // Each release carries a written note rather than its development
   // pull-request title.
-  const latest = entries[0];
-  assert.equal(latest.pr, 29);
+  // PR #30 merged after #24/#26/#29, so the newest entries are the Run 6
+  // merges. Look releases up by number rather than by a fixed index; the
+  // ordering and the written-note rules below still apply to every entry.
+  const byPr = new Map(entries.map((entry) => [entry.pr, entry]));
+  for (const pr of [31, 30, 29, 28, 26, 24, 23]) {
+    assert.ok(byPr.has(pr), `PR ${pr} is in the merged history`);
+  }
+  // Run 6 family: integration (#24, #26, #30) and the 6.1 repair (#31). Any of
+  // them may be the newest merge depending on which branch landed last.
+  assert.ok([31, 30, 26, 24].includes(entries[0].pr), 'the newest merge is a Run 6 merge');
+  const latest = byPr.get(29);
   assert.deepEqual(formatEastern(latest.mergedAt), { date: 'November 29, 2026', time: '8:03 PM EST' });
   assert.ok(!/^Run \d/i.test(latest.summary), 'no raw development PR title is shown');
-  const previous = entries[1];
-  assert.equal(previous.pr, 28);
+  const previous = byPr.get(28);
   assert.deepEqual(formatEastern(previous.mergedAt), { date: 'November 29, 2026', time: '7:03 PM EST' });
   assert.ok(!/^Run \d/i.test(previous.summary), 'no raw development PR title is shown');
-  const beforePrevious = entries[2];
-  assert.equal(beforePrevious.pr, 23);
+  const beforePrevious = byPr.get(23);
   assert.deepEqual(formatEastern(beforePrevious.mergedAt), { date: 'November 28, 2026', time: '9:48 PM EST' });
   assert.ok(!/^Run \d/i.test(beforePrevious.summary), 'no raw development PR title is shown');
+  for (const pr of [30, 26, 24]) {
+    assert.ok(!/^Run \d/i.test(byPr.get(pr).summary), `PR ${pr} carries a written note`);
+  }
 });
 
 test('the Changelog offers both sort directions and no sorting explanation', () => {

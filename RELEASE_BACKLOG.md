@@ -1,7 +1,7 @@
 # Geegle release backlog
 
-Last updated: 30 November 2026, Run 6 integration
-(`feature/geegle-run6-integration`).
+Last updated: 30 November 2026, Run 6.1
+(`fix/geegle-run6-integration-cleanup`).
 
 Nothing here is cancelled. Each item keeps the workstream that owns it, what is
 actually missing, how to reproduce the gap, what it depends on, and what would
@@ -15,8 +15,8 @@ count as verification. Status vocabulary: **NOT STARTED**, **IN PROGRESS**,
 | # | Item | Status | Owner | How to reproduce / what is missing |
 | --- | --- | --- | --- | --- |
 | A1 | Live Supabase suites (presence, auth, cloud save) | BLOCKED | 4.3A / Run 5 | `bun test tests` skips 6 suites because `.env.qa.local` does not exist. Needs an isolated project fixture (authoring reference: `wkdlsaydqyymynoipmhl`), then re-run with real, disposable accounts. |
-| A2 | In-app startup sequence end-to-end | IMPLEMENTED BUT UNVERIFIED | 4.3C / Run 6 | Type `games` on the landing page and submit. In this session scripted clicks did not reach `openLibrary`, so the wordmark, hold, fade, chrome reveal, staggered cards and popup gating were not observed in the running app. Only unit tests cover the wiring. |
-| A3 | Startup Animation toggle in the running app | IMPLEMENTED BUT UNVERIFIED | Run 6 | Settings → Preferences → Startup Animation. Toggling off should open the library with no overlay; toggling on should play it on the next entry; signing in on a second device should show the same value. Unit-tested persistence only (`saveStartupAnimation`/`loadStartupAnimation`). |
+| A2 | In-app startup sequence end-to-end | PARTIALLY VERIFIED | 4.3C / Run 6.1 | Run 6.1 re-ran the entry in Chromium against a production build: typing `games` then pressing the landing search button reached `openLibrary` (history state `geegle-view: library`, library DOM present), so the unlock path works. The finished wordmark was rendered on its own and reads G‑e‑e‑g‑l‑e. Still not observed frame-by-frame in the running app: the stroke pacing, hold, fade, staggered cards and popup gating. Unit tests cover the wiring and total timing. |
+| A3 | Startup Animation toggle in the running app | IMPLEMENTED BUT UNVERIFIED | Run 6 | Settings → Preferences → Startup Animation. Toggling off should open the library with no overlay; toggling on should play it on the next entry; signing in on a second device should show the same value. Unit-tested persistence only (`saveStartupAnimation`/`loadStartupAnimation`); the setting still gates the sequence in `App.tsx`. |
 | A4 | Migrations `0015`–`0018` | NOT STARTED | 4.3A / 4.3B / Run 5 | Apply the chain to an empty database, then to a copy of the production schema level. Check RLS, grants, `SECURITY DEFINER`, `search_path`, recovery expiry, scheduled cleanup. No Postgres fixture was available in this environment. |
 | A5 | `vite dev` renders a blank page | NOT STARTED | Run 6 | `npx vite --host 127.0.0.1 --port 57123` loads every module with 200 but `#root` stays empty; `vite preview` of the production build renders fine. Needs triage of `installStorageGuard()` and the module graph in dev mode. |
 
@@ -89,5 +89,5 @@ count as verification. Status vocabulary: **NOT STARTED**, **IN PROGRESS**,
 | G3 | Xylora configuration | BLOCKED | External dependency; needs authorized owner work. Do not invent endpoints. |
 | G4 | Cloudflare deployment failures | BLOCKED | Historical deploy failures; no deploy was attempted in this run. |
 | G5 | Changelog contiguity | RESOLVED BY DESIGN | #28/#29 merged out of order, so PR numbers can never be contiguous again. The guard now requires the 1–23 series to be complete and no repeats. Recorded so this is not "fixed" later by deleting entries. |
-| G6 | Production migration rollout | NOT STARTED | See `docs/RUN6_COMPREHENSIVE_AUDIT.md` §12. Requires owner authorization and a verified backup. |
+| G6 | Production migration rollout | NOT STARTED | See `docs/RUN61_CHAT_REPAIR.md` and `docs/MIGRATION_SEQUENCE.md`. Requires owner authorization, a verified backup and `SUPABASE_DB_URL`; the ordered 0009–0019 runner is `scripts/qa/apply-run61-migrations.sh`. |
 | G7 | Remaining integration and security review | IN PROGRESS | RLS, grant and auth review of `0015`–`0018` is pending a database. |
