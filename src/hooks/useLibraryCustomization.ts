@@ -6,7 +6,7 @@
 // the same transaction as) a successful API call; failures surface as a sync
 // message rather than silently pretending to be saved.
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GameEntry } from '../types';
 import {
   loadLibraryPreferences,
@@ -570,12 +570,16 @@ export function useLibraryCustomization({
     return id ? gamesById.get(id) ?? null : null;
   }, [recent, knownIds, gamesById]);
 
-  const sortGames = (entries: GameEntry[]) => sortByRating(entries, ratings, prefs.ratingSort);
+  // One sort per rating data or sort mode change instead of one per App render.
+  const sortGames = useMemo(
+    () => (entries: GameEntry[]) => sortByRating(entries, ratings, prefs.ratingSort),
+    [ratings, prefs.ratingSort],
+  );
 
   const randomFrom = (entries: GameEntry[]): GameEntry | null =>
     entries.length ? entries[Math.floor(Math.random() * entries.length)] : null;
 
-  const infoFor = (game: GameEntry): InfoMenuActions => ({
+  const buildInfo = (game: GameEntry): InfoMenuActions => ({
     signedIn,
     isFavorite: favorites.includes(game.id),
     queued: queue.includes(game.id),
@@ -616,6 +620,44 @@ export function useLibraryCustomization({
     },
     onToggleDock: () => toggleDockEntry(game),
   });
+
+  // The information menu's actions are rebuilt only when their inputs change,
+  // never on a scroll frame, so every card keeps identical props while the
+  // visitor scrolls. The cache is bounded and replaced wholesale on a change.
+  const infoSignature = [
+    signedIn,
+    favorites,
+    queue,
+    dock,
+    nicknames,
+    notes,
+    ratings,
+    myRatings,
+    collections,
+    onLaunch,
+    onToggleFavorite,
+  ];
+  const infoCache = useRef<{ signature: unknown[]; map: Map<string, InfoMenuActions> }>({
+    signature: [],
+    map: new Map(),
+  });
+  const infoFor = (game: GameEntry): InfoMenuActions => {
+    const cache = infoCache.current;
+    if (
+      cache.signature.length !== infoSignature.length ||
+      infoSignature.some((value, index) => value !== cache.signature[index])
+    ) {
+      cache.signature = infoSignature;
+      cache.map = new Map();
+    }
+    let actions = cache.map.get(game.id);
+    if (!actions) {
+      if (cache.map.size > 600) cache.map.clear();
+      actions = buildInfo(game);
+      cache.map.set(game.id, actions);
+    }
+    return actions;
+  };
 
   return {
     prefs,

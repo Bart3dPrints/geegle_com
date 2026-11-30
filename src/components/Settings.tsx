@@ -927,12 +927,14 @@ export function Settings({
                     draft.ambient &&
                     !draft.performance.disableAmbient &&
                     !draft.performance.simplified &&
-                    !draft.performance.reduceBlur
+                    !draft.performance.reduceBlur &&
+                    !draft.performance.lowEndMode
                   }
                   wallpaperActive={
                     Boolean(draft.wallpaper) &&
                     !draft.performance.disableWallpaper &&
-                    !draft.performance.simplified
+                    !draft.performance.simplified &&
+                    !draft.performance.lowEndMode
                   }
                   wallpaperBytes={draft.wallpaper ? Math.round(draft.wallpaper.length * 0.75) : 0}
                 />

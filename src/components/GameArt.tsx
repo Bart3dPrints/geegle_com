@@ -1,16 +1,46 @@
+// Catalog artwork: one image per card, loaded only when the card is near the
+// viewport, decoded off the main thread, and started through a global queue that
+// keeps the number of simultaneous requests small.
+//
+// The card already reserves the image's box (the grid uses a fixed aspect
+// ratio), so a late image never shifts layout: a neutral placeholder sits in the
+// same space until the decoded image fades in.
+
 import { Image } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { artworkFor } from '../data/artworkManifest';
+import { scheduleArtworkLoad } from '../lib/artworkQueue';
 import type { GameEntry } from '../types';
 
 function ArtworkImage({ url, className }: { url?: string; className: string }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
+  const slot = useRef<{ done: () => void; cancel: () => void } | null>(null);
 
   useEffect(() => {
     setFailed(false);
     setLoaded(false);
+    setReady(false);
   }, [url]);
+
+  // Start at most MAX_CONCURRENT images at a time; a queued card that unmounts
+  // before its turn never issues a request at all.
+  useEffect(() => {
+    if (!url || failed || ready) return undefined;
+    const current = scheduleArtworkLoad(() => setReady(true));
+    slot.current = current;
+    return () => {
+      current.cancel();
+      current.done();
+      slot.current = null;
+    };
+  }, [url, failed, ready]);
+
+  const settle = () => {
+    slot.current?.done();
+    slot.current = null;
+  };
 
   if (!url || failed) {
     return (
@@ -25,14 +55,21 @@ function ArtworkImage({ url, className }: { url?: string; className: string }) {
 
   return (
     <img
-      src={url}
+      src={ready ? url : undefined}
       alt=""
       loading="lazy"
       decoding="async"
+      draggable={false}
       data-loaded={loaded ? 'true' : 'false'}
       className={`geegle-art object-contain ${className}`}
-      onLoad={() => setLoaded(true)}
-      onError={() => setFailed(true)}
+      onLoad={() => {
+        setLoaded(true);
+        settle();
+      }}
+      onError={() => {
+        setFailed(true);
+        settle();
+      }}
     />
   );
 }

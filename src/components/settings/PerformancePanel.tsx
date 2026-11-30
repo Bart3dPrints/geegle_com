@@ -104,6 +104,23 @@ export function PerformancePanel({
         These settings change what the browser actually draws. Your appearance choices are kept.
       </p>
 
+      <div className="rounded border border-[var(--geegle-border)] p-2">
+        <label className="flex items-start justify-between gap-3">
+          <span>
+            <span className="block text-sm">Low-end device mode</span>
+            <span className="block text-xs text-[var(--geegle-muted)]">
+              For slow Chromebooks and weak integrated graphics: no blur, no ambient wash, no wallpaper filtering, no decorative animation, and fewer cards kept mounted. Everything else stays exactly as you styled it. Suggested automatically on low-memory devices, and always yours to turn off.
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={perf.lowEndMode}
+            onChange={(event) => patch({ lowEndMode: event.target.checked })}
+          />
+        </label>
+      </div>
+
       <Toggle
         label="Disable nonessential animations"
         description="Card lifts, reveals and dialog transitions snap to their end state."
@@ -161,11 +178,13 @@ export function PerformancePanel({
       <div className="rounded border border-[var(--geegle-border)] p-2" aria-label="Measured rendering state">
         <p className="mb-1 text-xs text-[var(--geegle-muted)]">Active now</p>
         <ul className="space-y-0.5 text-xs">
+          <li>Low-end device mode: {perf.lowEndMode ? 'on' : 'off'}</li>
           <li>Ambient lighting: {ambientActive ? 'drawing' : 'not drawn'}</li>
           <li>Custom wallpaper: {wallpaperActive ? `drawing (${Math.round(wallpaperBytes / 1024)} KB)` : 'not drawn'}</li>
-          <li>Blur: {perf.reduceBlur || perf.simplified ? 'reduced' : 'on'}</li>
+          <li>Blur: {perf.reduceBlur || perf.simplified || perf.lowEndMode ? 'reduced' : 'on'}</li>
           <li>Artwork: {perf.prioritizeVisibleArtwork ? 'loaded when visible' : 'loaded immediately'}</li>
           <li>Offscreen sections: {perf.deferOffscreenSections ? 'paint deferred' : 'always painted'}</li>
+          <li>Catalog cards: {perf.lowEndMode ? 'visible plus a small buffer' : 'visible plus a 50-card buffer'}</li>
         </ul>
         <button type="button" className="btn-secondary mt-2 py-1 text-xs" onClick={measure} disabled={measuring}>
           {measuring ? <Loader2 size={13} className="animate-spin" /> : <Activity size={13} />} Measure frame timing
