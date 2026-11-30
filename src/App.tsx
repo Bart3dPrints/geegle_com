@@ -618,6 +618,25 @@ export default function App() {
 
   useEffect(() => () => window.clearTimeout(startupTimer.current), []);
 
+  // The authorized library entry is the transition the startup sequence
+  // belongs to: SearchLanding hands the visitor to the shell through
+  // openLibrary, the only path from the landing page into the library, and no
+  // reload, tab change or account switch reaches it. The stage is set in the
+  // same event as the view switch, so React commits one frame and the library
+  // is never painted before the wordmark.
+  const startStartup = useCallback(() => {
+    // A password unlock queued by the entry gate is this same visit; consume it
+    // so the sequence cannot play a second time.
+    consumeStartupPending();
+    if (reduceMotion) return;
+    window.clearTimeout(startupTimer.current);
+    setStartupStage('wordmark');
+  }, [reduceMotion]);
+
+  // Popups wait for the startup screen: an entry notice, release note, tour or
+  // reminder must not cover the wordmark or the reveal it is part of.
+  const startupRunning = startupStage !== 'off';
+
   // One animation per successful entry-password unlock. The pending flag is set
   // by the gate and consumed exactly once; reduced motion skips it entirely.
   useEffect(() => {
@@ -666,6 +685,7 @@ export default function App() {
     if (history.state?.geegleView !== 'library') {
       history.pushState({ geegleView: 'library' }, '', location.pathname + location.search);
     }
+    startStartup();
     setTab('games');
     setShowLanding(false);
   };
@@ -1385,7 +1405,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {reminderOpen && pendingLaunch && !tutorial.active && (
+        {reminderOpen && pendingLaunch && !tutorial.active && !startupRunning && (
           <AccountReminder
             onSignIn={() => {
               authFromReminderRef.current = true;
@@ -1412,7 +1432,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {noticeOpen && !showLanding && !tutorial.active && (
+        {noticeOpen && !showLanding && !tutorial.active && !startupRunning && (
           <LibraryNotice
             onDismiss={() => setNoticeOpen(false)}
             onDismissForever={() => {
@@ -1448,7 +1468,7 @@ export default function App() {
 
       <main className={`mx-auto max-w-7xl px-4 py-8 sm:px-6 ${chromeClass}`}>
         <AnimatePresence>
-          {releaseLoaded && !releaseDismissed && shouldAnnounceRelease(releaseAck, RELEASE_VERSION) && (
+          {releaseLoaded && !releaseDismissed && !startupRunning && shouldAnnounceRelease(releaseAck, RELEASE_VERSION) && (
             <ReleaseAnnouncement
               onDismiss={() => void acknowledgeRelease()}
               onStartTutorial={() => {
@@ -1460,7 +1480,7 @@ export default function App() {
           )}
         </AnimatePresence>
         <AnimatePresence>
-          {announcementOpen && !showLanding && (
+          {announcementOpen && !showLanding && !startupRunning && (
             <DevelopmentNotice
               onDismiss={() => {
                 setAnnouncementOpen(false);
@@ -1558,7 +1578,7 @@ export default function App() {
 
       {startupStage === 'wordmark' && <StartupAnimation onDone={finishStartup} />}
 
-      {tutorial.active && tutorial.step && (
+      {!startupRunning && tutorial.active && tutorial.step && (
         <TutorialOverlay
           section={tutorial.run?.section ?? 'all'}
           step={tutorial.step}
