@@ -1316,7 +1316,7 @@ export default function App() {
         className={`geegle-header top-0 z-40 ${chromeClass}`}
         style={{ backgroundColor: 'var(--geegle-header)' }}
       >
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-3 py-1.5 sm:px-5">
           <button
             className="geegle-wordmark mr-1"
             onClick={() => void openLanding()}
@@ -1463,7 +1463,7 @@ export default function App() {
             {TABS.map((t) => (
               <button
                 key={t}
-                className={`relative flex flex-1 items-center justify-center gap-1.5 px-3 py-3 text-[15px] font-medium capitalize transition-colors sm:flex-none sm:px-8 ${
+                className={`relative flex flex-1 items-center justify-center gap-1.5 px-2 py-2 text-sm font-medium capitalize transition-colors sm:flex-none sm:px-6 ${
                   tab === t
                     ? 'text-neutral-900'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -1534,7 +1534,7 @@ export default function App() {
 
         {tab === 'games' && !layoutHidden.includes('categories') && (
           <div className="border-t border-neutral-200 dark:border-[var(--geegle-border)]">
-            <div className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6">
+            <div className="mx-auto max-w-7xl px-3 py-1 sm:px-5">
               <div className="flex items-center gap-2">
                 <button
                   type="button"

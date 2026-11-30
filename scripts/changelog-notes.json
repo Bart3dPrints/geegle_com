@@ -23,5 +23,8 @@
   "22": "Everythingle opens as its own site in the player, and the GUST proxy entry returns with its normal interface.",
   "23": "Presence is now verified by the server, forwarding stays private after group and block changes, and cards and categories follow the theme.",
   "28": "A guided tour now walks through the library the first time you arrive, and each release gets a note you can reopen from Settings.",
-  "29": "The handwritten startup wordmark now plays when you actually enter the library, and the finished word stays put instead of flashing away."
+  "29": "The handwritten startup wordmark now plays when you actually enter the library, and the finished word stays put instead of flashing away.",
+  "24": "Alternative names, richer catalogue details and advanced filters make it easier to find a game by how you remember it.",
+  "26": "Games can be reset to a clean save, with a 30-day recovery copy and more reliable in-game controls.",
+  "30": "The handwritten Geegle wordmark now plays once when you enter, and the library, appearance and account work from four development runs ships together."
 }

@@ -62,20 +62,23 @@ function curve(start: Point, originX: number, segments: Point[][], absoluteStart
 }
 
 /**
- * A cursive "e": round the bowl from the bottom-left, over the top and down the
- * right, then the bar through the middle that leaves the pen at x-height. That
- * bar is what separates an e from an a or an o.
+ * A handwritten "e": a horizontal crossbar drawn first, then an arch that
+ * rises from it, curves over the top and falls to the lower right, leaving the
+ * bowl open where it meets the bar. A closed loop with a line through it reads
+ * as an "o" (or a theta); the open lower-right aperture plus the protruding
+ * crossbar is what makes it an "e".
  */
 function eStroke(originX: number, entry?: Point): string {
   const cx = 18;
-  const ligature: Point[][] = entry ? [[[cx - 15, 144], [cx - 13, 150], [cx - 8, 152]]] : [];
-  return curve(entry ?? [cx - 8, 152], originX, [
-    ...ligature,
-    [[cx - 15, 140], [cx - 15, 121], [cx - 2, 113]],
-    [[cx + 9, 107], [cx + 15, 120], [cx + 15, 137]],
-    [[cx + 15, 153], [cx + 4, 163], [cx - 5, 156]],
-    [[cx - 4, 143], [cx + 8, 137], [cx + 20, 134]],
-    [[cx + 30, 132], [cx + 34, 128], [cx + 36, 123]],
+  return curve(entry ?? [cx - 12, 150], originX, [
+    // Crossbar: left of the bowl to well right of it, at x-height.
+    [[cx + 4, 142], [cx + 14, 138], [cx + 24, 136]],
+    // Arch: up and over the top.
+    [[cx + 30, 128], [cx + 22, 114], [cx + 6, 110]],
+    // Down the left side of the bowl.
+    [[cx - 8, 107], [cx - 17, 118], [cx - 15, 132]],
+    // Close toward the bar but stop short: the aperture stays open.
+    [[cx - 14, 146], [cx - 6, 156], [cx + 8, 152]],
   ], Boolean(entry));
 }
 
@@ -141,17 +144,17 @@ export const WORDMARK_STROKES: WordmarkStroke[] = [
   { letter: 'G', part: 'bar', d: G_BAR, delay: 490, duration: 100, easing: BAR },
   // Each following stroke starts where the previous one finished, including a
   // short ligature, so the pen never jumps between letters.
-  { letter: 'e', part: 'loop', d: eStroke(148), delay: 610, duration: 300, easing: LOOP },
-  { letter: 'e', part: 'loop', d: eStroke(200, [209.5, 123]), delay: 930, duration: 300, easing: LOOP },
-  { letter: 'g', part: 'bowl', d: gBowlStroke(250, [261.5, 123]), delay: 1250, duration: 280, easing: LOOP },
-  { letter: 'g', part: 'tail', d: gTailStroke(250, [267.6, 141]), delay: 1540, duration: 260, easing: TAIL },
-  { letter: 'l', part: 'loop', d: lStroke(290, [252, 194]), delay: 1820, duration: 340, easing: SWEEP },
-  { letter: 'e', part: 'loop', d: eStroke(322, [314, 170]), delay: 2180, duration: 300, easing: LOOP },
+  { letter: 'e', part: 'loop', d: eStroke(150), delay: 610, duration: 300, easing: LOOP },
+  { letter: 'e', part: 'loop', d: eStroke(215, [178.9, 152]), delay: 930, duration: 300, easing: LOOP },
+  { letter: 'g', part: 'bowl', d: gBowlStroke(280, [243.5, 152]), delay: 1250, duration: 280, easing: LOOP },
+  { letter: 'g', part: 'tail', d: gTailStroke(280, [297.6, 141]), delay: 1540, duration: 260, easing: TAIL },
+  { letter: 'l', part: 'loop', d: lStroke(340, [282, 194]), delay: 1820, duration: 340, easing: SWEEP },
+  { letter: 'e', part: 'loop', d: eStroke(385, [364, 170]), delay: 2180, duration: 300, easing: LOOP },
   {
     letter: 'e',
     part: 'flourish',
-    d: curve([383.5, 123], 0, [
-      [[392, 128], [400, 132], [408, 126]],
+    d: curve([414, 152], 0, [
+      [[426, 150], [438, 145], [450, 137]],
     ], true),
     delay: 2490,
     duration: 150,
@@ -176,7 +179,7 @@ export const WORDMARK_STROKE_WIDTH = 7;
  * The strokes span roughly x=50..425, y=60..210; the viewBox frames them with
  * room for the round caps and keeps the word centred on any screen.
  */
-export const WORDMARK_VIEWBOX = '30 30 410 200';
+export const WORDMARK_VIEWBOX = '30 30 510 205';
 
 /** Rendered width: large, but never wider than the viewport. */
 export const WORDMARK_WIDTH_PX = 760;
