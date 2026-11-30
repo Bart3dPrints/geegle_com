@@ -100,7 +100,12 @@ export function GameInfoMenu({
     const onPointer = (event: PointerEvent) => {
       if (!panelRef.current?.contains(event.target as Node)) onClose();
     };
-    const onScroll = () => onClose();
+    // Page scrolling would leave the panel floating away from its card, but
+    // the panel scrolls internally on small screens; that must not close it.
+    const onScroll = (event: Event) => {
+      if (panelRef.current?.contains(event.target as Node)) return;
+      onClose();
+    };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer, true);
     window.addEventListener('scroll', onScroll, true);

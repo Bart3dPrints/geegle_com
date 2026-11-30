@@ -14,9 +14,9 @@ import { join } from 'node:path';
 import { chromium } from 'playwright';
 
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:5210';
-const USER_A = process.env.ACCOUNT_A ?? 'run43balice';
-const USER_B = process.env.ACCOUNT_B ?? 'run43bbob';
-const PASSWORD = process.env.PASSWORD ?? 'Run43b!pass';
+const USER_A = process.env.ACCOUNT_A ?? 'relalice1';
+const USER_B = process.env.ACCOUNT_B ?? 'relbob1';
+const PASSWORD = process.env.PASSWORD ?? 'Run43b!pass123';
 const SHOTS = process.env.SHOTS ?? '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 
@@ -162,7 +162,11 @@ async function group(name, viewport, fn) {
   });
   page.on('response', (response) => {
     if (response.status() >= 400 && response.url().includes('/rest/v1/')) {
-      errors.push(`${response.status()} ${response.request().method()} ${response.url()} ${response.request().postData()?.slice(0, 120) ?? ''}`);
+      const line = `${response.status()} ${response.request().method()} ${response.url()} ${response.request().postData()?.slice(0, 120) ?? ''}`;
+      errors.push(line);
+      if (response.status() >= 500) {
+        void response.text().then((body) => console.log(`  server-error body: ${body.slice(0, 300)}`)).catch(() => {});
+      }
     }
   });
   try {
@@ -769,6 +773,269 @@ await group('history-and-integrations', { width: 1280, height: 900 }, async (pag
     check('YouTube app card exists', false, 'not found after opening Apps');
   }
 });
+
+// ---------------------------------------------------------------------------
+// Release groups: signed-in library flows on disposable accounts, driven with
+// pointer input rather than DOM handlers alone.
+// ---------------------------------------------------------------------------
+async function signedInLibrary(page, user) {
+  await openLibrary(page);
+  if (!(await signIn(page, user))) throw new Error(`sign-in failed for ${user}`);
+  await clearDialogs(page);
+  await page.waitForSelector('[data-card]', { timeout: 20000 });
+}
+
+async function openDetails(page, index = 0) {
+  await openInfoMenu(page, index);
+  const details = page.getByRole('dialog').filter({ has: page.locator('textarea') });
+  await details.waitFor({ timeout: 8000 });
+  return details;
+}
+
+await group('notes-settings', { width: 1280, height: 900 }, async (page) => {
+  await signedInLibrary(page, USER_A);
+  let details = await openDetails(page, 0);
+  const note = `Release note ${Date.now()}`;
+  await page.evaluate(() => {
+    window.__menuEvents = [];
+    document.addEventListener('scroll', (e) => window.__menuEvents.push(`scroll:${e.target?.nodeName}:${e.target?.className ?? ''}`), true);
+    document.addEventListener('pointerdown', (e) => window.__menuEvents.push(`down:${(e.target?.textContent ?? '').slice(0, 16)}`), true);
+  });
+  await details.locator('textarea').fill(note);
+  await details.getByRole('button', { name: 'Save note' }).click();
+  await page.waitForTimeout(700);
+  const liveText = await details.locator('[aria-live="polite"]').innerText().catch(() => '');
+  const panelStillOpen = await details.count();
+  if (SHOTS) await shot(page, '20-note-save-state');
+  check(
+    'private note saves and the panel stays open as the note is written',
+    panelStillOpen === 1 && /note saved/i.test(liveText),
+    `open=${panelStillOpen} live=${liveText}`,
+  );
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2200);
+  await clearDialogs(page);
+  page.on('response', (r) => { if (r.url().includes('geegle_user_settings') && r.request().method() === 'GET') void r.text().then((b) => { if (r.url().includes('appearance')) console.log(`  appearance body => ${b.slice(0, 700)}`); }).catch(() => {}); });
+  let loadedNote = '';
+  for (let attempt = 0; attempt < 4 && loadedNote !== note; attempt += 1) {
+    await clearDialogs(page);
+    try {
+      const again = await openDetails(page, 0);
+      loadedNote = await again.locator('textarea').inputValue();
+    } catch {
+      await page.waitForTimeout(600);
+    }
+  }
+  check('private note survives a reload', loadedNote.trim() === note.trim(), `value=${loadedNote.slice(0, 40)}`);
+  await page.keyboard.press('Escape');
+
+  // The settings writer is a read-modify-write with a timestamp check; a burst
+  // of quick changes must end with the last choice stored, not a 406.
+  await openLibrary(page);
+  const settings = await openSettings(page);
+  await settings.locator('[data-theme-preset="gray"]').click({ force: true });
+  await page.waitForTimeout(500);
+  await settings.locator('[data-theme-preset="black"]').click({ force: true });
+  await page.waitForTimeout(1800);
+  await closeSettings(page);
+  await page.waitForTimeout(1200);
+  const applied = await page.evaluate(() => document.documentElement.getAttribute('data-geegle-theme'));
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(6000);
+  const persisted = await page.evaluate(() => document.documentElement.getAttribute('data-geegle-theme'));
+  check('final appearance choice in a quick burst is stored', persisted === 'black' && applied === 'black', `applied=${applied} persisted=${persisted}`);
+});
+
+await group('collections', { width: 1280, height: 900 }, async (page) => {
+  await signedInLibrary(page, USER_A);
+  const name = `Release Picks ${Date.now().toString().slice(-4)}`;
+  await page.getByRole('button', { name: /Collections/ }).first().click({ force: true });
+  const panel = page.getByRole('dialog', { name: 'Collections' });
+  await panel.waitFor({ timeout: 6000 });
+  await panel.getByRole('textbox', { name: 'New collection name' }).fill(name);
+  await panel.getByRole('button', { name: 'Add', exact: true }).click({ force: true });
+  await page.waitForTimeout(1400);
+  check('collection is created through the dialog', (await panel.innerText()).includes(name), '');
+  await panel.getByRole('button', { name: 'Close collections' }).click({ force: true });
+  await page.waitForTimeout(400);
+
+  const details = await openDetails(page, 0);
+  const title = (await details.getByRole('heading').first().innerText()).trim();
+  await details.getByRole('combobox', { name: 'Add to a collection' }).selectOption({ label: name });
+  await page.waitForTimeout(1500);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2000);
+  await clearDialogs(page);
+  await page.getByRole('button', { name: /Collections/ }).first().click({ force: true });
+  const panel2 = page.getByRole('dialog', { name: 'Collections' });
+  await panel2.waitFor({ timeout: 6000 });
+  const listText = await panel2.innerText();
+  check('collection and its game survive a reload', listText.includes(name) && listText.includes(title), listText.slice(0, 140).replace(/\n/g, ' '));
+  await shot(page, '21-collection');
+  await page.keyboard.press('Escape');
+});
+
+await group('layouts', { width: 1280, height: 900 }, async (page) => {
+  await signedInLibrary(page, USER_A);
+  await page.getByRole('button', { name: /^Layout/ }).first().click({ force: true });
+  const editor = page.getByRole('dialog', { name: 'Layout editor' });
+  await editor.waitFor({ timeout: 6000 });
+  const toggle = editor.getByRole('checkbox', { name: 'Show Starred games' });
+  const initial = await toggle.isChecked();
+  await toggle.click();
+  await page.waitForTimeout(400);
+  check('layout change hides a section', (await toggle.isChecked()) !== initial, '');
+  const undo = editor.getByRole('button', { name: 'Undo layout change' });
+  await undo.click();
+  await page.waitForTimeout(400);
+  check('undo restores the previous layout', (await toggle.isChecked()) === initial, '');
+  const redo = editor.getByRole('button', { name: 'Redo layout change' });
+  await redo.click();
+  await page.waitForTimeout(400);
+  check('redo reapplies the layout change', (await toggle.isChecked()) !== initial, '');
+  await undo.click();
+  await page.waitForTimeout(300);
+
+  const name = `Release layout ${Date.now().toString().slice(-4)}`;
+  await editor.getByRole('textbox', { name: 'New layout name' }).fill(name);
+  await editor.getByRole('button', { name: 'Save as new' }).click();
+  await page.waitForTimeout(1600);
+  await shot(page, '22-layout-editor');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(500);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2000);
+  await clearDialogs(page);
+  await page.getByRole('button', { name: /^Layout/ }).first().click({ force: true });
+  const reopened = page.getByRole('dialog', { name: 'Layout editor' });
+  await reopened.waitFor({ timeout: 6000 });
+  check('saved layout persists for the account', (await reopened.innerText()).includes(name), '');
+  await page.keyboard.press('Escape');
+});
+
+await group('dock', { width: 1280, height: 900 }, async (page) => {
+  await signedInLibrary(page, USER_A);
+  const labels = [];
+  for (const index of [0, 1]) {
+    const details = await openDetails(page, index);
+    labels.push((await details.getByRole('heading').first().innerText()).trim());
+    await details.getByRole('button', { name: 'Add to the quick dock' }).click();
+    await page.waitForTimeout(900);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+  }
+  const dock = page.locator('[data-quick-dock]');
+  const dockText = await dock.innerText();
+  check('games added from details appear in the quick-access dock', labels.every((label) => dockText.includes(label)), dockText.replace(/\n/g, ' '));
+  await dock.getByRole('button', { name: 'Manage dock' }).click({ force: true });
+  const editor = page.getByRole('dialog', { name: 'Edit dock' });
+  await editor.waitFor({ timeout: 6000 });
+  const first = labels[0];
+  const down = editor.getByRole('button', { name: `Move ${first} down` });
+  if (await down.count()) await down.first().click({ force: true });
+  await page.waitForTimeout(1200);
+  await editor.getByRole('button', { name: 'Close dock editor' }).click({ force: true });
+  await page.waitForTimeout(400);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2000);
+  const order = await page.locator('[data-quick-dock]').innerText();
+  check('dock order persists after a reload', order.indexOf(labels[1]) < order.indexOf(labels[0]), order.replace(/\n/g, ' '));
+  await shot(page, '23-dock');
+});
+
+await group('daynight', { width: 1280, height: 900 }, async (page) => {
+  const noon = new Date('2026-06-15T12:00:00-04:00');
+  const night = new Date('2026-06-15T23:30:00-04:00');
+  await page.clock.setFixedTime(noon);
+  await signedInLibrary(page, USER_A);
+  const settings = await openSettings(page);
+  await tap(settings.getByRole('tab', { name: 'Appearance', exact: true }));
+  await page.waitForTimeout(400);
+  const auto = settings.getByRole('checkbox', { name: 'Automatic day and night appearance' });
+  if (!(await auto.isChecked())) await auto.check({ force: true });
+  await settings.getByRole('combobox', { name: 'Daytime theme' }).selectOption('gray');
+  await settings.getByRole('combobox', { name: 'Nighttime theme' }).selectOption('black');
+  await page.waitForTimeout(1600);
+  check('automatic day and night reports daytime at noon', /Now:\s*daytime/i.test(await settings.innerText()), '');
+  await closeSettings(page);
+  await page.waitForTimeout(900);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2000);
+  const dayTheme = await page.evaluate(() => document.documentElement.getAttribute('data-geegle-theme'));
+  await page.clock.setFixedTime(night);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2000);
+  const nightTheme = await page.evaluate(() => document.documentElement.getAttribute('data-geegle-theme'));
+  check('daytime clock selects the daytime theme', dayTheme === 'gray', String(dayTheme));
+  check('night clock selects the nighttime theme', nightTheme === 'black', String(nightTheme));
+
+  // Leave the account on the manual theme so later groups are predictable.
+  const again = await openSettings(page);
+  await tap(again.getByRole('tab', { name: 'Appearance', exact: true }));
+  await page.waitForTimeout(300);
+  await again.getByRole('checkbox', { name: 'Automatic day and night appearance' }).uncheck({ force: true });
+  await page.waitForTimeout(1200);
+  await closeSettings(page);
+});
+
+await group('sharing', { width: 1280, height: 900 }, async (page) => {
+  await signedInLibrary(page, USER_A);
+  const details = await openDetails(page, 0);
+  await details.locator('[data-card-share]').click();
+  const dialog = page.getByRole('dialog', { name: /^Share / });
+  await dialog.waitFor({ timeout: 6000 });
+  await dialog.getByRole('button', { name: 'Copy reference' }).click();
+  await page.waitForTimeout(500);
+  const copied = await page.evaluate(() => window.__copied ?? []);
+  check('share copies the stable game reference', copied.some((value) => /^geegle-game:[A-Za-z0-9._:-]+$/.test(value)), JSON.stringify(copied).slice(0, 120));
+  await shot(page, '24-share');
+  await page.keyboard.press('Escape');
+});
+
+await group('queue-drag', { width: 1280, height: 900 }, async (page) => {
+  await signedInLibrary(page, USER_A);
+  const added = [];
+  for (const index of [0, 1]) {
+    const details = await openDetails(page, index);
+    added.push((await details.getByRole('heading').first().innerText()).trim());
+    const add = details.getByRole('button', { name: 'Add to queue' });
+    if (await add.count()) await add.click();
+    await page.waitForTimeout(900);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+  }
+  await page.getByRole('button', { name: /^Queue/ }).first().click({ force: true });
+  const dialog = page.getByRole('dialog', { name: 'Game queue' });
+  await dialog.waitFor({ timeout: 6000 });
+  const items = dialog.locator('ol[aria-label="Queued games, in order"] > li');
+  const count = await items.count();
+  check('two games are queued', count >= 2, `found ${count}`);
+  const before = (await items.first().innerText()).trim();
+  const titles = await items.evaluateAll((nodes) => nodes.map((node) => node.textContent?.trim() ?? ''));
+  // Real pointer drag: first queued game onto the second one.
+  await items.nth(0).dragTo(items.nth(1));
+  await page.waitForTimeout(1400);
+  const after = (await items.first().innerText()).trim();
+  check('dragging a queued game reorders the visible queue', after !== before, `${before.slice(0, 24)} → ${after.slice(0, 24)}`);
+  await shot(page, '25-queue-drag');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2000);
+  await page.getByRole('button', { name: /^Queue/ }).first().click({ force: true });
+  const reopened = page.getByRole('dialog', { name: 'Game queue' });
+  await reopened.waitFor({ timeout: 6000 });
+  const persisted = (await reopened.locator('ol[aria-label="Queued games, in order"] > li').first().innerText()).trim();
+  check('queue order persists after a reload', persisted === after, `${persisted.slice(0, 24)} vs ${after.slice(0, 24)}`);
+  await page.keyboard.press('Escape');
+});
+
 
 await browser.close();
 console.log(`\n${results.filter((row) => row.ok).length}/${results.length} checks passed, ${failures} failed.`);

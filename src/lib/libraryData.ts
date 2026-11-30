@@ -198,10 +198,9 @@ export async function restoreNote(gameId: string, userId: string | null): Promis
     .eq('user_id', userId)
     .eq('game_id', gameId)
     .gt('purge_at', new Date().toISOString())
-    .select('game_id')
-    .maybeSingle();
+    .select('game_id');
   if (error) return { ok: false, error: error.message };
-  return data ? { ok: true } : { ok: false, error: 'That note is no longer recoverable.' };
+  return (data?.length ?? 0) > 0 ? { ok: true } : { ok: false, error: 'That note is no longer recoverable.' };
 }
 
 // ---------------------------------------------------------------------------

@@ -167,9 +167,12 @@ async function updateSettings(
     const write = row.data
       ? supabase.from(T.settings).update({ settings }).eq('id', userId).eq('updated_at', row.data.updated_at)
       : supabase.from(T.settings).upsert({ id: userId, settings }, { onConflict: 'id', ignoreDuplicates: true });
-    const applied = await write.select('id').maybeSingle();
+    // Read a plain array, not a single object: when a concurrent save changed
+    // updated_at, PostgREST answered the object Accept header with 406 instead
+    // of an empty result, which looked like a failure in the browser console.
+    const applied = await write.select('id');
     if (applied.error) return { ok: false, error: applied.error.message };
-    if (applied.data) return { ok: true };
+    if ((applied.data?.length ?? 0) > 0) return { ok: true };
   }
   return { ok: false, error: 'Your settings changed on another device. Try saving again.' };
 }
