@@ -788,6 +788,114 @@ export const EMULATORJS_IDS = "cl100in1nes cl100roomsofenemies cl10yardfight cl1
 
 /** Researched records with citations. Every game without a record is unknown. */
 export const RESEARCH: Record<string, GameMetadata> = {
+  "bank-robbery": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 2,
+    "playersMax": 2,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "bowmasters": {
+    "aliases": [
+      "Bowmasters - Multiplayer Games",
+      "Bowmasters: Archery Shooting"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "onlineMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "touch"
+    ]
+  },
+  "cheeserolling": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cl10bullets": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cl10minutestildawn": {
+    "aliases": [
+      "partial"
+    ],
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cl10morebullets": {
+    "aliases": [
+      "partial"
+    ],
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cl12minibattles": {
+    "aliases": [
+      "12 MiniBattles"
+    ],
+    "playersMin": 2,
+    "playersMax": 2,
+    "singleplayer": false,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
+  "cl13bones": {
+    "aliases": [
+      "13 BONES"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "cl1on1soccer": {
+    "aliases": [
+      "1 On 1 Soccer"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": false,
+    "coop": false,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
   "cl1v1lol": {
     "aliases": [
       "1v1 LOL",
@@ -824,6 +932,172 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "cl20smallmazes": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "controller"
+    ]
+  },
+  "cl234playergame": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cl2doom": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cl2dshooting": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cl3dash": {
+    "aliases": [
+      "3Dash"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cl3dasheditor": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cl3dpinballspacecadet": {
+    "aliases": [
+      "PSC"
+    ]
+  },
+  "cl3pandas": {
+    "aliases": [
+      "Three Pandas"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "cl3pandasbrazil": {
+    "aliases": [
+      "3 Pandas in Brazil"
+    ]
+  },
+  "cl3pandasfantasy": {
+    "aliases": [
+      "3 Pandas in Fantasy"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "cl3pandasjapan": {
+    "aliases": [
+      "3 Pandas in Japan"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "cl3pandasnight": {
+    "aliases": [
+      "3 Pandas 2 Night",
+      "3 Pandas 2: Night"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "cl3slices2": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cl40xescape": {
+    "aliases": [
+      "Escape 40x"
+    ]
+  },
+  "cl4thandgoal": {
+    "aliases": [
+      "partial"
+    ]
+  },
+  "cl500calibercontractz": {
+    "aliases": [
+      "500 Caliber Contractz (DEMO)"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "controller"
+    ]
+  },
+  "cl60secondsburgerrun": {
+    "aliases": [
+      "60 seconds Burger Run"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "cl60secondssantarun": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cl8ballclassic": {
+    "aliases": [
+      "8 Ball Billiards Classic"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "coop": false,
+    "competitive": true,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
   "cl8ballpool": {
     "aliases": [
       "8 Ball Pool"
@@ -839,6 +1113,49 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "mouse",
       "touch"
+    ]
+  },
+  "cl99balls": {
+    "aliases": [
+      "99 Balls"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "cl99nightsitf": {
+    "aliases": [
+      "99 Nights in the Forest"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clADOFAI": {
+    "aliases": [
+      "DFI"
+    ]
+  },
+  "clBFDIBranches": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "inputs": [
+      "keyboard",
+      "controller"
     ]
   },
   "clFNAF": {
@@ -907,6 +1224,134 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clabandoned3": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clabsolutemadness": {
+    "aliases": [
+      "absolute.Madness"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clacecombat2": {
+    "aliases": [
+      "AC2"
+    ]
+  },
+  "clacecombat3": {
+    "aliases": [
+      "AC3"
+    ]
+  },
+  "clacegangstertaxi": {
+    "aliases": [
+      "AGT"
+    ]
+  },
+  "clachievementunlocked": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clachillies": {
+    "aliases": [
+      "Achilles",
+      "Achilles (Flash game)"
+    ]
+  },
+  "clachillies2": {
+    "aliases": [
+      "Achilles 2"
+    ]
+  },
+  "clacko_s-mach-bike-challenge--v1-0": {
+    "aliases": [
+      "AMBC"
+    ]
+  },
+  "cladatewithdeath": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false
+  },
+  "cladayintheoffice": {
+    "aliases": [
+      "A Day in the Office"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "cladofai": {
+    "aliases": [
+      "DFI"
+    ]
+  },
+  "cladvancewars2": {
+    "aliases": [
+      "AW2"
+    ]
+  },
+  "cladvancewarsdualstrike": {
+    "aliases": [
+      "AWDS"
+    ]
+  },
+  "cladventneon": {
+    "aliases": [
+      "Advent NEON",
+      "AdventNEON"
+    ],
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "cladventurecapitalist": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "claflac": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "claftertheweek": {
+    "aliases": [
+      "unknown"
+    ]
+  },
   "clagariolite": {
     "aliases": [
       "Agar.io"
@@ -936,6 +1381,104 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clagesofconflict": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clahoysurvival": {
+    "aliases": [
+      "Ahoy!"
+    ]
+  },
+  "clairlinetycoonidle": {
+    "aliases": [
+      "ATI"
+    ]
+  },
+  "clalexkiddinmiracleworld": {
+    "aliases": [
+      "AKMW"
+    ]
+  },
+  "clalienhominid": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clalienskyinvasion": {
+    "aliases": [
+      "ASI"
+    ]
+  },
+  "clalientransporter": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clallbossesin1": {
+    "aliases": [
+      "AB1"
+    ]
+  },
+  "clallocation": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clamaze": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clambulencearush": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clamidstthesky": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clamigopancho": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clamigopancho2": {
+    "aliases": [
+      "AP2"
+    ]
+  },
+  "clamigopancho3": {
+    "aliases": [
+      "AP3"
+    ]
+  },
+  "clamigopancho4": {
+    "aliases": [
+      "AP4"
+    ]
+  },
+  "clamigopancho5": {
+    "aliases": [
+      "AP5"
+    ]
+  },
+  "clamigopancho6": {
+    "aliases": [
+      "AP6"
+    ]
+  },
+  "clamigopancho7": {
+    "aliases": [
+      "AP7"
+    ]
+  },
   "clamongus": {
     "aliases": [
       "Among Us!"
@@ -955,9 +1498,474 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "controller"
     ]
   },
+  "clamorphous": {
+    "aliases": [
+      "Amorphous+"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clancientsins": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clanemonesfall": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clangrybirds": {
+    "aliases": [
+      "Angry Birds Classic",
+      "Angry Birds HD"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clangrybirds-space": {
+    "aliases": [
+      "ABS"
+    ]
+  },
+  "clangrybirdsshowdown": {
+    "aliases": [
+      "ABS"
+    ]
+  },
+  "clangrybirdsslingshotfrenzy": {
+    "aliases": [
+      "ABSF"
+    ]
+  },
+  "clanimalcrossingwildworld": {
+    "aliases": [
+      "ACWW"
+    ]
+  },
+  "clannsmb": {
+    "aliases": [
+      "ANSMB"
+    ]
+  },
+  "clantarttycoon": {
+    "aliases": [
+      "Ant Art Tycoon"
+    ],
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clantimatterdimensions": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clapesvshelium": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clappleshooter": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clappleworm": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "touch"
+    ]
+  },
+  "claquaparkio": {
+    "aliases": [
+      "AquaPark.io",
+      "Aquapark.io"
+    ],
+    "multiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clarcadevolley": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 2,
+    "playersMax": 2,
+    "multiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clarcheryworldtour": {
+    "aliases": [
+      "AWT"
+    ]
+  },
+  "clarchesspelago": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clarchimedesclient": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clarena": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clarmormayhem2": {
+    "aliases": [
+      "AM2"
+    ]
+  },
+  "clarsonate": {
+    "aliases": [
+      "ARSONATE (Demo)"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
+  "clarthursnightmare": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clascent": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clasdutydemands": {
+    "aliases": [
+      "ADD"
+    ]
+  },
+  "clasmallworldcup": {
+    "aliases": [
+      "SWC"
+    ]
+  },
+  "classessmentexamination": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clasteroidsalt": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clastraclient": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clastrawasm": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clattackhole": {
+    "aliases": [
+      "Attack Hole - Black Hole Games"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clavalanche": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "claviamasters": {
+    "aliases": [
+      "Avia Masters",
+      "Aviamasters"
+    ]
+  },
+  "claviamastersbuggy": {
+    "aliases": [
+      "AMB"
+    ]
+  },
+  "clawesomepirates": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clawesomeplanes": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clawesometanks": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clawesometanks2": {
+    "aliases": [
+      "AT2"
+    ]
+  },
+  "claxisfootballleague": {
+    "aliases": [
+      "AFL"
+    ]
+  },
+  "clbabeltower": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clbabychiccoadventure": {
+    "aliases": [
+      "BCCA"
+    ]
+  },
+  "clbabykaizo": {
+    "aliases": [
+      "BKZ"
+    ]
+  },
+  "clbabysniperinvietnam": {
+    "aliases": [
+      "BSV"
+    ]
+  },
+  "clbackrooms": {
+    "aliases": [
+      "unknown"
+    ]
+  },
   "clbackrooms2d": {
     "inputs": [
       "keyboard"
+    ]
+  },
+  "clbackyardbaseball": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbackyardbaseball09": {
+    "aliases": [
+      "BB09"
+    ]
+  },
+  "clbackyardbaseball10": {
+    "aliases": [
+      "BB10"
+    ]
+  },
+  "clbaconmaydie": {
+    "aliases": [
+      "BMD"
+    ]
+  },
+  "clbadbodyguards": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clbadicecream": {
+    "aliases": [
+      "BIC"
+    ]
+  },
+  "clbadicecream2": {
+    "aliases": [
+      "BIC2"
+    ]
+  },
+  "clbadicecream3": {
+    "aliases": [
+      "BIC3"
+    ]
+  },
+  "clbadmondaysimulator": {
+    "aliases": [
+      "BMS"
+    ]
+  },
+  "clbadparenting": {
+    "aliases": [
+      "Bad Parenting 1: Mr Red Face"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clbadpiggies": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clbadpiggieslatest": {
+    "aliases": [
+      "BPL"
+    ]
+  },
+  "clbadtimesim": {
+    "aliases": [
+      "BTS"
+    ]
+  },
+  "clbadtimesimulator": {
+    "aliases": [
+      "BTS"
+    ]
+  },
+  "clbaldicaseoh": {
+    "aliases": [
+      "BIO"
+    ]
+  },
+  "clbaldidecomp": {
+    "aliases": [
+      "BIC"
+    ]
+  },
+  "clbaldiepstein": {
+    "aliases": [
+      "unknown"
     ]
   },
   "clbaldisbasics": {
@@ -979,6 +1987,117 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clbaldisbasicsremaster": {
+    "aliases": [
+      "BBR"
+    ]
+  },
+  "clbaldisfunnewschoolultimate": {
+    "aliases": [
+      "BFNSU"
+    ]
+  },
+  "clballblast": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clballistic": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clballsandbricks": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clballsandbricksgood": {
+    "aliases": [
+      "BBG"
+    ]
+  },
+  "clballz": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbanbuds": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbanditgunslingers": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbankbreakout2": {
+    "aliases": [
+      "BB2"
+    ]
+  },
+  "clbankrobbery2": {
+    "aliases": [
+      "BR2"
+    ]
+  },
+  "clbarryhasasecret": {
+    "aliases": [
+      "BHS"
+    ]
+  },
+  "clbartblast": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbas": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbaseballbros": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": true,
+    "coop": false,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clbasketballfrvr": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clbasketballlegends-1": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
   "clbasketballstars": {
     "aliases": [
       "Basketball Stars: Multiplayer"
@@ -995,6 +2114,176 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "touch"
     ]
   },
+  "clbasketballsuperstars": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbasketbattle": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clbasketbros": {
+    "aliases": [
+      "BasketBros"
+    ],
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clbasketrandomgood": {
+    "aliases": [
+      "BRG"
+    ]
+  },
+  "clbasketslamdunk2": {
+    "aliases": [
+      "BSD2"
+    ]
+  },
+  "clbatterup": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbattlekarts": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbattlesim": {
+    "aliases": [
+      "Battle Similator"
+    ]
+  },
+  "clbazookaboy": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbballlegend": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbeachboxingsim": {
+    "aliases": [
+      "BBS"
+    ]
+  },
+  "clbearbarians": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbearsus": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clbejeweledtwistflash": {
+    "aliases": [
+      "BJTF"
+    ]
+  },
+  "clbendrowned": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbergentruck201x": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbfdia5b": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbfdibranches": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "clbig_time_butter_baron": {
+    "aliases": [
+      "BTBB"
+    ]
+  },
+  "clbigflappytowertinysquare": {
+    "aliases": [
+      "BFTTS"
+    ]
+  },
+  "clbigicetowertinysquare": {
+    "aliases": [
+      "BITTS"
+    ]
+  },
+  "clbigneontowertinysquare": {
+    "aliases": [
+      "BNTTS"
+    ]
+  },
+  "clbigshotboxing2": {
+    "aliases": [
+      "BSB2"
+    ]
+  },
+  "clbigtowertinysquare": {
+    "aliases": [
+      "BTTS"
+    ]
+  },
+  "clbigtowertinysquare2": {
+    "aliases": [
+      "BTTS2"
+    ]
+  },
+  "clbigtowertinysquare2good": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbindingofisaccsheeptime": {
+    "aliases": [
+      "BIST"
+    ]
+  },
+  "clbioevil4": {
+    "aliases": [
+      "BE4"
+    ]
+  },
   "clbitlife": {
     "aliases": [
       "BitLife Life Simulator"
@@ -1007,6 +2296,190 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": false,
     "coop": false,
     "competitive": false
+  },
+  "clbitlifeencrypted": {
+    "aliases": [
+      "BLE",
+      "BitLife"
+    ]
+  },
+  "clbitplanes": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMax": 2,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clblackjack": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblackjackbattle": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblackjackhhhh": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblackknight": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblackout": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblacksmithlab": {
+    "aliases": [
+      "partial"
+    ],
+    "singleplayer": true,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clblastronaut": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblazedrifter": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbleachvsnaruto": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblightborne": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clblobsstory2": {
+    "aliases": [
+      "BS2"
+    ]
+  },
+  "clblockblast": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clblockblastv2": {
+    "aliases": [
+      "BBV"
+    ]
+  },
+  "clblockcraftparkour": {
+    "aliases": [
+      "BCP"
+    ]
+  },
+  "clblockcraftshooter": {
+    "aliases": [
+      "BCS"
+    ]
+  },
+  "clblockpost": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblockthepig": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblockydemolitionderby": {
+    "aliases": [
+      "BDD"
+    ]
+  },
+  "clblockysnakes": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clblood": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloodmoney": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloodtournament": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloons": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloons2": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloonspp1": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloonspp2": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloonspp3": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloonspp4": {
+    "aliases": [
+      "BPP4"
+    ]
+  },
+  "clbloonspp5": {
+    "aliases": [
+      "BPP5"
+    ]
+  },
+  "clbloonstd1": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloonstd2": {
+    "aliases": [
+      "unknown"
+    ]
   },
   "clbloonstd3": {
     "aliases": [
@@ -1034,6 +2507,305 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": true,
     "competitive": null
   },
+  "clbloonstd6scratch": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbloxorz": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clblumgirocket": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "touch"
+    ]
+  },
+  "clbobasimulator": {
+    "aliases": [
+      "Boba Simulator : Idle Shop Management"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "controller"
+    ]
+  },
+  "clbobtherobber": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "touch"
+    ]
+  },
+  "clbobtherobber2": {
+    "aliases": [
+      "BR2"
+    ]
+  },
+  "clbobtherobber5": {
+    "aliases": [
+      "BR5"
+    ]
+  },
+  "clbollybeat": {
+    "aliases": [
+      "Bolly Beat"
+    ],
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clboomslingers": {
+    "aliases": [
+      "Boom Slingers ReBoom"
+    ],
+    "playersMin": 2,
+    "playersMax": 2,
+    "singleplayer": false,
+    "multiplayer": true,
+    "onlineMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clbottlecracks": {
+    "aliases": [
+      "Bottle Cracks!"
+    ],
+    "playersMin": 1,
+    "playersMax": 16,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": true,
+    "coop": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
+  "clbottleflip3d": {
+    "aliases": [
+      "Bottle Flip 3D - Tap to Jump!"
+    ],
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clbounceback": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbouncemasters": {
+    "aliases": [
+      "Bouncemasters!"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clbouncybasketball": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "touch"
+    ]
+  },
+  "clbouncymotors": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clbountyofone": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "clbowlalt": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbowmaster": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clboxhead2playrooms": {
+    "aliases": [
+      "Boxhead: 2Play Rooms",
+      "Boxhead 2Play"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clboxheadnightmare": {
+    "aliases": [
+      "Boxhead: The Nightmare"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clboxinglive-2": {
+    "aliases": [
+      "Boxing Live 2"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clboxinglive2": {
+    "aliases": [
+      "BL2"
+    ]
+  },
+  "clbrainrot": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clbrawlsimulator3d": {
+    "aliases": [
+      "partial"
+    ],
+    "multiplayer": true,
+    "onlineMultiplayer": true,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
+  "clbrawlstars": {
+    "aliases": [
+      "partial"
+    ],
+    "multiplayer": true,
+    "onlineMultiplayer": true,
+    "coop": true,
+    "competitive": true,
+    "inputs": [
+      "touch",
+      "controller"
+    ]
+  },
+  "clbreadskate": {
+    "aliases": [
+      "BREADSKATE",
+      "BRDSKT"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": true,
+    "onlineMultiplayer": true,
+    "coop": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clbrotato": {
+    "aliases": [
+      "Brotato"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "controller"
+    ]
+  },
   "clbtd1": {
     "aliases": [
       "Bloons TD",
@@ -1053,6 +2825,30 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clbtd5": {
+    "aliases": [
+      "Bloons TD 5",
+      "BTD5"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": true,
+    "coop": true,
+    "competitive": false,
+    "inputs": [
+      "mouse",
+      "keyboard",
+      "controller"
+    ]
+  },
+  "clbtts": {
+    "aliases": [
+      "unknown"
+    ]
+  },
   "clbubbleshooter": {
     "singleplayer": true,
     "multiplayer": false,
@@ -1061,6 +2857,109 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": false,
     "inputs": [
+      "mouse"
+    ]
+  },
+  "clbubbleshooterpirate": {
+    "aliases": [
+      "BSP"
+    ]
+  },
+  "clbubbletanks": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clbubbletanks2": {
+    "aliases": [
+      "BT2"
+    ]
+  },
+  "clbubbletanks3": {
+    "aliases": [
+      "BT3"
+    ]
+  },
+  "clbubbletanksarenas": {
+    "aliases": [
+      "BTA"
+    ]
+  },
+  "clbubbletankstd": {
+    "aliases": [
+      "Bubble Tanks Tower Defense",
+      "Bubble Tanks TD"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse",
+      "keyboard"
+    ]
+  },
+  "clbuckshotroulette": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse",
+      "keyboard",
+      "controller"
+    ]
+  },
+  "clbuildnowgg": {
+    "aliases": [
+      "BuildNow GG",
+      "Build Now GG"
+    ],
+    "multiplayer": true,
+    "onlineMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch",
+      "controller"
+    ]
+  },
+  "clbulletforce": {
+    "aliases": [
+      "Bullet Force",
+      "Bullet Force Multiplayer"
+    ],
+    "playersMin": 1,
+    "playersMax": 20,
+    "singleplayer": true,
+    "multiplayer": true,
+    "onlineMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
+  "clbunzobunny": {
+    "aliases": [
+      "BZB"
+    ]
+  },
+  "clburgerandfrights": {
+    "aliases": [
+      "Burger & Frights"
+    ],
+    "inputs": [
+      "keyboard",
       "mouse"
     ]
   },
@@ -1077,6 +2976,11 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clburritobisonlaunchalibre": {
+    "aliases": [
+      "BBLL"
+    ]
+  },
   "clburritobisonrevenge": {
     "playersMin": 1,
     "singleplayer": true,
@@ -1088,6 +2992,17 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "mouse",
       "keyboard"
+    ]
+  },
+  "clbusterjam": {
+    "aliases": [
+      "Buster JAM!",
+      "Buster Jam"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "controller"
     ]
   },
   "clcactusmccoy-1": {
@@ -1120,7 +3035,574 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clcallofbattle": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcamilla": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcandybox1": {
+    "aliases": [
+      "CB1"
+    ]
+  },
+  "clcannonballs3d": {
+    "aliases": [
+      "Cannon Balls 3D",
+      "Cannon Balls 3D: Tower Crash"
+    ],
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clcaptchaware": {
+    "aliases": [
+      "CaptchaWare"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse",
+      "keyboard"
+    ]
+  },
+  "clcapybaraclicker": {
+    "aliases": [
+      "verified"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clcarcrash3": {
+    "aliases": [
+      "CC3"
+    ]
+  },
+  "clcardrawing": {
+    "aliases": [
+      "CarDrawingGame_T4"
+    ]
+  },
+  "clcareatscar2deluxe": {
+    "aliases": [
+      "Car Eats Car 2: Deluxe",
+      "Car Eats Car 2 Deluxe"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clcarkingarena": {
+    "aliases": [
+      "CKA"
+    ]
+  },
+  "clcarmods": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcarrampvspolicechase": {
+    "aliases": [
+      "CRPC"
+    ]
+  },
+  "clcarstuntsdriving": {
+    "aliases": [
+      "CSD"
+    ]
+  },
+  "clcartoonnetworktabletennis": {
+    "aliases": [
+      "CNTTUT"
+    ]
+  },
+  "clcartoonnetworktabletennisultimatetournament": {
+    "aliases": [
+      "CNTTUT"
+    ]
+  },
+  "clcastaway": {
+    "aliases": [
+      "Castaway"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "clcastlecircleofmoon": {
+    "aliases": [
+      "CCM"
+    ]
+  },
+  "clcastlevaniaariaofsorrow": {
+    "aliases": [
+      "CAS"
+    ]
+  },
+  "clcastlevaniadawnofsorrow": {
+    "aliases": [
+      "CDS"
+    ]
+  },
+  "clcastlewarsmodern": {
+    "aliases": [
+      "CWM"
+    ]
+  },
+  "clcatmario": {
+    "aliases": [
+      "Cat Mario",
+      "Syobon Action"
+    ],
+    "inputs": [
+      "keyboard",
+      "touch"
+    ]
+  },
+  "clcatmariogood": {
+    "aliases": [
+      "CMG"
+    ]
+  },
+  "clcatslovecake2": {
+    "aliases": [
+      "CLC2"
+    ]
+  },
+  "clcavecrawler": {
+    "aliases": [
+      "Cave Crawler"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "clcavestory": {
+    "aliases": [
+      "Cave Story+",
+      "Doukutsu Monogatari"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": true,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "clceleste": {
+    "aliases": [
+      "verified"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "clceleste2": {
+    "aliases": [
+      "Celeste Classic 2"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clceliasstupidromhack": {
+    "aliases": [
+      "CSRH"
+    ]
+  },
+  "clcellardoor": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clcelltosingularity": {
+    "aliases": [
+      "Cell to Singularity: Evolution Never Ends"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clchainofmemories": {
+    "aliases": [
+      "KHCM"
+    ]
+  },
+  "clchaosfaction2": {
+    "aliases": [
+      "CF2"
+    ]
+  },
+  "clcheckers": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcheesechompers3d": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clcheeseisthereason": {
+    "aliases": [
+      "CIR"
+    ]
+  },
+  "clcheshireinachatroom": {
+    "aliases": [
+      "CCR"
+    ]
+  },
   "clchess": {},
+  "clchessclassic": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clchibiknight": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clchickencs": {
+    "aliases": [
+      "partial"
+    ],
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clchickenscream": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": true,
+    "competitive": true
+  },
+  "clchickenwar": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clchoppyorc": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "clchoroqwonderful": {
+    "aliases": [
+      "COQ"
+    ]
+  },
+  "clchuzzle": {
+    "aliases": [
+      "Chuzzle Deluxe"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clcircloo2": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clciviballs": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clciviballs2": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse",
+      "touch"
+    ]
+  },
+  "clclashnslash": {
+    "aliases": [
+      "CNS"
+    ]
+  },
+  "clclashofvikings": {
+    "aliases": [
+      "partial"
+    ],
+    "singleplayer": true,
+    "competitive": true,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clclaymore": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clclayuncraft": {
+    "aliases": [
+      "CUC"
+    ]
+  },
+  "clcleanupio": {
+    "aliases": [
+      "CleanUp"
+    ]
+  },
+  "clclearvision": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clclearvision2": {
+    "aliases": [
+      "CV2"
+    ]
+  },
+  "clclearvision3": {
+    "aliases": [
+      "CV3"
+    ]
+  },
+  "clclearvision4": {
+    "aliases": [
+      "CV4"
+    ]
+  },
+  "clclearvision5": {
+    "aliases": [
+      "CV5"
+    ]
+  },
+  "clclimbforbrainrots": {
+    "aliases": [
+      "CBR"
+    ]
+  },
+  "clclover": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clclubbytheseal": {
+    "aliases": [
+      "CBS"
+    ]
+  },
+  "clclucluland": {
+    "aliases": [
+      "CCL"
+    ]
+  },
+  "clclusterrush": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clcoalllcdemo": {
+    "aliases": [
+      "partial"
+    ],
+    "singleplayer": true
+  },
+  "clcod4": {
+    "aliases": [
+      "CD4"
+    ]
+  },
+  "clcodenamegordon": {
+    "aliases": [
+      "HL2D",
+      "Half-Life 2D"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clcodeorgbutoffline": {
+    "aliases": [
+      "COBO"
+    ]
+  },
+  "clcodercraft": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcoffeemaker": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clcoldfront": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clcoldpines": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcolorburst3d": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcolormatch": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clcolorwatersort3d": {
+    "aliases": [
+      "CWS"
+    ]
+  },
+  "clcombopool": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcommandandconquer": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcommanderkeen4": {
+    "aliases": [
+      "CK4"
+    ]
+  },
+  "clcommanderkeen5": {
+    "aliases": [
+      "CK5"
+    ]
+  },
+  "clcommanderkeen6": {
+    "aliases": [
+      "CK6"
+    ]
+  },
+  "clconfrontingurself": {
+    "aliases": [
+      "CUS"
+    ]
+  },
+  "clconfrontingyourself": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clconkersbadfurday": {
+    "aliases": [
+      "CBFD"
+    ]
+  },
   "clcontra": {
     "aliases": [
       "Probotector"
@@ -1134,6 +3616,17 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": true,
     "competitive": false
   },
+  "clcookie-clicker": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "inputs": [
+      "touch"
+    ]
+  },
   "clcookieclicker": {
     "aliases": [
       "Cookie Clicker Classic"
@@ -1146,6 +3639,105 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": null,
     "inputs": [
       "mouse"
+    ]
+  },
+  "clcookieclickergood": {
+    "aliases": [
+      "CCG"
+    ]
+  },
+  "clcookieclickermodmenu": {
+    "aliases": [
+      "CCMM"
+    ]
+  },
+  "clcookingmama2": {
+    "aliases": [
+      "CM2"
+    ]
+  },
+  "clcookingmama3": {
+    "aliases": [
+      "CM3"
+    ]
+  },
+  "clcoreball": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clcotlk": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcountmastersstickmangames": {
+    "aliases": [
+      "CMS"
+    ]
+  },
+  "clcoverorange": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "inputs": [
+      "touch"
+    ]
+  },
+  "clcoverorange2": {
+    "aliases": [
+      "CO2"
+    ]
+  },
+  "clcoverorangejourneygangsters": {
+    "aliases": [
+      "COJG"
+    ]
+  },
+  "clcoverorangejourneyknights": {
+    "aliases": [
+      "COJK"
+    ]
+  },
+  "clcoverorangejourneypirates": {
+    "aliases": [
+      "COJP"
+    ]
+  },
+  "clcoverorangejourneyspace": {
+    "aliases": [
+      "COJS"
+    ]
+  },
+  "clcoverorangeplayerspack": {
+    "aliases": [
+      "COPP"
+    ]
+  },
+  "clcoverorangeplayerspack2": {
+    "aliases": [
+      "COPP2"
+    ]
+  },
+  "clcoverorangeplayerspack3-1": {
+    "aliases": [
+      "COPP3"
+    ]
+  },
+  "clcrankit": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcrankitbang": {
+    "aliases": [
+      "unknown"
     ]
   },
   "clcrashbandicoot--1": {
@@ -1171,6 +3763,80 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": false
   },
+  "clcrashteamracing": {
+    "aliases": [
+      "CTR"
+    ]
+  },
+  "clcrazycars": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "clcrazycattle3d": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcrazychicken3d": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcrazyfrogracer": {
+    "aliases": [
+      "CFR"
+    ]
+  },
+  "clcrazymotorcycle": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcrazypenguincatapult": {
+    "aliases": [
+      "CPC"
+    ]
+  },
+  "clcrazyplanelanding": {
+    "aliases": [
+      "CPL"
+    ]
+  },
+  "clcreaturecardidle": {
+    "aliases": [
+      "CCI"
+    ]
+  },
+  "clcreeperworld2": {
+    "aliases": [
+      "CW2"
+    ]
+  },
+  "clcreepyinternetstories": {
+    "aliases": [
+      "CIS"
+    ]
+  },
+  "clcreepynightfunkin": {
+    "aliases": [
+      "CNF"
+    ]
+  },
+  "clcrimsonmadness": {
+    "aliases": [
+      "unknown"
+    ]
+  },
   "clcrossyroad": {
     "singleplayer": null,
     "multiplayer": true,
@@ -1178,6 +3844,51 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": false,
     "coop": null,
     "competitive": null
+  },
+  "clcrunchball3000": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcs1-6": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcs6": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcsgoclicker": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "clcurveball-1": {
+    "aliases": [
+      "Curveball"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "clcustomersupport": {
+    "aliases": [
+      "partial"
+    ],
+    "singleplayer": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
   },
   "clcuttherope": {
     "playersMin": 1,
@@ -1206,6 +3917,481 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": null,
     "inputs": [
       "touch"
+    ]
+  },
+  "clcuttheropetimetravel": {
+    "aliases": [
+      "CRTT"
+    ]
+  },
+  "clcyberbungracing": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "clcybersensation": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldadish": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "touch"
+    ]
+  },
+  "cldadnme": {
+    "aliases": [
+      "DNM"
+    ]
+  },
+  "cldaggerfall": {
+    "aliases": [
+      "The Elder Scrolls II: Daggerfall",
+      "TES: Daggerfall"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldandysworldclicker": {
+    "aliases": [
+      "DWC"
+    ]
+  },
+  "cldanktomb": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "cldasharena": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldashio": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldashmetry": {
+    "aliases": [
+      "Challenge Rush"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
+  "cldatewithiraq": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldbsniper": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldbzdevolution": {
+    "aliases": [
+      "Dragon Ball Z Devolution",
+      "DBZ Devolution",
+      "Dragon Ball Z Tribute"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "cldeadair": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldeadestate": {
+    "aliases": [
+      "verified"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "controller"
+    ]
+  },
+  "cldeadfrontieroutbreak": {
+    "aliases": [
+      "DFO"
+    ]
+  },
+  "cldeadfrontieroutbreak2": {
+    "aliases": [
+      "DFO2"
+    ]
+  },
+  "cldeadlydescent": {
+    "aliases": [
+      "verified"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
+  "cldeadplate": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "cldeadseat": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldeadzed": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldeadzed2": {
+    "aliases": [
+      "DZ2"
+    ]
+  },
+  "cldeathchase": {
+    "aliases": [
+      "Deathchase"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "cldeathrun": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldeblob2": {
+    "aliases": [
+      "DB2"
+    ]
+  },
+  "cldecision": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldecision2": {
+    "aliases": [
+      "Decision 2: New City"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldecision3": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldecisionmedieval": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldeepersleep": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldeepestsword": {
+    "aliases": [
+      "verified"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldefendyourcastle": {
+    "aliases": [
+      "DYC"
+    ]
+  },
+  "cldefendyournuts": {
+    "aliases": [
+      "DYN"
+    ]
+  },
+  "cldefendyournuts2": {
+    "aliases": [
+      "DYN2"
+    ]
+  },
+  "cldeltatraveler": {
+    "aliases": [
+      "DELTATRAVELER Neo"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "inputs": [
+      "keyboard",
+      "controller"
+    ]
+  },
+  "cldemolitionderbycrashracing": {
+    "aliases": [
+      "DDCR"
+    ]
+  },
+  "cldemonbluff": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "cldiamondhollow": {
+    "aliases": [
+      "verified"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldiamondhollow2": {
+    "aliases": [
+      "DH2"
+    ]
+  },
+  "cldiddykong-racing": {
+    "aliases": [
+      "DKR"
+    ]
+  },
+  "cldieinthedungeon": {
+    "aliases": [
+      "Die in the Dungeon: Classic",
+      "Die in the Dungeon: PROLOGUE"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "cldigdeep": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldigdug2": {
+    "aliases": [
+      "DD2"
+    ]
+  },
+  "cldigdug26": {
+    "aliases": [
+      "DD26"
+    ]
+  },
+  "cldigtochina": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldimensionalincident": {
+    "aliases": [
+      "Dimension Incident"
+    ],
+    "inputs": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ]
+  },
+  "cldinorun": {
+    "aliases": [
+      "Dino Run Escape Extinction!"
+    ],
+    "playersMin": 1,
+    "singleplayer": true,
+    "multiplayer": true,
+    "onlineMultiplayer": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "cldinorunenterplanetd": {
+    "aliases": [
+      "DREPD"
+    ]
+  },
+  "cldinorunmarathonofdoom": {
+    "aliases": [
+      "DRMD"
+    ]
+  },
+  "cldiredecks": {
+    "aliases": [
+      "partial"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false
+  },
+  "cldoblox": {
+    "aliases": [
+      "unknown"
+    ]
+  },
+  "cldodecadragons": {
+    "aliases": [
+      "Dodeca Dragons"
+    ]
+  },
+  "cldokidokiliteratureclub": {
+    "aliases": [
+      "DDLC"
+    ]
+  },
+  "cldomeromantik": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "cldonkeykong64": {
+    "aliases": [
+      "DK64"
+    ]
+  },
+  "cldonkeykong94": {
+    "aliases": [
+      "DK94"
     ]
   },
   "cldonkeykongcountry": {
@@ -1238,6 +4424,42 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": true,
     "competitive": true
   },
+  "cldonkeykongcountry3": {
+    "aliases": [
+      "DKC3"
+    ]
+  },
+  "cldontescape": {
+    "aliases": [
+      "verified"
+    ],
+    "playersMin": 1,
+    "playersMax": 1,
+    "singleplayer": true,
+    "multiplayer": false,
+    "localMultiplayer": false,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": false,
+    "inputs": [
+      "mouse"
+    ]
+  },
+  "cldontescape2": {
+    "aliases": [
+      "DE2"
+    ]
+  },
+  "cldontescape3": {
+    "aliases": [
+      "DE3"
+    ]
+  },
+  "cldontyoulectureme": {
+    "aliases": [
+      "DYLM"
+    ]
+  },
   "cldoodlejump": {
     "aliases": [
       "Doodle Jump 1"
@@ -1250,6 +4472,11 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": true,
     "inputs": [
       "touch"
+    ]
+  },
+  "cldoodlejumpgoober": {
+    "aliases": [
+      "DJG"
     ]
   },
   "cldoom": {
@@ -1266,6 +4493,61 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": true,
     "competitive": true
   },
+  "cldoom2d": {
+    "aliases": [
+      "Doom 2D"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "cldoom2ddos": {
+    "aliases": [
+      "Doom 2D (DOS)"
+    ],
+    "playersMin": 1,
+    "playersMax": 2,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": false,
+    "competitive": true,
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "cldoom2dos": {
+    "aliases": [
+      "DOOM II: Hell on Earth",
+      "Doom II"
+    ],
+    "playersMin": 1,
+    "playersMax": 4,
+    "singleplayer": true,
+    "multiplayer": true,
+    "localMultiplayer": true,
+    "onlineMultiplayer": false,
+    "coop": true,
+    "competitive": true,
+    "inputs": [
+      "keyboard",
+      "mouse"
+    ]
+  },
+  "cldoomemscripten": {
+    "aliases": [
+      "unknown"
+    ]
+  },
   "cldoorscastle": {
     "aliases": [
       "Doors Castle Online"
@@ -1281,6 +4563,41 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard",
       "mouse",
       "touch"
+    ]
+  },
+  "cldouchebagworkout2": {
+    "aliases": [
+      "DW2"
+    ]
+  },
+  "cldragonballzthelegacyofgoku": {
+    "aliases": [
+      "DBZLG"
+    ]
+  },
+  "cldragonwarriormonsters": {
+    "aliases": [
+      "DWM"
+    ]
+  },
+  "cldragonxclient": {
+    "aliases": [
+      "DXC"
+    ]
+  },
+  "cldrawntolife2": {
+    "aliases": [
+      "DL2"
+    ]
+  },
+  "cldrivemady": {
+    "aliases": [
+      "DMY"
+    ]
+  },
+  "clducklfe5": {
+    "aliases": [
+      "DL5"
     ]
   },
   "clducklife": {
@@ -1330,6 +4647,11 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clducklifebattle": {
+    "aliases": [
+      "DLB"
+    ]
+  },
   "clducklifespace": {
     "aliases": [
       "Duck Life: Space",
@@ -1339,6 +4661,71 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard",
       "mouse"
+    ]
+  },
+  "cldukenukem2": {
+    "aliases": [
+      "DN2"
+    ]
+  },
+  "cldumbwaystodie": {
+    "aliases": [
+      "DWD"
+    ]
+  },
+  "cldungeonsanddegenerategamblers": {
+    "aliases": [
+      "DDG"
+    ]
+  },
+  "cleaglercraft-indev-offline-1": {
+    "aliases": [
+      "EIO"
+    ]
+  },
+  "clearntodie2": {
+    "aliases": [
+      "ED2"
+    ]
+  },
+  "clearthtaken2": {
+    "aliases": [
+      "ET2"
+    ]
+  },
+  "clearthtaken3": {
+    "aliases": [
+      "ET3"
+    ]
+  },
+  "clearthwormjim2--1": {
+    "aliases": [
+      "EJ2"
+    ]
+  },
+  "clelectricman2": {
+    "aliases": [
+      "EM2"
+    ]
+  },
+  "clendlesswar4": {
+    "aliases": [
+      "EW4"
+    ]
+  },
+  "clendlesswar5": {
+    "aliases": [
+      "EW5"
+    ]
+  },
+  "clendlesswar7": {
+    "aliases": [
+      "EW7"
+    ]
+  },
+  "clepicbattlefantasy5": {
+    "aliases": [
+      "EBF5"
     ]
   },
   "clescaperoad": {
@@ -1353,6 +4740,46 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard",
       "touch"
+    ]
+  },
+  "clescaperoad3": {
+    "aliases": [
+      "ER3"
+    ]
+  },
+  "clescaperoadcity2": {
+    "aliases": [
+      "ERC2"
+    ]
+  },
+  "clescapeschoolduel": {
+    "aliases": [
+      "ESD"
+    ]
+  },
+  "clfactoryballs2": {
+    "aliases": [
+      "FB2"
+    ]
+  },
+  "clfactoryballs3": {
+    "aliases": [
+      "FB3"
+    ]
+  },
+  "clfactoryballs4": {
+    "aliases": [
+      "FB4"
+    ]
+  },
+  "clfairytalevsonepiece": {
+    "aliases": [
+      "FOP"
+    ]
+  },
+  "clfamilyguycorrupted": {
+    "aliases": [
+      "FGC"
     ]
   },
   "clfancypantsadventure": {
@@ -1408,6 +4835,46 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clfearstofathomhomealone": {
+    "aliases": [
+      "FFHA"
+    ]
+  },
+  "clfeedus2": {
+    "aliases": [
+      "FU2"
+    ]
+  },
+  "clfeedus3": {
+    "aliases": [
+      "FU3"
+    ]
+  },
+  "clfeedus5": {
+    "aliases": [
+      "FU5"
+    ]
+  },
+  "clfinalearth2": {
+    "aliases": [
+      "FE2"
+    ]
+  },
+  "clfinalfantasy2nes": {
+    "aliases": [
+      "FF2"
+    ]
+  },
+  "clfinalfantasy3nes": {
+    "aliases": [
+      "FF3"
+    ]
+  },
+  "clfinalfantasylegend2": {
+    "aliases": [
+      "FFL2"
+    ]
+  },
   "clfireboyandwatergirl": {
     "aliases": [
       "Fireboy and Watergirl 1",
@@ -1424,6 +4891,11 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": false,
     "inputs": [
       "keyboard"
+    ]
+  },
+  "clfireboyandwatergirl2": {
+    "aliases": [
+      "FW2"
     ]
   },
   "clfireboyandwatergirl3": {
@@ -1444,6 +4916,46 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clfireboyandwatergirl5": {
+    "aliases": [
+      "FW5"
+    ]
+  },
+  "clfireboyandwatergirl6": {
+    "aliases": [
+      "FW6"
+    ]
+  },
+  "clfisheatgettingbig": {
+    "aliases": [
+      "FEGB"
+    ]
+  },
+  "clfivenightsatbaldisredone": {
+    "aliases": [
+      "FNBR"
+    ]
+  },
+  "clfivenightsatepsteins": {
+    "aliases": [
+      "FNE"
+    ]
+  },
+  "clfivenightsatshreks": {
+    "aliases": [
+      "FNS"
+    ]
+  },
+  "clfivenightsatshrekshotel": {
+    "aliases": [
+      "FNSH"
+    ]
+  },
+  "clfivenightsatyoshis": {
+    "aliases": [
+      "FNY"
+    ]
+  },
   "clflappybird": {
     "playersMin": 1,
     "playersMax": 1,
@@ -1455,6 +4967,16 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": false,
     "inputs": [
       "touch"
+    ]
+  },
+  "clfloodrunner2": {
+    "aliases": [
+      "FR2"
+    ]
+  },
+  "clfloodrunner4": {
+    "aliases": [
+      "FR4"
     ]
   },
   "clfnafsl": {
@@ -1488,6 +5010,21 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": false
   },
+  "clforknsausage": {
+    "aliases": [
+      "FNS"
+    ]
+  },
+  "clfreerider2": {
+    "aliases": [
+      "FR2"
+    ]
+  },
+  "clfreerider3": {
+    "aliases": [
+      "FR3"
+    ]
+  },
   "clfridaynightfunkin": {
     "aliases": [
       "FNF"
@@ -1504,6 +5041,66 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clfromrusttoash": {
+    "aliases": [
+      "FRA"
+    ]
+  },
+  "clfunnybattle2": {
+    "aliases": [
+      "FB2"
+    ]
+  },
+  "clfunnymadracing": {
+    "aliases": [
+      "FMR"
+    ]
+  },
+  "clfunnyshooter2": {
+    "aliases": [
+      "FS2"
+    ]
+  },
+  "clfunnyshooter22": {
+    "aliases": [
+      "FS22"
+    ]
+  },
+  "clfuschiax": {
+    "aliases": [
+      "FSX"
+    ]
+  },
+  "clfzerox": {
+    "aliases": [
+      "FZX"
+    ]
+  },
+  "clgameandwatchcollection": {
+    "aliases": [
+      "GWC"
+    ]
+  },
+  "clgamewatchgallery3": {
+    "aliases": [
+      "GWG3"
+    ]
+  },
+  "clgangstabean2": {
+    "aliases": [
+      "GB2"
+    ]
+  },
+  "clgarfcaughtinact": {
+    "aliases": [
+      "GCA"
+    ]
+  },
+  "clgenericfightermaybe": {
+    "aliases": [
+      "GFM"
+    ]
+  },
   "clgeometrydashscratch": {
     "inputs": [
       "keyboard",
@@ -1513,6 +5110,61 @@ export const RESEARCH: Record<string, GameMetadata> = {
     ]
   },
   "clgeometrydashwave": {},
+  "clgoalsouthafrica": {
+    "aliases": [
+      "GSA"
+    ]
+  },
+  "clgoldenaxe2": {
+    "aliases": [
+      "GA2"
+    ]
+  },
+  "clgoldenaxe3": {
+    "aliases": [
+      "GA3"
+    ]
+  },
+  "clgoldensunthelostage": {
+    "aliases": [
+      "GSLA"
+    ]
+  },
+  "clgoodbigtowertinysquare": {
+    "aliases": [
+      "GBTTS"
+    ]
+  },
+  "clgoodbigtowertinysquare2": {
+    "aliases": [
+      "GBTTS2"
+    ]
+  },
+  "clgoodboygalaxy": {
+    "aliases": [
+      "GBG"
+    ]
+  },
+  "clgoodmonkeymart": {
+    "aliases": [
+      "GMM"
+    ]
+  },
+  "clgorescriptclassic": {
+    "aliases": [
+      "GSC"
+    ]
+  },
+  "clgrandescapeprison": {
+    "aliases": [
+      "GEP"
+    ]
+  },
+  "clgrandtheftautoadvance": {
+    "aliases": [
+      "GTAA"
+    ]
+  },
   "clgranny": {
     "playersMin": 1,
     "playersMax": 1,
@@ -1543,6 +5195,26 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": false
   },
+  "clgranturismo2": {
+    "aliases": [
+      "GT2"
+    ]
+  },
+  "clgreenergrassawaits": {
+    "aliases": [
+      "GGA"
+    ]
+  },
+  "clgrey-box-testing": {
+    "aliases": [
+      "GBT"
+    ]
+  },
+  "clgrowyourgarden": {
+    "aliases": [
+      "GYG"
+    ]
+  },
   "clgta": {
     "aliases": [
       "Grand Theft Auto",
@@ -1558,6 +5230,41 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": false
   },
   "clgta2": {},
+  "clguesstheiranswer": {
+    "aliases": [
+      "GTA"
+    ]
+  },
+  "clgunfighterjessejames": {
+    "aliases": [
+      "GJJ"
+    ]
+  },
+  "clgunmayhem2": {
+    "aliases": [
+      "GM2"
+    ]
+  },
+  "clgunmayhemredux": {
+    "aliases": [
+      "GMR"
+    ]
+  },
+  "clhajimeippo": {
+    "aliases": [
+      "HNI"
+    ]
+  },
+  "clhajimenoippo": {
+    "aliases": [
+      "HNI"
+    ]
+  },
+  "clhalocombatdevolved": {
+    "aliases": [
+      "HCD"
+    ]
+  },
   "clhappywheels": {
     "aliases": [
       "Happy Wheels Full Version"
@@ -1574,6 +5281,186 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clharmonyofdissonance": {
+    "aliases": [
+      "CHD"
+    ]
+  },
+  "clharoldsbadday": {
+    "aliases": [
+      "HBD"
+    ]
+  },
+  "clharvestmoon2": {
+    "aliases": [
+      "HM2"
+    ]
+  },
+  "clharvestmoon64": {
+    "aliases": [
+      "HM64"
+    ]
+  },
+  "clhelpnobrakes": {
+    "aliases": [
+      "HNB"
+    ]
+  },
+  "clhighwayracer2": {
+    "aliases": [
+      "HR2"
+    ]
+  },
+  "clhil-climbracing2": {
+    "aliases": [
+      "HCR2"
+    ]
+  },
+  "clhillclimbracinglite": {
+    "aliases": [
+      "HCRL"
+    ]
+  },
+  "clhinohomo": {
+    "aliases": [
+      "HNH"
+    ]
+  },
+  "clhitsinglereal": {
+    "aliases": [
+      "HSR"
+    ]
+  },
+  "clhoennslastwish": {
+    "aliases": [
+      "HLW"
+    ]
+  },
+  "clhomesheephome": {
+    "aliases": [
+      "HSH"
+    ]
+  },
+  "clhorrormickeymouse": {
+    "aliases": [
+      "HMM"
+    ]
+  },
+  "clhotdogbush": {
+    "aliases": [
+      "HDB"
+    ]
+  },
+  "clhoverracerdrive": {
+    "aliases": [
+      "HRD"
+    ]
+  },
+  "clhuggywuggypixel": {
+    "aliases": [
+      "HWP"
+    ]
+  },
+  "clhumanexpenditureprogram": {
+    "aliases": [
+      "HEP"
+    ]
+  },
+  "clice-age-baby": {
+    "aliases": [
+      "IAB"
+    ]
+  },
+  "clicypurplehead": {
+    "aliases": [
+      "IPH"
+    ]
+  },
+  "clidlefootballmanager": {
+    "aliases": [
+      "IFM"
+    ]
+  },
+  "clidleidlegamedev": {
+    "aliases": [
+      "IIGD"
+    ]
+  },
+  "clidleminertycoon": {
+    "aliases": [
+      "IMT"
+    ]
+  },
+  "clidleminorzamnshes12": {
+    "aliases": [
+      "IMZ12"
+    ]
+  },
+  "clihateyou": {
+    "aliases": [
+      "IHY"
+    ]
+  },
+  "climpossiblequiz2": {
+    "aliases": [
+      "IQ2"
+    ]
+  },
+  "clindiantrucksimiulator": {
+    "aliases": [
+      "ITS"
+    ]
+  },
+  "clintospace2": {
+    "aliases": [
+      "IS2"
+    ]
+  },
+  "clintospace3": {
+    "aliases": [
+      "IS3"
+    ]
+  },
+  "clintothedeepweb": {
+    "aliases": [
+      "IDW"
+    ]
+  },
+  "clitgetssolonelyhere": {
+    "aliases": [
+      "IGSLH"
+    ]
+  },
+  "cljacksmithencryptedorsmthn": {
+    "aliases": [
+      "JSE"
+    ]
+  },
+  "cljamesbondjr": {
+    "aliases": [
+      "JBJ"
+    ]
+  },
+  "cljazzjackrabbit2": {
+    "aliases": [
+      "JJ2"
+    ]
+  },
+  "cljellydadhero": {
+    "aliases": [
+      "JDH"
+    ]
+  },
+  "cljellytruckgood": {
+    "aliases": [
+      "JTG"
+    ]
+  },
+  "cljetforcegemini": {
+    "aliases": [
+      "JFG"
+    ]
+  },
   "cljetpackjoyride": {
     "aliases": [
       "Jetpack Joyride 1",
@@ -1587,6 +5474,71 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": null,
     "inputs": [
       "touch"
+    ]
+  },
+  "cljetskiracing": {
+    "aliases": [
+      "JSR"
+    ]
+  },
+  "cljojobaps1": {
+    "aliases": [
+      "JB1"
+    ]
+  },
+  "cljungledeerhunting": {
+    "aliases": [
+      "JDH"
+    ]
+  },
+  "cljustaplatformere": {
+    "aliases": [
+      "JPE"
+    ]
+  },
+  "cljustaplatformere2": {
+    "aliases": [
+      "JPE"
+    ]
+  },
+  "cljusthitthebutton": {
+    "aliases": [
+      "JHB"
+    ]
+  },
+  "cljustoneboss": {
+    "aliases": [
+      "JOB"
+    ]
+  },
+  "clkaizomarioworld": {
+    "aliases": [
+      "KMW"
+    ]
+  },
+  "clkengriffeyjr": {
+    "aliases": [
+      "KGJB"
+    ]
+  },
+  "clkilltheiceagebabyadventure": {
+    "aliases": [
+      "KIABA"
+    ]
+  },
+  "clkimjonguntilepuzzle": {
+    "aliases": [
+      "KJUTP"
+    ]
+  },
+  "clkingdomheartsrecoded": {
+    "aliases": [
+      "KHRC"
+    ]
+  },
+  "clkingdomheartsrecodedalt": {
+    "aliases": [
+      "KHRC"
     ]
   },
   "clkirby64": {
@@ -1615,6 +5567,46 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": true,
     "competitive": null
   },
+  "clkirbycanvascurse": {
+    "aliases": [
+      "KCC"
+    ]
+  },
+  "clkirbysdreamland": {
+    "aliases": [
+      "KDL"
+    ]
+  },
+  "clkirbysdreamland3": {
+    "aliases": [
+      "KDL3"
+    ]
+  },
+  "clkirbysoftandwet": {
+    "aliases": [
+      "KSW"
+    ]
+  },
+  "clkirbysqueaksquad": {
+    "aliases": [
+      "KSS"
+    ]
+  },
+  "clkirbysuperstar": {
+    "aliases": [
+      "KSS"
+    ]
+  },
+  "clkirbysuperstarultra": {
+    "aliases": [
+      "KSSU"
+    ]
+  },
+  "clkirbytiltandtumble": {
+    "aliases": [
+      "KTNT"
+    ]
+  },
   "clknightmaretower": {
     "playersMin": 1,
     "playersMax": 1,
@@ -1627,6 +5619,21 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard",
       "mouse"
+    ]
+  },
+  "cllaceysflashgames": {
+    "aliases": [
+      "LFG"
+    ]
+  },
+  "cllaststand2": {
+    "aliases": [
+      "LS2"
+    ]
+  },
+  "clleapandavoid2": {
+    "aliases": [
+      "LA2"
     ]
   },
   "cllearntofly": {
@@ -1674,6 +5681,36 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "cllearntoflyidle": {
+    "aliases": [
+      "LFI"
+    ]
+  },
+  "cllearntoflyidlehack": {
+    "aliases": [
+      "LFIH"
+    ]
+  },
+  "clletitconsume": {
+    "aliases": [
+      "LIC"
+    ]
+  },
+  "clletsgoeevee": {
+    "aliases": [
+      "LGE"
+    ]
+  },
+  "clletsgopikachu": {
+    "aliases": [
+      "LGP"
+    ]
+  },
+  "cllightitup": {
+    "aliases": [
+      "LIU"
+    ]
+  },
   "cllinerider": {
     "playersMin": 1,
     "playersMax": 1,
@@ -1686,6 +5723,11 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "mouse",
       "keyboard"
+    ]
+  },
+  "cllinktothepast": {
+    "aliases": [
+      "LZLP"
     ]
   },
   "cllittlealchemy2": {
@@ -1702,7 +5744,117 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "touch"
     ]
   },
+  "cllosangelesshark": {
+    "aliases": [
+      "LAS"
+    ]
+  },
+  "cllozlinkawakening": {
+    "aliases": [
+      "LZLA"
+    ]
+  },
+  "cllozminishcap": {
+    "aliases": [
+      "LZMC"
+    ]
+  },
+  "cllozoracleofseasons": {
+    "aliases": [
+      "LZOS"
+    ]
+  },
+  "cllozphantomhourglass": {
+    "aliases": [
+      "LZPH"
+    ]
+  },
   "clmadalinstuntcars": {},
+  "clmadalinstuntcarsgood": {
+    "aliases": [
+      "MSCG"
+    ]
+  },
+  "clmadalinstuntcarsmultiplayerfixed": {
+    "aliases": [
+      "MSCM"
+    ]
+  },
+  "clmaddenfootball64": {
+    "aliases": [
+      "MF64"
+    ]
+  },
+  "clmadnesscombatdefense": {
+    "aliases": [
+      "MCD"
+    ]
+  },
+  "clmadnesscombatnexus": {
+    "aliases": [
+      "MCN"
+    ]
+  },
+  "clmadnessoffcolor": {
+    "aliases": [
+      "MOC"
+    ]
+  },
+  "clmadskillsmotocross2": {
+    "aliases": [
+      "MSM2"
+    ]
+  },
+  "clmadstuntcars2": {
+    "aliases": [
+      "MSC2"
+    ]
+  },
+  "clmagetoweridle": {
+    "aliases": [
+      "MTI"
+    ]
+  },
+  "clmagictiles3": {
+    "aliases": [
+      "MT3"
+    ]
+  },
+  "clmajorasmask": {
+    "aliases": [
+      "ZMM"
+    ]
+  },
+  "clmakesureitsclosed": {
+    "aliases": [
+      "MSIC"
+    ]
+  },
+  "clmarbleracer-1": {
+    "aliases": [
+      "Marble Race Generator"
+    ]
+  },
+  "clmario-party-advance": {
+    "aliases": [
+      "MPA"
+    ]
+  },
+  "clmarioandluigisuperstarsaga": {
+    "aliases": [
+      "MLSS"
+    ]
+  },
+  "clmariobuilder64-1": {
+    "aliases": [
+      "MB64"
+    ]
+  },
+  "clmarioismissingdoneright": {
+    "aliases": [
+      "MIMDR"
+    ]
+  },
   "clmariokart64": {
     "aliases": [
       "MK64"
@@ -1729,6 +5881,56 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clmariokartsupercircuit": {
+    "aliases": [
+      "MKSC"
+    ]
+  },
+  "clmariolostlevels": {
+    "aliases": [
+      "MLL"
+    ]
+  },
+  "clmariominusrabbids": {
+    "aliases": [
+      "MMR"
+    ]
+  },
+  "clmarioparty2": {
+    "aliases": [
+      "MP2"
+    ]
+  },
+  "clmarioparty3": {
+    "aliases": [
+      "MP3"
+    ]
+  },
+  "clmariosmysterymeat": {
+    "aliases": [
+      "MMM"
+    ]
+  },
+  "clmarvelsuperheroesarcade": {
+    "aliases": [
+      "MSHA"
+    ]
+  },
+  "clmarvelvsstreetfighter": {
+    "aliases": [
+      "MSF"
+    ]
+  },
+  "clmaskedforcesunlimited": {
+    "aliases": [
+      "MFU"
+    ]
+  },
+  "clmastermindworldconquerer": {
+    "aliases": [
+      "MWC"
+    ]
+  },
   "clmegaman2": {
     "aliases": [
       "Mega Man II",
@@ -1745,6 +5947,126 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": false
   },
   "clmegaman2gba": {},
+  "clmegaman3": {
+    "aliases": [
+      "MM3"
+    ]
+  },
+  "clmegaman4": {
+    "aliases": [
+      "MM4"
+    ]
+  },
+  "clmegaman5": {
+    "aliases": [
+      "MM5"
+    ]
+  },
+  "clmegaman5gb": {
+    "aliases": [
+      "MM5"
+    ]
+  },
+  "clmegaman6": {
+    "aliases": [
+      "MM6"
+    ]
+  },
+  "clmegaman7": {
+    "aliases": [
+      "MM7"
+    ]
+  },
+  "clmegaman8": {
+    "aliases": [
+      "MM8"
+    ]
+  },
+  "clmegamanbattlechipchallenge": {
+    "aliases": [
+      "MMBCC"
+    ]
+  },
+  "clmegamanlegends": {
+    "aliases": [
+      "MML"
+    ]
+  },
+  "clmegamanlegends2": {
+    "aliases": [
+      "MML2"
+    ]
+  },
+  "clmegamanx": {
+    "aliases": [
+      "MMX"
+    ]
+  },
+  "clmegamanx2": {
+    "aliases": [
+      "MMX"
+    ]
+  },
+  "clmegamanx3": {
+    "aliases": [
+      "MMX"
+    ]
+  },
+  "clmegamanx4": {
+    "aliases": [
+      "MMX"
+    ]
+  },
+  "clmegamanx5": {
+    "aliases": [
+      "MMX"
+    ]
+  },
+  "clmegamanx6": {
+    "aliases": [
+      "MMX"
+    ]
+  },
+  "clmegamanzero": {
+    "aliases": [
+      "MMZ"
+    ]
+  },
+  "clmergeroundracers": {
+    "aliases": [
+      "MRR"
+    ]
+  },
+  "clmetalgearsolid": {
+    "aliases": [
+      "MGS"
+    ]
+  },
+  "clmetalslug2": {
+    "aliases": [
+      "MS2"
+    ]
+  },
+  "clmetalslugadvance": {
+    "aliases": [
+      "MSA"
+    ]
+  },
+  "clmetalslugmission1": {
+    "aliases": [
+      "MSM1"
+    ]
+  },
+  "clmetalslugmission2": {
+    "aliases": [
+      "MSM2"
+    ]
+  },
+  "clmetalsonichyperdrive": {
+    "aliases": [
+      "MSH"
+    ]
+  },
   "clmetroid": {
     "playersMin": 1,
     "playersMax": 1,
@@ -1782,7 +6104,92 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clmetroidzeromission": {
+    "aliases": [
+      "MZM"
+    ]
+  },
+  "clmidwaysgreatesthitsn64": {
+    "aliases": [
+      "MGHN"
+    ]
+  },
+  "clmightyknight2": {
+    "aliases": [
+      "MK2"
+    ]
+  },
+  "clminceraft-i-notmine_v6-1": {
+    "aliases": [
+      "MINMV"
+    ]
+  },
   "clminecraft1-8-8": {},
+  "clminecraftcasesim": {
+    "aliases": [
+      "MCI"
+    ]
+  },
+  "clminecraftpocketedition": {
+    "aliases": [
+      "MPE"
+    ]
+  },
+  "clmiraginewar": {
+    "aliases": [
+      "MGE"
+    ]
+  },
+  "clmkmythologiesn64": {
+    "aliases": [
+      "MMN"
+    ]
+  },
+  "clmktrilogyps1": {
+    "aliases": [
+      "MTP1"
+    ]
+  },
+  "clmmwilywars": {
+    "aliases": [
+      "MWW"
+    ]
+  },
+  "clmobcontrolhtml5": {
+    "aliases": [
+      "MCH5"
+    ]
+  },
+  "clmoemon-emerald-vanilla---v1-1-0": {
+    "aliases": [
+      "MEV"
+    ]
+  },
+  "clmomimsleeping": {
+    "aliases": [
+      "MIS"
+    ]
+  },
+  "clmonkeymartenc": {
+    "aliases": [
+      "MME"
+    ]
+  },
+  "clmonstertruckcurfew": {
+    "aliases": [
+      "MTC"
+    ]
+  },
+  "clmonstertruckportstunt": {
+    "aliases": [
+      "MTPS"
+    ]
+  },
+  "clmoonemeraldextremerandomizer": {
+    "aliases": [
+      "MEER"
+    ]
+  },
   "clmortalkombat": {
     "aliases": [
       "MK",
@@ -1811,6 +6218,11 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": true
   },
+  "clmortalkombat2a": {
+    "aliases": [
+      "MK2"
+    ]
+  },
   "clmortalkombat3": {
     "aliases": [
       "MK3",
@@ -1825,11 +6237,41 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": true
   },
+  "clmortalkombat3a": {
+    "aliases": [
+      "MK3"
+    ]
+  },
+  "clmortalkombat4": {
+    "aliases": [
+      "MK4"
+    ]
+  },
+  "clmortalkombatadvance": {
+    "aliases": [
+      "MKA"
+    ]
+  },
+  "clmortkom4": {
+    "aliases": [
+      "MK4"
+    ]
+  },
+  "clmotoroadrash": {
+    "aliases": [
+      "MRR"
+    ]
+  },
   "clmotox3m2": {
     "singleplayer": true,
     "inputs": [
       "keyboard",
       "touch"
+    ]
+  },
+  "clmotox3m3": {
+    "aliases": [
+      "MX3"
     ]
   },
   "clmotox3mm": {
@@ -1897,6 +6339,106 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "touch"
     ]
   },
+  "clmountainbikeracer": {
+    "aliases": [
+      "MBR"
+    ]
+  },
+  "clmrdriller2": {
+    "aliases": [
+      "MD2"
+    ]
+  },
+  "clmspacman--1": {
+    "aliases": [
+      "MPM"
+    ]
+  },
+  "clmyfriendpedro": {
+    "aliases": [
+      "MFP"
+    ]
+  },
+  "clmyfriendpedroarena": {
+    "aliases": [
+      "MFPA"
+    ]
+  },
+  "clnewsupermariobros": {
+    "aliases": [
+      "NSMB"
+    ]
+  },
+  "clnewsupermarioworld2aroundtheworld": {
+    "aliases": [
+      "NSMW2"
+    ]
+  },
+  "clnewyorkshark": {
+    "aliases": [
+      "NYS"
+    ]
+  },
+  "clnickelodeonsuperbrawl2": {
+    "aliases": [
+      "NSB2"
+    ]
+  },
+  "clnicktoonsfreezeframefrenzy": {
+    "aliases": [
+      "NFFF"
+    ]
+  },
+  "clnightcatsurvival": {
+    "aliases": [
+      "NCS"
+    ]
+  },
+  "clninjaobbyparkor": {
+    "aliases": [
+      "NOP"
+    ]
+  },
+  "clnintendoworldcup": {
+    "aliases": [
+      "NWC"
+    ]
+  },
+  "clnitromemustdie": {
+    "aliases": [
+      "NMD"
+    ]
+  },
+  "clnotyourpawn": {
+    "aliases": [
+      "NYP"
+    ]
+  },
+  "clnubbysnumberfactory": {
+    "aliases": [
+      "NNF"
+    ]
+  },
+  "clnutsandboltsscrewingpuzzle": {
+    "aliases": [
+      "NBSP"
+    ]
+  },
+  "clobbyonlyup": {
+    "aliases": [
+      "OOU"
+    ]
+  },
+  "clobbyrainbowtower": {
+    "aliases": [
+      "ORT"
+    ]
+  },
+  "clobbyyardsale": {
+    "aliases": [
+      "OBYS"
+    ]
+  },
   "clocarinaoftime": {
     "aliases": [
       "Ocarina of Time",
@@ -1911,6 +6453,101 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": null,
     "coop": false,
     "competitive": false
+  },
+  "cloddbotout": {
+    "aliases": [
+      "OBO"
+    ]
+  },
+  "clomeganuggetclicker": {
+    "aliases": [
+      "ONC"
+    ]
+  },
+  "clonebitadventure": {
+    "aliases": [
+      "OBA"
+    ]
+  },
+  "clonepiecefighting": {
+    "aliases": [
+      "OPF"
+    ]
+  },
+  "cloneshotold": {
+    "aliases": [
+      "OSO"
+    ]
+  },
+  "clootmasterquest": {
+    "aliases": [
+      "ZOTMQ"
+    ]
+  },
+  "clordinarysonicromhack": {
+    "aliases": [
+      "OSRH"
+    ]
+  },
+  "clorigamiking": {
+    "aliases": [
+      "PMOK"
+    ]
+  },
+  "clormmimastickwithclsoitcanberememberedoyeahclalienhominid": {
+    "aliases": [
+      "Alien Hominid (Classic)"
+    ]
+  },
+  "clortalkombat4": {
+    "aliases": [
+      "MK4"
+    ]
+  },
+  "clpacmansuperfast": {
+    "aliases": [
+      "PMSF"
+    ]
+  },
+  "clpacmanworld3": {
+    "aliases": [
+      "PMW3"
+    ]
+  },
+  "clpacmanworldg": {
+    "aliases": [
+      "PMWG"
+    ]
+  },
+  "clpacmanworldpsx": {
+    "aliases": [
+      "PMW"
+    ]
+  },
+  "clpandameic2": {
+    "aliases": [
+      "PMC2"
+    ]
+  },
+  "clpapalouienighthunt2": {
+    "aliases": [
+      "PLNH2"
+    ]
+  },
+  "clpapalouiewhenburgersattack": {
+    "aliases": [
+      "PLWBA"
+    ]
+  },
+  "clpapalouiewhenpizzasattack": {
+    "aliases": [
+      "PLWPA"
+    ]
+  },
+  "clpapalouiewhensundaesattack": {
+    "aliases": [
+      "PLWSA"
+    ]
   },
   "clpapapizzagood": {
     "playersMin": 1,
@@ -1937,6 +6574,16 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clpapashotdoggeria": {
+    "aliases": [
+      "PHD"
+    ]
+  },
+  "clpapastacomia": {
+    "aliases": [
+      "PTM"
+    ]
+  },
   "clpaperio": {},
   "clpaperio3d": {
     "playersMin": 1,
@@ -1947,6 +6594,231 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": null,
     "coop": null,
     "competitive": null
+  },
+  "clpaperiomania": {
+    "aliases": [
+      "PIM"
+    ]
+  },
+  "clpapermariopracticehack": {
+    "aliases": [
+      "PMPH"
+    ]
+  },
+  "clpapermariopromode": {
+    "aliases": [
+      "PMPD"
+    ]
+  },
+  "clparkingfury2": {
+    "aliases": [
+      "PF2"
+    ]
+  },
+  "clparkingfury3": {
+    "aliases": [
+      "PF3"
+    ]
+  },
+  "clpartnersintime": {
+    "aliases": [
+      "MLPT"
+    ]
+  },
+  "clpereelous": {
+    "aliases": [
+      "PEU"
+    ]
+  },
+  "clphantasystar2": {
+    "aliases": [
+      "PS2"
+    ]
+  },
+  "clphantasystar3": {
+    "aliases": [
+      "PS3"
+    ]
+  },
+  "clphantasystar4": {
+    "aliases": [
+      "PS4"
+    ]
+  },
+  "clpheonixjusticeforall": {
+    "aliases": [
+      "PWJA"
+    ]
+  },
+  "clpheonixrightaceattorny": {
+    "aliases": [
+      "PWAA"
+    ]
+  },
+  "clpheonixtrialsandyear": {
+    "aliases": [
+      "PWTT"
+    ]
+  },
+  "clpiconightpunkin": {
+    "aliases": [
+      "PNP"
+    ]
+  },
+  "clpicovsbeardx": {
+    "aliases": [
+      "PBX"
+    ]
+  },
+  "clpingpongchaos": {
+    "aliases": [
+      "PPC"
+    ]
+  },
+  "clpixelbattlegroundsio": {
+    "aliases": [
+      "PBI"
+    ]
+  },
+  "clpixelcombat2": {
+    "aliases": [
+      "PC2"
+    ]
+  },
+  "clpixelquestlostidols": {
+    "aliases": [
+      "PQLI"
+    ]
+  },
+  "clpoke-mon-emerald-rush-edition--2-0": {
+    "aliases": [
+      "PERE"
+    ]
+  },
+  "clpoke-mon-trade-_stache--v1-1": {
+    "aliases": [
+      "PTS"
+    ]
+  },
+  "clpoke-monstunningsteel": {
+    "aliases": [
+      "PSS"
+    ]
+  },
+  "clpokeacademylifeforever": {
+    "aliases": [
+      "PALF"
+    ]
+  },
+  "clpokebattlefact": {
+    "aliases": [
+      "PBF"
+    ]
+  },
+  "clpokeblack2": {
+    "aliases": [
+      "PB2"
+    ]
+  },
+  "clpokeblack2alt": {
+    "aliases": [
+      "PB2"
+    ]
+  },
+  "clpokecrystaladvanceredux": {
+    "aliases": [
+      "PCAR"
+    ]
+  },
+  "clpokecrystalclear": {
+    "aliases": [
+      "PCC"
+    ]
+  },
+  "clpokedreamstone": {
+    "aliases": [
+      "PDS"
+    ]
+  },
+  "clpokeeliteredux": {
+    "aliases": [
+      "PER"
+    ]
+  },
+  "clpokeelysiumb": {
+    "aliases": [
+      "PEB"
+    ]
+  },
+  "clpokeemeraldenhanced": {
+    "aliases": [
+      "PEE"
+    ]
+  },
+  "clpokeemeraldexceeded": {
+    "aliases": [
+      "PEE"
+    ]
+  },
+  "clpokeemeraldhorizons": {
+    "aliases": [
+      "PEH"
+    ]
+  },
+  "clpokeemeraldimperium": {
+    "aliases": [
+      "PEI"
+    ]
+  },
+  "clpokeemeraldrandom": {
+    "aliases": [
+      "PER"
+    ]
+  },
+  "clpokeemeraldrogue": {
+    "aliases": [
+      "PER"
+    ]
+  },
+  "clpokeemeraldz": {
+    "aliases": [
+      "PEZ"
+    ]
+  },
+  "clpokefuseddimension": {
+    "aliases": [
+      "PFD"
+    ]
+  },
+  "clpokefusion3": {
+    "aliases": [
+      "PF3"
+    ]
+  },
+  "clpokegoldenshield": {
+    "aliases": [
+      "PGS"
+    ]
+  },
+  "clpokeheartgoldgenerations": {
+    "aliases": [
+      "PHG"
+    ]
+  },
+  "clpokelightplatinum": {
+    "aliases": [
+      "PLP"
+    ]
+  },
+  "clpokeliquidcrysta": {
+    "aliases": [
+      "PLC"
+    ]
+  },
+  "clpokemegamoemon": {
+    "aliases": [
+      "PMM"
+    ]
   },
   "clpokemonemerald": {
     "aliases": [
@@ -1962,6 +6834,251 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clpokemonemeraldcrest": {
+    "aliases": [
+      "PEC"
+    ]
+  },
+  "clpokemonemeraldimperium": {
+    "aliases": [
+      "PEI"
+    ]
+  },
+  "clpokemonemeraldkaizo": {
+    "aliases": [
+      "PEK"
+    ]
+  },
+  "clpokemonemeraldmini": {
+    "aliases": [
+      "PEM"
+    ]
+  },
+  "clpokemonemeraldrouge": {
+    "aliases": [
+      "PER"
+    ]
+  },
+  "clpokemonemeraldseaglass": {
+    "aliases": [
+      "PES"
+    ]
+  },
+  "clpokemonenergizedemerald": {
+    "aliases": [
+      "PEE"
+    ]
+  },
+  "clpokemonfireredandleafgreenplusedition": {
+    "aliases": [
+      "PFLPE"
+    ]
+  },
+  "clpokemonfireredrandomized": {
+    "aliases": [
+      "PFR"
+    ]
+  },
+  "clpokemonkaizoironfirered": {
+    "aliases": [
+      "PKIF"
+    ]
+  },
+  "clpokemonmodernemerald": {
+    "aliases": [
+      "PME"
+    ]
+  },
+  "clpokemonmysterydungeon": {
+    "aliases": [
+      "PMD"
+    ]
+  },
+  "clpokemonroaringred": {
+    "aliases": [
+      "PRR"
+    ]
+  },
+  "clpokemonrocketedition": {
+    "aliases": [
+      "PRE"
+    ]
+  },
+  "clpokemonsaiph2": {
+    "aliases": [
+      "PS2"
+    ]
+  },
+  "clpokemonshinsigma": {
+    "aliases": [
+      "PSS"
+    ]
+  },
+  "clpokemonslgreen": {
+    "aliases": [
+      "PLG"
+    ]
+  },
+  "clpokemonsmred": {
+    "aliases": [
+      "PMR"
+    ]
+  },
+  "clpokemonsors2": {
+    "aliases": [
+      "PS2"
+    ]
+  },
+  "clpokemonstadium2": {
+    "aliases": [
+      "PS2"
+    ]
+  },
+  "clpokemontowerdefense": {
+    "aliases": [
+      "PTD"
+    ]
+  },
+  "clpokemonultimatefusion": {
+    "aliases": [
+      "PUF"
+    ]
+  },
+  "clpokemonvolume1": {
+    "aliases": [
+      "PV1"
+    ]
+  },
+  "clpokemonvolume2": {
+    "aliases": [
+      "PV2"
+    ]
+  },
+  "clpokemonvolume3": {
+    "aliases": [
+      "PV3"
+    ]
+  },
+  "clpokemonvolume4": {
+    "aliases": [
+      "PV4"
+    ]
+  },
+  "clpokemoonemerald": {
+    "aliases": [
+      "PME"
+    ]
+  },
+  "clpokemoongalaxy": {
+    "aliases": [
+      "PMG"
+    ]
+  },
+  "clpokemysteryexplorersofsky": {
+    "aliases": [
+      "PMDES"
+    ]
+  },
+  "clpokeperfectfirered": {
+    "aliases": [
+      "PPF"
+    ]
+  },
+  "clpokeplatinumrandomized": {
+    "aliases": [
+      "PPR"
+    ]
+  },
+  "clpokepureblue": {
+    "aliases": [
+      "PPB"
+    ]
+  },
+  "clpokepuregreen": {
+    "aliases": [
+      "PPG"
+    ]
+  },
+  "clpokepurered": {
+    "aliases": [
+      "PPR"
+    ]
+  },
+  "clpokerechargedpink": {
+    "aliases": [
+      "PRP"
+    ]
+  },
+  "clpokerechargedyellow": {
+    "aliases": [
+      "PRY"
+    ]
+  },
+  "clpokerecordkeepers": {
+    "aliases": [
+      "PRK"
+    ]
+  },
+  "clpokerenegadeplat": {
+    "aliases": [
+      "PRP"
+    ]
+  },
+  "clpokerocketedition": {
+    "aliases": [
+      "PRE"
+    ]
+  },
+  "clpokerunandbun": {
+    "aliases": [
+      "PRB"
+    ]
+  },
+  "clpokescorchedsilver": {
+    "aliases": [
+      "PSS"
+    ]
+  },
+  "clpokescrambledscarlet": {
+    "aliases": [
+      "PSS"
+    ]
+  },
+  "clpokesunsky": {
+    "aliases": [
+      "PSS"
+    ]
+  },
+  "clpoketoomanytypes2": {
+    "aliases": [
+      "PTMT2"
+    ]
+  },
+  "clpokeunovaemerald": {
+    "aliases": [
+      "PUE"
+    ]
+  },
+  "clpokewhite2": {
+    "aliases": [
+      "PW2"
+    ]
+  },
+  "clpokewhite2alt": {
+    "aliases": [
+      "PW2"
+    ]
+  },
+  "clpolicepursuit2": {
+    "aliases": [
+      "PP2"
+    ]
+  },
+  "clpolishedcrystal": {
+    "aliases": [
+      "PPC"
+    ]
+  },
   "clpolytrackworksnow": {
     "aliases": [
       "PolyTrack"
@@ -1976,6 +7093,66 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard",
       "mouse",
       "touch"
+    ]
+  },
+  "clpomgetsinternet": {
+    "aliases": [
+      "PGI"
+    ]
+  },
+  "clportaldefendersfastbreak": {
+    "aliases": [
+      "PDFB"
+    ]
+  },
+  "clportraitofruin": {
+    "aliases": [
+      "CPR"
+    ]
+  },
+  "clpotatomanseeksthetroof": {
+    "aliases": [
+      "PMST"
+    ]
+  },
+  "clpraxisfighterx": {
+    "aliases": [
+      "PFX"
+    ]
+  },
+  "clprebronzeage": {
+    "aliases": [
+      "PBA"
+    ]
+  },
+  "clprecivilationbronzeage": {
+    "aliases": [
+      "PBA"
+    ]
+  },
+  "clprofessorlaytonandthecuriousvillage": {
+    "aliases": [
+      "PLCV"
+    ]
+  },
+  "clpushyourluck": {
+    "aliases": [
+      "PYL"
+    ]
+  },
+  "clpuyopuyofever": {
+    "aliases": [
+      "PPF"
+    ]
+  },
+  "clpvz2": {
+    "aliases": [
+      "PZ2"
+    ]
+  },
+  "clradicalred": {
+    "aliases": [
+      "PRR"
     ]
   },
   "clraftwars": {
@@ -1994,6 +7171,16 @@ export const RESEARCH: Record<string, GameMetadata> = {
   "clraftwars2": {
     "inputs": [
       "mouse"
+    ]
+  },
+  "clraldiscrackhouse": {
+    "aliases": [
+      "RCH"
+    ]
+  },
+  "clravenbase": {
+    "aliases": [
+      "RavenField"
     ]
   },
   "clraze": {
@@ -2018,6 +7205,16 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard",
       "mouse"
+    ]
+  },
+  "clre3": {
+    "aliases": [
+      "RE3"
+    ]
+  },
+  "clrealflightsim": {
+    "aliases": [
+      "RFS"
     ]
   },
   "clredball": {
@@ -2078,6 +7275,36 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "controller"
     ]
   },
+  "clredtierunner": {
+    "aliases": [
+      "RTR"
+    ]
+  },
+  "clredvsblue2": {
+    "aliases": [
+      "RB2"
+    ]
+  },
+  "clredvsbluewar": {
+    "aliases": [
+      "RBW"
+    ]
+  },
+  "clresidentevil2": {
+    "aliases": [
+      "RE2"
+    ]
+  },
+  "clresidentevil2d1": {
+    "aliases": [
+      "RE1"
+    ]
+  },
+  "clresidentevil2d2": {
+    "aliases": [
+      "RE2"
+    ]
+  },
   "clretrobowl": {
     "playersMin": 1,
     "playersMax": 2,
@@ -2096,6 +7323,31 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "singleplayer": true,
     "inputs": [
       "touch"
+    ]
+  },
+  "clretropingpong": {
+    "aliases": [
+      "RPP"
+    ]
+  },
+  "clreturnman2": {
+    "aliases": [
+      "RM2"
+    ]
+  },
+  "clreturntoriddleschool": {
+    "aliases": [
+      "RRS"
+    ]
+  },
+  "clricochetkills2": {
+    "aliases": [
+      "RK2"
+    ]
+  },
+  "clriddlemiddleschool": {
+    "aliases": [
+      "RMS"
     ]
   },
   "clriddleschool": {
@@ -2136,6 +7388,46 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clriddletransfer2": {
+    "aliases": [
+      "RT2"
+    ]
+  },
+  "clroadofthedead2": {
+    "aliases": [
+      "RD2"
+    ]
+  },
+  "clrocketgoalio": {
+    "aliases": [
+      "RGI"
+    ]
+  },
+  "clrocketknight2--1": {
+    "aliases": [
+      "RK2"
+    ]
+  },
+  "clrocketknightadventures": {
+    "aliases": [
+      "RKA"
+    ]
+  },
+  "clrocketsoccerderby": {
+    "aliases": [
+      "RSD"
+    ]
+  },
+  "clroguesoul2": {
+    "aliases": [
+      "RS2"
+    ]
+  },
+  "clrolypolymonster": {
+    "aliases": [
+      "RPM"
+    ]
+  },
   "clrooftopsnipers": {
     "playersMin": 1,
     "playersMax": 2,
@@ -2160,6 +7452,96 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": true,
     "inputs": [
       "keyboard"
+    ]
+  },
+  "clrussiancardriver": {
+    "aliases": [
+      "RCD"
+    ]
+  },
+  "clsaulgoodmanrun": {
+    "aliases": [
+      "SGR"
+    ]
+  },
+  "clscamptonthegreatfightrecreate": {
+    "aliases": [
+      "SGF"
+    ]
+  },
+  "clscarletandviolet": {
+    "aliases": [
+      "PSV"
+    ]
+  },
+  "clscarymazegame": {
+    "aliases": [
+      "SMG"
+    ]
+  },
+  "clscrapmetal3": {
+    "aliases": [
+      "SM3"
+    ]
+  },
+  "clscrapyarddog": {
+    "aliases": [
+      "SYD"
+    ]
+  },
+  "clserenitrove": {
+    "aliases": [
+      "SNV"
+    ]
+  },
+  "clserioussamadvance": {
+    "aliases": [
+      "SSA"
+    ]
+  },
+  "clservingupmadness": {
+    "aliases": [
+      "SUM"
+    ]
+  },
+  "clsevendays": {
+    "aliases": [
+      "The Gateway"
+    ]
+  },
+  "clshadowdancersecret": {
+    "aliases": [
+      "SDS"
+    ]
+  },
+  "clshinmegamitenseidevilsurvivor": {
+    "aliases": [
+      "SMTDS"
+    ]
+  },
+  "clshoppingcarthero": {
+    "aliases": [
+      "SCH"
+    ]
+  },
+  "clshotout4": {
+    "aliases": [
+      "SO4"
+    ]
+  },
+  "clsixwaystodie": {
+    "aliases": [
+      "SWD"
+    ]
+  },
+  "clskateordie": {
+    "aliases": [
+      "SOD"
+    ]
+  },
+  "clsliceitall": {
+    "aliases": [
+      "SIA"
     ]
   },
   "clslitherio": {
@@ -2208,6 +7590,31 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clslotornot": {
+    "aliases": [
+      "SON"
+    ]
+  },
+  "clsm64greenstars": {
+    "aliases": [
+      "SGS"
+    ]
+  },
+  "clsm64hiddenstars": {
+    "aliases": [
+      "SHS"
+    ]
+  },
+  "clsm64lastimpact": {
+    "aliases": [
+      "SLI"
+    ]
+  },
+  "clsm64liminaldream": {
+    "aliases": [
+      "SLD"
+    ]
+  },
   "clsmadvance2": {
     "aliases": [
       "Super Mario World: Super Mario Advance 2",
@@ -2222,6 +7629,11 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": null,
     "coop": null,
     "competitive": true
+  },
+  "clsmadvance3": {
+    "aliases": [
+      "SMA3"
+    ]
   },
   "clsmashkarts": {
     "aliases": [
@@ -2240,6 +7652,127 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "touch"
     ]
   },
+  "clsnailbob2": {
+    "aliases": [
+      "SB2"
+    ]
+  },
+  "clsnailbob3": {
+    "aliases": [
+      "SB3"
+    ]
+  },
+  "clsnowbrosgenesis": {
+    "aliases": [
+      "SBG"
+    ]
+  },
+  "clsnowrideee": {
+    "aliases": [
+      "SRE"
+    ]
+  },
+  "clsnowrider": {
+    "aliases": [
+      "Snow Rider 3D"
+    ]
+  },
+  "clsnowridergoodygumdrops": {
+    "aliases": [
+      "SRGG"
+    ]
+  },
+  "clsnowriderrrr": {
+    "aliases": [
+      "SRR",
+      "Snow Rider 3D"
+    ]
+  },
+  "clsoccerrandomgood": {
+    "aliases": [
+      "SRG"
+    ]
+  },
+  "clsonic---knuckles---sonic-the-hedgehog-3": {
+    "aliases": [
+      "SKS3"
+    ]
+  },
+  "clsonicadvance2": {
+    "aliases": [
+      "SA2"
+    ]
+  },
+  "clsonicadvance2sp": {
+    "aliases": [
+      "SA2"
+    ]
+  },
+  "clsonicadvance3": {
+    "aliases": [
+      "SA3"
+    ]
+  },
+  "clsonicandfallingstar": {
+    "aliases": [
+      "SFS"
+    ]
+  },
+  "clsonicclassiccollection": {
+    "aliases": [
+      "SCC"
+    ]
+  },
+  "clsonicclassicheroes-1": {
+    "aliases": [
+      "SCH"
+    ]
+  },
+  "clsonicdeltaorigins": {
+    "aliases": [
+      "SDO"
+    ]
+  },
+  "clsonicdrift2": {
+    "aliases": [
+      "SD2"
+    ]
+  },
+  "clsonichellfiresaga": {
+    "aliases": [
+      "SHS"
+    ]
+  },
+  "clsonicmaniaplus": {
+    "aliases": [
+      "SMP"
+    ]
+  },
+  "clsonicmegamix": {
+    "aliases": [
+      "SMM"
+    ]
+  },
+  "clsonicmushroomblast": {
+    "aliases": [
+      "SMB"
+    ]
+  },
+  "clsonicpocketadventure": {
+    "aliases": [
+      "SPA"
+    ]
+  },
+  "clsonicrushadventure": {
+    "aliases": [
+      "SRA"
+    ]
+  },
+  "clsonicscorchedquest": {
+    "aliases": [
+      "SSQ"
+    ]
+  },
   "clsonicthehedgehog2": {
     "aliases": [
       "Sonic 2"
@@ -2252,6 +7785,56 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": null,
     "coop": true,
     "competitive": true
+  },
+  "clsonicthehedgehog3": {
+    "aliases": [
+      "SH3"
+    ]
+  },
+  "clsotn": {
+    "aliases": [
+      "CSN"
+    ]
+  },
+  "clspaceinvade95": {
+    "aliases": [
+      "SI95"
+    ]
+  },
+  "clspaceiskey": {
+    "aliases": [
+      "SIK"
+    ]
+  },
+  "clspaceiskey2": {
+    "aliases": [
+      "SIK2"
+    ]
+  },
+  "clspaceiskeyxmas": {
+    "aliases": [
+      "SIKX"
+    ]
+  },
+  "clspacewarsbattleground": {
+    "aliases": [
+      "SWB"
+    ]
+  },
+  "clspeedperclick": {
+    "aliases": [
+      "SPC"
+    ]
+  },
+  "clspongebobpowerkartgrandprix": {
+    "aliases": [
+      "SPKGP"
+    ]
+  },
+  "clsportsheadsicehockey": {
+    "aliases": [
+      "SHIH"
+    ]
   },
   "clsprunki": {
     "aliases": [
@@ -2283,6 +7866,66 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": false,
     "coop": false,
     "competitive": true
+  },
+  "clssf2tarcade": {
+    "aliases": [
+      "SSFA"
+    ]
+  },
+  "clstackballio": {
+    "aliases": [
+      "SBI"
+    ]
+  },
+  "clstarfox64": {
+    "aliases": [
+      "SF64"
+    ]
+  },
+  "clstealbrainrotonline": {
+    "aliases": [
+      "SBO"
+    ]
+  },
+  "clstickarchersbattle": {
+    "aliases": [
+      "SAB"
+    ]
+  },
+  "clstickjetchallenge": {
+    "aliases": [
+      "SJC"
+    ]
+  },
+  "clstickmankingdomclash": {
+    "aliases": [
+      "SKC"
+    ]
+  },
+  "clstickmanstealingdiamond": {
+    "aliases": [
+      "HSSD"
+    ]
+  },
+  "clstickminairship": {
+    "aliases": [
+      "HSIA"
+    ]
+  },
+  "clstickminbreakingbank": {
+    "aliases": [
+      "HSBB"
+    ]
+  },
+  "clstickminescapingprison": {
+    "aliases": [
+      "HSEP"
+    ]
+  },
+  "clstickminfleecomplex": {
+    "aliases": [
+      "HSFC"
+    ]
   },
   "clstickwar": {
     "playersMin": 1,
@@ -2355,6 +7998,12 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clstreangeropepolice": {
+    "aliases": [
+      "SRP",
+      "Amazing Strange Rope Police - Vice Spider Vegas"
+    ]
+  },
   "clstreetfighter2": {
     "aliases": [
       "Street Fighter II",
@@ -2385,10 +8034,180 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": true
   },
+  "clstreetfighterumuhsomething": {
+    "aliases": [
+      "SFUS"
+    ]
+  },
+  "clstreetofrage2": {
+    "aliases": [
+      "SR2"
+    ]
+  },
+  "clstreetofrage3": {
+    "aliases": [
+      "SR3"
+    ]
+  },
+  "clstrikeforceheroes": {
+    "aliases": [
+      "SFH"
+    ]
+  },
+  "clstrikeforceheroes2": {
+    "aliases": [
+      "SFH2"
+    ]
+  },
+  "clstrikeforceheroes3": {
+    "aliases": [
+      "SFH3"
+    ]
+  },
   "clsubwaysurfersbeijing": {},
+  "clsubwaysurfersberlin": {
+    "aliases": [
+      "SSB"
+    ]
+  },
+  "clsubwaysurfersbuenosaires": {
+    "aliases": [
+      "SSBA"
+    ]
+  },
   "clsubwaysurfershavana": {
     "aliases": [
       "Subway Surfers World Tour: Havana"
+    ]
+  },
+  "clsubwaysurfershouston": {
+    "aliases": [
+      "SSH"
+    ]
+  },
+  "clsubwaysurfersiceland": {
+    "aliases": [
+      "SSI"
+    ]
+  },
+  "clsubwaysurferslondon": {
+    "aliases": [
+      "SSL"
+    ]
+  },
+  "clsubwaysurfersmexico": {
+    "aliases": [
+      "SSM"
+    ]
+  },
+  "clsubwaysurfersmiami": {
+    "aliases": [
+      "SSM"
+    ]
+  },
+  "clsubwaysurfersmonaco": {
+    "aliases": [
+      "SSM"
+    ]
+  },
+  "clsubwaysurfersneworeleans": {
+    "aliases": [
+      "SSNO"
+    ]
+  },
+  "clsubwaysurfersneworleans": {
+    "aliases": [
+      "SSNO"
+    ]
+  },
+  "clsubwaysurferssanfrancisco--1": {
+    "aliases": [
+      "SSSF"
+    ]
+  },
+  "clsubwaysurfersstpetersburg": {
+    "aliases": [
+      "SSSP"
+    ]
+  },
+  "clsubwaysurferswinterholiday": {
+    "aliases": [
+      "SSWH"
+    ]
+  },
+  "clsubwaysurferszurich": {
+    "aliases": [
+      "SSZ"
+    ]
+  },
+  "clsuperbomberman2": {
+    "aliases": [
+      "SB2"
+    ]
+  },
+  "clsuperbomberman3": {
+    "aliases": [
+      "SB3"
+    ]
+  },
+  "clsuperbomberman4": {
+    "aliases": [
+      "SB4"
+    ]
+  },
+  "clsuperbomberman5": {
+    "aliases": [
+      "SB5"
+    ]
+  },
+  "clsuperchibiknight": {
+    "aliases": [
+      "SCK"
+    ]
+  },
+  "clsuperdarkdeception": {
+    "aliases": [
+      "SDD"
+    ]
+  },
+  "clsuperdiagonalmario2": {
+    "aliases": [
+      "SDM2"
+    ]
+  },
+  "clsuperdromebugs-1": {
+    "aliases": [
+      "SDB"
+    ]
+  },
+  "clsuperfallingfred": {
+    "aliases": [
+      "SFF"
+    ]
+  },
+  "clsuperhouseofdeadninjas": {
+    "aliases": [
+      "SHDN"
+    ]
+  },
+  "clsuperislandadventure": {
+    "aliases": [
+      "SIA"
+    ]
+  },
+  "clsuperkidadventure": {
+    "aliases": [
+      "SKA"
+    ]
+  },
+  "clsuperliquidsoccer": {
+    "aliases": [
+      "SLS"
+    ]
+  },
+  "clsupermario63": {
+    "aliases": [
+      "SM63"
     ]
   },
   "clsupermario64": {
@@ -2418,6 +8237,31 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clsupermario74": {
+    "aliases": [
+      "SM74"
+    ]
+  },
+  "clsupermarioallstars": {
+    "aliases": [
+      "SMAS"
+    ]
+  },
+  "clsupermariobros": {
+    "aliases": [
+      "SMB"
+    ]
+  },
+  "clsupermariobros2": {
+    "aliases": [
+      "SMB2"
+    ]
+  },
+  "clsupermariobros2us": {
+    "aliases": [
+      "SMB2"
+    ]
+  },
   "clsupermariobros3": {
     "aliases": [
       "Super Mario Advance 4",
@@ -2433,6 +8277,46 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": true
   },
+  "clsupermariobros3real": {
+    "aliases": [
+      "SMB3"
+    ]
+  },
+  "clsupermariokart": {
+    "aliases": [
+      "SMK"
+    ]
+  },
+  "clsupermarioland": {
+    "aliases": [
+      "SML"
+    ]
+  },
+  "clsupermarioland2": {
+    "aliases": [
+      "SML2"
+    ]
+  },
+  "clsupermariomon": {
+    "aliases": [
+      "SMM"
+    ]
+  },
+  "clsupermariostarroad": {
+    "aliases": [
+      "SMSR"
+    ]
+  },
+  "clsupermariostarroadretooled": {
+    "aliases": [
+      "SMSR"
+    ]
+  },
+  "clsupermariosunshine64": {
+    "aliases": [
+      "SMS64"
+    ]
+  },
   "clsupermarioworld": {
     "aliases": [
       "SMW",
@@ -2446,6 +8330,56 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": null,
     "coop": false,
     "competitive": false
+  },
+  "clsupermarioworld2": {
+    "aliases": [
+      "SMW2"
+    ]
+  },
+  "clsupermonkeyballjr": {
+    "aliases": [
+      "SMBJ"
+    ]
+  },
+  "clsupernoahsark3d": {
+    "aliases": [
+      "SNA"
+    ]
+  },
+  "clsuperoliverworld": {
+    "aliases": [
+      "SOW"
+    ]
+  },
+  "clsuperonionboy2": {
+    "aliases": [
+      "SOB2"
+    ]
+  },
+  "clsuperpickleballadventure": {
+    "aliases": [
+      "SPA"
+    ]
+  },
+  "clsuperpunchout": {
+    "aliases": [
+      "SPO"
+    ]
+  },
+  "clsuperpunchouten": {
+    "aliases": [
+      "SPO"
+    ]
+  },
+  "clsupersantakicker": {
+    "aliases": [
+      "SSK"
+    ]
+  },
+  "clsupersantakicker2": {
+    "aliases": [
+      "SSK2"
+    ]
   },
   "clsupersmashbros": {
     "aliases": [
@@ -2494,6 +8428,21 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "keyboard"
     ]
   },
+  "clsupersmashflash2butdifversion": {
+    "aliases": [
+      "SSF2"
+    ]
+  },
+  "clsupertiltbros": {
+    "aliases": [
+      "STB"
+    ]
+  },
+  "clsupitdept": {
+    "aliases": [
+      "SID"
+    ]
+  },
   "clsurvevio": {
     "playersMin": 1,
     "singleplayer": true,
@@ -2502,6 +8451,51 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "onlineMultiplayer": true,
     "coop": true,
     "competitive": true
+  },
+  "clsurvivalracev2": {
+    "aliases": [
+      "SRV"
+    ]
+  },
+  "clsushicat2": {
+    "aliases": [
+      "SC2"
+    ]
+  },
+  "clswingforbrainrots": {
+    "aliases": [
+      "SBR"
+    ]
+  },
+  "clswordandshieldultimateplus": {
+    "aliases": [
+      "PSSUP"
+    ]
+  },
+  "clswordsandsandals2": {
+    "aliases": [
+      "SS2"
+    ]
+  },
+  "cltabletennisworldtour": {
+    "aliases": [
+      "TTWT"
+    ]
+  },
+  "cltaikonotatsujin": {
+    "aliases": [
+      "TNT"
+    ]
+  },
+  "cltailsskypatrol": {
+    "aliases": [
+      "TSP"
+    ]
+  },
+  "cltallmanrun": {
+    "aliases": [
+      "TMR"
+    ]
   },
   "cltanktrouble": {
     "aliases": [
@@ -2518,6 +8512,21 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard",
       "mouse"
+    ]
+  },
+  "cltanukisunsetuhhhhhhhh": {
+    "aliases": [
+      "Tanuki Sunset"
+    ]
+  },
+  "cltboidemo": {
+    "aliases": [
+      "BID"
+    ]
+  },
+  "cltboilambeternal": {
+    "aliases": [
+      "BILE"
     ]
   },
   "cltekken2ps1": {
@@ -2618,6 +8627,21 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": false,
     "competitive": true
   },
+  "cltetrisgrandmaster2": {
+    "aliases": [
+      "TGM2"
+    ]
+  },
+  "clthanksforremindingmeihadtofixthis": {
+    "aliases": [
+      "TRMHFT"
+    ]
+  },
+  "cltheenchantedcave2": {
+    "aliases": [
+      "EC2"
+    ]
+  },
   "clthelaststand": {
     "playersMin": 1,
     "playersMax": 1,
@@ -2632,6 +8656,161 @@ export const RESEARCH: Record<string, GameMetadata> = {
       "mouse"
     ]
   },
+  "clthelaststandunioncity--1": {
+    "aliases": [
+      "LSUC"
+    ]
+  },
+  "clthereisnofile": {
+    "aliases": [
+      "TINF"
+    ]
+  },
+  "cltheyarecoming": {
+    "aliases": [
+      "TAC"
+    ]
+  },
+  "clthisistheonlylevel": {
+    "aliases": [
+      "TIOL"
+    ]
+  },
+  "clthisistheonlylevel2": {
+    "aliases": [
+      "TIOL2"
+    ]
+  },
+  "clthisistheonlyleveltoo": {
+    "aliases": [
+      "TIOLT"
+    ]
+  },
+  "clthrowapotatoagain": {
+    "aliases": [
+      "TPA"
+    ]
+  },
+  "cltimeshooter2": {
+    "aliases": [
+      "TS2"
+    ]
+  },
+  "cltimeshooter3": {
+    "aliases": [
+      "TS3"
+    ]
+  },
+  "cltombofthemass": {
+    "aliases": [
+      "totm"
+    ]
+  },
+  "cltonyhawkskater2": {
+    "aliases": [
+      "THPS2"
+    ]
+  },
+  "cltonyhawkskater4": {
+    "aliases": [
+      "THPS4"
+    ]
+  },
+  "cltonyhawksunderground": {
+    "aliases": [
+      "THU"
+    ]
+  },
+  "cltoomanytypes": {
+    "aliases": [
+      "PTMT"
+    ]
+  },
+  "cltopspeedracing3d": {
+    "aliases": [
+      "TSR"
+    ]
+  },
+  "cltrechoroustrialspart2": {
+    "aliases": [
+      "TTP2"
+    ]
+  },
+  "cltrollfacequest1": {
+    "aliases": [
+      "TFQ1"
+    ]
+  },
+  "cltrollfacequest10": {
+    "aliases": [
+      "TFQ10"
+    ]
+  },
+  "cltrollfacequest11": {
+    "aliases": [
+      "TFQ11"
+    ]
+  },
+  "cltrollfacequest12": {
+    "aliases": [
+      "TFQ12"
+    ]
+  },
+  "cltrollfacequest13": {
+    "aliases": [
+      "TFQ13"
+    ]
+  },
+  "cltrollfacequest2": {
+    "aliases": [
+      "TFQ2"
+    ]
+  },
+  "cltrollfacequest3": {
+    "aliases": [
+      "TFQ3"
+    ]
+  },
+  "cltrollfacequest4": {
+    "aliases": [
+      "TFQ4"
+    ]
+  },
+  "cltrollfacequest5": {
+    "aliases": [
+      "TFQ5"
+    ]
+  },
+  "cltrollfacequest6": {
+    "aliases": [
+      "TFQ6"
+    ]
+  },
+  "cltrollfacequest7": {
+    "aliases": [
+      "TFQ7"
+    ]
+  },
+  "cltrollfacequest8": {
+    "aliases": [
+      "TFQ8"
+    ]
+  },
+  "cltrollfacequest9": {
+    "aliases": [
+      "TFQ9"
+    ]
+  },
+  "cltungtunghorror": {
+    "aliases": [
+      "TTH"
+    ]
+  },
+  "cltungtungtungsahurobby": {
+    "aliases": [
+      "TTTSO"
+    ]
+  },
   "cltunnelrush": {
     "playersMin": 1,
     "playersMax": 2,
@@ -2643,6 +8822,41 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": true,
     "inputs": [
       "keyboard"
+    ]
+  },
+  "cltunnelrushbetter": {
+    "aliases": [
+      "Tunnel Rush"
+    ]
+  },
+  "clturokdinosaurhunter": {
+    "aliases": [
+      "TDH"
+    ]
+  },
+  "cluckyblockobbyeuophratesriver": {
+    "aliases": [
+      "LBOER"
+    ]
+  },
+  "clultimateassassian2": {
+    "aliases": [
+      "UA2"
+    ]
+  },
+  "clultimateassassian3": {
+    "aliases": [
+      "UA3"
+    ]
+  },
+  "clultimatecardrivingsimulator": {
+    "aliases": [
+      "UCDS"
+    ]
+  },
+  "clultimatemortalkombat": {
+    "aliases": [
+      "UMK"
     ]
   },
   "clultimatemortalkombat3": {
@@ -2659,6 +8873,124 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "coop": null,
     "competitive": true
   },
+  "clumjammerlammy": {
+    "aliases": [
+      "UJL"
+    ]
+  },
+  "cluncannycatgolf": {
+    "aliases": [
+      "UCG"
+    ]
+  },
+  "clunfairmarioworkquestionmark": {
+    "aliases": [
+      "UMW"
+    ]
+  },
+  "cluno": {
+    "aliases": [
+      "Classic Uno"
+    ]
+  },
+  "cluntitledgoosegame": {
+    "aliases": [
+      "UGG"
+    ]
+  },
+  "clupgradecomplete2": {
+    "aliases": [
+      "UC2"
+    ]
+  },
+  "clusterrush": {
+    "aliases": [
+      "partial"
+    ],
+    "inputs": [
+      "keyboard"
+    ]
+  },
+  "cluvuvwevwevweonyetenvewveugwemubwemossas": {
+    "aliases": [
+      "UOUO"
+    ]
+  },
+  "clvincentmansionofthedead": {
+    "aliases": [
+      "VMD"
+    ]
+  },
+  "clwaluigitacostand": {
+    "aliases": [
+      "WTS"
+    ]
+  },
+  "clwarioland1": {
+    "aliases": [
+      "WL1"
+    ]
+  },
+  "clwarioland3": {
+    "aliases": [
+      "WL3"
+    ]
+  },
+  "clwarioland4": {
+    "aliases": [
+      "WL4"
+    ]
+  },
+  "clwaterpoolio": {
+    "aliases": [
+      "WPI"
+    ]
+  },
+  "clwavedash": {
+    "aliases": [
+      "Wavy Trip"
+    ]
+  },
+  "clwaverace64": {
+    "aliases": [
+      "WR64"
+    ]
+  },
+  "clwebecomewhatwebehold": {
+    "aliases": [
+      "WBWWB"
+    ]
+  },
+  "clwhackyourboss": {
+    "aliases": [
+      "WYB"
+    ]
+  },
+  "clwhackyourcomputer": {
+    "aliases": [
+      "WYC"
+    ]
+  },
+  "clwhatamarioworld": {
+    "aliases": [
+      "WMW"
+    ]
+  },
+  "clwilywars--1": {
+    "aliases": [
+      "MMWW"
+    ]
+  },
+  "clwonderboy3": {
+    "aliases": [
+      "WB3"
+    ]
+  },
+  "clwonderboyarcade": {
+    "aliases": [
+      "WBA"
+    ]
+  },
   "clwordle": {
     "singleplayer": true,
     "multiplayer": null,
@@ -2669,6 +9001,11 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "inputs": [
       "keyboard",
       "touch"
+    ]
+  },
+  "clworldcup98": {
+    "aliases": [
+      "WC98"
     ]
   },
   "clworldshardestgame": {
@@ -2710,6 +9047,56 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": null,
     "inputs": [
       "keyboard"
+    ]
+  },
+  "clworldshardestgame4": {
+    "aliases": [
+      "WHG4"
+    ]
+  },
+  "clxmenarcade": {
+    "aliases": [
+      "XMA"
+    ]
+  },
+  "clxmenchildrenoftheatomarcade": {
+    "aliases": [
+      "XMCA"
+    ]
+  },
+  "clxmenvsstreetfighter": {
+    "aliases": [
+      "XMSF"
+    ]
+  },
+  "clyoshisstrangequest": {
+    "aliases": [
+      "YSQ"
+    ]
+  },
+  "clyouarelucky": {
+    "aliases": [
+      "YAL"
+    ]
+  },
+  "clyourturntodie": {
+    "aliases": [
+      "YTD"
+    ]
+  },
+  "clzeldaindigoch2": {
+    "aliases": [
+      "ZI2"
+    ]
+  },
+  "clzeldaminishcap": {
+    "aliases": [
+      "ZMC"
+    ]
+  },
+  "clzombiesatemyneighboors": {
+    "aliases": [
+      "ZAMN"
     ]
   },
   "clzombotron": {
@@ -2755,6 +9142,51 @@ export const RESEARCH: Record<string, GameMetadata> = {
     "competitive": false,
     "inputs": [
       "mouse"
+    ]
+  },
+  "eaglercraft-indev-offline--1": {
+    "aliases": [
+      "EIO"
+    ]
+  },
+  "friday-night-funkin": {
+    "aliases": [
+      "FNF"
+    ]
+  },
+  "geometrydashlite": {
+    "aliases": [
+      "GDL"
+    ]
+  },
+  "minecrafttowerdefense": {
+    "aliases": [
+      "MTD"
+    ]
+  },
+  "nazi-zombies": {
+    "aliases": [
+      "NZP"
+    ]
+  },
+  "redvbluefix": {
+    "aliases": [
+      "RBF"
+    ]
+  },
+  "riddleuneversityfix": {
+    "aliases": [
+      "RUF"
+    ]
+  },
+  "smash-hit-ripoff": {
+    "aliases": [
+      "SHR"
+    ]
+  },
+  "supremeduelistfix": {
+    "aliases": [
+      "SDF"
     ]
   }
 };

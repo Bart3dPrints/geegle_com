@@ -1,0 +1,606 @@
+{
+ "batch": "batch-u",
+ "researchedOn": "2026-11-29",
+ "games": [
+  {
+   "id": "clcellardoor",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://arcadespot.com/game/cellar-door",
+     "note": "Lists mouse navigation and left-click interaction."
+    }
+   ],
+   "notes": "Lists mouse navigation and left-click interaction."
+  },
+  {
+   "id": "clcheckers",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Title does not uniquely identify a version."
+  },
+  {
+   "id": "clcheesechompers3d",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://cheesechompers3d.itch.io/cheese-chompers-3d",
+     "note": "Creator page documents holding Space to jump."
+    }
+   ],
+   "notes": "Creator page documents holding Space to jump."
+  },
+  {
+   "id": "cheeserolling",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Page identifies the game but documents no capabilities."
+  },
+  {
+   "id": "clchessclassic",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clchibiknight",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/5249/chibi-knight",
+     "note": "Publisher lists arrow keys, A, S and P."
+    }
+   ],
+   "notes": "Publisher lists arrow keys, A, S and P."
+  },
+  {
+   "id": "clchickencs",
+   "aliases": [
+    "partial"
+   ],
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/chicken-cs",
+     "note": "Documents deathmatch and gun game modes with WASD and mouse."
+    }
+   ],
+   "notes": "Documents deathmatch and gun game modes with WASD and mouse."
+  },
+  {
+   "id": "clchickenscream",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": true,
+   "competitive": true,
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/chicken-scream",
+     "note": "Describes solo levels and racing others; voice input is outside the supported list."
+    }
+   ],
+   "notes": "Describes solo levels and racing others; voice input is outside the supported list."
+  },
+  {
+   "id": "clchickenwar",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clchoppyorc",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://eddynardo.com/games/choppy-orc",
+     "note": "Developer lists keyboard and Xbox controller bindings."
+    }
+   ],
+   "notes": "Developer lists keyboard and Xbox controller bindings."
+  },
+  {
+   "id": "clchuzzle",
+   "aliases": [
+    "Chuzzle Deluxe"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.mobygames.com/game/17906/chuzzle-deluxe",
+     "note": "MobyGames lists one offline player with keyboard and mouse."
+    }
+   ],
+   "notes": "MobyGames lists one offline player with keyboard and mouse."
+  },
+  {
+   "id": "clcircloo2",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Source excerpt did not verify capabilities."
+  },
+  {
+   "id": "clciviballs",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/piton_/civiballs",
+     "note": "Describes a mouse-only puzzle game."
+    }
+   ],
+   "notes": "Describes a mouse-only puzzle game."
+  },
+  {
+   "id": "clciviballs2",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.mathnook.com/fun-games-2/civiballs-2.html",
+     "note": "Instructions specify mouse or touch to cut chains."
+    }
+   ],
+   "notes": "Instructions specify mouse or touch to cut chains."
+  },
+  {
+   "id": "clclashofvikings",
+   "aliases": [
+    "partial"
+   ],
+   "singleplayer": true,
+   "competitive": true,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/clash-of-vikings",
+     "note": "Describes battles against a single enemy AI."
+    }
+   ],
+   "notes": "Describes battles against a single enemy AI."
+  },
+  {
+   "id": "clclaymore",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clclearvision",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clclover",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Title does not uniquely identify a game."
+  },
+  {
+   "id": "clclusterrush",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://clusterrush.io/",
+     "note": "Lists keyboard controls including Space and arrows."
+    }
+   ],
+   "notes": "Lists keyboard controls including Space and arrows."
+  },
+  {
+   "id": "clusterrush",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://clusterrush.io/",
+     "note": "Same site as the other Cluster Rush row; separate catalog entry."
+    }
+   ],
+   "notes": "Same site as the other Cluster Rush row; separate catalog entry."
+  },
+  {
+   "id": "clcoalllcdemo",
+   "aliases": [
+    "partial"
+   ],
+   "singleplayer": true,
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://steamdb.info/app/3451610",
+     "note": "SteamDB lists the demo as single-player."
+    }
+   ],
+   "notes": "SteamDB lists the demo as single-player."
+  },
+  {
+   "id": "clcodenamegordon",
+   "aliases": [
+    "HL2D",
+    "Half-Life 2D"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.mobygames.com/game/13365/codename-gordon",
+     "note": "MobyGames lists one offline player with keyboard and mouse."
+    }
+   ],
+   "notes": "MobyGames lists one offline player with keyboard and mouse."
+  },
+  {
+   "id": "clcodercraft",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcoffeemaker",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.y8.com/games/coffee_maker",
+     "note": "Lists click controls for brewing."
+    }
+   ],
+   "notes": "Lists click controls for brewing."
+  },
+  {
+   "id": "clcoldfront",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://echopixel.itch.io/cold-front",
+     "note": "Creator tags the game single-player with arrow keys."
+    }
+   ],
+   "notes": "Creator tags the game single-player with arrow keys."
+  },
+  {
+   "id": "clcoldpines",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcolorburst3d",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcolormatch",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/color-match-amg",
+     "note": "Lists left-click drag to mix colors."
+    }
+   ],
+   "notes": "Lists left-click drag to mix colors."
+  },
+  {
+   "id": "clcombopool",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcommandandconquer",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Franchise has several games; this listing is unidentified."
+  },
+  {
+   "id": "clconfrontingyourself",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcookie-clicker",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://play.google.com/store/apps/details?id=org.dashnet.cookieclicker",
+     "note": "Official app listing marks single-player and tap input."
+    }
+   ],
+   "notes": "Official app listing marks single-player and tap input."
+  },
+  {
+   "id": "clcoreball",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://candyclicker.io/coreball",
+     "note": "Describes clicking to launch a ball."
+    }
+   ],
+   "notes": "Describes clicking to launch a ball."
+  },
+  {
+   "id": "clcotlk",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Abbreviation not uniquely identified."
+  },
+  {
+   "id": "clcoverorange",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "inputs": [
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.fdg-entertainment.com/games/cover-orange",
+     "note": "Publisher lists one player and touch controls."
+    }
+   ],
+   "notes": "Publisher lists one player and touch controls."
+  },
+  {
+   "id": "clcrankit",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcrankitbang",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcrazycars",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://poki.com/en/g/crazy-cars",
+     "note": "Publisher lists Player 1 and Player 2 keyboard controls."
+    }
+   ],
+   "notes": "Publisher lists Player 1 and Player 2 keyboard controls."
+  },
+  {
+   "id": "clcrazycattle3d",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcrazychicken3d",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcrazymotorcycle",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcrimsonmadness",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcrunchball3000",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game-specific source verified."
+  },
+  {
+   "id": "clcs1-6",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Listing and version not uniquely identified."
+  },
+  {
+   "id": "clcs6",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Listing and version not uniquely identified."
+  }
+ ]
+}

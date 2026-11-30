@@ -59,6 +59,17 @@ if (existsSync(researchDir)) {
   }
 }
 
+// Deterministic derived values (whole-catalog acronyms, Unity build productName).
+// Lowest precedence: a researched value always wins over a derived one.
+const derivedPath = new URL('docs/run44/derived.json', root);
+if (existsSync(derivedPath)) {
+  const derivedFile = JSON.parse(readFileSync(derivedPath, 'utf8'));
+  for (const [id, record] of Object.entries(derivedFile.games ?? {})) {
+    if (!ids.has(id) || research.has(id)) continue;
+    research.set(id, { ...record, id, batch: 'derived' });
+  }
+}
+
 if (errors.length) {
   console.error('Metadata validation failed:');
   for (const error of errors) console.error(`  - ${error}`);
@@ -228,15 +239,18 @@ const progress = {
 };
 writeFileSync(progressPath, `${JSON.stringify(progress, null, 2)}\n`);
 
-const withAliases = [...research.values()].filter((record) => record.aliases?.length).length;
-const verified = [...research.values()].filter((record) => record.status === 'verified').length;
-const partial = [...research.values()].filter((record) => record.status === 'partial').length;
-const empty = [...research.values()].filter((record) => record.status === 'unknown').length;
+// Counts below describe research only: derived-only records are reported apart
+// so an acronym computed from a title never inflates the researched totals.
+const researchedOnly = [...research.values()].filter((record) => record.batch !== 'derived');
+const withAliases = researchedOnly.filter((record) => record.aliases?.length).length;
+const verified = researchedOnly.filter((record) => record.status === 'verified').length;
+const partial = researchedOnly.filter((record) => record.status === 'partial').length;
+const empty = researchedOnly.filter((record) => record.status === 'unknown').length;
 const platformCoverage = inventory.entries.filter((entry) => entry.platform !== 'unknown').length;
 
 console.log(`Catalog entries: ${inventory.total}`);
-console.log(`Researched records: ${research.size} (verified ${verified}, partial ${partial}, unresolved ${empty})`);
-console.log(`Games with verified alternative names: ${withAliases}`);
+console.log(`Researched records: ${[...research.values()].filter((r) => r.batch !== 'derived').length} (derived-only records: ${[...research.values()].filter((r) => r.batch === 'derived').length}) (verified ${verified}, partial ${partial}, unresolved ${empty})`);
+console.log(`Games with researched alternative names: ${withAliases}`);
 console.log(`Platform verified from artifact: ${platformCoverage}`);
 console.log(`Wrote ${outPath.pathname}`);
 console.log(`Wrote ${progressPath.pathname}`);

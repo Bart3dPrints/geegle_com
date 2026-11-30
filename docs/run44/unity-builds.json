@@ -1,0 +1,261 @@
+{
+ "https://cdn.jsdelivr.net/gh/n-101-1/1@main/2.7.json": {
+  "productName": "1v1.LOL",
+  "companyName": "JustPlay.LOL",
+  "unityVersion": "2019.4.24f1"
+ },
+ "https://cdn.jsdelivr.net/gh/udbsite/adofai@f170efcb1b532312817e69f26ce3f84c99940238/Build/adofaiii4.json": {
+  "productName": "A Dance of Fire And Ice",
+  "companyName": "fizzd",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/UnityExplorer@e6b59708ba479552b77ff6fd7ff5b73885db6279/lib/Ahoy/Ahoy_WebGL3.json": {
+  "productName": "Ahoy!",
+  "companyName": "TuNaUzVies",
+  "unityVersion": "2019.2.6f1"
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/UnityExplorer@cffa09e09790018403c996d37adb6c4450e8f6c6/Runtime/birds/birds.json": {
+  "productName": null,
+  "companyName": null,
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/aKevbo/lumassets@39dcf72cfd3d38396758105fcd0a41ac651a0bc1/backrooms/Build/WebGL.json": {
+  "productName": "Backrooms",
+  "companyName": "IEP",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/UnityBookPage@d022f9378a6b8608796253add7a654c14920f454/Assets/Book-Page%20Curl/sprites/tabs.json": {
+  "productName": "Battle Similator",
+  "companyName": "DefaultCompany",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/a456pur/seraph@ae2fcc6d6a9cd051654fcc0519080db1f79cf2a7/games/bitlife/Build/BitLife.json": {
+  "productName": "BitLife",
+  "companyName": "3kh0.github.io",
+  "unityVersion": "2019.4.21f1"
+ },
+ "https://cdn.jsdelivr.net/gh/8lat/i@0ab71b745547586ff71cd6fe42e100b659cf8e05/bl/Build/BitLife.json": {
+  "productName": "BitLife",
+  "companyName": "Moana Games",
+  "unityVersion": "2019.4.21f1"
+ },
+ "https://cdn.jsdelivr.net/gh/malpig/HTML-Games-V2@c80f20e7b02c5a026c9fede3366477ff7efa628c/blocky-snakes/build.json": {
+  "productName": "Blocky Snakes",
+  "companyName": "BeedoGames",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/UnityExplorer@8c62a3874c1ef1607f7655eba72ffa55ad79107b/Loader/Standalone/tournament/tournament.json": {
+  "productName": null,
+  "companyName": null,
+  "unityVersion": "2019.2.6f1"
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/UnityExplorer@3c92f983073739a8afc2dab20af78e92f1f54f3a/UI/Panels/card/WebGL.json": {
+  "productName": "CarDrawingGame_T4",
+  "companyName": "Mathias Geisler",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/sk1bx/ReactCasts@976b8e63cc4059a6c773da56bd47161ff0fa0181/dropdown/clio.json": {
+  "productName": "CleanUp",
+  "companyName": "DefaultCompany",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/amazing6ox/okimfine@main/Build/death_run_wasm_v1.json": {
+  "productName": null,
+  "companyName": null,
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/learning-Python-3@b7fee03170a722ad1c84b751e2cb40f8c9daaa84/notebooks/beginner/data/doomz/doomz.json": {
+  "productName": "doomz.io",
+  "companyName": "DefaultCompany",
+  "unityVersion": "2019.3.0f6"
+ },
+ "https://cdn.jsdelivr.net/gh/tty67hlt6jf6/j@main/build.json": {
+  "error": "HTTP 403"
+ },
+ "https://cdn.jsdelivr.net/gh/lordsofdank/GetawayShootout@9e99964c43638346680fce45d3b296408da61181/Build/GetawayShootoutTwoPlayerGamesOrg.json": {
+  "productName": "Getaway Shootout",
+  "companyName": "Michael Eichler",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/Toolkit@6801bd97f311bef640fafcedd8783d426423bd67/Code/Python/HelixJump.json": {
+  "productName": null,
+  "companyName": null,
+  "unityVersion": null
+ },
+ "https://rawcdn.githack.com/bubbls/UGS-Assets/88f2c5b18927ca1373397651bcac95178b2c4f0d/highway%20traffic/Build/highwat_racer_gd_v5.json": {
+  "productName": "Highway Traffic 3D",
+  "companyName": "Highway Traffic 3D 1",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/Toolkit@80a659a20b7bb0f4e3141cc82c64286b22bb12cc/Tcl/Hole.json": {
+  "productName": "HoleIO",
+  "companyName": "PlayJolt.com",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/goobertime/math@12f2387f37be9b093112414ab5e6ab148c154c94/newgames/houseofhazards/build.json": {
+  "productName": "House of Hazards",
+  "companyName": "New Eich Games",
+  "unityVersion": "2019.3.10f1"
+ },
+ "https://cdn.jsdelivr.net/gh/aidenm05/pencil@d964959ea159b8b79694028bb1bc55ac240e4bd7/hoverracerdrive/Build/WebGL.json": {
+  "productName": "Hover Racer Drive",
+  "companyName": "tangentandsoul",
+  "unityVersion": "2019.4.28f1"
+ },
+ "https://cdn.jsdelivr.net/gh/dayyiq/yyy6y6y6@main/Build/game.json": {
+  "productName": null,
+  "companyName": null,
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/D3ch/hell@e1ef9902521cfadf702a3bea91ccaeb1684c0f0f/Games/just-fall/WebGL.json": {
+  "productName": "JustFall.LOL",
+  "companyName": "JustPlay.LOL",
+  "unityVersion": "2019.4.16f1"
+ },
+ "https://cdn.jsdelivr.net/gh/tuhyaoc/xdd@main/Build/MSIC-WEBGL.json": {
+  "error": "HTTP 404"
+ },
+ "https://cdn.jsdelivr.net/gh/Stinkalistic/UGS@main/UNITY/marbleracer/Build/Web_V2.json": {
+  "productName": "Marble Race Generator",
+  "companyName": "None",
+  "unityVersion": "2019.3.2f1"
+ },
+ "https://cdn.jsdelivr.net/gh/Stinkalistic/junk@main/mariominusrabbids/Build/Warts%20turn%20based%20revenge_WEBGL.json": {
+  "error": "HTTP 403"
+ },
+ "https://cdn.jsdelivr.net/gh/mailgma-class/mos@main/Build/MonsterTruckPortStunt.json": {
+  "productName": "Monster Truck Port Stunt",
+  "companyName": "DefaultCompany",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/Susorodni/swfgalaxy@a8aa0dc864c6e9b964ab966bc49f9b077401b8fb/games/pingpongchaos/Build/PingPongChaosTwoPlayerGamesOrg.json": {
+  "productName": "Ping Pong Chaos",
+  "companyName": "Michael Eichler",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/russ-ilove/4@main/pubgmini.json": {
+  "productName": "",
+  "companyName": "",
+  "unityVersion": "2019.1.12f1"
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/Kubeflow@cae221a7618ee671ab5f8aa8403f0e9921e4d1ab/releasing/Ragdoll-io.json": {
+  "productName": "Ragdoll.io",
+  "companyName": "Ragdoll.io",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/Kubeflow@ee7e5c05db45dbe796e289c6c1cbbde8e328ad44/profile-controller/api/v1/ragdoll-soccer.json": {
+  "productName": "RagdollSoccer",
+  "companyName": "TwoPlayerGames",
+  "unityVersion": "2019.3.15f1"
+ },
+ "https://cdn.jsdelivr.net/gh/shayderrr/portsv2@main/ravenbase/Build/build.json": {
+  "productName": "RavenField",
+  "companyName": "DefaultCompany",
+  "unityVersion": "2019.3.15f1"
+ },
+ "https://cdn.jsdelivr.net/gh/Stinkalistic/junk@main/redhanded/Build/Red%20Handed%20v1.1%20(WEBGL).json": {
+  "productName": "Red Handed",
+  "companyName": "BadPiggy",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/NovaAppsInc/fracital-proxy@808c643ed7924cfb696a68ccdd9d2b97c12a4bee/g/rooftop-snipers/rooftop-snipers.json": {
+  "productName": null,
+  "companyName": null,
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/greeniYT/weinersfunmath@main/sf1/Build/SausageFlipBuild.json": {
+  "productName": "Sausage Flip",
+  "companyName": "DD",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/school-management-google/readme@main/Build/Seven%20Days%20in%20Purgatory.json": {
+  "productName": "The Gateway",
+  "companyName": "DefaultCompany",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/IoC-framework@c576767b02bbd79a8386dbf1cb5281c424de9791/ProjectSettings/Short/short.json": {
+  "productName": null,
+  "companyName": null,
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/ReneTirado14/lbannana@3ad5bf7eab1a47660acd8fbe0c24d1119c7a0b6d/html/slope/Build/slope.json": {
+  "productName": "Slope",
+  "companyName": "IDnet",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/SQLite4Unity3d@eda39654f6ca782386c5d8c43677a36873fc1319/Example/Assets/js/sb.json": {
+  "productName": null,
+  "companyName": null,
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/Vrkids2009/snowrider3d@6b7c2b9167b592528b221428414e63f06c4640b9/Build/SnowRider3D-gd-1.json": {
+  "productName": "Snow Rider 3D",
+  "companyName": "Snow Rider",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/drippy-cat/snowrider3D@c82fe583cbffafa502b0aa3ed2da0053972e0c80/Build/SnowRider3D-gd-1.json": {
+  "productName": "Snow Rider 3D",
+  "companyName": "Snow Rider",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/Iwannadieinc/games@007e2fbe2800b25085617debbd98bbed2ecf54ac/games/Sonic_Revert.json": {
+  "productName": "Sonic Revert",
+  "companyName": "Taldius",
+  "unityVersion": "2019.1.5f1"
+ },
+ "https://rawcdn.githack.com/cadd1d/retd/adfb3d1e688db0863b7148a79734e5a09109bd33/g/assets/amazing-rope-police/spider.json": {
+  "productName": "Amazing Strange Rope Police - Vice Spider Vegas",
+  "companyName": "hgamesartspider",
+  "unityVersion": null
+ },
+ "https://rawcdn.githack.com/Jokarcana/Tanuki-Sunset/a5b13b1279016c9bd123f06a4886b5987fa06dc5/Build/WebGL.json": {
+  "productName": "Tanuki Sunset",
+  "companyName": "Squid Squad Games",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/topvaz/gfiles1@738d9cb2953428620c44ba7cdb62705b6540bb00/tomb-of-the-mask/d5fuh3d/totm.json": {
+  "productName": "totm",
+  "companyName": "DefaultCompany",
+  "unityVersion": null
+ },
+ "https://rawcdn.githack.com/bubbls/UGS-Assets/c0f81b71d9a45688dcdb9a7a0303ebe5c424e4f2/traffic%20jam%203d/Build/TrafficJam3D-build-4.json": {
+  "productName": "Traffic Jam 3D",
+  "companyName": "Traffic Jam 3D 17",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/Ven0mYT/tube-jumpers-ven0m@d7e473d1bbb19c421a23516ef2202bda21e8c3f0/tube-jumpers.json": {
+  "productName": "Tube Jumpers",
+  "companyName": "Michael Eichler",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/poopoofartnut/ppfn@6cf67e43152d74965ab5fde3922e61dbd353c054/projects/tunnel-rush/build.json": {
+  "productName": "Tunnel Rush",
+  "companyName": "ppfn",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/tyler6974/TwoBall3D@2ab5c5b3871c0a240842a0c584208340743bad09/files/games/other/TwoBall3D/Build/TwoBall3D.json": {
+  "productName": "Two Ball 3D",
+  "companyName": "DefaultCompany",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/UnityPy@1ac828861e8585f162c58b3d93bf4463b7510d41/tools/libil2cpp_helper/Classic-Uno.json": {
+  "productName": "Classic Uno",
+  "companyName": "WEBGAMEAPP",
+  "unityVersion": null
+ },
+ "https://cdn.statically.io/gh/Stinkalistic/junk/main/Vapor%20Trails/Build/Vapor%20Trails.json": {
+  "productName": "Vapor Trails",
+  "companyName": "sevencrane",
+  "unityVersion": "2019.4.8f1"
+ },
+ "https://cdn.jsdelivr.net/gh/gertdoro/UnityPy@97f9fae0d5b91cc7b5d18608c5f2cb99586a6bb9/math/Wavy-Trip.json": {
+  "productName": "Wavy Trip",
+  "companyName": "WEBGAMEAPP",
+  "unityVersion": null
+ },
+ "https://cdn.jsdelivr.net/gh/greeniYT/y@main/shofficial/Build/Smash-Hit2.json": {
+  "productName": null,
+  "companyName": null,
+  "unityVersion": null
+ }
+}

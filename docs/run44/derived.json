@@ -1,0 +1,10494 @@
+{
+ "generatedBy": "scripts/run44/derive-metadata.mjs",
+ "status": "derived",
+ "games": {
+  "cl3dpinballspacecadet": {
+   "aliases": [
+    "PSC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clADOFAI": {
+   "aliases": [
+    "DFI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/udbsite/adofai@f170efcb1b532312817e69f26ce3f84c99940238/Build/adofaiii4.json",
+     "note": "Unity build productName \"A Dance of Fire And Ice\", companyName \"fizzd\""
+    }
+   ]
+  },
+  "clFNAF": {
+   "aliases": [
+    "FNF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clFNAF2": {
+   "aliases": [
+    "FNF2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clFNAF3": {
+   "aliases": [
+    "FNF3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clFNAF4": {
+   "aliases": [
+    "FNF4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clacecombat2": {
+   "aliases": [
+    "AC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clacecombat3": {
+   "aliases": [
+    "AC3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clacegangstertaxi": {
+   "aliases": [
+    "AGT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clacko_s-mach-bike-challenge--v1-0": {
+   "aliases": [
+    "AMBC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cladofai": {
+   "aliases": [
+    "DFI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/udbsite/adofai@f170efcb1b532312817e69f26ce3f84c99940238/Build/adofaiii4.json",
+     "note": "Unity build productName \"A Dance of Fire And Ice\", companyName \"fizzd\""
+    }
+   ]
+  },
+  "cladvancewars2": {
+   "aliases": [
+    "AW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cladvancewarsdualstrike": {
+   "aliases": [
+    "AWDS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clagariolite": {
+   "aliases": [
+    "AIL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clageofwar2": {
+   "aliases": [
+    "AW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clahoysurvival": {
+   "aliases": [
+    "Ahoy!"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/gertdoro/UnityExplorer@e6b59708ba479552b77ff6fd7ff5b73885db6279/lib/Ahoy/Ahoy_WebGL3.json",
+     "note": "Unity build productName \"Ahoy!\", companyName \"TuNaUzVies\""
+    }
+   ]
+  },
+  "clairlinetycoonidle": {
+   "aliases": [
+    "ATI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clalexkiddinmiracleworld": {
+   "aliases": [
+    "AKMW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clalienskyinvasion": {
+   "aliases": [
+    "ASI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clallbossesin1": {
+   "aliases": [
+    "AB1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clamigopancho2": {
+   "aliases": [
+    "AP2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clamigopancho3": {
+   "aliases": [
+    "AP3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clamigopancho4": {
+   "aliases": [
+    "AP4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clamigopancho5": {
+   "aliases": [
+    "AP5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clamigopancho6": {
+   "aliases": [
+    "AP6"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clamigopancho7": {
+   "aliases": [
+    "AP7"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clangrybirds-space": {
+   "aliases": [
+    "ABS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clangrybirdsshowdown": {
+   "aliases": [
+    "ABS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clangrybirdsslingshotfrenzy": {
+   "aliases": [
+    "ABSF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clanimalcrossingwildworld": {
+   "aliases": [
+    "ACWW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clannsmb": {
+   "aliases": [
+    "ANSMB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clarcheryworldtour": {
+   "aliases": [
+    "AWT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clarmormayhem2": {
+   "aliases": [
+    "AM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clasdutydemands": {
+   "aliases": [
+    "ADD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clasmallworldcup": {
+   "aliases": [
+    "SWC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "claviamastersbuggy": {
+   "aliases": [
+    "AMB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clawesometanks2": {
+   "aliases": [
+    "AT2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "claxisfootballleague": {
+   "aliases": [
+    "AFL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbabychiccoadventure": {
+   "aliases": [
+    "BCCA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbabykaizo": {
+   "aliases": [
+    "BKZ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbabysniperinvietnam": {
+   "aliases": [
+    "BSV"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbackyardbaseball09": {
+   "aliases": [
+    "BB09"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbackyardbaseball10": {
+   "aliases": [
+    "BB10"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbaconmaydie": {
+   "aliases": [
+    "BMD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbadicecream": {
+   "aliases": [
+    "BIC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbadicecream2": {
+   "aliases": [
+    "BIC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbadicecream3": {
+   "aliases": [
+    "BIC3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbadmondaysimulator": {
+   "aliases": [
+    "BMS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbadpiggieslatest": {
+   "aliases": [
+    "BPL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbadtimesim": {
+   "aliases": [
+    "BTS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbadtimesimulator": {
+   "aliases": [
+    "BTS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbaldicaseoh": {
+   "aliases": [
+    "BIO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbaldidecomp": {
+   "aliases": [
+    "BIC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbaldisbasicsremaster": {
+   "aliases": [
+    "BBR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbaldisfunnewschoolultimate": {
+   "aliases": [
+    "BFNSU"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clballsandbricksgood": {
+   "aliases": [
+    "BBG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbankbreakout2": {
+   "aliases": [
+    "BB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbankrobbery2": {
+   "aliases": [
+    "BR2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbarryhasasecret": {
+   "aliases": [
+    "BHS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbasketrandomgood": {
+   "aliases": [
+    "BRG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbasketslamdunk2": {
+   "aliases": [
+    "BSD2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbattlesim": {
+   "aliases": [
+    "Battle Similator"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/gertdoro/UnityBookPage@d022f9378a6b8608796253add7a654c14920f454/Assets/Book-Page%20Curl/sprites/tabs.json",
+     "note": "Unity build productName \"Battle Similator\", companyName \"DefaultCompany\""
+    }
+   ]
+  },
+  "clbeachboxingsim": {
+   "aliases": [
+    "BBS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbejeweledtwistflash": {
+   "aliases": [
+    "BJTF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbig_time_butter_baron": {
+   "aliases": [
+    "BTBB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbigflappytowertinysquare": {
+   "aliases": [
+    "BFTTS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbigicetowertinysquare": {
+   "aliases": [
+    "BITTS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbigneontowertinysquare": {
+   "aliases": [
+    "BNTTS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbigshotboxing2": {
+   "aliases": [
+    "BSB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbigtowertinysquare": {
+   "aliases": [
+    "BTTS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbigtowertinysquare2": {
+   "aliases": [
+    "BTTS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbindingofisaccsheeptime": {
+   "aliases": [
+    "BIST"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbioevil4": {
+   "aliases": [
+    "BE4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbitlifeencrypted": {
+   "aliases": [
+    "BLE",
+    "BitLife"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/8lat/i@0ab71b745547586ff71cd6fe42e100b659cf8e05/bl/Build/BitLife.json",
+     "note": "Unity build productName \"BitLife\", companyName \"Moana Games\""
+    }
+   ]
+  },
+  "clblobsstory2": {
+   "aliases": [
+    "BS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clblockblastv2": {
+   "aliases": [
+    "BBV"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clblockcraftparkour": {
+   "aliases": [
+    "BCP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clblockcraftshooter": {
+   "aliases": [
+    "BCS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clblockydemolitionderby": {
+   "aliases": [
+    "BDD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbloonspp4": {
+   "aliases": [
+    "BPP4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbloonspp5": {
+   "aliases": [
+    "BPP5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbobtherobber2": {
+   "aliases": [
+    "BR2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbobtherobber5": {
+   "aliases": [
+    "BR5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clboxinglive2": {
+   "aliases": [
+    "BL2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbtd1": {
+   "aliases": [
+    "BTD1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbubbleshooterpirate": {
+   "aliases": [
+    "BSP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbubbletanks2": {
+   "aliases": [
+    "BT2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbubbletanks3": {
+   "aliases": [
+    "BT3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbubbletanksarenas": {
+   "aliases": [
+    "BTA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clbunzobunny": {
+   "aliases": [
+    "BZB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clburritobisonlaunchalibre": {
+   "aliases": [
+    "BBLL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clburritobisonrevenge": {
+   "aliases": [
+    "BBR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcactusmccoy2-1": {
+   "aliases": [
+    "CM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcandybox1": {
+   "aliases": [
+    "CB1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcarcrash3": {
+   "aliases": [
+    "CC3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcardrawing": {
+   "aliases": [
+    "CarDrawingGame_T4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/gertdoro/UnityExplorer@3c92f983073739a8afc2dab20af78e92f1f54f3a/UI/Panels/card/WebGL.json",
+     "note": "Unity build productName \"CarDrawingGame_T4\", companyName \"Mathias Geisler\""
+    }
+   ]
+  },
+  "clcarkingarena": {
+   "aliases": [
+    "CKA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcarrampvspolicechase": {
+   "aliases": [
+    "CRPC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcarstuntsdriving": {
+   "aliases": [
+    "CSD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcartoonnetworktabletennis": {
+   "aliases": [
+    "CNTTUT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcartoonnetworktabletennisultimatetournament": {
+   "aliases": [
+    "CNTTUT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcastlecircleofmoon": {
+   "aliases": [
+    "CCM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcastlevaniaariaofsorrow": {
+   "aliases": [
+    "CAS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcastlevaniadawnofsorrow": {
+   "aliases": [
+    "CDS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcastlewarsmodern": {
+   "aliases": [
+    "CWM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcatmariogood": {
+   "aliases": [
+    "CMG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcatslovecake2": {
+   "aliases": [
+    "CLC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clceliasstupidromhack": {
+   "aliases": [
+    "CSRH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clchainofmemories": {
+   "aliases": [
+    "KHCM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clchaosfaction2": {
+   "aliases": [
+    "CF2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcheeseisthereason": {
+   "aliases": [
+    "CIR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcheshireinachatroom": {
+   "aliases": [
+    "CCR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clchoroqwonderful": {
+   "aliases": [
+    "COQ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clclashnslash": {
+   "aliases": [
+    "CNS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clclayuncraft": {
+   "aliases": [
+    "CUC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcleanupio": {
+   "aliases": [
+    "CleanUp"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/sk1bx/ReactCasts@976b8e63cc4059a6c773da56bd47161ff0fa0181/dropdown/clio.json",
+     "note": "Unity build productName \"CleanUp\", companyName \"DefaultCompany\""
+    }
+   ]
+  },
+  "clclearvision2": {
+   "aliases": [
+    "CV2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clclearvision3": {
+   "aliases": [
+    "CV3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clclearvision4": {
+   "aliases": [
+    "CV4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clclearvision5": {
+   "aliases": [
+    "CV5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clclimbforbrainrots": {
+   "aliases": [
+    "CBR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clclubbytheseal": {
+   "aliases": [
+    "CBS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clclucluland": {
+   "aliases": [
+    "CCL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcod4": {
+   "aliases": [
+    "CD4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcodeorgbutoffline": {
+   "aliases": [
+    "COBO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcolorwatersort3d": {
+   "aliases": [
+    "CWS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcommanderkeen4": {
+   "aliases": [
+    "CK4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcommanderkeen5": {
+   "aliases": [
+    "CK5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcommanderkeen6": {
+   "aliases": [
+    "CK6"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clconfrontingurself": {
+   "aliases": [
+    "CUS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clconkersbadfurday": {
+   "aliases": [
+    "CBFD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcookieclickergood": {
+   "aliases": [
+    "CCG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcookieclickermodmenu": {
+   "aliases": [
+    "CCMM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcookingmama2": {
+   "aliases": [
+    "CM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcookingmama3": {
+   "aliases": [
+    "CM3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcountmastersstickmangames": {
+   "aliases": [
+    "CMS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcoverorange2": {
+   "aliases": [
+    "CO2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcoverorangejourneygangsters": {
+   "aliases": [
+    "COJG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcoverorangejourneyknights": {
+   "aliases": [
+    "COJK"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcoverorangejourneypirates": {
+   "aliases": [
+    "COJP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcoverorangejourneyspace": {
+   "aliases": [
+    "COJS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcoverorangeplayerspack": {
+   "aliases": [
+    "COPP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcoverorangeplayerspack2": {
+   "aliases": [
+    "COPP2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcoverorangeplayerspack3-1": {
+   "aliases": [
+    "COPP3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcrashbandicoot2": {
+   "aliases": [
+    "CBHA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcrashteamracing": {
+   "aliases": [
+    "CTR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcrazyfrogracer": {
+   "aliases": [
+    "CFR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcrazypenguincatapult": {
+   "aliases": [
+    "CPC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcrazyplanelanding": {
+   "aliases": [
+    "CPL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcreaturecardidle": {
+   "aliases": [
+    "CCI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcreeperworld2": {
+   "aliases": [
+    "CW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcreepyinternetstories": {
+   "aliases": [
+    "CIS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcreepynightfunkin": {
+   "aliases": [
+    "CNF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcuttheropeholiday": {
+   "aliases": [
+    "CRH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clcuttheropetimetravel": {
+   "aliases": [
+    "CRTT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldadnme": {
+   "aliases": [
+    "DNM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldandysworldclicker": {
+   "aliases": [
+    "DWC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldeadfrontieroutbreak": {
+   "aliases": [
+    "DFO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldeadfrontieroutbreak2": {
+   "aliases": [
+    "DFO2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldeadzed2": {
+   "aliases": [
+    "DZ2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldeblob2": {
+   "aliases": [
+    "DB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldefendyourcastle": {
+   "aliases": [
+    "DYC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldefendyournuts": {
+   "aliases": [
+    "DYN"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldefendyournuts2": {
+   "aliases": [
+    "DYN2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldemolitionderbycrashracing": {
+   "aliases": [
+    "DDCR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldiamondhollow2": {
+   "aliases": [
+    "DH2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldiddykong-racing": {
+   "aliases": [
+    "DKR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldigdug2": {
+   "aliases": [
+    "DD2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldigdug26": {
+   "aliases": [
+    "DD26"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldinorunenterplanetd": {
+   "aliases": [
+    "DREPD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldinorunmarathonofdoom": {
+   "aliases": [
+    "DRMD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldokidokiliteratureclub": {
+   "aliases": [
+    "DDLC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldonkeykong64": {
+   "aliases": [
+    "DK64"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldonkeykong94": {
+   "aliases": [
+    "DK94"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldonkeykongcountry": {
+   "aliases": [
+    "DKC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldonkeykongcountry2": {
+   "aliases": [
+    "DKC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldonkeykongcountry3": {
+   "aliases": [
+    "DKC3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldontescape2": {
+   "aliases": [
+    "DE2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldontescape3": {
+   "aliases": [
+    "DE3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldontyoulectureme": {
+   "aliases": [
+    "DYLM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldoodlejumpgoober": {
+   "aliases": [
+    "DJG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldouchebagworkout2": {
+   "aliases": [
+    "DW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldragonballzthelegacyofgoku": {
+   "aliases": [
+    "DBZLG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldragonwarriormonsters": {
+   "aliases": [
+    "DWM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldragonxclient": {
+   "aliases": [
+    "DXC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldrawntolife2": {
+   "aliases": [
+    "DL2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldrivemady": {
+   "aliases": [
+    "DMY"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clducklfe5": {
+   "aliases": [
+    "DL5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clducklife2": {
+   "aliases": [
+    "DL2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clducklife3": {
+   "aliases": [
+    "DL3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clducklife4": {
+   "aliases": [
+    "DL4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clducklifebattle": {
+   "aliases": [
+    "DLB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clducklifespace": {
+   "aliases": [
+    "DLS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldukenukem2": {
+   "aliases": [
+    "DN2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldumbwaystodie": {
+   "aliases": [
+    "DWD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cldungeonsanddegenerategamblers": {
+   "aliases": [
+    "DDG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cleaglercraft-indev-offline-1": {
+   "aliases": [
+    "EIO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clearntodie2": {
+   "aliases": [
+    "ED2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clearthtaken2": {
+   "aliases": [
+    "ET2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clearthtaken3": {
+   "aliases": [
+    "ET3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clearthwormjim2--1": {
+   "aliases": [
+    "EJ2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clelectricman2": {
+   "aliases": [
+    "EM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clendlesswar4": {
+   "aliases": [
+    "EW4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clendlesswar5": {
+   "aliases": [
+    "EW5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clendlesswar7": {
+   "aliases": [
+    "EW7"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clepicbattlefantasy5": {
+   "aliases": [
+    "EBF5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clescaperoad3": {
+   "aliases": [
+    "ER3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clescaperoadcity2": {
+   "aliases": [
+    "ERC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clescapeschoolduel": {
+   "aliases": [
+    "ESD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfactoryballs2": {
+   "aliases": [
+    "FB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfactoryballs3": {
+   "aliases": [
+    "FB3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfactoryballs4": {
+   "aliases": [
+    "FB4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfairytalevsonepiece": {
+   "aliases": [
+    "FOP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfamilyguycorrupted": {
+   "aliases": [
+    "FGC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfancypantsadventure": {
+   "aliases": [
+    "FPA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfancypantsadventure2": {
+   "aliases": [
+    "FPA2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfancypantsadventure3": {
+   "aliases": [
+    "FPA3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfearstofathomhomealone": {
+   "aliases": [
+    "FFHA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfeedus2": {
+   "aliases": [
+    "FU2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfeedus3": {
+   "aliases": [
+    "FU3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfeedus5": {
+   "aliases": [
+    "FU5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfinalearth2": {
+   "aliases": [
+    "FE2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfinalfantasy2nes": {
+   "aliases": [
+    "FF2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfinalfantasy3nes": {
+   "aliases": [
+    "FF3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfinalfantasylegend2": {
+   "aliases": [
+    "FFL2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfireboyandwatergirl2": {
+   "aliases": [
+    "FW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfireboyandwatergirl3": {
+   "aliases": [
+    "FW3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfireboyandwatergirl5": {
+   "aliases": [
+    "FW5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfireboyandwatergirl6": {
+   "aliases": [
+    "FW6"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfisheatgettingbig": {
+   "aliases": [
+    "FEGB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfivenightsatbaldisredone": {
+   "aliases": [
+    "FNBR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfivenightsatepsteins": {
+   "aliases": [
+    "FNE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfivenightsatshreks": {
+   "aliases": [
+    "FNS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfivenightsatshrekshotel": {
+   "aliases": [
+    "FNSH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfivenightsatyoshis": {
+   "aliases": [
+    "FNY"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfloodrunner2": {
+   "aliases": [
+    "FR2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfloodrunner4": {
+   "aliases": [
+    "FR4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clforknsausage": {
+   "aliases": [
+    "FNS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfreerider2": {
+   "aliases": [
+    "FR2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfreerider3": {
+   "aliases": [
+    "FR3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfridaynightfunkin": {
+   "aliases": [
+    "FNF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfromrusttoash": {
+   "aliases": [
+    "FRA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfunnybattle2": {
+   "aliases": [
+    "FB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfunnymadracing": {
+   "aliases": [
+    "FMR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfunnyshooter2": {
+   "aliases": [
+    "FS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfunnyshooter22": {
+   "aliases": [
+    "FS22"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfuschiax": {
+   "aliases": [
+    "FSX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clfzerox": {
+   "aliases": [
+    "FZX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgameandwatchcollection": {
+   "aliases": [
+    "GWC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgamewatchgallery3": {
+   "aliases": [
+    "GWG3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgangstabean2": {
+   "aliases": [
+    "GB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgarfcaughtinact": {
+   "aliases": [
+    "GCA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgenericfightermaybe": {
+   "aliases": [
+    "GFM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgeometrydashscratch": {
+   "aliases": [
+    "GDS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgeometrydashwave": {
+   "aliases": [
+    "GDW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgoalsouthafrica": {
+   "aliases": [
+    "GSA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgoldenaxe2": {
+   "aliases": [
+    "GA2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgoldenaxe3": {
+   "aliases": [
+    "GA3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgoldensunthelostage": {
+   "aliases": [
+    "GSLA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgoodbigtowertinysquare": {
+   "aliases": [
+    "GBTTS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgoodbigtowertinysquare2": {
+   "aliases": [
+    "GBTTS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgoodboygalaxy": {
+   "aliases": [
+    "GBG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgoodmonkeymart": {
+   "aliases": [
+    "GMM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgorescriptclassic": {
+   "aliases": [
+    "GSC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgrandescapeprison": {
+   "aliases": [
+    "GEP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgrandtheftautoadvance": {
+   "aliases": [
+    "GTAA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgranturismo2": {
+   "aliases": [
+    "GT2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgreenergrassawaits": {
+   "aliases": [
+    "GGA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgrey-box-testing": {
+   "aliases": [
+    "GBT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgrowyourgarden": {
+   "aliases": [
+    "GYG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clguesstheiranswer": {
+   "aliases": [
+    "GTA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgunfighterjessejames": {
+   "aliases": [
+    "GJJ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgunmayhem2": {
+   "aliases": [
+    "GM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clgunmayhemredux": {
+   "aliases": [
+    "GMR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhajimeippo": {
+   "aliases": [
+    "HNI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhajimenoippo": {
+   "aliases": [
+    "HNI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhalocombatdevolved": {
+   "aliases": [
+    "HCD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clharmonyofdissonance": {
+   "aliases": [
+    "CHD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clharoldsbadday": {
+   "aliases": [
+    "HBD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clharvestmoon2": {
+   "aliases": [
+    "HM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clharvestmoon64": {
+   "aliases": [
+    "HM64"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhelpnobrakes": {
+   "aliases": [
+    "HNB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhighwayracer2": {
+   "aliases": [
+    "HR2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhil-climbracing2": {
+   "aliases": [
+    "HCR2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhillclimbracinglite": {
+   "aliases": [
+    "HCRL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhinohomo": {
+   "aliases": [
+    "HNH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhitsinglereal": {
+   "aliases": [
+    "HSR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhoennslastwish": {
+   "aliases": [
+    "HLW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhomesheephome": {
+   "aliases": [
+    "HSH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhorrormickeymouse": {
+   "aliases": [
+    "HMM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhotdogbush": {
+   "aliases": [
+    "HDB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhoverracerdrive": {
+   "aliases": [
+    "HRD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/aidenm05/pencil@d964959ea159b8b79694028bb1bc55ac240e4bd7/hoverracerdrive/Build/WebGL.json",
+     "note": "Unity build productName \"Hover Racer Drive\", companyName \"tangentandsoul\""
+    }
+   ]
+  },
+  "clhuggywuggypixel": {
+   "aliases": [
+    "HWP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clhumanexpenditureprogram": {
+   "aliases": [
+    "HEP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clice-age-baby": {
+   "aliases": [
+    "IAB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clicypurplehead": {
+   "aliases": [
+    "IPH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clidlefootballmanager": {
+   "aliases": [
+    "IFM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clidleidlegamedev": {
+   "aliases": [
+    "IIGD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clidleminertycoon": {
+   "aliases": [
+    "IMT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clidleminorzamnshes12": {
+   "aliases": [
+    "IMZ12"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clihateyou": {
+   "aliases": [
+    "IHY"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "climpossiblequiz2": {
+   "aliases": [
+    "IQ2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clindiantrucksimiulator": {
+   "aliases": [
+    "ITS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clintospace2": {
+   "aliases": [
+    "IS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clintospace3": {
+   "aliases": [
+    "IS3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clintothedeepweb": {
+   "aliases": [
+    "IDW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clitgetssolonelyhere": {
+   "aliases": [
+    "IGSLH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljacksmithencryptedorsmthn": {
+   "aliases": [
+    "JSE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljamesbondjr": {
+   "aliases": [
+    "JBJ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljazzjackrabbit2": {
+   "aliases": [
+    "JJ2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljellydadhero": {
+   "aliases": [
+    "JDH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljellytruckgood": {
+   "aliases": [
+    "JTG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljetforcegemini": {
+   "aliases": [
+    "JFG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljetskiracing": {
+   "aliases": [
+    "JSR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljojobaps1": {
+   "aliases": [
+    "JB1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljungledeerhunting": {
+   "aliases": [
+    "JDH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljustaplatformere": {
+   "aliases": [
+    "JPE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljustaplatformere2": {
+   "aliases": [
+    "JPE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljusthitthebutton": {
+   "aliases": [
+    "JHB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cljustoneboss": {
+   "aliases": [
+    "JOB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkaizomarioworld": {
+   "aliases": [
+    "KMW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkengriffeyjr": {
+   "aliases": [
+    "KGJB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkilltheiceagebabyadventure": {
+   "aliases": [
+    "KIABA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkimjonguntilepuzzle": {
+   "aliases": [
+    "KJUTP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkingdomheartsrecoded": {
+   "aliases": [
+    "KHRC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkingdomheartsrecodedalt": {
+   "aliases": [
+    "KHRC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkirbyandtheamzingmirror": {
+   "aliases": [
+    "KAM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkirbycanvascurse": {
+   "aliases": [
+    "KCC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkirbysdreamland": {
+   "aliases": [
+    "KDL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkirbysdreamland3": {
+   "aliases": [
+    "KDL3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkirbysoftandwet": {
+   "aliases": [
+    "KSW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkirbysqueaksquad": {
+   "aliases": [
+    "KSS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkirbysuperstar": {
+   "aliases": [
+    "KSS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkirbysuperstarultra": {
+   "aliases": [
+    "KSSU"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clkirbytiltandtumble": {
+   "aliases": [
+    "KTNT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllaceysflashgames": {
+   "aliases": [
+    "LFG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllaststand2": {
+   "aliases": [
+    "LS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clleapandavoid2": {
+   "aliases": [
+    "LA2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllearntofly2": {
+   "aliases": [
+    "LF2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllearntofly3": {
+   "aliases": [
+    "LF3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllearntoflyidle": {
+   "aliases": [
+    "LFI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllearntoflyidlehack": {
+   "aliases": [
+    "LFIH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clletitconsume": {
+   "aliases": [
+    "LIC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clletsgoeevee": {
+   "aliases": [
+    "LGE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clletsgopikachu": {
+   "aliases": [
+    "LGP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllightitup": {
+   "aliases": [
+    "LIU"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllinktothepast": {
+   "aliases": [
+    "LZLP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllittlealchemy2": {
+   "aliases": [
+    "LA2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllosangelesshark": {
+   "aliases": [
+    "LAS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllozlinkawakening": {
+   "aliases": [
+    "LZLA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllozminishcap": {
+   "aliases": [
+    "LZMC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllozoracleofseasons": {
+   "aliases": [
+    "LZOS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cllozphantomhourglass": {
+   "aliases": [
+    "LZPH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmadalinstuntcars": {
+   "aliases": [
+    "MSC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmadalinstuntcarsgood": {
+   "aliases": [
+    "MSCG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmadalinstuntcarsmultiplayerfixed": {
+   "aliases": [
+    "MSCM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmaddenfootball64": {
+   "aliases": [
+    "MF64"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmadnesscombatdefense": {
+   "aliases": [
+    "MCD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmadnesscombatnexus": {
+   "aliases": [
+    "MCN"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmadnessoffcolor": {
+   "aliases": [
+    "MOC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmadskillsmotocross2": {
+   "aliases": [
+    "MSM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmadstuntcars2": {
+   "aliases": [
+    "MSC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmagetoweridle": {
+   "aliases": [
+    "MTI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmagictiles3": {
+   "aliases": [
+    "MT3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmajorasmask": {
+   "aliases": [
+    "ZMM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmakesureitsclosed": {
+   "aliases": [
+    "MSIC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmarbleracer-1": {
+   "aliases": [
+    "Marble Race Generator"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/Stinkalistic/UGS@main/UNITY/marbleracer/Build/Web_V2.json",
+     "note": "Unity build productName \"Marble Race Generator\", companyName \"None\""
+    }
+   ]
+  },
+  "clmario-party-advance": {
+   "aliases": [
+    "MPA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmarioandluigisuperstarsaga": {
+   "aliases": [
+    "MLSS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmariobuilder64-1": {
+   "aliases": [
+    "MB64"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmarioismissingdoneright": {
+   "aliases": [
+    "MIMDR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmariokart64": {
+   "aliases": [
+    "MK64"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmariokartsupercircuit": {
+   "aliases": [
+    "MKSC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmariolostlevels": {
+   "aliases": [
+    "MLL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmariominusrabbids": {
+   "aliases": [
+    "MMR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmarioparty2": {
+   "aliases": [
+    "MP2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmarioparty3": {
+   "aliases": [
+    "MP3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmariosmysterymeat": {
+   "aliases": [
+    "MMM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmarvelsuperheroesarcade": {
+   "aliases": [
+    "MSHA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmarvelvsstreetfighter": {
+   "aliases": [
+    "MSF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmaskedforcesunlimited": {
+   "aliases": [
+    "MFU"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmastermindworldconquerer": {
+   "aliases": [
+    "MWC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegaman2": {
+   "aliases": [
+    "MM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegaman2gba": {
+   "aliases": [
+    "MM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegaman3": {
+   "aliases": [
+    "MM3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegaman4": {
+   "aliases": [
+    "MM4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegaman5": {
+   "aliases": [
+    "MM5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegaman5gb": {
+   "aliases": [
+    "MM5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegaman6": {
+   "aliases": [
+    "MM6"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegaman7": {
+   "aliases": [
+    "MM7"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegaman8": {
+   "aliases": [
+    "MM8"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanbattlechipchallenge": {
+   "aliases": [
+    "MMBCC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanlegends": {
+   "aliases": [
+    "MML"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanlegends2": {
+   "aliases": [
+    "MML2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanx": {
+   "aliases": [
+    "MMX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanx2": {
+   "aliases": [
+    "MMX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanx3": {
+   "aliases": [
+    "MMX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanx4": {
+   "aliases": [
+    "MMX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanx5": {
+   "aliases": [
+    "MMX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanx6": {
+   "aliases": [
+    "MMX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmegamanzero": {
+   "aliases": [
+    "MMZ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmergeroundracers": {
+   "aliases": [
+    "MRR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmetalgearsolid": {
+   "aliases": [
+    "MGS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmetalslug2": {
+   "aliases": [
+    "MS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmetalslugadvance": {
+   "aliases": [
+    "MSA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmetalslugmission1": {
+   "aliases": [
+    "MSM1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmetalslugmission2": {
+   "aliases": [
+    "MSM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmetalsonichyperdrive": {
+   "aliases": [
+    "MSH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmetroidprimehunters": {
+   "aliases": [
+    "MPH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmetroidzeromission": {
+   "aliases": [
+    "MZM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmidwaysgreatesthitsn64": {
+   "aliases": [
+    "MGHN"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmightyknight2": {
+   "aliases": [
+    "MK2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clminceraft-i-notmine_v6-1": {
+   "aliases": [
+    "MINMV"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clminecraftcasesim": {
+   "aliases": [
+    "MCI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clminecraftpocketedition": {
+   "aliases": [
+    "MPE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmiraginewar": {
+   "aliases": [
+    "MGE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmkmythologiesn64": {
+   "aliases": [
+    "MMN"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmktrilogyps1": {
+   "aliases": [
+    "MTP1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmmwilywars": {
+   "aliases": [
+    "MWW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmobcontrolhtml5": {
+   "aliases": [
+    "MCH5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmoemon-emerald-vanilla---v1-1-0": {
+   "aliases": [
+    "MEV"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmomimsleeping": {
+   "aliases": [
+    "MIS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmonkeymartenc": {
+   "aliases": [
+    "MME"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmonstertruckcurfew": {
+   "aliases": [
+    "MTC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmonstertruckportstunt": {
+   "aliases": [
+    "MTPS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/mailgma-class/mos@main/Build/MonsterTruckPortStunt.json",
+     "note": "Unity build productName \"Monster Truck Port Stunt\", companyName \"DefaultCompany\""
+    }
+   ]
+  },
+  "clmoonemeraldextremerandomizer": {
+   "aliases": [
+    "MEER"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmortalkombat2": {
+   "aliases": [
+    "MK2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmortalkombat2a": {
+   "aliases": [
+    "MK2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmortalkombat3": {
+   "aliases": [
+    "MK3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmortalkombat3a": {
+   "aliases": [
+    "MK3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmortalkombat4": {
+   "aliases": [
+    "MK4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmortalkombatadvance": {
+   "aliases": [
+    "MKA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmortkom4": {
+   "aliases": [
+    "MK4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmotoroadrash": {
+   "aliases": [
+    "MRR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmotox3m2": {
+   "aliases": [
+    "MX2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmotox3m3": {
+   "aliases": [
+    "MX3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmotox3mpoolparty": {
+   "aliases": [
+    "MXPP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmotox3mspookyland": {
+   "aliases": [
+    "MXSL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmotox3mwinter": {
+   "aliases": [
+    "MXW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmountainbikeracer": {
+   "aliases": [
+    "MBR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmrdriller2": {
+   "aliases": [
+    "MD2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmspacman--1": {
+   "aliases": [
+    "MPM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmyfriendpedro": {
+   "aliases": [
+    "MFP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clmyfriendpedroarena": {
+   "aliases": [
+    "MFPA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnewsupermariobros": {
+   "aliases": [
+    "NSMB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnewsupermarioworld2aroundtheworld": {
+   "aliases": [
+    "NSMW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnewyorkshark": {
+   "aliases": [
+    "NYS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnickelodeonsuperbrawl2": {
+   "aliases": [
+    "NSB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnicktoonsfreezeframefrenzy": {
+   "aliases": [
+    "NFFF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnightcatsurvival": {
+   "aliases": [
+    "NCS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clninjaobbyparkor": {
+   "aliases": [
+    "NOP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnintendoworldcup": {
+   "aliases": [
+    "NWC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnitromemustdie": {
+   "aliases": [
+    "NMD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnotyourpawn": {
+   "aliases": [
+    "NYP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnubbysnumberfactory": {
+   "aliases": [
+    "NNF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clnutsandboltsscrewingpuzzle": {
+   "aliases": [
+    "NBSP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clobbyonlyup": {
+   "aliases": [
+    "OOU"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clobbyrainbowtower": {
+   "aliases": [
+    "ORT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clobbyyardsale": {
+   "aliases": [
+    "OBYS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clocarinaoftime": {
+   "aliases": [
+    "ZOT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cloddbotout": {
+   "aliases": [
+    "OBO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clomeganuggetclicker": {
+   "aliases": [
+    "ONC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clonebitadventure": {
+   "aliases": [
+    "OBA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clonepiecefighting": {
+   "aliases": [
+    "OPF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cloneshotold": {
+   "aliases": [
+    "OSO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clootmasterquest": {
+   "aliases": [
+    "ZOTMQ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clordinarysonicromhack": {
+   "aliases": [
+    "OSRH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clorigamiking": {
+   "aliases": [
+    "PMOK"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clortalkombat4": {
+   "aliases": [
+    "MK4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpacmansuperfast": {
+   "aliases": [
+    "PMSF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpacmanworld3": {
+   "aliases": [
+    "PMW3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpacmanworldg": {
+   "aliases": [
+    "PMWG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpacmanworldpsx": {
+   "aliases": [
+    "PMW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpandameic2": {
+   "aliases": [
+    "PMC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpapalouienighthunt2": {
+   "aliases": [
+    "PLNH2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpapalouiewhenburgersattack": {
+   "aliases": [
+    "PLWBA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpapalouiewhenpizzasattack": {
+   "aliases": [
+    "PLWPA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpapalouiewhensundaesattack": {
+   "aliases": [
+    "PLWSA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpapashotdoggeria": {
+   "aliases": [
+    "PHD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpapastacomia": {
+   "aliases": [
+    "PTM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpaperiomania": {
+   "aliases": [
+    "PIM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpapermariopracticehack": {
+   "aliases": [
+    "PMPH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpapermariopromode": {
+   "aliases": [
+    "PMPD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clparkingfury2": {
+   "aliases": [
+    "PF2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clparkingfury3": {
+   "aliases": [
+    "PF3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpartnersintime": {
+   "aliases": [
+    "MLPT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpereelous": {
+   "aliases": [
+    "PEU"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clphantasystar2": {
+   "aliases": [
+    "PS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clphantasystar3": {
+   "aliases": [
+    "PS3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clphantasystar4": {
+   "aliases": [
+    "PS4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpheonixjusticeforall": {
+   "aliases": [
+    "PWJA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpheonixrightaceattorny": {
+   "aliases": [
+    "PWAA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpheonixtrialsandyear": {
+   "aliases": [
+    "PWTT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpiconightpunkin": {
+   "aliases": [
+    "PNP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpicovsbeardx": {
+   "aliases": [
+    "PBX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpingpongchaos": {
+   "aliases": [
+    "PPC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/Susorodni/swfgalaxy@a8aa0dc864c6e9b964ab966bc49f9b077401b8fb/games/pingpongchaos/Build/PingPongChaosTwoPlayerGamesOrg.json",
+     "note": "Unity build productName \"Ping Pong Chaos\", companyName \"Michael Eichler\""
+    }
+   ]
+  },
+  "clpixelbattlegroundsio": {
+   "aliases": [
+    "PBI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpixelcombat2": {
+   "aliases": [
+    "PC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpixelquestlostidols": {
+   "aliases": [
+    "PQLI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpoke-mon-emerald-rush-edition--2-0": {
+   "aliases": [
+    "PERE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpoke-mon-trade-_stache--v1-1": {
+   "aliases": [
+    "PTS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpoke-monstunningsteel": {
+   "aliases": [
+    "PSS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeacademylifeforever": {
+   "aliases": [
+    "PALF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokebattlefact": {
+   "aliases": [
+    "PBF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeblack2": {
+   "aliases": [
+    "PB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeblack2alt": {
+   "aliases": [
+    "PB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokecrystaladvanceredux": {
+   "aliases": [
+    "PCAR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokecrystalclear": {
+   "aliases": [
+    "PCC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokedreamstone": {
+   "aliases": [
+    "PDS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeeliteredux": {
+   "aliases": [
+    "PER"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeelysiumb": {
+   "aliases": [
+    "PEB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeemeraldenhanced": {
+   "aliases": [
+    "PEE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeemeraldexceeded": {
+   "aliases": [
+    "PEE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeemeraldhorizons": {
+   "aliases": [
+    "PEH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeemeraldimperium": {
+   "aliases": [
+    "PEI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeemeraldrandom": {
+   "aliases": [
+    "PER"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeemeraldrogue": {
+   "aliases": [
+    "PER"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeemeraldz": {
+   "aliases": [
+    "PEZ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokefuseddimension": {
+   "aliases": [
+    "PFD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokefusion3": {
+   "aliases": [
+    "PF3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokegoldenshield": {
+   "aliases": [
+    "PGS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeheartgoldgenerations": {
+   "aliases": [
+    "PHG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokelightplatinum": {
+   "aliases": [
+    "PLP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeliquidcrysta": {
+   "aliases": [
+    "PLC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemegamoemon": {
+   "aliases": [
+    "PMM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonemeraldcrest": {
+   "aliases": [
+    "PEC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonemeraldimperium": {
+   "aliases": [
+    "PEI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonemeraldkaizo": {
+   "aliases": [
+    "PEK"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonemeraldmini": {
+   "aliases": [
+    "PEM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonemeraldrouge": {
+   "aliases": [
+    "PER"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonemeraldseaglass": {
+   "aliases": [
+    "PES"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonenergizedemerald": {
+   "aliases": [
+    "PEE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonfireredandleafgreenplusedition": {
+   "aliases": [
+    "PFLPE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonfireredrandomized": {
+   "aliases": [
+    "PFR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonkaizoironfirered": {
+   "aliases": [
+    "PKIF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonmodernemerald": {
+   "aliases": [
+    "PME"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonmysterydungeon": {
+   "aliases": [
+    "PMD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonroaringred": {
+   "aliases": [
+    "PRR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonrocketedition": {
+   "aliases": [
+    "PRE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonsaiph2": {
+   "aliases": [
+    "PS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonshinsigma": {
+   "aliases": [
+    "PSS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonslgreen": {
+   "aliases": [
+    "PLG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonsmred": {
+   "aliases": [
+    "PMR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonsors2": {
+   "aliases": [
+    "PS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonstadium2": {
+   "aliases": [
+    "PS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemontowerdefense": {
+   "aliases": [
+    "PTD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonultimatefusion": {
+   "aliases": [
+    "PUF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonvolume1": {
+   "aliases": [
+    "PV1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonvolume2": {
+   "aliases": [
+    "PV2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonvolume3": {
+   "aliases": [
+    "PV3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemonvolume4": {
+   "aliases": [
+    "PV4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemoonemerald": {
+   "aliases": [
+    "PME"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemoongalaxy": {
+   "aliases": [
+    "PMG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokemysteryexplorersofsky": {
+   "aliases": [
+    "PMDES"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeperfectfirered": {
+   "aliases": [
+    "PPF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeplatinumrandomized": {
+   "aliases": [
+    "PPR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokepureblue": {
+   "aliases": [
+    "PPB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokepuregreen": {
+   "aliases": [
+    "PPG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokepurered": {
+   "aliases": [
+    "PPR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokerechargedpink": {
+   "aliases": [
+    "PRP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokerechargedyellow": {
+   "aliases": [
+    "PRY"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokerecordkeepers": {
+   "aliases": [
+    "PRK"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokerenegadeplat": {
+   "aliases": [
+    "PRP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokerocketedition": {
+   "aliases": [
+    "PRE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokerunandbun": {
+   "aliases": [
+    "PRB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokescorchedsilver": {
+   "aliases": [
+    "PSS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokescrambledscarlet": {
+   "aliases": [
+    "PSS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokesunsky": {
+   "aliases": [
+    "PSS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpoketoomanytypes2": {
+   "aliases": [
+    "PTMT2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokeunovaemerald": {
+   "aliases": [
+    "PUE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokewhite2": {
+   "aliases": [
+    "PW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpokewhite2alt": {
+   "aliases": [
+    "PW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpolicepursuit2": {
+   "aliases": [
+    "PP2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpolishedcrystal": {
+   "aliases": [
+    "PPC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpomgetsinternet": {
+   "aliases": [
+    "PGI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clportaldefendersfastbreak": {
+   "aliases": [
+    "PDFB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clportraitofruin": {
+   "aliases": [
+    "CPR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpotatomanseeksthetroof": {
+   "aliases": [
+    "PMST"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpraxisfighterx": {
+   "aliases": [
+    "PFX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clprebronzeage": {
+   "aliases": [
+    "PBA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clprecivilationbronzeage": {
+   "aliases": [
+    "PBA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clprofessorlaytonandthecuriousvillage": {
+   "aliases": [
+    "PLCV"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpushyourluck": {
+   "aliases": [
+    "PYL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpuyopuyofever": {
+   "aliases": [
+    "PPF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clpvz2": {
+   "aliases": [
+    "PZ2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clradicalred": {
+   "aliases": [
+    "PRR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clraftwars2": {
+   "aliases": [
+    "RW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clraldiscrackhouse": {
+   "aliases": [
+    "RCH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clravenbase": {
+   "aliases": [
+    "RavenField"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/shayderrr/portsv2@main/ravenbase/Build/build.json",
+     "note": "Unity build productName \"RavenField\", companyName \"DefaultCompany\""
+    }
+   ]
+  },
+  "clre3": {
+   "aliases": [
+    "RE3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clrealflightsim": {
+   "aliases": [
+    "RFS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clredball2": {
+   "aliases": [
+    "RB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clredball3": {
+   "aliases": [
+    "RB3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clredball4": {
+   "aliases": [
+    "RB4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clredtierunner": {
+   "aliases": [
+    "RTR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clredvsblue2": {
+   "aliases": [
+    "RB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clredvsbluewar": {
+   "aliases": [
+    "RBW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clresidentevil2": {
+   "aliases": [
+    "RE2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clresidentevil2d1": {
+   "aliases": [
+    "RE1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clresidentevil2d2": {
+   "aliases": [
+    "RE2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clretrobowlcollege": {
+   "aliases": [
+    "RBC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clretropingpong": {
+   "aliases": [
+    "RPP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clreturnman2": {
+   "aliases": [
+    "RM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clreturntoriddleschool": {
+   "aliases": [
+    "RRS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clricochetkills2": {
+   "aliases": [
+    "RK2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clriddlemiddleschool": {
+   "aliases": [
+    "RMS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clriddleschool2": {
+   "aliases": [
+    "RS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clriddleschool3": {
+   "aliases": [
+    "RS3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clriddletransfer2": {
+   "aliases": [
+    "RT2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clroadofthedead2": {
+   "aliases": [
+    "RD2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clrocketgoalio": {
+   "aliases": [
+    "RGI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clrocketknight2--1": {
+   "aliases": [
+    "RK2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clrocketknightadventures": {
+   "aliases": [
+    "RKA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clrocketsoccerderby": {
+   "aliases": [
+    "RSD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clroguesoul2": {
+   "aliases": [
+    "RS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clrolypolymonster": {
+   "aliases": [
+    "RPM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clrooftopsnipers2": {
+   "aliases": [
+    "RS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clrussiancardriver": {
+   "aliases": [
+    "RCD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsaulgoodmanrun": {
+   "aliases": [
+    "SGR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clscamptonthegreatfightrecreate": {
+   "aliases": [
+    "SGF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clscarletandviolet": {
+   "aliases": [
+    "PSV"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clscarymazegame": {
+   "aliases": [
+    "SMG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clscrapmetal3": {
+   "aliases": [
+    "SM3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clscrapyarddog": {
+   "aliases": [
+    "SYD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clserenitrove": {
+   "aliases": [
+    "SNV"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clserioussamadvance": {
+   "aliases": [
+    "SSA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clservingupmadness": {
+   "aliases": [
+    "SUM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsevendays": {
+   "aliases": [
+    "The Gateway"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/school-management-google/readme@main/Build/Seven%20Days%20in%20Purgatory.json",
+     "note": "Unity build productName \"The Gateway\", companyName \"DefaultCompany\""
+    }
+   ]
+  },
+  "clshadowdancersecret": {
+   "aliases": [
+    "SDS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clshinmegamitenseidevilsurvivor": {
+   "aliases": [
+    "SMTDS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clshoppingcarthero": {
+   "aliases": [
+    "SCH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clshotout4": {
+   "aliases": [
+    "SO4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsixwaystodie": {
+   "aliases": [
+    "SWD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clskateordie": {
+   "aliases": [
+    "SOD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsliceitall": {
+   "aliases": [
+    "SIA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clslotornot": {
+   "aliases": [
+    "SON"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsm64greenstars": {
+   "aliases": [
+    "SGS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsm64hiddenstars": {
+   "aliases": [
+    "SHS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsm64lastimpact": {
+   "aliases": [
+    "SLI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsm64liminaldream": {
+   "aliases": [
+    "SLD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsmadvance2": {
+   "aliases": [
+    "SMA2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsmadvance3": {
+   "aliases": [
+    "SMA3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsnailbob2": {
+   "aliases": [
+    "SB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsnailbob3": {
+   "aliases": [
+    "SB3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsnowbrosgenesis": {
+   "aliases": [
+    "SBG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsnowrideee": {
+   "aliases": [
+    "SRE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsnowrider": {
+   "aliases": [
+    "Snow Rider 3D"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/Vrkids2009/snowrider3d@6b7c2b9167b592528b221428414e63f06c4640b9/Build/SnowRider3D-gd-1.json",
+     "note": "Unity build productName \"Snow Rider 3D\", companyName \"Snow Rider\""
+    }
+   ]
+  },
+  "clsnowridergoodygumdrops": {
+   "aliases": [
+    "SRGG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsnowriderrrr": {
+   "aliases": [
+    "SRR",
+    "Snow Rider 3D"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/drippy-cat/snowrider3D@c82fe583cbffafa502b0aa3ed2da0053972e0c80/Build/SnowRider3D-gd-1.json",
+     "note": "Unity build productName \"Snow Rider 3D\", companyName \"Snow Rider\""
+    }
+   ]
+  },
+  "clsoccerrandomgood": {
+   "aliases": [
+    "SRG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonic---knuckles---sonic-the-hedgehog-3": {
+   "aliases": [
+    "SKS3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicadvance2": {
+   "aliases": [
+    "SA2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicadvance2sp": {
+   "aliases": [
+    "SA2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicadvance3": {
+   "aliases": [
+    "SA3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicandfallingstar": {
+   "aliases": [
+    "SFS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicclassiccollection": {
+   "aliases": [
+    "SCC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicclassicheroes-1": {
+   "aliases": [
+    "SCH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicdeltaorigins": {
+   "aliases": [
+    "SDO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicdrift2": {
+   "aliases": [
+    "SD2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonichellfiresaga": {
+   "aliases": [
+    "SHS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicmaniaplus": {
+   "aliases": [
+    "SMP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicmegamix": {
+   "aliases": [
+    "SMM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicmushroomblast": {
+   "aliases": [
+    "SMB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicpocketadventure": {
+   "aliases": [
+    "SPA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicrushadventure": {
+   "aliases": [
+    "SRA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicscorchedquest": {
+   "aliases": [
+    "SSQ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicthehedgehog2": {
+   "aliases": [
+    "SH2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsonicthehedgehog3": {
+   "aliases": [
+    "SH3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsotn": {
+   "aliases": [
+    "CSN"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clspaceinvade95": {
+   "aliases": [
+    "SI95"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clspaceiskey": {
+   "aliases": [
+    "SIK"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clspaceiskey2": {
+   "aliases": [
+    "SIK2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clspaceiskeyxmas": {
+   "aliases": [
+    "SIKX"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clspacewarsbattleground": {
+   "aliases": [
+    "SWB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clspeedperclick": {
+   "aliases": [
+    "SPC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clspongebobpowerkartgrandprix": {
+   "aliases": [
+    "SPKGP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsportsheadsicehockey": {
+   "aliases": [
+    "SHIH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clssf2tarcade": {
+   "aliases": [
+    "SSFA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstackballio": {
+   "aliases": [
+    "SBI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstarfox64": {
+   "aliases": [
+    "SF64"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstealbrainrotonline": {
+   "aliases": [
+    "SBO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstickarchersbattle": {
+   "aliases": [
+    "SAB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstickjetchallenge": {
+   "aliases": [
+    "SJC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstickmankingdomclash": {
+   "aliases": [
+    "SKC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstickmanstealingdiamond": {
+   "aliases": [
+    "HSSD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstickminairship": {
+   "aliases": [
+    "HSIA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstickminbreakingbank": {
+   "aliases": [
+    "HSBB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstickminescapingprison": {
+   "aliases": [
+    "HSEP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstickminfleecomplex": {
+   "aliases": [
+    "HSFC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstickwar2": {
+   "aliases": [
+    "SW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstormthehouse2": {
+   "aliases": [
+    "SH2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstormthehouse3": {
+   "aliases": [
+    "SH3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstreangeropepolice": {
+   "aliases": [
+    "SRP",
+    "Amazing Strange Rope Police - Vice Spider Vegas"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://rawcdn.githack.com/cadd1d/retd/adfb3d1e688db0863b7148a79734e5a09109bd33/g/assets/amazing-rope-police/spider.json",
+     "note": "Unity build productName \"Amazing Strange Rope Police - Vice Spider Vegas\", companyName \"hgamesartspider\""
+    }
+   ]
+  },
+  "clstreetfighter2": {
+   "aliases": [
+    "SF2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstreetfighteralpha3": {
+   "aliases": [
+    "SFA3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstreetfighterumuhsomething": {
+   "aliases": [
+    "SFUS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstreetofrage2": {
+   "aliases": [
+    "SR2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstreetofrage3": {
+   "aliases": [
+    "SR3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstrikeforceheroes": {
+   "aliases": [
+    "SFH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstrikeforceheroes2": {
+   "aliases": [
+    "SFH2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clstrikeforceheroes3": {
+   "aliases": [
+    "SFH3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersbeijing": {
+   "aliases": [
+    "SSB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersberlin": {
+   "aliases": [
+    "SSB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersbuenosaires": {
+   "aliases": [
+    "SSBA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfershavana": {
+   "aliases": [
+    "SSH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfershouston": {
+   "aliases": [
+    "SSH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersiceland": {
+   "aliases": [
+    "SSI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurferslondon": {
+   "aliases": [
+    "SSL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersmexico": {
+   "aliases": [
+    "SSM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersmiami": {
+   "aliases": [
+    "SSM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersmonaco": {
+   "aliases": [
+    "SSM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersneworeleans": {
+   "aliases": [
+    "SSNO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersneworleans": {
+   "aliases": [
+    "SSNO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurferssanfrancisco--1": {
+   "aliases": [
+    "SSSF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurfersstpetersburg": {
+   "aliases": [
+    "SSSP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurferswinterholiday": {
+   "aliases": [
+    "SSWH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsubwaysurferszurich": {
+   "aliases": [
+    "SSZ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperbomberman2": {
+   "aliases": [
+    "SB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperbomberman3": {
+   "aliases": [
+    "SB3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperbomberman4": {
+   "aliases": [
+    "SB4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperbomberman5": {
+   "aliases": [
+    "SB5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperchibiknight": {
+   "aliases": [
+    "SCK"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperdarkdeception": {
+   "aliases": [
+    "SDD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperdiagonalmario2": {
+   "aliases": [
+    "SDM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperdromebugs-1": {
+   "aliases": [
+    "SDB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperfallingfred": {
+   "aliases": [
+    "SFF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperhouseofdeadninjas": {
+   "aliases": [
+    "SHDN"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperislandadventure": {
+   "aliases": [
+    "SIA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperkidadventure": {
+   "aliases": [
+    "SKA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperliquidsoccer": {
+   "aliases": [
+    "SLS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermario63": {
+   "aliases": [
+    "SM63"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermario64": {
+   "aliases": [
+    "SM64"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermario74": {
+   "aliases": [
+    "SM74"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermarioallstars": {
+   "aliases": [
+    "SMAS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariobros": {
+   "aliases": [
+    "SMB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariobros2": {
+   "aliases": [
+    "SMB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariobros2us": {
+   "aliases": [
+    "SMB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariobros3": {
+   "aliases": [
+    "SMB3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariobros3real": {
+   "aliases": [
+    "SMB3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariokart": {
+   "aliases": [
+    "SMK"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermarioland": {
+   "aliases": [
+    "SML"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermarioland2": {
+   "aliases": [
+    "SML2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariomon": {
+   "aliases": [
+    "SMM"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariostarroad": {
+   "aliases": [
+    "SMSR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariostarroadretooled": {
+   "aliases": [
+    "SMSR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermariosunshine64": {
+   "aliases": [
+    "SMS64"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermarioworld": {
+   "aliases": [
+    "SMW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermarioworld2": {
+   "aliases": [
+    "SMW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupermonkeyballjr": {
+   "aliases": [
+    "SMBJ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupernoahsark3d": {
+   "aliases": [
+    "SNA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperoliverworld": {
+   "aliases": [
+    "SOW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperonionboy2": {
+   "aliases": [
+    "SOB2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperpickleballadventure": {
+   "aliases": [
+    "SPA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperpunchout": {
+   "aliases": [
+    "SPO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsuperpunchouten": {
+   "aliases": [
+    "SPO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupersantakicker": {
+   "aliases": [
+    "SSK"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupersantakicker2": {
+   "aliases": [
+    "SSK2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupersmashbros": {
+   "aliases": [
+    "SSB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupersmashflash": {
+   "aliases": [
+    "SSF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupersmashflash2": {
+   "aliases": [
+    "SSF2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupersmashflash2butdifversion": {
+   "aliases": [
+    "SSF2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupertiltbros": {
+   "aliases": [
+    "STB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsupitdept": {
+   "aliases": [
+    "SID"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsurvivalracev2": {
+   "aliases": [
+    "SRV"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clsushicat2": {
+   "aliases": [
+    "SC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clswingforbrainrots": {
+   "aliases": [
+    "SBR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clswordandshieldultimateplus": {
+   "aliases": [
+    "PSSUP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clswordsandsandals2": {
+   "aliases": [
+    "SS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltabletennisworldtour": {
+   "aliases": [
+    "TTWT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltaikonotatsujin": {
+   "aliases": [
+    "TNT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltailsskypatrol": {
+   "aliases": [
+    "TSP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltallmanrun": {
+   "aliases": [
+    "TMR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltanukisunsetuhhhhhhhh": {
+   "aliases": [
+    "Tanuki Sunset"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://rawcdn.githack.com/Jokarcana/Tanuki-Sunset/a5b13b1279016c9bd123f06a4886b5987fa06dc5/Build/WebGL.json",
+     "note": "Unity build productName \"Tanuki Sunset\", companyName \"Squid Squad Games\""
+    }
+   ]
+  },
+  "cltboidemo": {
+   "aliases": [
+    "BID"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltboilambeternal": {
+   "aliases": [
+    "BILE"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltemplerun2": {
+   "aliases": [
+    "TR2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clterritorywar2": {
+   "aliases": [
+    "TW2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clterritorywar3": {
+   "aliases": [
+    "TW3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltetrisgrandmaster2": {
+   "aliases": [
+    "TGM2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clthanksforremindingmeihadtofixthis": {
+   "aliases": [
+    "TRMHFT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltheenchantedcave2": {
+   "aliases": [
+    "EC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clthelaststandunioncity--1": {
+   "aliases": [
+    "LSUC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clthereisnofile": {
+   "aliases": [
+    "TINF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltheyarecoming": {
+   "aliases": [
+    "TAC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clthisistheonlylevel": {
+   "aliases": [
+    "TIOL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clthisistheonlylevel2": {
+   "aliases": [
+    "TIOL2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clthisistheonlyleveltoo": {
+   "aliases": [
+    "TIOLT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clthrowapotatoagain": {
+   "aliases": [
+    "TPA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltimeshooter2": {
+   "aliases": [
+    "TS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltimeshooter3": {
+   "aliases": [
+    "TS3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltombofthemass": {
+   "aliases": [
+    "totm"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/topvaz/gfiles1@738d9cb2953428620c44ba7cdb62705b6540bb00/tomb-of-the-mask/d5fuh3d/totm.json",
+     "note": "Unity build productName \"totm\", companyName \"DefaultCompany\""
+    }
+   ]
+  },
+  "cltonyhawkskater2": {
+   "aliases": [
+    "THPS2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltonyhawkskater4": {
+   "aliases": [
+    "THPS4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltonyhawksunderground": {
+   "aliases": [
+    "THU"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltoomanytypes": {
+   "aliases": [
+    "PTMT"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltopspeedracing3d": {
+   "aliases": [
+    "TSR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrechoroustrialspart2": {
+   "aliases": [
+    "TTP2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest1": {
+   "aliases": [
+    "TFQ1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest10": {
+   "aliases": [
+    "TFQ10"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest11": {
+   "aliases": [
+    "TFQ11"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest12": {
+   "aliases": [
+    "TFQ12"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest13": {
+   "aliases": [
+    "TFQ13"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest2": {
+   "aliases": [
+    "TFQ2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest3": {
+   "aliases": [
+    "TFQ3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest4": {
+   "aliases": [
+    "TFQ4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest5": {
+   "aliases": [
+    "TFQ5"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest6": {
+   "aliases": [
+    "TFQ6"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest7": {
+   "aliases": [
+    "TFQ7"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest8": {
+   "aliases": [
+    "TFQ8"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltrollfacequest9": {
+   "aliases": [
+    "TFQ9"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltungtunghorror": {
+   "aliases": [
+    "TTH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltungtungtungsahurobby": {
+   "aliases": [
+    "TTTSO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cltunnelrushbetter": {
+   "aliases": [
+    "Tunnel Rush"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/poopoofartnut/ppfn@6cf67e43152d74965ab5fde3922e61dbd353c054/projects/tunnel-rush/build.json",
+     "note": "Unity build productName \"Tunnel Rush\", companyName \"ppfn\""
+    }
+   ]
+  },
+  "clturokdinosaurhunter": {
+   "aliases": [
+    "TDH"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cluckyblockobbyeuophratesriver": {
+   "aliases": [
+    "LBOER"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clultimateassassian2": {
+   "aliases": [
+    "UA2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clultimateassassian3": {
+   "aliases": [
+    "UA3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clultimatecardrivingsimulator": {
+   "aliases": [
+    "UCDS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clultimatemortalkombat": {
+   "aliases": [
+    "UMK"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clultimatemortalkombat3": {
+   "aliases": [
+    "UMK3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clumjammerlammy": {
+   "aliases": [
+    "UJL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cluncannycatgolf": {
+   "aliases": [
+    "UCG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clunfairmarioworkquestionmark": {
+   "aliases": [
+    "UMW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cluno": {
+   "aliases": [
+    "Classic Uno"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/gertdoro/UnityPy@1ac828861e8585f162c58b3d93bf4463b7510d41/tools/libil2cpp_helper/Classic-Uno.json",
+     "note": "Unity build productName \"Classic Uno\", companyName \"WEBGAMEAPP\""
+    }
+   ]
+  },
+  "cluntitledgoosegame": {
+   "aliases": [
+    "UGG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clupgradecomplete2": {
+   "aliases": [
+    "UC2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "cluvuvwevwevweonyetenvewveugwemubwemossas": {
+   "aliases": [
+    "UOUO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clvincentmansionofthedead": {
+   "aliases": [
+    "VMD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwaluigitacostand": {
+   "aliases": [
+    "WTS"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwarioland1": {
+   "aliases": [
+    "WL1"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwarioland3": {
+   "aliases": [
+    "WL3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwarioland4": {
+   "aliases": [
+    "WL4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwaterpoolio": {
+   "aliases": [
+    "WPI"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwavedash": {
+   "aliases": [
+    "Wavy Trip"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    },
+    {
+     "kind": "local-artifact",
+     "url": "https://cdn.jsdelivr.net/gh/gertdoro/UnityPy@97f9fae0d5b91cc7b5d18608c5f2cb99586a6bb9/math/Wavy-Trip.json",
+     "note": "Unity build productName \"Wavy Trip\", companyName \"WEBGAMEAPP\""
+    }
+   ]
+  },
+  "clwaverace64": {
+   "aliases": [
+    "WR64"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwebecomewhatwebehold": {
+   "aliases": [
+    "WBWWB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwhackyourboss": {
+   "aliases": [
+    "WYB"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwhackyourcomputer": {
+   "aliases": [
+    "WYC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwhatamarioworld": {
+   "aliases": [
+    "WMW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwilywars--1": {
+   "aliases": [
+    "MMWW"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwonderboy3": {
+   "aliases": [
+    "WB3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clwonderboyarcade": {
+   "aliases": [
+    "WBA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clworldcup98": {
+   "aliases": [
+    "WC98"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clworldshardestgame": {
+   "aliases": [
+    "WHG"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clworldshardestgame2": {
+   "aliases": [
+    "WHG2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clworldshardestgame3": {
+   "aliases": [
+    "WHG3"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clworldshardestgame4": {
+   "aliases": [
+    "WHG4"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clxmenarcade": {
+   "aliases": [
+    "XMA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clxmenchildrenoftheatomarcade": {
+   "aliases": [
+    "XMCA"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clxmenvsstreetfighter": {
+   "aliases": [
+    "XMSF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clyoshisstrangequest": {
+   "aliases": [
+    "YSQ"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clyouarelucky": {
+   "aliases": [
+    "YAL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clyourturntodie": {
+   "aliases": [
+    "YTD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clzeldaindigoch2": {
+   "aliases": [
+    "ZI2"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clzeldaminishcap": {
+   "aliases": [
+    "ZMC"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "clzombiesatemyneighboors": {
+   "aliases": [
+    "ZAMN"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "eaglercraft-indev-offline--1": {
+   "aliases": [
+    "EIO"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "friday-night-funkin": {
+   "aliases": [
+    "FNF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "geometrydashlite": {
+   "aliases": [
+    "GDL"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "minecrafttowerdefense": {
+   "aliases": [
+    "MTD"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "nazi-zombies": {
+   "aliases": [
+    "NZP"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "redvbluefix": {
+   "aliases": [
+    "RBF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "riddleuneversityfix": {
+   "aliases": [
+    "RUF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "smash-hit-ripoff": {
+   "aliases": [
+    "SHR"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  },
+  "supremeduelistfix": {
+   "aliases": [
+    "SDF"
+   ],
+   "status": "derived",
+   "sources": [
+    {
+     "kind": "catalog-title",
+     "note": "acronym derived from the shelf title"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,366 @@
+{
+ "index": 6,
+ "count": 45,
+ "games": [
+  {
+   "id": "clcsgoclicker",
+   "title": "CS:GO Clicker",
+   "categories": [
+    "casual"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clcurveball-1",
+   "title": "Curve Ball",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "clcustomersupport",
+   "title": "Customer Support",
+   "categories": [
+    "casual"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "clcybersensation",
+   "title": "Cyber Sensation",
+   "categories": [
+    "rhythm"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "clcyberbungracing",
+   "title": "Cyberbung Racing",
+   "categories": [
+    "racing"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldadish",
+   "title": "Dadish",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldaggerfall",
+   "title": "Daggerfall",
+   "categories": [
+    "rpg"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldanktomb",
+   "title": "Dank Tomb",
+   "categories": [
+    "adventure"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldasharena",
+   "title": "Dash Arena",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldashio",
+   "title": "Dashio",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldashmetry",
+   "title": "Dashmetry",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldatewithiraq",
+   "title": "Date with Iraq",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldbsniper",
+   "title": "DB Sniper",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldbzdevolution",
+   "title": "DBZ Devolution",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldeadestate",
+   "title": "Dead Estate",
+   "categories": [
+    "horror"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldeadplate",
+   "title": "Dead Plate",
+   "categories": [
+    "horror"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldeadseat",
+   "title": "Dead Seat",
+   "categories": [
+    "horror"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldeadzed",
+   "title": "Dead Zed",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldeadair",
+   "title": "Deadair",
+   "categories": [
+    "horror"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldeadlydescent",
+   "title": "Deadly Descent",
+   "categories": [
+    "racing"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldeathchase",
+   "title": "Death Chase",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldeathrun",
+   "title": "Death Run",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldecision",
+   "title": "Decision",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldecision2",
+   "title": "Decision 2",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldecision3",
+   "title": "Decision 3",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldecisionmedieval",
+   "title": "Decision Medieval",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldeepersleep",
+   "title": "Deeper Sleep",
+   "categories": [
+    "horror"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldeepestsword",
+   "title": "Deepest Sword",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldeltatraveler",
+   "title": "Deltatraveler",
+   "categories": [
+    "rpg"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldemonbluff",
+   "title": "Demon Bluff",
+   "categories": [
+    "action"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldiamondhollow",
+   "title": "Diamond Hollow",
+   "categories": [
+    "platformer"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldieinthedungeon",
+   "title": "Die in the Dungeon",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldigdeep",
+   "title": "Dig Deep",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldigtochina",
+   "title": "Dig to China",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldimensionalincident",
+   "title": "Dimensional Incident",
+   "categories": [
+    "adventure"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldinorun",
+   "title": "Dino Run",
+   "categories": [
+    "arcade"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldiredecks",
+   "title": "Dire Decks",
+   "categories": [
+    "strategy"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldoblox",
+   "title": "Doblox",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "unity"
+  },
+  {
+   "id": "cldodecadragons",
+   "title": "Dodeca Dragons",
+   "categories": [
+    "strategy"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldomeromantik",
+   "title": "Dome Romantik",
+   "categories": [
+    "simulation"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldontescape",
+   "title": "Don't Escape",
+   "categories": [
+    "puzzle"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldoomemscripten",
+   "title": "Doom (Emscripten)",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldoom2dos",
+   "title": "Doom 2 (DOS)",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  },
+  {
+   "id": "cldoom2d",
+   "title": "Doom 2D",
+   "categories": [
+    "action"
+   ],
+   "platform": "flash"
+  },
+  {
+   "id": "cldoom2ddos",
+   "title": "Doom 2D (DOS)",
+   "categories": [
+    "action"
+   ],
+   "platform": "html5"
+  }
+ ]
+}
