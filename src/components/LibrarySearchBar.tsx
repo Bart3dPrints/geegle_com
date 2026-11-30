@@ -41,7 +41,7 @@ export function LibrarySearchBar({
 }) {
   const listId = `${inputId}-suggestions`;
   return (
-    <div className="relative w-full">
+    <div className="relative w-full" data-tutorial="library-search">
       <div className="geegle-field flex items-center gap-2 rounded-md border border-neutral-300 px-3 dark:border-[var(--geegle-border)]">
         <Search size={16} className="shrink-0 opacity-70" aria-hidden="true" />
         <input

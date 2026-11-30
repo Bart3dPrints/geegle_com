@@ -17,5 +17,9 @@
   "16": "Krillion plays in a full window, the player keeps just Back and Fullscreen, and Settings gained a configurable navigation shortcut.",
   "17": "Time & Date settings add a configurable clock and date to the library header, and the site has a fresh icon.",
   "18": "Friends: add people by username, accept requests, block, report, and see who is online beside a live visitor count.",
-  "19": "Chat: a public room, private messages between friends, groups, forwarding, and your own message backgrounds."
+  "19": "Chat: a public room, private messages between friends, groups, forwarding, and your own message backgrounds.",
+  "20": "Site-wide custom themes, chat corrections and steadier presence across tabs.",
+  "21": "Forwarding privacy, presence identity and recovery fixes after the chat release.",
+  "22": "Everythingle and GUST join the catalogue as verified external services.",
+  "23": "Live friend presence, shared game cards, uploads and verified external services."
 }

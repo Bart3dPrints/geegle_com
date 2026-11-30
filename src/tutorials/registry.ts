@@ -72,6 +72,7 @@ export const TUTORIAL_SECTIONS: TutorialSection[] = [
 /** Features that must have at least one tutorial registration. */
 export const USER_FACING_FEATURES: { id: string; label: string }[] = [
   { id: 'library.access', label: 'Unlocking and entering the library' },
+  { id: 'entry.unlock', label: 'Unlocking Geegle with the entry password' },
   { id: 'navigation.tabs', label: 'Main navigation' },
   { id: 'library.search', label: 'Search' },
   { id: 'library.categories', label: 'Categories' },
@@ -184,7 +185,7 @@ function pending(
   };
 }
 
-const REGISTERED_STEPS: TutorialStep[] = [
+export const TUTORIAL_STEPS: TutorialStep[] = [
   // Getting started -------------------------------------------------------
   {
     id: 'gs-enter-library',
@@ -883,112 +884,13 @@ const REGISTERED_STEPS: TutorialStep[] = [
     navigate: { view: 'library', settingsTab: 'tutorial' },
     fallback: 'center',
   },
+
+  // Awaiting features from parallel runs ----------------------------------
+  // These are registered, versioned and hidden. They gain a real target and
+  // instruction only once the owning run ships and the feature is tested; do
+  // not flip them to `available` from a target that does not exist yet.
+  pending('run43a-entry-unlock', 'entry.unlock', 'getting-started', '1.6.0', 'Unlocking Geegle', 'entry-password'),
 ];
-
-/**
- * Run 4.3B turned these registered placeholders into real steps once their
- * targets existed. Each entry replaces the pending note and points at the
- * stable `data-tutorial` attribute the implemented interface renders.
- */
-const RUN_4_3B_STEPS: Record<string, { target: string; instruction: string }> = {
-  'library.info-menu': {
-    target: 'card-info-menu',
-    instruction:
-      'Rest a pointer on a card for three seconds, or press its details button, to see ratings, notes, collections and sharing. Interacting with the menu never launches the game.',
-  },
-  'library.grid-views': {
-    target: 'library-view-toggle',
-    instruction:
-      'Switch between grid and list, then choose compact, default or large cards. List view keeps a small artwork thumbnail beside the name.',
-  },
-  'library.ratings': {
-    target: 'library-sort',
-    instruction:
-      'Signed-in accounts can rate a game from one to five stars. Sort by highest, lowest or unrated; games nobody has rated are labelled, never shown as zero.',
-  },
-  'library.notes': {
-    target: 'card-notes',
-    instruction:
-      'Give a game a personal nickname and private notes. Search finds both the canonical name and your nickname, and nobody else can see either.',
-  },
-  'library.collections': {
-    target: 'collections-open',
-    instruction:
-      'Group games into collections, share them with friends and let friends contribute. Only the owner can rename, share or delete.',
-  },
-  'library.queue': {
-    target: 'queue-open',
-    instruction:
-      'Add a game to your queue, then drag it into order. The queue follows your account to other devices.',
-  },
-  'library.random': {
-    target: 'library-random',
-    instruction:
-      'Pick a random game from the whole library, or use the second button to pick one from the category you selected.',
-  },
-  'library.history': {
-    target: 'library-history',
-    instruction:
-      'Open History to see the games you actually launched on this account, newest first, with the time of the last launch. Continue is still available in the toolbar.',
-  },
-  'library.continue': {
-    target: 'continue-playing',
-    instruction:
-      'Continue opens the last game you genuinely launched, so you can pick up where you left off.',
-  },
-  'library.share': {
-    target: 'card-share',
-    instruction:
-      'Share a game card to a conversation. The card keeps the real name, artwork and permanent game identifier, and clicking it opens that game.',
-  },
-  'library.report': {
-    target: 'card-report',
-    instruction:
-      'Report a broken game from its details menu. The feedback summary already includes the game identifier.',
-  },
-  'apps.youtube': {
-    target: 'youtube-search',
-    instruction:
-      'Search YouTube by title, keyword or channel, or paste a link. Results show a thumbnail, channel and duration, and open in the same player.',
-  },
-  'appearance.typography': {
-    target: 'appearance-typography',
-    instruction:
-      'Adjust corners, spacing, text size, transparency and surface style. The preview and the whole interface update together.',
-  },
-  'appearance.layout': {
-    target: 'appearance-layout',
-    instruction:
-      'Open the layout editor to reorder or hide supported sections and choose card size and view.',
-  },
-  'appearance.layouts': {
-    target: 'appearance-layouts',
-    instruction:
-      'Save the current arrangement under a name, then load, rename or duplicate it later. Overwriting asks first.',
-  },
-  'appearance.layout-history': {
-    target: 'appearance-layout-history',
-    instruction:
-      'Undo and redo layout changes, or lock the layout so accidental clicks cannot move anything.',
-  },
-  'appearance.mobile-layout': {
-    target: 'appearance-mobile-layout',
-    instruction:
-      'Desktop and mobile layouts are separate. Switch device here to edit the other one.',
-  },
-  'appearance.performance': {
-    target: 'appearance-performance',
-    instruction:
-      'Reduce animation, blur, ambient light or offscreen work, and measure actual frame timing. Simplified appearance restores your styling when turned off.',
-  },
-};
-
-export const TUTORIAL_STEPS: TutorialStep[] = REGISTERED_STEPS.map((step) => {
-  const implemented = RUN_4_3B_STEPS[step.feature];
-  return implemented
-    ? { ...step, target: implemented.target, instruction: implemented.instruction, status: 'available' as const }
-    : step;
-});
 
 /** All steps registered for a feature (available and pending). */
 export function stepsForFeature(feature: string): TutorialStep[] {

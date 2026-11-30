@@ -49,7 +49,17 @@ export function TutorialOverlay({
   useEffect(() => {
     restoreFocus.current = document.activeElement as HTMLElement | null;
     return () => {
-      restoreFocus.current?.focus?.();
+      const previous = restoreFocus.current;
+      if (previous?.isConnected) {
+        previous.focus?.();
+        return;
+      }
+      // A tour started from Settings closes that dialog, so its Replay button
+      // is gone by the time the tour ends. Return focus to a stable header
+      // control instead of dropping it on the document body.
+      document
+        .querySelector<HTMLElement>('[data-tutorial="settings-open"]')
+        ?.focus();
     };
   }, []);
 
@@ -223,7 +233,10 @@ export function TutorialOverlay({
                 left: '50%',
                 top: '50%',
                 width,
-                transform: 'translate(-50%, -50%)',
+                // Centring uses the standalone translate property so the
+                // Motion entrance animation, which owns `transform`, cannot
+                // override it and push the fallback card off-centre.
+                translate: '-50% -50%',
               }
         }
         initial={reduceMotion ? false : { opacity: 0, y: 6 }}
@@ -239,10 +252,13 @@ export function TutorialOverlay({
         <p id={bodyId} className="mt-1 text-[13px] leading-5 text-[var(--geegle-muted)]">
           {step.instruction}
         </p>
+        <p className="sr-only" aria-live="polite">
+          Step {index + 1} of {total}: {step.title}
+        </p>
         <div className="mt-3 flex items-center justify-between gap-4">
           <button
             type="button"
-            className="text-xs text-[var(--geegle-muted)] underline underline-offset-2 hover:text-[var(--geegle-text)]"
+            className="-mx-1 inline-flex min-h-6 items-center px-1 text-xs text-[var(--geegle-muted)] underline underline-offset-2 hover:text-[var(--geegle-text)]"
             onClick={onSkip}
           >
             Skip

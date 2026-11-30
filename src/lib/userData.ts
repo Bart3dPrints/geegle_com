@@ -15,6 +15,7 @@ import {
   type NavigationShortcut,
 } from './navigationShortcut';
 import { DEFAULT_THEME_ID, THEME_PRESETS } from '../theme/palette';
+import type { TutorialProgress } from '../tutorials/types';
 import {
   DEFAULT_ADVANCED_APPEARANCE,
   parseAdvancedAppearance,
