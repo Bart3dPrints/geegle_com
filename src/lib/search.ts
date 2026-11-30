@@ -1,8 +1,23 @@
-// Fuzzy catalog search. Self-contained bounded-Levenshtein implementation —
-// zero new dependencies, fast enough for 700+ entries on every keystroke.
-// Exact matches rank first, then prefix, then word, then fuzzy (misspellings).
+// Fuzzy catalog search.
+//
+// Self-contained bounded-Levenshtein implementation — zero new dependencies.
+// The index is built once per catalog + nickname set, never per keystroke.
+//
+// Ranking (best first):
+//   0  exact canonical title
+//   1  exact personal nickname (this account only)
+//   2  exact verified alternative name
+//   3  canonical title prefix
+//   4  nickname or alternative-name prefix
+//   5  category name
+//   6+ fuzzy token match over title, alternatives and nicknames
+//
+// Normalisation removes punctuation, diacritics and repeated whitespace, so
+// "1V1.LOL", "1v1 lol" and "1v1lol" behave predictably. A fuzzy match requires
+// every query token to match, which keeps unrelated games out of the results.
 
 import type { GameEntry } from '../types';
+import { metadataAliases } from './gameMetadata';
 
 const MAX_RESULTS = 12;
 const FUZZY_THRESHOLD = 3;
@@ -36,56 +51,110 @@ function editDistance(a: string, b: string, max: number): number {
   return prev[b.length];
 }
 
-interface IndexedEntry {
+export interface IndexedEntry {
   entry: GameEntry;
   title: string;
-  aliasTokens: string[];
+  /** Canonical title without punctuation, e.g. "5 nights at freddys". */
+  titleCompact: string;
+  /** Verified global alternative names, normalised. */
+  aliasPhrases: string[];
+  /** This account's private nicknames for the entry, normalised. */
+  nicknamePhrases: string[];
   categoryLabels: string[];
 }
 
-/** Build the search index once per session, not per keystroke. */
-export function buildSearchIndex(entries: GameEntry[]): IndexedEntry[] {
-  return entries.map((entry) => ({
-    entry,
-    title: normalize(entry.title),
-    aliasTokens: (entry.aliases ?? []).flatMap((a) => normalize(a).split(' ')),
-    categoryLabels: entry.categories.map((c) => c.toLowerCase()),
-  }));
-}
+export type SearchMatchType =
+  | 'exact'
+  | 'nickname'
+  | 'alias'
+  | 'prefix'
+  | 'category'
+  | 'fuzzy';
 
 export interface SearchResult {
   entry: GameEntry;
-  matchType: 'exact' | 'prefix' | 'word' | 'fuzzy' | 'category';
+  matchType: SearchMatchType;
+}
+
+/**
+ * Build the search index once per catalog and nickname set.
+ * `nicknames` is the signed-in account's own map (see src/lib/nicknames.ts);
+ * it is never merged with global data.
+ */
+export function buildSearchIndex(
+  entries: GameEntry[],
+  nicknames: Record<string, string> = {}
+): IndexedEntry[] {
+  return entries.map((entry) => {
+    const aliases = [...(entry.aliases ?? []), ...metadataAliases(entry.id)]
+      .map(normalize)
+      .filter(Boolean);
+    const personal = nicknames[entry.id] ? [normalize(nicknames[entry.id])] : [];
+    return {
+      entry,
+      title: normalize(entry.title),
+      titleCompact: normalize(entry.title).replace(/\s+/g, ''),
+      aliasPhrases: [...new Set(aliases)],
+      nicknamePhrases: personal.filter(Boolean),
+      categoryLabels: entry.categories.map((c) => c.toLowerCase()),
+    };
+  });
 }
 
 interface Scored {
   idx: IndexedEntry;
   score: number;
-  matchType: SearchResult['matchType'];
+  matchType: SearchMatchType;
 }
 
-function tokenFuzzyScore(queryTokens: string[], fields: string[]): number {
+/**
+ * How many edits a token may absorb. Short tokens get a tight budget so that
+ * four-letter words are not fuzzy-matched to unrelated four-letter words.
+ */
+function fuzzyBudget(token: string): number {
+  if (token.length <= 5) return 1;
+  if (token.length <= 8) return 2;
+  return FUZZY_THRESHOLD;
+}
+
+/**
+ * Best distance of every query token against the tokens of the given phrases.
+ * Each query token must match something; otherwise the entry is unrelated.
+ */
+function tokenFuzzyScore(
+  queryTokens: string[],
+  queryCompact: string,
+  phrases: string[]
+): number {
   let total = 0;
   for (const qt of queryTokens) {
-    let best = FUZZY_THRESHOLD + 1;
-    for (const field of fields) {
-      const fieldTokens = field.split(' ');
-      for (const ft of fieldTokens) {
+    // Each token is judged against its own edit budget. Using the global
+    // threshold here made every entry match every query: a rejected distance
+    // came back as budget + 1, which was still below the global threshold.
+    const budget = fuzzyBudget(qt);
+    let best = budget + 1;
+    for (const phrase of phrases) {
+      if (!phrase) continue;
+      // Punctuation-free comparison: "freddys" matches "freddy's".
+      if (phrase.replace(/\s+/g, '') === queryCompact) return 0;
+      for (const ft of phrase.split(' ')) {
         if (ft === qt) {
-          best = Math.min(best, 0);
+          best = 0;
           continue;
         }
         if (ft.startsWith(qt)) {
           best = Math.min(best, 1);
           continue;
         }
-        if (qt.length >= 3 && ft.length >= 3) {
-          const d = editDistance(qt, ft, FUZZY_THRESHOLD);
+        // Four characters minimum: at three, one edit reaches a large share of
+        // unrelated short words ("zzz" could match "izz" inside a long title).
+        if (qt.length >= 4 && ft.length >= 4) {
+          const d = editDistance(qt, ft, budget);
           if (d < best) best = d;
         }
       }
     }
-    if (best > FUZZY_THRESHOLD) return Infinity;
+    if (best > budget) return Infinity;
     total += best;
   }
   return total;
@@ -99,29 +168,45 @@ export function searchIndex(
   const query = normalize(rawQuery);
   if (!query) return [];
   const queryTokens = query.split(' ');
+  const queryCompact = query.replace(/\s+/g, '');
   const scored: Scored[] = [];
 
   for (const idx of index) {
     let score = Infinity;
-    let matchType: SearchResult['matchType'] = 'fuzzy';
+    let matchType: SearchMatchType = 'fuzzy';
 
     if (idx.title === query) {
       score = 0;
       matchType = 'exact';
-    } else if (idx.aliasTokens.some((a) => a === query)) {
+    } else if (idx.titleCompact === queryCompact) {
+      // "five nights at freddys" matches "Five Nights at Freddy's".
       score = 1;
       matchType = 'exact';
-    } else if (idx.title.startsWith(query)) {
+    } else if (idx.nicknamePhrases.some((n) => n === query || n.replace(/\s+/g, '') === queryCompact)) {
       score = 2;
+      matchType = 'nickname';
+    } else if (
+      idx.aliasPhrases.some((a) => a === query || a.replace(/\s+/g, '') === queryCompact)
+    ) {
+      score = 3;
+      matchType = 'alias';
+    } else if (idx.title.startsWith(query)) {
+      score = 4;
+      matchType = 'prefix';
+    } else if (
+      idx.nicknamePhrases.some((n) => n.startsWith(query)) ||
+      idx.aliasPhrases.some((a) => a.startsWith(query))
+    ) {
+      score = 5;
       matchType = 'prefix';
     } else if (idx.categoryLabels.includes(query)) {
-      score = 3;
+      score = 6;
       matchType = 'category';
     } else {
-      const aliasText = idx.aliasTokens.join(' ');
-      const tokenScore = tokenFuzzyScore(queryTokens, [idx.title, aliasText]);
-      if (tokenScore !== Infinity && tokenScore <= FUZZY_THRESHOLD) {
-        score = 4 + tokenScore;
+      const fields = [idx.title, ...idx.aliasPhrases, ...idx.nicknamePhrases];
+      const tokenScore = tokenFuzzyScore(queryTokens, queryCompact, fields);
+      if (tokenScore !== Infinity) {
+        score = 7 + tokenScore;
         matchType = 'fuzzy';
       }
     }
@@ -132,7 +217,5 @@ export function searchIndex(
   scored.sort(
     (a, b) => a.score - b.score || a.idx.title.localeCompare(b.idx.title)
   );
-  return scored
-    .slice(0, maxResults)
-    .map((s) => ({ entry: s.idx.entry, matchType: s.matchType }));
+  return scored.slice(0, maxResults).map((s) => ({ entry: s.idx.entry, matchType: s.matchType }));
 }

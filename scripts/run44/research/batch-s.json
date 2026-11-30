@@ -1,0 +1,533 @@
+{
+ "batch": "batch-s",
+ "researchedOn": "2026-11-29",
+ "games": [
+  {
+   "id": "clbasketbattle",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/basket-battle-zmg",
+     "note": "Documents tap-to-aim controls; player count not stated."
+    }
+   ],
+   "notes": "Documents tap-to-aim controls; player count not stated."
+  },
+  {
+   "id": "clbasketbros",
+   "aliases": [
+    "BasketBros"
+   ],
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/basketbros",
+     "note": "Documents solo, same-PC two-player and online play."
+    }
+   ],
+   "notes": "Documents solo, same-PC two-player and online play."
+  },
+  {
+   "id": "clbasketballfrvr",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/basketball-frvr",
+     "note": "Lists mouse as the only input; modes not stated."
+    }
+   ],
+   "notes": "Lists mouse as the only input; modes not stated."
+  },
+  {
+   "id": "clbasketballlegends-1",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/basketball-legends-2020",
+     "note": "Documents solo or friend play and 1v1 / 2v2 formats."
+    }
+   ],
+   "notes": "Documents solo or friend play and 1v1 / 2v2 formats."
+  },
+  {
+   "id": "clbasketballsuperstars",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only similarly named games found."
+  },
+  {
+   "id": "clbatterup",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Results did not verify this browser game."
+  },
+  {
+   "id": "clbattlekarts",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbazookaboy",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbballlegend",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only similarly named games found."
+  },
+  {
+   "id": "clbearbarians",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbearsus",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://poki.com/en/g/bearsus",
+     "note": "Documents CPU arcade mode and a two-player mode."
+    }
+   ],
+   "notes": "Documents CPU arcade mode and a two-player mode."
+  },
+  {
+   "id": "clbendrowned",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbergentruck201x",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbfdia5b",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clBFDIBranches",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 4,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://teambranches.itch.io/bfdi-branches",
+     "note": "Lists local multiplayer, 1-4 players, keyboard and gamepad."
+    }
+   ],
+   "notes": "Lists local multiplayer, 1-4 players, keyboard and gamepad."
+  },
+  {
+   "id": "clbfdibranches",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 4,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://teambranches.itch.io/bfdi-branches",
+     "note": "Same build as the BFDI Branches entry; separate catalog row."
+    }
+   ],
+   "notes": "Same build as the BFDI Branches entry; separate catalog row."
+  },
+  {
+   "id": "clbigtowertinysquare2good",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbitplanes",
+   "aliases": [
+    "partial"
+   ],
+   "playersMax": 2,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://medv.io/bit-planes",
+     "note": "Documents split-screen duel with two keyboard control sets."
+    }
+   ],
+   "notes": "Documents split-screen duel with two keyboard control sets."
+  },
+  {
+   "id": "clblastronaut",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clblackknight",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clblackjack",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Title too ambiguous to identify a game."
+  },
+  {
+   "id": "clblackjackhhhh",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Could not verify this alternate listing."
+  },
+  {
+   "id": "clblackjackbattle",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clblackout",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clblacksmithlab",
+   "aliases": [
+    "partial"
+   ],
+   "singleplayer": true,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/17970/blacksmith-lab",
+     "note": "Describes an idle game with mouse-only controls."
+    }
+   ],
+   "notes": "Describes an idle game with mouse-only controls."
+  },
+  {
+   "id": "clblazedrifter",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbleachvsnaruto",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page for this build."
+  },
+  {
+   "id": "clblightborne",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/soetsutak/deathborne",
+     "note": "Developer update describes two control profiles, not two players."
+    }
+   ],
+   "notes": "Developer update describes two control profiles, not two players."
+  },
+  {
+   "id": "clblockblast",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.y8.com/games/block_blast_game",
+     "note": "Documents drag-and-drop on desktop and mobile."
+    }
+   ],
+   "notes": "Documents drag-and-drop on desktop and mobile."
+  },
+  {
+   "id": "clblockthepig",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clblockpost",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page for this build."
+  },
+  {
+   "id": "clblockysnakes",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clblood",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Title too ambiguous to identify a game."
+  },
+  {
+   "id": "clbloodmoney",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbloodtournament",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable page found."
+  },
+  {
+   "id": "clbloons",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Multiple Bloons titles share the name."
+  },
+  {
+   "id": "clbloons2",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Reference material found but not sufficient for capability fields."
+  },
+  {
+   "id": "clbloonspp1",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Abbreviation not resolvable to one title."
+  },
+  {
+   "id": "clbloonspp2",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Abbreviation not resolvable to one title."
+  },
+  {
+   "id": "clbloonspp3",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Abbreviation not resolvable to one title."
+  },
+  {
+   "id": "clbloonstd1",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Specific build not resolvable."
+  },
+  {
+   "id": "clbloonstd2",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Specific build not resolvable."
+  },
+  {
+   "id": "clbloonstd6scratch",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Official Bloons TD 6 facts not transferable to this Scratch build."
+  },
+  {
+   "id": "clbloxorz",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/bloxorz",
+     "note": "Documents arrow-key controls."
+    }
+   ],
+   "notes": "Documents arrow-key controls."
+  },
+  {
+   "id": "clblumgirocket",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://poki.com/en/g/blumgi-rocket",
+     "note": "Documents keyboard controls and mobile support."
+    }
+   ],
+   "notes": "Documents keyboard controls and mobile support."
+  }
+ ]
+}

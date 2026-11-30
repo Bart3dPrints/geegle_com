@@ -111,6 +111,7 @@ export function Library({
   recent,
   showRecent,
   query,
+  filtered = false,
   headerOffset,
   onLaunch,
   onToggleFavorite,
@@ -121,6 +122,8 @@ export function Library({
   recent: GameEntry[];
   showRecent: boolean;
   query: string;
+  /** True when advanced filters are narrowing the grid. */
+  filtered?: boolean;
   headerOffset: number;
   onLaunch: (game: GameEntry) => void;
   onToggleFavorite: (id: string) => void;
@@ -278,8 +281,18 @@ export function Library({
 
       {games.length === 0 ? (
         <EmptyState
-          title={query ? `No games match “${query}”` : 'No games here'}
-          body="Try another category or search for a game."
+          title={
+            query
+              ? `No games match “${query}”`
+              : filtered
+                ? 'No games match these filters'
+                : 'No games here'
+          }
+          body={
+            filtered
+              ? 'Remove a filter, clear them all, or include games with unverified details.'
+              : 'Try another category or search for a game.'
+          }
         />
       ) : (
         <div className="flex gap-6">

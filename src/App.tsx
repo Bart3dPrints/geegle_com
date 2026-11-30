@@ -12,6 +12,7 @@ import {
   AlertTriangle,
   Settings as SettingsIcon,
   ChevronDown,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { GameEntry, ThemePreference } from './types';
@@ -73,6 +74,17 @@ import { PROXY_SERVICES, proxyUrl } from './data/proxies';
 import { DEFAULT_APPEARANCE, readCachedAppearance, type LandingAppearance } from './landing/appearance';
 import type { CloudSaveHandle } from './lib/cloudSaves';
 import { buildSearchIndex, searchIndex } from './lib/search';
+import { AdvancedFilters } from './components/AdvancedFilters';
+import {
+  EMPTY_FILTERS,
+  activeFilterCount,
+  applyAdvancedFilters,
+  countFacets,
+  filtersActive,
+  type AdvancedFilters as AdvancedFilterState,
+} from './lib/catalogFilters';
+import { capabilitiesOf } from './lib/gameMetadata';
+import { loadNicknames, type NicknameMap } from './lib/nicknames';
 import { CATEGORIES } from './data/types';
 import { LibrarySearchBar } from './components/LibrarySearchBar';
 import { PasswordInput } from './components/PasswordInput';
@@ -168,8 +180,6 @@ const APPS_GRID = [...APPS, ...DUAL_SECTION_ENTRIES];
 // (clkrillion, clkrillion-backup), so they are not added a second time.
 const GAME_ENTRIES = legacyCatalog;
 const SEARCHABLE = [...new Map([...legacyCatalog, ...APPS_GRID].map((entry) => [entry.id, entry])).values()];
-const SEARCH_INDEX = buildSearchIndex(SEARCHABLE);
-const APP_SEARCH_INDEX = buildSearchIndex(APPS_GRID);
 
 type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'notifications' | 'chat';
 
@@ -229,6 +239,11 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const [category, setCategory] = useState('all');
+  const [filters, setFilters] = useState<AdvancedFilterState>(EMPTY_FILTERS);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  // Personal nicknames belong to the signed-in account and only feed that
+  // account's search index; they are never written into catalog metadata.
+  const [nicknames, setNicknames] = useState<NicknameMap>({});
   const [categoriesCollapsed, setCategoriesCollapsed] = useState(() => {
     try {
       return localStorage.getItem('geegle-categories-collapsed') === '1';
@@ -355,6 +370,7 @@ export default function App() {
     setStartupStage('off');
     setTheme('system');
     setSyncError(null);
+    setNicknames(loadNicknames(userId));
     // Notifications belong to the account that was signed in.
     setUnreadSummary({ publicUnread: 0, privateUnread: 0 });
     if (auth.loading) return;
@@ -829,25 +845,39 @@ export default function App() {
     return () => window.removeEventListener('popstate', navigate);
   }, [showLanding, openLanding]);
 
+  // The search indexes are rebuilt only when this account's nicknames change,
+  // never per keystroke.
+  const gameSearchIndex = useMemo(() => buildSearchIndex(SEARCHABLE, nicknames), [nicknames]);
+  const appSearchIndex = useMemo(() => buildSearchIndex(APPS_GRID, nicknames), [nicknames]);
+
   const suggestions = useMemo(
     () => (searchOpen && searchInput.trim()
-      ? searchIndex(SEARCH_INDEX, searchInput, 6).map((result) => result.entry)
+      ? searchIndex(gameSearchIndex, searchInput, 6).map((result) => result.entry)
       : []),
-    [searchOpen, searchInput]
+    [searchOpen, searchInput, gameSearchIndex]
   );
 
-  const filteredGames = useMemo(() => {
+  // Search and the existing category row narrow the catalog first; the advanced
+  // facets then narrow that result, so their counts describe the current view.
+  const searchedGames = useMemo(() => {
     const base = searchQuery
-      ? searchIndex(SEARCH_INDEX, searchQuery, GAME_ENTRIES.length).map((result) => result.entry)
+      ? searchIndex(gameSearchIndex, searchQuery, GAME_ENTRIES.length).map((result) => result.entry)
       : GAME_ENTRIES;
     return category === 'all' ? base : base.filter((entry) => entry.categories.includes(category as never));
-  }, [searchQuery, category]);
+  }, [searchQuery, category, gameSearchIndex]);
+
+  const facetCounts = useMemo(() => countFacets(searchedGames, capabilitiesOf), [searchedGames]);
+
+  const filteredGames = useMemo(
+    () => applyAdvancedFilters(searchedGames, filters, capabilitiesOf),
+    [searchedGames, filters]
+  );
 
   const filteredApps = useMemo(
     () => (searchQuery
-      ? searchIndex(APP_SEARCH_INDEX, searchQuery, APPS_GRID.length).map((result) => result.entry)
+      ? searchIndex(appSearchIndex, searchQuery, APPS_GRID.length).map((result) => result.entry)
       : APPS_GRID),
-    [searchQuery]
+    [searchQuery, appSearchIndex]
   );
 
   const filteredProxies = useMemo(() => {
@@ -1173,7 +1203,7 @@ export default function App() {
             <SettingsIcon size={18} />
           </button>
 
-          <div className="order-last w-full md:order-none md:w-auto md:max-w-xl md:flex-1">
+          <div className="order-last w-full md:order-none md:w-auto md:max-w-xl md:flex-1" data-tutorial="library-search">
             <LibrarySearchBar
               input={searchInput}
               query={searchQuery}
@@ -1380,6 +1410,23 @@ export default function App() {
                       : (CATEGORIES.find((entry) => entry.key === category)?.label ?? 'All')}
                   </span>
                 )}
+                <button
+                  type="button"
+                  data-filters-toggle=""
+                  data-tutorial="library-filters"
+                  aria-expanded={filtersOpen}
+                  aria-controls="geegle-filter-panel"
+                  onClick={() => setFiltersOpen((open) => !open)}
+                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-[var(--geegle-muted)] transition-colors hover:bg-[var(--geegle-elevated)] hover:text-[var(--geegle-text)]"
+                >
+                  <SlidersHorizontal size={13} aria-hidden="true" />
+                  Filters
+                  {activeFilterCount(filters) > 0 && (
+                    <span className="rounded-full bg-neutral-200 px-1.5 text-[10px] font-semibold leading-4 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-100">
+                      {activeFilterCount(filters)}
+                    </span>
+                  )}
+                </button>
               </div>
               <AnimatePresence initial={false}>
                 {!categoriesCollapsed && (
@@ -1419,6 +1466,13 @@ export default function App() {
                   </motion.div>
                 )}
               </AnimatePresence>
+              <AdvancedFilters
+                filters={filters}
+                counts={facetCounts}
+                open={filtersOpen}
+                resultCount={filteredGames.length}
+                onChange={setFilters}
+              />
             </div>
           </div>
         )}
@@ -1591,6 +1645,7 @@ export default function App() {
             recent={recentEntries}
             showRecent={showRecent}
             query={searchQuery}
+            filtered={filtersActive(filters)}
             headerOffset={headerOffset}
             onLaunch={launch}
             onToggleFavorite={toggleFav}

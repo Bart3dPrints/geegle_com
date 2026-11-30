@@ -1,0 +1,963 @@
+{
+ "batch": "batch-t",
+ "researchedOn": "2026-11-29",
+ "games": [
+  {
+   "id": "clbobtherobber",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.coolmathgames.com/0-bob-the-robber",
+     "note": "Publisher lists arrow keys or A/D and tap on mobile."
+    }
+   ],
+   "notes": "Publisher lists arrow keys or A/D and tap on mobile."
+  },
+  {
+   "id": "clbobasimulator",
+   "aliases": [
+    "Boba Simulator : Idle Shop Management"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/1847510/Boba_Simulator__Idle_Shop_Management",
+     "note": "Steam lists Single-player only and full controller support."
+    }
+   ],
+   "notes": "Steam lists Single-player only and full controller support."
+  },
+  {
+   "id": "clbollybeat",
+   "aliases": [
+    "Bolly Beat"
+   ],
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.yiv.com/Bolly-Beat",
+     "note": "Mouse drag on PC, finger drag on mobile."
+    }
+   ],
+   "notes": "Mouse drag on PC, finger drag on mobile."
+  },
+  {
+   "id": "clboomslingers",
+   "aliases": [
+    "Boom Slingers ReBoom"
+   ],
+   "playersMin": 2,
+   "playersMax": 2,
+   "singleplayer": false,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.boomslingers.com/",
+     "note": "Official site states 1v1 online battles against players worldwide."
+    }
+   ],
+   "notes": "Official site states 1v1 online battles against players worldwide."
+  },
+  {
+   "id": "clbottlecracks",
+   "aliases": [
+    "Bottle Cracks!"
+   ],
+   "playersMin": 1,
+   "playersMax": 16,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": true,
+   "coop": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://frowsyfrog.itch.io/bottle-cracks",
+     "note": "Creator documents up to 6 local players and 16 online."
+    }
+   ],
+   "notes": "Creator documents up to 6 local players and 16 online."
+  },
+  {
+   "id": "clbottleflip3d",
+   "aliases": [
+    "Bottle Flip 3D - Tap to Jump!"
+   ],
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://apps.apple.com/us/app/bottle-flip-3d-tap-to-jump/id1447504309",
+     "note": "Tap or click at the right moment."
+    }
+   ],
+   "notes": "Tap or click at the right moment."
+  },
+  {
+   "id": "clbounceback",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Three unrelated Bounce Back games exist; none matched this row."
+  },
+  {
+   "id": "clbouncemasters",
+   "aliases": [
+    "Bouncemasters!"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://gamefaqs.gamespot.com/iphone/249181-bouncemasters/data",
+     "note": "GameFAQs data lists 1 local player and no online multiplayer."
+    }
+   ],
+   "notes": "GameFAQs data lists 1 local player and no online multiplayer."
+  },
+  {
+   "id": "clbouncybasketball",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://play.google.com/store/apps/details?id=com.DreamonStudios.BouncyBasketball",
+     "note": "Publisher describes shared-screen play against a friend or the CPU."
+    }
+   ],
+   "notes": "Publisher describes shared-screen play against a friend or the CPU."
+  },
+  {
+   "id": "clbouncymotors",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "coop": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/2394170/Bouncy_Motors",
+     "note": "Steam lists split-screen PvP and split-screen co-op."
+    }
+   ],
+   "notes": "Steam lists split-screen PvP and split-screen co-op."
+  },
+  {
+   "id": "clbountyofone",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 4,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "coop": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/1968730",
+     "note": "Steam lists 1-4 players with shared/split-screen co-op."
+    }
+   ],
+   "notes": "Steam lists 1-4 players with shared/split-screen co-op."
+  },
+  {
+   "id": "clbowmaster",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.miniplay.com/game/bow-master",
+     "note": "Several games share this name; only mouse input is attributable."
+    }
+   ],
+   "notes": "Several games share this name; only mouse input is attributable."
+  },
+  {
+   "id": "clbowlalt",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game named Bowlalt found."
+  },
+  {
+   "id": "bowmasters",
+   "aliases": [
+    "Bowmasters - Multiplayer Games",
+    "Bowmasters: Archery Shooting"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://apps.apple.com/us/app/bowmasters-multiplayer-games/id1118431695",
+     "note": "Publisher states online multiplayer duels."
+    }
+   ],
+   "notes": "Publisher states online multiplayer duels."
+  },
+  {
+   "id": "clboxhead2playrooms",
+   "aliases": [
+    "Boxhead: 2Play Rooms",
+    "Boxhead 2Play"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/158/boxhead-2play",
+     "note": "Publisher states one-player, co-op and deathmatch on one keyboard."
+    }
+   ],
+   "notes": "Publisher states one-player, co-op and deathmatch on one keyboard."
+  },
+  {
+   "id": "clboxheadnightmare",
+   "aliases": [
+    "Boxhead: The Nightmare"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazymonkeygames.com/Boxhead-the-Nightmare.html",
+     "note": "Single-player control set only."
+    }
+   ],
+   "notes": "Single-player control set only."
+  },
+  {
+   "id": "clboxinglive-2",
+   "aliases": [
+    "Boxing Live 2"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.silvergames.com/en/boxing-live-2",
+     "note": "Publisher documents a solo career with keyboard controls."
+    }
+   ],
+   "notes": "Publisher documents a solo career with keyboard controls."
+  },
+  {
+   "id": "clbrainrot",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Several unrelated games use this name."
+  },
+  {
+   "id": "clbrawlsimulator3d",
+   "aliases": [
+    "partial"
+   ],
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://playgama.com/game/brawl-simulator-3d",
+     "note": "Publisher states the game runs in online multiplayer; match size not stated."
+    }
+   ],
+   "notes": "Publisher states the game runs in online multiplayer; match size not stated."
+  },
+  {
+   "id": "clbrawlstars",
+   "aliases": [
+    "partial"
+   ],
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "coop": true,
+   "competitive": true,
+   "inputs": [
+    "touch",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://support.supercell.com/brawl-stars/en/articles/game-modes-14.html",
+     "note": "Official support documents 3v3 and 5v5 plus co-op boss modes."
+    }
+   ],
+   "notes": "Official support documents 3v3 and 5v5 plus co-op boss modes."
+  },
+  {
+   "id": "clbreadskate",
+   "aliases": [
+    "BREADSKATE",
+    "BRDSKT"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "coop": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/1677720/BREADSKATE",
+     "note": "Steam lists single-player and online co-op; player cap not stated."
+    }
+   ],
+   "notes": "Steam lists single-player and online co-op; player cap not stated."
+  },
+  {
+   "id": "clbrotato",
+   "aliases": [
+    "Brotato"
+   ],
+   "playersMin": 1,
+   "playersMax": 4,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "coop": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/1942280/Brotato",
+     "note": "Steam states local co-op for up to 4 players."
+    }
+   ],
+   "notes": "Steam states local co-op for up to 4 players."
+  },
+  {
+   "id": "clbtd5",
+   "aliases": [
+    "Bloons TD 5",
+    "BTD5"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": true,
+   "coop": true,
+   "competitive": false,
+   "inputs": [
+    "mouse",
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/306020/Bloons_TD_5",
+     "note": "Steam lists single-player and online co-op; modes are cooperative only."
+    }
+   ],
+   "notes": "Steam lists single-player and online co-op; modes are cooperative only."
+  },
+  {
+   "id": "clbtts",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game matching this abbreviation found."
+  },
+  {
+   "id": "clbubbletanks",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/58/bubble-tanks",
+     "note": "Publisher documents WASD movement and mouse aiming."
+    }
+   ],
+   "notes": "Publisher documents WASD movement and mouse aiming."
+  },
+  {
+   "id": "clbubbletankstd",
+   "aliases": [
+    "Bubble Tanks Tower Defense",
+    "Bubble Tanks TD"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse",
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "http://www.xgenstudios.com/play/bubble-tanks-tower-defense",
+     "note": "Official series page labels the game Single Player."
+    }
+   ],
+   "notes": "Official series page labels the game Single Player."
+  },
+  {
+   "id": "clbuckshotroulette",
+   "aliases": [
+    "partial"
+   ],
+   "inputs": [
+    "mouse",
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/2835570/Buckshot_Roulette",
+     "note": "Steam lists Single-player and Online PvP."
+    }
+   ],
+   "notes": "Steam lists Single-player and Online PvP."
+  },
+  {
+   "id": "clbuildnowgg",
+   "aliases": [
+    "BuildNow GG",
+    "Build Now GG"
+   ],
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://play.google.com/store/apps/details?id=com.BattleLab.BuildNowGG",
+     "note": "Publisher lists 1v1, team and free-build modes; max per mode varies."
+    }
+   ],
+   "notes": "Publisher lists 1v1, team and free-build modes; max per mode varies."
+  },
+  {
+   "id": "clbulletforce",
+   "aliases": [
+    "Bullet Force",
+    "Bullet Force Multiplayer"
+   ],
+   "playersMin": 1,
+   "playersMax": 20,
+   "singleplayer": true,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/450240/Bullet_Force",
+     "note": "Publisher states 20-player online servers plus a singleplayer bot mode."
+    }
+   ],
+   "notes": "Publisher states 20-player online servers plus a singleplayer bot mode."
+  },
+  {
+   "id": "clburgerandfrights",
+   "aliases": [
+    "Burger & Frights"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://donitz.itch.io/burger-frights",
+     "note": "Developer documents mouse and keyboard; player count not stated."
+    }
+   ],
+   "notes": "Developer documents mouse and keyboard; player count not stated."
+  },
+  {
+   "id": "clbusterjam",
+   "aliases": [
+    "Buster JAM!",
+    "Buster Jam"
+   ],
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/3399240/Buster_JAM",
+     "note": "Store page lists story and endless modes with full controller support."
+    }
+   ],
+   "notes": "Store page lists story and endless modes with full controller support."
+  },
+  {
+   "id": "clcallofbattle",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game with this title found."
+  },
+  {
+   "id": "clcamilla",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only unrelated indie projects share the name."
+  },
+  {
+   "id": "clcannonballs3d",
+   "aliases": [
+    "Cannon Balls 3D",
+    "Cannon Balls 3D: Tower Crash"
+   ],
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/cannon-balls-3d",
+     "note": "Publisher documents hold-to-aim mouse controls."
+    }
+   ],
+   "notes": "Publisher documents hold-to-aim mouse controls."
+  },
+  {
+   "id": "clcaptchaware",
+   "aliases": [
+    "CaptchaWare"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse",
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://paperhatprojects.itch.io/captchaware",
+     "note": "Creator page tagged Singleplayer."
+    }
+   ],
+   "notes": "Creator page tagged Singleplayer."
+  },
+  {
+   "id": "clcapybaraclicker",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.crazygames.com/game/capybara-clicker",
+     "note": "Publisher tags Single player; click or tap to play."
+    }
+   ],
+   "notes": "Publisher tags Single player; click or tap to play."
+  },
+  {
+   "id": "clcareatscar2deluxe",
+   "aliases": [
+    "Car Eats Car 2: Deluxe",
+    "Car Eats Car 2 Deluxe"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/smokoko/car-eats-car-2-deluxe",
+     "note": "Publisher lists keyboard controls and tags Keyboard Only."
+    }
+   ],
+   "notes": "Publisher lists keyboard controls and tags Keyboard Only."
+  },
+  {
+   "id": "clcarmods",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No game named Carmods found."
+  },
+  {
+   "id": "clcastaway",
+   "aliases": [
+    "Castaway"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/2564860/Castaway",
+     "note": "Publisher lists story and survivor modes with no multiplayer features."
+    }
+   ],
+   "notes": "Publisher lists story and survivor modes with no multiplayer features."
+  },
+  {
+   "id": "clcatmario",
+   "aliases": [
+    "Cat Mario",
+    "Syobon Action"
+   ],
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://kiz10.com/cat-mario",
+     "note": "Documents arrow keys, Z/X actions and mobile tap controls."
+    }
+   ],
+   "notes": "Documents arrow keys, Z/X actions and mobile tap controls."
+  },
+  {
+   "id": "clcavecrawler",
+   "aliases": [
+    "Cave Crawler"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/1865440/Cave_Crawler",
+     "note": "Store data lists single-player; a different horror game shares the name."
+    }
+   ],
+   "notes": "Store data lists single-player; a different horror game shares the name."
+  },
+  {
+   "id": "clcavestory",
+   "aliases": [
+    "Cave Story+",
+    "Doukutsu Monogatari"
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "singleplayer": true,
+   "multiplayer": true,
+   "localMultiplayer": true,
+   "onlineMultiplayer": false,
+   "coop": true,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Cave_Story",
+     "note": "Two-player co-op is a 2026 addition to the Steam release; browser build unaffected."
+    }
+   ],
+   "notes": "Two-player co-op is a 2026 addition to the Steam release; browser build unaffected."
+  },
+  {
+   "id": "clceleste",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/504230/",
+     "note": "Publisher states a single-player adventure with no mouse support."
+    }
+   ],
+   "notes": "Publisher states a single-player adventure with no mouse support."
+  },
+  {
+   "id": "clceleste2",
+   "aliases": [
+    "Celeste Classic 2"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://maddymakesgamesinc.itch.io/celeste-classic-2",
+     "note": "Official build documents arrow keys, X and C."
+    }
+   ],
+   "notes": "Official build documents arrow keys, X and C."
+  },
+  {
+   "id": "clcelltosingularity",
+   "aliases": [
+    "Cell to Singularity: Evolution Never Ends"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse",
+    "touch"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/977400/Cell_to_Singularity__Evolution_Never_Ends",
+     "note": "Steam lists Single-player only."
+    }
+   ],
+   "notes": "Steam lists Single-player only."
+  }
+ ]
+}

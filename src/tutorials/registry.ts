@@ -20,6 +20,7 @@ import type {
   TutorialStep,
 } from './types';
 import { RELEASE_VERSION } from '../release/release';
+import { RUN4_4_TUTORIAL_STEPS } from '../lib/tutorialSteps';
 
 export const TUTORIAL_SECTIONS: TutorialSection[] = [
   {
@@ -186,6 +187,11 @@ function pending(
 }
 
 export const TUTORIAL_STEPS: TutorialStep[] = [
+  // Run 4.4 catalogue steps (alternative names and advanced filtering). They are
+  // defined next to the player/save contract they ship with and spread in here,
+  // so there is exactly one registry and one engine.
+  ...RUN4_4_TUTORIAL_STEPS,
+
   // Getting started -------------------------------------------------------
   {
     id: 'gs-enter-library',
@@ -415,14 +421,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     'Resetting supported games',
     'player-reset',
   ),
-  pending(
-    'lib-filters',
-    'library.filters',
-    'library',
-    '1.4.4',
-    'Advanced filtering',
-    'library-filters',
-  ),
+  // Advanced filtering is registered by the Run 4.4 step spread in above.
   pending(
     'lib-cloud-saves',
     'library.cloud-saves',

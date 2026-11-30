@@ -1,0 +1,298 @@
+{
+  "batch": "m",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clburritobison",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "http://www.xgenstudios.com/play/burrito-bison",
+          "title": "Burrito Bison - XGen Studios"
+        }
+      ],
+      "notes": "XGen documents a single-player launch game played with the left mouse button."
+    },
+    {
+      "id": "clredball",
+      "singleplayer": true,
+      "multiplayer": null,
+      "localMultiplayer": null,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": null,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://redball.one/",
+          "title": "Red Ball - play the original"
+        }
+      ],
+      "notes": "Arrow-key movement is documented by the hosting page; multiplayer support and a player range are not verified."
+    },
+    {
+      "id": "clducklife4",
+      "aliases": [
+        "DuckLife 4"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/1461200/Duck_Life_4",
+          "title": "Duck Life 4 on Steam"
+        }
+      ],
+      "notes": "The Steam release is single-player; the browser build's input listing is not from the developer."
+    },
+    {
+      "id": "clfireboyandwatergirl3",
+      "aliases": [
+        "Fireboy & Watergirl 3: In the Ice Temple",
+        "Fireboy and Watergirl 3: Ice Temple",
+        "Fireboy & Watergirl 3: The Ice Temple"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": true,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 2,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.fireboynwatergirl.com/?id=3&p=game",
+          "title": "Ice Temple - Fireboy and Watergirl 3"
+        }
+      ],
+      "notes": "Solo or two-player cooperative play on one keyboard; no online mode is documented."
+    },
+    {
+      "id": "clriddleschool2",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "reference",
+          "url": "https://gamefaqs.gamespot.com/flash/202825-riddle-school-2",
+          "title": "Riddle School 2 - GameFAQs"
+        }
+      ],
+      "notes": "A one-player mouse-driven point-and-click game."
+    },
+    {
+      "id": "clstormthehouse2",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/348/storm-the-house-2",
+          "title": "Storm the House 2 - Armor Games"
+        }
+      ],
+      "notes": "Mouse aims and fires with keyboard reload and pause; single-player is documented by its listing."
+    },
+    {
+      "id": "clworldshardestgame2",
+      "aliases": [
+        "The World's Hardest Game #2"
+      ],
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/1982/the-worlds-hardest-game-2",
+          "title": "The Worlds Hardest Game 2 - Armor Games"
+        }
+      ],
+      "notes": "Arrow-key controls are documented; the page does not establish player modes or a player count."
+    },
+    {
+      "id": "cllearntofly2",
+      "aliases": [
+        "Learn 2 Fly: The Emperor Strikes Back"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/11967/learn-to-fly-2",
+          "title": "Learn to Fly 2 - Armor Games"
+        }
+      ],
+      "notes": "Single-player with keyboard steering and mouse menus; the subtitle comes from an archival listing."
+    },
+    {
+      "id": "clzombotron2",
+      "aliases": [
+        "Zombotron 2: Time Machine",
+        "Zombotron II: Time Machine"
+      ],
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "http://zombotron.com/zombotron-two-time-machine.html",
+          "title": "Zombotron II: Time Machine - official site"
+        }
+      ],
+      "notes": "The official site verifies the subtitle; player modes and counts are not documented."
+    },
+    {
+      "id": "clterritorywar2",
+      "aliases": [
+        "Territory WAR 2"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": null,
+      "coop": null,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://www.twoplayergames.org/game/territory-war-2",
+          "title": "Territory War 2"
+        }
+      ],
+      "notes": "Offline play against the computer or a local friend is documented; an announced online mode is not verified as shipped."
+    },
+    {
+      "id": "clfancypantsadventure2",
+      "aliases": [
+        "The Fancy Pants Adventure: World 2",
+        "FPA: World 2"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://armorgames.com/play/553/the-fancy-pants-adventure-world-2",
+          "title": "The Fancy Pants Adventure World 2 - Armor Games"
+        }
+      ],
+      "notes": "Single-player platformer with keyboard controls."
+    },
+    {
+      "id": "cldonkeykongcountry2",
+      "aliases": [
+        "Donkey Kong Country 2: Diddy's Kong Quest",
+        "DKC2",
+        "Diddy's Kong Quest",
+        "Super Donkey Kong 2: Dixie & Diddy"
+      ],
+      "singleplayer": true,
+      "multiplayer": true,
+      "localMultiplayer": true,
+      "onlineMultiplayer": false,
+      "coop": true,
+      "competitive": true,
+      "playersMin": 1,
+      "playersMax": 2,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.nintendo.com/en-gb/Games/Super-Nintendo/Donkey-Kong-Country-2-Diddy-s-Kong-Quest-276907.html",
+          "title": "Donkey Kong Country 2 - Nintendo"
+        },
+        {
+          "kind": "official",
+          "url": "http://www.gamesdatabase.org/Media/SYSTEM/Nintendo_SNES//Manual/formated/Donkey_Kong_Country_2_-_Diddy-s_Kong_Quest_-_1995_-_Nintendo.pdf",
+          "title": "Donkey Kong Country 2 SNES instruction booklet"
+        }
+      ],
+      "notes": "The manual documents solo play plus Team and competitive Contest two-player modes; no online mode is documented."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "batch": "e",
+  "researchedOn": "2026-11-29",
+  "games": [
+    {
+      "id": "clFNAF2",
+      "aliases": [
+        "FNaF 2",
+        "FNAF2"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/332800",
+          "title": "Five Nights at Freddy's 2 on Steam"
+        }
+      ],
+      "notes": "Single-player survival horror with keyboard and mouse controls. Console storefronts also list controller support for their ports, which is not claimed for this browser build."
+    },
+    {
+      "id": "clFNAF3",
+      "aliases": [
+        "FNaF 3",
+        "FNAF3"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/354140",
+          "title": "Five Nights at Freddy's 3 on Steam"
+        }
+      ],
+      "notes": "Single-player survival horror; a documented player-count range is absent, so only the mode is recorded."
+    },
+    {
+      "id": "clFNAF4",
+      "aliases": [
+        "FNaF 4",
+        "FNAF4"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/388090",
+          "title": "Five Nights at Freddy's 4 on Steam"
+        }
+      ],
+      "notes": "Single-player survival horror; no player-count range documented in the cited listing."
+    },
+    {
+      "id": "clfnafsl",
+      "aliases": [
+        "Five Nights at Freddy's: Sister Location",
+        "FNaF: Sister Location",
+        "FNaF SL"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "inputs": [
+        "keyboard",
+        "mouse"
+      ],
+      "status": "partial",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/506610",
+          "title": "Five Nights at Freddy's: Sister Location on Steam"
+        }
+      ],
+      "notes": "Single-player survival horror."
+    },
+    {
+      "id": "clfnafworldd",
+      "aliases": [
+        "Five Nights at Freddy's World",
+        "FNaF World"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "playersMin": 1,
+      "playersMax": 1,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://gamejolt.com/games/fnaf-world/124921",
+          "title": "FNaF World by Scott Cawthon - Game Jolt"
+        }
+      ],
+      "notes": "Single-player role-playing spin-off released by the series creator."
+    },
+    {
+      "id": "clgranny2",
+      "aliases": [
+        "Granny: Chapter Two"
+      ],
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.grannyhorror.com/",
+          "title": "Granny Horror Game by DVloper"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://play.google.com/store/apps/details?id=com.dvloper.grannychaptertwo&hl=en&gl=us",
+          "title": "Granny: Chapter Two on Google Play"
+        }
+      ],
+      "notes": "Single-player horror escape game; the official title is Granny: Chapter Two."
+    },
+    {
+      "id": "clgranny3",
+      "singleplayer": true,
+      "multiplayer": false,
+      "localMultiplayer": false,
+      "onlineMultiplayer": false,
+      "coop": false,
+      "competitive": false,
+      "status": "verified",
+      "sources": [
+        {
+          "kind": "publisher",
+          "url": "https://store.steampowered.com/app/1707550",
+          "title": "Granny 3 on Steam"
+        },
+        {
+          "kind": "publisher",
+          "url": "https://play.google.com/store/apps/details?id=com.DVloper.Granny3",
+          "title": "Granny 3 on Google Play"
+        }
+      ],
+      "notes": "Single-player horror escape game."
+    },
+    {
+      "id": "clgranny22",
+      "aliases": [],
+      "status": "unknown",
+      "sources": [
+        {
+          "kind": "official",
+          "url": "https://www.grannyhorror.com/",
+          "title": "Granny Horror Game by DVloper"
+        }
+      ],
+      "notes": "No documented distinct game titled Granny 22 was found. The official site lists Granny and Granny: Chapter Two; no facts from those games are attributed to this entry."
+    }
+  ]
+}

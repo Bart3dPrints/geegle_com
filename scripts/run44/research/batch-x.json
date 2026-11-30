@@ -1,0 +1,654 @@
+{
+ "batch": "batch-x",
+ "researchedOn": "2026-11-29",
+ "games": [
+  {
+   "id": "cljohnnyupgrade",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "http://www.xgenstudios.com/play/johnny-upgrade",
+     "note": "Publisher lists the game as Single Player."
+    }
+   ],
+   "notes": "Publisher lists the game as Single Player."
+  },
+  {
+   "id": "cljourneydownhill",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No crawlable source identified this title."
+  },
+  {
+   "id": "cljsvecx",
+   "aliases": [
+    "JSVecX",
+    "JSVectX"
+   ],
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://github.com/raz0red/jsvecx",
+     "note": "Author's repo describes a Vectrex emulator; modes depend on the loaded ROM."
+    }
+   ],
+   "notes": "Author's repo describes a Vectrex emulator; modes depend on the loaded ROM."
+  },
+  {
+   "id": "cljumbomario",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only a metadata-free embed page exists."
+  },
+  {
+   "id": "cljumpingshell",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No identifiable source found."
+  },
+  {
+   "id": "cljurassicpark",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Name matches many unrelated titles across consoles and portals."
+  },
+  {
+   "id": "cljustaplatformer",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Generic title with no uniquely matching documented release."
+  },
+  {
+   "id": "cljustfalllol",
+   "aliases": [
+    "Just Fall LOL",
+    "Just Fall",
+    "JustFall.LOL"
+   ],
+   "playersMin": 2,
+   "playersMax": 8,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://just-fall.com/",
+     "note": "Casual, competitive and custom modes with matchmaking; cap unconfirmed by developer."
+    }
+   ],
+   "notes": "Casual, competitive and custom modes with matchmaking; cap unconfirmed by developer."
+  },
+  {
+   "id": "cljustinclient",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable game or tool found."
+  },
+  {
+   "id": "clkalikan",
+   "aliases": [
+    "partial"
+   ],
+   "coop": false,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://louiechapm.itch.io/kalikan",
+     "note": "Author documents a PICO-8 bullet-hell with keyboard controls; co-op marked no."
+    }
+   ],
+   "notes": "Author documents a PICO-8 bullet-hell with keyboard controls; co-op marked no."
+  },
+  {
+   "id": "clkanyezone",
+   "aliases": [
+    "verified"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Kanye_Zone",
+     "note": "Encyclopedia lists a single-player browser game with arrow keys and space."
+    }
+   ],
+   "notes": "Encyclopedia lists a single-player browser game with arrow keys and space."
+  },
+  {
+   "id": "clkapi",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No reliable match for this title."
+  },
+  {
+   "id": "clkaratebros",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No documented release matched this title."
+  },
+  {
+   "id": "clkarlson",
+   "aliases": [
+    "KARLSON",
+    "Karlson 3D"
+   ],
+   "singleplayer": true,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://store.steampowered.com/app/1228610/Karlson",
+     "note": "Store lists single-player and online PvP with partial controller support."
+    }
+   ],
+   "notes": "Store lists single-player and online PvP with partial controller support."
+  },
+  {
+   "id": "clkartbros",
+   "aliases": [
+    "Kart Bros",
+    "KartBros.io"
+   ],
+   "playersMin": 2,
+   "playersMax": 6,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://kartbros.io/",
+     "note": "Official site documents .io racing controls; secondary sources disagree on the cap."
+    }
+   ],
+   "notes": "Official site documents .io racing controls; secondary sources disagree on the cap."
+  },
+  {
+   "id": "clkeroseneclient",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable client could be identified."
+  },
+  {
+   "id": "clkillover",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No source matched this title."
+  },
+  {
+   "id": "clkittencannon",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Only an unrelated VR game shares the name."
+  },
+  {
+   "id": "clklifur",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://torfi.itch.io/klifur",
+     "note": "Original HTML5 build is mouse-only; the 2026 Steam version is a remake."
+    }
+   ],
+   "notes": "Original HTML5 build is mouse-only; the 2026 Steam version is a remake."
+  },
+  {
+   "id": "clknifehit",
+   "aliases": [
+    "partial"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://play.google.com/store/apps/details?id=com.ketchapp.knifehit",
+     "note": "Ketchapp app tagged Single player and Offline; browser build unverified."
+    }
+   ],
+   "notes": "Ketchapp app tagged Single player and Offline; browser build unverified."
+  },
+  {
+   "id": "clknockknock",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Multiple unrelated games share this name."
+  },
+  {
+   "id": "clkonkrio",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No documented release matched this title."
+  },
+  {
+   "id": "clkoopasrevenge",
+   "aliases": [
+    "A Koopa's Revenge",
+    "Koopa's Revenge"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://lambta.co/a-koopas-revenge",
+     "note": "Developer page links the Newgrounds release; two similar fan games share the name."
+    }
+   ],
+   "notes": "Developer page links the Newgrounds release; two similar fan games share the name."
+  },
+  {
+   "id": "clkourio",
+   "aliases": [
+    "Kour.io",
+    "Kour"
+   ],
+   "playersMin": 2,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://kour.io/",
+     "note": "Official site states a free multiplayer online FPS; no per-match cap published."
+    }
+   ],
+   "notes": "Official site states a free multiplayer online FPS; no per-match cap published."
+  },
+  {
+   "id": "clkrillion",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No documented release matched this title."
+  },
+  {
+   "id": "clks2teams",
+   "aliases": [
+    "KS 2 Teams"
+   ],
+   "status": "unknown",
+   "notes": "KS 2 Teams - ------ unknown Abbreviated title with no verifiable match."
+  },
+  {
+   "id": "cllambdaclient",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown The only match is a Minecraft Java mod, not a browser game."
+  },
+  {
+   "id": "cllasthorizon",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Several unrelated games share this name."
+  },
+  {
+   "id": "cllaststand",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Ambiguous name not tied to a specific build."
+  },
+  {
+   "id": "clleaderstrike",
+   "aliases": [
+    "Leader Strike"
+   ],
+   "playersMin": 2,
+   "multiplayer": true,
+   "onlineMultiplayer": true,
+   "competitive": true,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://bubblebox.com/leader-strike",
+     "note": "Portal lists an online Unity shooter with keyboard and mouse only."
+    }
+   ],
+   "notes": "Portal lists an online Unity shooter with keyboard and mouse only."
+  },
+  {
+   "id": "cllearntofly2hacked",
+   "aliases": [
+    "Learn to Fly 2",
+    "Learn 2 Fly"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.kongregate.com/en/games/light_bringer777/learn-to-fly-2",
+     "note": "Facts describe the official release; this hacked build's changes are undocumented."
+    }
+   ],
+   "notes": "Facts describe the official release; this hacked build's changes are undocumented."
+  },
+  {
+   "id": "cllearntofly3debug",
+   "aliases": [
+    "Learn to Fly 3"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://armorgames.com/play/17987/learn-to-fly-3",
+     "note": "Facts describe the retail release; the debug build is undocumented."
+    }
+   ],
+   "notes": "Facts describe the retail release; the debug build is undocumented."
+  },
+  {
+   "id": "clleveldevil",
+   "aliases": [
+    "Level Devil",
+    "Level Devil - NOT A Troll Game"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "touch"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://playleveldevil.com/",
+     "note": "Browser builds are single-player; the split-screen versus mode exists only in the Steam release."
+    }
+   ],
+   "notes": "Browser builds are single-player; the split-screen versus mode exists only in the Steam release."
+  },
+  {
+   "id": "clleverwarriors",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No documented release matched this title."
+  },
+  {
+   "id": "cllilrunmo",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Abbreviation could refer to either fan game."
+  },
+  {
+   "id": "cllittlerunmo",
+   "aliases": [
+    "Little Runmo - The Game"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard",
+    "controller"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://juhosprite.itch.io/little-runmo",
+     "note": "Creator page documents keyboard and controller support."
+    }
+   ],
+   "notes": "Creator page documents keyboard and controller support."
+  },
+  {
+   "id": "cllockthedoor",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No documented release could be matched."
+  },
+  {
+   "id": "cllonewolf",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Highly ambiguous name; a similarly titled browser game is a different product."
+  },
+  {
+   "id": "cllse",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Acronym with no identifiable game behind it."
+  },
+  {
+   "id": "clluckyblocks",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Generic title shared by Minecraft minigames and clones."
+  },
+  {
+   "id": "cllumberobby",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No verifiable release matched this title."
+  },
+  {
+   "id": "cllummm",
+   "aliases": [
+    "LUMMM"
+   ],
+   "playersMin": 1,
+   "singleplayer": true,
+   "inputs": [
+    "keyboard"
+   ],
+   "status": "partial",
+   "sources": [
+    {
+     "kind": "publisher",
+     "url": "https://bookwormkevin.itch.io/lummm",
+     "note": "Creator page documents a Unity platformer with re-bindable controls."
+    }
+   ],
+   "notes": "Creator page documents a Unity platformer with re-bindable controls."
+  },
+  {
+   "id": "clmadstick",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown No documented release matched this title."
+  },
+  {
+   "id": "clmadnesss2010",
+   "aliases": [
+    "unknown"
+   ],
+   "status": "unknown",
+   "notes": "- ------ unknown Likely a Madness Day 2010 entry; the exact game is unidentified."
+  },
+  {
+   "id": "clmadnessaccelerant",
+   "aliases": [
+    "Madness Accelerant",
+    "MADNESS: ACCELERANT"
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "singleplayer": true,
+   "multiplayer": false,
+   "localMultiplayer": false,
+   "onlineMultiplayer": false,
+   "coop": false,
+   "competitive": false,
+   "inputs": [
+    "keyboard",
+    "mouse"
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.newgrounds.com/portal/view/512407",
+     "note": "Newgrounds release notes document mouse aiming; single-player."
+    }
+   ],
+   "notes": "Newgrounds release notes document mouse aiming; single-player."
+  }
+ ]
+}
