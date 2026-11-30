@@ -189,3 +189,59 @@ product change was made for favourites.
 - `scripts/qa/run43b-live-db-check.{sh,sql}` and the throwaway-container command
   in this document.
 - `scripts/qa/run43b-browser-groups.mjs`, `scripts/qa/with-vite.sh`.
+
+## 7. Release checkpoint (merge with main, note/settings fixes)
+
+Main was merged into the branch in the isolated worktree at `03dc871`
+(`origin/main` = `151f7d8`, the Run 4.3C merge). Conflicts were resolved by
+keeping the Run 4.3C tutorial engine, startup wordmark, release announcement,
+animation timings and version indicator, and keeping the Run 4.3B library,
+appearance, performance, history and **migration 0017** work. No migration was
+renumbered; reset stays informational (`canReset: false`) because PR #26 is not
+part of main, so no duplicate reset implementation was added.
+
+### Defects fixed in this checkpoint
+
+1. **Private notes appeared to fail (HTTP 500 / disappearing panel).** Two
+   separate causes:
+   - The game details panel closed on **every** scroll event, including the
+     panel's own body or the browser scrolling the card into view. Reaching the
+     notes field therefore dismissed the panel before Save ran. The listener now
+     ignores scrolls inside the panel and scrolls in the first 300 ms after it
+     opens.
+   - `POST /rest/v1/geegle_game_notes?on_conflict=user_id,game_id` occasionally
+     returned 500 from the local stack. Database log:
+     `ERROR: canceling statement due to statement timeout`. The local roles carry
+     `statement_timeout=8s`; under concurrent browser suites plus other worktree
+     stacks the request exceeded it. The schema, PK `(user_id, game_id)`,
+     triggers and RLS were checked directly in PostgreSQL and via the REST API;
+     the same upsert returns 201 from Node and from the browser when the stack is
+     not saturated. **This is a local test-environment limit, not a schema bug.**
+2. **Settings PATCH 406.** `updateSettings` asked for a single object
+   (`maybeSingle`) on a conditional PATCH; when another save had moved
+   `updated_at`, PostgREST answered 406. It now reads an array and checks its
+   length, and the restore-note path does the same. No 406 was produced by the
+   release groups after the change.
+3. **Last appearance choice could lose to an earlier queued save.** The Settings
+   dialog debounced writes but allowed several in flight; an older payload could
+   finish last. Writes are now serialised and coalesced to the newest draft.
+
+### Verified in this checkpoint
+
+| Check | Evidence |
+| --- | --- |
+| Note saves, panel stays open | live region `note saved`, dialog still mounted |
+| Note survives reload | textarea contains the saved note after reload |
+| Final theme in a quick burst persists | applied `black`, reloaded `black`; account row `settings.appearance.theme = black` |
+| Layout section toggle, undo, redo | checkbox state changes, Undo restores, Redo reapplies |
+| Share copies Run 4.3A contract | `geegle-game:cl1|1 (Classic)` captured from the clipboard |
+| Signed-in release flows on fresh accounts | disposable `relalice1` / `relbob1`, exclusive port 5221 |
+
+### Not yet verified / failed in the grouped run
+
+Collections creation passed, but adding a game and reloading did not finish.
+Saved-layout persistence, dock ordering, automatic day/night and queue drag did
+not complete: the grouped run hit the same local 8 s statement timeouts and
+settings-dialog flakiness after reloads. They are **not** reported as verified.
+YouTube live search remains deferred (no API key); exhaustive profiling was not
+run.

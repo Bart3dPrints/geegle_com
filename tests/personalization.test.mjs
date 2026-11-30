@@ -141,6 +141,7 @@ test('Settings has Theme, Appearance, Preferences, Time & Date, Tab appearance, 
   assert.deepEqual(labels, [
     'Theme',
     'Appearance',
+    'Performance',
     'Preferences',
     'Time & Date',
     'Tab appearance',

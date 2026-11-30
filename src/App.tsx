@@ -1073,6 +1073,7 @@ export default function App() {
             }}
             aria-label="Settings"
             title="Settings"
+            data-tutorial="settings-open"
           >
             <SettingsIcon size={18} />
           </button>
@@ -1132,6 +1133,7 @@ export default function App() {
                 aria-label="Account"
                 aria-expanded={accountMenuOpen}
                 aria-haspopup="menu"
+                data-tutorial="account-button"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-neutral-200 text-neutral-600">
                   <UserIcon size={14} />
@@ -1194,6 +1196,7 @@ export default function App() {
         <nav
           className="border-t border-neutral-200/70 dark:border-[var(--geegle-border)]"
           aria-label="Sections"
+          data-tutorial="nav-tabs"
         >
           <div className="mx-auto flex max-w-7xl px-2 sm:px-4">
             {TABS.map((t) => (
@@ -1206,6 +1209,7 @@ export default function App() {
                 }`}
                 aria-current={tab === t ? 'page' : undefined}
                 data-tab={t}
+                data-tutorial={`nav-${t}`}
                 onClick={async () => {
                   if (!await closeGame()) return;
                   setTab(t);
@@ -1274,6 +1278,7 @@ export default function App() {
                 <button
                   type="button"
                   data-category-toggle=""
+                  data-tutorial="categories-toggle"
                   aria-expanded={!categoriesCollapsed}
                   aria-controls="geegle-category-panel"
                   onClick={() =>
@@ -1677,6 +1682,7 @@ export default function App() {
                   onLaunch={() => launch(g)}
                   isFavorite={favorites.includes(g.id)}
                   onToggleFavorite={() => toggleFav(g.id)}
+                  dataTutorial={g.id === 'youtube' ? 'youtube-card' : filteredApps[0]?.id === g.id ? 'app-card' : undefined}
                   view={custom.prefs.appsView}
                   size={custom.prefs.appsSize}
                   nickname={custom.nicknames[g.id] ?? null}

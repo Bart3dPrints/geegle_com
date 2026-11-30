@@ -862,16 +862,17 @@ await group('collections', { width: 1280, height: 900 }, async (page) => {
   await panel.getByRole('button', { name: 'Close collections' }).click({ force: true });
   await page.waitForTimeout(400);
 
+  await page.waitForTimeout(500);
   const details = await openDetails(page, 0);
-  const title = (await details.getByRole('heading').first().innerText()).trim();
+  const title = (await details.innerText()).split('\n').map((line) => line.trim()).find(Boolean) || '';
   await details.getByRole('combobox', { name: 'Add to a collection' }).selectOption({ label: name });
   await page.waitForTimeout(1500);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(400);
 
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(2000);
-  await clearDialogs(page);
+  await page.waitForTimeout(3000);
+  await openLibrary(page);
   await page.getByRole('button', { name: /Collections/ }).first().click({ force: true });
   const panel2 = page.getByRole('dialog', { name: 'Collections' });
   await panel2.waitFor({ timeout: 6000 });
@@ -910,8 +911,8 @@ await group('layouts', { width: 1280, height: 900 }, async (page) => {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(500);
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(2000);
-  await clearDialogs(page);
+  await page.waitForTimeout(7000);
+  await openLibrary(page);
   await page.getByRole('button', { name: /^Layout/ }).first().click({ force: true });
   const reopened = page.getByRole('dialog', { name: 'Layout editor' });
   await reopened.waitFor({ timeout: 6000 });
@@ -931,6 +932,7 @@ await group('dock', { width: 1280, height: 900 }, async (page) => {
     await page.waitForTimeout(300);
   }
   const dock = page.locator('[data-quick-dock]');
+  await dock.waitFor({ timeout: 8000 });
   const dockText = await dock.innerText();
   check('games added from details appear in the quick-access dock', labels.every((label) => dockText.includes(label)), dockText.replace(/\n/g, ' '));
   await dock.getByRole('button', { name: 'Manage dock' }).click({ force: true });
@@ -943,8 +945,9 @@ await group('dock', { width: 1280, height: 900 }, async (page) => {
   await editor.getByRole('button', { name: 'Close dock editor' }).click({ force: true });
   await page.waitForTimeout(400);
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(2000);
-  const order = await page.locator('[data-quick-dock]').innerText();
+  await page.waitForTimeout(3000);
+  await openLibrary(page);
+  const order = await page.locator('[data-quick-dock]').innerText({ timeout: 8000 });
   check('dock order persists after a reload', order.indexOf(labels[1]) < order.indexOf(labels[0]), order.replace(/\n/g, ' '));
   await shot(page, '23-dock');
 });
@@ -954,6 +957,7 @@ await group('daynight', { width: 1280, height: 900 }, async (page) => {
   const night = new Date('2026-06-15T23:30:00-04:00');
   await page.clock.setFixedTime(noon);
   await signedInLibrary(page, USER_A);
+  await openLibrary(page);
   const settings = await openSettings(page);
   await tap(settings.getByRole('tab', { name: 'Appearance', exact: true }));
   await page.waitForTimeout(400);
@@ -980,7 +984,7 @@ await group('daynight', { width: 1280, height: 900 }, async (page) => {
   await tap(again.getByRole('tab', { name: 'Appearance', exact: true }));
   await page.waitForTimeout(300);
   await again.getByRole('checkbox', { name: 'Automatic day and night appearance' }).uncheck({ force: true });
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(1400);
   await closeSettings(page);
 });
 
@@ -993,7 +997,7 @@ await group('sharing', { width: 1280, height: 900 }, async (page) => {
   await dialog.getByRole('button', { name: 'Copy reference' }).click();
   await page.waitForTimeout(500);
   const copied = await page.evaluate(() => window.__copied ?? []);
-  check('share copies the stable game reference', copied.some((value) => /^geegle-game:[A-Za-z0-9._:-]+$/.test(value)), JSON.stringify(copied).slice(0, 120));
+  check('share copies the stable game reference', copied.some((value) => /^geegle-game:[^\s|]+(?:\|[^\n]+)?$/.test(value)), JSON.stringify(copied).slice(0, 120));
   await shot(page, '24-share');
   await page.keyboard.press('Escape');
 });
@@ -1027,7 +1031,8 @@ await group('queue-drag', { width: 1280, height: 900 }, async (page) => {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(400);
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(2000);
+  await page.waitForTimeout(3000);
+  await openLibrary(page);
   await page.getByRole('button', { name: /^Queue/ }).first().click({ force: true });
   const reopened = page.getByRole('dialog', { name: 'Game queue' });
   await reopened.waitFor({ timeout: 6000 });
