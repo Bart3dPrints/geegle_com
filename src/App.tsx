@@ -201,6 +201,14 @@ import {
   watchUnreadSummary,
   type ChatUnreadSummary,
 } from './lib/chat';
+import {
+  disconnectNotifications,
+  getNotificationUnread,
+  loadNotificationUnread,
+  setNotificationUnread,
+  watchNotificationUnread,
+  watchNotifications,
+} from './lib/notifications';
 import { formatClock, formatDate } from './lib/timeSettings';
 
 const APPS: GameEntry[] = [
@@ -420,6 +428,7 @@ export default function App() {
     nonce: number;
   } | null>(null);
   const [unread, setUnread] = useState<ChatUnreadSummary>(() => getUnreadSummary());
+  const [notificationUnread, setNotificationUnreadState] = useState(() => getNotificationUnread());
   const [active, setActive] = useState<GameEntry | null>(null);
   const [youtubeOpen, setYoutubeOpen] = useState(false);
   const [activeProxy, setActiveProxy] = useState<{ url: string; title: string } | null>(null);
@@ -655,6 +664,35 @@ export default function App() {
 
   // The Chat tab badge reads the same summary Chat derives from its list.
   useEffect(() => watchUnreadSummary(() => setUnread(getUnreadSummary())), []);
+  useEffect(() => watchNotificationUnread(() => setNotificationUnreadState(getNotificationUnread())), []);
+
+  // Notifications arrive while any tab is open: one account-scoped Realtime
+  // channel and one counter, shared with the notification centre.
+  useEffect(() => {
+    if (!userId) {
+      disconnectNotifications();
+      setNotificationUnread(0);
+      return;
+    }
+    let cancelled = false;
+    const refresh = async () => {
+      const count = await loadNotificationUnread();
+      if (!cancelled) setNotificationUnread(count);
+    };
+    void refresh();
+    const stop = watchNotifications(userId, () => {
+      void refresh();
+    });
+    const onResume = () => {
+      if (document.visibilityState === 'visible') void refresh();
+    };
+    document.addEventListener('visibilitychange', onResume);
+    return () => {
+      cancelled = true;
+      stop();
+      document.removeEventListener('visibilitychange', onResume);
+    };
+  }, [userId]);
 
   // Unread totals have to be right even while Chat is closed, so the badge is
   // fed from here rather than only from the Chat tab being mounted.
@@ -1387,7 +1425,12 @@ export default function App() {
 
   return (
     <div
-      className="relative isolate flex min-h-screen flex-col"
+      className={
+        tab === 'chat'
+          ? 'relative isolate flex h-[100dvh] flex-col overflow-hidden'
+          : 'relative isolate flex min-h-screen flex-col'
+      }
+      data-chat-shell={tab === 'chat' ? 'locked' : 'scroll'}
       style={{ backgroundColor: effectiveWallpaper ? 'transparent' : 'var(--geegle-bg)' }}
     >
       <WallpaperLayer rendering={rendering} />
@@ -1574,6 +1617,15 @@ export default function App() {
                     data-chat-badge="count"
                   >
                     {unreadBadge(unread.privateUnread)}
+                  </span>
+                )}
+                {t === 'notifications' && notificationUnread > 0 && (
+                  <span
+                    className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--geegle-accent)] px-1 text-[10px] font-semibold leading-none text-[var(--geegle-accent-ink)]"
+                    aria-label={`${notificationUnread} unread notifications`}
+                    data-notification-badge="count"
+                  >
+                    {unreadBadge(notificationUnread)}
                   </span>
                 )}
                 {t === 'chat' && unread.privateUnread === 0 && unread.publicUnread > 0 && (
@@ -1943,12 +1995,12 @@ export default function App() {
       <main
         className={
           tab === 'chat'
-            ? `mx-auto flex min-h-0 w-full max-w-none flex-1 flex-col px-2 py-2 sm:px-3 min-w-0 ${chromeClass}`
+            ? `mx-auto flex min-h-0 w-full max-w-none flex-1 flex-col overflow-hidden px-2 py-2 sm:px-3 min-w-0 ${chromeClass}`
             : `mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 min-w-0 ${chromeClass}`
         }
       >
         <AnimatePresence>
-          {releaseLoaded && !releaseDismissed && !startupRunning && shouldAnnounceRelease(releaseAck, RELEASE_VERSION) && (
+          {tab !== 'chat' && releaseLoaded && !releaseDismissed && !startupRunning && shouldAnnounceRelease(releaseAck, RELEASE_VERSION) && (
             <ReleaseAnnouncement
               onDismiss={() => void acknowledgeRelease()}
               onStartTutorial={() => {
@@ -1960,7 +2012,7 @@ export default function App() {
           )}
         </AnimatePresence>
         <AnimatePresence>
-          {announcementOpen && !showLanding && !startupRunning && (
+          {tab !== 'chat' && announcementOpen && !showLanding && !startupRunning && (
             <DevelopmentNotice
               onDismiss={() => {
                 setAnnouncementOpen(false);

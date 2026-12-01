@@ -37,9 +37,12 @@ describe('landing appearance isolation', () => {
 
   it('keeps the authenticated ambient layer out of the landing surface', () => {
     const start = appSource.indexOf('if (showLanding) {');
-    const end = appSource.indexOf('<div\n      className="relative isolate', start);
+    // The shell's outer div owns the chat height lock and is the first element
+    // after the landing branch; its data attribute is a stable end marker even
+    // when the class list is conditional.
+    const end = appSource.indexOf('data-chat-shell', start);
+    assert.ok(start >= 0 && end > start, 'the landing branch is identifiable');
     const landingBranch = appSource.slice(start, end);
-    assert.ok(landingBranch.length > 0, 'the landing branch is identifiable');
     assert.equal(landingBranch.includes('<AmbientLayer'), false);
   });
 
