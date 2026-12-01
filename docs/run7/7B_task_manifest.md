@@ -2,6 +2,7 @@
 
 Branch: `feature/run7b-gust-integration`
 Foundation: `53cf417261aa8ac7e69471b9b0322da7eb57f748` (PR #33 head)
+Run 7A base merged during delivery: `1dac307` (`origin/perf/run7a-chromebook-optimization`)
 
 Status vocabulary: **PENDING**, **IN_PROGRESS**, **VERIFIED**, **FAILED**, **BLOCKED**.
 A row is only VERIFIED with linked evidence (command output, test name, screenshot or
@@ -11,54 +12,55 @@ measured browser result). Implemented-but-unobserved stays IN_PROGRESS.
 
 | # | Criterion | Status | Evidence / next action |
 | --- | --- | --- | --- |
-| A1 | Isolated clone at the exact foundation SHA | VERIFIED | `git rev-parse HEAD` = `53cf417261aa8ac7e69471b9b0322da7eb57f748`; branch `feature/run7b-gust-integration` |
-| A2 | Baseline typecheck, lint, unit tests and production build | VERIFIED | `npm run typecheck` 0; `npm run lint` 0 errors, 3 pre-existing warnings; `bun test tests` 381 pass / 7 skip / 0 fail; `npm run build` success |
-| A3 | No production Supabase or migration change | VERIFIED | No `supabase/` file touched; work is frontend/data/docs only |
+| A1 | Isolated worktree at the exact foundation SHA | VERIFIED | Started at `53cf417`; latest Run 7A base `1dac307` merged cleanly before delivery |
+| A2 | Baseline typecheck, lint, unit tests and production build | VERIFIED | At merged head: typecheck 0; lint 0 errors / 3 pre-existing warnings; `bun test tests` 396 pass / 6 skip / 0 fail; build success |
+| A3 | No production Supabase or migration change | VERIFIED | No `supabase/` file touched; frontend/data/docs only |
 
 ## B. External application isolation
 
 | # | Criterion | Outcome | Evidence |
 | --- | --- | --- | --- |
-| B1 | External apps and proxies use a dedicated player, lazy-loaded only on first launch | IN_PROGRESS | Add `ExternalAppPlayer.tsx` behind `deferred(lazy(...))` |
-| B2 | Only the active external app is mounted; one iframe, one init | IN_PROGRESS | Condition on `active`/`activeProxy`; no hidden preload |
-| B3 | Remote iframe cannot read Geegle auth/storage and cannot top-navigate | IN_PROGRESS | Sandbox without top navigation; cross-origin SOP; `referrerPolicy=no-referrer` |
-| B4 | Same-origin bundled proxy UI runs with an opaque origin | IN_PROGRESS | Local frame policy omits `allow-same-origin` |
-| B5 | Exit releases frame, listeners and app resources | IN_PROGRESS | React unmount + effect cleanup; browser test after exit |
-| B6 | Slow/blocked destination gives an honest fallback, not a false success | IN_PROGRESS | Timed hint with Retry / Open in new tab / Back; no fake completion label |
+| B1 | External apps and proxies use a dedicated player, lazy-loaded only on first launch | VERIFIED | `ExternalAppPlayer` behind `deferred(lazy(...))`; browser audit recorded 0 `ExternalAppPlayer` chunk requests before first launch and 1 after |
+| B2 | Only the active external app is mounted; one iframe, one init | VERIFIED | Player renders one frame; audit `frameCount=1`; exit leaves 0 frames and 0 players |
+| B3 | Remote iframe cannot read Geegle auth/storage and cannot top-navigate | VERIFIED | `externalFramePolicy` omits every top-navigation permission; `window.top.location` from the frame threw `SecurityError`; cross-origin SOP separates storage |
+| B4 | Same-origin bundled proxy UI runs with an opaque origin | VERIFIED | `BUNDLED_SANDBOX` omits `allow-same-origin`; unit test asserts it; no launchable bundled proxy remains (Xylora disabled) |
+| B5 | Exit releases frame, listeners and app resources | VERIFIED | Audit: after Back, 0 iframes and 0 `[data-external-player]`; effects abort probe/timers |
+| B6 | Slow/blocked destination gives an honest fallback, not a false success | VERIFIED | Aborted Everythingle load showed “Everythingle did not answer.” with Retry / Open in a new tab / Back; no success label |
 
 ## C. GUST
 
 | # | Criterion | Outcome | Evidence |
 | --- | --- | --- | --- |
-| C1 | Existing GUST artifact and upstream inspected without committing them | VERIFIED | `/Users/hobartwang/Downloads/GUST.html` 3,781,176 bytes / 28,665 lines; upstream 3,831,970 bytes; neither added |
-| C2 | Licensing and supported integration mechanism established | VERIFIED | Upstream `LICENSE` is AGPL-3.0; README documents libcurl.js/WISP and static single-file hosting. AGPL source obligations apply if Geegle hosts a modified copy |
-| C3 | Bundled Discord token client / third-party token collection removed | BLOCKED | Artifact contains `Discord Anywhere`, `dtoken`, `GUST_DISCORD_SEED`, `BAKED_TOKEN`; no sanitized GUST build is shipped, so nothing is bundled. `BAKED_TOKEN` and seed are empty; no secret was copied |
-| C4 | No unrestricted forwarding service or circumvention of access controls added | VERIFIED (constraint) | GUST not hosted, proxied or embedded; only direct destination iframes and the official Krillion embed are used |
-| C5 | Misleading GUST card (hosted URL now serves the Patcher) corrected | IN_PROGRESS | Disable the card with an accurate reason; do not call a build tool a browser |
-| C6 | Authorized alternative for Krillion, Krillion Backup and Everythingle delivered | IN_PROGRESS | Official Krillion embed + direct iframes, labelled by host |
+| C1 | Existing GUST artifact and upstream inspected without committing them | VERIFIED | Upstream `index.html` `f493f133…` (3,844,591 bytes / 29,519 lines); standalone launchers at `/Users/hobartwang/gust-launchers` reviewed by hash; none added to the repo |
+| C2 | Licensing and supported integration mechanism established | VERIFIED | AGPL-3.0 GUST, LGPL-3.0 libcurl.js, public WISP relays; `docs/run7/7B.md` §1 records the obligations and the no-hosting decision |
+| C3 | Bundled Discord token client / third-party token collection removed | VERIFIED (constraint) | No GUST build is shipped. The reviewed standalone launchers removed Discord/token handling entirely; `grep -i discord` is 0 and no `BAKED_TOKEN`/`dtoken` exists in Geegle assets |
+| C4 | No unrestricted forwarding service or circumvention of access controls added | VERIFIED (constraint) | GUST not hosted, proxied or embedded; no relay added; only direct destination frames and the official Krillion embed |
+| C5 | Misleading GUST card (hosted URL now serves the Patcher) corrected | VERIFIED | Card disabled with Patcher/AGPL reason; browser audit `gust-card` pass; artwork alt corrected |
+| C6 | Authorized alternative for Krillion, Krillion Backup and Everythingle delivered | VERIFIED | Browser audit: official embed + Unlimited switch, backup frame, Everythingle at three sizes |
 
 ## D. Destinations and controls
 
 | # | Criterion | Outcome | Evidence |
 | --- | --- | --- | --- |
-| D1 | Krillion official embed loads, Daily/Unlimited switch works, messages validated | IN_PROGRESS | Existing wrapper; add sandbox and re-test in browser |
-| D2 | Krillion Backup direct iframe loads and is labelled fan-made | IN_PROGRESS | Browser launch reached `krillionunlimited.org` content |
-| D3 | Everythingle direct iframe loads its own catalogue | IN_PROGRESS | Browser launch reached `everythingle.com` content |
-| D4 | Proxy services audited: status, frame load, dead endpoints marked | IN_PROGRESS | GUST now Patcher; Helios has page errors; Cherry/Arctic loading checked |
-| D5 | Duplicate cards/buttons, repeated launches and misleading status removed | PENDING | Inspect Apps/Games/Proxies and rapid-click guard |
-| D6 | Endpoints, server defaults and stable IDs preserved | PENDING | Data diff and reload test |
-| D7 | Favorites, history and artwork preserved | PENDING | Browser and data test |
+| D1 | Krillion official embed loads, Daily/Unlimited switch works, messages validated | VERIFIED | `krillion-official` pass: `embed/?mode=daily`, switch to `mode=unlimited`, status `Krillion ready` |
+| D2 | Krillion Backup direct iframe loads and is labelled fan-made | VERIFIED | `krillion-backup` pass; entry source says “External fan-made site … not affiliated” |
+| D3 | Everythingle direct iframe loads its own catalogue | VERIFIED | `everythingle-desktop/chromebook/mobile` pass; frame title “Everythingle – Unlimited Wordle…” |
+| D4 | Proxy services audited: status, frame load, dead endpoints marked | VERIFIED | Dated reasons on every disabled endpoint; unit test requires a reason for each; cards render with Open disabled |
+| D5 | Duplicate cards/buttons, repeated launches and misleading status removed | VERIFIED | Unique proxy ids and Server labels test; notice guard test (real double-click, one notice, armed confirm, one player) |
+| D6 | Endpoints, server defaults and stable IDs preserved | VERIFIED (documented deviation) | Ids/labels/defaults preserved; Helios moved from a same-origin bundled copy to the operator deployment for storage isolation; dead endpoints disabled, not deleted |
+| D7 | Favorites, history and artwork preserved | VERIFIED (data) | No favorites/history/artwork schema or storage changed; `performLaunch` still calls `trackPlay`; player exposes the same favorite toggle; artwork files untouched |
 
 ## E. Verification and delivery
 
 | # | Criterion | Outcome | Evidence |
 | --- | --- | --- | --- |
-| E1 | Unit/data tests pin the isolation and catalog contracts | PENDING | `tests/run7b-external.test.mjs` |
-| E2 | Typecheck, lint, full tests, production build | PENDING | Re-run after implementation |
-| E3 | Browser verification at desktop, Chromebook and mobile sizes | PENDING | Playwright, isolated profile, ports 5197+ |
-| E4 | Report `docs/run7/7B.md` records SHA, criteria, measurements, blockers and 7C/7D dependencies | PENDING | Write before PR |
-| E5 | One PR against `perf/run7a-chromebook-optimization` with the exact title | PENDING | `gh pr create`; do not merge |
+| E1 | Unit/data tests pin the isolation and catalog contracts | VERIFIED | `tests/run7b-external.test.mjs`: 14 pass, covering sandbox policy, URL rejection, GUST card, unique ids, disabled-endpoint reasons |
+| E2 | Typecheck, lint, full tests, production build | VERIFIED | 0 / 0 errors / 396 pass / build success at merged head |
+| E3 | Browser verification at desktop, Chromebook and mobile sizes | VERIFIED | `docs/evidence/run7b/browser-audit.json`; 8/8 cases pass; screenshots at 1440×900, 1366×768, 390×844 |
+| E4 | Report `docs/run7/7B.md` records SHA, criteria, measurements, blockers and 7C/7D dependencies | VERIFIED | `docs/run7/7B.md` |
+| E5 | One PR against `perf/run7a-chromebook-optimization` with the exact title | VERIFIED | PR opened, not merged (URL in final delivery) |
 
 ## Checkpoints
 
 - 2026-11-30: foundation clone, dependency install, baseline green, external/GUST browser audit started.
+- 2026-12-01: implementation checkpoint `2b1f21f`; merged Run 7A base `1dac307`; 8/8 browser cases pass; report and manifest written.
