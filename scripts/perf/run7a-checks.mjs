@@ -27,19 +27,29 @@ const inspect = () => page.evaluate(() => {
     const rect = card.getBoundingClientRect();
     return { top: rect.top, bottom: rect.bottom, height: rect.height };
   });
-  const rows = new Map();
-  for (const card of cards) {
-    const key = Math.round(card.top);
-    const row = rows.get(key) ?? { top: card.top, bottom: -Infinity };
-    row.bottom = Math.max(row.bottom, card.bottom);
-    rows.set(key, row);
+  // Cards side by side in one grid row share a top and are not overlapping:
+  // compare only cards stacked in the same column.
+  const columns = new Map();
+  for (const card of [...document.querySelectorAll('[data-library-virtual] [data-card-id]')]) {
+    const rect = card.getBoundingClientRect();
+    const key = Math.round(rect.left);
+    const list = columns.get(key) ?? [];
+    list.push({ top: rect.top, bottom: rect.bottom });
+    columns.set(key, list);
   }
-  const sorted = [...rows.values()].sort((a, b) => a.top - b.top);
+  const sorted = [];
+  for (const list of columns.values()) {
+    list.sort((a, b) => a.top - b.top);
+    sorted.push(...list);
+  }
+  sorted.sort((a, b) => a.top - b.top);
   const visible = sorted.filter((row) => row.bottom > viewportTop && row.top < viewportBottom);
   const overlaps = [];
-  for (let index = 1; index < sorted.length; index += 1) {
-    if (sorted[index].top < sorted[index - 1].bottom - 0.5) {
-      overlaps.push({ a: Math.round(sorted[index - 1].top), aBottom: Math.round(sorted[index - 1].bottom), b: Math.round(sorted[index].top) });
+  for (const list of columns.values()) {
+    for (let index = 1; index < list.length; index += 1) {
+      if (list[index].top < list[index - 1].bottom - 0.5) {
+        overlaps.push({ a: Math.round(list[index - 1].top), aBottom: Math.round(list[index - 1].bottom), b: Math.round(list[index].top) });
+      }
     }
   }
   // The section whose heading is highest but still above the viewport anchor.
@@ -76,7 +86,13 @@ for (const letter of ['M', 'S', 'Z']) {
     button?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   }, letter);
   await page.waitForTimeout(1000);
-  report.jumps.push({ letter, ...(await inspect()) });
+  const heading = await page.evaluate((value) => {
+    const element = document.getElementById(`letter-heading-${value}`);
+    if (!element) return null;
+    const rect = element.getBoundingClientRect();
+    return { top: Math.round(rect.top), inViewport: rect.bottom > 0 && rect.top < window.innerHeight };
+  }, letter);
+  report.jumps.push({ letter, heading, ...(await inspect()) });
 }
 
 // Keyboard: focus the first card, then walk right/down.
