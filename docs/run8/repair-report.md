@@ -121,7 +121,7 @@ first half of the gate. The upgrade half still needs step 3.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Clean install of the full chain | `supabase start` in `~/geegle-run8-db` (project `geegle-run8-qa`, port 58321) | 22 migrations, 44 tables, 129 functions, `are_friends` EXECUTE = true, 4 private buckets |
+| Clean install of the full chain | `supabase start` in `~/geegle-run8-db` (project `geegle-run8-qa`, port 58321) | 22 migrations, 44 tables, 129 functions, `are_friends` EXECUTE = true, 4 private buckets (before 0023; `supabase migration up` then applied 0023 cleanly) |
 | Notifications, end to end over the real HTTP API with real signed-in accounts | `bun scripts/qa/run7c-notifications-db.mjs` | **37 passed, 0 failed, 0 skipped** |
 | Attachments, end to end incl. every negative case | `bun scripts/qa/run7c-attachments-db.mjs` | **43 passed, 2 failed** |
 | Production schema existence | `node scripts/qa/run8-prod-probe.mjs` | 18/44 tables, 3/129 functions |
@@ -152,7 +152,40 @@ desktop; 534 px horizontal overflow at 390 px) must be re-tested against the Run
 8 candidate rather than assumed fixed. Run 7G did add browser checks for exactly
 these two; they are re-run in §6.
 
-## 6. Owner actions required
+## 6. Run 8 results after the repairs
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Attachments (was 43 passed / 2 failed) | `bun scripts/qa/run7c-attachments-db.mjs` | **49 passed, 0 failed, 0 skipped** |
+| Guest browser audit | `node scripts/qa/run8-browser-audit.mjs http://127.0.0.1:4318` | **15 passed, 0 failed** |
+| Authenticated browser audit | `node scripts/qa/run8-authenticated-audit.mjs http://127.0.0.1:4318` | **10 passed, 0 failed** |
+| Unit tests | `bun test tests` | 437 pass, 7 skip, 0 fail |
+| Typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npx eslint .` | 0 errors, 3 pre-existing react-refresh warnings |
+| Build | `npm run build` | exit 0, entry 1,097.39 kB / 305.92 kB gzip |
+| Notifications | `bun scripts/qa/run7c-notifications-db.mjs` | 37 passed, 0 failed |
+
+What the browser audits actually observed:
+
+- the wordmark appears 17 ms after the entry click, is written, held and gone in
+  about 3.8 s, and the library then mounts 63 cards (not 2,700);
+- Settings → Preferences → Startup Animation is checked by default, unchecks, and
+  the next entry opens the library immediately with no overlay;
+- a card's information menu opens at `74,8 280x336`, fully inside a 1366x768
+  viewport, with zero player elements, and closes on Escape;
+- Queue and Collections each appear once, and `scrollWidth == clientWidth` at
+  390 px — the two Run 7H defects do not reproduce on this candidate;
+- Bull-33 is absent from the catalogue;
+- signing in as a disposable account writes a real `geegle_game_ratings` row of
+  four stars, the aggregate reads average 4, the rating survives a reload, and
+  Remove deletes the row; a guest gets zero star buttons and the sign-in prompt;
+- a message from a second account produces an unread count of 3 and a visible
+  badge of 2 on the first account;
+- the attachment suite confirms the object is still present after an unsend, is
+  deleted by the uploader's Storage API call, and that a previously minted
+  signed link then returns 400.
+
+## 7. Owner actions required
 
 1. **Enable a read-only database credential** for `oizdbkxnzwatytxcrvoo`
    (`SUPABASE_DB_URL` with a read-only role, or a Supabase access token) so the

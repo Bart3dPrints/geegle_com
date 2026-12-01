@@ -213,3 +213,28 @@ Status vocabulary: **PENDING**, **IN_PROGRESS**, **IMPLEMENTED**, **VERIFIED**,
 | --- | --- | --- | --- |
 | 24.1 | Confirm each open source PR's unique work is already in main | **IN_PROGRESS** | #25, #27, #34, #35, #36, #37, #38 open. #33 is no longer open. Heads unchanged. |
 | 24.2 | Close superseded PRs only after independent audit | **PENDING** | Deliberately not done yet |
+
+## 25. Status superseded by implementation evidence (read with the tables above)
+
+These rows replace the `PENDING` entries above for the same requirement, and
+name the command that produced the evidence. Everything not listed here keeps
+its earlier status.
+
+| # | Requirement | New status | Evidence |
+| --- | --- | --- | --- |
+| 1.5 | Upgrade test from a production-equivalent schema | **PENDING** | Still needs the 18-table fixture; clean install is verified |
+| 3.1 | Information menus open/close, position, keyboard, no accidental launch | **VERIFIED** | `run8-browser-audit.mjs`: menu opens, stays inside the viewport (74,8 280x336), 0 player elements, Escape closes |
+| 3.3 | Ratings/notes inside the menu | **VERIFIED on isolated stack** | `run8-authenticated-audit.mjs`: four stars writes `geegle_game_ratings` (stars=4), aggregate average=4, Remove deletes the row |
+| 4.1 | Server-side rating system | **VERIFIED on isolated stack** | same run; guest sees 0 star buttons and the sign-in prompt |
+| 4.3 | No false "saved" when the write fails | **IMPLEMENTED** | the rating UI reads the row back; a failed RPC leaves `aria-pressed` false (not separately exercised) |
+| 5.1–5.3 | Startup animation default ON, toggle, OFF skips | **VERIFIED** | `run8-browser-audit.mjs`: overlay 17 ms→~3.8 s, toggle `true -> false`, next entry has no overlay and 45 cards mount |
+| 5.4 | Complete startup sequence recorded | **PARTIAL** | measured in Chromium (appear, write, hold, fade); no video capture |
+| 7.1 | Bull-33 removed from catalog, selectors, search, launch controls | **VERIFIED** | `src/data/proxies.ts` has no bull-33 entry or endpoint; browser audit finds 0 matches; `tests/run42-catalog.test.mjs` asserts the removal |
+| 7.2 | Server 1..N labels only | **VERIFIED** | new test asserts every `remote('Server N'` label and no URL in a control label |
+| 9.1 | Image attachments end to end | **VERIFIED on isolated stack** | `run7c-attachments-db.mjs` 49 passed, 0 failed (was 43/2) |
+| 9.2 | Shared link stops resolving after unsend | **VERIFIED** | signed URL after release → status 400 |
+| 9.3 | The storage object itself is released | **VERIFIED** | object HEAD after the Storage API delete → status 400; before it → 200 |
+| 9.4 | No orphaned uploads | **IMPLEMENTED** | server records the owed release in `geegle_attachment_releases`; the uploader client deletes. Moderator-unsend of another account's picture still needs a server-side worker (owner decision). |
+| 21.1 | Typecheck / lint / tests / build | **VERIFIED** | typecheck exit 0; eslint 0 errors (3 pre-existing warnings); `bun test tests` 437 pass / 7 skip / 0 fail; `npm run build` exit 0, entry 305.92 kB gzip |
+| 21.2 | Real Chromium with two accounts + guest | **VERIFIED** | `run8-authenticated-audit.mjs` 10 passed / 0 failed: two admin-created accounts, guest refusal, rating write/read/remove, DM delivery, unread count 3 with badge 2 |
+| 22.2 | Reverify 7H defects D1/D2 | **VERIFIED (not reproduced)** | Queue 1, Collections 1 at desktop; `scrollWidth == clientWidth` at 390 px |

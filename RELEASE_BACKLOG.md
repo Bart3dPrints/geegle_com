@@ -1,7 +1,32 @@
 # Geegle release backlog
 
-Last updated: 1 December 2026, Run 7G
-(`release/run7-integrated`, draft PR #39).
+Last updated: 1 December 2026, Run 8
+(`fix/run8-production-repair`, draft PR #40).
+
+## Run 8 status (1 December 2026)
+
+Run 7 was merged and deployed (`82320bf`, live at
+`geegle-com-av2k.onrender.com`), but **production runs a Run 6-era database**.
+A read-only probe found 18 of 44 tables and 3 of 129 functions; notifications,
+ratings, notes, collections, queue, presence and receipts do not exist there.
+That single mismatch is why the owner saw broken notifications, ratings and
+game information. Nothing in Run 8 makes production work; only an approved
+migration does.
+
+Repaired and verified on an isolated stack this run: unsending a picture now
+releases the stored object through the Storage API instead of only deleting its
+metadata row (the false proof this backlog must never accept again), the
+information menu can no longer open above the viewport, Bull-33 is withdrawn
+from every surface, and a signed-out visitor no longer calls a manager RPC.
+
+Evidence: notifications 37/37, attachments 49/49, guest browser audit 15/15,
+authenticated browser audit 10/10 (two accounts, real rating writes, real DM
+delivery), unit tests 437 pass / 7 skip / 0 fail, typecheck and build clean.
+See `docs/run8/repair-report.md` and `docs/run8/task-manifest.md`.
+
+Still blocked: the owner must supply read-only production database access and
+authorize the reconciliation; the seven old source PRs stay open until an
+independent audit of this candidate passes.
 
 Nothing here is cancelled. Each item keeps the workstream that owns it, what is
 actually missing, how to reproduce the gap, what it depends on, and what would
