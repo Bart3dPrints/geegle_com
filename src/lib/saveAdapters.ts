@@ -63,6 +63,13 @@ const MAX_DATABASES = 24;
 const MAX_STORES = 64;
 const MAX_RECORDS = 50_000;
 
+/** EmulatorJS keeps three re-downloadable caches (core, ROM, BIOS) apart from
+ *  progress. EmulatorJS 4.2.3 stores all save data - battery saves, save states
+ *  and arcade NVRAM - in the `EmulatorJS-states` database, so that one database
+ *  is the game's progress and everything else here must never be uploaded as a
+ *  save or deleted by a restore. */
+const RUNTIME_CACHE_DATABASES = new Set(['EmulatorJS-core', 'EmulatorJS-roms', 'EmulatorJS-bios']);
+
 /** Thrown when account storage cannot be isolated; the game must not open. */
 export class IsolationError extends Error {}
 
@@ -212,6 +219,11 @@ function genericAdapter(gameId: string, path: string): SaveAdapter {
     return (await listDatabases()).filter((name) => name.startsWith(prefix) && name.length > prefix.length);
   }
 
+  async function ownedProgressDatabases(userId: string): Promise<string[]> {
+    const prefix = prefixFor(userId);
+    return (await ownedDatabases(userId)).filter((name) => !RUNTIME_CACHE_DATABASES.has(name.slice(prefix.length)));
+  }
+
   return {
     launchPath(userId) {
       return userId ? `${path}?geegle_profile=${encodeURIComponent(userId)}&geegle_game=${encodeURIComponent(gameId)}` : path;
@@ -220,11 +232,11 @@ function genericAdapter(gameId: string, path: string): SaveAdapter {
       if (!userId) return null;
       const values = readScoped(gameId, userId);
       const databases: SerializedDatabase[] = [];
-      for (const name of await ownedDatabases(userId)) {
+      for (const name of await ownedProgressDatabases(userId)) {
         const dump = await dumpDatabase(name);
-        // Empty stores mean the game had not written anything yet; uploading
-        // them would replace a real save with an empty schema.
-        if (dump && dump.stores.length) databases.push(dump);
+        // A mounted but untouched DB has schema only. Uploading it would
+        // replace a real save with an empty one and defeat "nothing to save".
+        if (dump?.stores.some((store) => store.records.length)) databases.push(dump);
       }
       if (!Object.keys(values).length && !databases.length) return null;
       return { format: 'geegle-storage-v3', gameId, localStorage: values, indexedDB: databases };
@@ -274,7 +286,7 @@ function genericAdapter(gameId: string, path: string): SaveAdapter {
       // databases saved with it replace the local copies, and stale ones go.
       // An empty list never deletes anything (empty-save protection).
       if (databases.length) {
-        for (const name of await ownedDatabases(userId)) {
+        for (const name of await ownedProgressDatabases(userId)) {
           if (restored.includes(name)) continue;
           await deleteDatabase(name);
         }
@@ -284,7 +296,7 @@ function genericAdapter(gameId: string, path: string): SaveAdapter {
       // Scoped keys and databases only: another account's data, another game's
       // data and platform keys are unreachable by construction.
       for (const key of scopedKeys(gameId, userId)) localStorage.removeItem(key);
-      for (const name of await ownedDatabases(userId)) await deleteDatabase(name);
+      for (const name of await ownedProgressDatabases(userId)) await deleteDatabase(name);
     },
     async isolate(userId) {
       // Every database this game writes carries the account in its name, so

@@ -1,7 +1,8 @@
 import type { GameEntry } from '../types';
 import { adapterFor } from './saveAdapters';
-import { CROSS_ORIGIN_GAMES, ENGINE_BY_GAME, INJECTABLE_GAMES, OVERSIZE_GAMES } from '../data/saveCoverage';
+import { CROSS_ORIGIN_GAMES, EMULATOR_CORE_BY_GAME, ENGINE_BY_GAME, INJECTABLE_GAMES, OVERSIZE_GAMES } from '../data/saveCoverage';
 import type { SaveEngine } from '../data/saveCoverage';
+import { architectureForCore } from './emulatorArchitectures';
 
 /**
  * What we actually know about a game's cloud saves.
@@ -64,6 +65,10 @@ export function saveSupportFor(game: GameEntry): SaveSupport {
   if (VERIFIED_GAMES.has(game.id)) return 'verified';
   const engine = ENGINE_BY_GAME[game.id];
   if (engine && VERIFIED_MECHANISMS.has(engine)) return 'engine-compatible';
+  // Every EmulatorJS wrapper shares one persistence path (the
+  // `EmulatorJS-states` database), so an emulator game is mechanism-compatible
+  // even though this particular ROM was never played by a human.
+  if (EMULATOR_CORE_BY_GAME[game.id]) return 'engine-compatible';
   return 'injectable';
 }
 
@@ -81,6 +86,14 @@ export function supportLabel(support: SaveSupport, game?: GameEntry): string {
     case 'verified':
       return 'Progress verified in this game';
     case 'engine-compatible': {
+      const emulator = game ? EMULATOR_CORE_BY_GAME[game.id] : undefined;
+      const architecture = architectureForCore(emulator);
+      if (architecture) {
+        const progress = architecture.progress === 'save-states-only'
+          ? 'save states'
+          : `${architecture.label} ${architecture.progress === 'memory-card' ? 'memory card' : architecture.progress === 'nvram' ? 'NVRAM and save states' : 'battery save'} and save states`;
+        return `Cloud save via EmulatorJS ${progress} (game not individually played)`;
+      }
       const engine = game ? ENGINE_BY_GAME[game.id] : undefined;
       return engine
         ? `Cloud save via ${MECHANISM_LABEL[engine]} (game not individually played)`
