@@ -156,7 +156,6 @@ clboxhead2playrooms|Boxhead 2 Playrooms|action
 clboxheadnightmare|Boxhead Nightmare|action
 clboxinglive2|Boxing Live 2|sports
 clboxingrandom|Boxing Random|sports
-clboxinglive-2|Boxinglive 2|sports
 clbrainrot|Brain Rot|casual
 clbrawlsimulator3d|Brawl Simulator 3D|simulation
 clbrawlstars|Brawl Stars|action

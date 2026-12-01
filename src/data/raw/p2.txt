@@ -17,7 +17,6 @@ clpokeemeraldexceeded|Pokemon Emerald Exceeded|pokemon
 clpokeemeraldhorizons|Pokemon Emerald Horizons|pokemon
 clpokeemeraldimperium|Pokemon Emerald Imperium|pokemon
 clpokeemeraldrandom|Pokemon Emerald Random|pokemon
-clpokeemeraldrogue|Pokemon Emerald Rogue|pokemon
 clpokeemeraldz|Pokemon Emerald Z|pokemon
 clpokefiregold|Pokemon FireGold|pokemon
 clpokeflora|Pokemon Flora|pokemon

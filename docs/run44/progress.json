@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/run44/build-metadata.mjs",
-  "catalogTotal": 2708,
+  "catalogTotal": 2684,
   "batches": [
     {
       "file": "batch-a.json",
@@ -114,7 +114,7 @@
       "file": "batch-s.json",
       "batch": "batch-s",
       "researchedOn": "2026-11-29",
-      "games": 45
+      "games": 44
     },
     {
       "file": "batch-t.json",
@@ -126,7 +126,7 @@
       "file": "batch-u.json",
       "batch": "batch-u",
       "researchedOn": "2026-11-29",
-      "games": 45
+      "games": 44
     },
     {
       "file": "batch-v.json",
@@ -884,7 +884,7 @@
     },
     "clBFDIBranches": {
       "aliases": [
-        "partial"
+        "BFDI Branches"
       ],
       "batch": "batch-s",
       "id": "clBFDIBranches",
@@ -1215,25 +1215,6 @@
         }
       ],
       "status": "partial"
-    },
-    "cladofai": {
-      "aliases": [
-        "DFI"
-      ],
-      "batch": "derived",
-      "id": "cladofai",
-      "sources": [
-        {
-          "kind": "catalog-title",
-          "note": "acronym derived from the shelf title"
-        },
-        {
-          "kind": "local-artifact",
-          "note": "Unity build productName \"A Dance of Fire And Ice\", companyName \"fizzd\"",
-          "url": "https://cdn.jsdelivr.net/gh/udbsite/adofai@f170efcb1b532312817e69f26ce3f84c99940238/Build/adofaiii4.json"
-        }
-      ],
-      "status": "derived"
     },
     "cladvancewars2": {
       "aliases": [
@@ -3173,31 +3154,6 @@
       "notes": "- ------ unknown No verifiable page found.",
       "status": "unknown"
     },
-    "clbfdibranches": {
-      "aliases": [
-        "partial"
-      ],
-      "batch": "batch-s",
-      "id": "clbfdibranches",
-      "inputs": [
-        "keyboard",
-        "controller"
-      ],
-      "localMultiplayer": true,
-      "multiplayer": true,
-      "notes": "Same build as the BFDI Branches entry; separate catalog row.",
-      "playersMax": 4,
-      "playersMin": 1,
-      "singleplayer": true,
-      "sources": [
-        {
-          "kind": "publisher",
-          "note": "Same build as the BFDI Branches entry; separate catalog row.",
-          "url": "https://teambranches.itch.io/bfdi-branches"
-        }
-      ],
-      "status": "partial"
-    },
     "clbig_time_butter_baron": {
       "aliases": [
         "BTBB"
@@ -4237,12 +4193,13 @@
       ],
       "status": "verified"
     },
-    "clboxinglive-2": {
+    "clboxinglive2": {
       "aliases": [
-        "Boxing Live 2"
+        "Boxing Live 2",
+        "Boxinglive 2"
       ],
       "batch": "batch-t",
-      "id": "clboxinglive-2",
+      "id": "clboxinglive2",
       "inputs": [
         "keyboard",
         "mouse"
@@ -4256,20 +4213,6 @@
         }
       ],
       "status": "partial"
-    },
-    "clboxinglive2": {
-      "aliases": [
-        "BL2"
-      ],
-      "batch": "derived",
-      "id": "clboxinglive2",
-      "sources": [
-        {
-          "kind": "catalog-title",
-          "note": "acronym derived from the shelf title"
-        }
-      ],
-      "status": "derived"
     },
     "clbrainrot": {
       "aliases": [
@@ -5047,20 +4990,6 @@
       ],
       "batch": "derived",
       "id": "clcartoonnetworktabletennis",
-      "sources": [
-        {
-          "kind": "catalog-title",
-          "note": "acronym derived from the shelf title"
-        }
-      ],
-      "status": "derived"
-    },
-    "clcartoonnetworktabletennisultimatetournament": {
-      "aliases": [
-        "CNTTUT"
-      ],
-      "batch": "derived",
-      "id": "clcartoonnetworktabletennisultimatetournament",
       "sources": [
         {
           "kind": "catalog-title",
@@ -6721,15 +6650,6 @@
       ],
       "batch": "batch-u",
       "id": "clcs1-6",
-      "notes": "- ------ unknown Listing and version not uniquely identified.",
-      "status": "unknown"
-    },
-    "clcs6": {
-      "aliases": [
-        "unknown"
-      ],
-      "batch": "batch-u",
-      "id": "clcs6",
       "notes": "- ------ unknown Listing and version not uniquely identified.",
       "status": "unknown"
     },
@@ -15706,20 +15626,6 @@
       "notes": "Alien Hominid (Classic) - ------ unknown No verifiable page for the classic browser edition.",
       "status": "unknown"
     },
-    "clortalkombat4": {
-      "aliases": [
-        "MK4"
-      ],
-      "batch": "derived",
-      "id": "clortalkombat4",
-      "sources": [
-        {
-          "kind": "catalog-title",
-          "note": "acronym derived from the shelf title"
-        }
-      ],
-      "status": "derived"
-    },
     "clpacmansuperfast": {
       "aliases": [
         "PMSF"
@@ -16461,20 +16367,6 @@
       ],
       "batch": "derived",
       "id": "clpokeemeraldrandom",
-      "sources": [
-        {
-          "kind": "catalog-title",
-          "note": "acronym derived from the shelf title"
-        }
-      ],
-      "status": "derived"
-    },
-    "clpokeemeraldrogue": {
-      "aliases": [
-        "PER"
-      ],
-      "batch": "derived",
-      "id": "clpokeemeraldrogue",
       "sources": [
         {
           "kind": "catalog-title",
@@ -17400,20 +17292,6 @@
       ],
       "batch": "derived",
       "id": "clpraxisfighterx",
-      "sources": [
-        {
-          "kind": "catalog-title",
-          "note": "acronym derived from the shelf title"
-        }
-      ],
-      "status": "derived"
-    },
-    "clprebronzeage": {
-      "aliases": [
-        "PBA"
-      ],
-      "batch": "derived",
-      "id": "clprebronzeage",
       "sources": [
         {
           "kind": "catalog-title",
@@ -20336,20 +20214,6 @@
       ],
       "status": "partial"
     },
-    "clsupermariobros3real": {
-      "aliases": [
-        "SMB3"
-      ],
-      "batch": "derived",
-      "id": "clsupermariobros3real",
-      "sources": [
-        {
-          "kind": "catalog-title",
-          "note": "acronym derived from the shelf title"
-        }
-      ],
-      "status": "derived"
-    },
     "clsupermariokart": {
       "aliases": [
         "SMK"
@@ -20697,20 +20561,6 @@
         }
       ],
       "status": "partial"
-    },
-    "clsupersmashflash2butdifversion": {
-      "aliases": [
-        "SSF2"
-      ],
-      "batch": "derived",
-      "id": "clsupersmashflash2butdifversion",
-      "sources": [
-        {
-          "kind": "catalog-title",
-          "note": "acronym derived from the shelf title"
-        }
-      ],
-      "status": "derived"
     },
     "clsupertiltbros": {
       "aliases": [
@@ -21299,20 +21149,6 @@
       ],
       "batch": "derived",
       "id": "clthisistheonlylevel",
-      "sources": [
-        {
-          "kind": "catalog-title",
-          "note": "acronym derived from the shelf title"
-        }
-      ],
-      "status": "derived"
-    },
-    "clthisistheonlylevel2": {
-      "aliases": [
-        "TIOL2"
-      ],
-      "batch": "derived",
-      "id": "clthisistheonlylevel2",
       "sources": [
         {
           "kind": "catalog-title",
@@ -23927,7 +23763,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -23958,26 +23794,6 @@
         "onlineMultiplayer"
       ],
       "sources": 1,
-      "outstanding": null
-    },
-    {
-      "id": "cladarkroom",
-      "title": "A Dark Room",
-      "status": "unknown",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unknown",
-      "unknownFields": [
-        "platform",
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
       "outstanding": null
     },
     {
@@ -24022,27 +23838,6 @@
       ],
       "sources": 1,
       "outstanding": "Developer lists point-and-click mouse play."
-    },
-    {
-      "id": "cladofai",
-      "title": "A Dance of Fire and Ice",
-      "status": "derived",
-      "batch": "derived",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 2,
-      "outstanding": null
     },
     {
       "id": "cladvancewars",
@@ -24558,25 +24353,6 @@
       "outstanding": "- ------ unknown No verifiable page found."
     },
     {
-      "id": "claltered-beast",
-      "title": "Altered Beast",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "genesis",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
       "id": "clamaze",
       "title": "Amaze",
       "status": "unknown",
@@ -24774,7 +24550,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -27482,27 +27258,6 @@
       "outstanding": "- ------ unknown No verifiable page found."
     },
     {
-      "id": "clbfdibranches",
-      "title": "BFDI Branches",
-      "status": "partial",
-      "batch": "batch-s",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "players",
-        "inputs"
-      ],
-      "platform": "html5",
-      "unknownFields": [
-        "onlineMultiplayer"
-      ],
-      "sources": 1,
-      "outstanding": "Same build as the BFDI Branches entry; separate catalog row."
-    },
-    {
       "id": "clbig_time_butter_baron",
       "title": "Big Time Butter Baron",
       "status": "derived",
@@ -27511,7 +27266,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -28579,25 +28334,6 @@
       "outstanding": "Documents keyboard controls and mobile support."
     },
     {
-      "id": "clbmx2",
-      "title": "BMX 2",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "gba",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
       "id": "clbntts",
       "title": "Bntts",
       "status": "unknown",
@@ -29117,11 +28853,11 @@
       "outstanding": "Single-player control set only."
     },
     {
-      "id": "clboxinglive-2",
-      "title": "Boxinglive 2",
+      "id": "clboxinglive2",
+      "title": "Boxing Live 2",
       "status": "partial",
       "batch": "batch-t",
-      "aliases": 1,
+      "aliases": 2,
       "verifiedFields": [
         "aliases",
         "inputs"
@@ -29136,27 +28872,6 @@
       ],
       "sources": 1,
       "outstanding": "Publisher documents a solo career with keyboard controls."
-    },
-    {
-      "id": "clboxinglive2",
-      "title": "Boxing Live 2",
-      "status": "derived",
-      "batch": "derived",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 1,
-      "outstanding": null
     },
     {
       "id": "clboxingrandom",
@@ -29323,7 +29038,7 @@
         "players",
         "inputs"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [],
       "sources": 2,
       "outstanding": "Single-player Flash tower defence; mouse placement with the Escape key documented."
@@ -30164,27 +29879,6 @@
     {
       "id": "clcartoonnetworktabletennis",
       "title": "Cartoon Network: Table Tennis Ultimate Tournament",
-      "status": "derived",
-      "batch": "derived",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 1,
-      "outstanding": null
-    },
-    {
-      "id": "clcartoonnetworktabletennisultimatetournament",
-      "title": "Cartoon Network Table Tennis Ultimate Tournament",
       "status": "derived",
       "batch": "derived",
       "aliases": 1,
@@ -32882,27 +32576,6 @@
       "outstanding": "- ------ unknown Listing and version not uniquely identified."
     },
     {
-      "id": "clcs6",
-      "title": "CS 6",
-      "status": "unknown",
-      "batch": "batch-u",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": "- ------ unknown Listing and version not uniquely identified."
-    },
-    {
       "id": "clcsds",
       "title": "CSDS",
       "status": "derived",
@@ -33635,7 +33308,7 @@
         "aliases",
         "inputs"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "singleplayer",
@@ -35115,25 +34788,6 @@
         "onlineMultiplayer"
       ],
       "sources": 1,
-      "outstanding": null
-    },
-    {
-      "id": "cldownthemountain",
-      "title": "Down the Mountain",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
       "outstanding": null
     },
     {
@@ -37863,25 +37517,6 @@
       "outstanding": null
     },
     {
-      "id": "clff3",
-      "title": "Final Fantasy III",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "nds",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
       "id": "clff6",
       "title": "FF6",
       "status": "derived",
@@ -38136,25 +37771,6 @@
       "aliases": 0,
       "verifiedFields": [],
       "platform": "gba",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
-      "id": "clfifa2000-1",
-      "title": "FIFA 2000",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "gb",
       "unknownFields": [
         "players",
         "inputs",
@@ -41174,7 +40790,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -42713,25 +42329,6 @@
       "outstanding": null
     },
     {
-      "id": "clgrannyy",
-      "title": "Granny Y",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
       "id": "clgranturismo",
       "title": "Gran Turismo",
       "status": "derived",
@@ -43368,25 +42965,6 @@
       "aliases": 0,
       "verifiedFields": [],
       "platform": "genesis",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
-      "id": "clgxclient",
-      "title": "GX Client",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
       "unknownFields": [
         "players",
         "inputs",
@@ -45078,7 +44656,7 @@
         "players",
         "inputs"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [],
       "sources": 1,
       "outstanding": "Encyclopedia lists single-player point-and-click play."
@@ -45092,7 +44670,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -45218,7 +44796,7 @@
         "players",
         "inputs"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "multiplayer",
         "localMultiplayer",
@@ -50101,7 +49679,7 @@
       "batch": null,
       "aliases": 0,
       "verifiedFields": [],
-      "platform": "gba",
+      "platform": "wonderswan",
       "unknownFields": [
         "players",
         "inputs",
@@ -53418,7 +52996,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -54341,27 +53919,6 @@
       "outstanding": "Alien Hominid (Classic) - ------ unknown No verifiable page for the classic browser edition."
     },
     {
-      "id": "clortalkombat4",
-      "title": "Mortal Kombat 4 (Alt)",
-      "status": "derived",
-      "batch": "derived",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "n64",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 1,
-      "outstanding": null
-    },
-    {
       "id": "closu",
       "title": "Osu",
       "status": "derived",
@@ -54847,7 +54404,7 @@
         "players",
         "inputs"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "multiplayer",
         "localMultiplayer",
@@ -54859,25 +54416,6 @@
     {
       "id": "clpapapizzagoody",
       "title": "Papa's Pizzeria (Good)",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
-      "id": "clpapapizzamamamia",
-      "title": "Papa's Pizzeria (Mama Mia)",
       "status": "derived",
       "batch": null,
       "aliases": 0,
@@ -56328,25 +55866,6 @@
       "outstanding": null
     },
     {
-      "id": "clpizzapapa",
-      "title": "Pizza Papa",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
       "id": "clpizzatower",
       "title": "Pizza Tower",
       "status": "derived",
@@ -57085,27 +56604,6 @@
     {
       "id": "clpokeemeraldrandom",
       "title": "Pokemon Emerald Random",
-      "status": "derived",
-      "batch": "derived",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "gba",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 1,
-      "outstanding": null
-    },
-    {
-      "id": "clpokeemeraldrogue",
-      "title": "Pokemon Emerald Rogue",
       "status": "derived",
       "batch": "derived",
       "aliases": 1,
@@ -59519,7 +59017,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -59591,27 +59089,6 @@
     {
       "id": "clpraxisfighterx",
       "title": "Praxis Fighter X",
-      "status": "derived",
-      "batch": "derived",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 1,
-      "outstanding": null
-    },
-    {
-      "id": "clprebronzeage",
-      "title": "Pre Bronze Age",
       "status": "derived",
       "batch": "derived",
       "aliases": 1,
@@ -59998,25 +59475,6 @@
         "onlineMultiplayer"
       ],
       "sources": 1,
-      "outstanding": null
-    },
-    {
-      "id": "clpvz",
-      "title": "Plants vs. Zombies",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
       "outstanding": null
     },
     {
@@ -60429,25 +59887,6 @@
     {
       "id": "clragdolldrop",
       "title": "Ragdoll Drop",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
-      "id": "clragdollhit",
-      "title": "Ragdoll Hit",
       "status": "derived",
       "batch": null,
       "aliases": 0,
@@ -61875,7 +61314,7 @@
       "batch": null,
       "aliases": 0,
       "verifiedFields": [],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -63026,7 +62465,7 @@
       "batch": null,
       "aliases": 0,
       "verifiedFields": [],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -67957,7 +67396,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -68487,7 +67926,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -69643,27 +69082,6 @@
       "outstanding": "This is the GBA release: turn-taking SMB3 play plus a four-player Mario Bros. mode over link play."
     },
     {
-      "id": "clsupermariobros3real",
-      "title": "Super Mario Bros 3 (Real)",
-      "status": "derived",
-      "batch": "derived",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "nes",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 1,
-      "outstanding": null
-    },
-    {
       "id": "clsupermariokart",
       "title": "Super Mario Kart",
       "status": "derived",
@@ -70281,27 +69699,6 @@
       ],
       "sources": 2,
       "outstanding": "MobyGames documents 1-4 offline players plus online play for the downloadable release. The official FAQ limits gamepad support to that release and the browser build's networking is unverified, so online multiplayer stays unknown here."
-    },
-    {
-      "id": "clsupersmashflash2butdifversion",
-      "title": "Super Smash Flash 2 (Alt Version)",
-      "status": "derived",
-      "batch": "derived",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "flash",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 1,
-      "outstanding": null
     },
     {
       "id": "clsuperstreetfighter2turbojp",
@@ -71157,7 +70554,7 @@
       "batch": null,
       "aliases": 0,
       "verifiedFields": [],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -71823,7 +71220,7 @@
         "players",
         "inputs"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [],
       "sources": 2,
       "outstanding": "A single-player survival game with keyboard and mouse controls."
@@ -71837,7 +71234,7 @@
       "verifiedFields": [
         "aliases"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -72034,27 +71431,6 @@
         "aliases"
       ],
       "platform": "html5",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 1,
-      "outstanding": null
-    },
-    {
-      "id": "clthisistheonlylevel2",
-      "title": "This Is the Only Level 2",
-      "status": "derived",
-      "batch": "derived",
-      "aliases": 1,
-      "verifiedFields": [
-        "aliases"
-      ],
-      "platform": "flash",
       "unknownFields": [
         "players",
         "inputs",
@@ -76534,25 +75910,6 @@
       "platform": "unknown",
       "unknownFields": [
         "platform",
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
-      "id": "colorbox-mustard",
-      "title": "Colorbox Mustard",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "external",
-      "unknownFields": [
         "players",
         "inputs",
         "singleplayer",

@@ -22,7 +22,9 @@ import type { GameEntry } from '../types';
 
 /** Official Krillion embed (documented at krillion.cc/embed-guide/). */
 export const KRILLION: GameEntry = {
-  id: 'krillion',
+  // Stable catalog ID shared with the legacy row so Games, Apps, search,
+  // favorites and history all resolve to one card.
+  id: 'clkrillion',
   title: 'Krillion',
   path: '/games/krillion.html',
   categories: ['puzzle', 'casual'],

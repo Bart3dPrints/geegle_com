@@ -256,7 +256,6 @@ clgranny22|Granny 22|horror
 clgranny3|Granny 3|horror
 clgrannycreepy|Granny Creepy|horror
 clgrannynightmare|Granny Nightmare|horror
-clgrannyy|Granny Y|horror
 clgranturismo|Gran Turismo|racing
 clgranturismo2|Gran Turismo 2|racing
 clgrassmowing|Grass Mowing|simulation

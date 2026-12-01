@@ -105,6 +105,12 @@ export function detectPlatform(html) {
   if (/player\.load\(\s*['"][^'"]+\.swf/i.test(source)) {
     return { platform: 'flash', evidence: 'artifact loads a .swf through the Flash player' };
   }
+  if (/(?:swfUrl|gameUrl)\s*:\s*["'][^"']+\.swf/i.test(source)) {
+    return { platform: 'flash', evidence: 'artifact declares a .swf URL for a Flash runtime' };
+  }
+  if (/<(?:object|embed)\b[^>]+(?:data|src)=["'][^"']+\.swf/i.test(source)) {
+    return { platform: 'flash', evidence: 'artifact embeds a .swf object' };
+  }
   if (/<canvas|requestAnimationFrame|createElement\(['"]canvas['"]\)/i.test(source)) {
     return { platform: 'html5', evidence: 'artifact is a self-contained HTML5 build' };
   }

@@ -1,25 +1,19 @@
 # Restored after the owner reversed the duplicate-removal direction.
 # id|title|categories
-cladofai|A Dance of Fire and Ice|arcade
-cladarkroom|A Dark Room|arcade
 claftertheweek|After the Week|arcade
 clahoysurvival|Ahoy Survival|arcade
 clai|AI|arcade
 clormmimastickwithclsoitcanberememberedoyeahclalienhominid|Alien Hominid (Classic)|arcade
 clalienhominidgba|Alien Hominid GBA|arcade
-claltered-beast|Altered Beast|arcade
 clanemonesfall|Anemone Fall|arcade
 clarchesspelago|Archipelago|arcade
 clasdutydemands|As Duty Demands|arcade
 clbaldiepstein|Bald Iepstein|arcade
 clbejeweledtwistflash|Be Jeweled Twist Flash|arcade
 clbejeweledtwistds|Bejeweled Twist DS|arcade
-clbfdibranches|BFDI Branches|arcade
 clblastronaut|Bl Astronaut|arcade
 clblackknight|Black Knight|arcade
 clbloonstd6scratch|Bloons Td 6 Scratch|arcade
-clbmx2|BMX 2|arcade
-clcartoonnetworktabletennisultimatetournament|Cartoon Network Table Tennis Ultimate Tournament|arcade
 clchoroqwonderful|Ch Oro Qwonderful|arcade
 clfactoryballs|Factory Balls|puzzle,casual
 clfactoryballs2|Factory Balls 2|puzzle,casual
@@ -28,13 +22,12 @@ clfactoryballs4|Factory Balls 4|puzzle,casual
 clfairytalevsonepiece|Fairytale vs One Piece|arcade
 clfallguys|Fall Guys|arcade
 clfallout|Fallout|adventure,sandbox
-clff3|Final Fantasy III|arcade
 clfuschiax|Fu Schia X|arcade
 clfunkinmix|Funk in Mix|arcade
-clgxclient|GX Client|arcade
 clicantbelievegoogleflaggedmeforthenameofthefilelol|Icant Believe Google Flagged Me for the Name of the File LOL|arcade
 cljacksmithencryptedorsmthn|Jack Smith Encrypted|arcade
 clkengriffeyjrpresentsmajorleaguebaseball|Ken Griffey Jr Presents Major League Baseball|arcade
+clkengriffeyjr|Ken Griffey Jr. Baseball|sports
 clkilltheiceagebabyadventure|Kill the Ice Age Baby Adventure|arcade
 clmegacd|Megacd|arcade
 clmetalsonichyperdrive|Metal Sonic Hyperdrive|retro,platformer
