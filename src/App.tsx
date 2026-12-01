@@ -67,6 +67,9 @@ const AppsGrid = deferred(
 const GamePlayer = deferred(
   lazy(() => import('./components/GamePlayer').then((module) => ({ default: module.GamePlayer }))),
 );
+const ExternalAppPlayer = deferred(
+  lazy(() => import('./components/ExternalAppPlayer').then((module) => ({ default: module.ExternalAppPlayer }))),
+);
 const YouTubeApp = deferred(
   lazy(() => import('./components/YouTubeApp').then((module) => ({ default: module.YouTubeApp }))),
 );
@@ -133,6 +136,7 @@ const Settings = deferred(
 );
 import { SearchLanding } from './components/SearchLanding';
 import { PROXY_SERVICES, proxyUrl } from './data/proxies';
+import { isRemoteExternal } from './lib/externalFrame';
 import { DEFAULT_APPEARANCE, readCachedAppearance, type LandingAppearance } from './landing/appearance';
 import type { CloudSaveHandle } from './lib/cloudSaves';
 import { searchIndex } from './lib/search';
@@ -1165,9 +1169,10 @@ export default function App() {
   // Every proxy launch shows the safety notice first; the destination opens
   // only after the user confirms.
   const launchProxy = async (serviceId: string, index: number) => {
-    if (!await closeGame()) return;
+    if (pendingProxy || !await closeGame()) return;
     const service = PROXY_SERVICES.find((s) => s.id === serviceId);
-    if (!service) return;
+    const endpoint = service?.endpoints[index] ?? service?.endpoints[0];
+    if (!service || !endpoint || endpoint.available === false) return;
     setPendingProxy({ url: proxyUrl(service, index), title: service.name });
   };
 
@@ -1922,9 +1927,21 @@ export default function App() {
         <ReportIssueDialog game={custom.reportGame} onClose={() => custom.setReportGame(null)} />
       )}
 
-      {(active || activeProxy) && (
+      {(active || activeProxy) && (activeProxy || (active && isRemoteExternal(active.path)) ? (
+        <ExternalAppPlayer
+          key={JSON.stringify(['external', userId, active?.id, activeProxy?.url])}
+          entry={activeProxy ? null : active}
+          proxy={activeProxy}
+          onExit={() => {
+            setActive(null);
+            setActiveProxy(null);
+          }}
+          onToggleFavorite={() => active && toggleFav(active.id)}
+          isFavorite={active ? favorites.includes(active.id) : false}
+        />
+      ) : (
         <GamePlayer
-          key={JSON.stringify([userId, active?.id, activeProxy?.url])}
+          key={JSON.stringify([userId, active?.id])}
           entry={active}
           proxy={activeProxy}
           userId={userId}
@@ -1938,7 +1955,7 @@ export default function App() {
             saveHandleRef.current = handle;
           }}
         />
-      )}
+      ))}
 
       <main
         className={
