@@ -5,7 +5,16 @@
 // even if the client asks. Guests are asked to sign in; nothing private is
 // fetched until an account exists.
 
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -81,6 +90,7 @@ import {
   reportMessage,
   resolveReportAsModerator,
   setPinned as setConversationPinned,
+  sortConversations,
   transferOwnership,
   unreadBadge,
   unsendMessage,
@@ -105,6 +115,11 @@ import { GameArt } from './GameArt';
 import { Avatar } from './Avatar';
 import { ProfileView } from './ProfileView';
 import { parseSharedCollectionMessage, parseSharedGame } from '../lib/gameShare';
+import {
+  loadNotificationUnread,
+  markNotificationsForConversation,
+  setNotificationUnread,
+} from '../lib/notifications';
 
 /**
  * A shared game or collection renders as a real card with its artwork and name.
@@ -700,6 +715,7 @@ export function Chat({
   const [savedBusy, setSavedBusy] = useState(false);
   const [profileUser, setProfileUser] = useState<string | null>(null);
   const [atBottom, setAtBottom] = useState(true);
+  const [newBelow, setNewBelow] = useState(false);
   const [mentionQuery, setMentionQuery] = useState<string | null>(null);
   const [suggestionIndex, setSuggestionIndex] = useState(0);
 
@@ -708,8 +724,12 @@ export function Chat({
   const resizeStart = useRef<{ x: number; width: number } | null>(null);
 
   const threadRef = useRef<HTMLDivElement>(null);
-  const stateRef = useRef({ selectedId, hasMore });
-  stateRef.current = { selectedId, hasMore };
+  // Reading position is a ref as well as state: Realtime callbacks need the
+  // current value without re-subscribing on every scroll event.
+  const stickToBottom = useRef(true);
+  const pendingAnchor = useRef<{ height: number; top: number } | null>(null);
+  const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom });
+  stateRef.current = { selectedId, hasMore, loadedId, atBottom };
   const threadTicket = useRef(0);
   const typingSentAt = useRef(0);
   const handledInitial = useRef(false);
@@ -733,17 +753,18 @@ export function Chat({
     [conversations, selectedId],
   );
 
-  const refreshConversations = useCallback(async () => {
-    if (!userId) return;
+  const refreshConversations = useCallback(async (): Promise<ChatConversation[] | null> => {
+    if (!userId) return null;
     const result = await loadConversations();
     if (!result.ok) {
       setError(result.error ?? 'Conversations could not be loaded.');
       setLoading(false);
-      return;
+      return null;
     }
     setError(null);
     setConversations(result.data ?? []);
     setLoading(false);
+    return result.data ?? [];
   }, [userId]);
 
   const loadThread = useCallback(async (id: string) => {
@@ -793,8 +814,18 @@ export function Chat({
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         const current = stateRef.current;
-        if (current.selectedId && !current.hasMore) void loadThread(current.selectedId);
-        void refreshConversations();
+        // Only the reader who is already at the bottom is moved. Someone
+        // reading earlier messages keeps their place and gets a badge instead.
+        if (current.selectedId && current.loadedId === current.selectedId && current.atBottom) {
+          void loadThread(current.selectedId);
+        }
+        void refreshConversations().then((rows) => {
+          if (!rows) return;
+          const now = stateRef.current;
+          if (!now.selectedId || now.atBottom) return;
+          const conversation = rows.find((entry) => entry.id === now.selectedId);
+          if (conversation && conversation.unread > 0) setNewBelow(true);
+        });
         if (current.selectedId) void loadTyping(current.selectedId).then(setTypingUsers);
       }, 250);
     });
@@ -843,8 +874,17 @@ export function Chat({
     setHasMore(false);
     setThreadError(null);
     setTypingUsers([]);
+    stickToBottom.current = true;
+    pendingAnchor.current = null;
+    setAtBottom(true);
+    setNewBelow(false);
     void loadThread(selectedId);
     void loadTyping(selectedId).then(setTypingUsers);
+    // Opening the conversation is reading it: clear the notifications that
+    // pointed here even when the unread counter was already zero.
+    void markNotificationsForConversation(selectedId)
+      .then(() => loadNotificationUnread())
+      .then(setNotificationUnread);
     // Members power the mention list as well as the member picker.
     void loadMembers(selectedId).then((result) => {
       if (result.ok) setMembers(result.data ?? []);
@@ -855,7 +895,11 @@ export function Chat({
     if (!selectedId || loadedId !== selectedId) return;
     const conversation = conversations.find((entry) => entry.id === selectedId);
     if (!conversation || conversation.unread === 0) return;
-    void markRead(selectedId).then(() => refreshConversations());
+    void markRead(selectedId).then(async () => {
+      await markNotificationsForConversation(selectedId);
+      setNotificationUnread(await loadNotificationUnread());
+      await refreshConversations();
+    });
   }, [selectedId, loadedId, conversations, refreshConversations]);
 
   // Delivery means the recipient's session actually received the thread.
@@ -875,7 +919,9 @@ export function Chat({
     );
     if (!awaiting) return;
     const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') void loadThread(selectedId);
+      // Never replace the list under a reader who has scrolled up: their
+      // position would shift. Receipts catch up when they return to the end.
+      if (document.visibilityState === 'visible' && stickToBottom.current) void loadThread(selectedId);
     }, 4000);
     return () => window.clearInterval(timer);
   }, [selectedId, loadedId, selected?.kind, messages, loadThread, userId]);
@@ -924,11 +970,22 @@ export function Chat({
     };
   }, [backgroundConversationId]);
 
-  useEffect(() => {
+  // Scroll policy, in one place:
+  //  * a prepended page keeps the reader's anchor (distance from the bottom),
+  //  * a new message only follows when the reader is already at the bottom,
+  //  * a jump target is positioned by its own effect.
+  useLayoutEffect(() => {
     const element = threadRef.current;
-    if (!element || hasMore) return;
-    element.scrollTop = element.scrollHeight;
-  }, [messages, hasMore, selectedId]);
+    if (!element) return;
+    const anchor = pendingAnchor.current;
+    if (anchor) {
+      pendingAnchor.current = null;
+      element.scrollTop = anchor.top + (element.scrollHeight - anchor.height);
+      return;
+    }
+    if (focusId) return;
+    if (stickToBottom.current) element.scrollTop = element.scrollHeight;
+  }, [messages, focusId]);
 
   // After jumping to a message, it is the newest one we render.
   useEffect(() => {
@@ -939,12 +996,13 @@ export function Chat({
     return () => window.clearTimeout(timer);
   }, [focusId, messages]);
 
-  // Typing indicators are polled; they expire server-side after 10 seconds.
+  // Realtime delivers typing rows; this slower pass is only a fallback for a
+  // socket that is down, and it expires indicators the server has dropped.
   useEffect(() => {
     if (!selectedId) return;
     const timer = window.setInterval(() => {
-      void loadTyping(selectedId).then(setTypingUsers);
-    }, 3000);
+      if (document.visibilityState === 'visible') void loadTyping(selectedId).then(setTypingUsers);
+    }, 6000);
     return () => window.clearInterval(timer);
   }, [selectedId]);
 
@@ -966,9 +1024,10 @@ export function Chat({
   });
   const threadReady = Boolean(selected) && loadedId === selected?.id;
   const showSeparators = selected?.kind !== 'public';
-  const visibleConversations = unreadOnly
-    ? conversations.filter((entry) => entry.unread > 0)
-    : conversations;
+  // Public chat is always the first row, including while filtering unread.
+  const visibleConversations = sortConversations(
+    unreadOnly ? conversations.filter((entry) => entry.unread > 0) : conversations,
+  );
 
   const mentionCandidates = useMemo(() => {
     if (mentionQuery === null) return [];
@@ -1042,6 +1101,8 @@ export function Chat({
       return;
     }
     setPending((current) => current.filter((entry) => entry.tempId !== tempId));
+    stickToBottom.current = true;
+    setNewBelow(false);
     await loadThread(id);
     await refreshConversations();
   };
@@ -1057,6 +1118,8 @@ export function Chat({
       ]);
       return;
     }
+    stickToBottom.current = true;
+    setNewBelow(false);
     await loadThread(selectedId);
     await refreshConversations();
   };
@@ -1065,19 +1128,26 @@ export function Chat({
     if (!selectedId || olderLoading || messages.length === 0) return;
     setOlderLoading(true);
     const element = threadRef.current;
-    const previousHeight = element?.scrollHeight ?? 0;
-    const previousTop = element?.scrollTop ?? 0;
     const oldest = messages[0];
     const result = await loadMessages(selectedId, { createdAt: oldest.createdAt, id: oldest.id }, 30);
     if (!result.ok) setThreadError(result.error ?? 'Earlier messages could not be loaded.');
     else {
       const rows = result.data ?? [];
-      setMessages((current) => [...rows.filter((row) => !current.some((m) => m.id === row.id)), ...current]);
-      setHasMore(rows.length === 30);
-      window.requestAnimationFrame(() => {
-        if (!element) return;
-        element.scrollTop = element.scrollHeight - previousHeight + previousTop;
-      });
+      const fresh = rows.filter((row) => !messages.some((m) => m.id === row.id));
+      if (fresh.length === 0) {
+        setHasMore(false);
+      } else {
+        // Record the anchor before React commits the longer list; the layout
+        // effect restores it in the same paint, so nothing visibly jumps.
+        pendingAnchor.current = element
+          ? { height: element.scrollHeight, top: element.scrollTop }
+          : null;
+        setMessages((current) => [
+          ...fresh.filter((row) => !current.some((m) => m.id === row.id)),
+          ...current,
+        ]);
+        setHasMore(rows.length === 30);
+      }
     }
     setOlderLoading(false);
   };
@@ -1476,7 +1546,6 @@ export function Chat({
     <section
       aria-label="Chat"
       className="relative flex min-h-0 w-full flex-1 flex-col"
-      style={{ minHeight: 380 }}
       data-tutorial="chat-panel"
     >
       {ambientEnabled && <ChatAmbient palette={chatAmbient} enabled />}
@@ -1842,7 +1911,11 @@ export function Chat({
                     data-chat-thread
                     onScroll={(event) => {
                       const element = event.currentTarget;
-                      setAtBottom(element.scrollHeight - element.scrollTop - element.clientHeight < 80);
+                      const bottom =
+                        element.scrollHeight - element.scrollTop - element.clientHeight < 80;
+                      stickToBottom.current = bottom;
+                      setAtBottom(bottom);
+                      if (bottom) setNewBelow(false);
                     }}
                   >
                     {backgroundOpen && (selected.kind === 'dm' || selected.kind === 'public') && (
@@ -1986,15 +2059,24 @@ export function Chat({
                   </div>
                   {!atBottom && (
                     <button
-                      className="absolute bottom-2 right-2 rounded-full border border-neutral-200 bg-[var(--geegle-card)] p-1.5 shadow-md dark:border-[var(--geegle-border)]"
-                      aria-label="Jump to latest message"
+                      className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full border border-neutral-200 bg-[var(--geegle-card)] px-2 py-1.5 text-[11px] shadow-md dark:border-[var(--geegle-border)]"
+                      aria-label={newBelow ? 'Jump to latest messages' : 'Jump to latest message'}
                       data-jump-latest
+                      data-new-below={newBelow ? 'true' : 'false'}
                       onClick={() => {
                         const element = threadRef.current;
                         if (element) element.scrollTop = element.scrollHeight;
+                        stickToBottom.current = true;
+                        setNewBelow(false);
                       }}
                     >
                       <ArrowDown size={15} />
+                      {newBelow && (
+                        <span className="flex items-center gap-1">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--geegle-accent)]" />
+                          New
+                        </span>
+                      )}
                     </button>
                   )}
                 </div>

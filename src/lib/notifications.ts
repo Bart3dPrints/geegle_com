@@ -3,6 +3,7 @@
 // Every read is an RPC that scopes itself to the session's account. Nothing is
 // trusted from the browser: the server decides which notifications exist.
 
+import type { RealtimeChannel } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from './supabase';
 import type { OpResult } from '../types';
 
@@ -92,6 +93,19 @@ export function parseNotification(value: unknown): AppNotification | null {
   };
 }
 
+/** Newest first, one row per id, bounded to the page size the UI shows. */
+export function mergeNotifications(
+  current: AppNotification[],
+  incoming: AppNotification[],
+  limit = 50,
+): AppNotification[] {
+  const byId = new Map<string, AppNotification>();
+  for (const entry of [...current, ...incoming]) byId.set(entry.id, entry);
+  return [...byId.values()]
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))
+    .slice(0, limit);
+}
+
 export async function loadNotifications(): Promise<OpResult<AppNotification[]>> {
   if (!isSupabaseConfigured) return unavailable();
   const { data, error } = await supabase.rpc('geegle_notifications', { p_limit: 50 });
@@ -115,6 +129,110 @@ export async function markAllNotifications(): Promise<boolean> {
   if (!isSupabaseConfigured) return false;
   const { error } = await supabase.rpc('geegle_notifications_mark_all');
   return !error;
+}
+
+function isMissingFunction(error: { message?: string; code?: string }): boolean {
+  if (error?.code === 'PGRST202' || error?.code === 'PGRST205') return true;
+  const raw = (error?.message ?? '').toLowerCase();
+  return raw.includes('schema cache') || raw.includes('could not find the function');
+}
+
+// --- unread counter -------------------------------------------------------
+//
+// One number, owned here: the tab badge and the notification list read the same
+// store, so marking something read in either place cannot leave the other stale.
+
+let notificationUnread = 0;
+const notificationUnreadListeners = new Set<() => void>();
+
+export function getNotificationUnread(): number {
+  return notificationUnread;
+}
+
+export function setNotificationUnread(next: number): void {
+  const value = Math.max(0, Math.trunc(Number.isFinite(next) ? next : 0));
+  if (value === notificationUnread) return;
+  notificationUnread = value;
+  for (const listener of notificationUnreadListeners) listener();
+}
+
+export function watchNotificationUnread(listener: () => void): () => void {
+  notificationUnreadListeners.add(listener);
+  return () => {
+    notificationUnreadListeners.delete(listener);
+  };
+}
+
+export async function loadNotificationUnread(): Promise<number> {
+  if (!isSupabaseConfigured) return 0;
+  const { data, error } = await supabase.rpc('geegle_notifications_unread');
+  if (!error && typeof data === 'number') return data;
+  if (error && !isMissingFunction(error)) return getNotificationUnread();
+  // Deployment without 0020: derive from the same list the UI shows.
+  const fallback = await loadNotifications();
+  if (!fallback.ok) return getNotificationUnread();
+  return fallback.data.filter((entry) => !entry.read).length;
+}
+
+/** Clears the notifications that point at a conversation the reader just opened. */
+export async function markNotificationsForConversation(conversationId: string): Promise<void> {
+  if (!isSupabaseConfigured || !conversationId) return;
+  const { error } = await supabase.rpc('geegle_notifications_mark_conversation', {
+    p_conversation: conversationId,
+  });
+  if (error && !isMissingFunction(error)) {
+    console.error('[geegle] clearing conversation notifications failed:', error.message);
+  }
+}
+
+// --- live delivery --------------------------------------------------------
+//
+// One channel per signed-in account for the whole app. Realtime applies the
+// own-row RLS policy from migration 0020, so the filter is a bandwidth hint,
+// not the security boundary.
+
+let notificationChannel: RealtimeChannel | null = null;
+let notificationChannelUser: string | null = null;
+let notificationQueue: Promise<void> = Promise.resolve();
+const notificationListeners = new Set<() => void>();
+
+function notifyNotificationListeners(): void {
+  for (const listener of notificationListeners) listener();
+}
+
+function connectNotifications(userId: string): void {
+  notificationQueue = notificationQueue.then(async () => {
+    if (notificationChannelUser === userId && notificationChannel) return;
+    const previous = notificationChannel;
+    notificationChannel = null;
+    notificationChannelUser = userId;
+    if (previous) await supabase.removeChannel(previous);
+    const channel = supabase
+      .channel(`geegle:notifications:${userId}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'geegle_notifications', filter: `user_id=eq.${userId}` },
+        notifyNotificationListeners,
+      );
+    notificationChannel = channel;
+    channel.subscribe();
+  });
+}
+
+export function disconnectNotifications(): void {
+  const previous = notificationChannel;
+  notificationChannel = null;
+  notificationChannelUser = null;
+  if (previous) void supabase.removeChannel(previous);
+}
+
+/** Subscribes to this account's notification changes; returns an unsubscribe function. */
+export function watchNotifications(userId: string | null, onChange: () => void): () => void {
+  notificationListeners.add(onChange);
+  if (userId) connectNotifications(userId);
+  return () => {
+    notificationListeners.delete(onChange);
+  };
 }
 
 export async function loadChatPreferences(): Promise<ChatPreferences> {

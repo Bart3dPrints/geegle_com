@@ -389,10 +389,22 @@ async function call<T>(fn: string, args: Record<string, unknown> = {}): Promise<
   return { ok: true, data: data as T };
 }
 
+/**
+ * Public chat is the lobby: it is always the first entry, even when a private
+ * conversation is newer, unread or pinned. The database orders the same way
+ * from migration 0016 onward; this keeps deployments on the older schema
+ * correct without a manual rearrangement feature.
+ */
+export function sortConversations(conversations: ChatConversation[]): ChatConversation[] {
+  return conversations
+    .filter((conversation, index, all) => all.findIndex((other) => other.id === conversation.id) === index)
+    .sort((a, b) => Number(b.kind === 'public') - Number(a.kind === 'public'));
+}
+
 export async function loadConversations(): Promise<OpResult<ChatConversation[]>> {
   const result = await call<unknown>('geegle_chat_overview');
   if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, data: parseConversations(result.data) };
+  return { ok: true, data: sortConversations(parseConversations(result.data)) };
 }
 
 export async function loadMessages(
@@ -439,8 +451,21 @@ export const transferOwnership = (conversationId: string, userId: string) =>
 export function isLegacySendSignature(
   error: { message?: string; code?: string } | null | undefined,
 ): boolean {
+  // Only PostgREST's "function not in the schema cache" answer is a real
+  // signature mismatch. Permission, policy and validation errors must never be
+  // retried: doing so would duplicate a send or hide a security failure.
+  if (error?.code !== 'PGRST202') return false;
   const raw = error?.message ?? '';
-  return /p_reply_to/i.test(raw) || /geegle_chat_send\(p_conversation uuid, p_body text\)/i.test(raw);
+  return /geegle_chat_send/i.test(raw) && /p_reply_to/i.test(raw);
+}
+
+/**
+ * A legacy retry is safe only when the caller did not ask for a reply: the old
+ * signature has no place for p_reply_to, so retrying a reply would either drop
+ * the link or (worse) send a second, unattached message.
+ */
+export function legacySendRetryIsSafe(replyTo: string | null): boolean {
+  return replyTo === null;
 }
 
 export async function sendMessage(
@@ -456,8 +481,17 @@ export async function sendMessage(
   });
   if (!error) return { ok: true, data: data as { messageId: string } };
 
-  // Backward compatibility: send without the reply link on an older database.
+  // Backward compatibility: a database that predates the reply argument can
+  // still accept a plain message. When the caller asked for a reply there is no
+  // compatible call: retrying without p_reply_to would silently discard the
+  // reply link, so report the incompatibility instead.
   if (isLegacySendSignature(error)) {
+    if (!legacySendRetryIsSafe(replyTo)) {
+      return {
+        ok: false,
+        error: 'Replies need the newer chat schema on this deployment.',
+      };
+    }
     const legacy = await supabase.rpc('geegle_chat_send', {
       p_conversation: conversationId,
       p_body: body,
