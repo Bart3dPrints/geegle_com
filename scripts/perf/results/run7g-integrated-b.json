@@ -1,0 +1,65 @@
+{
+  "label": "run7g-integrated-b",
+  "simulatedLowEnd": true,
+  "cpuThrottle": 6,
+  "viewport": "1366x768",
+  "wallMs": 12686,
+  "initialLoad": {
+    "jsFiles": [
+      {
+        "name": "index-bX5LFQSh.js",
+        "bytes": 306217
+      }
+    ],
+    "jsTransferBytes": 306217,
+    "jsDecodedBytes": 1097860,
+    "cssTransferBytes": 11628,
+    "requestCount": 3,
+    "domContentLoaded": 2124,
+    "loadEvent": 2124
+  },
+  "landingHeapBytes": 10000000,
+  "entry": {
+    "entryWallMs": 8208,
+    "overlayDomMs": 3,
+    "overlayPaintMs": 329,
+    "firstCardMs": 561,
+    "interactiveMs": 668,
+    "mountedCards": 63,
+    "scrollHeight": 84744,
+    "longTasks": [
+      199,
+      71,
+      68,
+      54
+    ]
+  },
+  "scroll": {
+    "samples": [
+      63,
+      125,
+      125,
+      126,
+      121,
+      122,
+      110,
+      132,
+      117,
+      126,
+      118,
+      126,
+      126,
+      125,
+      57
+    ],
+    "maxMounted": 132
+  },
+  "searchTypingMs": [
+    45,
+    33,
+    33,
+    37
+  ],
+  "heapAfterBytes": 10000000,
+  "consoleErrors": []
+}

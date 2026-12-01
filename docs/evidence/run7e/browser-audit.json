@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:4319",
-  "startedAt": "2026-12-01T01:24:36.649Z",
+  "base": "http://127.0.0.1:4177",
+  "startedAt": "2026-12-01T03:04:50.571Z",
   "viewports": {
     "desktop": {
       "viewport": {
@@ -8,7 +8,7 @@
         "height": 900
       },
       "cpu": 1,
-      "entryMs": 14531,
+      "entryMs": 14643,
       "initialCards": 8,
       "maxMounted": null,
       "buttonNames": [
@@ -21,12 +21,8 @@
         "friends",
         "notifications",
         "chat",
-        "Edit the dock",
-        "Games",
-        "Apps",
         "Queue",
         "Collections",
-        "Manage dock",
         "Categories",
         "Filters",
         "All",
@@ -56,6 +52,7 @@
         "Compact",
         "Default",
         "Large",
+        "Saved views",
         "A–Z",
         "Highest rated",
         "Lowest rated",
@@ -63,9 +60,6 @@
         "Random",
         "this category",
         "History",
-        "Queue",
-        "Collections",
-        "Layout",
         "Jump to starred games",
         "Jump to numbers and symbols",
         "Jump to A",
@@ -91,7 +85,13 @@
         "Jump to U",
         "Jump to V",
         "Jump to W",
-        "Jump to X"
+        "Jump to X",
+        "Jump to Y",
+        "Jump to Z",
+        "#",
+        "Play 1 (Classic)",
+        "Add 1 (Classic) to favorites",
+        "Details for 1 (Classic)"
       ],
       "checks": {
         "library renders mounted cards": true,
@@ -132,19 +132,19 @@
         ],
         "failedRequests": [
           {
-            "url": "http://127.0.0.1:4319/artwork/clslope.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslope.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "http://127.0.0.1:4319/artwork/clslope2player.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslope2player.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "http://127.0.0.1:4319/artwork/clslope3.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslope3.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "http://127.0.0.1:4319/artwork/clslopeplus.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslopeplus.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           }
         ],
@@ -157,7 +157,7 @@
         "height": 768
       },
       "cpu": 6,
-      "entryMs": 14515,
+      "entryMs": 14614,
       "initialCards": 8,
       "maxMounted": null,
       "buttonNames": [
@@ -170,12 +170,8 @@
         "friends",
         "notifications",
         "chat",
-        "Edit the dock",
-        "Games",
-        "Apps",
         "Queue",
         "Collections",
-        "Manage dock",
         "Categories",
         "Filters",
         "All",
@@ -205,6 +201,7 @@
         "Compact",
         "Default",
         "Large",
+        "Saved views",
         "A–Z",
         "Highest rated",
         "Lowest rated",
@@ -212,9 +209,6 @@
         "Random",
         "this category",
         "History",
-        "Queue",
-        "Collections",
-        "Layout",
         "Jump to starred games",
         "Jump to numbers and symbols",
         "Jump to A",
@@ -240,7 +234,13 @@
         "Jump to U",
         "Jump to V",
         "Jump to W",
-        "Jump to X"
+        "Jump to X",
+        "Jump to Y",
+        "Jump to Z",
+        "#",
+        "Play 1 (Classic)",
+        "Add 1 (Classic) to favorites",
+        "Details for 1 (Classic)"
       ],
       "checks": {
         "library renders mounted cards": true,
@@ -281,19 +281,19 @@
         ],
         "failedRequests": [
           {
-            "url": "http://127.0.0.1:4319/artwork/clslope.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslope.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "http://127.0.0.1:4319/artwork/clslope2player.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslope2player.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "http://127.0.0.1:4319/artwork/clslope3.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslope3.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "http://127.0.0.1:4319/artwork/clslopeplus.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslopeplus.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           }
         ],
@@ -306,7 +306,7 @@
         "height": 844
       },
       "cpu": 4,
-      "entryMs": 14498,
+      "entryMs": 14630,
       "initialCards": 8,
       "maxMounted": null,
       "buttonNames": [
@@ -319,12 +319,8 @@
         "friends",
         "notifications",
         "chat",
-        "Edit the dock",
-        "Games",
-        "Apps",
         "Queue",
         "Collections",
-        "Manage dock",
         "Categories",
         "Filters",
         "All",
@@ -354,6 +350,7 @@
         "Compact",
         "Default",
         "Large",
+        "Saved views",
         "A–Z",
         "Highest rated",
         "Lowest rated",
@@ -361,9 +358,6 @@
         "Random",
         "this category",
         "History",
-        "Queue",
-        "Collections",
-        "Layout",
         "Jump to starred games",
         "Jump to numbers and symbols",
         "Jump to A",
@@ -389,7 +383,13 @@
         "Jump to U",
         "Jump to V",
         "Jump to W",
-        "Jump to X"
+        "Jump to X",
+        "Jump to Y",
+        "Jump to Z",
+        "#",
+        "Play 1 (Classic)",
+        "Add 1 (Classic) to favorites",
+        "Details for 1 (Classic)"
       ],
       "checks": {
         "library renders mounted cards": true,
@@ -430,19 +430,19 @@
         ],
         "failedRequests": [
           {
-            "url": "http://127.0.0.1:4319/artwork/clslope.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslope.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "http://127.0.0.1:4319/artwork/clslope2player.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslope2player.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "http://127.0.0.1:4319/artwork/clslope3.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslope3.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "http://127.0.0.1:4319/artwork/clslopeplus.webp",
+            "url": "http://127.0.0.1:4177/artwork/clslopeplus.webp",
             "failure": "net::ERR_INTERNET_DISCONNECTED"
           }
         ],
@@ -457,5 +457,5 @@
     "loading": "landing shell rendered before catalog entry"
   },
   "failures": [],
-  "finishedAt": "2026-12-01T01:25:41.493Z"
+  "finishedAt": "2026-12-01T03:05:56.490Z"
 }

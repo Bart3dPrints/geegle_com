@@ -24626,7 +24626,7 @@
       "categories": [
         "rhythm"
       ],
-      "target": "https://cdn.jsdelivr.net/gh/genizy/emujs@main/rhythmheaven-gba.7z",
+      "target": "https://raw.githubusercontent.com/genizy/emujs/main/rhythmheaven-gba.7z",
       "source": "ejs",
       "usesPlaceholderLoad": false,
       "placeholderName": null,

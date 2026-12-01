@@ -81,6 +81,15 @@ async function enterLibrary(page) {
   if (!(await page.locator('[data-tab]').count())) throw new Error('library did not open');
 }
 
+function verdict(result) {
+  // A case that threw before recording a single check has proved nothing. The
+  // empty list used to satisfy every(Boolean), so a missing card was reported as
+  // "pass". Require at least one recorded check and all of them true.
+  const checks = Object.values(result.checks);
+  if (result.error || checks.length === 0) return 'fail';
+  return checks.every(Boolean) ? 'pass' : 'fail';
+}
+
 async function openCard(page, tab, cardId) {
   await page.locator(`[data-tab="${tab}"]`).click();
   await wait(900);
@@ -165,7 +174,7 @@ async function runEverythingle(browser, viewport, label) {
     result.error = String(error).split('\n')[0];
   }
   result.record = record;
-  result.status = Object.values(result.checks).every(Boolean) ? 'pass' : 'fail';
+  result.status = verdict(result);
   await context.close();
   return result;
 }
@@ -175,7 +184,7 @@ async function runKrillionOfficial(browser) {
   const result = { case: 'krillion-official', checks: {} };
   try {
     await enterLibrary(page);
-    await openCard(page, 'apps', 'krillion');
+    await openCard(page, 'apps', 'clkrillion');
     await wait(7000);
     const wrapper = page.frames().find((f) => f.url().includes('/games/krillion.html'));
     result.frames = page.frames().map((f) => f.url());
@@ -198,7 +207,7 @@ async function runKrillionOfficial(browser) {
   } catch (error) {
     result.error = String(error).split('\n')[0];
   }
-  result.status = Object.values(result.checks).every(Boolean) ? 'pass' : 'fail';
+  result.status = verdict(result);
   await context.close();
   return result;
 }
@@ -223,7 +232,7 @@ async function runBackup(browser) {
   } catch (error) {
     result.error = String(error).split('\n')[0];
   }
-  result.status = Object.values(result.checks).every(Boolean) ? 'pass' : 'fail';
+  result.status = verdict(result);
   await context.close();
   return result;
 }
@@ -251,7 +260,7 @@ async function runGustCard(browser) {
   } catch (error) {
     result.error = String(error).split('\n')[0];
   }
-  result.status = Object.values(result.checks).every(Boolean) ? 'pass' : 'fail';
+  result.status = verdict(result);
   await context.close();
   return result;
 }
@@ -286,7 +295,7 @@ async function runNoticeGuard(browser) {
   } catch (error) {
     result.error = String(error).split('\n')[0];
   }
-  result.status = Object.values(result.checks).every(Boolean) ? 'pass' : 'fail';
+  result.status = verdict(result);
   await context.close();
   return result;
 }
@@ -309,7 +318,7 @@ async function runBlockedFallback(browser) {
   } catch (error) {
     result.error = String(error).split('\n')[0];
   }
-  result.status = Object.values(result.checks).every(Boolean) ? 'pass' : 'fail';
+  result.status = verdict(result);
   await context.close();
   return result;
 }
