@@ -19,13 +19,17 @@ export interface ProxyService {
 }
 
 const remote = (label: string, url: string): ProxyEndpoint => ({ label, url, verified: false });
-const local = (label: string, url: string): ProxyEndpoint => ({ label, url, verified: true });
 
 export const PROXY_SERVICES: ProxyService[] = [
   {
     id: 'helios',
+    // The bundled copy is third-party proxy code. Serving it from Geegle's
+    // origin would give it the same localStorage as the signed-in account, and
+    // sandboxing it to an opaque origin breaks its CORS backend (Origin: null).
+    // Use the operator's own deployment instead: cross-origin isolation is real
+    // and the app keeps working.
     name: 'Helios Proxy',
-    endpoints: [local('Server 1', '/games/heilos.html')],
+    endpoints: [remote('Server 1', 'https://helios-browser.vercel.app/')],
   },
   {
     id: 'arctic',
@@ -71,7 +75,11 @@ export const PROXY_SERVICES: ProxyService[] = [
       },
       remote('Server 7', 'https://calculus91138.z13.web.core.windows.net/'),
       remote('Server 8', 'https://french79619.z13.web.core.windows.net/'),
-      remote('Server 9', 'https://geometry11765.z13.web.core.windows.net/'),
+      {
+        ...remote('Server 9', 'https://geometry11765.z13.web.core.windows.net/'),
+        available: false,
+        unavailableReason: 'This server returned 404 when checked on 2026-11-30.',
+      },
       remote('Server 10', 'https://worldhistory32749.z13.web.core.windows.net/'),
       remote('Server 11', 'https://speech21031.z13.web.core.windows.net/'),
       remote('Server 12', 'https://debate75633.z13.web.core.windows.net/'),
@@ -87,7 +95,11 @@ export const PROXY_SERVICES: ProxyService[] = [
     name: 'Bull-33',
     endpoints: [
       remote('Server 1', 'https://bull33.gcranjit.com.np/'),
-      remote('Server 2', 'https://playbull.stockfun.net/'),
+      {
+        ...remote('Server 2', 'https://playbull.stockfun.net/'),
+        available: false,
+        unavailableReason: 'This server did not resolve when checked on 2026-11-30.',
+      },
       remote('Server 3', 'https://bull-site.thevoiceexchange.com/'),
       remote('Server 4', 'https://bull.education.veranda.co.id/'),
     ],
@@ -99,7 +111,9 @@ export const PROXY_SERVICES: ProxyService[] = [
     id: 'xylora',
     name: 'Xylora',
     endpoints: [{
-      ...local('Server 1', '/games/xylora.html'),
+      label: 'Server 1',
+      url: '/games/xylora.html',
+      verified: true,
       available: false,
       unavailableReason: 'This service’s address no longer resolves (checked 2026-11-27).',
     }],
@@ -111,31 +125,58 @@ export const PROXY_SERVICES: ProxyService[] = [
       remote('Server 1', 'https://student-97259e62b0.anko.rest/'),
       remote('Server 2', 'https://student-cedbcb7b3e.meowd.rest/'),
       remote('Server 3', 'https://student-0d10d67a28.anko.lol/'),
-      remote('Server 4', 'https://trucks-motorcycles-controlled-audience.trycloudflare.com/'),
+      {
+        ...remote('Server 4', 'https://trucks-motorcycles-controlled-audience.trycloudflare.com/'),
+        available: false,
+        unavailableReason: 'This temporary tunnel did not resolve when checked on 2026-11-30.',
+      },
       remote('Server 5', 'https://ckt.decipherindia.com/'),
-      remote('Server 6', 'https://ckt.goldis.com/'),
+      {
+        ...remote('Server 6', 'https://ckt.goldis.com/'),
+        available: false,
+        unavailableReason: 'This server did not resolve when checked on 2026-11-30.',
+      },
       remote('Server 7', 'https://ckt.sagarshrestha1999.com.np/'),
       remote('Server 8', 'https://ckt.suryanath.com.np/'),
       remote('Server 9', 'https://ddidd.eglobaltravelmedia.asia/'),
       remote('Server 10', 'https://c00lkid.ansoft.cl/'),
       remote('Server 11', 'https://c00lkid.manoahinvest.com/'),
       remote('Server 12', 'https://c00lkid.scarboroughgymelites.ca/'),
-      remote('Server 13', 'https://c00lkid.latinliturgy.com/'),
+      {
+        ...remote('Server 13', 'https://c00lkid.latinliturgy.com/'),
+        available: false,
+        unavailableReason: 'This server did not resolve when checked on 2026-11-30.',
+      },
       remote('Server 14', 'https://weslack.govt.hu/'),
       remote('Server 15', 'https://we-slack.tribeoftwo.com/'),
       remote('Server 16', 'https://haven-learning.dikpalkc.com.np/'),
       remote('Server 17', 'https://essay-writing.govt.hu/'),
       remote('Server 18', 'https://essay-writing-test.govt.hu/'),
-      remote('Server 19', 'https://galaxystars.twilightparadox.com/'),
+      {
+        ...remote('Server 19', 'https://galaxystars.twilightparadox.com/'),
+        available: false,
+        unavailableReason: 'This server did not resolve when checked on 2026-11-30.',
+      },
     ],
   },
   {
     id: 'gust',
-    // The normal GUST browser interface, embedded like the other providers.
-    // One endpoint: GUST has a single official hosted deployment, so a server
-    // selector with invented mirrors would be misleading.
+    // The hosted address stopped serving the GUST browser: it now serves the
+    // GUST Patcher, a build tool. Do not label a builder as a browser. The card
+    // and stable id stay so the change is explicit instead of silently
+    // replacing the destination with an unrelated mirror.
+    //
+    // GUST is not bundled or hosted here. Upstream is AGPL-3.0, and running it
+    // would mean operating an unrestricted forwarding service with a bundled
+    // Discord user-token client. Direct destination iframes are the supported
+    // path; see docs/run7/7B.md.
     name: 'GUST',
-    endpoints: [remote('Server 1', 'https://gust-browser.vercel.app/')],
+    endpoints: [{
+      ...remote('Server 1', 'https://gust-browser.vercel.app/'),
+      available: false,
+      unavailableReason:
+        'This address now serves the GUST Patcher, a build tool, not a browser. Geegle does not host GUST: it is an unrestricted proxy with an AGPL-3.0 licence and a bundled Discord token client. See docs/run7/7B.md.',
+    }],
   },
 ];
 

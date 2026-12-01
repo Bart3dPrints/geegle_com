@@ -1,0 +1,143 @@
+// Run 7B contracts: external destinations are framed by a dedicated player,
+// remote sites keep their own origin but can never navigate the Geegle tab, and
+// bundled pages get an opaque origin. GUST is not silently relabelled.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { build } from 'esbuild';
+
+const { outputFiles: [{ text }] } = await build({
+  stdin: { resolveDir: process.cwd(), contents: "export * from './src/lib/externalFrame.ts';" },
+  bundle: true,
+  write: false,
+  platform: 'node',
+  format: 'esm',
+});
+const frame = await import(`data:text/javascript;base64,${Buffer.from(text).toString('base64')}`);
+
+const player = readFileSync('src/components/ExternalAppPlayer.tsx', 'utf8');
+const app = readFileSync('src/App.tsx', 'utf8');
+const proxies = readFileSync('src/data/proxies.ts', 'utf8');
+const external = readFileSync('src/data/external.ts', 'utf8');
+const krillion = readFileSync('public/games/krillion.html', 'utf8');
+
+test('remote destinations keep their own origin but never top-navigate', () => {
+  const policy = frame.externalFramePolicy('https://everythingle.com/');
+  assert.equal(policy.remote, true);
+  assert.equal(policy.host, 'everythingle.com');
+  assert.match(policy.sandbox, /allow-same-origin/);
+  assert.match(policy.sandbox, /allow-scripts/);
+  assert.doesNotMatch(policy.sandbox, /allow-top-navigation/);
+  assert.doesNotMatch(policy.sandbox, /allow-top-navigation-by-user-activation/);
+});
+
+test('bundled application pages get an opaque origin', () => {
+  const policy = frame.externalFramePolicy('/games/example.html');
+  assert.equal(policy.remote, false);
+  assert.doesNotMatch(policy.sandbox, /allow-same-origin/);
+  assert.match(policy.sandbox, /allow-scripts/);
+});
+
+test('only /games/ pages and https destinations are frameable', () => {
+  for (const value of ['/', '/index.html', '/games/../src/App.tsx', 'javascript:alert(1)', 'data:text/html,x', 'file:///etc/passwd', 'https://user:pass@example.com/']) {
+    assert.equal(frame.externalFramePolicy(value), null, value);
+  }
+  assert.equal(frame.externalFramePolicy('/games/krillion.html').src, '/games/krillion.html');
+});
+
+test('isRemoteExternal distinguishes a destination from a bundled page', () => {
+  assert.equal(frame.isRemoteExternal('https://krillionunlimited.org/'), true);
+  assert.equal(frame.isRemoteExternal('/games/krillion.html'), false);
+  assert.equal(frame.isRemoteExternal('javascript:alert(1)'), false);
+});
+
+test('new-tab actions refuse bundled pages and unsafe protocols', () => {
+  const calls = [];
+  globalThis.window = { open: (...args) => { calls.push(args); return {}; } };
+  assert.equal(frame.openExternalDestination('/games/example.html'), false);
+  assert.equal(frame.openExternalDestination('javascript:alert(1)'), false);
+  assert.equal(frame.openExternalDestination('https://everythingle.com/'), true);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], 'https://everythingle.com/');
+  assert.match(calls[0][2], /noopener/);
+});
+
+test('App mounts external content in the dedicated player, not GamePlayer', () => {
+  assert.match(app, /const ExternalAppPlayer = deferred\(/);
+  assert.match(app, /<ExternalAppPlayer/);
+  assert.match(app, /isRemoteExternal\(active\.path\)/);
+  assert.match(player, /sandbox=\{policy\.sandbox\}/);
+  assert.match(player, /referrerPolicy="no-referrer"/);
+  assert.match(player, /data-external-player/);
+});
+
+test('the Krillion wrapper keeps its embed sandboxed without top navigation', () => {
+  assert.match(krillion, /sandbox="allow-same-origin allow-scripts/);
+  assert.doesNotMatch(krillion, /allow-top-navigation/);
+  assert.match(krillion, /referrerpolicy="no-referrer"/);
+});
+
+test('GUST is disabled with the real Patcher reason, not silently removed', () => {
+  const block = proxies.split("id: 'gust'")[1] ?? '';
+  assert.match(block, /available: false/);
+  assert.match(block, /GUST Patcher/);
+  assert.match(block, /not a browser/);
+  assert.match(block, /AGPL-3\.0/);
+  assert.ok(!/available: true/.test(block.slice(0, 700)));
+});
+
+test('no GUST artifact or token client is shipped', () => {
+  for (const file of ['public/games/GUST.html', 'public/games/gust.html', 'GUST.html']) {
+    assert.equal(existsSync(file), false, file);
+  }
+  const playerSource = player;
+  assert.doesNotMatch(playerSource, /dtoken|GUST_DISCORD_SEED|Discord Anywhere|EpoxyClient/);
+  assert.doesNotMatch(krillion, /dtoken|GUST_DISCORD_SEED/);
+});
+
+test('the three authorized destinations are direct external entries', () => {
+  assert.match(external, /id: 'everythingle'[\s\S]*https:\/\/everythingle\.com\//);
+  assert.match(external, /id: 'clkrillion-backup'[\s\S]*https:\/\/krillionunlimited\.org\//);
+  assert.match(krillion, /https:\/\/krillion\.cc\/embed\/\?mode=daily/);
+});
+
+test('Helios uses its own origin instead of a same-origin bundled copy', () => {
+  assert.match(proxies, /id: 'helios'[\s\S]*https:\/\/helios-browser\.vercel\.app\//);
+  assert.doesNotMatch(proxies.split("id: 'helios'")[1].split("id: 'arctic'")[0], /\/games\/heilos\.html/);
+  assert.equal(existsSync('public/games/heilos.html'), false);
+});
+
+const data = await import(`data:text/javascript;base64,${Buffer.from((await build({
+  stdin: { resolveDir: process.cwd(), contents: "export { PROXY_SERVICES } from './src/data/proxies.ts'; export { KRILLION, KRILLION_BACKUP, EVERYTHINGLE } from './src/data/external.ts';" },
+  bundle: true, write: false, platform: 'node', format: 'esm',
+})).outputFiles[0].text).toString('base64')}`);
+
+test('every unusable proxy endpoint explains why and cannot launch', () => {
+  const unusable = data.PROXY_SERVICES.flatMap((service) =>
+    service.endpoints.filter((endpoint) => endpoint.available === false).map((endpoint) => ({ service, endpoint })),
+  );
+  assert.ok(unusable.length >= 7, `only ${unusable.length} disabled endpoints`);
+  for (const { service, endpoint } of unusable) {
+    assert.ok(endpoint.unavailableReason && endpoint.unavailableReason.length > 20, `${service.id} ${endpoint.label} has no reason`);
+  }
+});
+
+test('proxy ids and Server labels stay unique and stable', () => {
+  const ids = data.PROXY_SERVICES.map((service) => service.id);
+  assert.equal(new Set(ids).size, ids.length, 'duplicate proxy id');
+  for (const service of data.PROXY_SERVICES) {
+    const labels = service.endpoints.map((endpoint) => endpoint.label);
+    assert.deepEqual(labels, labels.map((_, index) => `Server ${index + 1}`), `${service.id} labels changed`);
+  }
+});
+
+test('the three authorized destinations are https and the GUST card stays disabled', () => {
+  assert.equal(data.EVERYTHINGLE.kind, 'app');
+  assert.match(data.EVERYTHINGLE.path, /^https:\/\//);
+  assert.match(data.KRILLION_BACKUP.path, /^https:\/\//);
+  assert.equal(data.KRILLION.path, '/games/krillion.html');
+  const gust = data.PROXY_SERVICES.find((service) => service.id === 'gust');
+  assert.equal(gust.endpoints[0].available, false);
+  assert.match(gust.endpoints[0].unavailableReason, /Patcher/);
+});
