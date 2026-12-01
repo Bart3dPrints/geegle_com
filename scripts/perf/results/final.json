@@ -1,0 +1,63 @@
+{
+  "label": "final",
+  "simulatedLowEnd": true,
+  "cpuThrottle": 6,
+  "viewport": "1366x768",
+  "wallMs": 12247,
+  "initialLoad": {
+    "jsFiles": [
+      {
+        "name": "index-CM_1LKkG.js",
+        "bytes": 305154
+      }
+    ],
+    "jsTransferBytes": 305154,
+    "jsDecodedBytes": 1094412,
+    "cssTransferBytes": 11187,
+    "requestCount": 3,
+    "domContentLoaded": 1839,
+    "loadEvent": 1839
+  },
+  "landingHeapBytes": 10000000,
+  "entry": {
+    "entryWallMs": 8544,
+    "overlayDomMs": 1,
+    "overlayPaintMs": 134,
+    "firstCardMs": 408,
+    "interactiveMs": 483,
+    "mountedCards": 45,
+    "scrollHeight": 76884,
+    "longTasks": [
+      131,
+      55
+    ]
+  },
+  "scroll": {
+    "samples": [
+      45,
+      122,
+      128,
+      132,
+      121,
+      124,
+      116,
+      132,
+      119,
+      132,
+      119,
+      132,
+      132,
+      126,
+      63
+    ],
+    "maxMounted": 132
+  },
+  "searchTypingMs": [
+    47,
+    31,
+    29,
+    29
+  ],
+  "heapAfterBytes": 10000000,
+  "consoleErrors": []
+}

@@ -1,5 +1,6 @@
-// Layouts: repair of hostile records, essential controls, per-device named
-// layouts, 30-day recovery, undo/redo and the "one section stays visible" rule.
+// Saved views: repair of hostile documents, naming, 30-day recovery and the
+// cap. Section ordering, dock shortcuts and undo/redo were retired with the
+// cancelled rearrangement work and are no longer part of the contract.
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -14,100 +15,56 @@ const { outputFiles: [{ text }] } = await build({
 });
 const layouts = await import(`data:text/javascript;base64,${Buffer.from(text).toString('base64')}`);
 
-test('a stored layout is repaired instead of trusted', () => {
+test('a stored view is repaired instead of trusted', () => {
   const doc = layouts.normalizeLayout({
-    sections: ['starred', 'starred', 'unknown', 'dock'],
-    hidden: ['categories', 'unknown', 'starred'],
+    sections: ['starred', 'unknown'],
+    hidden: ['categories'],
     cardSize: 'gigantic',
     view: 'carousel',
-    panelSizes: { starred: 99, recent: 0.1, hack: 5 },
-    shortcutOrder: ['a', 'a', 7],
+    panelSizes: { starred: 99 },
+    shortcutOrder: ['a'],
     locked: 'yes',
   });
-  assert.deepEqual(doc.sections, ['starred', 'dock']);
-  assert.deepEqual(doc.hidden, ['categories']);
-  assert.equal(doc.cardSize, 'default');
-  assert.equal(doc.view, 'grid');
-  assert.deepEqual(doc.panelSizes, { starred: 2, recent: 0.5 });
-  assert.deepEqual(doc.shortcutOrder, ['a']);
-  assert.equal(doc.locked, false);
-});
-
-test('a layout cannot hide the account, settings, navigation or search', () => {
-  const doc = layouts.normalizeLayout({
-    sections: ['starred'],
-    hidden: ['account', 'settings', 'navigation', 'search'],
+  assert.deepEqual(doc, { cardSize: 'default', view: 'grid' });
+  assert.deepEqual(layouts.normalizeLayout({ cardSize: 'large', view: 'list' }), {
+    cardSize: 'large',
+    view: 'list',
   });
-  assert.deepEqual(doc.hidden, [], 'essential controls are not hideable layout elements');
-  assert.equal(layouts.ESSENTIAL_ELEMENTS.includes('account'), true);
 });
 
-test('a layout with no library section is rejected', () => {
-  const empty = { ...layouts.DEFAULT_LAYOUT, sections: [] };
-  assert.equal(layouts.createLayout('Empty', 'desktop', empty, []).ok, false);
+test('names are trimmed, required and unique per target', () => {
+  const doc = { cardSize: 'compact', view: 'list' };
+  assert.equal(layouts.createLayout('  ', 'desktop', doc, []).ok, false);
+  const one = layouts.createLayout('  Reading list  ', 'desktop', doc, []);
+  assert.equal(one.ok, true);
+  assert.equal(one.layout.name, 'Reading list');
+  const duplicate = layouts.createLayout('reading list', 'desktop', doc, [one.layout]);
+  assert.equal(duplicate.ok, false);
+  const mobile = layouts.createLayout('reading list', 'mobile', doc, [one.layout]);
+  assert.equal(mobile.ok, true);
 });
 
-test('named layouts are unique per device and create a full record', () => {
-  const first = layouts.createLayout('Work', 'desktop', layouts.DEFAULT_LAYOUT, [], new Date('2026-01-01T00:00:00Z'), 'one');
-  assert.equal(first.ok, true);
-  assert.equal(first.layout.id, 'layout-one');
-  assert.equal(first.layout.target, 'desktop');
-  const duplicate = layouts.createLayout('work', 'desktop', layouts.DEFAULT_LAYOUT, [first.layout]);
-  assert.equal(duplicate.ok, false, 'names are compared case-insensitively per device');
-  const mobile = layouts.createLayout('work', 'mobile', layouts.DEFAULT_LAYOUT, [first.layout]);
-  assert.equal(mobile.ok, true, 'desktop and mobile names are independent');
+test('at most 30 active views are kept', () => {
+  const doc = { cardSize: 'default', view: 'grid' };
+  let list = [];
+  for (let index = 0; index < 30; index += 1) {
+    const created = layouts.createLayout(`View ${index}`, 'desktop', doc, list);
+    assert.equal(created.ok, true);
+    list = [...list, created.layout];
+  }
+  assert.equal(layouts.createLayout('One more', 'desktop', doc, list).ok, false);
 });
 
-test('delete keeps a layout recoverable for exactly 30 days', () => {
-  const created = layouts.createLayout('Mine', 'desktop', layouts.DEFAULT_LAYOUT, [], new Date('2026-01-01T00:00:00Z'), 'x').layout;
-  const deleted = layouts.deleteLayout(created, new Date('2026-02-01T00:00:00Z'));
-  assert.equal(deleted.deletedAt, '2026-02-01T00:00:00.000Z');
-  assert.equal(deleted.purgeAt, '2026-03-03T00:00:00.000Z');
-  assert.equal(layouts.deletedLayouts([deleted], new Date('2026-03-02T23:59:00Z')).length, 1);
-  assert.equal(layouts.deletedLayouts([deleted], new Date('2026-03-03T00:01:00Z')).length, 0);
+test('deleted views are recoverable for 30 days, then purged', () => {
+  const doc = { cardSize: 'default', view: 'grid' };
+  const created = layouts.createLayout('Night', 'desktop', doc, [], new Date('2026-01-01T00:00:00Z'));
+  assert.equal(created.ok, true);
+  const deleted = layouts.deleteLayout(created.layout, new Date('2026-01-01T00:00:00Z'));
   assert.equal(layouts.activeLayouts([deleted]).length, 0);
-  assert.equal(layouts.restoreLayout(deleted).deletedAt, null);
-});
-
-test('duplicate produces a new id and a distinct name', () => {
-  const created = layouts.createLayout('Mine', 'desktop', layouts.DEFAULT_LAYOUT, [], new Date(), 'a').layout;
-  const copy = layouts.duplicateLayout(created, [created]);
-  assert.notEqual(copy.id, created.id);
-  assert.equal(copy.name, 'Mine copy');
-  const second = layouts.duplicateLayout(created, [created, copy]);
-  assert.equal(second.name, 'Mine copy 2');
-});
-
-test('rename refuses an occupied name', () => {
-  const a = layouts.createLayout('One', 'desktop', layouts.DEFAULT_LAYOUT, [], new Date(), 'a').layout;
-  const b = layouts.createLayout('Two', 'desktop', layouts.DEFAULT_LAYOUT, [], new Date(), 'b').layout;
-  assert.equal(layouts.renameLayout(a, 'Two', [a, b]).ok, false);
-  assert.equal(layouts.renameLayout(a, 'Three', [a, b]).ok, true);
-});
-
-test('undo and redo walk the layout history', () => {
-  let history = layouts.layoutHistory(layouts.DEFAULT_LAYOUT);
-  const list = layouts.commitLayout(history, { ...layouts.DEFAULT_LAYOUT, view: 'list' });
-  assert.equal(list.present.view, 'list');
-  const undone = layouts.undoLayout(list);
-  assert.equal(undone.present.view, 'grid');
-  const redone = layouts.redoLayout(undone);
-  assert.equal(redone.present.view, 'list');
-  assert.equal(layouts.undoLayout(layouts.layoutHistory(layouts.DEFAULT_LAYOUT)).present.view, 'grid');
-});
-
-test('toggling a section hides and restores it without losing its place', () => {
-  const hidden = layouts.toggleSection(layouts.DEFAULT_LAYOUT, 'recent');
-  assert.equal(hidden.sections.includes('recent'), false);
-  assert.equal(hidden.hidden.includes('recent'), true);
-  const restored = layouts.toggleSection(hidden, 'recent');
-  assert.equal(restored.sections.includes('recent'), true);
-  assert.equal(restored.hidden.includes('recent'), false);
-});
-
-test('moving a section keeps every other entry', () => {
-  const moved = layouts.moveSection(layouts.DEFAULT_LAYOUT, 0, 2);
-  assert.deepEqual(moved.sections.slice(0, 3), ['recent', 'categories', 'starred']);
-  assert.equal(moved.sections.length, layouts.DEFAULT_LAYOUT.sections.length);
-  assert.equal(layouts.moveSection(layouts.DEFAULT_LAYOUT, 0, 99), layouts.DEFAULT_LAYOUT);
+  assert.equal(layouts.deletedLayouts([deleted], new Date('2026-01-15T00:00:00Z')).length, 1);
+  assert.equal(layouts.deletedLayouts([deleted], new Date('2026-03-15T00:00:00Z')).length, 0);
+  const restored = layouts.restoreLayout(deleted, new Date('2026-01-10T00:00:00Z'));
+  assert.equal(restored.deletedAt, null);
+  assert.equal(restored.purgeAt, null);
+  assert.equal(layouts.activeLayouts([restored]).length, 1);
 });

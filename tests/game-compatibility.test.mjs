@@ -2,7 +2,7 @@
 // A game is not "playable" merely because its wrapper file exists, and no game
 // may be marked verified without recorded evidence.
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
 import { build } from 'esbuild';
 import { readCatalogRows } from '../scripts/catalog-data.mjs';
@@ -95,6 +95,25 @@ test('the committed manifest covers the whole catalog and matches generation', a
   assert.deepEqual(committed.games.map((game) => game.id), generated.games.map((game) => game.id));
   // The committed summary must describe the committed records themselves.
   assert.deepEqual(committed.summary, summarize(committed.games));
+});
+
+test('Spacebar Clicker initializes its archived item list and guards its parent API', async () => {
+  const html = await readFile(new URL('../public/games/clspacebarclicker.html', import.meta.url), 'utf8');
+  // The archived wrapper has no #it template; init must fall back to the first
+  // rendered item instead of throwing before the save loop starts.
+  assert.match(html, /gId\("it"\)\|\|this\.item_container\.querySelector\("li\.item"\)/);
+  assert.match(html, /typeof window\.parent\.maeExportApis_ === 'function'/);
+});
+
+test('emulator wrappers do not load the blocked genizy core mirror', async () => {
+  const dir = new URL('../public/games/', import.meta.url);
+  const blocked = [];
+  for (const file of await readdir(dir)) {
+    if (!file.endsWith('.html')) continue;
+    const html = await readFile(new URL(file, dir), 'utf8');
+    if (html.includes('EJS_pathtodata') && /cdn\.jsdelivr\.net\/gh\/genizy\/emu/.test(html)) blocked.push(file);
+  }
+  assert.deepEqual(blocked, [], 'these wrappers still load the blocked genizy EmulatorJS mirror');
 });
 
 test('a loaded wrapper does not imply verified gameplay or persistence', () => {

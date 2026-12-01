@@ -1,0 +1,82 @@
+{
+  "label": "baseline",
+  "simulatedLowEnd": true,
+  "cpuThrottle": 6,
+  "viewport": "1366x768",
+  "wallMs": 27027,
+  "initialLoad": {
+    "jsFiles": [
+      {
+        "name": "index-C25RGko6.js",
+        "bytes": 521149
+      }
+    ],
+    "jsTransferBytes": 521149,
+    "jsDecodedBytes": 2937442,
+    "cssTransferBytes": 11187,
+    "requestCount": 3,
+    "domContentLoaded": 3113,
+    "loadEvent": 3113
+  },
+  "landingHeapBytes": 13400000,
+  "entry": {
+    "entryWallMs": 15911,
+    "overlayDomMs": 1,
+    "overlayPaintMs": 3432,
+    "firstCardMs": 3436,
+    "interactiveMs": 4237,
+    "mountedCards": 2708,
+    "scrollHeight": 85808,
+    "longTasks": [
+      1204,
+      2605,
+      309,
+      232,
+      4375,
+      249,
+      189,
+      686,
+      193,
+      51,
+      51,
+      636,
+      147,
+      60,
+      58,
+      59,
+      56,
+      56,
+      53,
+      51,
+      51
+    ]
+  },
+  "scroll": {
+    "samples": [
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708,
+      2708
+    ],
+    "maxMounted": 2708
+  },
+  "searchTypingMs": [
+    311,
+    365,
+    326,
+    348
+  ],
+  "heapAfterBytes": 13400000,
+  "consoleErrors": []
+}

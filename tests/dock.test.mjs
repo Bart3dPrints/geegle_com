@@ -1,4 +1,6 @@
-// One dock: validated entries, duplicates ignored, ordering preserved.
+// The stored dock list is compatibility data only: validated entries, duplicates
+// ignored, ordering preserved, capped. Run 7F removed the dock UI, so these
+// tests guard that old accounts still load and re-save without losing data.
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -13,7 +15,7 @@ const { outputFiles: [{ text }] } = await build({
 });
 const dock = await import(`data:text/javascript;base64,${Buffer.from(text).toString('base64')}`);
 
-test('the default dock is the four primary sections', () => {
+test('the legacy default dock is the four primary sections', () => {
   assert.deepEqual(dock.DEFAULT_DOCK.map((entry) => entry.id), [
     'section:games', 'section:apps', 'section:queue', 'section:collections',
   ]);
@@ -33,26 +35,9 @@ test('invalid shortcuts are dropped and duplicates collapse', () => {
   assert.deepEqual(parsed.map((entry) => entry.id), ['cl2048', 'section:games']);
 });
 
-test('shortcuts can be added, removed and reordered', () => {
-  let list = dock.addDockShortcut([], { id: 'a', kind: 'game', label: 'A' });
-  list = dock.addDockShortcut(list, { id: 'b', kind: 'game', label: 'B' });
-  list = dock.addDockShortcut(list, { id: 'a', kind: 'game', label: 'A' });
-  assert.deepEqual(list.map((entry) => entry.id), ['a', 'b']);
-  assert.deepEqual(dock.moveDockShortcut(list, 0, 1).map((entry) => entry.id), ['b', 'a']);
-  assert.deepEqual(dock.removeDockShortcut(list, 'a').map((entry) => entry.id), ['b']);
-});
-
-test('the dock is capped', () => {
-  let list = [];
-  for (let index = 0; index < 30; index += 1) {
-    list = dock.addDockShortcut(list, { id: `g${index}`, kind: 'game', label: `G${index}` });
-  }
-  assert.equal(list.length, dock.MAX_DOCK_SHORTCUTS);
-});
-
-test('a catalog entry becomes a shortcut with its stable id', () => {
-  assert.deepEqual(dock.shortcutForEntry({ id: 'cl2048', title: '2048', kind: 'game' }), {
-    id: 'cl2048', kind: 'game', label: '2048',
-  });
-  assert.equal(dock.shortcutForEntry({ id: 'youtube', title: 'YouTube', kind: 'stream' }).kind, 'app');
+test('the stored list is capped', () => {
+  const parsed = dock.parseDock(
+    Array.from({ length: 30 }, (_, index) => ({ id: `g${index}`, kind: 'game', label: `G${index}` })),
+  );
+  assert.equal(parsed.length, dock.MAX_DOCK_SHORTCUTS);
 });

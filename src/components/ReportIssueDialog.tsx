@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { Check, Copy, ExternalLink, X } from 'lucide-react';
 import type { GameEntry } from '../types';
+import { useDialogDismiss } from '../lib/useDialogDismiss';
 
 export function reportSummary(game: GameEntry): string {
   return [
@@ -24,6 +25,7 @@ export function reportSummary(game: GameEntry): string {
 export function ReportIssueDialog({ game, onClose }: { game: GameEntry; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  useDialogDismiss(onClose);
   const summary = reportSummary(game);
 
   const copy = async () => {

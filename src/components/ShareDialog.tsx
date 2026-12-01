@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react';
 import { Loader2, Send, X } from 'lucide-react';
 import { loadConversations, sendMessage, type ChatConversation } from '../lib/chat';
+import { useDialogDismiss } from '../lib/useDialogDismiss';
 
 export function ShareDialog({
   title,
@@ -24,6 +25,7 @@ export function ShareDialog({
   const [sending, setSending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState<string | null>(null);
+  useDialogDismiss(onClose);
 
   useEffect(() => {
     let cancelled = false;

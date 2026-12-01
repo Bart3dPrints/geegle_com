@@ -92,7 +92,6 @@ cldoswasmx|DOSWasmx|simulation
 cldoubledribble|Double Dribble|sports
 cldouchebaglife|Douchebag Life|simulation
 cldouchebagworkout2|Douchebag Workout 2|simulation
-cldownthemountain|Down the Mountain|arcade
 cldrweedgaster|Dr. Weedgaster|adventure
 cldragonquest5ds|Dragon Quest 5 DS|rpg
 cldragonwarriormonsters|Dragon Warrior Monsters|rpg

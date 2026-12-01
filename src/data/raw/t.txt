@@ -64,7 +64,6 @@ clthereisnofile|There Is No File|puzzle
 cltheyarecoming|They Are Coming|horror
 thiefpuzzle|Thief Puzzle|puzzle
 clthisistheonlylevel|This Is the Only Level|platformer
-clthisistheonlylevel2|This Is the Only Level 2|platformer
 clthisistheonlyleveltoo|This Is the Only Level Too|platformer
 clthreegoblets|Three Goblets|action
 clthrowapotato|Throw a Potato|action

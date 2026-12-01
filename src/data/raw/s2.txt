@@ -139,7 +139,6 @@ clsupermariobros|Super Mario Bros|platformer
 clsupermariobros2|Super Mario Bros 2|platformer
 clsupermariobros2us|Super Mario Bros 2 (US)|platformer
 clsupermariobros3|Super Mario Bros 3|platformer
-clsupermariobros3real|Super Mario Bros 3 (Real)|platformer
 clsupermariokart|Super Mario Kart|racing
 clsupermarioland|Super Mario Land|platformer
 clsupermarioland2|Super Mario Land 2|platformer
@@ -168,7 +167,6 @@ clsuperscribblenauts|Super Scribblenauts|puzzle
 clsupersmashbros|Super Smash Bros|action
 clsupersmashflash|Super Smash Flash|action
 clsupersmashflash2|Super Smash Flash 2|action
-clsupersmashflash2butdifversion|Super Smash Flash 2 (Alt Version)|action
 clsupersmashflash0-8|Super Smash Flash 0.8|action
 clssf2arcade|Super Street Fighter 2 Arcade|action
 clsuperstreetfighter2turbojp|Super Street Fighter 2 Turbo JP|action

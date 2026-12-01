@@ -22,6 +22,15 @@ import { metadataAliases } from './gameMetadata';
 const MAX_RESULTS = 12;
 const FUZZY_THRESHOLD = 3;
 
+/**
+ * Compact queries where the official title is abbreviated and a plain exact
+ * match would otherwise rank a shorthand card above the real game.
+ * Only applied when the user typed a single compact token.
+ */
+const PRIORITY_ALIASES: Record<string, string> = {
+  btd5: 'clbloonstd5',
+};
+
 function normalize(s: string): string {
   return s
     .toLowerCase()
@@ -128,6 +137,17 @@ function tokenFuzzyScore(
 ): number {
   let total = 0;
   for (const qt of queryTokens) {
+    // One- and two-character fragments may only match a whole token. This keeps
+    // them from fuzzy-matching unrelated titles while still allowing a typo in
+    // another token ("blons td 5") to resolve.
+    if (qt.length < 3) {
+      let exact = false;
+      for (const phrase of phrases) {
+        if (phrase.split(' ').includes(qt)) { exact = true; break; }
+      }
+      if (!exact) return Infinity;
+      continue;
+    }
     // Each token is judged against its own edit budget. Using the global
     // threshold here made every entry match every query: a rejected distance
     // came back as budget + 1, which was still below the global threshold.
@@ -169,13 +189,17 @@ export function searchIndex(
   if (!query) return [];
   const queryTokens = query.split(' ');
   const queryCompact = query.replace(/\s+/g, '');
+  const priorityId = query.includes(' ') ? undefined : PRIORITY_ALIASES[queryCompact];
   const scored: Scored[] = [];
 
   for (const idx of index) {
     let score = Infinity;
     let matchType: SearchMatchType = 'fuzzy';
 
-    if (idx.title === query) {
+    if (priorityId && idx.entry.id === priorityId) {
+      score = -1;
+      matchType = 'alias';
+    } else if (idx.title === query) {
       score = 0;
       matchType = 'exact';
     } else if (idx.titleCompact === queryCompact) {

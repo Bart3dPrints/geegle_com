@@ -5,7 +5,16 @@
 // even if the client asks. Guests are asked to sign in; nothing private is
 // fetched until an account exists.
 
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -37,6 +46,11 @@ import {
 import {
   acknowledgeMessages,
   amModerator,
+  attachmentUrl,
+  discardAttachment,
+  prepareAttachment,
+  sendImageMessage,
+  uploadAttachment,
   backgroundImageUrl,
   createGroup,
   clampChatSidebarWidth,
@@ -81,6 +95,7 @@ import {
   reportMessage,
   resolveReportAsModerator,
   setPinned as setConversationPinned,
+  sortConversations,
   transferOwnership,
   unreadBadge,
   unsendMessage,
@@ -93,6 +108,7 @@ import {
   type ModerationAction,
   type ModerationReport,
   type PinnedMessage,
+  type PreparedAttachment,
   type SavedMessage,
   type TypingUser,
   DEFAULT_BACKGROUND,
@@ -105,6 +121,11 @@ import { GameArt } from './GameArt';
 import { Avatar } from './Avatar';
 import { ProfileView } from './ProfileView';
 import { parseSharedCollectionMessage, parseSharedGame } from '../lib/gameShare';
+import {
+  loadNotificationUnread,
+  markNotificationsForConversation,
+  setNotificationUnread,
+} from '../lib/notifications';
 
 /**
  * A shared game or collection renders as a real card with its artwork and name.
@@ -295,6 +316,73 @@ function InvitationCard({
   );
 }
 
+// A picture is fetched through a short-lived signed link; until it resolves the
+// bubble shows a placeholder of the right shape instead of collapsing.
+function AttachmentImage({
+  path,
+  width,
+  height,
+  alt,
+  onOpen,
+}: {
+  path: string;
+  width: number;
+  height: number;
+  alt: string;
+  onOpen: (url: string) => void;
+}) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    setUrl(null);
+    setFailed(false);
+    void attachmentUrl(path).then((next) => {
+      if (!live) return;
+      if (next) setUrl(next);
+      else setFailed(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, [path]);
+
+  const ratio = width > 0 && height > 0 ? Math.min(1.7, Math.max(0.55, width / height)) : 1;
+  const box = { width: `${Math.round(240 * ratio)}px`, maxWidth: '100%' } as CSSProperties;
+
+  if (failed) {
+    return (
+      <span className="text-xs italic text-[var(--geegle-muted)]" data-image-unavailable>
+        Picture unavailable
+      </span>
+    );
+  }
+  if (!url) {
+    return (
+      <span
+        className="block animate-pulse rounded bg-neutral-200/70 dark:bg-neutral-700/60"
+        style={{ ...box, height: '9rem' }}
+        aria-label="Loading picture"
+        data-image-loading
+      />
+    );
+  }
+  return (
+    <button type="button" className="block" onClick={() => onOpen(url)} aria-label={`Open ${alt}`}>
+      <img
+        src={url}
+        alt={alt}
+        style={box}
+        className="max-h-64 rounded object-cover"
+        loading="lazy"
+        data-image={path}
+        onError={() => setFailed(true)}
+      />
+    </button>
+  );
+}
+
 function MessageRow({
   message,
   showAuthor,
@@ -325,8 +413,10 @@ function MessageRow({
   onProfile,
   invitationStatus,
   onRespondInvitation,
+  onOpenImage,
 }: {
   message: ChatMessage;
+  onOpenImage: (url: string) => void;
   showAuthor: boolean;
   menuOpen: boolean;
   editing: boolean;
@@ -503,6 +593,26 @@ function MessageRow({
           <div className={`${bubbleClass} italic`} data-moderated="true">
             Removed by a moderator
           </div>
+        ) : message.kind === 'image' ? (
+          <div className={bubbleClass} data-bubble={mine ? 'out' : 'in'} data-image-message>
+            <ReplyEmbed message={message} onOpen={onOpenReply} mine={mine} />
+            {message.attachment ? (
+              <AttachmentImage
+                path={message.attachment.path}
+                width={message.attachment.width}
+                height={message.attachment.height}
+                alt={`Picture from ${message.authorName}`}
+                onOpen={onOpenImage}
+              />
+            ) : (
+              <span className="italic">Picture unavailable</span>
+            )}
+            {message.body && (
+              <p className="mt-1 whitespace-pre-wrap px-0.5" data-image-caption>
+                {message.body}
+              </p>
+            )}
+          </div>
         ) : message.kind === 'group_invite' ? (
           <InvitationCard
             message={message}
@@ -665,6 +775,12 @@ export function Chat({
   const [hasMore, setHasMore] = useState(false);
   const [olderLoading, setOlderLoading] = useState(false);
   const [draft, setDraft] = useState('');
+  // A picture chosen in the composer: the prepared upload plus its local preview.
+  const [attachment, setAttachment] = useState<{ prepared: PreparedAttachment; previewUrl: string } | null>(null);
+  const [upload, setUpload] = useState<{ progress: number; error: string | null; path: string | null } | null>(null);
+  const attachRef = useRef<HTMLInputElement>(null);
+  const uploadAbort = useRef<AbortController | null>(null);
+  const [imageView, setImageView] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [rowMenu, setRowMenu] = useState<string | null>(null);
@@ -700,6 +816,7 @@ export function Chat({
   const [savedBusy, setSavedBusy] = useState(false);
   const [profileUser, setProfileUser] = useState<string | null>(null);
   const [atBottom, setAtBottom] = useState(true);
+  const [newBelow, setNewBelow] = useState(false);
   const [mentionQuery, setMentionQuery] = useState<string | null>(null);
   const [suggestionIndex, setSuggestionIndex] = useState(0);
 
@@ -708,11 +825,15 @@ export function Chat({
   const resizeStart = useRef<{ x: number; width: number } | null>(null);
 
   const threadRef = useRef<HTMLDivElement>(null);
-  const stateRef = useRef({ selectedId, hasMore });
-  stateRef.current = { selectedId, hasMore };
+  // Reading position is a ref as well as state: Realtime callbacks need the
+  // current value without re-subscribing on every scroll event.
+  const stickToBottom = useRef(true);
+  const pendingAnchor = useRef<{ height: number; top: number } | null>(null);
+  const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom });
+  stateRef.current = { selectedId, hasMore, loadedId, atBottom };
   const threadTicket = useRef(0);
   const typingSentAt = useRef(0);
-  const handledInitial = useRef(false);
+
 
   useEffect(() => {
     let cancelled = false;
@@ -733,17 +854,18 @@ export function Chat({
     [conversations, selectedId],
   );
 
-  const refreshConversations = useCallback(async () => {
-    if (!userId) return;
+  const refreshConversations = useCallback(async (): Promise<ChatConversation[] | null> => {
+    if (!userId) return null;
     const result = await loadConversations();
     if (!result.ok) {
       setError(result.error ?? 'Conversations could not be loaded.');
       setLoading(false);
-      return;
+      return null;
     }
     setError(null);
     setConversations(result.data ?? []);
     setLoading(false);
+    return result.data ?? [];
   }, [userId]);
 
   const loadThread = useCallback(async (id: string) => {
@@ -765,7 +887,10 @@ export function Chat({
     setConversations([]);
     setMessages([]);
     setLoadedId(null);
-    setSelectedId(null);
+    // Keep a deep-linked conversation: this reset runs again when the account
+    // settles, and clearing it here is what dropped the reader back to the
+    // lobby mid-navigation.
+    setSelectedId(initialConversationId ?? null);
     setDraft('');
     setReplyTarget(null);
     setPending([]);
@@ -784,7 +909,7 @@ export function Chat({
       void refreshConversations();
       void loadGroupInvitations().then(setInvitations);
     } else setLoading(false);
-  }, [userId, refreshConversations]);
+  }, [userId, refreshConversations, initialConversationId]);
 
   useEffect(() => {
     if (!userId) return;
@@ -793,8 +918,18 @@ export function Chat({
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         const current = stateRef.current;
-        if (current.selectedId && !current.hasMore) void loadThread(current.selectedId);
-        void refreshConversations();
+        // Only the reader who is already at the bottom is moved. Someone
+        // reading earlier messages keeps their place and gets a badge instead.
+        if (current.selectedId && current.loadedId === current.selectedId && current.atBottom) {
+          void loadThread(current.selectedId);
+        }
+        void refreshConversations().then((rows) => {
+          if (!rows) return;
+          const now = stateRef.current;
+          if (!now.selectedId || now.atBottom) return;
+          const conversation = rows.find((entry) => entry.id === now.selectedId);
+          if (conversation && conversation.unread > 0) setNewBelow(true);
+        });
         if (current.selectedId) void loadTyping(current.selectedId).then(setTypingUsers);
       }, 250);
     });
@@ -816,16 +951,19 @@ export function Chat({
   }, [userId]);
 
   useEffect(() => {
-    if (selectedId || conversations.length === 0) return;
+    // A deep link (notification, saved message, invitation) owns the first
+    // selection: the lobby default must never replace it.
+    if (selectedId || initialConversationId || conversations.length === 0) return;
     const first = conversations.find((entry) => entry.kind === 'public') ?? conversations[0];
     setSelectedId(first.id);
-  }, [conversations, selectedId]);
+  }, [conversations, selectedId, initialConversationId]);
 
   // A notification can open a specific conversation and message.
   useEffect(() => {
-    if (handledInitial.current) return;
     if (!initialConversationId) return;
-    handledInitial.current = true;
+    // Re-applied rather than latched: an account or conversation refresh clears
+    // the selection, and a one-shot guard would silently fall back to the
+    // lobby instead of the conversation the reader asked for.
     setSelectedId(initialConversationId);
     if (initialMessageId) setFocusId(initialMessageId);
   }, [initialConversationId, initialMessageId]);
@@ -843,8 +981,17 @@ export function Chat({
     setHasMore(false);
     setThreadError(null);
     setTypingUsers([]);
+    stickToBottom.current = true;
+    pendingAnchor.current = null;
+    setAtBottom(true);
+    setNewBelow(false);
     void loadThread(selectedId);
     void loadTyping(selectedId).then(setTypingUsers);
+    // Opening the conversation is reading it: clear the notifications that
+    // pointed here even when the unread counter was already zero.
+    void markNotificationsForConversation(selectedId)
+      .then(() => loadNotificationUnread())
+      .then(setNotificationUnread);
     // Members power the mention list as well as the member picker.
     void loadMembers(selectedId).then((result) => {
       if (result.ok) setMembers(result.data ?? []);
@@ -855,7 +1002,11 @@ export function Chat({
     if (!selectedId || loadedId !== selectedId) return;
     const conversation = conversations.find((entry) => entry.id === selectedId);
     if (!conversation || conversation.unread === 0) return;
-    void markRead(selectedId).then(() => refreshConversations());
+    void markRead(selectedId).then(async () => {
+      await markNotificationsForConversation(selectedId);
+      setNotificationUnread(await loadNotificationUnread());
+      await refreshConversations();
+    });
   }, [selectedId, loadedId, conversations, refreshConversations]);
 
   // Delivery means the recipient's session actually received the thread.
@@ -875,7 +1026,9 @@ export function Chat({
     );
     if (!awaiting) return;
     const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') void loadThread(selectedId);
+      // Never replace the list under a reader who has scrolled up: their
+      // position would shift. Receipts catch up when they return to the end.
+      if (document.visibilityState === 'visible' && stickToBottom.current) void loadThread(selectedId);
     }, 4000);
     return () => window.clearInterval(timer);
   }, [selectedId, loadedId, selected?.kind, messages, loadThread, userId]);
@@ -924,11 +1077,22 @@ export function Chat({
     };
   }, [backgroundConversationId]);
 
-  useEffect(() => {
+  // Scroll policy, in one place:
+  //  * a prepended page keeps the reader's anchor (distance from the bottom),
+  //  * a new message only follows when the reader is already at the bottom,
+  //  * a jump target is positioned by its own effect.
+  useLayoutEffect(() => {
     const element = threadRef.current;
-    if (!element || hasMore) return;
-    element.scrollTop = element.scrollHeight;
-  }, [messages, hasMore, selectedId]);
+    if (!element) return;
+    const anchor = pendingAnchor.current;
+    if (anchor) {
+      pendingAnchor.current = null;
+      element.scrollTop = anchor.top + (element.scrollHeight - anchor.height);
+      return;
+    }
+    if (focusId) return;
+    if (stickToBottom.current) element.scrollTop = element.scrollHeight;
+  }, [messages, focusId]);
 
   // After jumping to a message, it is the newest one we render.
   useEffect(() => {
@@ -939,12 +1103,13 @@ export function Chat({
     return () => window.clearTimeout(timer);
   }, [focusId, messages]);
 
-  // Typing indicators are polled; they expire server-side after 10 seconds.
+  // Realtime delivers typing rows; this slower pass is only a fallback for a
+  // socket that is down, and it expires indicators the server has dropped.
   useEffect(() => {
     if (!selectedId) return;
     const timer = window.setInterval(() => {
-      void loadTyping(selectedId).then(setTypingUsers);
-    }, 3000);
+      if (document.visibilityState === 'visible') void loadTyping(selectedId).then(setTypingUsers);
+    }, 6000);
     return () => window.clearInterval(timer);
   }, [selectedId]);
 
@@ -966,9 +1131,10 @@ export function Chat({
   });
   const threadReady = Boolean(selected) && loadedId === selected?.id;
   const showSeparators = selected?.kind !== 'public';
-  const visibleConversations = unreadOnly
-    ? conversations.filter((entry) => entry.unread > 0)
-    : conversations;
+  // Public chat is always the first row, including while filtering unread.
+  const visibleConversations = sortConversations(
+    unreadOnly ? conversations.filter((entry) => entry.unread > 0) : conversations,
+  );
 
   const mentionCandidates = useMemo(() => {
     if (mentionQuery === null) return [];
@@ -1022,7 +1188,12 @@ export function Chat({
 
   const submit = async () => {
     const body = draft.trim();
-    if (!body || !selectedId) return;
+    if (!body && !attachment) return;
+    if (attachment) {
+      await submitAttachment(body);
+      return;
+    }
+    if (!selectedId) return;
     const id = selectedId;
     const reply = replyTarget;
     const tempId = `pending-${Date.now()}`;
@@ -1042,6 +1213,84 @@ export function Chat({
       return;
     }
     setPending((current) => current.filter((entry) => entry.tempId !== tempId));
+    stickToBottom.current = true;
+    setNewBelow(false);
+    await loadThread(id);
+    await refreshConversations();
+  };
+
+  /** Validates and previews a chosen picture; nothing is uploaded yet. */
+  const pickAttachment = async (file: File) => {
+    const prepared = await prepareAttachment(file);
+    if (!prepared.ok || !prepared.attachment) {
+      setError(prepared.error ?? 'That picture could not be used.');
+      return;
+    }
+    if (attachment) URL.revokeObjectURL(attachment.previewUrl);
+    if (upload?.path) void discardAttachment(upload.path);
+    setAttachment({
+      prepared: prepared.attachment,
+      previewUrl: URL.createObjectURL(prepared.attachment.blob),
+    });
+    setUpload(null);
+    setError(null);
+  };
+
+  const clearAttachment = () => {
+    uploadAbort.current?.abort();
+    uploadAbort.current = null;
+    if (upload?.path) void discardAttachment(upload.path);
+    if (attachment) URL.revokeObjectURL(attachment.previewUrl);
+    setAttachment(null);
+    setUpload(null);
+  };
+
+  /** Uploads with progress, then attaches the object to a new message. */
+  const submitAttachment = async (caption: string) => {
+    if (!attachment || !selectedId) return;
+    const id = selectedId;
+    const reply = replyTarget;
+    let path = upload?.path ?? null;
+
+    if (!path) {
+      const controller = new AbortController();
+      uploadAbort.current = controller;
+      setUpload({ progress: 0, error: null, path: null });
+      const uploaded = await uploadAttachment(id, attachment.prepared, {
+        onProgress: (progress) =>
+          setUpload((current) => (current ? { ...current, progress } : current)),
+        signal: controller.signal,
+      });
+      uploadAbort.current = null;
+      if (!uploaded.ok || !uploaded.data) {
+        setUpload({
+          progress: 0,
+          error: uploaded.error ?? 'That picture could not be uploaded.',
+          path: null,
+        });
+        return;
+      }
+      path = uploaded.data;
+      setUpload({ progress: 100, error: null, path });
+    }
+
+    const sent = await sendImageMessage(id, { ...attachment.prepared, path }, caption, reply?.id ?? null);
+    if (!sent.ok) {
+      // The upload succeeded, so a retry re-sends the same object instead of
+      // uploading a second copy.
+      setUpload({ progress: 100, error: sent.error ?? 'Not sent.', path });
+      return;
+    }
+
+    URL.revokeObjectURL(attachment.previewUrl);
+    setAttachment(null);
+    setUpload(null);
+    setDraft('');
+    setReplyTarget(null);
+    setMentionQuery(null);
+    void setTyping(id, false);
+    stickToBottom.current = true;
+    setNewBelow(false);
     await loadThread(id);
     await refreshConversations();
   };
@@ -1057,6 +1306,8 @@ export function Chat({
       ]);
       return;
     }
+    stickToBottom.current = true;
+    setNewBelow(false);
     await loadThread(selectedId);
     await refreshConversations();
   };
@@ -1065,19 +1316,26 @@ export function Chat({
     if (!selectedId || olderLoading || messages.length === 0) return;
     setOlderLoading(true);
     const element = threadRef.current;
-    const previousHeight = element?.scrollHeight ?? 0;
-    const previousTop = element?.scrollTop ?? 0;
     const oldest = messages[0];
     const result = await loadMessages(selectedId, { createdAt: oldest.createdAt, id: oldest.id }, 30);
     if (!result.ok) setThreadError(result.error ?? 'Earlier messages could not be loaded.');
     else {
       const rows = result.data ?? [];
-      setMessages((current) => [...rows.filter((row) => !current.some((m) => m.id === row.id)), ...current]);
-      setHasMore(rows.length === 30);
-      window.requestAnimationFrame(() => {
-        if (!element) return;
-        element.scrollTop = element.scrollHeight - previousHeight + previousTop;
-      });
+      const fresh = rows.filter((row) => !messages.some((m) => m.id === row.id));
+      if (fresh.length === 0) {
+        setHasMore(false);
+      } else {
+        // Record the anchor before React commits the longer list; the layout
+        // effect restores it in the same paint, so nothing visibly jumps.
+        pendingAnchor.current = element
+          ? { height: element.scrollHeight, top: element.scrollTop }
+          : null;
+        setMessages((current) => [
+          ...fresh.filter((row) => !current.some((m) => m.id === row.id)),
+          ...current,
+        ]);
+        setHasMore(rows.length === 30);
+      }
     }
     setOlderLoading(false);
   };
@@ -1476,7 +1734,6 @@ export function Chat({
     <section
       aria-label="Chat"
       className="relative flex min-h-0 w-full flex-1 flex-col"
-      style={{ minHeight: 380 }}
       data-tutorial="chat-panel"
     >
       {ambientEnabled && <ChatAmbient palette={chatAmbient} enabled />}
@@ -1842,7 +2099,11 @@ export function Chat({
                     data-chat-thread
                     onScroll={(event) => {
                       const element = event.currentTarget;
-                      setAtBottom(element.scrollHeight - element.scrollTop - element.clientHeight < 80);
+                      const bottom =
+                        element.scrollHeight - element.scrollTop - element.clientHeight < 80;
+                      stickToBottom.current = bottom;
+                      setAtBottom(bottom);
+                      if (bottom) setNewBelow(false);
                     }}
                   >
                     {backgroundOpen && (selected.kind === 'dm' || selected.kind === 'public') && (
@@ -1920,6 +2181,7 @@ export function Chat({
                               highlighted={focusId === message.id}
                               avatarUrlPath={message.authorAvatarPath}
                               showReceipt={message.id === lastMineId}
+                              onOpenImage={setImageView}
                               onToggleMenu={() => setMenuFor(menuFor === message.id ? null : message.id)}
                               onCloseMenu={() => setMenuFor(null)}
                               onStartEdit={() => startEdit(message)}
@@ -1986,15 +2248,24 @@ export function Chat({
                   </div>
                   {!atBottom && (
                     <button
-                      className="absolute bottom-2 right-2 rounded-full border border-neutral-200 bg-[var(--geegle-card)] p-1.5 shadow-md dark:border-[var(--geegle-border)]"
-                      aria-label="Jump to latest message"
+                      className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full border border-neutral-200 bg-[var(--geegle-card)] px-2 py-1.5 text-[11px] shadow-md dark:border-[var(--geegle-border)]"
+                      aria-label={newBelow ? 'Jump to latest messages' : 'Jump to latest message'}
                       data-jump-latest
+                      data-new-below={newBelow ? 'true' : 'false'}
                       onClick={() => {
                         const element = threadRef.current;
                         if (element) element.scrollTop = element.scrollHeight;
+                        stickToBottom.current = true;
+                        setNewBelow(false);
                       }}
                     >
                       <ArrowDown size={15} />
+                      {newBelow && (
+                        <span className="flex items-center gap-1">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--geegle-accent)]" />
+                          New
+                        </span>
+                      )}
                     </button>
                   )}
                 </div>
@@ -2018,6 +2289,49 @@ export function Chat({
                       </button>
                     </div>
                   )}
+                  {attachment && (
+                    <div
+                      className="mb-1 flex items-center gap-2 rounded border border-neutral-200 bg-[var(--geegle-selected)] p-1.5 dark:border-[var(--geegle-border)]"
+                      data-attachment-preview
+                    >
+                      <img
+                        src={attachment.previewUrl}
+                        alt="Selected picture"
+                        className="h-14 w-14 rounded object-cover"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-medium">Picture ready</p>
+                        {upload?.error ? (
+                          <p className="text-[11px] text-red-600 dark:text-red-400" data-upload-error>
+                            {upload.error}{' '}
+                            <button
+                              type="button"
+                              className="underline underline-offset-2"
+                              onClick={() => void submitAttachment(draft.trim())}
+                              data-upload-retry
+                            >
+                              Retry
+                            </button>
+                          </p>
+                        ) : upload ? (
+                          <div className="mt-1 h-1 w-full overflow-hidden rounded bg-neutral-200 dark:bg-neutral-700">
+                            <div
+                              className="h-1 rounded bg-[var(--geegle-accent)] transition-all"
+                              style={{ width: `${upload.progress}%` }}
+                              data-upload-progress={upload.progress}
+                            />
+                          </div>
+                        ) : (
+                          <p className="text-[11px] text-[var(--geegle-muted)]">
+                            Sent with your next message
+                          </p>
+                        )}
+                      </div>
+                      <button type="button" onClick={clearAttachment} aria-label="Cancel picture" data-attachment-cancel>
+                        <X size={13} />
+                      </button>
+                    </div>
+                  )}
                   <div className="flex items-end gap-1.5">
                   <div className="relative flex min-w-0 flex-1 items-end gap-1.5">
                     {mentionQuery !== null && mentionCandidates.length > 0 && (
@@ -2033,6 +2347,33 @@ export function Chat({
                           </button>
                         ))}
                       </div>
+                    )}
+                    {selected.kind !== 'public' && (
+                      <>
+                        <input
+                          ref={attachRef}
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          className="hidden"
+                          data-attachment-input
+                          onChange={(event) => {
+                            const file = event.target.files?.[0];
+                            event.target.value = '';
+                            if (file) void pickAttachment(file);
+                          }}
+                        />
+                        <button
+                          type="button"
+                          className="btn-ghost h-[34px] px-2"
+                          aria-label="Attach a picture"
+                          title="Attach a picture"
+                          onClick={() => attachRef.current?.click()}
+                          disabled={upload !== null && upload.error === null}
+                          data-attach-button
+                        >
+                          <ImagePlus size={15} />
+                        </button>
+                      </>
                     )}
                     <textarea
                       className="input max-h-24 min-h-[34px] flex-1 resize-none py-1.5 text-sm"
@@ -2070,7 +2411,7 @@ export function Chat({
                     <button
                       className="btn-primary px-3 py-1.5"
                       type="submit"
-                      disabled={!draft.trim()}
+                      disabled={!draft.trim() && !attachment}
                       aria-label="Send message"
                     >
                       {busy === 'send' ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
@@ -2098,6 +2439,26 @@ export function Chat({
           onPick={(conversationId) => void forward(conversationId)}
           onClose={() => setForwardFor(null)}
         />
+      )}
+
+      {imageView && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          role="dialog"
+          aria-label="Picture"
+          data-image-viewer
+          onClick={() => setImageView(null)}
+        >
+          <img src={imageView} alt="Full size picture" className="max-h-full max-w-full rounded" />
+          <button
+            type="button"
+            className="absolute right-3 top-3 rounded-full bg-black/60 p-2 text-white"
+            aria-label="Close picture"
+            onClick={() => setImageView(null)}
+          >
+            <X size={16} />
+          </button>
+        </div>
       )}
 
       {profileUser && (

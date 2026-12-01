@@ -6,10 +6,12 @@
 <title>Krillion</title>
 <style>
   html, body { margin: 0; height: 100%; background: #050a14; font-family: system-ui, sans-serif; overflow: hidden; }
-  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { position: fixed; inset: 40px 0 0; display: flex; align-items: center; justify-content: center; }
   #krillion-frame { width: 100%; height: 100%; border: 0; display: block; }
   /* Compact mode switch overlays the game instead of pushing it down. */
-  #bar { position: fixed; top: 8px; right: 8px; z-index: 2; display: flex; gap: 6px; padding: 3px; border-radius: 8px; background: #0b1c33cc; backdrop-filter: blur(4px); }
+  /* A dedicated strip keeps the mode switch clear of GamePlayer's Back and
+     save/fullscreen controls, which occupy the top corners. */
+  #bar { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; justify-content: center; gap: 6px; box-sizing: border-box; height: 40px; padding: 5px 54px; background: #071528; border-bottom: 1px solid #132b47; }
   .btn { padding: 6px 12px; border: 1px solid #1e3a5f; border-radius: 5px; background: #0b1c33; color: #dbeafe; font-size: 12px; cursor: pointer; }
   .btn[aria-pressed="true"] { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
   #status { position: fixed; bottom: 6px; left: 50%; transform: translateX(-50%); z-index: 2; margin: 0; color: #7fa8d0; font-size: 11px; text-align: center; pointer-events: none; }
@@ -17,7 +19,7 @@
 </head>
 <body>
 <div id="stage">
-  <iframe id="krillion-frame" title="Krillion" src="https://krillion.cc/embed/?mode=daily" allow="fullscreen" loading="eager"></iframe>
+  <iframe id="krillion-frame" title="Krillion" src="https://krillion.cc/embed/?mode=daily" sandbox="allow-same-origin allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock" referrerpolicy="no-referrer" allow="fullscreen" loading="eager"></iframe>
 </div>
 <div id="bar">
   <button class="btn" data-mode="daily" aria-pressed="true">Daily</button>
@@ -31,12 +33,17 @@
   var frame = document.getElementById('krillion-frame');
   var status = document.getElementById('status');
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-mode]'));
+  var expectedMode = 'daily';
+  var waitingForReady = false;
 
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
+      expectedMode = button.dataset.mode;
+      // Ignore trailing messages from the document being replaced.
+      waitingForReady = true;
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
-      frame.src = ORIGIN + '/embed/?mode=' + encodeURIComponent(button.dataset.mode);
-      status.textContent = 'Loading ' + button.dataset.mode + '…';
+      frame.src = ORIGIN + '/embed/?mode=' + encodeURIComponent(expectedMode);
+      status.textContent = 'Loading ' + expectedMode + '…';
     });
   });
 
@@ -46,9 +53,20 @@
     if (event.source !== frame.contentWindow) return;
     var data = event.data;
     if (!data || data.source !== 'krillion' || typeof data.type !== 'string') return;
+    if (data.type === 'ready') {
+      waitingForReady = false;
+      status.textContent = 'Krillion ready';
+      return;
+    }
+    if (data.type === 'start') {
+      // A previous document can post once more while it unloads.
+      if (data.mode && data.mode !== expectedMode) return;
+      waitingForReady = false;
+      status.textContent = 'Dive started (' + String(data.mode) + ')';
+      return;
+    }
+    if (waitingForReady) return;
     switch (data.type) {
-      case 'ready': status.textContent = 'Krillion ready'; break;
-      case 'start': status.textContent = 'Dive started (' + String(data.mode) + ')'; break;
       case 'resize':
         // The game fills the player exactly; reported heights do not move it.
         break;

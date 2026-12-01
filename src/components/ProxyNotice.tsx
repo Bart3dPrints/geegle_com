@@ -2,11 +2,11 @@
 // The destination is not opened until the user confirms, and Cancel returns
 // to the library without navigating.
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
 export const PROXY_NOTICE_TEXT =
-  'Please ignore and exit out of any pop-ups or redirects from these proxies.';
+  'These are third-party sites outside Geegle’s control; ignore and exit any pop-ups or redirects. They cannot read your Geegle account or saves.';
 
 export function ProxyNotice({
   onConfirm,
@@ -17,9 +17,20 @@ export function ProxyNotice({
 }) {
   const confirmRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
+  const [armed, setArmed] = useState(false);
+
+  // A double-click on Open otherwise lands on the newly rendered confirm
+  // button and dismisses the safety notice before it can be read.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setArmed(true), 650);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
-    confirmRef.current?.focus();
+    if (armed) confirmRef.current?.focus();
+  }, [armed]);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -49,7 +60,7 @@ export function ProxyNotice({
           <button className="btn-secondary" onClick={onCancel}>
             Cancel
           </button>
-          <button ref={confirmRef} className="btn-primary" onClick={onConfirm}>
+          <button ref={confirmRef} className="btn-primary" onClick={onConfirm} disabled={!armed}>
             Got it
           </button>
         </div>

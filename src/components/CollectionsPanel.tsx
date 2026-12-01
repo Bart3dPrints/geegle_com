@@ -10,6 +10,7 @@ import { Globe2, Lock, Share2, Trash2, UserPlus, X } from 'lucide-react';
 import type { GameEntry } from '../types';
 import type { CollectionListEntry } from '../lib/libraryData';
 import { can, type CollectionMember } from '../lib/collections';
+import { useDialogDismiss } from '../lib/useDialogDismiss';
 import { GameArt } from './GameArt';
 
 export function CollectionsPanel({
@@ -53,6 +54,7 @@ export function CollectionsPanel({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [friendId, setFriendId] = useState('');
+  useDialogDismiss(onClose);
 
   const selected = entries.find((entry) => entry.collection.id === selectedId) ?? null;
 

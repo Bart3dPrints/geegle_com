@@ -28,15 +28,9 @@ test('the legacy two-argument send signature is recognised', () => {
     }),
     true,
   );
-  assert.equal(
-    chat.isLegacySendSignature({
-      message: 'function public.geegle_chat_send(p_conversation uuid, p_body text) does not exist',
-    }),
-    true,
-  );
 });
 
-test('unrelated failures are not treated as a signature mismatch', () => {
+test('only the schema-cache answer for this exact function is a signature mismatch', () => {
   assert.equal(chat.isLegacySendSignature(null), false);
   assert.equal(chat.isLegacySendSignature({ code: '42501', message: 'permission denied' }), false);
   assert.equal(chat.isLegacySendSignature({ code: 'P0001', message: 'message_empty' }), false);
@@ -44,4 +38,22 @@ test('unrelated failures are not treated as a signature mismatch', () => {
     chat.isLegacySendSignature({ code: 'PGRST202', message: 'Could not find the function public.geegle_chat_overview' }),
     false,
   );
+  assert.equal(
+    chat.isLegacySendSignature({ code: 'PGRST202', message: 'Could not find the function public.geegle_chat_send in the schema cache' }),
+    false,
+  );
+  // A raw "does not exist" without PostgREST's code is not proof that the
+  // signature mismatch is the only problem, so it must not be retried.
+  assert.equal(
+    chat.isLegacySendSignature({
+      code: '42883',
+      message: 'function public.geegle_chat_send(p_conversation uuid, p_body text) does not exist',
+    }),
+    false,
+  );
+});
+
+test('a reply is never retried through the legacy two-argument signature', () => {
+  assert.equal(chat.legacySendRetryIsSafe(null), true);
+  assert.equal(chat.legacySendRetryIsSafe('5f3e3f8e-6a1e-4f0e-9a0e-3d6a1f0b2c44'), false);
 });

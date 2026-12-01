@@ -60,7 +60,7 @@ export const TUTORIAL_SECTIONS: TutorialSection[] = [
   {
     id: 'appearance',
     label: 'Appearance and settings',
-    description: 'Themes, colours, wallpaper, layout and the changelog.',
+    description: 'Themes, colours, wallpaper, saved views and the changelog.',
   },
   {
     id: 'new-features',
@@ -80,6 +80,7 @@ export const USER_FACING_FEATURES: { id: string; label: string }[] = [
   { id: 'library.info-menu', label: 'Three-second information menu' },
   { id: 'library.favorites', label: 'Favorites' },
   { id: 'library.grid-views', label: 'Grid, list and display sizes' },
+  { id: 'library.saved-views', label: 'Saving and restoring library views' },
   { id: 'library.ratings', label: 'Ratings and sorting' },
   { id: 'library.notes', label: 'Nicknames and notes' },
   { id: 'library.collections', label: 'Collections' },
@@ -141,10 +142,6 @@ export const USER_FACING_FEATURES: { id: string; label: string }[] = [
   { id: 'appearance.wallpaper', label: 'Wallpapers' },
   { id: 'appearance.ambient', label: 'Ambient lighting' },
   { id: 'appearance.typography', label: 'Transparency, spacing, font size and corners' },
-  { id: 'appearance.layout', label: 'Layout customization' },
-  { id: 'appearance.layouts', label: 'Saving, loading and editing named layouts' },
-  { id: 'appearance.layout-history', label: 'Layout locking, undo and redo' },
-  { id: 'appearance.mobile-layout', label: 'Separate mobile layouts' },
   { id: 'appearance.performance', label: 'Performance settings' },
   { id: 'settings.open', label: 'Opening Settings' },
   { id: 'settings.shortcut', label: 'Quick-access shortcut' },
@@ -323,6 +320,19 @@ const REGISTERED_STEPS: TutorialStep[] = [
     navigate: { view: 'library', settingsTab: 'preferences' },
     fallback: 'center',
   },
+  {
+    id: 'lib-saved-views',
+    feature: 'library.saved-views',
+    section: 'library',
+    featureVersion: RELEASE_VERSION,
+    title: 'Saved views',
+    instruction:
+      'Save the current grid or list choice and card size under a name, then load it again later. Deleted views stay recoverable in Settings → Deleted for 30 days.',
+    target: 'saved-views-open',
+    status: 'available',
+    navigate: { view: 'library', tab: 'games', closeSettings: true, scrollTop: true },
+    fallback: 'center',
+  },
   pending(
     'lib-info-menu',
     'library.info-menu',
@@ -361,7 +371,7 @@ const REGISTERED_STEPS: TutorialStep[] = [
     'library',
     '1.4.3',
     'Collections',
-    'library-collections',
+    'collections-open',
   ),
   pending(
     'lib-queue',
@@ -369,7 +379,7 @@ const REGISTERED_STEPS: TutorialStep[] = [
     'library',
     '1.4.3',
     'Game queue',
-    'library-queue',
+    'queue-open',
   ),
   pending(
     'lib-random',
@@ -859,10 +869,6 @@ const REGISTERED_STEPS: TutorialStep[] = [
     fallback: 'center',
   },
   pending('appearance-typography', 'appearance.typography', 'appearance', '1.4.3', 'Typography and spacing', 'appearance-typography', { view: 'library', settingsTab: 'appearance' }),
-  pending('appearance-layout', 'appearance.layout', 'appearance', '1.4.3', 'Layout customization', 'appearance-layout'),
-  pending('appearance-layouts', 'appearance.layouts', 'appearance', '1.4.3', 'Named layouts', 'appearance-layouts'),
-  pending('appearance-layout-history', 'appearance.layout-history', 'appearance', '1.4.3', 'Layout undo and redo', 'appearance-layout-history'),
-  pending('appearance-mobile-layout', 'appearance.mobile-layout', 'appearance', '1.4.3', 'Mobile layouts', 'appearance-mobile-layout'),
   pending('appearance-performance', 'appearance.performance', 'appearance', '1.4.3', 'Performance settings', 'appearance-performance'),
   pending('settings-feedback', 'settings.feedback', 'appearance', '1.0.0', 'Feedback', 'feedback-link'),
   pending('recovery-deleted', 'recovery.deleted', 'appearance', '1.4.1', 'Recovering deleted content', 'recovery-panel', { view: 'library', settingsTab: 'preferences' }),
@@ -967,26 +973,6 @@ const RUN_4_3B_STEPS: Record<string, { target: string; instruction: string }> = 
     target: 'appearance-typography',
     instruction:
       'Adjust corners, spacing, text size, transparency and surface style. The preview and the whole interface update together.',
-  },
-  'appearance.layout': {
-    target: 'appearance-layout',
-    instruction:
-      'Open the layout editor to reorder or hide supported sections and choose card size and view.',
-  },
-  'appearance.layouts': {
-    target: 'appearance-layouts',
-    instruction:
-      'Save the current arrangement under a name, then load, rename or duplicate it later. Overwriting asks first.',
-  },
-  'appearance.layout-history': {
-    target: 'appearance-layout-history',
-    instruction:
-      'Undo and redo layout changes, or lock the layout so accidental clicks cannot move anything.',
-  },
-  'appearance.mobile-layout': {
-    target: 'appearance-mobile-layout',
-    instruction:
-      'Desktop and mobile layouts are separate. Switch device here to edit the other one.',
   },
   'appearance.performance': {
     target: 'appearance-performance',

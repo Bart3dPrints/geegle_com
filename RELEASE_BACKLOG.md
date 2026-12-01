@@ -1,12 +1,42 @@
 # Geegle release backlog
 
-Last updated: 30 November 2026, Run 6.1
-(`fix/geegle-run6-integration-cleanup`).
+Last updated: 1 December 2026, Run 7G
+(`release/run7-integrated`, draft PR #39).
 
 Nothing here is cancelled. Each item keeps the workstream that owns it, what is
 actually missing, how to reproduce the gap, what it depends on, and what would
 count as verification. Status vocabulary: **NOT STARTED**, **IN PROGRESS**,
 **IMPLEMENTED BUT UNVERIFIED**, **VERIFIED**, **BLOCKED**.
+
+---
+
+## Run 7G status (1 December 2026)
+
+Runs 7A–7F are integrated into one branch and every source PR is still open.
+The full evidence table, the continuation instructions and the migration runbook
+live in `docs/run7/7G.md`; the per-item status is in
+`docs/run7/7G-task-manifest.md`.
+
+What Run 7G verified on the production build: typecheck, lint, 431 tests (0
+failures), the build, catalog integrity (2,684 rows, 0 duplicate paths, 0
+duplicate builds), and five browser audits — interface consolidation (one dock,
+one Queue, one Collections, no overflow at 390 px), catalog and search (BTD5
+ranks first), external applications (Everythingle, official Krillion, Krillion
+Backup; GUST correctly disabled), appearance (three palettes, automatic
+day/night, DST) and tutorials.
+
+What Run 7G repaired: two integration defects found by typecheck, a database
+privilege outage (`0017` revoked `EXECUTE` on `geegle_are_friends` from
+`authenticated` and never restored it, breaking the avatar storage policy —
+repaired in migration `0022` and now guarded by `tests/migration-acl.test.mjs`),
+a false pass in the Run 7B browser audit, the attachment harness's bodyless
+`Content-Type`, and two missing entries in the migration manifest.
+
+What is still open is almost entirely infrastructure: the Docker VM disk is
+100 % full, so no migration chain, live Realtime, attachment or authenticated
+cloud-save check can run. See `docs/run7/7G.md` §4 for the exact owner action.
+The performance timings also need an idle-host re-measure; only the structural
+guarantees are proven.
 
 ---
 

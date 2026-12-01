@@ -145,13 +145,28 @@ test('restore from cloud before a game opens with empty browser storage', async 
   assert.equal(localStorage.getItem(key()), 'known progress');
 });
 
+// PR #34: a conditional PATCH that matches no row must read as a conflict, not
+// as HTTP 406. PostgREST returns 406 for `.single()`/`.maybeSingle()` on a
+// zero-row update, so the affected rows are read as a list.
+test('conditional writes never turn a zero-row update into an HTTP 406', async () => {
+  const source = await readFile('src/lib/cloudSaves.ts', 'utf8');
+  const conditionals = source.split('const query = revision === null').slice(1);
+  assert.equal(conditionals.length, 3, 'every conditional write is inspected');
+  for (const conditional of conditionals) {
+    const writeChain = conditional.slice(0, conditional.indexOf('if (error'));
+    assert.ok(writeChain.length > 0, 'the write chain was found');
+    assert.doesNotMatch(writeChain, /maybeSingle\(/, 'a zero-row conditional update is a conflict, not a 406');
+  }
+  assert.ok((source.match(/\[0\]\?\.revision|\[0\];/g) ?? []).length >= 3, 'the affected rows are read as a list');
+});
+
 test('guest progress and another account’s local saves are never uploaded', async (t) => {
   localStorage.setItem('spacebar_clicker_game', 'guest');
   localStorage.setItem(key(other), 'another user');
   const cloud = backend();
   const handle = session(t, cloud);
   await handle.restored;
-  assert.deepEqual(await handle.saveNow(), { ok: true });
+  assert.deepEqual(await handle.saveNow(), { ok: true, uploaded: false, reason: 'empty' });
   assert.equal(await cloud.read(), null);
   assert.equal(localStorage.getItem(key(other)), 'another user');
 });

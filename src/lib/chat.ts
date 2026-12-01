@@ -8,7 +8,8 @@
 // an empty room.
 
 import type { RealtimeChannel } from '@supabase/supabase-js';
-import { supabase, isSupabaseConfigured } from './supabase';
+import { isSupabaseConfigured, supabase, supabaseAnonKey, supabaseUrl } from './supabase';
+import { updateSettings } from './userData';
 import type { OpResult } from '../types';
 
 export type ChatKind = 'public' | 'dm' | 'group';
@@ -77,10 +78,20 @@ export interface InvitationPayload {
   inviterName: string;
 }
 
+export interface MessageAttachment {
+  /** Storage object path: <conversation id>/<random>.<ext>. Never a public URL. */
+  path: string;
+  mime: string;
+  bytes: number;
+  width: number;
+  height: number;
+}
+
 export interface ChatMessage {
   id: string;
   conversationId: string;
-  kind: 'text' | 'group_invite';
+  kind: 'text' | 'group_invite' | 'image';
+  attachment: MessageAttachment | null;
   payload: InvitationPayload | null;
   body: string | null;
   createdAt: string;
@@ -222,10 +233,23 @@ export function parseMessage(value: unknown): ChatMessage | null {
   const reply = isObject(value.replyTo) ? value.replyTo : null;
   const receipts = isObject(value.receipts) ? value.receipts : null;
   const payload = isObject(value.payload) ? value.payload : null;
+  const attachment = isObject(value.attachment) ? value.attachment : null;
+  const attachmentPath = attachment ? text(attachment.path) : '';
   return {
     id,
     conversationId,
-    kind: value.kind === 'group_invite' ? 'group_invite' : 'text',
+    kind:
+      value.kind === 'group_invite' ? 'group_invite' : value.kind === 'image' ? 'image' : 'text',
+    attachment:
+      attachment && attachmentPath && text(attachment.mime).startsWith('image/')
+        ? {
+            path: attachmentPath,
+            mime: text(attachment.mime),
+            bytes: Math.max(0, num(attachment.bytes)),
+            width: Math.max(0, num(attachment.width)),
+            height: Math.max(0, num(attachment.height)),
+          }
+        : null,
     payload: payload && text(payload.invitationId)
       ? {
           invitationId: text(payload.invitationId),
@@ -354,6 +378,11 @@ const CHAT_ERRORS: Record<string, string> = {
   invalid_emoji: 'That reaction is not supported.',
   invalid_service: 'Choose a server to report.',
   not_manager: 'That tool is only available to authorized accounts.',
+  images_not_allowed: 'Pictures can only be sent in direct and group chats.',
+  attachment_type_not_allowed: 'Choose a PNG, JPEG or WebP picture.',
+  attachment_too_large: 'That picture is too large (8 MB maximum).',
+  attachment_invalid: 'That picture could not be attached.',
+  attachment_missing: 'The upload did not finish. Try sending it again.',
 };
 
 /** A deployment whose database has not been migrated reports it plainly. */
@@ -389,10 +418,22 @@ async function call<T>(fn: string, args: Record<string, unknown> = {}): Promise<
   return { ok: true, data: data as T };
 }
 
+/**
+ * Public chat is the lobby: it is always the first entry, even when a private
+ * conversation is newer, unread or pinned. The database orders the same way
+ * from migration 0016 onward; this keeps deployments on the older schema
+ * correct without a manual rearrangement feature.
+ */
+export function sortConversations(conversations: ChatConversation[]): ChatConversation[] {
+  return conversations
+    .filter((conversation, index, all) => all.findIndex((other) => other.id === conversation.id) === index)
+    .sort((a, b) => Number(b.kind === 'public') - Number(a.kind === 'public'));
+}
+
 export async function loadConversations(): Promise<OpResult<ChatConversation[]>> {
   const result = await call<unknown>('geegle_chat_overview');
   if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, data: parseConversations(result.data) };
+  return { ok: true, data: sortConversations(parseConversations(result.data)) };
 }
 
 export async function loadMessages(
@@ -439,8 +480,21 @@ export const transferOwnership = (conversationId: string, userId: string) =>
 export function isLegacySendSignature(
   error: { message?: string; code?: string } | null | undefined,
 ): boolean {
+  // Only PostgREST's "function not in the schema cache" answer is a real
+  // signature mismatch. Permission, policy and validation errors must never be
+  // retried: doing so would duplicate a send or hide a security failure.
+  if (error?.code !== 'PGRST202') return false;
   const raw = error?.message ?? '';
-  return /p_reply_to/i.test(raw) || /geegle_chat_send\(p_conversation uuid, p_body text\)/i.test(raw);
+  return /geegle_chat_send/i.test(raw) && /p_reply_to/i.test(raw);
+}
+
+/**
+ * A legacy retry is safe only when the caller did not ask for a reply: the old
+ * signature has no place for p_reply_to, so retrying a reply would either drop
+ * the link or (worse) send a second, unattached message.
+ */
+export function legacySendRetryIsSafe(replyTo: string | null): boolean {
+  return replyTo === null;
 }
 
 export async function sendMessage(
@@ -456,8 +510,17 @@ export async function sendMessage(
   });
   if (!error) return { ok: true, data: data as { messageId: string } };
 
-  // Backward compatibility: send without the reply link on an older database.
+  // Backward compatibility: a database that predates the reply argument can
+  // still accept a plain message. When the caller asked for a reply there is no
+  // compatible call: retrying without p_reply_to would silently discard the
+  // reply link, so report the incompatibility instead.
   if (isLegacySendSignature(error)) {
+    if (!legacySendRetryIsSafe(replyTo)) {
+      return {
+        ok: false,
+        error: 'Replies need the newer chat schema on this deployment.',
+      };
+    }
     const legacy = await supabase.rpc('geegle_chat_send', {
       p_conversation: conversationId,
       p_body: body,
@@ -871,6 +934,181 @@ export async function groupIconUrl(path: string): Promise<string | null> {
   return data.signedUrl;
 }
 
+// --- message pictures ------------------------------------------------------
+
+/** Private bucket: there is no public URL, only short-lived signed links. */
+export const ATTACHMENT_BUCKET = 'geegle-chat-attachments';
+export const MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024;
+const MAX_ATTACHMENT_SOURCE_BYTES = 20 * 1024 * 1024;
+const ATTACHMENT_MAX_DIMENSION = 1600;
+const ATTACHMENT_QUALITY = 0.85;
+
+export interface PreparedAttachment {
+  blob: Blob;
+  width: number;
+  height: number;
+  mime: string;
+  bytes: number;
+}
+
+/**
+ * Validates and re-encodes a picture before it is uploaded. Re-encoding keeps
+ * the upload small and drops camera metadata (EXIF/GPS) that a client could
+ * otherwise publish to everyone in the conversation.
+ */
+export async function prepareAttachment(
+  file: File,
+): Promise<{ ok: boolean; attachment?: PreparedAttachment; error?: string }> {
+  if (!ALLOWED_TYPES.includes(file.type)) {
+    return { ok: false, error: 'Choose a PNG, JPEG or WebP picture.' };
+  }
+  if (file.size > MAX_ATTACHMENT_SOURCE_BYTES) {
+    return { ok: false, error: 'That picture is too large (20 MB maximum).' };
+  }
+  try {
+    const source = await decode(file);
+    const scale = Math.min(
+      1,
+      ATTACHMENT_MAX_DIMENSION / Math.max(source.width, source.height),
+    );
+    const width = Math.max(1, Math.round(source.width * scale));
+    const height = Math.max(1, Math.round(source.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d');
+    if (!context) return { ok: false, error: 'That picture could not be processed.' };
+    // A white base keeps transparent PNGs readable once encoded as JPEG.
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, width, height);
+    source.draw(canvas);
+    source.close();
+    const blob = await new Promise<Blob | null>((resolve) => {
+      canvas.toBlob(resolve, 'image/jpeg', ATTACHMENT_QUALITY);
+    });
+    if (!blob) return { ok: false, error: 'That picture could not be processed.' };
+    if (blob.size > MAX_ATTACHMENT_BYTES) {
+      return { ok: false, error: 'That picture is still too large after resizing.' };
+    }
+    return {
+      ok: true,
+      attachment: { blob, width, height, mime: 'image/jpeg', bytes: blob.size },
+    };
+  } catch {
+    return { ok: false, error: 'That picture could not be read.' };
+  }
+}
+
+/**
+ * Uploads through the storage REST endpoint instead of the client library so
+ * the composer can show real progress and cancel a stalled upload.
+ */
+export async function uploadAttachment(
+  conversationId: string,
+  attachment: PreparedAttachment,
+  options: { onProgress?: (percent: number) => void; signal?: AbortSignal } = {},
+): Promise<OpResult<string>> {
+  if (!isSupabaseConfigured) return unavailable<string>();
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) return { ok: false, error: 'Sign in to send pictures.' };
+
+  const path = `${conversationId}/${crypto.randomUUID()}.jpg`;
+  const endpoint = `${supabaseUrl}/storage/v1/object/${ATTACHMENT_BUCKET}/${path}`;
+  return new Promise((resolve) => {
+    const request = new XMLHttpRequest();
+    let settled = false;
+    const finish = (result: OpResult<string>) => {
+      if (settled) return;
+      settled = true;
+      resolve(result);
+    };
+    request.open('POST', endpoint, true);
+    request.setRequestHeader('authorization', `Bearer ${token}`);
+    request.setRequestHeader('apikey', supabaseAnonKey);
+    request.setRequestHeader('content-type', attachment.mime);
+    request.setRequestHeader('cache-control', '3600');
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable) {
+        options.onProgress?.(Math.min(100, Math.round((event.loaded / event.total) * 100)));
+      }
+    };
+    request.onload = () => {
+      if (request.status >= 200 && request.status < 300) {
+        options.onProgress?.(100);
+        finish({ ok: true, data: path });
+        return;
+      }
+      const raw = `${request.responseText ?? ''}`.toLowerCase();
+      if (request.status === 413 || raw.includes('maximum')) {
+        finish({ ok: false, error: 'That picture is too large (8 MB maximum).' });
+      } else if (request.status === 415 || raw.includes('mime')) {
+        finish({ ok: false, error: 'Choose a PNG, JPEG or WebP picture.' });
+      } else if (request.status === 401 || request.status === 403) {
+        finish({ ok: false, error: 'That picture could not be saved for your account.' });
+      } else if (request.status === 404) {
+        finish({ ok: false, error: 'Pictures are not available on this deployment yet.' });
+      } else {
+        finish({ ok: false, error: 'That picture could not be uploaded.' });
+      }
+    };
+    request.onerror = () => finish({ ok: false, error: 'That picture could not be uploaded.' });
+    request.onabort = () => finish({ ok: false, error: 'Upload cancelled.' });
+    if (options.signal) {
+      if (options.signal.aborted) {
+        finish({ ok: false, error: 'Upload cancelled.' });
+        return;
+      }
+      options.signal.addEventListener('abort', () => request.abort(), { once: true });
+    }
+    request.send(attachment.blob);
+  });
+}
+
+/** Attaches an already-uploaded picture to a new message. */
+export async function sendImageMessage(
+  conversationId: string,
+  attachment: PreparedAttachment & { path: string },
+  caption = '',
+  replyTo: string | null = null,
+): Promise<OpResult<{ messageId: string }>> {
+  if (!isSupabaseConfigured) return unavailable<{ messageId: string }>();
+  const { data, error } = await supabase.rpc('geegle_chat_send_image', {
+    p_conversation: conversationId,
+    p_path: attachment.path,
+    p_mime: attachment.mime,
+    p_bytes: attachment.bytes,
+    p_width: attachment.width,
+    p_height: attachment.height,
+    p_caption: caption.trim() || null,
+    p_reply_to: replyTo,
+  });
+  if (error) return { ok: false, error: failure(error) };
+  return { ok: true, data: data as { messageId: string } };
+}
+
+// Signed links are short-lived and shared across renders of the same picture.
+const attachmentUrls = new Map<string, { url: string; expires: number }>();
+
+export async function attachmentUrl(path: string): Promise<string | null> {
+  if (!isSupabaseConfigured) return null;
+  const cached = attachmentUrls.get(path);
+  if (cached && cached.expires > Date.now() + 60_000) return cached.url;
+  const { data, error } = await supabase.storage
+    .from(ATTACHMENT_BUCKET)
+    .createSignedUrl(path, 60 * 60);
+  if (error || !data?.signedUrl) return null;
+  attachmentUrls.set(path, { url: data.signedUrl, expires: Date.now() + 55 * 60_000 });
+  return data.signedUrl;
+}
+
+/** Drops an upload that was cancelled or never attached to a message. */
+export async function discardAttachment(path: string): Promise<void> {
+  if (!isSupabaseConfigured) return;
+  attachmentUrls.delete(path);
+  await supabase.storage.from(ATTACHMENT_BUCKET).remove([path]);
+}
+
 // --- presentation helpers --------------------------------------------------
 
 /** Local wall-clock time for one message. */
@@ -1003,19 +1241,10 @@ export async function saveChatSidebarWidth(userId: string | null, value: number)
   }
   if (!userId || !isSupabaseConfigured) return true;
   try {
-    const { data } = await supabase
-      .from('geegle_user_settings')
-      .select('settings')
-      .eq('id', userId)
-      .maybeSingle();
-    const current = data && data.settings && typeof data.settings === 'object'
-      ? (data.settings as Record<string, unknown>)
-      : {};
-    const { error } = await supabase
-      .from('geegle_user_settings')
-      .update({ settings: { ...current, chatSidebarWidth: width } })
-      .eq('id', userId);
-    return !error;
+    // The shared conditional write retries if another tab changed settings at
+    // the same moment, so resizing the chat cannot erase a theme or preference.
+    const result = await updateSettings(userId, (settings) => ({ ...settings, chatSidebarWidth: width }));
+    return result.ok;
   } catch {
     return false;
   }

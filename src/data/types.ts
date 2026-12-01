@@ -23,7 +23,8 @@ export type Category =
   | 'fighting'
   | 'idle'
   | 'rpg'
-  | 'party';
+  | 'party'
+  | 'sandbox';
 
 export type EntryKind = 'game' | 'app' | 'proxy' | 'stream';
 
@@ -73,4 +74,6 @@ export const CATEGORIES: CategoryDef[] = [
   { key: 'fighting', label: 'Fighting' },
   { key: 'idle', label: 'Idle' },
   { key: 'rpg', label: 'RPG' },
+  { key: 'party', label: 'Party' },
+  { key: 'sandbox', label: 'Sandbox' },
 ];

@@ -43,7 +43,8 @@ import { ProfileSettings } from './ProfileSettings';
 import { AccountPanel } from './settings/AccountPanel';
 import { DeletedItems } from './settings/DeletedItems';
 import { ReportsPanel } from './settings/ReportsPanel';
-import { recordDeletion } from '../lib/recovery';import {
+import { recordDeletion } from '../lib/recovery';
+import {
   DEFAULT_SHORTCUT,
   isAllowedShortcutKey,
   parseDestination,
@@ -261,16 +262,29 @@ export function Settings({
   const draftRef = useRef(draft);
   const pendingRef = useRef<AppearanceSettings | null>(null);
   const timerRef = useRef<number | null>(null);
+  const inFlightRef = useRef(false);
   const saveRef = useRef(onSaveAppearance);
   saveRef.current = onSaveAppearance;
   const previewRef = useRef(onPreviewAppearance);
   previewRef.current = onPreviewAppearance;
 
+  // Writes are serialised and coalesced: an older queued payload must never
+  // finish after a newer one, which previously left the previous theme in the
+  // account even though the last choice was on screen.
   const persist = useCallback(async (value: AppearanceSettings) => {
-    pendingRef.current = null;
+    if (inFlightRef.current) {
+      pendingRef.current = value;
+      return;
+    }
+    inFlightRef.current = true;
     setSaving(true);
+    let next: AppearanceSettings | null = value;
     try {
-      await saveRef.current(value);
+      while (next) {
+        await saveRef.current(next);
+        next = pendingRef.current;
+        pendingRef.current = null;
+      }
       setMessage(null);
     } catch (error) {
       setMessage({
@@ -278,6 +292,7 @@ export function Settings({
         text: error instanceof Error ? error.message : 'Could not save your appearance.',
       });
     } finally {
+      inFlightRef.current = false;
       setSaving(false);
     }
   }, []);
@@ -304,6 +319,7 @@ export function Settings({
   );
 
   const applyDraft = (patch: Partial<AppearanceSettings>) => queue({ ...draftRef.current, ...patch });
+  const autoAppearance = draft.advanced.autoTheme.enabled;
 
   const changePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -405,7 +421,8 @@ export function Settings({
   };
 
   const resetAll = () => {
-    // A replaced layout is recoverable for 30 days from Settings → Deleted.
+    // Resetting personalization records the previous settings so they remain
+    // recoverable for 30 days from Settings → Deleted.
     if (userId) void recordDeletion('appearance', 'Appearance settings', { ...draft });
     queue({ ...DEFAULT_APPEARANCE_SETTINGS });
     setMessage(null);
@@ -496,7 +513,8 @@ export function Settings({
                       key={mode}
                       type="button"
                       aria-pressed={draft.mode === mode}
-                      className={`flex-1 rounded px-2 py-1.5 text-sm capitalize ${
+                      disabled={autoAppearance}
+                      className={`flex-1 rounded px-2 py-1.5 text-sm capitalize disabled:cursor-not-allowed disabled:opacity-40 ${
                         draft.mode === mode
                           ? 'accent-surface'
                           : 'hover:bg-neutral-100'
@@ -507,6 +525,13 @@ export function Settings({
                     </button>
                   ))}
                 </div>
+                {autoAppearance && (
+                  <p className="text-[11px] text-[var(--geegle-muted)]">
+                    Automatic day and night owns light/dark mode and the active
+                    palette: light during the day, dark at night. Turn it off to
+                    choose a manual theme.
+                  </p>
+                )}
 
                 <div>
                   <p className="mb-2 text-xs text-[var(--geegle-muted)]">
@@ -535,7 +560,8 @@ export function Settings({
                           aria-checked={selected}
                           aria-label={preset.name}
                           data-theme-preset={preset.id}
-                          className={`rounded-md border p-2 text-left transition-colors ${
+                          disabled={autoAppearance}
+                          className={`rounded-md border p-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                             selected
                               ? 'border-neutral-900 ring-1 ring-neutral-900'
                               : 'border-neutral-200 hover:border-neutral-300 dark:border-[var(--geegle-border)]'
@@ -927,12 +953,14 @@ export function Settings({
                     draft.ambient &&
                     !draft.performance.disableAmbient &&
                     !draft.performance.simplified &&
-                    !draft.performance.reduceBlur
+                    !draft.performance.reduceBlur &&
+                    !draft.performance.lowEndMode
                   }
                   wallpaperActive={
                     Boolean(draft.wallpaper) &&
                     !draft.performance.disableWallpaper &&
-                    !draft.performance.simplified
+                    !draft.performance.simplified &&
+                    !draft.performance.lowEndMode
                   }
                   wallpaperBytes={draft.wallpaper ? Math.round(draft.wallpaper.length * 0.75) : 0}
                 />
