@@ -171,7 +171,7 @@ export async function loadNotificationUnread(): Promise<number> {
   // Deployment without 0020: derive from the same list the UI shows.
   const fallback = await loadNotifications();
   if (!fallback.ok) return getNotificationUnread();
-  return fallback.data.filter((entry) => !entry.read).length;
+  return (fallback.data ?? []).filter((entry) => !entry.read).length;
 }
 
 /** Clears the notifications that point at a conversation the reader just opened. */
