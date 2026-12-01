@@ -31,7 +31,7 @@ const {
   EMULATOR_CORE_BY_GAME,
   EMULATOR_CORE_COVERAGE,
   CORE_ARCHITECTURES,
-  EMULATOR_PROGRESS_DATABASE,
+  EMULATOR_PROGRESS_DATABASES,
   EMULATOR_CACHE_DATABASES,
   architectureForCore,
 } = await import(`data:text/javascript;base64,${Buffer.from(text).toString('base64')}`);
@@ -161,13 +161,15 @@ test('a representative wrapper per architecture loads a live, inventoried runtim
 test('capture uploads emulator progress and never the runtime caches', async () => {
   const prefix = storagePrefix(NES_GAME, user);
   const idb = fakeIndexedDb([
-    `${prefix}${EMULATOR_PROGRESS_DATABASE}`,
+    ...EMULATOR_PROGRESS_DATABASES.map((name) => `${prefix}${name}`),
     ...EMULATOR_CACHE_DATABASES.map((name) => `${prefix}${name}`),
     'supabase-auth',
   ]);
   globalThis.indexedDB = idb;
   await adapterFor(NES_GAME, `/games/${NES_GAME}.html`).capture(user);
-  assert.ok(idb.opened.includes(`${prefix}${EMULATOR_PROGRESS_DATABASE}`), 'progress is read');
+  for (const database of EMULATOR_PROGRESS_DATABASES) {
+    assert.ok(idb.opened.includes(`${prefix}${database}`), `${database} holds progress and is read`);
+  }
   for (const cache of EMULATOR_CACHE_DATABASES) {
     assert.ok(!idb.opened.includes(`${prefix}${cache}`), `${cache} is a cache and must not be uploaded`);
   }
@@ -177,12 +179,15 @@ test('capture uploads emulator progress and never the runtime caches', async () 
 test('resetting an emulator removes progress but keeps its re-downloadable caches', async () => {
   const prefix = storagePrefix(NES_GAME, user);
   const idb = fakeIndexedDb([
-    `${prefix}${EMULATOR_PROGRESS_DATABASE}`,
+    ...EMULATOR_PROGRESS_DATABASES.map((name) => `${prefix}${name}`),
     ...EMULATOR_CACHE_DATABASES.map((name) => `${prefix}${name}`),
   ]);
   globalThis.indexedDB = idb;
   await adapterFor(NES_GAME, `/games/${NES_GAME}.html`).clear(user);
-  assert.deepEqual(idb.opened, [`delete:${prefix}${EMULATOR_PROGRESS_DATABASE}`]);
+  assert.deepEqual(
+    [...idb.opened].sort(),
+    EMULATOR_PROGRESS_DATABASES.map((name) => `delete:${prefix}${name}`).sort(),
+  );
   for (const cache of EMULATOR_CACHE_DATABASES) {
     assert.ok(!idb.opened.includes(`delete:${prefix}${cache}`), `${cache} must survive a reset`);
   }
@@ -193,7 +198,7 @@ test('two games of the same architecture never share or overwrite a save', async
   const b = storagePrefix(NES_GAME_2, user);
   assert.notEqual(a, b);
   const database = {
-    name: `${a}${EMULATOR_PROGRESS_DATABASE}`,
+    name: `${a}${EMULATOR_PROGRESS_DATABASES[0]}`,
     version: 1,
     stores: [{ name: 'states', keyPath: 'id', autoIncrement: false, indexes: [], records: [] }],
   };
@@ -208,7 +213,8 @@ test('two games of the same architecture never share or overwrite a save', async
 test('one account’s emulator progress is invisible to another account', async () => {
   const prefix = storagePrefix(NES_GAME, user);
   const otherPrefix = storagePrefix(NES_GAME, other);
-  const idb = fakeIndexedDb([`${prefix}${EMULATOR_PROGRESS_DATABASE}`, `${otherPrefix}${EMULATOR_PROGRESS_DATABASE}`]);
+  const progress = EMULATOR_PROGRESS_DATABASES[0];
+  const idb = fakeIndexedDb([`${prefix}${progress}`, `${otherPrefix}${progress}`]);
   globalThis.indexedDB = idb;
   await adapterFor(NES_GAME, `/games/${NES_GAME}.html`).capture(user);
   assert.ok(!idb.opened.some((name) => name.includes(otherPrefix)), 'another account’s database is never opened');
