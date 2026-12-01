@@ -46,6 +46,11 @@ import {
 import {
   acknowledgeMessages,
   amModerator,
+  attachmentUrl,
+  discardAttachment,
+  prepareAttachment,
+  sendImageMessage,
+  uploadAttachment,
   backgroundImageUrl,
   createGroup,
   clampChatSidebarWidth,
@@ -103,6 +108,7 @@ import {
   type ModerationAction,
   type ModerationReport,
   type PinnedMessage,
+  type PreparedAttachment,
   type SavedMessage,
   type TypingUser,
   DEFAULT_BACKGROUND,
@@ -310,6 +316,73 @@ function InvitationCard({
   );
 }
 
+// A picture is fetched through a short-lived signed link; until it resolves the
+// bubble shows a placeholder of the right shape instead of collapsing.
+function AttachmentImage({
+  path,
+  width,
+  height,
+  alt,
+  onOpen,
+}: {
+  path: string;
+  width: number;
+  height: number;
+  alt: string;
+  onOpen: (url: string) => void;
+}) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    setUrl(null);
+    setFailed(false);
+    void attachmentUrl(path).then((next) => {
+      if (!live) return;
+      if (next) setUrl(next);
+      else setFailed(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, [path]);
+
+  const ratio = width > 0 && height > 0 ? Math.min(1.7, Math.max(0.55, width / height)) : 1;
+  const box = { width: `${Math.round(240 * ratio)}px`, maxWidth: '100%' } as CSSProperties;
+
+  if (failed) {
+    return (
+      <span className="text-xs italic text-[var(--geegle-muted)]" data-image-unavailable>
+        Picture unavailable
+      </span>
+    );
+  }
+  if (!url) {
+    return (
+      <span
+        className="block animate-pulse rounded bg-neutral-200/70 dark:bg-neutral-700/60"
+        style={{ ...box, height: '9rem' }}
+        aria-label="Loading picture"
+        data-image-loading
+      />
+    );
+  }
+  return (
+    <button type="button" className="block" onClick={() => onOpen(url)} aria-label={`Open ${alt}`}>
+      <img
+        src={url}
+        alt={alt}
+        style={box}
+        className="max-h-64 rounded object-cover"
+        loading="lazy"
+        data-image={path}
+        onError={() => setFailed(true)}
+      />
+    </button>
+  );
+}
+
 function MessageRow({
   message,
   showAuthor,
@@ -340,8 +413,10 @@ function MessageRow({
   onProfile,
   invitationStatus,
   onRespondInvitation,
+  onOpenImage,
 }: {
   message: ChatMessage;
+  onOpenImage: (url: string) => void;
   showAuthor: boolean;
   menuOpen: boolean;
   editing: boolean;
@@ -518,6 +593,26 @@ function MessageRow({
           <div className={`${bubbleClass} italic`} data-moderated="true">
             Removed by a moderator
           </div>
+        ) : message.kind === 'image' ? (
+          <div className={bubbleClass} data-bubble={mine ? 'out' : 'in'} data-image-message>
+            <ReplyEmbed message={message} onOpen={onOpenReply} mine={mine} />
+            {message.attachment ? (
+              <AttachmentImage
+                path={message.attachment.path}
+                width={message.attachment.width}
+                height={message.attachment.height}
+                alt={`Picture from ${message.authorName}`}
+                onOpen={onOpenImage}
+              />
+            ) : (
+              <span className="italic">Picture unavailable</span>
+            )}
+            {message.body && (
+              <p className="mt-1 whitespace-pre-wrap px-0.5" data-image-caption>
+                {message.body}
+              </p>
+            )}
+          </div>
         ) : message.kind === 'group_invite' ? (
           <InvitationCard
             message={message}
@@ -680,6 +775,12 @@ export function Chat({
   const [hasMore, setHasMore] = useState(false);
   const [olderLoading, setOlderLoading] = useState(false);
   const [draft, setDraft] = useState('');
+  // A picture chosen in the composer: the prepared upload plus its local preview.
+  const [attachment, setAttachment] = useState<{ prepared: PreparedAttachment; previewUrl: string } | null>(null);
+  const [upload, setUpload] = useState<{ progress: number; error: string | null; path: string | null } | null>(null);
+  const attachRef = useRef<HTMLInputElement>(null);
+  const uploadAbort = useRef<AbortController | null>(null);
+  const [imageView, setImageView] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [rowMenu, setRowMenu] = useState<string | null>(null);
@@ -1087,7 +1188,12 @@ export function Chat({
 
   const submit = async () => {
     const body = draft.trim();
-    if (!body || !selectedId) return;
+    if (!body && !attachment) return;
+    if (attachment) {
+      await submitAttachment(body);
+      return;
+    }
+    if (!selectedId) return;
     const id = selectedId;
     const reply = replyTarget;
     const tempId = `pending-${Date.now()}`;
@@ -1107,6 +1213,82 @@ export function Chat({
       return;
     }
     setPending((current) => current.filter((entry) => entry.tempId !== tempId));
+    stickToBottom.current = true;
+    setNewBelow(false);
+    await loadThread(id);
+    await refreshConversations();
+  };
+
+  /** Validates and previews a chosen picture; nothing is uploaded yet. */
+  const pickAttachment = async (file: File) => {
+    const prepared = await prepareAttachment(file);
+    if (!prepared.ok || !prepared.attachment) {
+      setError(prepared.error ?? 'That picture could not be used.');
+      return;
+    }
+    if (attachment) URL.revokeObjectURL(attachment.previewUrl);
+    if (upload?.path) void discardAttachment(upload.path);
+    setAttachment({
+      prepared: prepared.attachment,
+      previewUrl: URL.createObjectURL(prepared.attachment.blob),
+    });
+    setUpload(null);
+    setError(null);
+  };
+
+  const clearAttachment = () => {
+    uploadAbort.current?.abort();
+    uploadAbort.current = null;
+    if (upload?.path) void discardAttachment(upload.path);
+    if (attachment) URL.revokeObjectURL(attachment.previewUrl);
+    setAttachment(null);
+    setUpload(null);
+  };
+
+  /** Uploads with progress, then attaches the object to a new message. */
+  const submitAttachment = async (caption: string) => {
+    if (!attachment || !selectedId) return;
+    const id = selectedId;
+    const reply = replyTarget;
+    let path = upload?.path ?? null;
+
+    if (!path) {
+      const controller = new AbortController();
+      uploadAbort.current = controller;
+      setUpload({ progress: 0, error: null, path: null });
+      const uploaded = await uploadAttachment(id, attachment.prepared, {
+        onProgress: (progress) =>
+          setUpload((current) => (current ? { ...current, progress } : current)),
+        signal: controller.signal,
+      });
+      uploadAbort.current = null;
+      if (!uploaded.ok || !uploaded.data) {
+        setUpload({
+          progress: 0,
+          error: uploaded.error ?? 'That picture could not be uploaded.',
+          path: null,
+        });
+        return;
+      }
+      path = uploaded.data;
+      setUpload({ progress: 100, error: null, path });
+    }
+
+    const sent = await sendImageMessage(id, { ...attachment.prepared, path }, caption, reply?.id ?? null);
+    if (!sent.ok) {
+      // The upload succeeded, so a retry re-sends the same object instead of
+      // uploading a second copy.
+      setUpload({ progress: 100, error: sent.error ?? 'Not sent.', path });
+      return;
+    }
+
+    URL.revokeObjectURL(attachment.previewUrl);
+    setAttachment(null);
+    setUpload(null);
+    setDraft('');
+    setReplyTarget(null);
+    setMentionQuery(null);
+    void setTyping(id, false);
     stickToBottom.current = true;
     setNewBelow(false);
     await loadThread(id);
@@ -1999,6 +2181,7 @@ export function Chat({
                               highlighted={focusId === message.id}
                               avatarUrlPath={message.authorAvatarPath}
                               showReceipt={message.id === lastMineId}
+                              onOpenImage={setImageView}
                               onToggleMenu={() => setMenuFor(menuFor === message.id ? null : message.id)}
                               onCloseMenu={() => setMenuFor(null)}
                               onStartEdit={() => startEdit(message)}
@@ -2106,6 +2289,49 @@ export function Chat({
                       </button>
                     </div>
                   )}
+                  {attachment && (
+                    <div
+                      className="mb-1 flex items-center gap-2 rounded border border-neutral-200 bg-[var(--geegle-selected)] p-1.5 dark:border-[var(--geegle-border)]"
+                      data-attachment-preview
+                    >
+                      <img
+                        src={attachment.previewUrl}
+                        alt="Selected picture"
+                        className="h-14 w-14 rounded object-cover"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-medium">Picture ready</p>
+                        {upload?.error ? (
+                          <p className="text-[11px] text-red-600 dark:text-red-400" data-upload-error>
+                            {upload.error}{' '}
+                            <button
+                              type="button"
+                              className="underline underline-offset-2"
+                              onClick={() => void submitAttachment(draft.trim())}
+                              data-upload-retry
+                            >
+                              Retry
+                            </button>
+                          </p>
+                        ) : upload ? (
+                          <div className="mt-1 h-1 w-full overflow-hidden rounded bg-neutral-200 dark:bg-neutral-700">
+                            <div
+                              className="h-1 rounded bg-[var(--geegle-accent)] transition-all"
+                              style={{ width: `${upload.progress}%` }}
+                              data-upload-progress={upload.progress}
+                            />
+                          </div>
+                        ) : (
+                          <p className="text-[11px] text-[var(--geegle-muted)]">
+                            Sent with your next message
+                          </p>
+                        )}
+                      </div>
+                      <button type="button" onClick={clearAttachment} aria-label="Cancel picture" data-attachment-cancel>
+                        <X size={13} />
+                      </button>
+                    </div>
+                  )}
                   <div className="flex items-end gap-1.5">
                   <div className="relative flex min-w-0 flex-1 items-end gap-1.5">
                     {mentionQuery !== null && mentionCandidates.length > 0 && (
@@ -2121,6 +2347,33 @@ export function Chat({
                           </button>
                         ))}
                       </div>
+                    )}
+                    {selected.kind !== 'public' && (
+                      <>
+                        <input
+                          ref={attachRef}
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          className="hidden"
+                          data-attachment-input
+                          onChange={(event) => {
+                            const file = event.target.files?.[0];
+                            event.target.value = '';
+                            if (file) void pickAttachment(file);
+                          }}
+                        />
+                        <button
+                          type="button"
+                          className="btn-ghost h-[34px] px-2"
+                          aria-label="Attach a picture"
+                          title="Attach a picture"
+                          onClick={() => attachRef.current?.click()}
+                          disabled={upload !== null && upload.error === null}
+                          data-attach-button
+                        >
+                          <ImagePlus size={15} />
+                        </button>
+                      </>
                     )}
                     <textarea
                       className="input max-h-24 min-h-[34px] flex-1 resize-none py-1.5 text-sm"
@@ -2158,7 +2411,7 @@ export function Chat({
                     <button
                       className="btn-primary px-3 py-1.5"
                       type="submit"
-                      disabled={!draft.trim()}
+                      disabled={!draft.trim() && !attachment}
                       aria-label="Send message"
                     >
                       {busy === 'send' ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
@@ -2186,6 +2439,26 @@ export function Chat({
           onPick={(conversationId) => void forward(conversationId)}
           onClose={() => setForwardFor(null)}
         />
+      )}
+
+      {imageView && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          role="dialog"
+          aria-label="Picture"
+          data-image-viewer
+          onClick={() => setImageView(null)}
+        >
+          <img src={imageView} alt="Full size picture" className="max-h-full max-w-full rounded" />
+          <button
+            type="button"
+            className="absolute right-3 top-3 rounded-full bg-black/60 p-2 text-white"
+            aria-label="Close picture"
+            onClick={() => setImageView(null)}
+          >
+            <X size={16} />
+          </button>
+        </div>
       )}
 
       {profileUser && (
