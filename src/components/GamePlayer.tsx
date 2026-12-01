@@ -3,14 +3,18 @@
 // restore, per-game reset with a 30-day recovery copy, and a retry for a game
 // that did not open.
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { motion } from 'motion/react';
 import {
   Star,
   ArrowLeft,
   Maximize2,
+  Minimize2,
   Loader2,
+  Check,
+  Info,
+  X,
   UploadCloud,
   DownloadCloud,
   FileDown,
@@ -30,6 +34,46 @@ import {
 } from '../lib/cloudSaves';
 
 const anchor = (id: string) => ({ 'data-tutorial': id });
+
+type NoticeTone = 'info' | 'success' | 'warning' | 'error';
+interface Notice { id: number; text: string; tone: NoticeTone; ttl: number }
+
+/** Same-origin EmulatorJS exposes the live core so the player can flush its
+ *  battery save before the cloud adapter reads IndexedDB. Cross-origin frames
+ *  simply fail the property read and fall back to ordinary capture. */
+/** The service worker injects the per-account storage shim at response
+ *  time. Wait (briefly) for it to control this page before mounting a game,
+ *  otherwise the first launch after a deploy can write unscoped keys that
+ *  cloud capture cannot see. */
+async function waitForStorageWorker(): Promise<void> {
+  if (!('serviceWorker' in navigator)) return;
+  try {
+    await Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise((resolve) => setTimeout(resolve, 1500)),
+    ]);
+    if (navigator.serviceWorker.controller) return;
+    await new Promise<void>((resolve) => {
+      let timer = 0;
+      const done = () => {
+        window.clearTimeout(timer);
+        resolve();
+      };
+      timer = window.setTimeout(done, 700);
+      navigator.serviceWorker.addEventListener('controllerchange', done, { once: true });
+    });
+  } catch { /* storage falls back to the local-only path */ }
+}
+
+type EmulatorWindow = Window & {
+  EJS_emulator?: {
+    gameManager?: {
+      saveSaveFiles?: () => void;
+      FS?: { syncfs?: (populate: boolean, done: () => void) => void };
+    };
+    Module?: { FS?: { syncfs?: (populate: boolean, done: () => void) => void } };
+  };
+};
 
 export function GamePlayer({
   entry,
@@ -55,9 +99,19 @@ export function GamePlayer({
   const [missingSource, setMissingSource] = useState(false);
   const [frameBlocked, setFrameBlocked] = useState(false);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
-  const [manualMsg, setManualMsg] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const [lockWaiting, setLockWaiting] = useState(false);
+  const [errorDismissed, setErrorDismissed] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const saveHandleRef = useRef<CloudSaveHandle | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
+  const noticeIdRef = useRef(0);
+  const frameCleanupRef = useRef<(() => void) | null>(null);
+
+  const showNotice = useCallback((text: string, tone: NoticeTone = 'info', ttl = 3200) => {
+    noticeIdRef.current += 1;
+    setNotice({ id: noticeIdRef.current, text, tone, ttl });
+  }, []);
 
   const url = entry ? entry.path : proxy?.url;
   const title = entry ? entry.title : proxy?.title;
@@ -73,6 +127,76 @@ export function GamePlayer({
   const [busy, setBusy] = useState(false);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [recoverySnapshotId, setRecoverySnapshotId] = useState<string | null>(null);
+
+  // Routine results disappear on their own; only actionable failures set ttl
+  // to 0 and stay until the player dismisses or resolves them.
+  useEffect(() => {
+    if (!notice || notice.ttl <= 0) return;
+    const timer = window.setTimeout(() => {
+      setNotice((current) => current?.id === notice.id ? null : current);
+    }, notice.ttl);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  useEffect(() => {
+    const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', sync);
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
+
+  /** EmulatorJS keeps battery saves in its in-memory FS and flushes them to
+   *  IndexedDB asynchronously. Ask it to write and sync before any capture or
+   *  frame teardown so the last minutes of play are not lost. */
+  async function flushActiveFrame(): Promise<void> {
+    const frame = frameRef.current;
+    if (!frame) return;
+    let win: EmulatorWindow | null = null;
+    try { win = frame.contentWindow as EmulatorWindow | null; } catch { return; }
+    const manager = win?.EJS_emulator?.gameManager;
+    if (!manager) return;
+    try { manager.saveSaveFiles?.(); } catch { /* core not started */ }
+    const fs = manager.FS ?? win?.EJS_emulator?.Module?.FS;
+    const syncfs = fs?.syncfs;
+    if (!fs || typeof syncfs !== 'function') return;
+    const runSyncfs = syncfs.bind(fs);
+    await new Promise<void>((resolve) => {
+      let done = false;
+      let timer = 0;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        window.clearTimeout(timer);
+        resolve();
+      };
+      timer = window.setTimeout(finish, 900);
+      try { runSyncfs(false, finish); } catch { finish(); }
+    });
+  }
+
+  function attachFrameLifecycle(): void {
+    frameCleanupRef.current?.();
+    let win: EmulatorWindow | null = null;
+    try { win = frameRef.current?.contentWindow as EmulatorWindow | null; } catch { return; }
+    if (!win) return;
+    const flush = () => {
+      try { win?.EJS_emulator?.gameManager?.saveSaveFiles?.(); } catch { /* not an emulator */ }
+    };
+    try {
+      win.addEventListener('pagehide', flush);
+      win.addEventListener('beforeunload', flush);
+    } catch { return; }
+    frameCleanupRef.current = () => {
+      try {
+        win?.removeEventListener('pagehide', flush);
+        win?.removeEventListener('beforeunload', flush);
+      } catch { /* frame is already gone */ }
+    };
+  }
+
+  useEffect(() => () => {
+    frameCleanupRef.current?.();
+    if (document.fullscreenElement === frameRef.current) void document.exitFullscreen().catch(() => undefined);
+  }, []);
 
   /** A 404 means the catalog entry's file is genuinely absent. A network
    *  error is not proof of absence, so the game is still given a chance. */
@@ -93,8 +217,11 @@ export function GamePlayer({
     const lockController = new AbortController();
     let handle: CloudSaveHandle | undefined;
 
+    const hadFrame = loaded;
     setRestoreReady(false);
-    setManualMsg(null);
+    setNotice(null);
+    setErrorDismissed(false);
+    setLockWaiting(false);
     setSyncStatus('idle');
     setFrameBlocked(false);
     setLoaded(false);
@@ -104,10 +231,15 @@ export function GamePlayer({
 
     const open = async () => {
       if (cancelled) return;
-      setManualMsg(null);
+      // Switching games remounts the iframe in the same component. Give the
+      // previous document the same flush window as an explicit reload.
+      if (hadFrame) await new Promise((resolve) => setTimeout(resolve, 600));
+      if (cancelled) return;
+      setLockWaiting(false);
+      setNotice(null);
       const sync = startCloudSync(gameId, launchPath, userId, (status) => {
         if (!cancelled) setSyncStatus(status);
-      });
+      }, { beforeCapture: flushActiveFrame });
       handle = sync;
       saveHandleRef.current = sync;
       // Buttons and status only appear when this game really is captured by
@@ -121,17 +253,25 @@ export function GamePlayer({
       // Isolation failure is the one case where opening the game could show
       // another account's progress, so the frame stays closed.
       if (!sync.canLaunch()) {
-        setManualMsg('This account’s game storage could not be isolated. Close other tabs of this game and reload.');
+        showNotice('This account’s game storage could not be isolated. Close other tabs of this game and reload.', 'error', 0);
         return;
       }
       if (!await sourceExists()) {
         if (!cancelled) setMissingSource(true);
         return;
       }
-      if (!cancelled) setRestoreReady(true);
+      if (sync.supported) await waitForStorageWorker();
+      if (cancelled) return;
+      setRestoreReady(true);
+      // Recovery copies outlive the reset that created them, so offer the most
+      // recent one after a reload as well. Unsupported backends stay silent.
+      void sync.listSnapshots().then((snapshots) => {
+        if (!cancelled && snapshots.ok && snapshots.data[0]) setRecoverySnapshotId(snapshots.data[0].id);
+      });
     };
 
     if (userId && navigator.locks && entry && attemptsAutomaticSave(saveSupportFor(entry))) {
+      setLockWaiting(true);
       void navigator.locks.request(
         `geegle-game:${gameId}:${userId}`,
         { signal: lockController.signal },
@@ -142,9 +282,11 @@ export function GamePlayer({
           await owned;
         },
       ).catch(() => {
-        if (!cancelled) setManualMsg('Could not open this account’s game storage.');
+        if (!cancelled) {
+          setLockWaiting(false);
+          showNotice('Could not open this account’s game storage. Close other tabs and reload.', 'error', 0);
+        }
       });
-      setManualMsg('Opening save storage… Close this game in other tabs if needed.');
     } else {
       void open();
     }
@@ -159,8 +301,34 @@ export function GamePlayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gameId, launchPath, userId]);
 
+  const lastStatusRef = useRef<SyncStatus>('idle');
+  useEffect(() => {
+    const previous = lastStatusRef.current;
+    lastStatusRef.current = syncStatus;
+    if (!supported) return;
+    if (syncStatus === 'saved' && previous !== 'saved') showNotice('Saved to cloud', 'success', 2400);
+    else if (syncStatus === 'offline' && previous !== 'offline') showNotice('Offline — progress kept on this device', 'warning', 6000);
+    else if (syncStatus === 'error') setErrorDismissed(false);
+  }, [syncStatus, supported, showNotice]);
+
   const goFullscreen = () => {
-    frameRef.current?.requestFullscreen?.();
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+    else frameRef.current?.requestFullscreen?.();
+  };
+
+  const reloadGame = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      // Unmount first and let the old core finish its IndexedDB flush. Mounting
+      // a second core in the same tick races that flush and can erase the save.
+      await flushActiveFrame();
+      await releaseGameFrame();
+      reloadFrame();
+    } finally {
+      setRestoreReady(true);
+      setBusy(false);
+    }
   };
 
   // External sites that send X-Frame-Options/CSP frame-ancestors load the
@@ -181,7 +349,9 @@ export function GamePlayer({
    */
   const releaseGameFrame = async () => {
     flushSync(() => setRestoreReady(false));
-    await new Promise((resolve) => setTimeout(resolve, 80));
+    // EmulatorJS writes a 32 KB battery file and syncs IndexedDB on unload.
+    // Remounting before that completes lets the new core overwrite it.
+    await new Promise((resolve) => setTimeout(resolve, 600));
   };
 
   const reloadFrame = () => {
@@ -207,32 +377,34 @@ export function GamePlayer({
   };
 
   const manualSave = async () => {
-    setManualMsg(null);
+    setNotice(null);
     const result = await saveHandleRef.current?.saveNow();
     if (!result) return;
-    if (result.ok) {
-      const s = saveHandleRef.current?.getStatus();
-      if (s === 'saved' || s === 'restored')
-        setManualMsg('Progress saved to cloud.');
-      else if (s === 'idle')
-        setManualMsg('No changes to save — already in sync.');
-    } else {
-      setManualMsg(result.error ?? 'Save failed.');
+    if (!result.ok) {
+      showNotice(result.error ?? 'Save failed.', 'error', 0);
+      return;
     }
+    if (result.uploaded) showNotice('Saved to cloud', 'success', 2400);
+    else if (result.reason === 'empty') showNotice('Nothing to save yet — play a little first.', 'info');
+    else showNotice('Already up to date.', 'success', 2600);
   };
 
   const manualRestore = async () => {
     const handle = saveHandleRef.current;
     if (busy || !handle || !window.confirm('Load cloud progress? If it differs, this device’s current save will be kept as a local backup.')) return;
     setBusy(true);
-    setManualMsg(null);
+    setNotice(null);
     try {
       await releaseGameFrame();
       const result = await handle.restore();
-      setManualMsg(result.restored ? 'Cloud save restored.' : result.error ?? 'No cloud save found for this game yet.');
-      setLoaded(false);
-      setLoadFailed(false);
-      setReloadNonce((nonce) => nonce + 1);
+      if (result.restored) {
+        showNotice('Cloud save restored.', 'success', 3000);
+        setLoaded(false);
+        setLoadFailed(false);
+        setReloadNonce((nonce) => nonce + 1);
+      } else {
+        showNotice(result.error ?? 'No cloud save found for this game yet.', result.ok ? 'info' : 'error', result.ok ? 4000 : 0);
+      }
     } finally {
       setBusy(false);
       setRestoreReady(true);
@@ -250,18 +422,18 @@ export function GamePlayer({
     const note = 'A recovery copy is kept for 30 days and can be restored from this player.';
     if (!window.confirm(`Reset ${title} for this account? This clears progress for this game only. ${note}`)) return;
     setBusy(true);
-    setManualMsg(null);
+    setNotice(null);
     try {
       await releaseGameFrame();
       const result = await handle.reset();
       if (!result.ok) {
-        setManualMsg(result.error ?? 'Reset failed.');
+        showNotice(result.error ?? 'Reset failed.', 'error', 0);
         return;
       }
       setRecoverySnapshotId(result.snapshotId ?? null);
-      setManualMsg(result.recoverable
+      showNotice(result.recoverable
         ? 'Game progress reset. Previous progress can be restored for 30 days.'
-        : 'Game progress reset. This game starts from scratch.');
+        : 'Game progress reset. This game starts from scratch.', 'success', 5000);
       reloadFrame();
     } finally {
       setBusy(false);
@@ -279,10 +451,10 @@ export function GamePlayer({
       const result = await handle.restoreSnapshot(recoverySnapshotId);
       if (result.ok) {
         setRecoverySnapshotId(null);
-        setManualMsg('Previous progress restored.');
+        showNotice('Previous progress restored.', 'success', 3000);
         reloadFrame();
       } else {
-        setManualMsg(result.error ?? 'Could not restore that recovery copy.');
+        showNotice(result.error ?? 'Could not restore that recovery copy.', 'error', 0);
       }
     } finally {
       setBusy(false);
@@ -294,7 +466,7 @@ export function GamePlayer({
     const result = await saveHandleRef.current?.exportSave();
     if (!result) return;
     if (!result.ok || !result.json) {
-      setManualMsg(result.error ?? 'Nothing to export yet.');
+      showNotice(result.error ?? 'Nothing to export yet.', 'warning', 5000);
       return;
     }
     const blob = new Blob([result.json], { type: 'application/json' });
@@ -303,7 +475,7 @@ export function GamePlayer({
     link.download = `${gameId ?? 'game'}-save.json`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
-    setManualMsg('Save file downloaded.');
+    showNotice('Save file downloaded.', 'success', 3000);
   };
 
   const manualImport = async (file: File | undefined) => {
@@ -312,15 +484,18 @@ export function GamePlayer({
     if (!handle) return;
     setBusy(true);
     try {
+      // The game holds its databases open; close the frame before replacing them.
+      await releaseGameFrame();
       const result = await handle.importSave(await file.text());
-      setManualMsg(result.ok ? 'Save file imported and synced to the cloud.' : result.error ?? 'Import failed.');
       if (result.ok) {
-        setLoaded(false);
-        setLoadFailed(false);
-        setReloadNonce((nonce) => nonce + 1);
+        showNotice('Save file imported and synced to the cloud.', 'success', 3000);
+        reloadFrame();
+      } else {
+        showNotice(result.error ?? 'Import failed.', 'error', 0);
       }
     } finally {
       setBusy(false);
+      setRestoreReady(true);
     }
   };
 
@@ -328,8 +503,12 @@ export function GamePlayer({
     if (busy || !window.confirm('Replace the conflicting cloud version with this device’s progress?')) return;
     setBusy(true);
     try {
+      await flushActiveFrame();
       const result = await saveHandleRef.current?.keepLocal();
-      if (result) setManualMsg(result.ok ? 'This device’s progress is saved to the cloud.' : result.error ?? 'Save failed.');
+      if (result) {
+        if (result.ok) showNotice('This device’s progress is saved to the cloud.', 'success', 3000);
+        else showNotice(result.error ?? 'Save failed.', 'error', 0);
+      }
     } finally {
       setBusy(false);
     }
@@ -342,20 +521,33 @@ export function GamePlayer({
     try {
       const result = await handle?.close();
       if (!result || result.ok || window.confirm(`${result.error} Leave the game with progress kept on this device?`)) onExit();
-      else setManualMsg(result.error ?? null);
+      else showNotice(result.error ?? 'Could not save progress.', 'error', 0);
     } finally {
       setBusy(false);
     }
   };
 
-  // Automatic saves stay silent. Only a failure you can act on is shown; a
-  // routine successful sync is never announced.
-  const restoreError = supported && syncStatus === 'conflict'
-    ? 'Cloud progress differs. Choose Restore from Cloud or Keep This Device.'
-    : supported && syncStatus === 'error' ? 'Cloud sync failed. Your device still has its saved progress.' : null;
+  // One compact indicator replaces the old opaque banner. Routine results
+  // expire; only a conflict or a failure the player can act on stays put.
+  const conflict = supported && syncStatus === 'conflict';
+  const failure = supported && syncStatus === 'error' && !errorDismissed;
+  const saving = supported && syncStatus === 'saving';
+  const chipText = notice?.text ?? (conflict
+    ? 'Cloud progress differs. Restore or keep this device.'
+    : failure
+      ? 'Cloud save failed. Progress is on this device.'
+      : saving ? 'Saving…' : null);
+  const chipTone: NoticeTone = notice?.tone ?? (conflict || failure ? 'error' : 'info');
+  const chipBorder = chipTone === 'error'
+    ? 'border-red-300/40'
+    : chipTone === 'warning'
+      ? 'border-amber-300/40'
+      : chipTone === 'success' ? 'border-emerald-300/40' : 'border-white/20';
 
   const clusterButton =
-    'rounded-md border border-neutral-700 bg-neutral-900/95 p-2 text-neutral-200 shadow-sm transition-colors hover:bg-neutral-800';
+    'rounded-md border border-white/15 bg-neutral-950/70 p-2 text-neutral-100 transition-colors hover:bg-neutral-800/90';
+  const chipAction =
+    'pointer-events-auto rounded-full bg-white/10 px-2 py-0.5 font-medium text-white transition-colors hover:bg-white/20 disabled:opacity-50';
   const isGame = entry?.kind === 'game';
 
   const backButton = (
@@ -375,10 +567,22 @@ export function GamePlayer({
     <button
       className={clusterButton}
       onClick={goFullscreen}
-      aria-label="Fullscreen"
-      title="Fullscreen"
+      aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+      title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
     >
-      <Maximize2 size={16} />
+      {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+    </button>
+  );
+
+  const reloadButton = (
+    <button
+      className={clusterButton}
+      onClick={() => void reloadGame()}
+      disabled={busy}
+      aria-label="Reload game"
+      title="Reload"
+    >
+      <RefreshCw size={16} />
     </button>
   );
 
@@ -464,7 +668,11 @@ export function GamePlayer({
     </>
   ) : null;
 
-  const loadingText = restoreReady ? `Loading ${title}…` : 'Preparing your save…';
+  const loadingText = restoreReady
+    ? `Loading ${title}…`
+    : lockWaiting
+      ? 'Waiting for this game in another tab. Close it there to continue.'
+      : 'Preparing your save…';
 
   return (
     <motion.div
@@ -536,7 +744,15 @@ export function GamePlayer({
             referrerPolicy="no-referrer"
             title={title ?? 'Game'}
             className="h-full w-full border-0"
-            onLoad={() => setLoaded(true)}
+            onLoad={() => {
+              setLoaded(true);
+              attachFrameLifecycle();
+              // Keyboard games listen on the frame's window; focus it after the
+              // player's own overlay buttons have had their turn.
+              requestAnimationFrame(() => {
+                try { frameRef.current?.focus(); } catch { /* cross-origin */ }
+              });
+            }}
             onError={() => setLoadFailed(true)}
             allow="autoplay; fullscreen; gamepad; pointer-lock"
           />
@@ -559,6 +775,7 @@ export function GamePlayer({
               </button>
             )}
             {saveControls}
+            {reloadButton}
             {fullscreenButton}
           </div>
         </>
@@ -566,15 +783,38 @@ export function GamePlayer({
         <>
           <div className="absolute bottom-3 left-3 z-20 flex items-center gap-1.5">{backButton}</div>
           <div className="absolute right-3 top-3 z-20 flex items-center gap-1.5">
+            {reloadButton}
             {fullscreenButton}
           </div>
         </>
       )}
 
-      {(manualMsg || restoreError) && (
-        <p className="absolute inset-x-3 bottom-3 z-10 mx-auto max-w-lg rounded-md bg-neutral-900/95 px-3 py-2 text-center text-xs text-neutral-200">
-          {manualMsg ?? restoreError}
-        </p>
+      {chipText && (
+        <div
+          role={conflict || failure ? 'alert' : 'status'}
+          aria-live={conflict || failure ? 'assertive' : 'polite'}
+          className={`pointer-events-none absolute inset-x-3 bottom-3 z-10 mx-auto flex w-fit max-w-[min(26rem,calc(100vw-1.5rem))] flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border bg-neutral-950/35 px-3 py-1.5 text-[11px] leading-tight text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)] ${chipBorder}`}
+        >
+          {saving && !notice ? <Loader2 className="shrink-0 animate-spin" size={12} />
+            : chipTone === 'success' ? <Check className="shrink-0" size={12} />
+              : chipTone === 'error' || chipTone === 'warning' ? <AlertTriangle className="shrink-0" size={12} />
+                : <Info className="shrink-0" size={12} />}
+          <span className="min-w-0 text-center">{chipText}</span>
+          {conflict && (
+            <>
+              <button className={chipAction} onClick={() => void manualRestore()} disabled={busy}>Restore</button>
+              <button className={chipAction} onClick={() => void keepLocal()} disabled={busy}>Keep device</button>
+            </>
+          )}
+          {failure && (
+            <>
+              <button className={chipAction} onClick={() => void manualSave()} disabled={busy}>Retry</button>
+              <button className="pointer-events-auto rounded-full p-1 text-white/80 hover:bg-white/10 hover:text-white" aria-label="Dismiss save warning" onClick={() => setErrorDismissed(true)}>
+                <X size={12} />
+              </button>
+            </>
+          )}
+        </div>
       )}
 
     </motion.div>

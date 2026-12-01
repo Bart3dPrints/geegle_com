@@ -167,7 +167,7 @@ test('a reset game starts from scratch and saves new progress under the new epoc
   await handle.reset();
 
   local.setItem(key(), 'level 1');
-  assert.deepEqual(await handle.saveNow(), { ok: true });
+  assert.deepEqual(await handle.saveNow(), { ok: true, uploaded: true });
   const stored = await cloud.read();
   assert.equal(stored.save_data.localStorage.slot, 'level 1');
   assert.equal(stored.save_data.geegleReset, undefined);
@@ -209,7 +209,7 @@ test('a fresh browser does not conflict with a reset marker', async (t) => {
   assert.notEqual(handle.getStatus(), 'conflict');
   assert.equal(handle.canLaunch(), true);
   assert.equal(await adapterFor(game, path).capture(user), null);
-  assert.deepEqual(await handle.saveNow(), { ok: true });
+  assert.deepEqual(await handle.saveNow(), { ok: true, uploaded: false, reason: 'empty' });
 });
 
 test('a device catches up to a reset even with older cached progress', async (t) => {
