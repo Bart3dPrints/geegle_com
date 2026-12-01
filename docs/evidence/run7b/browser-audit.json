@@ -1,0 +1,238 @@
+{
+  "generatedAt": "2026-12-01T02:17:16.510Z",
+  "url": "http://127.0.0.1:5199",
+  "chromium": "159.0.8154.6",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "chromebook": {
+      "width": 1366,
+      "height": 768
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "results": [
+    {
+      "case": "everythingle-desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "lazyLoadedOnFirstLaunch": true,
+        "playerMounted": true,
+        "frameCount": 1,
+        "src": "https://everythingle.com/",
+        "sandbox": "allow-same-origin allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock",
+        "referrer": "no-referrer",
+        "noTopNavigation": true,
+        "remoteOrigin": true,
+        "fullViewport": true,
+        "frameFullViewport": true,
+        "noGeegleChrome": true,
+        "destinationLoaded": true,
+        "realContent": true,
+        "topNavigationBlocked": true,
+        "releasedOnExit": true,
+        "noMainFrameErrors": true
+      },
+      "externalPlayerChunksBeforeLaunch": 0,
+      "externalPlayerChunksAfterLaunch": 1,
+      "playerBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "frame": {
+        "url": "https://everythingle.com/",
+        "title": "Everythingle – Unlimited Wordle, Globle, Worldle & More"
+      },
+      "topNavigation": "blocked: SecurityError",
+      "record": {
+        "mainFrameErrors": [],
+        "thirdPartyErrors": [],
+        "externalPlayerChunks": [
+          "http://127.0.0.1:5199/assets/ExternalAppPlayer-BneznRgY.js"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "case": "everythingle-chromebook",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "checks": {
+        "lazyLoadedOnFirstLaunch": true,
+        "playerMounted": true,
+        "frameCount": 1,
+        "src": "https://everythingle.com/",
+        "sandbox": "allow-same-origin allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock",
+        "referrer": "no-referrer",
+        "noTopNavigation": true,
+        "remoteOrigin": true,
+        "fullViewport": true,
+        "frameFullViewport": true,
+        "noGeegleChrome": true,
+        "destinationLoaded": true,
+        "realContent": true,
+        "topNavigationBlocked": true,
+        "releasedOnExit": true,
+        "noMainFrameErrors": true
+      },
+      "externalPlayerChunksBeforeLaunch": 0,
+      "externalPlayerChunksAfterLaunch": 1,
+      "playerBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1366,
+        "height": 768
+      },
+      "frame": {
+        "url": "https://everythingle.com/",
+        "title": "Everythingle – Unlimited Wordle, Globle, Worldle & More"
+      },
+      "topNavigation": "blocked: SecurityError",
+      "record": {
+        "mainFrameErrors": [],
+        "thirdPartyErrors": [],
+        "externalPlayerChunks": [
+          "http://127.0.0.1:5199/assets/ExternalAppPlayer-BneznRgY.js"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "case": "everythingle-mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "lazyLoadedOnFirstLaunch": true,
+        "playerMounted": true,
+        "frameCount": 1,
+        "src": "https://everythingle.com/",
+        "sandbox": "allow-same-origin allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock",
+        "referrer": "no-referrer",
+        "noTopNavigation": true,
+        "remoteOrigin": true,
+        "fullViewport": true,
+        "frameFullViewport": true,
+        "noGeegleChrome": true,
+        "destinationLoaded": true,
+        "realContent": true,
+        "topNavigationBlocked": true,
+        "releasedOnExit": true,
+        "noMainFrameErrors": true
+      },
+      "externalPlayerChunksBeforeLaunch": 0,
+      "externalPlayerChunksAfterLaunch": 1,
+      "playerBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "frame": {
+        "url": "https://everythingle.com/",
+        "title": "Everythingle – Unlimited Wordle, Globle, Worldle & More"
+      },
+      "topNavigation": "blocked: SecurityError",
+      "record": {
+        "mainFrameErrors": [],
+        "thirdPartyErrors": [],
+        "externalPlayerChunks": [
+          "http://127.0.0.1:5199/assets/ExternalAppPlayer-BneznRgY.js"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "case": "krillion-official",
+      "checks": {
+        "wrapperLoaded": true,
+        "embedDaily": true,
+        "modeSwitched": true,
+        "embedRendered": true,
+        "noMainFrameErrors": true
+      },
+      "frames": [
+        "http://127.0.0.1:5199/",
+        "http://127.0.0.1:5199/games/krillion.html",
+        "https://krillion.cc/embed/?mode=daily"
+      ],
+      "statusBefore": "Dive started (daily)",
+      "statusAfter": "Krillion ready",
+      "embedAfter": "https://krillion.cc/embed/?mode=unlimited",
+      "thirdPartyErrors": [
+        {
+          "message": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "source": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+        },
+        {
+          "message": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+          "source": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "case": "krillion-backup",
+      "checks": {
+        "playerMounted": true,
+        "remote": true,
+        "destinationLoaded": true,
+        "ownOrigin": true,
+        "noMainFrameErrors": true
+      },
+      "frame": {
+        "title": "Krillion Unlimited: Free Unlimited Krillion Game · Dive #91",
+        "body": "KRILLION UNLIMITED\nDAILY\nENDLESS\nCATEGORIES\nARCHIVE\nANSWERS\nLOGBOOK\nHOW TO PLAY\nSCORING\nFAQ\n🔊\n☀\n\nDAILY DIVE · #91 · DEC"
+      },
+      "status": "pass"
+    },
+    {
+      "case": "gust-card",
+      "checks": {
+        "cardPresent": true,
+        "disabled": true,
+        "patcherReason": true,
+        "licenceDisclosed": true,
+        "notLaunched": true
+      },
+      "cardText": "GUST\nServer 1\nOpen\n\nThis address now serves the GUST Patcher, a build tool, not a browser. Geegle does not host GUST: it is an unrestricted proxy with an AGPL-3.0 licence and a bundled Discord token client. See docs/run7/7B.md.",
+      "status": "pass"
+    },
+    {
+      "case": "proxy-notice-guard",
+      "checks": {
+        "singleNotice": true,
+        "confirmInitiallyDisabled": true,
+        "confirmArmed": true,
+        "noFrameBeforeConfirm": true,
+        "openedOnce": true,
+        "remoteIsolated": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "blocked-destination",
+      "checks": {
+        "fallbackShown": true,
+        "retryOffered": true,
+        "backOffered": true,
+        "noFalseSuccess": true
+      },
+      "text": "Everythingle\n\nExternal site · everythingle.com\n\nEverythingle did not answer.\n\nRetry\nOpen in a new tab\nBack to library",
+      "status": "pass"
+    }
+  ]
+}

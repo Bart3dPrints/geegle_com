@@ -1,0 +1,973 @@
+{
+  "url": "http://127.0.0.1:4173",
+  "scenes": {
+    "startup": {
+      "overlayPaintMs": 24,
+      "overlayGoneMs": 3546,
+      "firstCardMs": 77,
+      "wordmarkOffsetDistinctFrames": 73,
+      "wordmarkOffsets": [
+        "1px|1px|1px|1px",
+        "0.995954px|1px|1px|1px",
+        "0.983499px|1px|1px|1px",
+        "0.962574px|1px|1px|1px"
+      ],
+      "longTasks": [],
+      "overlayEverPainted": true,
+      "mountedAtEnd": 57,
+      "authRequestsDelayed": 0,
+      "errors": []
+    },
+    "startup-animation-off": {
+      "overlayPaintMs": null,
+      "overlayGoneMs": null,
+      "firstCardMs": 94,
+      "wordmarkOffsetDistinctFrames": 0,
+      "wordmarkOffsets": [],
+      "longTasks": [],
+      "overlayEverPainted": false,
+      "mountedAtEnd": 45,
+      "authRequestsDelayed": 0,
+      "errors": []
+    },
+    "startup-reduced-motion": {
+      "overlayPaintMs": null,
+      "overlayGoneMs": null,
+      "firstCardMs": 99,
+      "wordmarkOffsetDistinctFrames": 0,
+      "wordmarkOffsets": [],
+      "longTasks": [],
+      "overlayEverPainted": false,
+      "mountedAtEnd": 45,
+      "authRequestsDelayed": 0,
+      "errors": []
+    },
+    "startup-late-auth": {
+      "overlayPaintMs": 19,
+      "overlayGoneMs": 3540,
+      "firstCardMs": 71,
+      "wordmarkOffsetDistinctFrames": 73,
+      "wordmarkOffsets": [
+        "1px|1px|1px|1px",
+        "0.996006px|1px|1px|1px",
+        "0.983598px|1px|1px|1px",
+        "0.96273px|1px|1px|1px"
+      ],
+      "longTasks": [],
+      "overlayEverPainted": true,
+      "mountedAtEnd": 57,
+      "authRequestsDelayed": 0,
+      "errors": []
+    },
+    "layouts": {
+      "scenes": [
+        {
+          "view": "grid",
+          "size": "compact",
+          "top": {
+            "mounted": 63,
+            "uniqueIds": 63,
+            "visibleRows": 16,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 120,
+            "cardWidth": 140,
+            "gapBelowViewport": 37,
+            "scrollHeight": 46902,
+            "scrollY": 0,
+            "count": "2708 games · showing rows 1–10 of 379",
+            "view": "grid",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          },
+          "middle": {
+            "mounted": 132,
+            "uniqueIds": 132,
+            "visibleRows": 49,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 120,
+            "cardWidth": 140,
+            "gapBelowViewport": 53,
+            "scrollHeight": 46902,
+            "scrollY": 20760,
+            "count": "2708 games · showing rows 160–180 of 379",
+            "view": "grid",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          }
+        },
+        {
+          "view": "grid",
+          "size": "default",
+          "top": {
+            "mounted": 51,
+            "uniqueIds": 51,
+            "visibleRows": 12,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 164,
+            "cardWidth": 183,
+            "gapBelowViewport": 141,
+            "scrollHeight": 85394,
+            "scrollY": 0,
+            "count": "2708 games · showing rows 1–11 of 490",
+            "view": "grid",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          },
+          "middle": {
+            "mounted": 118,
+            "uniqueIds": 118,
+            "visibleRows": 29,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 164,
+            "cardWidth": 183,
+            "gapBelowViewport": 93,
+            "scrollHeight": 85394,
+            "scrollY": 38082,
+            "count": "2708 games · showing rows 209–231 of 490",
+            "view": "grid",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          }
+        },
+        {
+          "view": "grid",
+          "size": "large",
+          "top": {
+            "mounted": 51,
+            "uniqueIds": 51,
+            "visibleRows": 4,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 224,
+            "cardWidth": 282,
+            "gapBelowViewport": 21,
+            "scrollHeight": 167414,
+            "scrollY": 0,
+            "count": "2708 games · showing rows 1–15 of 716",
+            "view": "grid",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          },
+          "middle": {
+            "mounted": 104,
+            "uniqueIds": 104,
+            "visibleRows": 13,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 224,
+            "cardWidth": 282,
+            "gapBelowViewport": 78,
+            "scrollHeight": 167414,
+            "scrollY": 74991,
+            "count": "2708 games · showing rows 307–337 of 716",
+            "view": "grid",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          }
+        },
+        {
+          "view": "list",
+          "size": "compact",
+          "top": {
+            "mounted": 54,
+            "uniqueIds": 54,
+            "visibleRows": 5,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 43,
+            "cardWidth": 1176,
+            "gapBelowViewport": 36,
+            "scrollHeight": 139954,
+            "scrollY": 0,
+            "count": "2708 games · showing rows 1–56 of 2735",
+            "view": "list",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          },
+          "middle": {
+            "mounted": 113,
+            "uniqueIds": 113,
+            "visibleRows": 16,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 43,
+            "cardWidth": 1176,
+            "gapBelowViewport": 26,
+            "scrollHeight": 139954,
+            "scrollY": 62634,
+            "count": "2708 games · showing rows 1170–1285 of 2735",
+            "view": "list",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          }
+        },
+        {
+          "view": "list",
+          "size": "default",
+          "top": {
+            "mounted": 53,
+            "uniqueIds": 53,
+            "visibleRows": 4,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 58,
+            "cardWidth": 1176,
+            "gapBelowViewport": 45,
+            "scrollHeight": 180574,
+            "scrollY": 0,
+            "count": "2708 games · showing rows 1–55 of 2735",
+            "view": "list",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          },
+          "middle": {
+            "mounted": 111,
+            "uniqueIds": 111,
+            "visibleRows": 13,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 58,
+            "cardWidth": 1176,
+            "gapBelowViewport": 26,
+            "scrollHeight": 180574,
+            "scrollY": 80913,
+            "count": "2708 games · showing rows 1172–1285 of 2735",
+            "view": "list",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          }
+        },
+        {
+          "view": "list",
+          "size": "large",
+          "top": {
+            "mounted": 52,
+            "uniqueIds": 52,
+            "visibleRows": 3,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 82,
+            "cardWidth": 1176,
+            "gapBelowViewport": 51,
+            "scrollHeight": 245566,
+            "scrollY": 0,
+            "count": "2708 games · showing rows 1–54 of 2735",
+            "view": "list",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          },
+          "middle": {
+            "mounted": 108,
+            "uniqueIds": 108,
+            "visibleRows": 9,
+            "overlaps": 0,
+            "maxOverlapPx": 0,
+            "overlapSample": [],
+            "rowHeight": 82,
+            "cardWidth": 1176,
+            "gapBelowViewport": 18,
+            "scrollHeight": 245566,
+            "scrollY": 110159,
+            "count": "2708 games · showing rows 1174–1284 of 2735",
+            "view": "list",
+            "gridTemplate": null,
+            "horizontalOverflow": 0,
+            "iframes": 0,
+            "liveRegions": 2
+          }
+        }
+      ],
+      "errors": []
+    },
+    "library-controls": {
+      "initial": {
+        "mounted": 57,
+        "uniqueIds": 57,
+        "visibleRows": 12,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 164,
+        "cardWidth": 183,
+        "gapBelowViewport": 141,
+        "scrollHeight": 85394,
+        "scrollY": 0,
+        "count": "2708 games · showing rows 1–12 of 490",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "searched": {
+        "mounted": 8,
+        "uniqueIds": 8,
+        "visibleRows": 1,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 164,
+        "cardWidth": 183,
+        "gapBelowViewport": -39,
+        "scrollHeight": 1244,
+        "scrollY": 0,
+        "count": "8 results for “minecraft” · showing rows 1–5 of 5",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "categoryLabel": "Action",
+      "categorised": {
+        "mounted": 54,
+        "uniqueIds": 54,
+        "visibleRows": 6,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 164,
+        "cardWidth": 183,
+        "gapBelowViewport": -39,
+        "scrollHeight": 22214,
+        "scrollY": 0,
+        "count": "601 games · showing rows 1–12 of 139",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "filterLabel": "Singleplayer",
+      "filtered": {
+        "mounted": 39,
+        "uniqueIds": 39,
+        "visibleRows": 0,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 164,
+        "cardWidth": 183,
+        "gapBelowViewport": null,
+        "scrollHeight": 12360,
+        "scrollY": 0,
+        "count": "280 games · showing rows 1–10 of 78",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "starred": {
+        "starredPresent": true,
+        "starredCards": 1,
+        "railCurrent": "#"
+      },
+      "starredAfterToggleOff": false,
+      "errors": []
+    },
+    "tutorial": {
+      "stepCount": 40,
+      "steps": [
+        {
+          "title": "Search by another name",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Filter by how you want to play",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "The library",
+          "anchored": true,
+          "target": "nav-games",
+          "targetPresent": true,
+          "targetInViewport": true,
+          "scrollY": 0
+        },
+        {
+          "title": "Main navigation",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Search",
+          "anchored": true,
+          "target": "library-search",
+          "targetPresent": true,
+          "targetInViewport": true,
+          "scrollY": 0
+        },
+        {
+          "title": "Categories",
+          "anchored": true,
+          "target": "categories-toggle",
+          "targetPresent": true,
+          "targetInViewport": true,
+          "scrollY": 0
+        },
+        {
+          "title": "A–Z navigation",
+          "anchored": true,
+          "target": "letter-rail",
+          "targetPresent": true,
+          "targetInViewport": false,
+          "scrollY": 377
+        },
+        {
+          "title": "Quick-access shortcut",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 377
+        },
+        {
+          "title": "Settings",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 16
+        },
+        {
+          "title": "Game cards",
+          "anchored": true,
+          "target": "game-card",
+          "targetPresent": true,
+          "targetInViewport": true,
+          "scrollY": 263
+        },
+        {
+          "title": "Favorites",
+          "anchored": true,
+          "target": "card-favorite",
+          "targetPresent": true,
+          "targetInViewport": true,
+          "scrollY": 0
+        },
+        {
+          "title": "Recently Played",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Game information menu",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Grid and list views",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Ratings and sorting",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Nicknames and notes",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Collections",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Game queue",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Random game",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Gameplay history",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Continue last played",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Sharing games",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Reporting game issues",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "The startup animation",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 321
+        },
+        {
+          "title": "Apps",
+          "anchored": true,
+          "target": "nav-apps",
+          "targetPresent": true,
+          "targetInViewport": true,
+          "scrollY": 0
+        },
+        {
+          "title": "Opening an app",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "YouTube",
+          "anchored": true,
+          "target": "youtube-card",
+          "targetPresent": true,
+          "targetInViewport": true,
+          "scrollY": 0
+        },
+        {
+          "title": "Server selection",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Searching YouTube",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Signing in",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Friends",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Chat",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Unread messages",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Theme presets",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Custom colours",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Wallpaper",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Ambient lighting",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Time and date",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Tab appearance",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        },
+        {
+          "title": "Changelog",
+          "anchored": true,
+          "target": null,
+          "targetPresent": false,
+          "targetInViewport": null,
+          "scrollY": 0
+        }
+      ],
+      "anchorsChecked": 8,
+      "missingTargets": [],
+      "centredFallbacks": [],
+      "scrollRestored": 0,
+      "errors": []
+    },
+    "open-close": {
+      "before": 2400,
+      "target": {
+        "x": 214,
+        "y": 459,
+        "id": "clalienvspredator"
+      },
+      "reminderShown": true,
+      "opened": {
+        "iframe": 1,
+        "player": false
+      },
+      "after": {
+        "mounted": 123,
+        "uniqueIds": 123,
+        "visibleRows": 36,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 164,
+        "cardWidth": 183,
+        "gapBelowViewport": 135,
+        "scrollHeight": 85432,
+        "scrollY": 2438,
+        "count": "2708 games · showing rows 4–25 of 490",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "scrollRestored": true,
+      "appOpen": {
+        "youtube": true,
+        "player": false,
+        "backButton": false
+      },
+      "appClosed": {
+        "iframe": 0,
+        "cards": 7
+      },
+      "errors": [
+        "pageerror: TypeError: window.parent.maeExportApis_ is not a function"
+      ]
+    },
+    "artwork": {
+      "idleMutations": 0,
+      "scrollMutations": 13,
+      "lateArtworkRequests": 0,
+      "art": {
+        "mountedCards": 57,
+        "images": 25,
+        "cardsWithoutImage": 33,
+        "incomplete": 0,
+        "broken": 0,
+        "artworkRequests": 237
+      },
+      "errors": []
+    },
+    "low-end": {
+      "toggleFound": true,
+      "panel": {
+        "activeLines": 1,
+        "text": "These settings change what the browser actually draws. Your appearance choices are kept.Low-end device modeFor slow Chromebooks and weak integrated graphics: no blur, no ambient wash, no wallpaper filtering, no decorative animation, and fewer cards kept mounted. Everything else stays exactly as you styled it. Suggested automatically on low-memory devices, and always yours to turn off.Disable nones"
+      },
+      "before": {
+        "mounted": 57,
+        "uniqueIds": 57,
+        "visibleRows": 12,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 164,
+        "cardWidth": 183,
+        "gapBelowViewport": 141,
+        "scrollHeight": 85394,
+        "scrollY": 0,
+        "count": "2708 games · showing rows 1–12 of 490",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "after": {
+        "mounted": 24,
+        "uniqueIds": 24,
+        "visibleRows": 12,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 164,
+        "cardWidth": 183,
+        "gapBelowViewport": 141,
+        "scrollHeight": 85394,
+        "scrollY": 0,
+        "count": "2708 games · showing rows 1–5 of 490",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "mid": {
+        "mounted": 54,
+        "uniqueIds": 54,
+        "visibleRows": 30,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 164,
+        "cardWidth": 183,
+        "gapBelowViewport": 110,
+        "scrollHeight": 85394,
+        "scrollY": 42313,
+        "count": "2708 games · showing rows 241–249 of 490",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "decoration": {
+        "blur": "none",
+        "ambient": false
+      },
+      "errors": []
+    },
+    "duplicates": {
+      "navs": 3,
+      "navGames": 1,
+      "searchFields": 1,
+      "catalogs": 1,
+      "settingsTriggers": 1,
+      "duplicateCards": [],
+      "errors": []
+    },
+    "responsive-chromebook": {
+      "viewport": "1024x600",
+      "top": {
+        "mounted": 51,
+        "uniqueIds": 51,
+        "visibleRows": 0,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 140,
+        "cardWidth": 140,
+        "gapBelowViewport": null,
+        "scrollHeight": 74320,
+        "scrollY": 0,
+        "count": "2708 games · showing rows 1–11 of 490",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "middle": {
+        "mounted": 120,
+        "uniqueIds": 120,
+        "visibleRows": 24,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 140,
+        "cardWidth": 140,
+        "gapBelowViewport": -13,
+        "scrollHeight": 74320,
+        "scrollY": 44232,
+        "count": "2708 games · showing rows 283–303 of 490",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 0,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "rail": {
+        "width": 0,
+        "height": 0,
+        "display": "flex"
+      },
+      "errors": []
+    },
+    "responsive-mobile": {
+      "viewport": "390x844",
+      "top": {
+        "mounted": 49,
+        "uniqueIds": 49,
+        "visibleRows": 0,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 158,
+        "cardWidth": 171,
+        "gapBelowViewport": null,
+        "scrollHeight": 239222,
+        "scrollY": 0,
+        "count": "2708 games · showing rows 1–27 of 1388",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 7,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "middle": {
+        "mounted": 110,
+        "uniqueIds": 110,
+        "visibleRows": 12,
+        "overlaps": 0,
+        "maxOverlapPx": 0,
+        "overlapSample": [],
+        "rowHeight": 158,
+        "cardWidth": 171,
+        "gapBelowViewport": 54,
+        "scrollHeight": 239222,
+        "scrollY": 143027,
+        "count": "2708 games · showing rows 804–859 of 1388",
+        "view": "grid",
+        "gridTemplate": null,
+        "horizontalOverflow": 7,
+        "iframes": 0,
+        "liveRegions": 2
+      },
+      "rail": {
+        "width": 358,
+        "height": 28,
+        "display": "flex"
+      },
+      "errors": []
+    }
+  },
+  "errors": [
+    "open-close: pageerror: TypeError: window.parent.maeExportApis_ is not a function"
+  ],
+  "failedRequests": [],
+  "wallMs": 191605
+}

@@ -33,7 +33,8 @@ export const RELEASE_NEW_FEATURES = [
 /**
  * Real catalogue and service entries added in the most recent releases. These
  * are verified in the source data, not invented for the announcement.
- * `everythingle` lives in src/data/external.ts; `gust` in src/data/proxies.ts.
+ * `everythingle` lives in src/data/external.ts. GUST is deliberately not
+ * listed: its hosted address is a build tool and Geegle does not host it.
  */
 export const RELEASE_NEW_ENTRIES: {
   id: string;
@@ -42,7 +43,6 @@ export const RELEASE_NEW_ENTRIES: {
   source: string;
 }[] = [
   { id: 'everythingle', label: 'Everythingle', kind: 'App', source: 'Run 4.2' },
-  { id: 'gust', label: 'GUST', kind: 'Server service', source: 'Run 4.2' },
 ];
 
 /** Section id of the incremental walkthrough for the current release. */
