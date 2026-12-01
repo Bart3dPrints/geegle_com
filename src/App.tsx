@@ -1960,8 +1960,8 @@ export default function App() {
       <main
         className={
           tab === 'chat'
-            ? `mx-auto flex min-h-0 w-full max-w-none flex-1 flex-col px-2 py-2 sm:px-3 ${chromeClass}`
-            : `mx-auto max-w-7xl px-4 py-8 sm:px-6 ${chromeClass}`
+            ? `mx-auto flex min-h-0 w-full max-w-none flex-1 flex-col px-2 py-2 sm:px-3 min-w-0 ${chromeClass}`
+            : `mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 min-w-0 ${chromeClass}`
         }
       >
         <AnimatePresence>
