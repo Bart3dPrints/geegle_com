@@ -2,7 +2,16 @@ import { supabase, isSupabaseConfigured, T } from './supabase';
 import { adapterFor, IsolationError, type SaveSnapshot } from './saveAdapters';
 
 export type SyncStatus = 'idle' | 'saving' | 'saved' | 'restoring' | 'restored' | 'offline' | 'error' | 'conflict' | 'unsupported';
-export interface SaveResult { ok: boolean; error?: string }
+export interface SaveResult {
+  ok: boolean;
+  error?: string;
+  /** True only when this call wrote new progress to the cloud. A no-op
+   *  success (nothing to save, or identical to the last upload) stays false so
+   *  the player is never told progress was saved when it was not sent. */
+  uploaded?: boolean;
+  /** Why a successful call did not upload anything. */
+  reason?: 'empty' | 'unchanged';
+}
 export interface RestoreResult extends SaveResult { restored: boolean }
 export interface ResetResult extends SaveResult {
   /** A recovery copy was stored before the reset and can be restored for 30 days. */
@@ -16,6 +25,13 @@ export interface SaveSnapshotRecord {
   expires_at: string;
 }
 export interface SnapshotListResult extends SaveResult { data: SaveSnapshotRecord[] }
+
+/** Hooks the player needs before a snapshot is read. Emulators write battery
+ *  saves into their in-memory filesystem until asked to flush, so capture must
+ *  coordinate with the live frame instead of racing it. */
+export interface CloudSyncOptions {
+  beforeCapture?: () => void | Promise<void>;
+}
 
 export interface CloudSaveHandle {
   restored: Promise<void>;
@@ -65,6 +81,7 @@ const SYNC_INTERVAL_MS = 15_000;
 const conflictMessage = 'Cloud progress changed on another device. Choose Restore from Cloud or Keep This Device.';
 const resetMessage = 'This game’s progress was reset on another device. This device’s older progress was discarded.';
 const resetUnavailable = 'Reset is unavailable for this game.';
+const snapshotUnavailable = 'Recovery copies are unavailable until this server is upgraded. No progress was changed.';
 // Isolation failures are the one condition that must stop a game from opening.
 const isIsolationError = (error: unknown) => error instanceof IsolationError;
 const success = { ok: true };
@@ -81,27 +98,55 @@ function isExpired(record: SaveSnapshotRecord, now = Date.now()): boolean {
   return !Number.isFinite(expires) || expires <= now;
 }
 
+type RemoteError = { code?: string; message?: string };
+const missingColumn = (error: RemoteError) => error.code === '42703' || error.code === 'PGRST204'
+  || /column .*epoch.* does not exist|epoch.*schema cache/i.test(error.message ?? '');
+const missingFunction = (error: RemoteError) => error.code === '42883' || error.code === 'PGRST202'
+  || /function .* does not exist|could not find the function/i.test(error.message ?? '');
+const missingRelation = (error: RemoteError) => error.code === '42P01' || error.code === 'PGRST205'
+  || /relation .* does not exist|could not find the table/i.test(error.message ?? '');
+
 function saveRemote(userId: string, gameId: string): SaveRemote {
   const identity = { user_id: userId, game_id: gameId, save_key: 'default' };
   const timeout = () => AbortSignal.timeout(10_000);
+  // Migration 0018 adds `epoch`. A deployed database can legitimately lag the
+  // client; revision-only saves keep working instead of turning every launch
+  // into a permanent "cloud sync failed" banner. Reset stays unavailable there
+  // because it must never resurrect progress without the epoch guard.
+  let epochColumn = true;
+  const readRow = () => supabase.from(T.saves)
+    .select(epochColumn ? 'revision,epoch,save_data' : 'revision,save_data')
+    .match(identity).abortSignal(timeout()).maybeSingle();
   return {
     async read() {
-      const { data, error } = await supabase.from(T.saves).select('revision,epoch,save_data').match(identity)
-        .abortSignal(timeout()).maybeSingle();
+      let { data, error } = await readRow();
+      if (error && epochColumn && missingColumn(error)) {
+        epochColumn = false;
+        ({ data, error } = await readRow());
+      }
       if (error) throw new Error(error.message);
-      return data ? { revision: data.revision, epoch: data.epoch ?? null, save_data: data.save_data } : null;
+      const row = data as { revision: string; epoch?: string | null; save_data: unknown } | null;
+      return row ? { revision: row.revision, epoch: row.epoch ?? null, save_data: row.save_data } : null;
     },
     async write(save_data, revision, epoch) {
-      const table = supabase.from(T.saves);
-      const query = revision === null
-        ? table.insert({ ...identity, save_data })
-        : table.update({ save_data }).match({ ...identity, revision, ...(epoch ? { epoch } : {}) });
-      const { data, error } = await query.select('revision').abortSignal(timeout()).maybeSingle();
+      const write = () => {
+        const table = supabase.from(T.saves);
+        const query = revision === null
+          ? table.insert({ ...identity, save_data })
+          : table.update({ save_data }).match({ ...identity, revision, ...(epochColumn && epoch ? { epoch } : {}) });
+        return query.select('revision').abortSignal(timeout()).maybeSingle();
+      };
+      let { data, error } = await write();
+      if (error && epochColumn && missingColumn(error)) {
+        epochColumn = false;
+        ({ data, error } = await write());
+      }
       if (error?.code === '23505' && revision === null) return null;
       if (error) throw new Error(error.message);
       return data?.revision ?? null;
     },
     async writeReset(marker, revision, epoch, nextEpoch) {
+      if (!epochColumn) throw new Error(resetUnavailable);
       const table = supabase.from(T.saves);
       const query = revision === null
         ? table.insert({ ...identity, save_data: marker, epoch: nextEpoch })
@@ -120,6 +165,7 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
       }).abortSignal(timeout()).maybeSingle();
       if (error) {
         if (/revision_conflict|save_not_found/i.test(error.message)) return null;
+        if (missingFunction(error)) throw new Error(resetUnavailable);
         throw new Error(error.message);
       }
       if (!data) return null;
@@ -136,6 +182,7 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
       const { data, error } = await supabase.from(T.saveSnapshots)
         .insert({ ...identity, save_data: saveData, reason: 'reset' })
         .select('id').abortSignal(timeout()).maybeSingle();
+      if (error && missingRelation(error)) throw new Error(snapshotUnavailable);
       if (error) throw new Error(error.message);
       return data?.id ?? null;
     },
@@ -143,12 +190,14 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
       const { data, error } = await supabase.from(T.saveSnapshots)
         .select('id,save_data,created_at,expires_at').match(identity)
         .order('created_at', { ascending: false }).limit(20).abortSignal(timeout());
+      if (error && missingRelation(error)) throw new Error(snapshotUnavailable);
       if (error) throw new Error(error.message);
       // Expiry is disclosed to the player, so expired copies are hidden even
       // before the scheduled purge removes them.
       return (data ?? []).filter((row) => !isExpired(row as SaveSnapshotRecord));
     },
     async restoreSnapshot(id, revision, epoch) {
+      if (!epochColumn) throw new Error(snapshotUnavailable);
       const snap = await supabase.from(T.saveSnapshots)
         .select('save_data,created_at,expires_at').match({ ...identity, id })
         .abortSignal(timeout()).maybeSingle();
@@ -176,6 +225,7 @@ export function createSaveSession(
   adapter: Adapter,
   remote: SaveRemote,
   onStatus?: (s: SyncStatus) => void,
+  options: CloudSyncOptions = {},
 ): CloudSaveHandle {
   const checkpointKey = `geegle-save-checkpoint:${gameId}:${userId}`;
   const checkpoint = (): Checkpoint | null => {
@@ -335,12 +385,13 @@ export function createSaveSession(
       return { ok: false, error: status === 'conflict' ? conflictMessage : 'Cloud restore has not succeeded. Retry Restore from Cloud before saving.' };
     }
     try {
+      await options.beforeCapture?.();
       const snapshot = await adapter.capture(userId);
-      if (!snapshot) return success;
+      if (!snapshot) return { ok: true, uploaded: false, reason: 'empty' };
       const body = JSON.stringify(snapshot);
       if (body === base) {
         if (status === 'offline' || status === 'error') setStatus(revision ? 'saved' : 'idle');
-        return success;
+        return { ok: true, uploaded: false, reason: 'unchanged' };
       }
       if (!navigator.onLine) return fail(new Error('Offline. Your device still has its progress; sync will retry.'));
       if (new TextEncoder().encode(body).byteLength > MAX_SNAPSHOT_BYTES) {
@@ -360,7 +411,7 @@ export function createSaveSession(
         await remember(next, body, epoch);
       }
       setStatus('saved');
-      return success;
+      return { ok: true, uploaded: true };
     } catch (error) {
       return fail(error);
     }
@@ -539,6 +590,7 @@ export function createSaveSession(
 
   const exportSave = (): Promise<SaveResult & { json?: string }> => schedule(async () => {
     try {
+      await options.beforeCapture?.();
       const snapshot = await adapter.capture(userId);
       if (!snapshot) return { ok: false, error: 'No saved progress on this device yet.' };
       return { ok: true, json: JSON.stringify(snapshot, null, 2) };
@@ -574,10 +626,16 @@ export function createSaveSession(
   };
 }
 
-export function startCloudSync(gameId: string, launchPath: string, userId: string | null, onStatus?: (s: SyncStatus) => void): CloudSaveHandle {
+export function startCloudSync(
+  gameId: string,
+  launchPath: string,
+  userId: string | null,
+  onStatus?: (s: SyncStatus) => void,
+  options: CloudSyncOptions = {},
+): CloudSaveHandle {
   const adapter = adapterFor(gameId, launchPath);
   if (adapter && userId && isSupabaseConfigured) {
-    return createSaveSession(gameId, userId, adapter, saveRemote(userId, gameId), onStatus);
+    return createSaveSession(gameId, userId, adapter, saveRemote(userId, gameId), onStatus, options);
   }
   const result = { ok: false, error: adapter ? 'Sign in to use cloud saves.' : 'Cloud saves are unavailable for this game.' };
   return {

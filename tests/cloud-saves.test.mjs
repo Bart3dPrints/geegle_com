@@ -151,7 +151,7 @@ test('guest progress and another account’s local saves are never uploaded', as
   const cloud = backend();
   const handle = session(t, cloud);
   await handle.restored;
-  assert.deepEqual(await handle.saveNow(), { ok: true });
+  assert.deepEqual(await handle.saveNow(), { ok: true, uploaded: false, reason: 'empty' });
   assert.equal(await cloud.read(), null);
   assert.equal(localStorage.getItem(key(other)), 'another user');
 });
