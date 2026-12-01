@@ -1,0 +1,63 @@
+{
+  "label": "7e-final",
+  "simulatedLowEnd": true,
+  "cpuThrottle": 6,
+  "viewport": "1366x768",
+  "wallMs": 12524,
+  "initialLoad": {
+    "jsFiles": [
+      {
+        "name": "index-OoDuM7Xp.js",
+        "bytes": 304845
+      }
+    ],
+    "jsTransferBytes": 304845,
+    "jsDecodedBytes": 1094428,
+    "cssTransferBytes": 11159,
+    "requestCount": 3,
+    "domContentLoaded": 1817,
+    "loadEvent": 1817
+  },
+  "landingHeapBytes": 10000000,
+  "entry": {
+    "entryWallMs": 8591,
+    "overlayDomMs": 1,
+    "overlayPaintMs": 177,
+    "firstCardMs": 416,
+    "interactiveMs": 501,
+    "mountedCards": 45,
+    "scrollHeight": 76884,
+    "longTasks": [
+      104,
+      67
+    ]
+  },
+  "scroll": {
+    "samples": [
+      45,
+      122,
+      128,
+      132,
+      121,
+      124,
+      116,
+      132,
+      119,
+      132,
+      119,
+      132,
+      132,
+      126,
+      63
+    ],
+    "maxMounted": 132
+  },
+  "searchTypingMs": [
+    45,
+    36,
+    40,
+    34
+  ],
+  "heapAfterBytes": 10000000,
+  "consoleErrors": []
+}

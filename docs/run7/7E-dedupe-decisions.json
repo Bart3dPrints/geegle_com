@@ -1,0 +1,228 @@
+{
+  "generatedBy": "scripts/run7e/dedupe-catalog.mjs",
+  "mode": "apply",
+  "originalRows": 2708,
+  "before": 2686,
+  "after": 2685,
+  "removedTotal": 23,
+  "restoredDistinct": [
+    {
+      "id": "clsnowriderrrr",
+      "reason": "Snow Rider Rrr is explicitly retained by the restoration contract"
+    },
+    {
+      "id": "clkengriffeyjr",
+      "reason": "distinct Ken Griffey Jr. Baseball record; file remains missing and is not fabricated"
+    }
+  ],
+  "appliedThisRun": 1,
+  "decisions": [
+    {
+      "id": "cladarkroom",
+      "title": null,
+      "keptId": "clADarkRoom",
+      "keptTitle": "A Dark Room",
+      "reason": "same launch path and title",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "cladofai",
+      "title": null,
+      "keptId": "clADOFAI",
+      "keptTitle": "A Dance of Fire and Ice",
+      "reason": "same launch path and title",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "claltered-beast",
+      "title": null,
+      "keptId": "clAltered Beast",
+      "keptTitle": "Altered Beast",
+      "reason": "same launch path and title",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "clbfdibranches",
+      "title": null,
+      "keptId": "clBFDIBranches",
+      "keptTitle": "BFDI Branches",
+      "reason": "same launch path and title",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "clbmx2",
+      "title": null,
+      "keptId": "clBMX2",
+      "keptTitle": "BMX 2",
+      "reason": "same launch path and title",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "clcartoonnetworktabletennisultimatetournament",
+      "title": null,
+      "keptId": "clcartoonnetworktabletennis",
+      "keptTitle": "Cartoon Network: Table Tennis Ultimate Tournament",
+      "reason": "same launch path; the retained card keeps the canonical path exception",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "clff3",
+      "title": null,
+      "keptId": "clFF3",
+      "keptTitle": "Final Fantasy III",
+      "reason": "same launch path and title",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "clgrannyy",
+      "title": null,
+      "keptId": "clgranny",
+      "keptTitle": "Granny",
+      "reason": "same launch path and title",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "clgxclient",
+      "title": null,
+      "keptId": "clGXclient",
+      "keptTitle": "GX Client",
+      "reason": "same launch path and title",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "colorbox-mustard",
+      "title": null,
+      "keptId": "clcolorboxmustard",
+      "keptTitle": "Colorbox Mustard",
+      "reason": "same launch path and title",
+      "evidence": "duplicate-path",
+      "present": false
+    },
+    {
+      "id": "clsupermariobros3real",
+      "title": null,
+      "keptId": "clmario3",
+      "keptTitle": "Mario 3",
+      "reason": "same Super Mario Bros. 3 ROM; retained card is retitled",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clfifa2000-1",
+      "title": null,
+      "keptId": "clfifa2000",
+      "keptTitle": "FIFA 2000",
+      "reason": "same FIFA 2000 ROM",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clpvz",
+      "title": null,
+      "keptId": "clplantsvszombies",
+      "keptTitle": "Plants vs. Zombies",
+      "reason": "same Plants vs. Zombies build",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clortalkombat4",
+      "title": null,
+      "keptId": "clmortalkombat4",
+      "keptTitle": "Mortal Kombat 4",
+      "reason": "same Mortal Kombat 4 ROM",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clcs6",
+      "title": "CS 6",
+      "keptId": "clcs1-6",
+      "keptTitle": "CS 1.6",
+      "reason": "byte-identical Unity wrapper loading the same CS 1.6 build",
+      "evidence": "duplicate-wrapper",
+      "present": false
+    },
+    {
+      "id": "clpokeemeraldrogue",
+      "title": null,
+      "keptId": "clpokeemeraldrogueex",
+      "keptTitle": "Pokemon Emerald Rogue EX",
+      "reason": "both cards load the EX build; retained card names the EX version",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clboxinglive-2",
+      "title": null,
+      "keptId": "clboxinglive2",
+      "keptTitle": "Boxing Live 2",
+      "reason": "same Boxing Live 2 SWF",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "cldownthemountain",
+      "title": null,
+      "keptId": "cljourneydownhill",
+      "keptTitle": "Journey Downhill",
+      "reason": "same Unity build; wrapper title identifies Journey Downhill",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clpapapizzamamamia",
+      "title": null,
+      "keptId": "clpapapizzagood",
+      "keptTitle": "Papa's Pizzeria",
+      "reason": "same Papa's Pizzeria SWF",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clpizzapapa",
+      "title": null,
+      "keptId": "clpapapizzagood",
+      "keptTitle": "Papa's Pizzeria",
+      "reason": "same Papa's Pizzeria SWF; retained title is correct",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clprebronzeage",
+      "title": null,
+      "keptId": "clprecivilationbronzeage",
+      "keptTitle": "Precivilization Bronze Age",
+      "reason": "same Pre-Civilization Bronze Age SWF; retained title is complete",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clsupersmashflash2butdifversion",
+      "title": null,
+      "keptId": "clsupersmashflash2",
+      "keptTitle": "Super Smash Flash 2",
+      "reason": "same Super Smash Flash 2 SWF; Alt Version adds no distinct build",
+      "evidence": "duplicate-artifact",
+      "present": false
+    },
+    {
+      "id": "clthisistheonlylevel2",
+      "title": null,
+      "keptId": "clthisistheonlyleveltoo",
+      "keptTitle": "This Is the Only Level Too",
+      "reason": "same Armor Games 5351 build; \"TOO\" is the alt title of Only Level 2",
+      "evidence": "duplicate-alias",
+      "present": false
+    }
+  ]
+}

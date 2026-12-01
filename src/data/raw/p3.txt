@@ -18,7 +18,6 @@ clpotatomanseeksthetroof|Potato Man Seeks the Troof|adventure
 clpou-1|Pou|simulation
 clpowerslave|PowerSlave|action
 clpraxisfighterx|Praxis Fighter X|action
-clprebronzeage|Pre Bronze Age|strategy
 clprecivilationbronzeage|Precivilization Bronze Age|strategy
 clprecisionclient|Precision Client|simulation
 clprehistoricshark|Prehistoric Shark|action
@@ -38,7 +37,6 @@ clpuppetmaster|Puppet Master|action
 clpushyourluck|Push Your Luck|casual
 clpuyopuyofever|Puyo Puyo Fever|puzzle
 clpvz2gardenless|PvZ 2: Gardenless|strategy
-clpvz|Plants vs. Zombies|strategy
 clpvz2|Plants vs. Zombies 2|strategy
 pvzm|PvZ Multiplayer|strategy
 clpyrotoad|PyroToad|action

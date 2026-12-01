@@ -354,9 +354,10 @@
    "notes": "Single-player control set only."
   },
   {
-   "id": "clboxinglive-2",
+   "id": "clboxinglive2",
    "aliases": [
-    "Boxing Live 2"
+    "Boxing Live 2",
+    "Boxinglive 2"
    ],
    "inputs": [
     "keyboard",

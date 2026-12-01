@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseWrapper } from '../run7e/catalog-integrity.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const inventory = JSON.parse(readFileSync(join(ROOT, 'docs/run44/inventory.json'), 'utf8'));
@@ -23,7 +24,6 @@ function readArtifact(path) {
   return readFileSync(file, 'utf8');
 }
 
-const SWF_RE = /(https?:\/\/[^\s"'<>]+\.swf)/i;
 const ROM_RE = /EJS_gameUrl\s*[:=]\s*["']([^"']+)["']/i;
 const EJS_NAME_RE = /EJS_gameName\s*[:=]\s*["']([^"']+)["']/i;
 const EJS_CORE_RE = /EJS_core\s*[:=]\s*["']([^"']+)["']/i;
@@ -38,7 +38,7 @@ export function nameFromAsset(url) {
   try {
     const clean = url.split('?')[0].split('#')[0];
     let base = decodeURIComponent(clean.split('/').pop() || '');
-    base = base.replace(/\.(swf|json|zip|z64|n64|nds|gba|gbc|gb|nes|snes|smc|sfc|bin|iso|chd|cue|7z|wasm)$/i, '');
+    base = base.replace(/\.(swf|json|zip|z64|n64|nds|gba|gbc|gb|nes|snes|smc|sfc|md|gen|bin|iso|chd|cue|7z|wasm)$/i, '');
     if (!base || /^[0-9a-f]{8,}$/i.test(base)) return null; // opaque hash, no information
     if (/^(index|main|game|build|player|app|bundle|data|content|[0-9.]+)$/i.test(base)) return null;
     return base
@@ -77,20 +77,25 @@ for (const entry of inventory.entries) {
   }
   const rec = { id: entry.id, platform: entry.platform };
 
-  const swf = html.match(SWF_RE)?.[1] || null;
-  const rom = html.match(ROM_RE)?.[1] || null;
-  const unity = html.match(UNITY_JSON_RE)?.[1] || html.match(UNITY_JSON_RE2)?.[1] || null;
+  const parsed = parseWrapper(html);
+  const rom = html.match(ROM_RE)?.[1] || parsed.ejs || null;
+  const unity = parsed.unity || html.match(UNITY_JSON_RE)?.[1] || html.match(UNITY_JSON_RE2)?.[1] || null;
+  const target = parsed.target || rom || unity || null;
+  const isUnity = Boolean(unity) && target === unity;
+  const isRom = Boolean(rom) && target === rom;
 
-  rec.assetUrl = swf || rom || unity || null;
-  rec.assetKind = swf ? 'swf' : rom ? 'rom' : unity ? 'unity-build' : null;
+  rec.assetUrl = target;
+  rec.assetKind = isUnity ? 'unity-build' : isRom ? 'rom' : target ? 'swf' : null;
+  rec.assetSource = parsed.source ?? null;
   rec.ejsCore = html.match(EJS_CORE_RE)?.[1] || null;
-  rec.ejsGameName = html.match(EJS_NAME_RE)?.[1] || null;
+  const declaredName = html.match(EJS_NAME_RE)?.[1] || null;
+  rec.ejsGameName = declaredName && !/^i-forgot$/i.test(declaredName) ? declaredName : null;
   const desc = html.match(META_DESC_RE)?.[1];
   if (desc) rec.metaDescription = desc;
   const pageTitle = html.match(TITLE_RE)?.[1]?.trim();
   if (pageTitle) rec.pageTitle = pageTitle;
 
-  const assetName = rec.ejsGameName || (rec.assetUrl ? nameFromAsset(rec.assetUrl) : null);
+  const assetName = rec.assetUrl ? nameFromAsset(rec.assetUrl) : null;
   if (assetName) {
     const { name, region } = splitRomTags(assetName);
     rec.assetName = name;

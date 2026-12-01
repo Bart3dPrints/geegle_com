@@ -1,0 +1,140 @@
+{
+  "run": "7E",
+  "branch": "fix/run7e-catalog-search",
+  "foundationSha": "53cf417261aa8ac7e69471b9b0322da7eb57f748",
+  "prTitle": "Run 7E: Catalog, Search and Filter Completion",
+  "updatedAt": "2026-11-30T23:57:52.495Z",
+  "tasks": [
+    {
+      "id": "7E-01",
+      "title": "Persistent manifest and baseline evidence",
+      "acceptance": [
+        "Manifest records every assignment workstream and status",
+        "Baseline test/build counts captured"
+      ],
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "bun test tests: 381 pass / 7 skip / 0 fail",
+        "2708 rows, 2708 unique IDs"
+      ]
+    },
+    {
+      "id": "7E-02",
+      "title": "Deterministic catalog integrity audit",
+      "acceptance": [
+        "Audit classifies shared builds, placeholders, missing files, duplicate paths/titles, categories and metadata contradictions",
+        "Output is deterministic and machine-readable"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-03",
+      "title": "Repair placeholder launch mappings",
+      "acceptance": [
+        "Substituted launch targets are derived only from URLs already present in each wrapper",
+        "Ambiguous wrappers are reported, not guessed"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-04",
+      "title": "Resolve verified incorrect launch mappings",
+      "acceptance": [
+        "Only title/asset-verified mappings are changed",
+        "Unresolved mappings remain documented and fail closed"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-05",
+      "title": "Deduplicate cards, apps, categories and sections",
+      "acceptance": [
+        "Exact same path/title duplicate cards removed or collapsed deterministically",
+        "Distinct games/versions preserved",
+        "No repeated category chips, filter controls or catalog sections"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-06",
+      "title": "Category and filter completeness",
+      "acceptance": [
+        "party and sandbox categories are valid and rendered",
+        "All filter facets preserve unknown metadata and combined-filter semantics"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-07",
+      "title": "Search relevance and bounded fuzzy matching",
+      "acceptance": [
+        "BTD5 prioritizes Bloons TD 5",
+        "Exact titles, aliases, acronyms, case, typo and nickname behavior verified",
+        "Short queries cannot be flooded by fuzzy matches"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-08",
+      "title": "Metadata extraction and provenance",
+      "acceptance": [
+        "Extractor resolves base URLs and selects player target",
+        "Shipped/derived/partial/unresolved statuses recorded",
+        "Repair is resumable/idempotent"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-09",
+      "title": "Automated regression tests",
+      "acceptance": [
+        "Search, filter, audit, extractor and dedupe behavior covered",
+        "Full suite passes"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-10",
+      "title": "Browser functional and responsive audit",
+      "acceptance": [
+        "Every search/filter/category control exercised",
+        "Console/network failures inspected",
+        "Desktop, Chromebook, mobile layouts verified",
+        "Loading/empty/success/error/offline states checked where applicable"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-11",
+      "title": "Performance benchmark",
+      "acceptance": [
+        "Production build search benchmark under 6x CPU throttling",
+        "Virtualization/index architecture preserved",
+        "Mounted card count bounded"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "7E-12",
+      "title": "Typecheck, lint, build and PR delivery",
+      "acceptance": [
+        "typecheck/lint/build pass",
+        "Focused PR against foundation branch",
+        "docs/run7/7E.md records SHA, evidence, dependencies and unresolved issues"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    }
+  ],
+  "unresolved": []
+}

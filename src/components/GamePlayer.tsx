@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import type { GameEntry } from '../types';
 import { attemptsAutomaticSave, saveSupportFor } from '../lib/saveManifest';
+import { MISSING_GAME_FILES } from '../lib/resetCapability';
 import { tutorialStep } from '../lib/tutorialSteps';
 import {
   startCloudSync,
@@ -78,6 +79,9 @@ export function GamePlayer({
    *  error is not proof of absence, so the game is still given a chance. */
   const sourceExists = async (): Promise<boolean> => {
     if (!entry || !launchPath.startsWith('/games/')) return true;
+    // A static host may answer an absent /games/*.html path with its SPA shell
+    // and a 200, so the audited manifest is authoritative for known gaps.
+    if (MISSING_GAME_FILES.has(entry.id)) return false;
     try {
       const response = await fetch(launchPath, { method: 'HEAD', cache: 'no-store' });
       return response.status !== 404;

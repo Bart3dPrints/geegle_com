@@ -53,6 +53,36 @@ const EXPLICIT_EXCLUSIONS = new Set([
   'clpolytrackbutnotflagged(1)',
 ]);
 
+// Run 7E verified duplicate rows. Each collapses to a retained card with the
+// same launch path, artifact or alias; keeping both would recreate duplicate
+// catalog/search cards. Distinct Snow Rider Rrr and Ken Griffey Jr. Baseball
+// are deliberately not in this set.
+const RUN7E_DUPLICATES = new Set([
+  'cladarkroom',
+  'cladofai',
+  'claltered-beast',
+  'clbfdibranches',
+  'clbmx2',
+  'clcartoonnetworktabletennisultimatetournament',
+  'clff3',
+  'clgrannyy',
+  'clgxclient',
+  'colorbox-mustard',
+  'clsupermariobros3real',
+  'clfifa2000-1',
+  'clpvz',
+  'clortalkombat4',
+  'clcs6',
+  'clpokeemeraldrogue',
+  'clboxinglive-2',
+  'cldownthemountain',
+  'clpapapizzamamamia',
+  'clpizzapapa',
+  'clprebronzeage',
+  'clsupersmashflash2butdifversion',
+  'clthisistheonlylevel2',
+]);
+
 // Owner-authorized Run 2 removals. Each was reproduced failing in two clean
 // browser sessions and is recorded in docs/NONFUNCTIONAL_GAME_REMOVALS.md.
 // Their rows and files must never return to the catalog.
@@ -144,7 +174,7 @@ const restored = [];
 const pathExceptions = [];
 const blocked = [];
 for (const entry of entries) {
-  if (EXCLUDE.has(entry.id) || EXPLICIT_EXCLUSIONS.has(entry.id) || CONFIRMED_NONFUNCTIONAL.has(entry.id)) continue;
+  if (EXCLUDE.has(entry.id) || EXPLICIT_EXCLUSIONS.has(entry.id) || CONFIRMED_NONFUNCTIONAL.has(entry.id) || RUN7E_DUPLICATES.has(entry.id)) continue;
   if (existingIds.has(entry.id) || restoredIds.has(entry.id)) continue;
   const file = localFile(entry.url);
   if (!file) {
