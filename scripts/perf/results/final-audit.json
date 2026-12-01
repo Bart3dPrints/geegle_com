@@ -1,0 +1,63 @@
+{
+  "label": "final-audit",
+  "simulatedLowEnd": true,
+  "cpuThrottle": 6,
+  "viewport": "1366x768",
+  "wallMs": 12477,
+  "initialLoad": {
+    "jsFiles": [
+      {
+        "name": "index-21nanRB3.js",
+        "bytes": 304850
+      }
+    ],
+    "jsTransferBytes": 304850,
+    "jsDecodedBytes": 1094435,
+    "cssTransferBytes": 11159,
+    "requestCount": 3,
+    "domContentLoaded": 1833,
+    "loadEvent": 1833
+  },
+  "landingHeapBytes": 10000000,
+  "entry": {
+    "entryWallMs": 8540,
+    "overlayDomMs": 2,
+    "overlayPaintMs": 157,
+    "firstCardMs": 392,
+    "interactiveMs": 488,
+    "mountedCards": 57,
+    "scrollHeight": 85681,
+    "longTasks": [
+      88,
+      57
+    ]
+  },
+  "scroll": {
+    "samples": [
+      57,
+      122,
+      122,
+      126,
+      121,
+      118,
+      110,
+      126,
+      113,
+      126,
+      119,
+      126,
+      126,
+      126,
+      57
+    ],
+    "maxMounted": 126
+  },
+  "searchTypingMs": [
+    79,
+    39,
+    44,
+    42
+  ],
+  "heapAfterBytes": 10000000,
+  "consoleErrors": []
+}
