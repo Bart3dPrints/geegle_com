@@ -279,14 +279,30 @@ async function main() {
   const afterUnsend = await rpc('geegle_chat_messages', { p_conversation: conversationId, p_limit: 30 }, accountB.token);
   check('the unsent picture disappears from the thread', !(Array.isArray(afterUnsend.data) ? afterUnsend.data : []).some((row) => row.id === messageId));
 
+  const rowAfter = await api(`/rest/v1/geegle_messages?id=eq.${messageId}&select=attachment_path,unsent_at`, { token: SERVICE, key: SERVICE });
+  check('the message row no longer references a path', (rowAfter.data ?? [])[0]?.attachment_path == null, JSON.stringify(rowAfter.data));
+
+  // Supabase refuses direct SQL deletes on storage.objects, so the server cannot
+  // release the object by itself. It must record the release it still owes
+  // instead of claiming one it did not perform (Run 8, migration 0023).
+  const queued = await api(`/rest/v1/geegle_attachment_releases?path=eq.${encodeURIComponent(path)}&select=path,requested_at`, { token: SERVICE, key: SERVICE });
+  check('the unsent picture is queued for release, not claimed as deleted', (queued.data ?? []).length === 1, JSON.stringify(queued.data));
+
+  const stillThere = await api(`/storage/v1/object/${BUCKET}/${path}`, { method: 'HEAD', token: SERVICE, key: SERVICE });
+  check('an unsend alone does not release the stored object', stillThere.ok, `status ${stillThere.status}`);
+
+  // The supported path: the uploader deletes the object through the Storage API.
+  const release = await api(`/storage/v1/object/${BUCKET}/${path}`, { method: 'DELETE', token: accountA.token });
+  check('the uploader releases the object through the Storage API', release.ok, `status ${release.status}`);
+
   const signedAfter = await signUrl(accountB.token, path);
   check('a previously shared link stops resolving', !signedAfter.ok, `status ${signedAfter.status}`);
 
   const objectGone = await api(`/storage/v1/object/${BUCKET}/${path}`, { method: 'HEAD', token: SERVICE, key: SERVICE });
   check('the storage object itself was released', !objectGone.ok, `status ${objectGone.status}`);
 
-  const rowAfter = await api(`/rest/v1/geegle_messages?id=eq.${messageId}&select=attachment_path,unsent_at`, { token: SERVICE, key: SERVICE });
-  check('the message row no longer references a path', (rowAfter.data ?? [])[0]?.attachment_path == null, JSON.stringify(rowAfter.data));
+  const unsignedRemoved = await api(`/rest/v1/geegle_attachment_releases?path=eq.${encodeURIComponent(path)}`, { method: 'DELETE', token: SERVICE, key: SERVICE });
+  check('the release record can be cleared once the object is gone', unsignedRemoved.ok, `status ${unsignedRemoved.status}`);
 
   // --- forwarding ----------------------------------------------------------
   const group = await rpc('geegle_chat_create_group', { p_title: `Run 7C images ${STAMP}` }, accountA.token);

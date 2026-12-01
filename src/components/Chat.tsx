@@ -1396,8 +1396,13 @@ export function Chat({
   const unsend = async (message: ChatMessage) => {
     setMenuFor(null);
     if (!selectedId) return;
+    const attachmentPath = message.attachment?.path ?? null;
     const ok = await run('unsend', () => unsendMessage(message.id));
     if (ok) {
+      // The message disappears first, then the stored picture is deleted
+      // through the Storage API. A direct SQL delete is refused by the storage
+      // guard, so skipping this step would leave a live signed link behind.
+      if (attachmentPath) await discardAttachment(attachmentPath);
       setMessages((current) => current.filter((row) => row.id !== message.id));
       await refreshConversations();
     }

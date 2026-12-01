@@ -2,6 +2,16 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 33,
+      "mergedAt": "2026-12-01T12:37:25Z",
+      "summary": "Run 7A: Extreme Chromebook Performance Optimization"
+    },
+    {
+      "pr": 39,
+      "mergedAt": "2026-12-01T12:37:23Z",
+      "summary": "Run 7: Complete Geegle Release"
+    },
+    {
       "pr": 32,
       "mergedAt": "2026-11-30T12:36:07Z",
       "summary": "Cleanup after the integration release: duplicate interface code removed, the header compiled into one row, and the handwritten wordmark made unmistakable."

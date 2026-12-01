@@ -67,7 +67,10 @@ test('isSingleHttpsUrl confirms exactly one scheme', () => {
 test('every configured proxy endpoint is a single valid https address', () => {
   const source = readFileSync('src/data/proxies.ts', 'utf8');
   const endpoints = [...source.matchAll(/(?:remote|local)\('Server \d+', '([^']+)'\)/g)].map((m) => m[1]);
-  assert.ok(endpoints.length >= 50, `only ${endpoints.length} endpoints found`);
+  // A floor, not an exact count: it catches an accidental mass deletion of the
+  // whole service list. Run 8 withdrew Bull-33 and its four endpoints, so the
+  // true count is 47. Every endpoint is still validated individually below.
+  assert.ok(endpoints.length >= 47, `only ${endpoints.length} endpoints found`);
   for (const endpoint of endpoints) {
     if (endpoint.startsWith('/')) {
       assert.equal(url.normalizeExternalUrl(endpoint), endpoint, endpoint);

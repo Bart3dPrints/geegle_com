@@ -1,5 +1,5 @@
 {
-  "generatedFor": "Run 7C database reconciliation, extended by Run 7G (0021, 0022)",
+  "generatedFor": "Run 8 (1 December 2026)",
   "notes": [
     "Probes must be monotonic: true once the migration is applied and never true before it.",
     "requires is documentation plus a hard check when the earlier file is still pending.",
@@ -273,6 +273,19 @@
       "probes": [
         "select has_function_privilege('authenticated', 'public.geegle_are_friends(uuid,uuid)', 'execute')",
         "select not has_function_privilege('anon', 'public.geegle_are_friends(uuid,uuid)', 'execute')"
+      ]
+    },
+    {
+      "version": "0023",
+      "file": "0023_geegle_run8_attachment_release.sql",
+      "owner": "Run 8",
+      "requires": [
+        "0021"
+      ],
+      "probes": [
+        "select exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'geegle_attachment_releases')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_release_attachment')",
+        "select relrowsecurity from pg_class where oid = 'public.geegle_attachment_releases'::regclass"
       ]
     }
   ]
