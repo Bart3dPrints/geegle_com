@@ -58,9 +58,9 @@ measured browser result). Implemented-but-unobserved stays IN_PROGRESS.
 | E2 | Typecheck, lint, full tests, production build | VERIFIED | 0 / 0 errors / 396 pass / build success at merged head |
 | E3 | Browser verification at desktop, Chromebook and mobile sizes | VERIFIED | `docs/evidence/run7b/browser-audit.json`; 8/8 cases pass; screenshots at 1440×900, 1366×768, 390×844 |
 | E4 | Report `docs/run7/7B.md` records SHA, criteria, measurements, blockers and 7C/7D dependencies | VERIFIED | `docs/run7/7B.md` |
-| E5 | One PR against `perf/run7a-chromebook-optimization` with the exact title | VERIFIED | PR opened, not merged (URL in final delivery) |
+| E5 | One PR against `perf/run7a-chromebook-optimization` with the exact title | VERIFIED | https://github.com/Bart3dPrints/geegle_com/pull/38 (open, not merged) |
 
 ## Checkpoints
 
 - 2026-11-30: foundation clone, dependency install, baseline green, external/GUST browser audit started.
-- 2026-12-01: implementation checkpoint `2b1f21f`; merged Run 7A base `1dac307`; 8/8 browser cases pass; report and manifest written.
+- 2026-12-01: implementation checkpoint `2b1f21f`; merged Run 7A base `1dac307`; verification `31db681`; 8/8 browser cases pass; report and manifest written; PR #38 opened.
