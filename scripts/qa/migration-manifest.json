@@ -1,5 +1,5 @@
 {
-  "generatedFor": "Run 7C database reconciliation",
+  "generatedFor": "Run 7C database reconciliation, extended by Run 7G (0021, 0022)",
   "notes": [
     "Probes must be monotonic: true once the migration is applied and never true before it.",
     "requires is documentation plus a hard check when the earlier file is still pending.",
@@ -242,8 +242,37 @@
       "probes": [
         "select exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'geegle_notifications' and policyname = 'geegle_notifications_self_read')",
         "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_notifications_unread')",
-      "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_notifications_mark_conversation')",
-      "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_tg_notify_message')"
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_notifications_mark_conversation')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_tg_notify_message')"
+      ]
+    },
+    {
+      "version": "0021",
+      "file": "0021_geegle_run7c_attachments.sql",
+      "owner": "Run 7C",
+      "requires": [
+        "0008",
+        "0016",
+        "0020"
+      ],
+      "probes": [
+        "select exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'geegle_chat_messages' and column_name = 'attachment_path')",
+        "select exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'geegle_chat_messages' and column_name = 'attachment_height')",
+        "select exists (select 1 from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname = 'geegle_chat_attach_select')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_chat_send_image')"
+      ]
+    },
+    {
+      "version": "0022",
+      "file": "0022_geegle_run7g_are_friends_execute.sql",
+      "owner": "Run 7G",
+      "requires": [
+        "0016",
+        "0017"
+      ],
+      "probes": [
+        "select has_function_privilege('authenticated', 'public.geegle_are_friends(uuid,uuid)', 'execute')",
+        "select not has_function_privilege('anon', 'public.geegle_are_friends(uuid,uuid)', 'execute')"
       ]
     }
   ]

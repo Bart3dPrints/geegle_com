@@ -40,16 +40,20 @@ function assert(condition, message) {
 }
 
 async function api(path, { method = 'GET', token = ANON, body, key = ANON, headers = {}, raw = false } = {}) {
+  // A Content-Type of application/json on a request with no body makes the
+  // storage gateway reject it (FST_ERR_CTP_EMPTY_JSON_BODY). Bodyless calls such
+  // as DELETE object therefore must not advertise a JSON body.
+  const hasBody = body !== undefined;
   const response = await fetch(`${URL_BASE}${path}`, {
     method,
     headers: {
       apikey: key,
       Authorization: `Bearer ${token}`,
-      ...(raw ? {} : { 'Content-Type': 'application/json' }),
+      ...(raw || !hasBody ? {} : { 'Content-Type': 'application/json' }),
       Prefer: 'return=representation',
       ...headers,
     },
-    body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
+    body: hasBody ? (raw ? body : JSON.stringify(body)) : undefined,
   });
   const textResponse = await response.text();
   let data = null;
