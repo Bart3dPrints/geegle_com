@@ -2000,7 +2000,7 @@ export default function App() {
         }
       >
         <AnimatePresence>
-          {releaseLoaded && !releaseDismissed && !startupRunning && shouldAnnounceRelease(releaseAck, RELEASE_VERSION) && (
+          {tab !== 'chat' && releaseLoaded && !releaseDismissed && !startupRunning && shouldAnnounceRelease(releaseAck, RELEASE_VERSION) && (
             <ReleaseAnnouncement
               onDismiss={() => void acknowledgeRelease()}
               onStartTutorial={() => {
@@ -2012,7 +2012,7 @@ export default function App() {
           )}
         </AnimatePresence>
         <AnimatePresence>
-          {announcementOpen && !showLanding && !startupRunning && (
+          {tab !== 'chat' && announcementOpen && !showLanding && !startupRunning && (
             <DevelopmentNotice
               onDismiss={() => {
                 setAnnouncementOpen(false);

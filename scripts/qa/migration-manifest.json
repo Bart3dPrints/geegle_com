@@ -241,7 +241,9 @@
       ],
       "probes": [
         "select exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'geegle_notifications' and policyname = 'geegle_notifications_self_read')",
-        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_notifications_unread')"
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_notifications_unread')",
+      "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_notifications_mark_conversation')",
+      "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_tg_notify_message')"
       ]
     }
   ]

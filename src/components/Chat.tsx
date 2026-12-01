@@ -732,7 +732,7 @@ export function Chat({
   stateRef.current = { selectedId, hasMore, loadedId, atBottom };
   const threadTicket = useRef(0);
   const typingSentAt = useRef(0);
-  const handledInitial = useRef(false);
+
 
   useEffect(() => {
     let cancelled = false;
@@ -786,7 +786,10 @@ export function Chat({
     setConversations([]);
     setMessages([]);
     setLoadedId(null);
-    setSelectedId(null);
+    // Keep a deep-linked conversation: this reset runs again when the account
+    // settles, and clearing it here is what dropped the reader back to the
+    // lobby mid-navigation.
+    setSelectedId(initialConversationId ?? null);
     setDraft('');
     setReplyTarget(null);
     setPending([]);
@@ -805,7 +808,7 @@ export function Chat({
       void refreshConversations();
       void loadGroupInvitations().then(setInvitations);
     } else setLoading(false);
-  }, [userId, refreshConversations]);
+  }, [userId, refreshConversations, initialConversationId]);
 
   useEffect(() => {
     if (!userId) return;
@@ -847,16 +850,19 @@ export function Chat({
   }, [userId]);
 
   useEffect(() => {
-    if (selectedId || conversations.length === 0) return;
+    // A deep link (notification, saved message, invitation) owns the first
+    // selection: the lobby default must never replace it.
+    if (selectedId || initialConversationId || conversations.length === 0) return;
     const first = conversations.find((entry) => entry.kind === 'public') ?? conversations[0];
     setSelectedId(first.id);
-  }, [conversations, selectedId]);
+  }, [conversations, selectedId, initialConversationId]);
 
   // A notification can open a specific conversation and message.
   useEffect(() => {
-    if (handledInitial.current) return;
     if (!initialConversationId) return;
-    handledInitial.current = true;
+    // Re-applied rather than latched: an account or conversation refresh clears
+    // the selection, and a one-shot guard would silently fall back to the
+    // lobby instead of the conversation the reader asked for.
     setSelectedId(initialConversationId);
     if (initialMessageId) setFocusId(initialMessageId);
   }, [initialConversationId, initialMessageId]);
