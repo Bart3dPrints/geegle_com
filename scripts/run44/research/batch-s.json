@@ -185,7 +185,7 @@
   {
    "id": "clBFDIBranches",
    "aliases": [
-    "partial"
+    "BFDI Branches"
    ],
    "playersMin": 1,
    "playersMax": 4,
@@ -205,30 +205,6 @@
     }
    ],
    "notes": "Lists local multiplayer, 1-4 players, keyboard and gamepad."
-  },
-  {
-   "id": "clbfdibranches",
-   "aliases": [
-    "partial"
-   ],
-   "playersMin": 1,
-   "playersMax": 4,
-   "singleplayer": true,
-   "multiplayer": true,
-   "localMultiplayer": true,
-   "inputs": [
-    "keyboard",
-    "controller"
-   ],
-   "status": "partial",
-   "sources": [
-    {
-     "kind": "publisher",
-     "url": "https://teambranches.itch.io/bfdi-branches",
-     "note": "Same build as the BFDI Branches entry; separate catalog row."
-    }
-   ],
-   "notes": "Same build as the BFDI Branches entry; separate catalog row."
   },
   {
    "id": "clbigtowertinysquare2good",

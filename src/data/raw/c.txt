@@ -90,7 +90,6 @@ clfifasoccer95|FIFA Soccer 95|sports
 clfifasoccer96|FIFA Soccer 96|sports
 clfifasoccer97|FIFA Soccer 97|sports
 clfifastreet2|FIFA Street 2|sports
-clfifa2000-1|FIFA 2000|sports
 clfifa99|FIFA 99|sports
 clgain-ground|Gain Ground|arcade
 clgettothetopalthoughthereisnotop|Get to the Top|platformer
@@ -101,7 +100,6 @@ clhil-climbracing2|Hill Climb Racing 2|racing
 clhoennslastwish|Hoenn's Last Wish|pokemon
 clinkwell--v1-04|Inkwell (v1.04)|platformer
 cljump|Jump|platformer
-clkengriffeyjr|Ken Griffey Jr. Baseball|sports
 cllearntofly3debug|Learn to Fly 3 Debug|sports
 cllegacyofgoku|Legacy of Goku|action
 cllse|LSE|simulation
@@ -174,7 +172,6 @@ clcoldpines|Cold Pines|horror
 clcolorburst3d|Color Burst 3D|puzzle
 clcolormatch|Color Match|puzzle
 clcolorwatersort3d|Color Water Sort 3D|puzzle
-colorbox-mustard|Colorbox Mustard|rhythm
 clcombopool|Combo Pool|arcade
 clcommandandconquer|Command & Conquer|strategy
 clcommanderkeen4|Commander Keen 4|platformer
@@ -229,7 +226,6 @@ clcrimsonmadness|Crimson Madness|action
 clcrossyroad|Crossy Road|arcade
 clcrunchball3000|Crunch Ball 3000|sports
 clcs1-6|CS 1.6|action
-clcs6|CS 6|action
 clcsgoclicker|CS:GO Clicker|casual
 clcsds|CSDS|action
 clctgpnitro|CTGP Nitro|racing

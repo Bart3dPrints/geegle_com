@@ -1,27 +1,27 @@
 {
   "generatedBy": "scripts/run44/inventory.mjs",
-  "total": 2708,
+  "total": 2684,
   "byPlatform": {
-    "unity": 439,
-    "html5": 774,
-    "unknown": 91,
-    "nes": 97,
+    "unity": 434,
+    "html5": 750,
+    "unknown": 90,
+    "nes": 96,
     "snes": 79,
-    "flash": 513,
-    "genesis": 69,
-    "gba": 253,
-    "nds": 124,
+    "flash": 527,
+    "genesis": 68,
+    "gba": 250,
+    "nds": 123,
     "psx": 70,
-    "gb": 9,
+    "gb": 8,
     "mastersystem": 8,
     "jaguar": 10,
-    "n64": 88,
+    "n64": 87,
     "atari2600": 14,
     "arcade": 39,
     "gamegear": 14,
-    "external": 4,
+    "external": 3,
     "lynx": 2,
-    "wonderswan": 2,
+    "wonderswan": 3,
     "saturn": 5,
     "ngp": 3,
     "coleco": 1
@@ -776,10 +776,10 @@
       "categories": [
         "action"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clacko_s-mach-bike-challenge--v1-0",
@@ -795,18 +795,6 @@
       },
       "fileExists": true,
       "evidence": "artifact gameconfig declares core \"mgba\""
-    },
-    {
-      "id": "cladarkroom",
-      "title": "A Dark Room",
-      "path": "/games/clADarkRoom.html",
-      "categories": [
-        "arcade"
-      ],
-      "platform": "unknown",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact has no platform marker"
     },
     {
       "id": "cladatewithdeath",
@@ -831,18 +819,6 @@
       "declaredPlayers": null,
       "fileExists": true,
       "evidence": "artifact is a self-contained HTML5 build"
-    },
-    {
-      "id": "cladofai",
-      "title": "A Dance of Fire and Ice",
-      "path": "/games/clADOFAI.html",
-      "categories": [
-        "arcade"
-      ],
-      "platform": "unity",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads a Unity WebGL build"
     },
     {
       "id": "cladvancewars",
@@ -1148,18 +1124,6 @@
       "evidence": "artifact is a self-contained HTML5 build"
     },
     {
-      "id": "claltered-beast",
-      "title": "Altered Beast",
-      "path": "/games/clAltered%20Beast.html",
-      "categories": [
-        "arcade"
-      ],
-      "platform": "genesis",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact declares EmulatorJS core \"segamd\""
-    },
-    {
       "id": "clamaze",
       "title": "Amaze",
       "path": "/games/clamaze.html",
@@ -1274,10 +1238,10 @@
       "categories": [
         "puzzle"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clamongus",
@@ -2858,28 +2822,16 @@
       "evidence": "artifact is a self-contained HTML5 build"
     },
     {
-      "id": "clbfdibranches",
-      "title": "BFDI Branches",
-      "path": "/games/clBFDIBranches.html",
-      "categories": [
-        "arcade"
-      ],
-      "platform": "html5",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
-    },
-    {
       "id": "clbig_time_butter_baron",
       "title": "Big Time Butter Baron",
       "path": "/games/clBig_Time_Butter_Baron.html",
       "categories": [
         "puzzle"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clbigflappytowertinysquare",
@@ -3482,18 +3434,6 @@
       "evidence": "artifact loads an HTML5 build from a remote base URL"
     },
     {
-      "id": "clbmx2",
-      "title": "BMX 2",
-      "path": "/games/clBMX2.html",
-      "categories": [
-        "arcade"
-      ],
-      "platform": "gba",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact declares EmulatorJS core \"gba\""
-    },
-    {
       "id": "clbntts",
       "title": "Bntts",
       "path": "/games/clbntts.html",
@@ -3800,18 +3740,6 @@
       "evidence": "artifact loads Ruffle (Flash emulation)"
     },
     {
-      "id": "clboxinglive-2",
-      "title": "Boxinglive 2",
-      "path": "/games/clboxinglive-2.html",
-      "categories": [
-        "sports"
-      ],
-      "platform": "flash",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads Ruffle (Flash emulation)"
-    },
-    {
       "id": "clboxinglive2",
       "title": "Boxing Live 2",
       "path": "/games/clboxinglive2.html",
@@ -3914,10 +3842,10 @@
       "categories": [
         "strategy"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clbtd5",
@@ -4408,18 +4336,6 @@
       "path": "/games/clCartoonNetworkTableTennisUltimateTournament.html",
       "categories": [
         "sports"
-      ],
-      "platform": "html5",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
-    },
-    {
-      "id": "clcartoonnetworktabletennisultimatetournament",
-      "title": "Cartoon Network Table Tennis Ultimate Tournament",
-      "path": "/games/clCartoonNetworkTableTennisUltimateTournament.html",
-      "categories": [
-        "arcade"
       ],
       "platform": "html5",
       "declaredPlayers": null,
@@ -6011,18 +5927,6 @@
       "evidence": "artifact loads a Unity WebGL build"
     },
     {
-      "id": "clcs6",
-      "title": "CS 6",
-      "path": "/games/clcs6.html",
-      "categories": [
-        "action"
-      ],
-      "platform": "unity",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads a Unity WebGL build"
-    },
-    {
       "id": "clcsds",
       "title": "CSDS",
       "path": "/games/clcsds.html",
@@ -6470,10 +6374,10 @@
       "categories": [
         "action"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "cldeadzed2",
@@ -7335,18 +7239,6 @@
       "declaredPlayers": null,
       "fileExists": true,
       "evidence": "artifact loads Ruffle (Flash emulation)"
-    },
-    {
-      "id": "cldownthemountain",
-      "title": "Down the Mountain",
-      "path": "/games/cldownthemountain.html",
-      "categories": [
-        "arcade"
-      ],
-      "platform": "unity",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads a Unity WebGL build"
     },
     {
       "id": "cldragonballadvance",
@@ -9031,21 +8923,6 @@
       "evidence": "artifact declares EmulatorJS core \"mednafen_wswan\""
     },
     {
-      "id": "clff3",
-      "title": "Final Fantasy III",
-      "path": "/games/clFF3.html",
-      "categories": [
-        "arcade"
-      ],
-      "platform": "nds",
-      "declaredPlayers": {
-        "min": 1,
-        "max": 4
-      },
-      "fileExists": true,
-      "evidence": "artifact gameconfig declares core \"nds\""
-    },
-    {
       "id": "clff6",
       "title": "FF6",
       "path": "/games/clff6.html",
@@ -9218,18 +9095,6 @@
       "declaredPlayers": null,
       "fileExists": true,
       "evidence": "artifact declares EmulatorJS core \"gba\""
-    },
-    {
-      "id": "clfifa2000-1",
-      "title": "FIFA 2000",
-      "path": "/games/clFIFA2000(1).html",
-      "categories": [
-        "sports"
-      ],
-      "platform": "gb",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact declares EmulatorJS core \"gb\""
     },
     {
       "id": "clfifa99",
@@ -11104,10 +10969,10 @@
       "categories": [
         "simulation"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clfridaynightfunkin",
@@ -12043,18 +11908,6 @@
       "evidence": "artifact loads a Unity WebGL build"
     },
     {
-      "id": "clgrannyy",
-      "title": "Granny Y",
-      "path": "/games/clgrannyy.html",
-      "categories": [
-        "horror"
-      ],
-      "platform": "unity",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads a Unity WebGL build"
-    },
-    {
       "id": "clgranturismo",
       "title": "Gran Turismo",
       "path": "/games/clgranturismo.html",
@@ -12464,18 +12317,6 @@
       "declaredPlayers": null,
       "fileExists": true,
       "evidence": "artifact declares EmulatorJS core \"segamd\""
-    },
-    {
-      "id": "clgxclient",
-      "title": "GX Client",
-      "path": "/games/clGXclient.html",
-      "categories": [
-        "arcade"
-      ],
-      "platform": "html5",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads an HTML5 game framework"
     },
     {
       "id": "clgymstack",
@@ -13471,10 +13312,10 @@
       "categories": [
         "puzzle"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "climpossiblequiz2",
@@ -13483,10 +13324,10 @@
       "categories": [
         "puzzle"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clinclementemerald",
@@ -13561,10 +13402,10 @@
       "categories": [
         "simulation"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clinsidestory",
@@ -16476,10 +16317,10 @@
       "categories": [
         "platformer"
       ],
-      "platform": "gba",
+      "platform": "wonderswan",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact declares EmulatorJS core \"gba\""
+      "evidence": "artifact declares EmulatorJS core \"mednafen_wswan\""
     },
     {
       "id": "clmegamanbattlechipchallenge",
@@ -18492,10 +18333,10 @@
       "categories": [
         "action"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clnomoregameasdsadfagfggdfs",
@@ -19056,18 +18897,6 @@
       "evidence": "artifact embeds an HTML5 build in an iframe"
     },
     {
-      "id": "clortalkombat4",
-      "title": "Mortal Kombat 4 (Alt)",
-      "path": "/games/clortalkombat4.html",
-      "categories": [
-        "action"
-      ],
-      "platform": "n64",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact declares EmulatorJS core \"n64\""
-    },
-    {
       "id": "closu",
       "title": "Osu",
       "path": "/games/closu.html",
@@ -19368,10 +19197,10 @@
       "categories": [
         "simulation"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clpapapizzagoody",
@@ -19384,18 +19213,6 @@
       "declaredPlayers": null,
       "fileExists": true,
       "evidence": "artifact embeds an HTML5 build in an iframe"
-    },
-    {
-      "id": "clpapapizzamamamia",
-      "title": "Papa's Pizzeria (Mama Mia)",
-      "path": "/games/clpapapizzamamamia.html",
-      "categories": [
-        "simulation"
-      ],
-      "platform": "html5",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
     },
     {
       "id": "clpapasburgeriiiaaaaa",
@@ -20301,18 +20118,6 @@
       "evidence": "artifact loads a Unity WebGL build"
     },
     {
-      "id": "clpizzapapa",
-      "title": "Pizza Papa",
-      "path": "/games/clpizzapapa.html",
-      "categories": [
-        "simulation"
-      ],
-      "platform": "flash",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads Ruffle (Flash emulation)"
-    },
-    {
       "id": "clpizzatower",
       "title": "Pizza Tower",
       "path": "/games/clpizzatower.html",
@@ -20781,18 +20586,6 @@
       "id": "clpokeemeraldrandom",
       "title": "Pokemon Emerald Random",
       "path": "/games/clpokeemeraldrandom.html",
-      "categories": [
-        "pokemon"
-      ],
-      "platform": "gba",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact declares EmulatorJS core \"gba\""
-    },
-    {
-      "id": "clpokeemeraldrogue",
-      "title": "Pokemon Emerald Rogue",
-      "path": "/games/clpokeemeraldrogue.html",
       "categories": [
         "pokemon"
       ],
@@ -22317,10 +22110,10 @@
       "categories": [
         "adventure"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clpou",
@@ -22367,18 +22160,6 @@
       "path": "/games/clpraxisfighterx.html",
       "categories": [
         "action"
-      ],
-      "platform": "html5",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
-    },
-    {
-      "id": "clprebronzeage",
-      "title": "Pre Bronze Age",
-      "path": "/games/clprebronzeage.html",
-      "categories": [
-        "strategy"
       ],
       "platform": "html5",
       "declaredPlayers": null,
@@ -22615,18 +22396,6 @@
       "declaredPlayers": null,
       "fileExists": true,
       "evidence": "artifact declares EmulatorJS core \"gba\""
-    },
-    {
-      "id": "clpvz",
-      "title": "Plants vs. Zombies",
-      "path": "/games/clpvz.html",
-      "categories": [
-        "strategy"
-      ],
-      "platform": "flash",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads Ruffle (Flash emulation)"
     },
     {
       "id": "clpvz2",
@@ -22884,18 +22653,6 @@
       "id": "clragdolldrop",
       "title": "Ragdoll Drop",
       "path": "/games/clragdolldrop.html",
-      "categories": [
-        "action"
-      ],
-      "platform": "unity",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads a Unity WebGL build"
-    },
-    {
-      "id": "clragdollhit",
-      "title": "Ragdoll Hit",
-      "path": "/games/clragdollhit.html",
       "categories": [
         "action"
       ],
@@ -23788,10 +23545,10 @@
       "categories": [
         "platformer"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clrocketknight2--1",
@@ -24499,10 +24256,10 @@
       "categories": [
         "action"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clserenitrove",
@@ -27581,10 +27338,10 @@
       "categories": [
         "adventure"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clstickminescapingprison",
@@ -27896,10 +27653,10 @@
       "categories": [
         "action"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clstrikerdummies",
@@ -28577,18 +28334,6 @@
       "evidence": "artifact declares EmulatorJS core \"gba\""
     },
     {
-      "id": "clsupermariobros3real",
-      "title": "Super Mario Bros 3 (Real)",
-      "path": "/games/clsupermariobros3real.html",
-      "categories": [
-        "platformer"
-      ],
-      "platform": "nes",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact declares EmulatorJS core \"nes\""
-    },
-    {
       "id": "clsupermariokart",
       "title": "Super Mario Kart",
       "path": "/games/clsupermariokart.html",
@@ -28946,18 +28691,6 @@
       "id": "clsupersmashflash2",
       "title": "Super Smash Flash 2",
       "path": "/games/clsupersmashflash2.html",
-      "categories": [
-        "action"
-      ],
-      "platform": "flash",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads Ruffle (Flash emulation)"
-    },
-    {
-      "id": "clsupersmashflash2butdifversion",
-      "title": "Super Smash Flash 2 (Alt Version)",
-      "path": "/games/clsupersmashflash2butdifversion.html",
       "categories": [
         "action"
       ],
@@ -29495,10 +29228,10 @@
       "categories": [
         "action"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "cltboidemo",
@@ -29897,10 +29630,10 @@
       "categories": [
         "action"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "clthelaststandunioncity--1",
@@ -29909,10 +29642,10 @@
       "categories": [
         "action"
       ],
-      "platform": "html5",
+      "platform": "flash",
       "declaredPlayers": null,
       "fileExists": true,
-      "evidence": "artifact is a self-contained HTML5 build"
+      "evidence": "artifact declares a .swf URL for a Flash runtime"
     },
     {
       "id": "cltheloneranger",
@@ -30036,18 +29769,6 @@
       "declaredPlayers": null,
       "fileExists": true,
       "evidence": "artifact embeds an HTML5 build in an iframe"
-    },
-    {
-      "id": "clthisistheonlylevel2",
-      "title": "This Is the Only Level 2",
-      "path": "/games/clthisistheonlylevel2.html",
-      "categories": [
-        "platformer"
-      ],
-      "platform": "flash",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads Ruffle (Flash emulation)"
     },
     {
       "id": "clthisistheonlyleveltoo",
@@ -32796,18 +32517,6 @@
       "declaredPlayers": null,
       "fileExists": true,
       "evidence": "artifact has no platform marker"
-    },
-    {
-      "id": "colorbox-mustard",
-      "title": "Colorbox Mustard",
-      "path": "https://slapbread.itch.io/colorbox-mustard",
-      "categories": [
-        "rhythm"
-      ],
-      "platform": "external",
-      "declaredPlayers": null,
-      "fileExists": null,
-      "evidence": "launch path is an external URL"
     },
     {
       "id": "drive-mad",

@@ -13,7 +13,6 @@ clpapalouiewhenpizzasattack|Papa Louie: When Pizzas Attack|platformer
 clpapalouiewhensundaesattack|Papa Louie: When Sundaes Attack|platformer
 clpapapizzagood|Papa's Pizzeria|simulation
 clpapapizzagoody|Papa's Pizzeria (Good)|simulation
-clpapapizzamamamia|Papa's Pizzeria (Mama Mia)|simulation
 clpapascheeseria|Papa's Cheeseria|simulation
 clpapascupcakeria|Papa's Cupcakeria|simulation
 clpapasfreezeria|Papa's Freezeria|simulation
@@ -86,7 +85,6 @@ clpixelquestlostidols|Pixel Quest: Lost Idols|adventure
 clpixelshooter|Pixel Shooter|action
 clpixelspeedrun|Pixel Speedrun|platformer
 clpixelwarfare|Pixel Warfare|action
-clpizzapapa|Pizza Papa|simulation
 clpizzatower|Pizza Tower|platformer
 clpkmnarutoans|PKM Naruto ANS|action
 clplazmaburst|Plazma Burst|action

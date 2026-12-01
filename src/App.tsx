@@ -247,7 +247,9 @@ const APPS_GRID = [...APPS, ...DUAL_SECTION_ENTRIES];
 // The Games grid already carries both Krillion titles from the catalogue
 // (clkrillion, clkrillion-backup), so they are not added a second time.
 const GAME_ENTRIES = legacyCatalog;
-const SEARCHABLE = [...new Map([...legacyCatalog, ...APPS_GRID].map((entry) => [entry.id, entry])).values()];
+// Curated Apps entries win when an ID also exists in the legacy catalogue;
+// this keeps thumbnails/descriptions without creating a second search card.
+const SEARCHABLE = [...new Map([...APPS_GRID, ...legacyCatalog].map((entry) => [entry.id, entry])).values()];
 
 type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'notifications' | 'chat';
 
@@ -1198,7 +1200,13 @@ export default function App() {
   // The catalog is sorted once per data change; sorting 2,700 entries during
   // every render (and on every scroll frame) was pure waste.
   const { sortGames } = custom;
-  const sortedGames = useMemo(() => sortGames(filteredGames), [sortGames, filteredGames]);
+  // Search results are already ordered by relevance (exact title, alias, prefix,
+  // fuzzy). Alphabetising them would put "BTD 5" above "Bloons TD 5" and break
+  // exact-title ranking, so the visitor's sort choice applies to browsing only.
+  const sortedGames = useMemo(
+    () => (searchQuery ? filteredGames : sortGames(filteredGames)),
+    [searchQuery, sortGames, filteredGames]
+  );
 
   // Friends available for collection collaboration. Loaded only for accounts.
   useEffect(() => {
@@ -1547,7 +1555,7 @@ export default function App() {
           aria-label="Sections"
           data-tutorial="nav-tabs"
         >
-          <div className="mx-auto flex max-w-7xl px-2 sm:px-4">
+          <div className="mx-auto flex max-w-7xl overflow-x-auto px-2 sm:px-4">
             {TABS.map((t) => (
               <button
                 key={t}
@@ -1944,7 +1952,7 @@ export default function App() {
         className={
           tab === 'chat'
             ? `mx-auto flex min-h-0 w-full max-w-none flex-1 flex-col px-2 py-2 sm:px-3 min-w-0 ${chromeClass}`
-            : `mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 min-w-0 ${chromeClass}`
+            : `mx-auto w-full min-w-0 max-w-7xl px-4 py-8 sm:px-6 ${chromeClass}`
         }
       >
         <AnimatePresence>

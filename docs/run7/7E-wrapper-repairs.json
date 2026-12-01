@@ -1,0 +1,628 @@
+{
+  "mode": "apply",
+  "repaired": 0,
+  "repairedNames": 119,
+  "unresolved": 3,
+  "skipped": 0,
+  "repairs": [],
+  "nameRepairs": [
+    {
+      "id": "cl10yardfight",
+      "title": "10 Yard Fight",
+      "path": "/games/cl10yardfight.html"
+    },
+    {
+      "id": "cl1942nes",
+      "title": "1942 (NES)",
+      "path": "/games/cl1942nes.html"
+    },
+    {
+      "id": "clbackyardfootball",
+      "title": "Backyard Football",
+      "path": "/games/clbackyardfootball.html"
+    },
+    {
+      "id": "clbalatrogba",
+      "title": "Bala Tro (GBA)",
+      "path": "/games/clbalatrogba.html"
+    },
+    {
+      "id": "clballoonfight",
+      "title": "Balloon Fight",
+      "path": "/games/clballoonfight.html"
+    },
+    {
+      "id": "clbaseballnes",
+      "title": "Baseball (NES)",
+      "path": "/games/clbaseballnes.html"
+    },
+    {
+      "id": "clcaptainlang",
+      "title": "Captain Lang",
+      "path": "/games/clcaptainlang.html"
+    },
+    {
+      "id": "clcastlebloodline",
+      "title": "Castle Bloodline",
+      "path": "/games/clcastlebloodline.html"
+    },
+    {
+      "id": "clcastlecircleofmoon",
+      "title": "Castlevania: Circle of the Moon",
+      "path": "/games/clcastlecircleofmoon.html"
+    },
+    {
+      "id": "clchainofmemories",
+      "title": "Kingdom Hearts: Chain of Memories",
+      "path": "/games/clchainofmemories.html"
+    },
+    {
+      "id": "clclucluland",
+      "title": "Clu Clu Land",
+      "path": "/games/clclucluland.html"
+    },
+    {
+      "id": "cldrawntolife",
+      "title": "Drawn to Life",
+      "path": "/games/cldrawntolife.html"
+    },
+    {
+      "id": "clducktales",
+      "title": "DuckTales",
+      "path": "/games/clducktales.html"
+    },
+    {
+      "id": "clducktales2",
+      "title": "DuckTales 2",
+      "path": "/games/clducktales2.html"
+    },
+    {
+      "id": "clearthboundsnes",
+      "title": "Earthbound (SNES)",
+      "path": "/games/clearthboundsnes.html"
+    },
+    {
+      "id": "clexcitebike",
+      "title": "Excitebike",
+      "path": "/games/clexcitebike.html"
+    },
+    {
+      "id": "clff2ws",
+      "title": "FF 2 WS",
+      "path": "/games/clff2ws.html"
+    },
+    {
+      "id": "clgarfcaughtinact",
+      "title": "Garf Caught in Act",
+      "path": "/games/clgarfcaughtinact.html"
+    },
+    {
+      "id": "clggshinobi",
+      "title": "GG Shinobi",
+      "path": "/games/clggshinobi.html"
+    },
+    {
+      "id": "clgoldensunthelostage",
+      "title": "Golden Sun: The Lost Age",
+      "path": "/games/clGoldenSunTheLostAge.html"
+    },
+    {
+      "id": "clgranddad",
+      "title": "Granddad",
+      "path": "/games/clgranddad.html"
+    },
+    {
+      "id": "cliceclimber",
+      "title": "Ice Climber",
+      "path": "/games/cliceclimber.html"
+    },
+    {
+      "id": "clmachrider",
+      "title": "Mach Rider",
+      "path": "/games/clmachrider.html"
+    },
+    {
+      "id": "clmariobrosnes",
+      "title": "Mario Bros (NES)",
+      "path": "/games/clmariobrosnes.html"
+    },
+    {
+      "id": "clmariolostlevels",
+      "title": "Mario Lost Levels",
+      "path": "/games/clmariolostlevels.html"
+    },
+    {
+      "id": "clmetalslug",
+      "title": "Metal Slug",
+      "path": "/games/clmetalslug.html"
+    },
+    {
+      "id": "clmetalslug2",
+      "title": "Metal Slug 2",
+      "path": "/games/clmetalslug2.html"
+    },
+    {
+      "id": "clmortalkombat2a",
+      "title": "Mortal Kombat 2 (Alt)",
+      "path": "/games/clmortalkombat2a.html"
+    },
+    {
+      "id": "clmortalkombat3a",
+      "title": "Mortal Kombat 3 (Alt)",
+      "path": "/games/clmortalkombat3a.html"
+    },
+    {
+      "id": "clmortalkombata",
+      "title": "Mortal Kombat (Alt)",
+      "path": "/games/clmortalkombata.html"
+    },
+    {
+      "id": "clnatsuki64",
+      "title": "Natsuki 64",
+      "path": "/games/clnatsuki64.html"
+    },
+    {
+      "id": "clnbalive2000",
+      "title": "NBA Live 2000",
+      "path": "/games/clnbalive2000.html"
+    },
+    {
+      "id": "clnesworldchampion",
+      "title": "NES World Champion",
+      "path": "/games/clnesworldchampion.html"
+    },
+    {
+      "id": "clpacmanworldg",
+      "title": "Pac-Man World G",
+      "path": "/games/clpacmanworldg.html"
+    },
+    {
+      "id": "clpacmana",
+      "title": "Pac-Man (Alt)",
+      "path": "/games/clpacmana.html"
+    },
+    {
+      "id": "clpinballnes",
+      "title": "Pinball (NES)",
+      "path": "/games/clpinballnes.html"
+    },
+    {
+      "id": "clpitof100trials",
+      "title": "Pit of 100 Trials",
+      "path": "/games/clpitof100trials.html"
+    },
+    {
+      "id": "clpkmnarutoans",
+      "title": "PKM Naruto ANS",
+      "path": "/games/clpkmnarutoans.html"
+    },
+    {
+      "id": "clpokegschronicles",
+      "title": "Poke GS Chronicles",
+      "path": "/games/clpokegschronicles.html"
+    },
+    {
+      "id": "clpokeallin",
+      "title": "Poke All In",
+      "path": "/games/clpokeallin.html"
+    },
+    {
+      "id": "clpokebattlefact",
+      "title": "Poke Battle Fact",
+      "path": "/games/clpokebattlefact.html"
+    },
+    {
+      "id": "clpokeclassic",
+      "title": "Pokemon Classic",
+      "path": "/games/clpokeclassic.html"
+    },
+    {
+      "id": "clpokecrown",
+      "title": "Pokemon Crown",
+      "path": "/games/clpokecrown.html"
+    },
+    {
+      "id": "clpokecrystaladvanceredux",
+      "title": "Pokemon Crystal Advance Redux",
+      "path": "/games/clpokecrystaladvanceredux.html"
+    },
+    {
+      "id": "clpokecrystalclear",
+      "title": "Pokemon Crystal Clear",
+      "path": "/games/clpokecrystalclear.html"
+    },
+    {
+      "id": "clpokedreamstone",
+      "title": "Pokemon Dream Stone",
+      "path": "/games/clpokedreamstone.html"
+    },
+    {
+      "id": "clpokeeliteredux",
+      "title": "Pokemon Elite Redux",
+      "path": "/games/clpokeeliteredux.html"
+    },
+    {
+      "id": "clpokeelysiuma",
+      "title": "Pokemon Elysium A",
+      "path": "/games/clpokeelysiuma.html"
+    },
+    {
+      "id": "clpokeelysiumb",
+      "title": "Pokemon Elysium B",
+      "path": "/games/clpokeelysiumb.html"
+    },
+    {
+      "id": "clpokeemeraldenhanced",
+      "title": "Pokemon Emerald Enhanced",
+      "path": "/games/clpokeemeraldenhanced.html"
+    },
+    {
+      "id": "clpokeemeraldexceeded",
+      "title": "Pokemon Emerald Exceeded",
+      "path": "/games/clpokeemeraldexceeded.html"
+    },
+    {
+      "id": "clpokeemeraldhorizons",
+      "title": "Pokemon Emerald Horizons",
+      "path": "/games/clpokeemeraldhorizons.html"
+    },
+    {
+      "id": "clpokeemeraldz",
+      "title": "Pokemon Emerald Z",
+      "path": "/games/clpokeemeraldz.html"
+    },
+    {
+      "id": "clpokefiregold",
+      "title": "Pokemon FireGold",
+      "path": "/games/clpokefiregold.html"
+    },
+    {
+      "id": "clpokeflora",
+      "title": "Pokemon Flora",
+      "path": "/games/clpokeflora.html"
+    },
+    {
+      "id": "clpokefrlgplus",
+      "title": "Pokemon FRLG Plus",
+      "path": "/games/clpokefrlgplus.html"
+    },
+    {
+      "id": "clpokefuseddimension",
+      "title": "Pokemon Fused Dimension",
+      "path": "/games/clpokefuseddimension.html"
+    },
+    {
+      "id": "clpokeliquidcrysta",
+      "title": "Pokemon Liquid Crystal",
+      "path": "/games/clpokeliquidcrysta.html"
+    },
+    {
+      "id": "clpokemegamoemon",
+      "title": "Pokemon Mega Moemon",
+      "path": "/games/clpokemegamoemon.html"
+    },
+    {
+      "id": "clpokemoonemerald",
+      "title": "Pokemon Moon Emerald",
+      "path": "/games/clpokemoonemerald.html"
+    },
+    {
+      "id": "clpokenameless",
+      "title": "Pokemon Nameless",
+      "path": "/games/clpokenameless.html"
+    },
+    {
+      "id": "clpokeodyssey",
+      "title": "Pokemon Odyssey",
+      "path": "/games/clpokeodyssey.html"
+    },
+    {
+      "id": "clpokeperfectfirered",
+      "title": "Pokemon Perfect FireRed",
+      "path": "/games/clpokeperfectfirered.html"
+    },
+    {
+      "id": "clpokepisces",
+      "title": "Pokemon Pisces",
+      "path": "/games/clpokepisces.html"
+    },
+    {
+      "id": "clpokerechargedpink",
+      "title": "Pokemon Recharged Pink",
+      "path": "/games/clpokerechargedpink.html"
+    },
+    {
+      "id": "clpokerechargedyellow",
+      "title": "Pokemon Recharged Yellow",
+      "path": "/games/clpokerechargedyellow.html"
+    },
+    {
+      "id": "clpokerecordkeepers",
+      "title": "Pokemon Record Keepers",
+      "path": "/games/clpokerecordkeepers.html"
+    },
+    {
+      "id": "clpokerocketedition",
+      "title": "Pokemon Rocket Edition",
+      "path": "/games/clpokerocketedition.html"
+    },
+    {
+      "id": "clpokeruby",
+      "title": "Pokemon Ruby",
+      "path": "/games/clpokeruby.html"
+    },
+    {
+      "id": "clpokescrambledscarlet",
+      "title": "Pokemon Scrambled Scarlet",
+      "path": "/games/clpokescrambledscarlet.html"
+    },
+    {
+      "id": "clpokethepit",
+      "title": "Pokemon the Pit",
+      "path": "/games/clpokethepit.html"
+    },
+    {
+      "id": "clpoketourmaline",
+      "title": "Pokemon Tourmaline",
+      "path": "/games/clpoketourmaline.html"
+    },
+    {
+      "id": "clpokeultraviolet",
+      "title": "Pokemon Ultraviolet",
+      "path": "/games/clpokeultraviolet.html"
+    },
+    {
+      "id": "clpokeunovaemerald",
+      "title": "Pokemon Unova Emerald",
+      "path": "/games/clpokeunovaemerald.html"
+    },
+    {
+      "id": "clpokevega",
+      "title": "Pokemon Vega",
+      "path": "/games/clpokevega.html"
+    },
+    {
+      "id": "clpokemonamnesia",
+      "title": "Pokemon Amnesia",
+      "path": "/games/clpokemonamnesia.html"
+    },
+    {
+      "id": "clpokemonleafgreen",
+      "title": "Pokemon LeafGreen",
+      "path": "/games/clpokemonleafgreen.html"
+    },
+    {
+      "id": "clpokemonshinsigma",
+      "title": "Pokemon Shin Sigma",
+      "path": "/games/clpokemonshinsigma.html"
+    },
+    {
+      "id": "clpokemonsaiph",
+      "title": "Pokemon Saiph",
+      "path": "/games/clpokemonsaiph.html"
+    },
+    {
+      "id": "clpokemonsaiph2",
+      "title": "Pokemon Saiph 2",
+      "path": "/games/clpokemonsaiph2.html"
+    },
+    {
+      "id": "clpokemonsors",
+      "title": "Pokemon Sors",
+      "path": "/games/clpokemonsors.html"
+    },
+    {
+      "id": "clpokemonsors2",
+      "title": "Pokemon Sors 2",
+      "path": "/games/clpokemonsors2.html"
+    },
+    {
+      "id": "clpolishedcrystal",
+      "title": "Pokemon Polished Crystal",
+      "path": "/games/clpolishedcrystal.html"
+    },
+    {
+      "id": "clpopeyepapi",
+      "title": "Popeye Papi",
+      "path": "/games/clpopeyepapi.html"
+    },
+    {
+      "id": "clprowrestling",
+      "title": "Pro Wrestling",
+      "path": "/games/clprowrestling.html"
+    },
+    {
+      "id": "clristar",
+      "title": "Ristar",
+      "path": "/games/clristar.html"
+    },
+    {
+      "id": "clroadfighter",
+      "title": "Road Fighter",
+      "path": "/games/clroadfighter.html"
+    },
+    {
+      "id": "clmmbnws",
+      "title": "Mmbnws",
+      "path": "/games/clmmbnws.html"
+    },
+    {
+      "id": "clmmsf2zxn",
+      "title": "Mmsf 2 Zx N",
+      "path": "/games/clmmsf2zxn.html"
+    },
+    {
+      "id": "clmmsf2zxs",
+      "title": "Mmsf 2 Zx S",
+      "path": "/games/clmmsf2zxs.html"
+    },
+    {
+      "id": "clmmsf3ba",
+      "title": "Mmsf 3 Ba",
+      "path": "/games/clmmsf3ba.html"
+    },
+    {
+      "id": "clmmsf3rj",
+      "title": "Mmsf 3 Rj",
+      "path": "/games/clmmsf3rj.html"
+    },
+    {
+      "id": "clmmsfd",
+      "title": "Mmsfd",
+      "path": "/games/clmmsfd.html"
+    },
+    {
+      "id": "clmmsfl",
+      "title": "Mmsfl",
+      "path": "/games/clmmsfl.html"
+    },
+    {
+      "id": "clmmsfp",
+      "title": "Mmsfp",
+      "path": "/games/clmmsfp.html"
+    },
+    {
+      "id": "clsega2gg",
+      "title": "Sega 2 GG",
+      "path": "/games/clsega2gg.html"
+    },
+    {
+      "id": "clslalomnes",
+      "title": "Slalom (NES)",
+      "path": "/games/clslalomnes.html"
+    },
+    {
+      "id": "clsm64hiddenstars",
+      "title": "SM64: Hidden Stars",
+      "path": "/games/clsm64hiddenstars.html"
+    },
+    {
+      "id": "clsoccernes",
+      "title": "Soccer (NES)",
+      "path": "/games/clsoccernes.html"
+    },
+    {
+      "id": "clsonicerazor",
+      "title": "Sonic Razor",
+      "path": "/games/clsonicerazor.html"
+    },
+    {
+      "id": "clsonicblast",
+      "title": "Sonic Blast",
+      "path": "/games/clsonicblast.html"
+    },
+    {
+      "id": "clsonicchaos",
+      "title": "Sonic Chaos",
+      "path": "/games/clsonicchaos.html"
+    },
+    {
+      "id": "clsonicdrift",
+      "title": "Sonic Drift",
+      "path": "/games/clsonicdrift.html"
+    },
+    {
+      "id": "clsonicdrift2",
+      "title": "Sonic Drift 2",
+      "path": "/games/clsonicdrift2.html"
+    },
+    {
+      "id": "clsoniclabyrinth",
+      "title": "Sonic Labyrinth",
+      "path": "/games/clsoniclabyrinth.html"
+    },
+    {
+      "id": "clsonicmon",
+      "title": "Sonic Mon",
+      "path": "/games/clsonicmon.html"
+    },
+    {
+      "id": "clsonicgg",
+      "title": "Sonic GG",
+      "path": "/games/clsonicgg.html"
+    },
+    {
+      "id": "clstreetfighterumuhsomething",
+      "title": "Street Fighter Umuh Something",
+      "path": "/games/clstreetfighterumuhsomething.html"
+    },
+    {
+      "id": "clstreetofrage",
+      "title": "Street of Rage",
+      "path": "/games/clstreetofrage.html"
+    },
+    {
+      "id": "clstreetofrage2",
+      "title": "Street of Rage 2",
+      "path": "/games/clstreetofrage2.html"
+    },
+    {
+      "id": "clstreetofrage3",
+      "title": "Street of Rage 3",
+      "path": "/games/clstreetofrage3.html"
+    },
+    {
+      "id": "clsuperc",
+      "title": "Superc",
+      "path": "/games/clsuperc.html"
+    },
+    {
+      "id": "cltailsadventure",
+      "title": "Tails Adventure",
+      "path": "/games/cltailsadventure.html"
+    },
+    {
+      "id": "cltailsskypatrol",
+      "title": "Tails Sky Patrol",
+      "path": "/games/cltailsskypatrol.html"
+    },
+    {
+      "id": "cltennisnes",
+      "title": "Tennis (NES)",
+      "path": "/games/cltennisnes.html"
+    },
+    {
+      "id": "cltmnt",
+      "title": "TMNT",
+      "path": "/games/cltmnt.html"
+    },
+    {
+      "id": "clurbanchampion",
+      "title": "Urban Champion",
+      "path": "/games/clurbanchampion.html"
+    },
+    {
+      "id": "clvolleyball",
+      "title": "Volleyball",
+      "path": "/games/clvolleyball.html"
+    },
+    {
+      "id": "clwreckingcrew",
+      "title": "Wrecking Crew",
+      "path": "/games/clwreckingcrew.html"
+    }
+  ],
+  "unresolvedEntries": [
+    {
+      "id": "clgettothetopalthoughthereisnotop",
+      "title": "Get to the Top",
+      "path": "/games/clGettothetopalthoughthereisnotop.html",
+      "reason": "declared SWF is a Battle for Dream Island game, not Get to the Top",
+      "candidates": []
+    },
+    {
+      "id": "clicantbelievegoogleflaggedmeforthenameofthefilelol",
+      "title": "Icant Believe Google Flagged Me for the Name of the File LOL",
+      "path": "/games/clicantbelievegoogleflaggedmeforthenameofthefilelol.html",
+      "reason": "declared SWF is Riddle School 5, not the titled game",
+      "candidates": []
+    },
+    {
+      "id": "clumstickmangameidkiforgor",
+      "title": "Umstickman Game (I Forgot)",
+      "path": "/games/clumstickmangameidkiforgor.html",
+      "reason": "declared SWF is ava.swf with no title relationship",
+      "candidates": []
+    }
+  ]
+}

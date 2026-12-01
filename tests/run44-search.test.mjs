@@ -29,10 +29,12 @@ test('an exact canonical title ranks first', () => {
 });
 
 test('verified abbreviations and alternative names are searchable', () => {
-  // "BTD 5" is a canonical title, so it wins; the researched alias must also
-  // surface the full-name entry rather than hiding it.
-  assert.equal(firstId('BTD5'), 'clbtd5');
+  // Compact "BTD5" is the researched alias for Bloons TD 5; the shorthand
+  // card must not outrank the full game just because its title is exact.
+  assert.equal(firstId('BTD5'), 'clbloonstd5');
   assert.ok(searchIndex(index, 'BTD5', 5).some((result) => result.entry.id === 'clbloonstd5'));
+  assert.equal(firstId('BTD 5'), 'clbtd5', 'spaced exact title keeps exact-title ranking');
+  assert.equal(firstId('blons td 5'), 'clbloonstd5', 'a typo in a long token still resolves');
   assert.ok(searchIndex(index, 'bloons tower defense 5', 5).some((result) => result.entry.id === 'clbloonstd5'));
   assert.equal(firstId('FNaF'), 'clFNAF');
   assert.equal(firstId('OoT'), 'clocarinaoftime');
@@ -73,23 +75,31 @@ test('a query without real matches does not return the whole catalog', () => {
   assert.ok(searchIndex(index, 'Slope', 50).length < 20, 'Slope keeps a short result set');
 });
 
-test('an exact abbreviation ranks its own game above the sequels', () => {
+test('compact BTD5 prioritizes Bloons TD 5 above the shorthand card', () => {
   const results = searchIndex(index, 'BTD5', 10);
   // The catalog holds two genuine entries for this game: the short "BTD 5"
-  // title and "Bloons TD 5". Both must come first, before any sequel.
+  // title and "Bloons TD 5". Both must come first, before any sequel, with the
+  // researched full title first for the compact query.
   assert.deepEqual(
     results.slice(0, 2).map((r) => r.entry.id).sort(),
     ['clbloonstd5', 'clbtd5']
   );
-  assert.equal(results[0].matchType, 'exact');
-  assert.equal(results[1].matchType, 'alias');
+  assert.equal(results[0].entry.id, 'clbloonstd5');
+  assert.equal(results[0].matchType, 'alias');
+  assert.equal(results[1].matchType, 'exact');
   const sequelIndex = results.findIndex((r) => r.entry.title === 'Bloons TD 3');
-  assert.ok(sequelIndex === -1 || sequelIndex >= 2, 'sequels never outrank the exact match');
+  assert.ok(sequelIndex === -1 || sequelIndex >= 2, 'sequels never outrank the prioritised match');
 });
 
-test('a three-letter query does not fuzzy-match unrelated long titles', () => {
+test('short queries do not fuzzy-match unrelated long titles', () => {
   assert.equal(searchIndex(index, 'zzz', 50).length, 0);
   assert.equal(searchIndex(index, 'qqq', 50).length, 0);
+  for (const query of ['a', 'm', 'ma', 'zz']) {
+    assert.ok(
+      searchIndex(index, query, 50).every((result) => result.matchType !== 'fuzzy'),
+      `${query} must only return exact, prefix, alias or category matches`
+    );
+  }
 });
 
 test('prefix and alias matches outrank fuzzy matches', () => {

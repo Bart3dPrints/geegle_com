@@ -1267,30 +1267,6 @@
       "evidence": []
     },
     {
-      "id": "cladarkroom",
-      "title": "A Dark Room",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "unsupported",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clADarkRoom",
       "title": "A Dark Room",
       "kind": "game",
@@ -1349,30 +1325,6 @@
       "cloudSave": "injectable",
       "reset": "supported",
       "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "cladofai",
-      "title": "A Dance of Fire and Ice",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "unsupported",
       "verification": {
         "wrapperLoaded": "unobserved",
         "gameplayVerified": false,
@@ -2021,30 +1973,6 @@
       "cloudSave": "injectable",
       "reset": "supported",
       "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "claltered-beast",
-      "title": "Altered Beast",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "unsupported",
       "verification": {
         "wrapperLoaded": "unobserved",
         "gameplayVerified": false,
@@ -5419,30 +5347,6 @@
       "evidence": []
     },
     {
-      "id": "clbfdibranches",
-      "title": "BFDI Branches",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "unsupported",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clBFDIBranches",
       "title": "BFDI Branches",
       "kind": "game",
@@ -6695,30 +6599,6 @@
       "evidence": []
     },
     {
-      "id": "clbmx2",
-      "title": "BMX 2",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "unsupported",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clBMX2",
       "title": "BMX 2",
       "kind": "game",
@@ -7321,30 +7201,6 @@
     {
       "id": "clboxheadnightmare",
       "title": "Boxhead Nightmare",
-      "kind": "game",
-      "runtime": "ruffle-flash",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "detected",
-      "cloudSave": "engine-compatible",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clboxinglive-2",
-      "title": "Boxinglive 2",
       "kind": "game",
       "runtime": "ruffle-flash",
       "launch": "available",
@@ -8557,30 +8413,6 @@
       "cloudSave": "injectable",
       "reset": "supported",
       "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clcartoonnetworktabletennisultimatetournament",
-      "title": "Cartoon Network Table Tennis Ultimate Tournament",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "unsupported",
       "verification": {
         "wrapperLoaded": "unobserved",
         "gameplayVerified": false,
@@ -11691,30 +11523,6 @@
       "evidence": []
     },
     {
-      "id": "clcs6",
-      "title": "CS 6",
-      "kind": "game",
-      "runtime": "unity-webgl",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "detected",
-      "cloudSave": "engine-compatible",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clcsds",
       "title": "CSDS",
       "kind": "game",
@@ -14263,30 +14071,6 @@
       "title": "Douchebag Workout 2",
       "kind": "game",
       "runtime": "ruffle-flash",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "detected",
-      "cloudSave": "engine-compatible",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "cldownthemountain",
-      "title": "Down the Mountain",
-      "kind": "game",
-      "runtime": "unity-webgl",
       "launch": "available",
       "gameplay": "unverified",
       "localSave": "detected",
@@ -17643,30 +17427,6 @@
       "evidence": []
     },
     {
-      "id": "clff3",
-      "title": "Final Fantasy III",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "unsupported",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clFF3",
       "title": "Final Fantasy III",
       "kind": "game",
@@ -18004,30 +17764,6 @@
     },
     {
       "id": "clfifa2000",
-      "title": "FIFA 2000",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "injectable",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clfifa2000-1",
       "title": "FIFA 2000",
       "kind": "game",
       "runtime": "html5",
@@ -23739,30 +23475,6 @@
       "evidence": []
     },
     {
-      "id": "clgrannyy",
-      "title": "Granny Y",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "unsupported",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clgranturismo",
       "title": "Gran Turismo",
       "kind": "game",
@@ -24541,30 +24253,6 @@
       "cloudSave": "injectable",
       "reset": "supported",
       "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clgxclient",
-      "title": "GX Client",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "unsupported",
       "verification": {
         "wrapperLoaded": "unobserved",
         "gameplayVerified": false,
@@ -37495,30 +37183,6 @@
       "evidence": []
     },
     {
-      "id": "clortalkombat4",
-      "title": "Mortal Kombat 4 (Alt)",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "injectable",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "closu",
       "title": "Osu",
       "kind": "game",
@@ -38129,30 +37793,6 @@
       "cloudSave": "external-service",
       "reset": "unsupported",
       "compatibility": "unsupported",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clpapapizzamamamia",
-      "title": "Papa's Pizzeria (Mama Mia)",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "injectable",
-      "reset": "supported",
-      "compatibility": "experimental",
       "verification": {
         "wrapperLoaded": "unobserved",
         "gameplayVerified": false,
@@ -39919,30 +39559,6 @@
       "evidence": []
     },
     {
-      "id": "clpizzapapa",
-      "title": "Pizza Papa",
-      "kind": "game",
-      "runtime": "ruffle-flash",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "detected",
-      "cloudSave": "engine-compatible",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clpizzatower",
       "title": "Pizza Tower",
       "kind": "game",
@@ -40833,30 +40449,6 @@
     {
       "id": "clpokeemeraldrandom",
       "title": "Pokemon Emerald Random",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "injectable",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clpokeemeraldrogue",
-      "title": "Pokemon Emerald Rogue",
       "kind": "game",
       "runtime": "html5",
       "launch": "available",
@@ -43855,30 +43447,6 @@
       "evidence": []
     },
     {
-      "id": "clprebronzeage",
-      "title": "Pre Bronze Age",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "injectable",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clprecisionclient",
       "title": "Precision Client",
       "kind": "game",
@@ -44319,30 +43887,6 @@
       "gameplay": "unverified",
       "localSave": "unknown",
       "cloudSave": "injectable",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clpvz",
-      "title": "Plants vs. Zombies",
-      "kind": "game",
-      "runtime": "ruffle-flash",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "detected",
-      "cloudSave": "engine-compatible",
       "reset": "supported",
       "compatibility": "experimental",
       "verification": {
@@ -44869,30 +44413,6 @@
     {
       "id": "clragdolldrop",
       "title": "Ragdoll Drop",
-      "kind": "game",
-      "runtime": "unity-webgl",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "detected",
-      "cloudSave": "engine-compatible",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clragdollhit",
-      "title": "Ragdoll Hit",
       "kind": "game",
       "runtime": "unity-webgl",
       "launch": "available",
@@ -56055,30 +55575,6 @@
       "evidence": []
     },
     {
-      "id": "clsupermariobros3real",
-      "title": "Super Mario Bros 3 (Real)",
-      "kind": "game",
-      "runtime": "html5",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "unknown",
-      "cloudSave": "injectable",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clsupermariokart",
       "title": "Super Mario Kart",
       "kind": "game",
@@ -56777,30 +56273,6 @@
     {
       "id": "clsupersmashflash2",
       "title": "Super Smash Flash 2",
-      "kind": "game",
-      "runtime": "ruffle-flash",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "detected",
-      "cloudSave": "engine-compatible",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clsupersmashflash2butdifversion",
-      "title": "Super Smash Flash 2 (Alt Version)",
       "kind": "game",
       "runtime": "ruffle-flash",
       "launch": "available",
@@ -58925,30 +58397,6 @@
       "cloudSave": "external-service",
       "reset": "unsupported",
       "compatibility": "unsupported",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
-      "id": "clthisistheonlylevel2",
-      "title": "This Is the Only Level 2",
-      "kind": "game",
-      "runtime": "ruffle-flash",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "detected",
-      "cloudSave": "engine-compatible",
-      "reset": "supported",
-      "compatibility": "experimental",
       "verification": {
         "wrapperLoaded": "unobserved",
         "gameplayVerified": false,
@@ -64411,30 +63859,6 @@
       "evidence": []
     },
     {
-      "id": "colorbox-mustard",
-      "title": "Colorbox Mustard",
-      "kind": "game",
-      "runtime": "external-frame",
-      "launch": "external",
-      "gameplay": "external-service",
-      "localSave": "unknown",
-      "cloudSave": "unsupported",
-      "reset": "unsupported",
-      "compatibility": "external-service",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not applicable — external origin",
-      "evidence": []
-    },
-    {
       "id": "drive-mad",
       "title": "Drive Mad",
       "kind": "game",
@@ -65036,47 +64460,47 @@
     }
   ],
   "summary": {
-    "total": 2708,
+    "total": 2684,
     "launch": {
-      "available": 2699,
-      "external": 4,
+      "available": 2676,
+      "external": 3,
       "missing-file": 5
     },
     "gameplay": {
       "blocked": 1,
       "broken": 1,
-      "external-service": 4,
+      "external-service": 3,
       "playable": 2,
-      "unverified": 2700
+      "unverified": 2677
     },
     "cloudSave": {
-      "engine-compatible": 1105,
+      "engine-compatible": 1097,
       "external-service": 35,
-      "injectable": 1523,
-      "unsupported": 44,
+      "injectable": 1517,
+      "unsupported": 34,
       "verified": 1
     },
     "reset": {
-      "supported": 2629,
-      "unsupported": 79
+      "supported": 2615,
+      "unsupported": 69
     },
     "compatibility": {
       "blocked": 1,
       "broken": 6,
-      "experimental": 2626,
-      "external-service": 4,
-      "unsupported": 70,
+      "experimental": 2612,
+      "external-service": 3,
+      "unsupported": 61,
       "verified": 1
     },
     "verification": {
       "wrapperLoaded": {
         "observed": 10,
-        "unobserved": 2698
+        "unobserved": 2674
       },
       "gameplayVerified": 2,
       "nativePersistence": {
         "not-observed": 6,
-        "not-tested": 2700,
+        "not-tested": 2676,
         "observed": 2
       },
       "localSaveVerified": 1,
@@ -65086,11 +64510,11 @@
     },
     "runtime": {
       "emscripten": 50,
-      "external-frame": 4,
-      "html5": 1608,
+      "external-frame": 3,
+      "html5": 1593,
       "missing-file": 5,
-      "ruffle-flash": 542,
-      "unity-webgl": 499
+      "ruffle-flash": 537,
+      "unity-webgl": 496
     }
   }
 }
