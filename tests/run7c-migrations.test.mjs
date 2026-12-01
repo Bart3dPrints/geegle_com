@@ -1,0 +1,105 @@
+// Run 7C: the reconciliation planner must classify history honestly and
+// refuse to write over partial, drifted or out-of-order schemas.
+
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+import {
+  classifyMigration,
+  planMigrations,
+  probeQuery,
+  stripExplicitTransaction,
+  validateManifest,
+} from '../scripts/qa/reconcile-migrations.mjs';
+
+const mini = () => ({
+  migrations: [
+    { version: '0001', file: '0001_init.sql', requires: [], probes: ['select true', 'select true'] },
+    { version: '0002', file: '0002_next.sql', requires: ['0001'], probes: ['select true', 'select false'] },
+    { version: '0003', file: '0003_last.sql', requires: ['0002'], probes: ['select false', 'select false'] },
+  ],
+});
+
+const results = (values) => Object.fromEntries(Object.entries(values).map(([version, list]) => [version, list]));
+
+test('explicit 0019-style BEGIN/COMMIT is removed, unusual control refused', () => {
+  const sql = '-- header\nbegin;\nselect 1;\ncommit;\n';
+  const stripped = stripExplicitTransaction(sql);
+  assert.equal(/^\s*(begin|commit);/im.test(stripped), false);
+  assert.match(stripped, /select 1;/);
+  assert.throws(() => stripExplicitTransaction('begin;\nbegin;\ncommit;'), /unbalanced/);
+  assert.throws(() => stripExplicitTransaction('rollback;'), /unsupported/);
+  assert.equal(stripExplicitTransaction('select 1;'), 'select 1;');
+});
+
+test('classification separates pending, applied-unrecorded, recorded and partial', () => {
+  assert.equal(classifyMigration(false, [false, false]), 'pending');
+  assert.equal(classifyMigration(false, [true, true]), 'applied-unrecorded');
+  assert.equal(classifyMigration(true, [true, true]), 'recorded');
+  assert.equal(classifyMigration(true, [false, false]), 'drift');
+  assert.equal(classifyMigration(false, [true, false]), 'partial');
+});
+
+test('a recorded later migration with a pending earlier one is a history gap', () => {
+  const plan = planMigrations(mini(), ['0001', '0003'], results({
+    '0001': [true, true],
+    '0002': [false, false],
+    '0003': [true, true],
+  }));
+  assert.ok(plan.errors.some((error) => /history has a gap/.test(error)));
+});
+
+test('applied-but-unrecorded files are recorded, not replayed', () => {
+  const plan = planMigrations(mini(), ['0001'], results({
+    '0001': [true, true],
+    '0002': [true, true],
+    '0003': [false, false],
+  }));
+  assert.deepEqual(plan.entries.map((entry) => entry.status), ['recorded', 'applied-unrecorded', 'pending']);
+  assert.deepEqual(plan.entries.map((entry) => entry.action), ['none', 'record', 'apply']);
+  assert.deepEqual(plan.errors, []);
+});
+
+test('a partial migration stops the plan and blocks its dependants', () => {
+  const plan = planMigrations(mini(), [], results({
+    '0001': [true, true],
+    '0002': [true, false],
+    '0003': [false, false],
+  }));
+  assert.equal(plan.entries[1].status, 'partial');
+  assert.ok(plan.errors.some((error) => /partially applied/.test(error)));
+});
+
+test('a present migration cannot depend on a partial or pending file', () => {
+  const plan = planMigrations(mini(), ['0001', '0003'], results({
+    '0001': [true, true],
+    '0002': [true, false],
+    '0003': [true, true],
+  }));
+  assert.ok(plan.errors.some((error) => /0003 is present but requires 0002, which is partial/.test(error)));
+});
+
+test('missing probe answers are an error, not a silent pass', () => {
+  const plan = planMigrations(mini(), ['0001'], results({ '0001': [true] }));
+  assert.ok(plan.errors.some((error) => /0001 has missing probe results/.test(error)));
+});
+
+test('manifest versions are contiguous and probes are labelled', () => {
+  const manifest = mini();
+  assert.equal(validateManifest(manifest).length, 3);
+  assert.throws(() => validateManifest({ migrations: [{ version: '0001', file: '0001_x.sql', probes: ['select true'] }, { version: '0003', file: '0003_y.sql', probes: ['select true'] }] }), /gap/);
+  assert.match(probeQuery(manifest), /'0001:0' as id/);
+  assert.match(probeQuery(manifest), /'0003:1' as id/);
+});
+
+test('the committed manifest describes all twenty migrations and every file exists', () => {
+  const root = process.cwd();
+  const manifest = JSON.parse(readFileSync(join(root, 'scripts/qa/migration-manifest.json'), 'utf8'));
+  const migrations = validateManifest(manifest);
+  assert.deepEqual(migrations.map((migration) => migration.version), Array.from({ length: 20 }, (_, index) => String(index + 1).padStart(4, '0')));
+  assert.ok(migrations.every((migration) => existsSync(join(root, 'supabase/migrations', migration.file))));
+  assert.equal(migrations.at(-1).version, '0020');
+  assert.equal(migrations.at(-1).owner, 'Run 7C');
+});

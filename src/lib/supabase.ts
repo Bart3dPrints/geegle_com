@@ -25,6 +25,10 @@ if (!url || !anonKey) {
 
 export const isSupabaseConfigured = Boolean(url && anonKey);
 
+/** Public deployment values; used for direct storage requests (upload progress). */
+export const supabaseUrl = url ?? '';
+export const supabaseAnonKey = anonKey ?? '';
+
 export const supabase = createClient(
   url ?? 'https://placeholder.invalid',
   anonKey ?? 'placeholder-anon-key',

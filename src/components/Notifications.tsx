@@ -1,12 +1,17 @@
-// Notification centre: every notification links to its real destination.
+// Notification centre: live delivery, one unread counter, real destinations.
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Bell, Check, Loader2 } from 'lucide-react';
 import {
+  getNotificationUnread,
+  loadNotificationUnread,
   loadNotifications,
   markAllNotifications,
   markNotification,
+  mergeNotifications,
   NOTIFICATION_CATEGORIES,
+  setNotificationUnread,
+  watchNotifications,
   type AppNotification,
   type NotificationCategory,
 } from '../lib/notifications';
@@ -39,6 +44,7 @@ export function Notifications({
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<NotificationCategory | 'all'>('all');
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     if (!userId) return;
@@ -49,20 +55,35 @@ export function Notifications({
       return;
     }
     setError(null);
-    setItems(result.data ?? []);
+    // Merge instead of replacing: a Realtime event can land between the request
+    // and its response, and replacing would drop that newer row.
+    setItems((current) => mergeNotifications(current, result.data ?? []));
     setLoading(false);
+    setNotificationUnread(await loadNotificationUnread());
   }, [userId]);
 
   useEffect(() => {
     setItems([]);
     setLoading(Boolean(userId));
+    setError(null);
     if (userId) void refresh();
   }, [userId, refresh]);
 
+  // One account-scoped channel, shared with the tab badge. No polling timer.
   useEffect(() => {
     if (!userId) return;
-    const timer = window.setInterval(() => void refresh(), 20_000);
-    return () => window.clearInterval(timer);
+    const stop = watchNotifications(userId, () => void refresh());
+    const onResume = () => {
+      if (document.visibilityState === 'visible') void refresh();
+    };
+    const onOnline = () => void refresh();
+    document.addEventListener('visibilitychange', onResume);
+    window.addEventListener('online', onOnline);
+    return () => {
+      stop();
+      document.removeEventListener('visibilitychange', onResume);
+      window.removeEventListener('online', onOnline);
+    };
   }, [userId, refresh]);
 
   const shown = useMemo(
@@ -92,10 +113,15 @@ export function Notifications({
 
   const open = async (entry: AppNotification) => {
     if (!entry.read) {
-      await markNotification(entry.id, true);
-      setItems((current) =>
-        current.map((row) => (row.id === entry.id ? { ...row, read: true } : row)),
-      );
+      const ok = await markNotification(entry.id, true);
+      if (ok) {
+        setItems((current) =>
+          current.map((row) => (row.id === entry.id ? { ...row, read: true } : row)),
+        );
+        setNotificationUnread(Math.max(0, getNotificationUnread() - 1));
+      } else {
+        setError('That notification could not be marked as read.');
+      }
     }
     const link = entry.link ?? {};
     if (entry.conversationId || link.conversationId) {
@@ -113,23 +139,35 @@ export function Notifications({
   };
 
   const toggleRead = async (entry: AppNotification) => {
+    if (busy === entry.id) return;
     const next = !entry.read;
+    setBusy(entry.id);
     const ok = await markNotification(entry.id, next);
-    if (ok) {
-      setItems((current) =>
-        current.map((row) => (row.id === entry.id ? { ...row, read: next } : row)),
-      );
+    setBusy(null);
+    if (!ok) {
+      setError('That notification could not be updated.');
+      return;
     }
+    setError(null);
+    setItems((current) =>
+      current.map((row) => (row.id === entry.id ? { ...row, read: next } : row)),
+    );
+    setNotificationUnread(await loadNotificationUnread());
   };
+
+  const unreadCount = items.filter((entry) => !entry.read).length;
 
   return (
     <section aria-label="Notifications" data-tutorial="notifications" className="mx-auto w-full max-w-3xl">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <h2 className="mr-auto flex items-center gap-2 text-base font-semibold">
           <Bell size={16} /> Notifications
-          {items.some((entry) => !entry.read) && (
-            <span className="rounded-full bg-[var(--geegle-accent)] px-1.5 text-[10px] font-semibold text-[var(--geegle-accent-ink)]">
-              {items.filter((entry) => !entry.read).length}
+          {unreadCount > 0 && (
+            <span
+              className="rounded-full bg-[var(--geegle-accent)] px-1.5 text-[10px] font-semibold text-[var(--geegle-accent-ink)]"
+              data-notifications-unread
+            >
+              {unreadCount}
             </span>
           )}
         </h2>
@@ -144,11 +182,19 @@ export function Notifications({
         <button
           className="btn-secondary px-2 py-1 text-xs"
           onClick={async () => {
-            if (await markAllNotifications()) {
-              setItems((current) => current.map((row) => ({ ...row, read: true })));
+            if (busy === 'all') return;
+            setBusy('all');
+            const ok = await markAllNotifications();
+            setBusy(null);
+            if (!ok) {
+              setError('Notifications could not all be marked as read.');
+              return;
             }
+            setError(null);
+            setItems((current) => current.map((row) => ({ ...row, read: true })));
+            setNotificationUnread(0);
           }}
-          disabled={!items.some((entry) => !entry.read)}
+          disabled={unreadCount === 0 || busy === 'all'}
           data-mark-all-read
         >
           <Check size={13} className="mr-1 inline" /> Mark all as read
@@ -210,9 +256,10 @@ export function Notifications({
                 </span>
               </button>
               <button
-                className="rounded p-1 text-[var(--geegle-muted)] hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                className="rounded p-1 text-[var(--geegle-muted)] hover:bg-neutral-100 disabled:opacity-50 dark:hover:bg-neutral-800"
                 onClick={() => void toggleRead(entry)}
                 aria-label={entry.read ? 'Mark as unread' : 'Mark as read'}
+                disabled={busy === entry.id}
               >
                 <Check size={13} />
               </button>

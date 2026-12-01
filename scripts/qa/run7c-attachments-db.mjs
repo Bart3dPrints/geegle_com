@@ -1,0 +1,337 @@
+// Run 7C addendum: dynamic image-attachment test against an isolated stack.
+//
+// Exercises the real HTTP API with real signed-in sessions: the private bucket
+// policies, the send RPC, the message shape, notifications, unsend cleanup and
+// every negative case (cross-conversation upload, non-member read, duplicate
+// path, wrong type, oversized metadata, path traversal, forward, public room).
+//
+// Requires (never committed):
+//   SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
+//   bun scripts/qa/run7c-attachments-db.mjs
+// Refuses to run against production.
+
+const URL_BASE = (process.env.SUPABASE_URL ?? '').replace(/\/$/, '');
+const ANON = process.env.SUPABASE_ANON_KEY ?? '';
+const SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
+const BUCKET = 'geegle-chat-attachments';
+
+const STAMP = Date.now().toString(36);
+const accountA = { email: `run7c-img-a-${STAMP}@users.geegle.internal`, password: `pw-${STAMP}-A`, username: `r7cia${STAMP}`.slice(0, 20) };
+const accountB = { email: `run7c-img-b-${STAMP}@users.geegle.internal`, password: `pw-${STAMP}-B`, username: `r7cib${STAMP}`.slice(0, 20) };
+const accountC = { email: `run7c-img-c-${STAMP}@users.geegle.internal`, password: `pw-${STAMP}-C`, username: `r7cic${STAMP}`.slice(0, 20) };
+
+// A real 1x1 PNG so storage validates the actual payload, not just the header.
+const PNG = Uint8Array.from(
+  Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+    'base64',
+  ),
+);
+
+const results = [];
+let failed = 0;
+function check(name, ok, detail = '') {
+  results.push({ name, ok, detail });
+  if (!ok) failed += 1;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`);
+}
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+async function api(path, { method = 'GET', token = ANON, body, key = ANON, headers = {}, raw = false } = {}) {
+  const response = await fetch(`${URL_BASE}${path}`, {
+    method,
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${token}`,
+      ...(raw ? {} : { 'Content-Type': 'application/json' }),
+      Prefer: 'return=representation',
+      ...headers,
+    },
+    body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
+  });
+  const textResponse = await response.text();
+  let data = null;
+  if (textResponse) {
+    try {
+      data = JSON.parse(textResponse);
+    } catch {
+      data = textResponse;
+    }
+  }
+  return { status: response.status, data, ok: response.ok };
+}
+
+const rpc = (name, args, token) => api(`/rest/v1/rpc/${name}`, { method: 'POST', body: args, token });
+
+async function createAccount(account) {
+  const created = await api('/auth/v1/admin/users', {
+    method: 'POST',
+    token: SERVICE,
+    key: SERVICE,
+    body: { email: account.email, password: account.password, email_confirm: true },
+  });
+  assert(created.ok, `admin create failed: ${created.status} ${JSON.stringify(created.data)}`);
+  const id = created.data?.id ?? created.data?.user?.id;
+  assert(id, 'admin create returned no id');
+  const patched = await api(`/rest/v1/geegle_profiles?id=eq.${id}`, {
+    method: 'PATCH',
+    token: SERVICE,
+    key: SERVICE,
+    body: { username: account.username },
+  });
+  assert(patched.ok, `profile update failed: ${patched.status}`);
+  const signed = await api('/auth/v1/token?grant_type=password', {
+    method: 'POST',
+    key: ANON,
+    token: ANON,
+    body: { email: account.email, password: account.password },
+  });
+  assert(signed.ok && signed.data?.access_token, `sign-in failed: ${signed.status}`);
+  account.id = id;
+  account.token = signed.data.access_token;
+  return account;
+}
+
+/** Uploads bytes to the private bucket exactly as the browser does. */
+function upload(token, path, body = PNG, contentType = 'image/png') {
+  return api(`/storage/v1/object/${BUCKET}/${path}`, {
+    method: 'POST',
+    token,
+    body,
+    raw: true,
+    headers: { 'Content-Type': contentType, 'Cache-Control': '3600' },
+  });
+}
+
+const signUrl = (token, path) =>
+  api(`/storage/v1/object/sign/${BUCKET}/${path}`, { method: 'POST', token, body: { expiresIn: 600 } });
+
+async function main() {
+  if (!URL_BASE || !ANON || !SERVICE) {
+    console.error('SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are required.');
+    process.exit(2);
+  }
+  if (/oizdbkxnzwatytxcrvoo/.test(URL_BASE)) {
+    console.error('Refusing to run against production.');
+    process.exit(2);
+  }
+  console.log(`Isolated stack: ${URL_BASE}`);
+
+  await createAccount(accountA);
+  await createAccount(accountB);
+  await createAccount(accountC);
+  check('three disposable accounts sign in over the real API', Boolean(accountA.token && accountB.token && accountC.token));
+
+  const friendship = await api('/rest/v1/geegle_friendships', {
+    method: 'POST',
+    token: SERVICE,
+    key: SERVICE,
+    body: {
+      user_low: accountA.id < accountB.id ? accountA.id : accountB.id,
+      user_high: accountA.id < accountB.id ? accountB.id : accountA.id,
+    },
+  });
+  check('friendship seed accepted', friendship.ok, `status ${friendship.status}`);
+
+  const dm = await rpc('geegle_chat_open_dm', { p_other: accountB.id }, accountA.token);
+  const conversationId = dm.data?.conversationId ?? dm.data?.conversationid;
+  check('a friend can open a direct message', dm.ok && Boolean(conversationId), `status ${dm.status}`);
+
+  // --- upload into the conversation's own folder ---------------------------
+  const path = `${conversationId}/${crypto.randomUUID()}.png`;
+  const uploadA = await upload(accountA.token, path);
+  check('a member uploads a picture into the conversation folder', uploadA.ok, `status ${uploadA.status}`);
+
+  const strangerPath = `${conversationId}/${crypto.randomUUID()}.png`;
+  const uploadC = await upload(accountC.token, strangerPath);
+  check('an account outside the conversation cannot upload into it', !uploadC.ok, `status ${uploadC.status}`);
+
+  const orphanPath = `${crypto.randomUUID()}/${crypto.randomUUID()}.png`;
+  const uploadOrphan = await upload(accountA.token, orphanPath);
+  check('uploading under an unrelated folder is refused', !uploadOrphan.ok, `status ${uploadOrphan.status}`);
+
+  const signedB = await signUrl(accountB.token, path);
+  check('the other participant can mint a short-lived link', signedB.ok, `status ${signedB.status}`);
+  const signedC = await signUrl(accountC.token, path);
+  check('an outsider cannot mint a link to a private picture', !signedC.ok, `status ${signedC.status}`);
+
+  // --- sending -------------------------------------------------------------
+  const image = {
+    p_conversation: conversationId,
+    p_path: path,
+    p_mime: 'image/png',
+    p_bytes: PNG.byteLength,
+    p_width: 1,
+    p_height: 1,
+  };
+  const sent = await rpc('geegle_chat_send_image', { ...image, p_caption: 'look at this' }, accountA.token);
+  const messageId = sent.data?.messageId ?? sent.data?.messageid;
+  check('the uploader can send it as an image message', sent.ok && Boolean(messageId), `status ${sent.status}`);
+
+  const listB = await rpc('geegle_chat_messages', { p_conversation: conversationId, p_limit: 30 }, accountB.token);
+  const rowsB = Array.isArray(listB.data) ? listB.data : [];
+  const picture = rowsB.find((row) => row.id === messageId);
+  check('the recipient sees the image message', Boolean(picture));
+  check('the message reports kind image', picture?.kind === 'image', String(picture?.kind));
+  check('the attachment carries path, type and size', picture?.attachment?.path === path && picture?.attachment?.mime === 'image/png' && picture?.attachment?.bytes === PNG.byteLength);
+  check('the attachment carries its dimensions', picture?.attachment?.width === 1 && picture?.attachment?.height === 1);
+  check('the caption travels with the picture as body', picture?.body === 'look at this', String(picture?.body));
+  check('no public URL is returned with the message', !JSON.stringify(picture ?? {}).includes('/storage/v1/object/public/'));
+
+  const overview = await rpc('geegle_chat_overview', {}, accountB.token);
+  const dmRow = (Array.isArray(overview.data) ? overview.data : []).find((row) => row.id === conversationId);
+  check('the conversation list previews the caption', dmRow?.lastMessage?.body === 'look at this', String(dmRow?.lastMessage?.body));
+
+  const notifyB = await rpc('geegle_notifications', { p_limit: 50 }, accountB.token);
+  const imageAlert = (Array.isArray(notifyB.data) ? notifyB.data : []).find((row) => row.messageId === messageId);
+  check('the recipient is notified about the picture', Boolean(imageAlert));
+  check('the notification body is the caption', imageAlert?.body === 'look at this', String(imageAlert?.body));
+
+  // A picture with no caption still reads as a photo everywhere.
+  const quietPath = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, quietPath);
+  const quiet = await rpc('geegle_chat_send_image', { ...image, p_path: quietPath }, accountA.token);
+  const quietId = quiet.data?.messageId ?? quiet.data?.messageid;
+  check('a picture without a caption still sends', quiet.ok && Boolean(quietId), `status ${quiet.status}`);
+  const overviewQuiet = await rpc('geegle_chat_overview', {}, accountB.token);
+  const quietRow = (Array.isArray(overviewQuiet.data) ? overviewQuiet.data : []).find((row) => row.id === conversationId);
+  check('a caption-less picture previews as "Photo"', quietRow?.lastMessage?.body === 'Photo', String(quietRow?.lastMessage?.body));
+  const quietlyNotified = await rpc('geegle_notifications', { p_limit: 50 }, accountB.token);
+  const quietAlert = (Array.isArray(quietlyNotified.data) ? quietlyNotified.data : []).find((row) => row.messageId === quietId);
+  check('a caption-less picture alerts as "Photo"', quietAlert?.body === 'Photo', String(quietAlert?.body));
+
+  // --- validation ----------------------------------------------------------
+  const duplicate = await rpc('geegle_chat_send_image', image, accountB.token);
+  check('one storage object cannot back two messages', !duplicate.ok, `status ${duplicate.status}`);
+
+  const missing = await rpc(
+    'geegle_chat_send_image',
+    { ...image, p_path: `${conversationId}/${crypto.randomUUID()}.png` },
+    accountA.token,
+  );
+  check('an unuploaded path is refused', !missing.ok, `status ${missing.status}`);
+
+  const tooBigRow = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, tooBigRow);
+  const tooBig = await rpc('geegle_chat_send_image', { ...image, p_path: tooBigRow, p_bytes: 9 * 1024 * 1024 }, accountA.token);
+  check('metadata claiming more than 8 MB is refused', !tooBig.ok, `status ${tooBig.status} ${String(tooBig.data?.message ?? '')}`);
+
+  const wrongType = await upload(accountA.token, `${conversationId}/${crypto.randomUUID()}.txt`, new TextEncoder().encode('not an image'), 'text/plain');
+  check('storage refuses a non-image type', !wrongType.ok, `status ${wrongType.status}`);
+
+  const traversal = await rpc('geegle_chat_send_image', { ...image, p_path: `${conversationId}/../${path}` }, accountA.token);
+  check('a path traversal reference is refused', !traversal.ok, `status ${traversal.status}`);
+
+  const captionPath = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, captionPath);
+  const longCaptionSend = await rpc(
+    'geegle_chat_send_image',
+    { ...image, p_path: captionPath, p_caption: 'x'.repeat(1001) },
+    accountA.token,
+  );
+  check('a caption over 1,000 characters is refused', !longCaptionSend.ok, `status ${longCaptionSend.status}`);
+
+  const overviewA = await rpc('geegle_chat_overview', {}, accountA.token);
+  const publicId = (Array.isArray(overviewA.data) ? overviewA.data : []).find((row) => row.kind === 'public')?.id;
+  if (publicId) {
+    const publicPath = `${publicId}/${crypto.randomUUID()}.png`;
+    await upload(accountA.token, publicPath);
+    const publicSend = await rpc('geegle_chat_send_image', { ...image, p_conversation: publicId, p_path: publicPath }, accountA.token);
+    check('the public room stays text-only', !publicSend.ok && /images_not_allowed/.test(String(publicSend.data?.message ?? '')), `status ${publicSend.status}`);
+  } else {
+    check('the public room stays text-only', false, 'public conversation missing');
+  }
+
+  // A database table grant must not let a client forge an attachment row.
+  const forged = await api('/rest/v1/geegle_messages', {
+    method: 'POST',
+    token: accountA.token,
+    body: { conversation_id: conversationId, body: '', kind: 'image', attachment_path: 'x' },
+  });
+  check('a client cannot insert a message row directly', !forged.ok, `status ${forged.status}`);
+
+  const forgedRow = await api('/rest/v1/geegle_messages', {
+    method: 'POST',
+    token: SERVICE,
+    key: SERVICE,
+    body: { conversation_id: conversationId, author_id: accountA.id, body: '', kind: 'image' },
+  });
+  check('the constraint refuses an image row with no attachment', !forgedRow.ok, `status ${forgedRow.status}`);
+
+  // --- deletion and unsend -------------------------------------------------
+  const deleteByB = await api(`/storage/v1/object/${BUCKET}/${path}`, { method: 'DELETE', token: accountB.token });
+  check('a participant cannot delete another account’s upload', !deleteByB.ok, `status ${deleteByB.status}`);
+
+  const cancelPath = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, cancelPath);
+  const cancel = await api(`/storage/v1/object/${BUCKET}/${cancelPath}`, { method: 'DELETE', token: accountA.token });
+  check('the uploader can discard a cancelled upload', cancel.ok, `status ${cancel.status}`);
+
+  const unsend = await rpc('geegle_chat_unsend', { p_message: messageId }, accountA.token);
+  check('the author can unsend a picture', unsend.ok, `status ${unsend.status}`);
+
+  const afterUnsend = await rpc('geegle_chat_messages', { p_conversation: conversationId, p_limit: 30 }, accountB.token);
+  check('the unsent picture disappears from the thread', !(Array.isArray(afterUnsend.data) ? afterUnsend.data : []).some((row) => row.id === messageId));
+
+  const signedAfter = await signUrl(accountB.token, path);
+  check('a previously shared link stops resolving', !signedAfter.ok, `status ${signedAfter.status}`);
+
+  const objectGone = await api(`/storage/v1/object/${BUCKET}/${path}`, { method: 'HEAD', token: SERVICE, key: SERVICE });
+  check('the storage object itself was released', !objectGone.ok, `status ${objectGone.status}`);
+
+  const rowAfter = await api(`/rest/v1/geegle_messages?id=eq.${messageId}&select=attachment_path,unsent_at`, { token: SERVICE, key: SERVICE });
+  check('the message row no longer references a path', (rowAfter.data ?? [])[0]?.attachment_path == null, JSON.stringify(rowAfter.data));
+
+  // --- forwarding ----------------------------------------------------------
+  const group = await rpc('geegle_chat_create_group', { p_title: `Run 7C images ${STAMP}` }, accountA.token);
+  const groupId = group.data?.conversationId ?? group.data?.conversationid;
+  check('the author can create a group', group.ok && Boolean(groupId), `status ${group.status}`);
+  if (groupId) {
+    const invite = await rpc('geegle_chat_invite', { p_conversation: groupId, p_user: accountB.id }, accountA.token);
+    check('the other account can be invited', invite.ok, `status ${invite.status}`);
+    const groupPath = `${groupId}/${crypto.randomUUID()}.png`;
+    const groupUpload = await upload(accountA.token, groupPath);
+    check('a picture uploads into the group folder', groupUpload.ok, `status ${groupUpload.status}`);
+    const groupImage = await rpc(
+      'geegle_chat_send_image',
+      { ...image, p_conversation: groupId, p_path: groupPath, p_caption: 'group picture' },
+      accountA.token,
+    );
+    const groupMessageId = groupImage.data?.messageId ?? groupImage.data?.messageid;
+    check('a picture sends in a group', groupImage.ok && Boolean(groupMessageId), `status ${groupImage.status}`);
+    const forward = await rpc('geegle_chat_forward', { p_message: groupMessageId, p_conversation: conversationId }, accountA.token);
+    check('a group picture cannot be forwarded into another conversation', !forward.ok, `status ${forward.status} ${String(forward.data?.message ?? '')}`);
+    const groupList = await rpc('geegle_chat_messages', { p_conversation: groupId, p_limit: 10 }, accountA.token);
+    const groupRow = (Array.isArray(groupList.data) ? groupList.data : []).find((row) => row.id === groupMessageId);
+    check('the group picture is readable in its own conversation', Boolean(groupRow?.attachment?.path));
+  } else {
+    check('a group picture cannot be forwarded into another conversation', false, 'group not created');
+  }
+
+  // A reply to a picture shows a photo label, never a broken empty quote.
+  const replyPath = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, replyPath);
+  const replyTarget = await rpc('geegle_chat_send_image', { ...image, p_path: replyPath }, accountA.token);
+  const replyTargetId = replyTarget.data?.messageId ?? replyTarget.data?.messageid;
+  const reply = await rpc(
+    'geegle_chat_send',
+    { p_conversation: conversationId, p_body: 'nice photo', p_reply_to: replyTargetId },
+    accountB.token,
+  );
+  check('a text message can reply to a picture', reply.ok, `status ${reply.status}`);
+  const replyList = await rpc('geegle_chat_messages', { p_conversation: conversationId, p_limit: 10 }, accountA.token);
+  const replyRow = (Array.isArray(replyList.data) ? replyList.data : []).find(
+    (row) => row.id === (reply.data?.messageId ?? reply.data?.messageid),
+  );
+  check('the reply preview labels the picture "Photo"', replyRow?.replyTo?.body === 'Photo', String(replyRow?.replyTo?.body));
+
+  console.log(`\n${results.filter((row) => row.ok === true).length} passed, ${failed} failed, ${results.filter((row) => row.ok === null).length} skipped`);
+  process.exit(failed === 0 ? 0 : 1);
+}
+
+main().catch((error) => {
+  console.error('FATAL', error);
+  process.exit(1);
+});

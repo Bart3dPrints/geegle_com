@@ -1,9 +1,11 @@
 # Authoritative migration sequence
 
-Last reconciled: 2026-11-29, against `origin/main` (`cf95827`) and PRs #25, #26, #27.
-No migration in this sequence has been applied to production. Production is at
-the 0008 schema level (see `docs/run4_3a/MIGRATION_RECONCILIATION.md`), so
-renumbering unmerged files rewrites no applied history.
+Last reconciled: 2026-11-30, against `origin/main` and the Run 7C branch.
+Production is reported to be at the 0008 schema level with history stopping at
+0006 (see `docs/run4_3a/MIGRATION_RECONCILIATION.md` and
+`docs/RUN61_CHAT_REPAIR.md`). Run 7C had no read-only production access, so that
+claim is owner-reported, not re-verified here. No migration is executed against
+production by this repository's tooling without the owner's explicit approval.
 
 ## The rule
 
@@ -18,10 +20,12 @@ another run has already pushed, even if that branch has not merged.
 | 0001–0014 | main | existing migrations | — |
 | 0015 | Run 4.3A | `0015_geegle_profile_fields.sql` | 0001 |
 | 0016 | Run 4.3A | `0016_geegle_run43a_social.sql` | 0007, 0009–0014, 0015 |
-| 0017 | Run 4.3B | library customization (currently `0016_geegle_library_customization.sql`, **must be renamed**) | 0001, 0007; no dependency on 0015/0016 |
+| 0017 | Run 4.3B | `0017_geegle_library_customization.sql` | 0001, 0007; no dependency on 0015/0016 |
 | 0018 | Run 5 | `0018_geegle_run5_reset_snapshots.sql` | 0001; no dependency on 0015–0017 |
+| 0019 | Run 4.3A | `0019_geegle_recovery_cleanup.sql` | 0016; optional branches for 0017/0018 |
+| 0020 | Run 7C | `0020_geegle_run7c_notifications.sql` | 0016, 0019 |
 
-Run 4.4 adds no migration.
+Run 4.4 adds no migration. Run 7C adds only 0020; it owns no other number.
 
 ## Why 0015 and 0016 belong to Run 4.3A
 
@@ -60,6 +64,32 @@ so the recorded history matches the repository.
 project from `origin/main`, adds 4.3A's 0015/0016, 4.3B's 0016 renamed to 0017
 and Run 5's 0018, and applies the whole chain from an empty database. Evidence:
 `docs/evidence/run5/combined-migrations.txt`. Production is never touched.
+
+## Run 7C reconciliation (0020)
+
+`scripts/qa/reconcile-migrations.mjs` reads migration history and probes the
+actual schema before writing anything. It classifies each file as `recorded`,
+`applied-unrecorded`, `pending`, `partial` or `drifted`; records an applied but
+unrecorded file instead of replaying it; applies pending files in order inside
+one transaction that also writes the `supabase_migrations.schema_migrations`
+row; and refuses to continue on a partial file, a history gap or a foreign
+numbering scheme. The dependency/probe table is
+`scripts/qa/migration-manifest.json`.
+
+```sh
+# read-only; the default mode
+node scripts/qa/reconcile-migrations.mjs --plan --container <local-db-container>
+# assert that every file is recorded and every probe passes
+node scripts/qa/reconcile-migrations.mjs --verify --container <local-db-container>
+# isolated local write, one transaction per file, with a local journal
+node scripts/qa/reconcile-migrations.mjs --apply --container <local-db-container>
+```
+
+A hosted URL is refused unless `--production` is passed. Writes additionally
+require `GEEGLE_PRODUCTION_CONFIRMED=1`, `--yes` and
+`GEEGLE_BACKUP_CONFIRMED=1` after a verified `pg_dump`. The local journal is
+`supabase/.temp/run7c-migration-journal.json` (ignored by git); an interrupted
+entry is resolved by re-probing, never by assuming the file ran.
 
 ## Never do this
 
