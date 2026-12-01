@@ -7,7 +7,7 @@
 // message rather than silently pretending to be saved.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { GameEntry } from '../types';
+import type { GameEntry, OpResult } from '../types';
 import {
   loadLibraryPreferences,
   parseLibraryPreferences,
@@ -202,8 +202,12 @@ export function useLibraryCustomization({
       loadNicknames(userId),
       loadNotes(userId),
       loadQueue(userId),
-      userId ? loadCollections() : Promise.resolve({ ok: true, data: [] }),
-      userId ? loadSavedLayouts(userId) : Promise.resolve({ ok: true, data: readLocalLayouts() }),
+      userId
+        ? loadCollections()
+        : Promise.resolve<OpResult<CollectionListEntry[]>>({ ok: true, data: [] }),
+      userId
+        ? loadSavedLayouts(userId)
+        : Promise.resolve<OpResult<SavedLayout[]>>({ ok: true, data: readLocalLayouts() }),
     ]).then(([savedPrefs, summary, mine, names, noteRows, queueIds, collectionRows, layoutRows]) => {
       if (cancelled) return;
       if (savedPrefs.ok && savedPrefs.data) {

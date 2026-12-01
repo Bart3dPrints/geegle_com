@@ -2067,7 +2067,6 @@ export default function App() {
                   ? 'this category'
                   : CATEGORIES.find((entry) => entry.key === category)?.label ?? 'category'
               }
-              onOpenQueue={() => setQueueOpen(true)}
               onOpenViews={() => setViewsOpen(true)}
               onOpenHistory={() => {
                 setHistoryOpen(true);
