@@ -2,7 +2,7 @@
 // refuse to write over partial, drifted or out-of-order schemas.
 
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
@@ -94,12 +94,22 @@ test('manifest versions are contiguous and probes are labelled', () => {
   assert.match(probeQuery(manifest), /'0003:1' as id/);
 });
 
-test('the committed manifest describes all twenty migrations and every file exists', () => {
+test('the committed manifest describes every migration on disk, in order', () => {
   const root = process.cwd();
   const manifest = JSON.parse(readFileSync(join(root, 'scripts/qa/migration-manifest.json'), 'utf8'));
   const migrations = validateManifest(manifest);
-  assert.deepEqual(migrations.map((migration) => migration.version), Array.from({ length: 20 }, (_, index) => String(index + 1).padStart(4, '0')));
+  // Derive the expected set from the files rather than a hard-coded count: a new
+  // migration must be registered in the manifest, and the manifest may not name
+  // a file that does not exist. Both directions are checked.
+  const onDisk = readdirSync(join(root, 'supabase/migrations'))
+    .filter((name) => name.endsWith('.sql'))
+    .sort();
+  assert.deepEqual(migrations.map((migration) => migration.file), onDisk);
+  assert.deepEqual(
+    migrations.map((migration) => migration.version),
+    onDisk.map((name) => name.slice(0, 4)),
+  );
   assert.ok(migrations.every((migration) => existsSync(join(root, 'supabase/migrations', migration.file))));
-  assert.equal(migrations.at(-1).version, '0020');
-  assert.equal(migrations.at(-1).owner, 'Run 7C');
+  assert.equal(migrations.at(-1).version, onDisk.at(-1).slice(0, 4));
+  assert.equal(migrations.at(-1).owner, 'Run 7G');
 });
