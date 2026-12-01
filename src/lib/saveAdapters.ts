@@ -63,11 +63,12 @@ const MAX_DATABASES = 24;
 const MAX_STORES = 64;
 const MAX_RECORDS = 50_000;
 
-/** EmulatorJS caches its wasm core and ROM separately from progress. They are
- *  large, re-downloadable, and must never be uploaded as a save or deleted by
- *  a restore. Progress lives in `/data/saves` (battery) and
- *  `EmulatorJS-states` (save states). */
-const RUNTIME_CACHE_DATABASES = new Set(['EmulatorJS-core', 'EmulatorJS-roms']);
+/** EmulatorJS keeps three re-downloadable caches (core, ROM, BIOS) apart from
+ *  progress. EmulatorJS 4.2.3 stores all save data - battery saves, save states
+ *  and arcade NVRAM - in the `EmulatorJS-states` database, so that one database
+ *  is the game's progress and everything else here must never be uploaded as a
+ *  save or deleted by a restore. */
+const RUNTIME_CACHE_DATABASES = new Set(['EmulatorJS-core', 'EmulatorJS-roms', 'EmulatorJS-bios']);
 
 /** Thrown when account storage cannot be isolated; the game must not open. */
 export class IsolationError extends Error {}
