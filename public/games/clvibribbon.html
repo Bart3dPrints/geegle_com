@@ -10,7 +10,7 @@
     <script>
       window.gameconfig = {
         name: "Vib-Ribbon",
-        url: "https://cdn.jsdelivr.net/gh/genizy/emujs@main/vib-ribbon/vib-ribbon.zip",
+        url: "https://raw.githubusercontent.com/genizy/emujs/main/vib-ribbon/vib-ribbon.zip",
         core: "psx",
         min: 1,
         max: 9,
@@ -28,7 +28,10 @@
               return;
             }
             fetch(fileParts[index])
-              .then((response) => response.arrayBuffer())
+              .then((response) => {
+                if (!response.ok) throw new Error(`ROM part ${index + 1} failed (${response.status}).`);
+                return response.arrayBuffer();
+              })
               .then((data) => {
                 buffers.push(data);
                 fetchPart(index + 1);
@@ -109,11 +112,11 @@
           EJS_gameName = window.gameconfig.name;
           EJS_color = "#0064ff";
           EJS_startOnLoaded = true;
-          EJS_pathtodata = "https://cdn.jsdelivr.net/gh/genizy/emu@master/";
+          EJS_pathtodata = "https://cdn.emulatorjs.org/4.2.3/data/";
           EJS_gameUrl = gameUrl;
           const script = document.createElement("script");
           script.src =
-            "https://cdn.jsdelivr.net/gh/genizy/emu@master/loader.js";
+            "https://cdn.emulatorjs.org/4.2.3/data/loader.js";
           document.body.appendChild(script);
         })
         .catch((error) => {
