@@ -180,6 +180,13 @@ test('white is genuinely bright and black is genuinely dark', () => {
   assert.ok(luminance(black.card) > luminance(black.bg), 'black cards must separate from the background');
   const gray = palette.resolveTheme('gray', false);
   assert.ok(luminance(gray.bg) < luminance(white.bg), 'gray must be deeper than white');
+  // White and Black must not collapse into the same near-white page in light
+  // mode. Compare the page and input surfaces, where the owner sees the theme.
+  const lightness = (value) => Number(value.match(/ ([\d.]+)%\)$/)?.[1] ?? NaN);
+  const blackLight = palette.resolveTheme('black', false);
+  assert.ok(lightness(blackLight.bg) <= lightness(white.bg) - 3, `black page ${blackLight.bg} vs white ${white.bg}`);
+  assert.ok(lightness(blackLight.elevated) <= lightness(white.elevated) - 5, `black input ${blackLight.elevated} vs white ${white.elevated}`);
+  assert.ok(lightness(blackLight.card) >= 99, 'black keeps bright cards on the deeper page');
 });
 
 test('text fields follow the theme and keep readable ink', () => {

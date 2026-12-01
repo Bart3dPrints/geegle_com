@@ -5,6 +5,7 @@
 import { Clock3, Play, X } from 'lucide-react';
 import type { GameEntry } from '../types';
 import { GameArt } from './GameArt';
+import { useDialogDismiss } from '../lib/useDialogDismiss';
 
 export interface HistoryRow {
   game: GameEntry;
@@ -35,6 +36,7 @@ export function HistoryPanel({
   onLaunch: (game: GameEntry) => void;
   onClose: () => void;
 }) {
+  useDialogDismiss(onClose);
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/60 p-4"

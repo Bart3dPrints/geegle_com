@@ -15,7 +15,6 @@ import {
   Gamepad2,
   ListPlus,
   Loader2,
-  Plus,
   RotateCcw,
   Share2,
   Star,
@@ -31,7 +30,6 @@ export interface InfoMenuActions {
   signedIn: boolean;
   isFavorite: boolean;
   queued: boolean;
-  docked: boolean;
   nickname: string | null;
   note: string | null;
   aggregate?: RatingAggregate;
@@ -51,7 +49,6 @@ export interface InfoMenuActions {
   onShare: () => void;
   onReport: () => void;
   onReset: () => void;
-  onToggleDock: () => void;
 }
 
 function categoryNames(game: GameEntry): string {
@@ -75,6 +72,7 @@ export function GameInfoMenu({
   onClose: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const openedAt = useRef(typeof performance === 'undefined' ? 0 : performance.now());
   const [nickname, setNickname] = useState(actions.nickname ?? '');
   const [note, setNote] = useState(actions.note ?? '');
   const [savingNickname, setSavingNickname] = useState(false);
@@ -88,8 +86,9 @@ export function GameInfoMenu({
     setNote(actions.note ?? '');
   }, [actions.nickname, actions.note, game.id]);
 
-  // Escape closes; a pointer press outside closes. Scroll closes so the panel
-  // never floats away from its card.
+  // Escape closes; a pointer press outside closes. A page scroll closes so the
+  // panel never floats away from its card, but scrolling inside the panel (the
+  // notes textarea, a long action list) must never close it and lose a note.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -100,7 +99,13 @@ export function GameInfoMenu({
     const onPointer = (event: PointerEvent) => {
       if (!panelRef.current?.contains(event.target as Node)) onClose();
     };
-    const onScroll = () => onClose();
+    const onScroll = (event: Event) => {
+      if (panelRef.current?.contains(event.target as Node)) return;
+      // The scroll that brings the clicked card into view can arrive a tick
+      // after this panel mounts; ignore that one instead of closing instantly.
+      if (performance.now() - openedAt.current < 300) return;
+      onClose();
+    };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer, true);
     window.addEventListener('scroll', onScroll, true);
@@ -202,15 +207,6 @@ export function GameInfoMenu({
               className={actions.isFavorite ? 'fill-amber-400 text-amber-500' : 'text-[var(--geegle-muted)]'}
             />
           </button>
-          <button
-            type="button"
-            className="btn-secondary px-2 py-1.5"
-            aria-label="Add to the quick dock"
-            aria-pressed={actions.docked}
-            onClick={actions.onToggleDock}
-          >
-            <Plus size={16} />
-          </button>
         </div>
 
         <div className="mb-3">
@@ -277,44 +273,56 @@ export function GameInfoMenu({
           </button>
         </div>
 
-        <div className="mb-3" data-tutorial="card-notes">
+        <div className="mb-3">
           <label className="mb-1 block text-xs text-[var(--geegle-muted)]" htmlFor={`nickname-${game.id}`}>
             Personal nickname
           </label>
-          <div className="flex gap-2">
-            <input
-              id={`nickname-${game.id}`}
-              className="input py-1.5 text-sm"
-              value={nickname}
-              maxLength={40}
-              placeholder={game.title}
-              onChange={(event) => setNickname(event.target.value)}
-            />
-            <button type="button" className="btn-secondary px-2 py-1.5" onClick={() => void saveNickname()} disabled={savingNickname}>
-              {savingNickname ? <Loader2 size={14} className="animate-spin" /> : saved === 'nickname' ? <Check size={14} /> : 'Save'}
-            </button>
-          </div>
-          <p className="mt-1 text-[11px] text-[var(--geegle-muted)]">Search finds both names. Only you can see this.</p>
+          {actions.signedIn ? (
+            <>
+              <div className="flex gap-2">
+                <input
+                  id={`nickname-${game.id}`}
+                  className="input py-1.5 text-sm"
+                  value={nickname}
+                  maxLength={40}
+                  placeholder={game.title}
+                  onChange={(event) => setNickname(event.target.value)}
+                />
+                <button type="button" className="btn-secondary px-2 py-1.5" onClick={() => void saveNickname()} disabled={savingNickname}>
+                  {savingNickname ? <Loader2 size={14} className="animate-spin" /> : saved === 'nickname' ? <Check size={14} /> : 'Save'}
+                </button>
+              </div>
+              <p className="mt-1 text-[11px] text-[var(--geegle-muted)]">Search finds both names. Only you can see this.</p>
+            </>
+          ) : (
+            <p className="text-xs text-[var(--geegle-muted)]">Sign in to keep a personal nickname.</p>
+          )}
         </div>
 
-        <div className="mb-3">
+        <div className="mb-3" data-tutorial="card-notes">
           <label className="mb-1 block text-xs text-[var(--geegle-muted)]" htmlFor={`note-${game.id}`}>
             Private notes
           </label>
-          <textarea
-            id={`note-${game.id}`}
-            className="input min-h-[64px] resize-y py-1.5 text-sm"
-            value={note}
-            maxLength={2000}
-            placeholder="Where you left off, a code, anything useful…"
-            onChange={(event) => setNote(event.target.value)}
-          />
-          <div className="mt-1 flex items-center justify-between">
-            <span className="text-[11px] text-[var(--geegle-muted)]">{note.length}/2000</span>
-            <button type="button" className="btn-secondary py-1 text-xs" onClick={() => void saveNote()} disabled={savingNote}>
-              {savingNote ? <Loader2 size={12} className="animate-spin" /> : saved === 'note' ? <Check size={12} /> : 'Save note'}
-            </button>
-          </div>
+          {actions.signedIn ? (
+            <>
+              <textarea
+                id={`note-${game.id}`}
+                className="input min-h-[64px] resize-y py-1.5 text-sm"
+                value={note}
+                maxLength={2000}
+                placeholder="Where you left off, a code, anything useful…"
+                onChange={(event) => setNote(event.target.value)}
+              />
+              <div className="mt-1 flex items-center justify-between">
+                <span className="text-[11px] text-[var(--geegle-muted)]">{note.length}/2000</span>
+                <button type="button" className="btn-secondary py-1 text-xs" onClick={() => void saveNote()} disabled={savingNote}>
+                  {savingNote ? <Loader2 size={12} className="animate-spin" /> : saved === 'note' ? <Check size={12} /> : 'Save note'}
+                </button>
+              </div>
+            </>
+          ) : (
+            <p className="text-xs text-[var(--geegle-muted)]">Sign in to keep private notes.</p>
+          )}
         </div>
 
         <div className="flex flex-wrap gap-2 border-t border-[var(--geegle-border)] pt-3">

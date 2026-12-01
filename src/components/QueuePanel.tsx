@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { GripVertical, Play, Trash2, X } from 'lucide-react';
 import type { GameEntry } from '../types';
 import { moveInQueue } from '../lib/gameMeta';
+import { useDialogDismiss } from '../lib/useDialogDismiss';
 import { GameArt } from './GameArt';
 
 export function QueuePanel({
@@ -23,6 +24,7 @@ export function QueuePanel({
   onClose: () => void;
 }) {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
+  useDialogDismiss(onClose);
   const ids = entries.map((entry) => entry.id);
 
   const move = (from: number, to: number) => {
