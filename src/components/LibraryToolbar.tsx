@@ -1,17 +1,17 @@
 // Library presentation controls: grid/list, card size, rating sort, continue,
-// random discovery, queue and collections. Every control acts on the real
+// random discovery and gameplay history. Queue and collections live in the one
+// primary dock, so they are not repeated here. Every control acts on the real
 // library; none is decorative.
 
 import {
   ArrowDownWideNarrow,
+  Bookmark,
   Check,
   Clock3,
   Dices,
   Grid3X3,
   History,
-  LayoutDashboard,
   List,
-  ListOrdered,
   Shuffle,
   Star,
 } from 'lucide-react';
@@ -70,13 +70,8 @@ export function LibraryToolbar({
   onRandomAll,
   onRandomCategory,
   categoryLabel,
-  onOpenQueue,
-  queueCount,
-  onOpenCollections,
-  collectionCount,
-  onOpenLayouts,
-  layoutLocked,
   onOpenHistory,
+  onOpenViews,
 }: {
   view: CardView;
   size: CardSize;
@@ -89,13 +84,8 @@ export function LibraryToolbar({
   onRandomAll: () => void;
   onRandomCategory: () => void;
   categoryLabel: string;
-  onOpenQueue: () => void;
-  queueCount: number;
-  onOpenCollections: () => void;
-  collectionCount: number;
-  onOpenLayouts: () => void;
-  layoutLocked: boolean;
   onOpenHistory: () => void;
+  onOpenViews: () => void;
 }) {
   return (
     <div className="mb-4 flex flex-wrap items-center gap-2" data-library-toolbar>
@@ -119,6 +109,16 @@ export function LibraryToolbar({
           { value: 'large', label: 'Large' },
         ]}
       />
+      <button
+        type="button"
+        className="btn-secondary py-1.5 text-xs"
+        onClick={onOpenViews}
+        data-saved-views-open
+        data-tutorial="saved-views-open"
+        title="Save or load the library view and card size"
+      >
+        <Bookmark size={14} /> Saved views
+      </button>
       <Segment
         label="Sort by rating"
         value={sort}
@@ -165,33 +165,6 @@ export function LibraryToolbar({
           title="Games you have launched on this account"
         >
           <History size={14} /> History
-        </button>
-        <button
-          type="button"
-          className="btn-secondary py-1.5 text-xs"
-          onClick={onOpenQueue}
-          data-queue-open
-          data-tutorial="queue-open"
-        >
-          <ListOrdered size={14} /> Queue{queueCount ? ` (${queueCount})` : ''}
-        </button>
-        <button
-          type="button"
-          className="btn-secondary py-1.5 text-xs"
-          onClick={onOpenCollections}
-          data-collections-open
-          data-tutorial="collections-open"
-        >
-          <LayoutDashboard size={14} /> Collections{collectionCount ? ` (${collectionCount})` : ''}
-        </button>
-        <button
-          type="button"
-          className="btn-secondary py-1.5 text-xs"
-          onClick={onOpenLayouts}
-          data-layout-editor-open
-          data-tutorial="layout-editor-open"
-        >
-          <Grid3X3 size={14} /> {layoutLocked ? 'Layout (locked)' : 'Layout'}
         </button>
       </div>
     </div>

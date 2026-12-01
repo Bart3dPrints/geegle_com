@@ -110,6 +110,14 @@ export async function loadNicknames(userId: string | null): Promise<OpResult<Rec
   return { ok: true, data: out };
 }
 
+// The recovery trigger raises P0001 when a fresh write touches a deleted row
+// whose 30-day window has passed. PostgREST reports that as HTTP 500, which is
+// what made saving a note or nickname fail for older accounts. The cleanup job
+// may not have removed the row yet, so replace that expired row explicitly.
+function isExpiredRecovery(error: { message: string; code?: string }): boolean {
+  return error.code === 'P0001' || /recovery_window_expired/i.test(error.message);
+}
+
 export async function saveNickname(
   gameId: string,
   nickname: string | null,
@@ -120,10 +128,20 @@ export async function saveNickname(
     const { error } = await supabase.from(T.nicknames).delete().eq('user_id', userId).eq('game_id', gameId);
     return error ? { ok: false, error: error.message } : { ok: true };
   }
-  const { error } = await supabase
+  const write = await supabase
     .from(T.nicknames)
-    .upsert({ user_id: userId, game_id: gameId, nickname }, { onConflict: 'user_id,game_id' });
-  return error ? { ok: false, error: error.message } : { ok: true };
+    .upsert(
+      { user_id: userId, game_id: gameId, nickname, deleted_at: null },
+      { onConflict: 'user_id,game_id' },
+    );
+  if (!write.error) return { ok: true };
+  if (!isExpiredRecovery(write.error)) return { ok: false, error: write.error.message };
+  const cleared = await supabase.from(T.nicknames).delete().eq('user_id', userId).eq('game_id', gameId);
+  if (cleared.error) return { ok: false, error: cleared.error.message };
+  const inserted = await supabase
+    .from(T.nicknames)
+    .insert({ user_id: userId, game_id: gameId, nickname });
+  return inserted.error ? { ok: false, error: inserted.error.message } : { ok: true };
 }
 
 export interface GameNote {
@@ -172,11 +190,16 @@ export async function saveNote(
     const { error } = await supabase.from(T.notes).delete().eq('user_id', userId).eq('game_id', gameId);
     return error ? { ok: false, error: error.message } : { ok: true };
   }
-  const { error } = await supabase.from(T.notes).upsert(
+  const write = await supabase.from(T.notes).upsert(
     { user_id: userId, game_id: gameId, note, deleted_at: null },
     { onConflict: 'user_id,game_id' },
   );
-  return error ? { ok: false, error: error.message } : { ok: true };
+  if (!write.error) return { ok: true };
+  if (!isExpiredRecovery(write.error)) return { ok: false, error: write.error.message };
+  const cleared = await supabase.from(T.notes).delete().eq('user_id', userId).eq('game_id', gameId);
+  if (cleared.error) return { ok: false, error: cleared.error.message };
+  const inserted = await supabase.from(T.notes).insert({ user_id: userId, game_id: gameId, note });
+  return inserted.error ? { ok: false, error: inserted.error.message } : { ok: true };
 }
 
 /** Moves a note into the 30-day Deleted section; the trigger sets purge_at. */
@@ -280,21 +303,6 @@ export async function createSavedLayout(
   if (error) return { ok: false, error: error.message };
   const parsed = data ? parseSavedLayout(data as Record<string, unknown>) : null;
   return parsed ? { ok: true, data: parsed } : { ok: false, error: 'The layout could not be read back.' };
-}
-
-export async function updateSavedLayout(
-  id: string,
-  layout: { name: string; doc: SavedLayout['doc'] },
-  userId: string | null,
-): Promise<OpResult<null>> {
-  if (!userId || !isSupabaseConfigured) return { ok: false, error: 'Sign in to save layouts.' };
-  const { error } = await supabase
-    .from(T.layouts)
-    .update({ name: layout.name, doc: normalizeLayout(layout.doc) })
-    .eq('id', id)
-    .eq('user_id', userId)
-    .is('deleted_at', null);
-  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
 export async function deleteSavedLayout(id: string, userId: string | null): Promise<OpResult<null>> {

@@ -9,6 +9,7 @@
 
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase, supabaseAnonKey, supabaseUrl } from './supabase';
+import { updateSettings } from './userData';
 import type { OpResult } from '../types';
 
 export type ChatKind = 'public' | 'dm' | 'group';
@@ -1240,19 +1241,10 @@ export async function saveChatSidebarWidth(userId: string | null, value: number)
   }
   if (!userId || !isSupabaseConfigured) return true;
   try {
-    const { data } = await supabase
-      .from('geegle_user_settings')
-      .select('settings')
-      .eq('id', userId)
-      .maybeSingle();
-    const current = data && data.settings && typeof data.settings === 'object'
-      ? (data.settings as Record<string, unknown>)
-      : {};
-    const { error } = await supabase
-      .from('geegle_user_settings')
-      .update({ settings: { ...current, chatSidebarWidth: width } })
-      .eq('id', userId);
-    return !error;
+    // The shared conditional write retries if another tab changed settings at
+    // the same moment, so resizing the chat cannot erase a theme or preference.
+    const result = await updateSettings(userId, (settings) => ({ ...settings, chatSidebarWidth: width }));
+    return result.ok;
   } catch {
     return false;
   }

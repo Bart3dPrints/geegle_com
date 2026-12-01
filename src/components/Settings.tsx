@@ -43,7 +43,8 @@ import { ProfileSettings } from './ProfileSettings';
 import { AccountPanel } from './settings/AccountPanel';
 import { DeletedItems } from './settings/DeletedItems';
 import { ReportsPanel } from './settings/ReportsPanel';
-import { recordDeletion } from '../lib/recovery';import {
+import { recordDeletion } from '../lib/recovery';
+import {
   DEFAULT_SHORTCUT,
   isAllowedShortcutKey,
   parseDestination,
@@ -318,6 +319,7 @@ export function Settings({
   );
 
   const applyDraft = (patch: Partial<AppearanceSettings>) => queue({ ...draftRef.current, ...patch });
+  const autoAppearance = draft.advanced.autoTheme.enabled;
 
   const changePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -419,7 +421,8 @@ export function Settings({
   };
 
   const resetAll = () => {
-    // A replaced layout is recoverable for 30 days from Settings → Deleted.
+    // Resetting personalization records the previous settings so they remain
+    // recoverable for 30 days from Settings → Deleted.
     if (userId) void recordDeletion('appearance', 'Appearance settings', { ...draft });
     queue({ ...DEFAULT_APPEARANCE_SETTINGS });
     setMessage(null);
@@ -510,7 +513,8 @@ export function Settings({
                       key={mode}
                       type="button"
                       aria-pressed={draft.mode === mode}
-                      className={`flex-1 rounded px-2 py-1.5 text-sm capitalize ${
+                      disabled={autoAppearance}
+                      className={`flex-1 rounded px-2 py-1.5 text-sm capitalize disabled:cursor-not-allowed disabled:opacity-40 ${
                         draft.mode === mode
                           ? 'accent-surface'
                           : 'hover:bg-neutral-100'
@@ -521,6 +525,13 @@ export function Settings({
                     </button>
                   ))}
                 </div>
+                {autoAppearance && (
+                  <p className="text-[11px] text-[var(--geegle-muted)]">
+                    Automatic day and night owns light/dark mode and the active
+                    palette: light during the day, dark at night. Turn it off to
+                    choose a manual theme.
+                  </p>
+                )}
 
                 <div>
                   <p className="mb-2 text-xs text-[var(--geegle-muted)]">
@@ -549,7 +560,8 @@ export function Settings({
                           aria-checked={selected}
                           aria-label={preset.name}
                           data-theme-preset={preset.id}
-                          className={`rounded-md border p-2 text-left transition-colors ${
+                          disabled={autoAppearance}
+                          className={`rounded-md border p-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                             selected
                               ? 'border-neutral-900 ring-1 ring-neutral-900'
                               : 'border-neutral-200 hover:border-neutral-300 dark:border-[var(--geegle-border)]'

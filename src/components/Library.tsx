@@ -160,7 +160,7 @@ function LetterRail({
       className={
         layout === 'column'
           ? 'sticky grid w-8 shrink-0 gap-0 overflow-y-auto'
-          : 'flex gap-1 overflow-x-auto pb-1'
+          : 'flex w-full min-w-0 gap-1 overflow-x-auto pb-1'
       }
       style={
         layout === 'column'
@@ -311,7 +311,6 @@ export function Library({
   infoFor,
   prioritizeArtwork = false,
   reduceAnimations = false,
-  hiddenSections = [],
   overscanCards = 50,
 }: {
   games: GameEntry[];
@@ -331,8 +330,6 @@ export function Library({
   infoFor?: (game: GameEntry) => InfoMenuActions;
   prioritizeArtwork?: boolean;
   reduceAnimations?: boolean;
-  /** Optional sections the visitor hid through the layout editor. */
-  hiddenSections?: string[];
   /** Cards kept mounted above and below the viewport. */
   overscanCards?: number;
 }) {
@@ -582,7 +579,7 @@ export function Library({
 
   return (
     <div>
-      {favoriteEntries.length > 0 && !hiddenSections.includes('starred') && (
+      {favoriteEntries.length > 0 && (
         <section id="starred" className="mb-8 scroll-mt-40" aria-label="Starred">
           <h2 className="mb-3">Starred</h2>
           <div
@@ -622,7 +619,7 @@ export function Library({
       )}
 
       <AnimatePresence initial={false}>
-        {showRecent && recent.length > 0 && !hiddenSections.includes('recent') && (
+        {showRecent && recent.length > 0 && (
           <motion.section
             className="mb-8"
             aria-label="Recently played"
@@ -673,7 +670,7 @@ export function Library({
       </p>
 
       {showRail && (
-        <div className="mb-4 lg:hidden">
+        <div className="mb-4 min-w-0 overflow-hidden [contain:inline-size] lg:hidden">
           <LetterRail
             entries={letters}
             active={activeLetter}

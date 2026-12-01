@@ -154,7 +154,7 @@ function serverDefaults(value: unknown): ServerDefaults {
   return Object.fromEntries(Object.entries(settingsObject(value)).filter((entry): entry is [string, number] => Number.isInteger(entry[1])));
 }
 
-async function updateSettings(
+export async function updateSettings(
   userId: string,
   update: (settings: Record<string, unknown>) => Record<string, unknown>,
 ): Promise<OpResult<null>> {
@@ -343,9 +343,11 @@ export async function loadAppearanceSettings(userId: string | null): Promise<OpR
 
 /**
  * Library presentation that is not part of the theme: which view and card size
- * each section uses, the chosen rating sort, and the one quick-access dock.
- * Loading a saved layout writes these fields only; theme and typography are
- * never touched by a layout.
+ * each section uses and the chosen rating sort. `dock`, `hiddenSections`,
+ * `sectionOrder` and `layoutLocked` are legacy fields from the retired
+ * rearrangement UI: they are still parsed and re-saved so older accounts keep
+ * their data, but nothing renders or edits them. A saved view writes only view
+ * and card size; theme and typography are never touched.
  */
 export interface LibraryPreferences {
   gamesView: LibraryView;
@@ -353,11 +355,13 @@ export interface LibraryPreferences {
   appsView: LibraryView;
   appsSize: CardSize;
   ratingSort: RatingSort;
+  /** Retired quick-dock shortcut list, preserved for compatibility. */
   dock: DockShortcut[];
-  /** Layout element ids the visitor hid, shared by both devices. */
+  /** Retired hidden-section ids, preserved for compatibility. */
   hiddenSections: string[];
-  /** Layout element ids in display order. */
+  /** Retired section order, preserved for compatibility. */
   sectionOrder: string[];
+  /** Retired layout lock, preserved for compatibility. */
   layoutLocked: boolean;
 }
 

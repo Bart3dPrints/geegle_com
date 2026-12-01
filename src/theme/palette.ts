@@ -97,7 +97,10 @@ export const THEME_PRESETS: ThemePreset[] = [
   {
     ...preset('black', 'Black', 0, 0, ['#0a0a0a', '#fafafa'], 'neutral'),
     surfaces: {
-      light: { bg: 99, header: 100, card: 100, elevated: 98.5, border: 90, chat: 100, bubbleIn: 95 },
+      // In light mode Black is a high-contrast monochrome theme: white cards
+      // on a clearly deeper neutral, with black ink and accents. It used to be
+      // 99% white, which made it indistinguishable from White in daylight.
+      light: { bg: 94, header: 97.5, card: 99.5, elevated: 91, border: 78, chat: 98.5, bubbleIn: 90 },
       dark: { bg: 2, header: 3.5, card: 5.5, elevated: 9, border: 17, chat: 3, bubbleIn: 11 },
     },
   },

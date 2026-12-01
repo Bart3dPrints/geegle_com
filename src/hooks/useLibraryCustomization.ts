@@ -21,8 +21,8 @@ import {
   createCollection,
   createSavedLayout,
   deleteCollection,
-  deleteNote,
   deleteSavedLayout,
+  deleteNote,
   loadCollectionMembers,
   loadCollections,
   loadMyRatings,
@@ -41,9 +41,17 @@ import {
   saveQueue,
   setCollectionGames,
   updateCollection,
-  updateSavedLayout,
   type CollectionListEntry,
 } from '../lib/libraryData';
+import {
+  activeLayouts,
+  createLayout,
+  DEFAULT_LAYOUT,
+  deleteLayout,
+  restoreLayout,
+  type LayoutDoc,
+  type SavedLayout,
+} from '../lib/layouts';
 import {
   addToQueue,
   isValidStars,
@@ -55,26 +63,9 @@ import {
   type RatingAggregate,
   type RatingSort,
 } from '../lib/gameMeta';
-import {
-  activeLayouts,
-  createLayout,
-  DEFAULT_LAYOUT,
-  deleteLayout,
-  duplicateLayout,
-  normalizeLayout,
-  renameLayout,
-  restoreLayout,
-  type LayoutDoc,
-  type LayoutTarget,
-  type SavedLayout,
-} from '../lib/layouts';
-import {
-  DEFAULT_DOCK,
-  addDockShortcut,
-  moveDockShortcut,
-  removeDockShortcut,
-  shortcutForEntry,
-} from '../lib/dock';
+// Saved layouts keep their stored contract, but the retired rearrangement UI is
+// gone. Only the presentation fields (view and card size) are exposed, through
+// "Saved views"; stored section/dock ordering is parsed and left untouched.
 import {
   can,
   uniqueGames,
@@ -101,7 +92,7 @@ function writeLocalLayouts(layouts: SavedLayout[]): void {
   try {
     localStorage.setItem(LOCAL_LAYOUTS_KEY, JSON.stringify(layouts));
   } catch {
-    /* Storage may be disabled; the layout still applies for this visit. */
+    /* Storage may be disabled; the saved view still applies for this visit. */
   }
 }
 
@@ -138,13 +129,16 @@ export function useLibraryCustomization({
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [queue, setQueue] = useState<string[]>([]);
   const [collections, setCollections] = useState<CollectionListEntry[]>([]);
-  const [members, setMembers] = useState<Record<string, CollectionMember[]>>({});
   const [layouts, setLayouts] = useState<SavedLayout[]>([]);
-  const [layoutTarget, setLayoutTarget] = useState<LayoutTarget>('desktop');
+  const [members, setMembers] = useState<Record<string, CollectionMember[]>>({});
   const [share, setShare] = useState<{ title: string; body: string } | null>(null);
   const [reportGame, setReportGame] = useState<GameEntry | null>(null);
 
   const gamesById = useMemo(() => new Map(games.map((game) => [game.id, game])), [games]);
+  // The newest preference value, readable by an in-flight save without
+  // depending on a stale render closure.
+  const prefsRef = useRef<LibraryPreferences>(prefs);
+  const prefsWriteRef = useRef(false);
 
   const fail = useCallback(
     (message: string | undefined, fallback: string) => {
@@ -153,12 +147,29 @@ export function useLibraryCustomization({
     },
     [onSyncError],
   );
+  // The load effect must not depend on the inline error callback (it changes
+  // every render), but a failed load still has to be visible instead of
+  // silently showing an empty queue, note list or collection list.
+  const reportLoadError = useRef(onSyncError);
+  useEffect(() => {
+    reportLoadError.current = onSyncError;
+  }, [onSyncError]);
 
   const refreshRatings = useCallback(async () => {
     const [summary, mine] = await Promise.all([loadRatingSummary(), loadMyRatings(userId)]);
     if (summary.ok && summary.data) setRatings(summary.data);
     if (mine.ok && mine.data) setMyRatings(mine.data);
   }, [userId]);
+
+  const refreshLayouts = useCallback(async () => {
+    if (!userId) {
+      setLayouts(readLocalLayouts());
+      return;
+    }
+    const result = await loadSavedLayouts(userId);
+    if (result.ok && result.data) setLayouts(result.data);
+    else fail(result.error, 'Could not load saved views');
+  }, [fail, userId]);
 
   const refreshCollections = useCallback(async () => {
     if (!userId) {
@@ -170,16 +181,6 @@ export function useLibraryCustomization({
     else fail(result.error, 'Could not load collections');
   }, [fail, userId]);
 
-  const refreshLayouts = useCallback(async () => {
-    if (!userId) {
-      setLayouts(readLocalLayouts());
-      return;
-    }
-    const result = await loadSavedLayouts(userId);
-    if (result.ok && result.data) setLayouts(result.data);
-    else fail(result.error, 'Could not load saved layouts');
-  }, [fail, userId]);
-
   // Load everything for the current identity.
   useEffect(() => {
     let cancelled = false;
@@ -189,8 +190,10 @@ export function useLibraryCustomization({
     setNotes({});
     setQueue([]);
     setCollections([]);
+    setLayouts([]);
     setMembers({});
-    setPrefs(readLocalLibraryPreferences());
+    prefsRef.current = readLocalLibraryPreferences();
+    setPrefs(prefsRef.current);
     if (authLoading) return;
     void Promise.all([
       loadLibraryPreferences(userId),
@@ -203,7 +206,10 @@ export function useLibraryCustomization({
       userId ? loadSavedLayouts(userId) : Promise.resolve({ ok: true, data: readLocalLayouts() }),
     ]).then(([savedPrefs, summary, mine, names, noteRows, queueIds, collectionRows, layoutRows]) => {
       if (cancelled) return;
-      if (savedPrefs.ok && savedPrefs.data) setPrefs(savedPrefs.data);
+      if (savedPrefs.ok && savedPrefs.data) {
+        prefsRef.current = savedPrefs.data;
+        setPrefs(savedPrefs.data);
+      }
       if (summary.ok && summary.data) setRatings(summary.data);
       if (mine.ok && mine.data) setMyRatings(mine.data);
       if (names.ok && names.data) setNicknames(names.data);
@@ -213,54 +219,58 @@ export function useLibraryCustomization({
       if (queueIds.ok && queueIds.data) setQueue(queueIds.data);
       if (collectionRows.ok && collectionRows.data) setCollections(collectionRows.data);
       if (layoutRows.ok && layoutRows.data) setLayouts(layoutRows.data);
+      const loadError = [savedPrefs, mine, names, noteRows, queueIds, collectionRows, layoutRows]
+        .find((result) => !result.ok)?.error;
+      if (loadError && !isMissingSchema(loadError)) {
+        reportLoadError.current(`Some library data could not be loaded: ${loadError}`);
+      }
     });
     return () => {
       cancelled = true;
     };
   }, [authLoading, userId]);
 
-  const persistPrefs = useCallback(
-    async (next: LibraryPreferences) => {
-      setPrefs(next);
-      const result = await saveLibraryPreferences(next, userId);
-      if (!result.ok) fail(result.error, 'Library preferences did not sync');
-    },
-    [fail, userId],
-  );
+  const userIdRef = useRef(userId);
+  userIdRef.current = userId;
+
+  // Serialised, coalescing preference write: a burst of clicks (view then size,
+  // a preset burst) sends the newest merged value once the previous save has
+  // finished, so an older payload can never land last. The account is
+  // re-checked around the await so a switch cannot write the wrong account.
+  const flushPrefs = useCallback(async () => {
+    if (prefsWriteRef.current) return;
+    prefsWriteRef.current = true;
+    try {
+      for (;;) {
+        const value = prefsRef.current;
+        const result = await saveLibraryPreferences(value, userIdRef.current);
+        if (userIdRef.current !== userId) return;
+        if (!result.ok) {
+          fail(result.error, 'Library preferences did not sync');
+          return;
+        }
+        if (prefsRef.current === value) return;
+      }
+    } finally {
+      prefsWriteRef.current = false;
+    }
+  }, [fail, userId]);
 
   const updatePrefs = useCallback(
     (patch: Partial<LibraryPreferences>) => {
-      void persistPrefs(parseLibraryPreferences({ ...prefs, ...patch }));
+      const next = parseLibraryPreferences({ ...prefsRef.current, ...patch });
+      prefsRef.current = next;
+      setPrefs(next);
+      void flushPrefs();
     },
-    [persistPrefs, prefs],
+    [flushPrefs],
   );
 
-  const setView = (view: CardView) => {
-    if (prefs.layoutLocked) return;
-    updatePrefs({ gamesView: view });
-  };
-  const setSize = (size: CardSize) => {
-    if (prefs.layoutLocked) return;
-    updatePrefs({ gamesSize: size });
-  };
+  const setView = (view: CardView) => updatePrefs({ gamesView: view });
+  const setSize = (size: CardSize) => updatePrefs({ gamesSize: size });
   const setRatingSort = (ratingSort: RatingSort) => updatePrefs({ ratingSort });
   const setAppsView = (appsView: CardView) => updatePrefs({ appsView });
   const setAppsSize = (appsSize: CardSize) => updatePrefs({ appsSize });
-
-  // ---- Dock ---------------------------------------------------------------
-  const dock = prefs.dock.length ? prefs.dock : DEFAULT_DOCK;
-  const toggleDockEntry = (game: GameEntry) => {
-    const exists = dock.some((entry) => entry.id === game.id);
-    updatePrefs({
-      dock: exists
-        ? removeDockShortcut(dock, game.id)
-        : addDockShortcut(dock, shortcutForEntry(game)),
-    });
-  };
-  const removeDock = (id: string) => updatePrefs({ dock: removeDockShortcut(dock, id) });
-  const moveDock = (from: number, to: number) => updatePrefs({ dock: moveDockShortcut(dock, from, to) });
-  const addDock = (id: string, label: string) =>
-    updatePrefs({ dock: addDockShortcut(dock, { id, label, kind: 'section' }) });
 
   // ---- Ratings ------------------------------------------------------------
   const submitRating = async (game: GameEntry, stars: number) => {
@@ -345,12 +355,15 @@ export function useLibraryCustomization({
   );
 
   const commitQueue = async (next: string[]) => {
+    const previous = queue;
     setQueue(next);
     if (!userId) return;
     const result = await saveQueue(next, userId);
     if (!result.ok) {
       fail(result.error, 'Queue did not sync');
-      setQueue(queue);
+      // Revert only if nothing newer replaced this optimistic value; a slower
+      // failure must not overwrite a later add, remove or reorder.
+      setQueue((current) => (current === next ? previous : current));
     } else if (result.data) setQueue(result.data);
   };
 
@@ -461,34 +474,19 @@ export function useLibraryCustomization({
     });
   };
 
-  // ---- Layouts ------------------------------------------------------------
-  const applyLayoutDoc = (doc: LayoutDoc) => {
-    updatePrefs({
-      gamesView: doc.view,
-      gamesSize: doc.cardSize,
-      hiddenSections: doc.hidden,
-      sectionOrder: doc.sections,
-      layoutLocked: doc.locked,
-      dock: doc.shortcutOrder.length
-        ? dock.filter((entry) => doc.shortcutOrder.includes(entry.id)).sort(
-            (a, b) => doc.shortcutOrder.indexOf(a.id) - doc.shortcutOrder.indexOf(b.id),
-          )
-        : dock,
-    });
-  };
-
-  const currentLayoutDoc: LayoutDoc = {
+  // ---- Saved views --------------------------------------------------------
+  // A saved view is only the library view and card size. The owner cancelled
+  // layout rearrangement, so section order, dock shortcuts, panel widths and
+  // locking are no longer editable. Older stored documents keep those fields
+  // and are read, never destructively rewritten.
+  const savedViewDoc = (): LayoutDoc => ({
     ...DEFAULT_LAYOUT,
-    sections: prefs.sectionOrder.length ? (prefs.sectionOrder as LayoutDoc['sections']) : DEFAULT_LAYOUT.sections,
-    hidden: prefs.hiddenSections as LayoutDoc['hidden'],
-    cardSize: prefs.gamesSize,
     view: prefs.gamesView,
-    locked: prefs.layoutLocked,
-    shortcutOrder: dock.map((entry) => entry.id),
-  };
+    cardSize: prefs.gamesSize,
+  });
 
-  const saveNewLayout = async (name: string, doc: LayoutDoc) => {
-    const parsed = createLayout(name, layoutTarget, doc, layouts);
+  const saveView = async (name: string) => {
+    const parsed = createLayout(name, 'desktop', savedViewDoc(), activeLayouts(layouts));
     if (!parsed.ok) throw new Error(parsed.error);
     if (!userId) {
       const next = [...layouts, parsed.layout];
@@ -496,51 +494,21 @@ export function useLibraryCustomization({
       writeLocalLayouts(next);
       return;
     }
-    const result = await createSavedLayout({ name: parsed.layout.name, target: layoutTarget, doc }, userId);
-    if (!result.ok) throw new Error(result.error ?? 'The layout was not saved.');
+    const result = await createSavedLayout(
+      { name: parsed.layout.name, target: 'desktop', doc: savedViewDoc() },
+      userId,
+    );
+    if (!result.ok) throw new Error(result.error ?? 'The view was not saved.');
     await refreshLayouts();
   };
 
-  const updateLayout = async (id: string, name: string, doc: LayoutDoc) => {
-    if (!userId) {
-      const next = layouts.map((entry) =>
-        entry.id === id ? { ...entry, name, doc: normalizeLayout(doc), updatedAt: new Date().toISOString() } : entry,
-      );
-      setLayouts(next);
-      writeLocalLayouts(next);
-      return;
-    }
-    const result = await updateSavedLayout(id, { name, doc }, userId);
-    if (!result.ok) throw new Error(result.error ?? 'The layout was not saved.');
-    await refreshLayouts();
-  };
-
-  const duplicateSavedLayout = async (id: string) => {
+  const applyView = (id: string) => {
     const entry = layouts.find((row) => row.id === id);
     if (!entry) return;
-    const copy = duplicateLayout(entry, activeLayouts(layouts));
-    if (!userId) {
-      const next = [...layouts, copy];
-      setLayouts(next);
-      writeLocalLayouts(next);
-      return;
-    }
-    const result = await createSavedLayout({ name: copy.name, target: copy.target, doc: copy.doc }, userId);
-    if (!result.ok) throw new Error(result.error ?? 'The layout was not duplicated.');
-    await refreshLayouts();
+    updatePrefs({ gamesView: entry.doc.view, gamesSize: entry.doc.cardSize });
   };
 
-  const renameSavedLayout = async (id: string, name: string) => {
-    const entry = layouts.find((row) => row.id === id);
-    if (!entry) return;
-    const renamed = renameLayout(entry, name, layouts);
-    if (!renamed.ok) throw new Error(renamed.error);
-    await updateLayout(id, renamed.layout.name, entry.doc);
-  };
-
-  const removeSavedLayout = async (id: string) => {
-    const entry = layouts.find((row) => row.id === id);
-    if (!entry) return;
+  const deleteView = async (id: string) => {
     if (!userId) {
       const next = layouts.map((row) => (row.id === id ? deleteLayout(row) : row));
       setLayouts(next);
@@ -548,17 +516,17 @@ export function useLibraryCustomization({
       return;
     }
     const result = await deleteSavedLayout(id, userId);
-    if (!result.ok) throw new Error(result.error ?? 'The layout was not deleted.');
+    if (!result.ok) throw new Error(result.error ?? 'The view was not deleted.');
     await refreshLayouts();
   };
 
-  const recoverSavedLayout = async (id: string) => {
+  const recoverView = async (id: string) => {
     if (!userId) {
       setLayouts((current) => current.map((row) => (row.id === id ? restoreLayout(row) : row)));
       return;
     }
     const result = await restoreSavedLayout(id, userId);
-    if (!result.ok) throw new Error(result.error ?? 'The layout was not recovered.');
+    if (!result.ok) throw new Error(result.error ?? 'The view was not recovered.');
     await refreshLayouts();
   };
 
@@ -583,7 +551,6 @@ export function useLibraryCustomization({
     signedIn,
     isFavorite: favorites.includes(game.id),
     queued: queue.includes(game.id),
-    docked: dock.some((entry) => entry.id === game.id),
     nickname: nicknames[game.id] ?? null,
     note: notes[game.id] ?? null,
     aggregate: ratings.get(game.id),
@@ -618,7 +585,6 @@ export function useLibraryCustomization({
     onReset: () => {
       /* Reset appears only when Run 5 reports verified support. */
     },
-    onToggleDock: () => toggleDockEntry(game),
   });
 
   // The information menu's actions are rebuilt only when their inputs change,
@@ -628,7 +594,6 @@ export function useLibraryCustomization({
     signedIn,
     favorites,
     queue,
-    dock,
     nicknames,
     notes,
     ratings,
@@ -688,16 +653,10 @@ export function useLibraryCustomization({
     removeMember,
     shareCollection,
     layouts,
-    layoutTarget,
-    setLayoutTarget,
-    currentLayoutDoc,
-    applyLayoutDoc,
-    saveNewLayout,
-    updateLayout,
-    duplicateSavedLayout,
-    renameSavedLayout,
-    removeSavedLayout,
-    recoverSavedLayout,
+    saveView,
+    applyView,
+    deleteView,
+    recoverView,
     continueGame,
     randomFrom,
     sortGames,
@@ -706,10 +665,6 @@ export function useLibraryCustomization({
     setShare,
     reportGame,
     setReportGame,
-    dock,
-    removeDock,
-    moveDock,
-    addDock,
     recoverNote,
   };
 }
