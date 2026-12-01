@@ -127,23 +127,6 @@
     }
    ]
   },
-  "cladofai": {
-   "aliases": [
-    "DFI"
-   ],
-   "status": "derived",
-   "sources": [
-    {
-     "kind": "catalog-title",
-     "note": "acronym derived from the shelf title"
-    },
-    {
-     "kind": "local-artifact",
-     "url": "https://cdn.jsdelivr.net/gh/udbsite/adofai@f170efcb1b532312817e69f26ce3f84c99940238/Build/adofaiii4.json",
-     "note": "Unity build productName \"A Dance of Fire And Ice\", companyName \"fizzd\""
-    }
-   ]
-  },
   "cladvancewars2": {
    "aliases": [
     "AW2"
@@ -1222,18 +1205,6 @@
    ]
   },
   "clcartoonnetworktabletennis": {
-   "aliases": [
-    "CNTTUT"
-   ],
-   "status": "derived",
-   "sources": [
-    {
-     "kind": "catalog-title",
-     "note": "acronym derived from the shelf title"
-    }
-   ]
-  },
-  "clcartoonnetworktabletennisultimatetournament": {
    "aliases": [
     "CNTTUT"
    ],
@@ -5669,18 +5640,6 @@
     }
    ]
   },
-  "clortalkombat4": {
-   "aliases": [
-    "MK4"
-   ],
-   "status": "derived",
-   "sources": [
-    {
-     "kind": "catalog-title",
-     "note": "acronym derived from the shelf title"
-    }
-   ]
-  },
   "clpacmansuperfast": {
    "aliases": [
     "PMSF"
@@ -6239,18 +6198,6 @@
    ]
   },
   "clpokeemeraldrandom": {
-   "aliases": [
-    "PER"
-   ],
-   "status": "derived",
-   "sources": [
-    {
-     "kind": "catalog-title",
-     "note": "acronym derived from the shelf title"
-    }
-   ]
-  },
-  "clpokeemeraldrogue": {
    "aliases": [
     "PER"
    ],
@@ -6997,18 +6944,6 @@
   "clpraxisfighterx": {
    "aliases": [
     "PFX"
-   ],
-   "status": "derived",
-   "sources": [
-    {
-     "kind": "catalog-title",
-     "note": "acronym derived from the shelf title"
-    }
-   ]
-  },
-  "clprebronzeage": {
-   "aliases": [
-    "PBA"
    ],
    "status": "derived",
    "sources": [
@@ -8941,18 +8876,6 @@
     }
    ]
   },
-  "clsupermariobros3real": {
-   "aliases": [
-    "SMB3"
-   ],
-   "status": "derived",
-   "sources": [
-    {
-     "kind": "catalog-title",
-     "note": "acronym derived from the shelf title"
-    }
-   ]
-  },
   "clsupermariokart": {
    "aliases": [
     "SMK"
@@ -9194,18 +9117,6 @@
    ]
   },
   "clsupersmashflash2": {
-   "aliases": [
-    "SSF2"
-   ],
-   "status": "derived",
-   "sources": [
-    {
-     "kind": "catalog-title",
-     "note": "acronym derived from the shelf title"
-    }
-   ]
-  },
-  "clsupersmashflash2butdifversion": {
    "aliases": [
     "SSF2"
    ],
@@ -9501,18 +9412,6 @@
   "clthisistheonlylevel": {
    "aliases": [
     "TIOL"
-   ],
-   "status": "derived",
-   "sources": [
-    {
-     "kind": "catalog-title",
-     "note": "acronym derived from the shelf title"
-    }
-   ]
-  },
-  "clthisistheonlylevel2": {
-   "aliases": [
-    "TIOL2"
    ],
    "status": "derived",
    "sources": [

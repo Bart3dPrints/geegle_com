@@ -2,9 +2,9 @@
   "generatedBy": "scripts/run7e/dedupe-catalog.mjs",
   "mode": "apply",
   "originalRows": 2708,
-  "before": 2686,
-  "after": 2685,
-  "removedTotal": 23,
+  "before": 2684,
+  "after": 2684,
+  "removedTotal": 24,
   "restoredDistinct": [
     {
       "id": "clsnowriderrrr",
@@ -15,7 +15,7 @@
       "reason": "distinct Ken Griffey Jr. Baseball record; file remains missing and is not fabricated"
     }
   ],
-  "appliedThisRun": 1,
+  "appliedThisRun": 0,
   "decisions": [
     {
       "id": "cladarkroom",
@@ -145,7 +145,7 @@
     },
     {
       "id": "clcs6",
-      "title": "CS 6",
+      "title": null,
       "keptId": "clcs1-6",
       "keptTitle": "CS 1.6",
       "reason": "byte-identical Unity wrapper loading the same CS 1.6 build",
@@ -222,6 +222,15 @@
       "keptTitle": "This Is the Only Level Too",
       "reason": "same Armor Games 5351 build; \"TOO\" is the alt title of Only Level 2",
       "evidence": "duplicate-alias",
+      "present": false
+    },
+    {
+      "id": "clragdollhit",
+      "title": null,
+      "keptId": "clragollhit",
+      "keptTitle": "Ragdoll Hit",
+      "reason": "both cards load the same Unity data payload (959bf1c6…); the retained card uses the versioned jsDelivr copy of the canonical asset repo",
+      "evidence": "duplicate-build-across-hosts",
       "present": false
     }
   ]

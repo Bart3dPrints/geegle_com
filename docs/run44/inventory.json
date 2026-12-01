@@ -1,8 +1,8 @@
 {
   "generatedBy": "scripts/run44/inventory.mjs",
-  "total": 2685,
+  "total": 2684,
   "byPlatform": {
-    "unity": 435,
+    "unity": 434,
     "html5": 750,
     "unknown": 90,
     "nes": 96,
@@ -22653,18 +22653,6 @@
       "id": "clragdolldrop",
       "title": "Ragdoll Drop",
       "path": "/games/clragdolldrop.html",
-      "categories": [
-        "action"
-      ],
-      "platform": "unity",
-      "declaredPlayers": null,
-      "fileExists": true,
-      "evidence": "artifact loads a Unity WebGL build"
-    },
-    {
-      "id": "clragdollhit",
-      "title": "Ragdoll Hit",
-      "path": "/games/clragdollhit.html",
       "categories": [
         "action"
       ],

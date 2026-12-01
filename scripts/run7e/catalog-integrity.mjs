@@ -139,6 +139,23 @@ export function basenameOf(url) {
   try { return decodeURIComponent(new URL(url).pathname.split('/').pop() || ''); } catch { return url.split('/').pop() || ''; }
 }
 
+/**
+ * Content hash embedded in an asset filename, if any.
+ *
+ * Unity builds name their data payload by content hash (e.g.
+ * "959bf1c6…d4.data.unityweb"), and packaged ROMs often use one too. Two
+ * entries that load the same hash from different mirrors are the same build,
+ * which a full-URL comparison cannot see.
+ */
+export function contentHashOf(url) {
+  if (!url) return null;
+  const base = basenameOf(url).toLowerCase();
+  const leading = /^([0-9a-f]{16,})\./.exec(base);
+  if (leading) return leading[1];
+  const embedded = /(?:^|[-_.])([0-9a-f]{20,})(?=[-_.]|$)/.exec(base);
+  return embedded ? embedded[1] : null;
+}
+
 export function assetMatchesTitle(url, title, id = '') {
   const base = normalizeText(basenameOf(url).replace(/\.[a-z0-9]+$/i, ''));
   const titleText = normalizeText(title);
@@ -170,6 +187,7 @@ export function classifyCatalog(root = process.cwd()) {
   });
   const byPath = new Map();
   const byAsset = new Map();
+  const byHash = new Map();
   for (const entry of entries) {
     if (!byPath.has(entry.path)) byPath.set(entry.path, []);
     byPath.get(entry.path).push(entry);
@@ -178,7 +196,24 @@ export function classifyCatalog(root = process.cwd()) {
       if (!byAsset.has(key)) byAsset.set(key, []);
       byAsset.get(key).push(entry);
     }
+    const hash = contentHashOf(entry.parsed?.target);
+    if (hash) {
+      if (!byHash.has(hash)) byHash.set(hash, []);
+      byHash.get(hash).push(entry);
+    }
   }
+  const sharedBuilds = [...byHash.entries()]
+    .filter(([, group]) => group.length > 1)
+    .map(([hash, group]) => ({
+      contentHash: hash,
+      ids: group.map((entry) => entry.id),
+      titles: group.map((entry) => entry.title),
+      targets: group.map((entry) => entry.parsed?.target ?? null),
+      hosts: [...new Set(group.map((entry) => {
+        try { return new URL(entry.parsed?.target).host.toLowerCase(); } catch { return 'local'; }
+      }))],
+    }))
+    .sort((a, b) => b.ids.length - a.ids.length || a.contentHash.localeCompare(b.contentHash));
   const duplicatePaths = [...byPath.entries()]
     .filter(([, group]) => group.length > 1)
     .map(([path, group]) => ({ path, ids: group.map((entry) => entry.id), titles: group.map((entry) => entry.title) }))
@@ -209,9 +244,37 @@ export function classifyCatalog(root = process.cwd()) {
     if (!titleCounts.has(key)) titleCounts.set(key, []);
     titleCounts.get(key).push(entry);
   }
+  /**
+   * Same title is not proof of a duplicate card. Classify every collision so
+   * the repair step can act only on provable duplicates and leave distinct
+   * versions, formats and platforms alone.
+   */
   const duplicateTitles = [...titleCounts.values()]
     .filter((group) => group.length > 1)
-    .map((group) => ({ ids: group.map((entry) => entry.id), titles: group.map((entry) => entry.title), paths: group.map((entry) => entry.path) }))
+    .map((group) => {
+      const assetKeys = group.map((entry) => normalizeAssetKey(entry.parsed?.target));
+      const hashes = group.map((entry) => contentHashOf(entry.parsed?.target));
+      const uniqueAssets = new Set(assetKeys.filter(Boolean));
+      const uniqueHashes = new Set(hashes.filter(Boolean));
+      let classification = 'distinct-build';
+      let evidence = 'different launch assets';
+      if (uniqueAssets.size === 1 && assetKeys.every(Boolean)) {
+        classification = 'duplicate-asset';
+        evidence = 'identical launch asset';
+      } else if (uniqueHashes.size === 1 && hashes.every(Boolean)) {
+        classification = 'duplicate-build-across-hosts';
+        evidence = `identical build content hash ${[...uniqueHashes][0]}`;
+      }
+      return {
+        ids: group.map((entry) => entry.id),
+        titles: group.map((entry) => entry.title),
+        paths: group.map((entry) => entry.path),
+        assets: group.map((entry) => entry.parsed?.target ?? null),
+        classification,
+        evidence,
+        duplicate: classification !== 'distinct-build',
+      };
+    })
     .sort((a, b) => a.ids[0].localeCompare(b.ids[0]));
   const ids = new Set(entries.map((entry) => entry.id));
   return {
@@ -223,6 +286,7 @@ export function classifyCatalog(root = process.cwd()) {
     duplicatePaths,
     duplicateTitles,
     sharedAssets,
+    sharedBuilds,
     categoryCounts: Object.fromEntries(Object.entries(categoryCounts).sort(([a], [b]) => a.localeCompare(b))),
     repeatedCategories,
     placeholderLoads: placeholders.filter((entry) => entry.parsed?.usesPlaceholderLoad).map((entry) => ({ id: entry.id, title: entry.title, target: entry.parsed?.target, source: entry.parsed?.source, embed: entry.parsed?.embed, param: entry.parsed?.param })),

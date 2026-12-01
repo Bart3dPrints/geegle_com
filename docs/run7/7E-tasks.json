@@ -3,7 +3,7 @@
   "branch": "fix/run7e-catalog-search",
   "foundationSha": "53cf417261aa8ac7e69471b9b0322da7eb57f748",
   "prTitle": "Run 7E: Catalog, Search and Filter Completion",
-  "updatedAt": "2026-11-30T23:57:52.495Z",
+  "updatedAt": "2026-12-01T01:26:57.187Z",
   "tasks": [
     {
       "id": "7E-01",
@@ -12,10 +12,11 @@
         "Manifest records every assignment workstream and status",
         "Baseline test/build counts captured"
       ],
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "evidence": [
-        "bun test tests: 381 pass / 7 skip / 0 fail",
-        "2708 rows, 2708 unique IDs"
+        "Recovered work committed as 12528bd and pushed before any change",
+        "Manifest covers every workstream",
+        "bun test tests: 392 pass / 6 skip / 0 fail"
       ]
     },
     {
@@ -25,8 +26,12 @@
         "Audit classifies shared builds, placeholders, missing files, duplicate paths/titles, categories and metadata contradictions",
         "Output is deterministic and machine-readable"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "node scripts/run7e/audit-catalog.mjs -> docs/run7/7E-catalog-audit.json",
+        "2684 rows, 2684 unique ids, 0 duplicate paths, 0 duplicate builds",
+        "1 retained shared-build group (Snow Rider pair)"
+      ]
     },
     {
       "id": "7E-03",
@@ -35,8 +40,12 @@
         "Substituted launch targets are derived only from URLs already present in each wrapper",
         "Ambiguous wrappers are reported, not guessed"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "119 placeholder wrapper names repaired from the catalog title",
+        "504 wrapper files rewritten in total",
+        "3 wrappers fail closed: declared SWF belongs to a different game (documented in 7E-wrapper-repairs.json)"
+      ]
     },
     {
       "id": "7E-04",
@@ -45,8 +54,11 @@
         "Only title/asset-verified mappings are changed",
         "Unresolved mappings remain documented and fail closed"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "BLOCKED",
+      "evidence": [
+        "3 wrappers need a human to identify the correct SWF; substituting the declared asset would open the wrong game",
+        "Recorded under unresolvedEntries in docs/run7/7E-wrapper-repairs.json"
+      ]
     },
     {
       "id": "7E-05",
@@ -56,8 +68,13 @@
         "Distinct games/versions preserved",
         "No repeated category chips, filter controls or catalog sections"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "24 verified duplicate rows removed; decisions in docs/run7/7E-dedupe-decisions.json",
+        "Ragdoll Hit duplicate found by content hash across CDN hosts",
+        "14 same-title collisions preserved as distinct builds",
+        "no duplicate paths, duplicate builds or repeated categories remain"
+      ]
     },
     {
       "id": "7E-06",
@@ -66,8 +83,12 @@
         "party and sandbox categories are valid and rendered",
         "All filter facets preserve unknown metadata and combined-filter semantics"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "party and sandbox declared in src/data/types.ts and rendered as category tabs",
+        "Facets: players, single/multiplayer, local/online, coop/competitive, input, platform, include-unknown",
+        "Facets AND together, values within a facet OR; unknown metadata preserved"
+      ]
     },
     {
       "id": "7E-07",
@@ -77,8 +98,12 @@
         "Exact titles, aliases, acronyms, case, typo and nickname behavior verified",
         "Short queries cannot be flooded by fuzzy matches"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "BTD5 ranks clbloonstd5 first; spaced BTD 5 keeps the exact title first",
+        "Aliases, acronyms, case, typos and private nicknames covered by tests",
+        "Per-token edit budgets stop short queries flooding with fuzzy matches"
+      ]
     },
     {
       "id": "7E-08",
@@ -88,8 +113,12 @@
         "Shipped/derived/partial/unresolved statuses recorded",
         "Repair is resumable/idempotent"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "Run 4.4 pipeline regenerated: 2594 platform values verified from the artifact, 844 acronym and 16 productName aliases derived",
+        "Records carry verified/derived/partial/unresolved status with sources",
+        "Repair scripts are idempotent and re-runnable (dry run by default)"
+      ]
     },
     {
       "id": "7E-09",
@@ -98,8 +127,11 @@
         "Search, filter, audit, extractor and dedupe behavior covered",
         "Full suite passes"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "bun test tests: 392 pass / 6 skip / 0 fail",
+        "Integrity tests cover parser, content hash, dedupe and classification"
+      ]
     },
     {
       "id": "7E-10",
@@ -110,8 +142,12 @@
         "Desktop, Chromebook, mobile layouts verified",
         "Loading/empty/success/error/offline states checked where applicable"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "24 checks x 3 viewports (1440x900, 1366x768, 390x844), 0 failures",
+        "0 console errors, 0 failed requests, 0 4xx/5xx in every viewport",
+        "Missing-game guest-reminder race found and the harness repaired; app behaviour confirmed correct"
+      ]
     },
     {
       "id": "7E-11",
@@ -121,8 +157,11 @@
         "Virtualization/index architecture preserved",
         "Mounted card count bounded"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "6x CPU throttle 1366x768: first card 379ms, interactive 434ms, max 132 mounted, search typing 31-44ms, 0 console errors",
+        "Virtualization and single search index preserved"
+      ]
     },
     {
       "id": "7E-12",
@@ -132,9 +171,19 @@
         "Focused PR against foundation branch",
         "docs/run7/7E.md records SHA, evidence, dependencies and unresolved issues"
       ],
-      "status": "PENDING",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "typecheck clean, lint 0 errors, build pass",
+        "PR https://github.com/Bart3dPrints/geegle_com/pull/35 against perf/run7a-chromebook-optimization",
+        "docs/run7/7E.md records SHA, evidence and unresolved items"
+      ]
     }
   ],
-  "unresolved": []
+  "unresolved": [
+    "Three wrapper placeholders (clgettothetopalthoughthereisnotop, clicantbelievegoogleflaggedmeforthenameofthefilelol, clumstickmangameidkiforger) need human identification of the correct SWF; fail closed meanwhile.",
+    "Five missing game files stay catalogued with an unavailable state; fabricating them is forbidden.",
+    "Fourteen same-title collisions are kept as distinct builds; they are not duplicates.",
+    "Production Supabase was not exercised; no Run 7E behaviour needs a database.",
+    "Performance is 6x-throttled Chromium, not physical Chromebook hardware."
+  ]
 }

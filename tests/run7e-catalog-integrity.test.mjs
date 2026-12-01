@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { readCatalogRows } from '../scripts/catalog-data.mjs';
-import { parseWrapper } from '../scripts/run7e/catalog-integrity.mjs';
+import { contentHashOf, parseWrapper } from '../scripts/run7e/catalog-integrity.mjs';
 import { CATEGORIES } from '../src/data/types.ts';
 
 const rows = readCatalogRows();
@@ -63,8 +63,8 @@ test('placeholder display names were repaired from the catalog title', () => {
 
 test('the verified dedupe set stays removed and distinct restored rows stay present', () => {
   const ids = new Set(rows.map((row) => row.id));
-  assert.equal(dedupe.decisions.length, 23);
-  assert.equal(dedupe.removedTotal, 23);
+  assert.equal(dedupe.decisions.length, 24);
+  assert.equal(dedupe.removedTotal, 24);
   for (const decision of dedupe.decisions) assert.ok(!ids.has(decision.id), decision.id);
   assert.ok(ids.has('clsnowriderrrr'));
   assert.ok(ids.has('clkengriffeyjr'));
@@ -77,4 +77,31 @@ test('the only shared build is the explicitly retained Snow Rider pair', () => {
   if (groups.length === 1) {
     assert.deepEqual(groups[0].ids.sort(), ['clsnowriderrrr', 'snow-rider']);
   }
+});
+
+test('a shared content hash is recognised across mirrors', () => {
+  const hash = contentHashOf(
+    'https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/959bf1c60308f1c34bf072f43c3c17d4.data.unityweb'
+  );
+  assert.equal(hash, '959bf1c60308f1c34bf072f43c3c17d4');
+  assert.equal(contentHashOf('https://cdn.example/game.swf'), null);
+  assert.equal(contentHashOf(null), null);
+});
+
+test('no duplicate build or duplicate-title card survives the audit', () => {
+  assert.equal(audit.sharedBuilds.length, 0);
+  assert.equal(audit.duplicateTitles.filter((group) => group.duplicate).length, 0);
+  // Same titles that are genuinely different builds stay in the catalog.
+  assert.equal(audit.duplicateTitles.filter((group) => group.classification === 'distinct-build').length, 14);
+  for (const group of audit.duplicateTitles) {
+    assert.equal(group.ids.length, 2, group.titles.join(' | '));
+    assert.ok(rows.some((row) => row.id === group.ids[0]));
+    assert.ok(rows.some((row) => row.id === group.ids[1]));
+  }
+});
+
+test('the retained Ragdoll Hit card loads the versioned asset repo', () => {
+  const ids = new Set(rows.map((row) => row.id));
+  assert.ok(ids.has('clragollhit'));
+  assert.ok(!ids.has('clragdollhit'));
 });

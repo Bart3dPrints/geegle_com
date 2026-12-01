@@ -217,10 +217,42 @@ async function runViewport(browser, name, viewport, cpu) {
   await dismiss(page);
   if ((await cards(page))[0]?.id === 'clgdwaveover100mb') {
     await page.locator('[data-card-id="clgdwaveover100mb"] [data-card-focus]').first().click();
+    // Launching a save-capable game as a guest raises the save-progress
+    // reminder a beat after the click, and the reminder gates the launch.
+    // Waiting for it (rather than probing immediately) keeps this check from
+    // racing the dialog and reporting a false failure.
     const guest = page.getByRole('button', { name: 'Continue as guest' });
-    if (await guest.isVisible().catch(() => false)) await guest.click();
     const missing = page.getByText(/is missing from this library/);
-    assert(await missing.isVisible({ timeout: 10000 }).catch(() => false), 'missing game shows an unavailable state');
+    // The save-progress reminder gates the launch and may arrive after the
+    // click. Dismissing it is part of reaching the player, so wait for either
+    // outcome instead of probing once.
+    let missingVisible = false;
+    let guestDismissals = 0;
+    const deadline = Date.now() + 20000;
+    while (Date.now() < deadline) {
+      if (await missing.isVisible().catch(() => false)) {
+        missingVisible = true;
+        break;
+      }
+      if (await guest.isVisible().catch(() => false)) {
+        await guest.click({ timeout: 3000 }).catch(() => {});
+        guestDismissals += 1;
+      }
+      await page.waitForTimeout(400);
+    }
+    report.states.missingGuestDismissals = (report.states.missingGuestDismissals ?? 0) + guestDismissals;
+    if (!missingVisible) {
+      // Keep the failing DOM and errors with the evidence, so a red check is
+      // diagnosable without re-running the whole audit.
+      report.states.missingDebug = {
+        viewport: name,
+        body: (await page.locator('body').innerText().catch(() => '')).slice(0, 800),
+        consoleErrors: logs.consoleErrors.slice(0, 5),
+        failedRequests: logs.failedRequests.slice(0, 5),
+        badResponses: logs.badResponses.slice(0, 5),
+      };
+    }
+    assert(missingVisible, 'missing game shows an unavailable state');
     report.states.missing = 'shown';
     await page.screenshot({ path: `${OUT}/${name}-missing.png` });
     const back = page.getByRole('button', { name: 'Back to library' }).first();

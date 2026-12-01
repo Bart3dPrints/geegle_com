@@ -1,9 +1,9 @@
 {
  "generatedBy": "scripts/run44/extract-artifacts.mjs",
  "provenance": "local-artifact",
- "total": 2685,
- "withAsset": 1442,
- "withAssetName": 1420,
+ "total": 2684,
+ "withAsset": 1441,
+ "withAssetName": 1419,
  "withRegion": 380,
  "sharedBuilds": [
   {
@@ -18940,17 +18940,6 @@
    "ejsGameName": null,
    "pageTitle": "Ragdoll Drop",
    "assetName": "64cbab5583908a093c59d52635bffa4b.data.unityweb"
-  },
-  {
-   "id": "clragdollhit",
-   "platform": "unity",
-   "assetUrl": "https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/959bf1c60308f1c34bf072f43c3c17d4.data.unityweb",
-   "assetKind": "swf",
-   "assetSource": "unity",
-   "ejsCore": null,
-   "ejsGameName": null,
-   "pageTitle": "Ragdoll Hit - Poki",
-   "assetName": "959bf1c60308f1c34bf072f43c3c17d4.data.unityweb"
   },
   {
    "id": "clragdollrunners",

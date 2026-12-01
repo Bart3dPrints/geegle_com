@@ -78,6 +78,7 @@ const RUN7E_DUPLICATES = new Set([
   'cldownthemountain',
   'clpapapizzamamamia',
   'clpizzapapa',
+  'clragdollhit',
   'clprebronzeage',
   'clsupersmashflash2butdifversion',
   'clthisistheonlylevel2',

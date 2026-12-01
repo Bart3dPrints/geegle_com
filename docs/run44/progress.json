@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/run44/build-metadata.mjs",
-  "catalogTotal": 2685,
+  "catalogTotal": 2684,
   "batches": [
     {
       "file": "batch-a.json",
@@ -59887,25 +59887,6 @@
     {
       "id": "clragdolldrop",
       "title": "Ragdoll Drop",
-      "status": "derived",
-      "batch": null,
-      "aliases": 0,
-      "verifiedFields": [],
-      "platform": "unity",
-      "unknownFields": [
-        "players",
-        "inputs",
-        "singleplayer",
-        "multiplayer",
-        "localMultiplayer",
-        "onlineMultiplayer"
-      ],
-      "sources": 0,
-      "outstanding": null
-    },
-    {
-      "id": "clragdollhit",
-      "title": "Ragdoll Hit",
       "status": "derived",
       "batch": null,
       "aliases": 0,

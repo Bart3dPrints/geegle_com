@@ -1,7 +1,7 @@
 {
-  "rows": 2685,
-  "uniqueIds": 2685,
-  "localWrappers": 2677,
+  "rows": 2684,
+  "uniqueIds": 2684,
+  "localWrappers": 2676,
   "externalOrMissing": 8,
   "missing": [
     {
@@ -44,7 +44,14 @@
       "paths": [
         "/games/clclusterrush.html",
         "/games/clusterrush.html"
-      ]
+      ],
+      "assets": [
+        null,
+        null
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -58,7 +65,14 @@
       "paths": [
         "/games/clcookieclicker.html",
         "/games/clcookie-clicker.html"
-      ]
+      ],
+      "assets": [
+        null,
+        null
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -72,7 +86,14 @@
       "paths": [
         "/games/clcrankit.html",
         "/games/clcrankit!.html"
-      ]
+      ],
+      "assets": [
+        null,
+        null
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -86,7 +107,14 @@
       "paths": [
         "/games/clEaglercraft-Beta-1.3-Offline.html",
         "/games/clEaglercraft-Beta-13-Offline.html"
-      ]
+      ],
+      "assets": [
+        null,
+        null
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -100,7 +128,14 @@
       "paths": [
         "/games/clEaglercraft-Indev-Offline(1).html",
         "/games/Eaglercraft-Indev-Offline%20(1).html"
-      ]
+      ],
+      "assets": [
+        null,
+        null
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -114,7 +149,14 @@
       "paths": [
         "/games/clEaglercraftX188(u29).html",
         "/games/clEaglercraftX-188u29.html"
-      ]
+      ],
+      "assets": [
+        null,
+        null
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -128,7 +170,14 @@
       "paths": [
         "/games/clearthwormgg.html",
         "/games/clearthwormjim%20(1).html"
-      ]
+      ],
+      "assets": [
+        "https://cdn.jsdelivr.net/gh/aurpon70-gif/Gunny@main/Earthworm%20Jim%20(USA).gg",
+        "https://cdn.jsdelivr.net/gh/aurpon70-gif/Gunny@main/Earthworm%20Jim%20(USA).md"
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -142,7 +191,14 @@
       "paths": [
         "/games/clfridaynightfunkin.html",
         "/games/Friday%20Night%20Funkin.html"
-      ]
+      ],
+      "assets": [
+        null,
+        null
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -156,7 +212,14 @@
       "paths": [
         "/games/clHelios-Offline%20(1).html",
         "/games/Helios-Offline%20(1).html"
-      ]
+      ],
+      "assets": [
+        null,
+        null
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -170,7 +233,14 @@
       "paths": [
         "/games/clpokeemeraldimperium.html",
         "/games/clpokemonemeraldimperium.html"
-      ]
+      ],
+      "assets": [
+        "https://cdn.jsdelivr.net/gh/ap-math-class/exams@main/gb/Emerald%20Imperium%20(v1.3.1).7z",
+        null
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -184,7 +254,14 @@
       "paths": [
         "/games/clPokemonrocketedition.html",
         "/games/clpokerocketedition.html"
-      ]
+      ],
+      "assets": [
+        "https://cdn.jsdelivr.net/gh/bubbls/UGS-file-encryption@6208ed696b0584f10e9b7536799e80bc2446b6f8/Pokemon%20FireRed%20Rocket%20Edition.gba",
+        "https://cdn.jsdelivr.net/gh/bubbls/pokemonhacker@main/kf5nb0.zip"
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -198,7 +275,14 @@
       "paths": [
         "/games/clpokeruby.html",
         "/games/clpokemonruby.html"
-      ]
+      ],
+      "assets": [
+        "https://cdn.jsdelivr.net/gh/bubbls/UGS-file-encryption@dca18842ae121d294aad0332368097d76fcc580d/Pokemon%20-%20Ruby%20Version%20(USA%2C%20Europe).zip",
+        "https://cdn.jsdelivr.net/gh/Cattn/gba-host@40ba0f3c559c90b9c6c5f33529f8ea11063c026e/gba-alt/pokemonruby.gba"
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -212,21 +296,14 @@
       "paths": [
         "/games/clPou.html",
         "/games/clpou(1).html"
-      ]
-    },
-    {
-      "ids": [
-        "clragollhit",
-        "clragdollhit"
       ],
-      "titles": [
-        "Ragdoll Hit",
-        "Ragdoll Hit"
+      "assets": [
+        null,
+        null
       ],
-      "paths": [
-        "/games/clragollhit.html",
-        "/games/clragdollhit.html"
-      ]
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     },
     {
       "ids": [
@@ -240,7 +317,14 @@
       "paths": [
         "/games/clSonicinSMW(1).html",
         "/games/clSonicinSMW.html"
-      ]
+      ],
+      "assets": [
+        null,
+        "https://cdn.jsdelivr.net/gh/ap-math-class/exams@main/sfc/Sonic%20in%20SMW.7z"
+      ],
+      "classification": "distinct-build",
+      "evidence": "different launch assets",
+      "duplicate": false
     }
   ],
   "sharedAssets": [
@@ -262,8 +346,9 @@
       "suspicious": true
     }
   ],
+  "sharedBuilds": [],
   "categoryCounts": {
-    "action": 598,
+    "action": 597,
     "adventure": 132,
     "arcade": 235,
     "casual": 93,
@@ -23892,19 +23977,6 @@
         "action"
       ],
       "target": "https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/ragdoll-drop/64cbab5583908a093c59d52635bffa4b.data.unityweb",
-      "source": "unity",
-      "usesPlaceholderLoad": false,
-      "placeholderName": null,
-      "hasWrapper": true
-    },
-    {
-      "id": "clragdollhit",
-      "title": "Ragdoll Hit",
-      "path": "/games/clragdollhit.html",
-      "categories": [
-        "action"
-      ],
-      "target": "https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/959bf1c60308f1c34bf072f43c3c17d4.data.unityweb",
       "source": "unity",
       "usesPlaceholderLoad": false,
       "placeholderName": null,

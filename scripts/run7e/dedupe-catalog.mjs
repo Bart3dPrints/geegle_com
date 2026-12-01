@@ -32,6 +32,7 @@ const DECISIONS = [
   ['clprebronzeage', 'clprecivilationbronzeage', 'same Pre-Civilization Bronze Age SWF; retained title is complete', 'duplicate-artifact'],
   ['clsupersmashflash2butdifversion', 'clsupersmashflash2', 'same Super Smash Flash 2 SWF; Alt Version adds no distinct build', 'duplicate-artifact'],
   ['clthisistheonlylevel2', 'clthisistheonlyleveltoo', 'same Armor Games 5351 build; "TOO" is the alt title of Only Level 2', 'duplicate-alias'],
+  ['clragdollhit', 'clragollhit', 'both cards load the same Unity data payload (959bf1c6…); the retained card uses the versioned jsDelivr copy of the canonical asset repo', 'duplicate-build-across-hosts'],
 ];
 
 // Two earlier candidates were reversed after checking the existing restoration

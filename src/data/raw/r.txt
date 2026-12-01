@@ -9,7 +9,6 @@ clraftwars2|Raft Wars 2|action
 clragdollachivement|Ragdoll Achievement|action
 clragdollarchers|Ragdoll Archers|action
 clragdolldrop|Ragdoll Drop|action
-clragdollhit|Ragdoll Hit|action
 clragdoll-io|Ragdoll.io|multiplayer
 clragdollrunners|Ragdoll Runners|sports
 clragdollsoccer|Ragdoll Soccer|sports

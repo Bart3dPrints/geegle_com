@@ -3,60 +3,60 @@
   "simulatedLowEnd": true,
   "cpuThrottle": 6,
   "viewport": "1366x768",
-  "wallMs": 12524,
+  "wallMs": 12305,
   "initialLoad": {
     "jsFiles": [
       {
-        "name": "index-OoDuM7Xp.js",
-        "bytes": 304845
+        "name": "index-mvTpMuZj.js",
+        "bytes": 304880
       }
     ],
-    "jsTransferBytes": 304845,
-    "jsDecodedBytes": 1094428,
+    "jsTransferBytes": 304880,
+    "jsDecodedBytes": 1093887,
     "cssTransferBytes": 11159,
     "requestCount": 3,
-    "domContentLoaded": 1817,
-    "loadEvent": 1817
+    "domContentLoaded": 1787,
+    "loadEvent": 1787
   },
   "landingHeapBytes": 10000000,
   "entry": {
-    "entryWallMs": 8591,
+    "entryWallMs": 8541,
     "overlayDomMs": 1,
-    "overlayPaintMs": 177,
-    "firstCardMs": 416,
-    "interactiveMs": 501,
-    "mountedCards": 45,
-    "scrollHeight": 76884,
+    "overlayPaintMs": 124,
+    "firstCardMs": 379,
+    "interactiveMs": 434,
+    "mountedCards": 57,
+    "scrollHeight": 84765,
     "longTasks": [
-      104,
-      67
+      72,
+      56
     ]
   },
   "scroll": {
     "samples": [
-      45,
-      122,
-      128,
-      132,
-      121,
-      124,
-      116,
-      132,
-      119,
-      132,
-      119,
-      132,
-      132,
+      57,
+      125,
+      125,
       126,
-      63
+      121,
+      122,
+      110,
+      132,
+      117,
+      126,
+      119,
+      126,
+      126,
+      125,
+      57
     ],
     "maxMounted": 132
   },
   "searchTypingMs": [
-    45,
+    44,
     36,
     40,
-    34
+    31
   ],
   "heapAfterBytes": 10000000,
   "consoleErrors": []

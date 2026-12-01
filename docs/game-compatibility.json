@@ -44435,30 +44435,6 @@
       "evidence": []
     },
     {
-      "id": "clragdollhit",
-      "title": "Ragdoll Hit",
-      "kind": "game",
-      "runtime": "unity-webgl",
-      "launch": "available",
-      "gameplay": "unverified",
-      "localSave": "detected",
-      "cloudSave": "engine-compatible",
-      "reset": "supported",
-      "compatibility": "experimental",
-      "verification": {
-        "wrapperLoaded": "unobserved",
-        "gameplayVerified": false,
-        "nativePersistence": "not-tested",
-        "localSaveVerified": false,
-        "cloudSaveVerified": false,
-        "resetVerified": false,
-        "recoveryVerified": false
-      },
-      "knownErrors": [],
-      "testEnvironment": "not tested yet",
-      "evidence": []
-    },
-    {
       "id": "clragdollrunners",
       "title": "Ragdoll Runners",
       "kind": "game",
@@ -64484,9 +64460,9 @@
     }
   ],
   "summary": {
-    "total": 2685,
+    "total": 2684,
     "launch": {
-      "available": 2677,
+      "available": 2676,
       "external": 3,
       "missing-file": 5
     },
@@ -64495,23 +64471,23 @@
       "broken": 1,
       "external-service": 3,
       "playable": 2,
-      "unverified": 2678
+      "unverified": 2677
     },
     "cloudSave": {
-      "engine-compatible": 1098,
+      "engine-compatible": 1097,
       "external-service": 35,
       "injectable": 1517,
       "unsupported": 34,
       "verified": 1
     },
     "reset": {
-      "supported": 2616,
+      "supported": 2615,
       "unsupported": 69
     },
     "compatibility": {
       "blocked": 1,
       "broken": 6,
-      "experimental": 2613,
+      "experimental": 2612,
       "external-service": 3,
       "unsupported": 61,
       "verified": 1
@@ -64519,12 +64495,12 @@
     "verification": {
       "wrapperLoaded": {
         "observed": 10,
-        "unobserved": 2675
+        "unobserved": 2674
       },
       "gameplayVerified": 2,
       "nativePersistence": {
         "not-observed": 6,
-        "not-tested": 2677,
+        "not-tested": 2676,
         "observed": 2
       },
       "localSaveVerified": 1,
@@ -64538,7 +64514,7 @@
       "html5": 1593,
       "missing-file": 5,
       "ruffle-flash": 537,
-      "unity-webgl": 497
+      "unity-webgl": 496
     }
   }
 }
