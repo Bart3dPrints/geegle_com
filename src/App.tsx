@@ -82,13 +82,9 @@ const HistoryPanel = deferred(
 const CollectionsPanel = deferred(
   lazy(() => import('./components/CollectionsPanel').then((module) => ({ default: module.CollectionsPanel }))),
 );
-const LayoutEditor = deferred(
-  lazy(() => import('./components/LayoutEditor').then((module) => ({ default: module.LayoutEditor }))),
+const SavedViews = deferred(
+  lazy(() => import('./components/SavedViews').then((module) => ({ default: module.SavedViews }))),
 );
-const DockEditor = deferred(
-  lazy(() => import('./components/LayoutEditor').then((module) => ({ default: module.DockEditor }))),
-);
-import { QuickDock } from './components/QuickDock';
 const ShareDialog = deferred(
   lazy(() => import('./components/ShareDialog').then((module) => ({ default: module.ShareDialog }))),
 );
@@ -386,11 +382,10 @@ export default function App() {
   const [appearance, setAppearance] = useState<AppearanceSettings>(DEFAULT_APPEARANCE_SETTINGS);
   const [solarNow, setSolarNow] = useState(() => new Date());
   const [queueOpen, setQueueOpen] = useState(false);
+  const [viewsOpen, setViewsOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [historyRows, setHistoryRows] = useState<HistoryRow[]>([]);
   const [collectionsOpen, setCollectionsOpen] = useState(false);
-  const [layoutOpen, setLayoutOpen] = useState(false);
-  const [dockEditorOpen, setDockEditorOpen] = useState(false);
   const [socialFriends, setSocialFriends] = useState<{ userId: string; username: string }[]>([]);
   const [serverDefaults, setServerDefaults] = useState<Record<string, number>>({});
   const [syncError, setSyncError] = useState<string | null>(null);
@@ -551,6 +546,11 @@ export default function App() {
       ? auto.dayTheme
       : auto.nightTheme
     : appearance.theme;
+  // Automatic day/night is one appearance system: daylight uses the light
+  // ramp and night uses the dark ramp, regardless of the manual mode saved for
+  // when the schedule is off. Previously only the preset changed, so a visitor
+  // in light mode kept a light page after sunset.
+  const effectiveDark = auto.enabled ? dayPeriod === 'night' : dark;
   // Each period can have its own wallpaper; without one the manual wallpaper
   // stays in use, so enabling automatic mode never loses an existing image.
   const effectiveWallpaper = auto.enabled
@@ -597,8 +597,8 @@ export default function App() {
       return;
     }
 
-    root.classList.toggle('dark', dark);
-    applyTheme(effectiveTheme, dark, {
+    root.classList.toggle('dark', effectiveDark);
+    applyTheme(effectiveTheme, effectiveDark, {
       background: appearance.background,
       card: appearance.card,
       header: appearance.header,
@@ -636,7 +636,7 @@ export default function App() {
     effectiveWallpaper,
     auto.enabled,
     dayPeriod,
-    dark,
+    effectiveDark,
     showLanding,
     landingDark,
     rendering,
@@ -646,11 +646,11 @@ export default function App() {
   // the mode off leaves the chosen colours exactly as they were.
   const ambientPalette = useMemo(
     () =>
-      resolveTheme(effectiveTheme, dark, {
+      resolveTheme(effectiveTheme, effectiveDark, {
         accent: appearance.accent,
         bubbleOut: appearance.bubbleOut,
       }).ambient,
-    [effectiveTheme, appearance.accent, appearance.bubbleOut, dark],
+    [effectiveTheme, appearance.accent, appearance.bubbleOut, effectiveDark],
   );
 
   // The Chat tab badge reads the same summary Chat derives from its list.
@@ -1193,7 +1193,10 @@ export default function App() {
     onSyncError: (error) => setSyncError(error),
     signedIn: Boolean(userId),
   });
-  const layoutHidden = custom.prefs.hiddenSections;
+  // Optional library sections are always laid out the same way: the owner
+  // cancelled per-section rearrangement, so a stored hidden-section list is
+  // kept for compatibility but never applied over the stable default layout.
+  const activeCollectionCount = custom.collections.filter((entry) => !entry.collection.deletedAt).length;
 
   // The catalog is sorted once per data change; sorting 2,700 entries during
   // every render (and on every scroll frame) was pure waste.
@@ -1544,14 +1547,15 @@ export default function App() {
 
         <nav
           className="border-t border-neutral-200/70 dark:border-[var(--geegle-border)]"
-          aria-label="Sections"
+          aria-label="Primary"
           data-tutorial="nav-tabs"
+          data-primary-dock
         >
-          <div className="mx-auto flex max-w-7xl px-2 sm:px-4">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-stretch px-2 sm:flex-nowrap sm:overflow-x-auto sm:px-4">
             {TABS.map((t) => (
               <button
                 key={t}
-                className={`relative flex flex-1 items-center justify-center gap-1.5 px-2 py-1.5 text-sm font-medium capitalize transition-colors sm:flex-none sm:px-6 ${
+                className={`relative flex flex-none items-center justify-center gap-1.5 px-2 py-1.5 text-[13px] font-medium capitalize transition-colors sm:px-6 sm:text-sm ${
                   tab === t
                     ? 'text-neutral-900'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -1592,35 +1596,40 @@ export default function App() {
                 )}
               </button>
             ))}
+            <span
+              aria-hidden="true"
+              className="my-2 hidden w-px shrink-0 bg-neutral-200 dark:block dark:bg-[var(--geegle-border)]"
+            />
+            <button
+              type="button"
+              className="flex flex-none items-center gap-1 px-2 py-1.5 text-[13px] font-medium text-neutral-600 transition-colors hover:text-neutral-900 sm:px-4 sm:text-sm"
+              aria-haspopup="dialog"
+              data-queue-open
+              data-tutorial="queue-open"
+              onClick={() => setQueueOpen(true)}
+            >
+              Queue
+              {custom.queue.length > 0 && (
+                <span className="text-xs text-[var(--geegle-muted)] tabular-nums">({custom.queue.length})</span>
+              )}
+            </button>
+            <button
+              type="button"
+              className="flex flex-none items-center gap-1 px-2 py-1.5 text-[13px] font-medium text-neutral-600 transition-colors hover:text-neutral-900 sm:px-4 sm:text-sm"
+              aria-haspopup="dialog"
+              data-collections-open
+              data-tutorial="collections-open"
+              onClick={() => setCollectionsOpen(true)}
+            >
+              Collections
+              {activeCollectionCount > 0 && (
+                <span className="text-xs text-[var(--geegle-muted)] tabular-nums">({activeCollectionCount})</span>
+              )}
+            </button>
           </div>
         </nav>
 
-        {!layoutHidden.includes('dock') && (
-          <div className="border-t border-neutral-200 dark:border-[var(--geegle-border)]">
-            <QuickDock
-              shortcuts={custom.dock}
-              onOpen={(shortcut) => {
-                if (shortcut.kind === 'section') {
-                  const section = shortcut.id.replace('section:', '');
-                  if (section === 'settings') {
-                    setSettingsTab('preferences');
-                    setSettingsOpen(true);
-                  } else if (section === 'queue') setQueueOpen(true);
-                  else if (section === 'collections') setCollectionsOpen(true);
-                  else if (TABS.includes(section as Tab)) setTab(section as Tab);
-                  return;
-                }
-                const entry = SEARCHABLE.find((game) => game.id === shortcut.id);
-                if (entry) void launch(entry);
-              }}
-              onRemove={custom.removeDock}
-              onMove={custom.moveDock}
-              onEdit={() => setDockEditorOpen(true)}
-            />
-          </div>
-        )}
-
-        {tab === 'games' && !layoutHidden.includes('categories') && (
+        {tab === 'games' && (
           <div className="border-t border-neutral-200 dark:border-[var(--geegle-border)]">
             <div className="mx-auto max-w-7xl px-3 py-1 sm:px-5">
               <div className="flex items-center gap-2">
@@ -1852,6 +1861,20 @@ export default function App() {
         />
       )}
 
+      {viewsOpen && (
+        <SavedViews
+          layouts={custom.layouts}
+          onSave={custom.saveView}
+          onApply={(id) => {
+            custom.applyView(id);
+            setViewsOpen(false);
+          }}
+          onDelete={custom.deleteView}
+          onRecover={custom.recoverView}
+          onClose={() => setViewsOpen(false)}
+        />
+      )}
+
       {queueOpen && (
         <QueuePanel
           entries={custom.queueEntries}
@@ -1883,34 +1906,6 @@ export default function App() {
           onRemoveMember={custom.removeMember}
           onShare={custom.shareCollection}
           onClose={() => setCollectionsOpen(false)}
-        />
-      )}
-
-      {layoutOpen && (
-        <LayoutEditor
-          target={custom.layoutTarget}
-          doc={custom.currentLayoutDoc}
-          saved={custom.layouts}
-          signedIn={Boolean(userId)}
-          onTarget={custom.setLayoutTarget}
-          onApply={custom.applyLayoutDoc}
-          onSaveNew={custom.saveNewLayout}
-          onUpdate={custom.updateLayout}
-          onDuplicate={custom.duplicateSavedLayout}
-          onRename={custom.renameSavedLayout}
-          onDelete={custom.removeSavedLayout}
-          onRestore={custom.recoverSavedLayout}
-          onClose={() => setLayoutOpen(false)}
-        />
-      )}
-
-      {dockEditorOpen && (
-        <DockEditor
-          current={custom.dock}
-          onAdd={custom.addDock}
-          onRemove={custom.removeDock}
-          onMove={custom.moveDock}
-          onClose={() => setDockEditorOpen(false)}
         />
       )}
 
@@ -1996,6 +1991,7 @@ export default function App() {
                   : CATEGORIES.find((entry) => entry.key === category)?.label ?? 'category'
               }
               onOpenQueue={() => setQueueOpen(true)}
+              onOpenViews={() => setViewsOpen(true)}
               onOpenHistory={() => {
                 setHistoryOpen(true);
                 void loadRecentHistory(userId).then((result) => {
@@ -2010,11 +2006,6 @@ export default function App() {
                   setHistoryRows(rows);
                 });
               }}
-              queueCount={custom.queue.length}
-              onOpenCollections={() => setCollectionsOpen(true)}
-              collectionCount={custom.collections.filter((entry) => !entry.collection.deletedAt).length}
-              onOpenLayouts={() => setLayoutOpen(true)}
-              layoutLocked={custom.prefs.layoutLocked}
             />
             <Library
               games={sortedGames}
@@ -2033,7 +2024,6 @@ export default function App() {
               infoFor={custom.infoFor}
               prioritizeArtwork={rendering.prioritizeVisibleArtwork}
               reduceAnimations={!rendering.animations}
-              hiddenSections={layoutHidden}
               overscanCards={rendering.overscanCards}
             />
           </>

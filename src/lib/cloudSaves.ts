@@ -96,10 +96,12 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
       const query = revision === null
         ? table.insert({ ...identity, save_data })
         : table.update({ save_data }).match({ ...identity, revision, ...(epoch ? { epoch } : {}) });
-      const { data, error } = await query.select('revision').abortSignal(timeout()).maybeSingle();
+      // Same reason as settings writes: a zero-row conditional update is a
+      // conflict, and maybeSingle() would turn HTTP 406 into an exception.
+      const { data, error } = await query.select('revision').abortSignal(timeout());
       if (error?.code === '23505' && revision === null) return null;
       if (error) throw new Error(error.message);
-      return data?.revision ?? null;
+      return data?.[0]?.revision ?? null;
     },
     async writeReset(marker, revision, epoch, nextEpoch) {
       const table = supabase.from(T.saves);
@@ -107,10 +109,11 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
         ? table.insert({ ...identity, save_data: marker, epoch: nextEpoch })
         : table.update({ save_data: marker, epoch: nextEpoch })
           .match({ ...identity, revision, ...(epoch ? { epoch } : {}) });
-      const { data, error } = await query.select('revision,epoch').abortSignal(timeout()).maybeSingle();
+      const { data, error } = await query.select('revision,epoch').abortSignal(timeout());
       if (error?.code === '23505' && revision === null) return null;
       if (error) throw new Error(error.message);
-      return data ? { revision: data.revision, epoch: data.epoch ?? nextEpoch } : null;
+      const row = data?.[0];
+      return row ? { revision: row.revision, epoch: row.epoch ?? nextEpoch } : null;
     },
     async resetAtomic(expectedRevision) {
       const { data, error } = await supabase.rpc('geegle_reset_game_save', {
@@ -160,10 +163,11 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
         ? table.insert({ ...identity, save_data: snap.data.save_data })
         : table.update({ save_data: snap.data.save_data })
           .match({ ...identity, revision, ...(epoch ? { epoch } : {}) });
-      const { data, error } = await query.select('revision,epoch').abortSignal(timeout()).maybeSingle();
+      const { data, error } = await query.select('revision,epoch').abortSignal(timeout());
       if (error?.code === '23505' && revision === null) return null;
       if (error) throw new Error(error.message);
-      return data ? { revision: data.revision, epoch: data.epoch ?? null } : null;
+      const row = data?.[0];
+      return row ? { revision: row.revision, epoch: row.epoch ?? null } : null;
     },
   };
 }

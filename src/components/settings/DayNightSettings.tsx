@@ -59,7 +59,9 @@ export function DayNightSettings({
         <span>
           <span className="block text-sm">Automatic day and night</span>
           <span className="block text-xs text-[var(--geegle-muted)]">
-            Switches at real sunrise and sunset in Manhasset, New York. No location access is requested.
+            Switches at real sunrise and sunset in Manhasset, New York. Daytime uses
+            the light palette and nighttime the dark palette. No location access is
+            requested.
           </span>
         </span>
         <input
