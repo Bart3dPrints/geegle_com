@@ -8,13 +8,18 @@
 // battery saves, save states and arcade NVRAM share one persistence path.
 //
 // Persistence is therefore implemented once, in saveAdapters: the generic
-// adapter captures `EmulatorJS-states` under the (game, account) prefix, and
-// EmulatorJS-core / roms / bios are re-downloadable caches that are never
-// captured and never deleted. A new core needs no new save code; it needs a
-// row here so the player can describe which architecture it is.
+// adapter captures the `/data/saves` and `EmulatorJS-states` databases under the
+// (game, account) prefix, and EmulatorJS-core / roms / bios are re-downloadable
+// caches that are never captured and never deleted. A new core needs no new save
+// code; it needs a row here so the player can describe which architecture it is.
 
-/** The database that holds every emulator's progress. */
-export const EMULATOR_PROGRESS_DATABASE = 'EmulatorJS-states';
+/**
+ * The databases that hold emulator progress. EmulatorJS mounts its writable
+ * filesystem as an IDBFS database named `/data/saves` (battery saves and memory
+ * cards land there) and stores save states in `EmulatorJS-states`. Both are
+ * inside the (game, account) prefix, so both are captured and reset together.
+ */
+export const EMULATOR_PROGRESS_DATABASES = ['/data/saves', 'EmulatorJS-states'] as const;
 
 /** Re-downloadable runtime caches. Never captured as a save, never reset. */
 export const EMULATOR_CACHE_DATABASES = ['EmulatorJS-core', 'EmulatorJS-roms', 'EmulatorJS-bios'] as const;

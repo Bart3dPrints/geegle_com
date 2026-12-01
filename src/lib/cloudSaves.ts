@@ -134,7 +134,11 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
         const query = revision === null
           ? table.insert({ ...identity, save_data })
           : table.update({ save_data }).match({ ...identity, revision, ...(epochColumn && epoch ? { epoch } : {}) });
-        return query.select('revision').abortSignal(timeout()).maybeSingle();
+        // A zero-row conditional update means the row moved on: it is a
+        // conflict. Asking for a single object turns that into HTTP 406, so the
+        // affected rows are read as a list and an empty list is a conflict
+        // (PR #34).
+        return query.select('revision').abortSignal(timeout());
       };
       let { data, error } = await write();
       if (error && epochColumn && missingColumn(error)) {
@@ -143,7 +147,7 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
       }
       if (error?.code === '23505' && revision === null) return null;
       if (error) throw new Error(error.message);
-      return data?.revision ?? null;
+      return (data as { revision: string }[] | null)?.[0]?.revision ?? null;
     },
     async writeReset(marker, revision, epoch, nextEpoch) {
       if (!epochColumn) throw new Error(resetUnavailable);
@@ -152,10 +156,12 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
         ? table.insert({ ...identity, save_data: marker, epoch: nextEpoch })
         : table.update({ save_data: marker, epoch: nextEpoch })
           .match({ ...identity, revision, ...(epoch ? { epoch } : {}) });
-      const { data, error } = await query.select('revision,epoch').abortSignal(timeout()).maybeSingle();
+      // Zero rows is a conflict, not a 406 (PR #34).
+      const { data, error } = await query.select('revision,epoch').abortSignal(timeout());
       if (error?.code === '23505' && revision === null) return null;
       if (error) throw new Error(error.message);
-      return data ? { revision: data.revision, epoch: data.epoch ?? nextEpoch } : null;
+      const row = (data as { revision: string; epoch?: string | null }[] | null)?.[0];
+      return row ? { revision: row.revision, epoch: row.epoch ?? nextEpoch } : null;
     },
     async resetAtomic(expectedRevision) {
       const { data, error } = await supabase.rpc('geegle_reset_game_save', {
@@ -209,10 +215,12 @@ function saveRemote(userId: string, gameId: string): SaveRemote {
         ? table.insert({ ...identity, save_data: snap.data.save_data })
         : table.update({ save_data: snap.data.save_data })
           .match({ ...identity, revision, ...(epoch ? { epoch } : {}) });
-      const { data, error } = await query.select('revision,epoch').abortSignal(timeout()).maybeSingle();
+      // Zero rows is a conflict, not a 406 (PR #34).
+      const { data, error } = await query.select('revision,epoch').abortSignal(timeout());
       if (error?.code === '23505' && revision === null) return null;
       if (error) throw new Error(error.message);
-      return data ? { revision: data.revision, epoch: data.epoch ?? null } : null;
+      const row = (data as { revision: string; epoch?: string | null }[] | null)?.[0];
+      return row ? { revision: row.revision, epoch: row.epoch ?? null } : null;
     },
   };
 }
