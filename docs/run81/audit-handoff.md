@@ -9,7 +9,10 @@ SHA only after the work is frozen, then hand this file to the auditor unchanged.
 - Branch: `fix/run8-production-repair`
 - Base: `main` @ `82320bf`
 - Pull request: **#40** (draft) — "Run 8: Production Repair and Complete Verification"
-- Candidate SHA: _record the pushed SHA here_
+- Candidate SHA: **`87d45ee05cf85d289ebc1eb4ac87b6ffd3251e2d`** — the commit that
+  carries every code, migration, test and report change. This handoff file was
+  filled in by a docs-only commit afterwards; audit `87d45ee`, not the branch
+  tip, so the target cannot move under you.
 - Supersedes `docs/run8/audit-handoff.md` (that one audited `3a919fc`).
 
 ## Setup
