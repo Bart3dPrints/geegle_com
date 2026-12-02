@@ -30,5 +30,6 @@
   "31": "Chat sending works again on the live site: messages, edits and replies reach the real database while the schema catches up.",
   "32": "Cleanup after the integration release: duplicate interface code removed, the header compiled into one row, and the handwritten wordmark made unmistakable.",
   "33": "Faster first paint, fewer mounted cards and a lighter default appearance.",
-  "39": "Runs 7A to 7F land together: a faster library, chat and notifications, catalog search repairs, cloud saves and one consolidated interface."
+  "39": "Runs 7A to 7F land together: a faster library, chat and notifications, catalog search repairs, cloud saves and one consolidated interface.",
+  "41": "External apps now open with a reliable player: Krillion reports when it is ready instead of staying on a loading line, and the player no longer asks for an invalid browser permission."
 }

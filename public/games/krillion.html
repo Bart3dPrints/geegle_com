@@ -35,6 +35,20 @@
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-mode]'));
   var expectedMode = 'daily';
   var waitingForReady = false;
+  var loadFallback = 0;
+
+  // The embed does not post its own `ready`/`start` messages in every browser
+  // (observed in Firefox, which is why the line used to stay on "Loading…").
+  // The frame's load event is the honest signal that the round is up, so it
+  // replaces a stale loading line instead of leaving it there forever.
+  frame.addEventListener('load', function () {
+    clearTimeout(loadFallback);
+    loadFallback = setTimeout(function () {
+      if (status.textContent.indexOf('Loading') === 0) {
+        status.textContent = 'Krillion loaded';
+      }
+    }, 4000);
+  });
 
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {

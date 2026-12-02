@@ -141,3 +141,20 @@ test('the three authorized destinations are https and the GUST card stays disabl
   assert.equal(gust.endpoints[0].available, false);
   assert.match(gust.endpoints[0].unavailableReason, /Patcher/);
 });
+
+test('frames do not request the invalid pointer-lock permissions feature', () => {
+  // 'pointer-lock' is not a Permissions-Policy feature name; Chromium logs
+  // "Unrecognized feature" for it. Pointer lock is granted by the sandbox
+  // token instead, which both players already carry.
+  assert.doesNotMatch(player, /allow="[^"]*pointer-lock/);
+  assert.match(player, /allow="autoplay; fullscreen; gamepad"/);
+  const gamePlayer = readFileSync('src/components/GamePlayer.tsx', 'utf8');
+  assert.doesNotMatch(gamePlayer, /allow="[^"]*pointer-lock/);
+});
+
+test('the Krillion status line cannot stay on Loading forever', () => {
+  // The embed does not post ready/start in every browser; the frame's own load
+  // event must replace a stale loading line.
+  assert.match(krillion, /frame\.addEventListener\('load'/);
+  assert.match(krillion, /'Krillion loaded'/);
+});

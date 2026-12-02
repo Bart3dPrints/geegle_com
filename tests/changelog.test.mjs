@@ -108,7 +108,7 @@ test('the committed changelog holds the real merged history', () => {
   // Run 7 merged after Run 6 (#33 and #39 landed together), so the newest
   // release may be either family. What matters is that it carries a written
   // note, which the loop below checks for every entry.
-  assert.ok([39, 33, 32, 31, 30, 26, 24].includes(entries[0].pr), `the newest merge is a real release (got ${entries[0].pr})`);
+  assert.ok([41, 39, 33, 32, 31, 30, 26, 24].includes(entries[0].pr), `the newest merge is a real release (got ${entries[0].pr})`);
   const latest = byPr.get(29);
   assert.deepEqual(formatEastern(latest.mergedAt), { date: 'November 29, 2026', time: '8:03 PM EST' });
   assert.ok(!/^Run \d/i.test(latest.summary), 'no raw development PR title is shown');
@@ -118,7 +118,7 @@ test('the committed changelog holds the real merged history', () => {
   const beforePrevious = byPr.get(23);
   assert.deepEqual(formatEastern(beforePrevious.mergedAt), { date: 'November 28, 2026', time: '9:48 PM EST' });
   assert.ok(!/^Run \d/i.test(beforePrevious.summary), 'no raw development PR title is shown');
-  for (const pr of [32, 30, 26, 24]) {
+  for (const pr of [41, 32, 30, 26, 24]) {
     assert.ok(!/^Run \d/i.test(byPr.get(pr).summary), `PR ${pr} carries a written note`);
   }
 });
