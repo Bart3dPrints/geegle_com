@@ -26,6 +26,7 @@ Production was inspected read-only only. No production migration, function deplo
 | Production-shaped migration rehearsal | VERIFIED in isolated Docker database | 25/25 migrations on production-shaped fixture and on empty DB; unrelated app objects unchanged; `scripts/qa/run82-rehearsal.sh` exit 0 |
 | PR 40 integration | VERIFIED locally | Merge commit preserves migrations 0023–0025, release function, chat safety and Run 8 docs; typecheck/lint/tests/build pass |
 | PR 42 integration | VERIFIED locally | Merged latest main; preserves the pointer-lock removal and Krillion load fallback; 3-engine external checks imported; no upstream fix dropped |
+| Independent audit | COMPLETE — 3 passes, final at `60d3eb5` | Third audit reproduced no blocking defect; remaining gates are authenticated two-account acceptance, physical Chromebook testing and owner-authorized deployment |
 
 ## Checked, but not fully verifiable here
 
@@ -55,4 +56,4 @@ Production was inspected read-only only. No production migration, function deplo
 2. Obtain explicit authorization, a Geegle-scoped backup and a maintenance window.
 3. Apply 0001–0025 per file, validate counts/functions/policies, deploy `release-attachment`, then run guest and two-account acceptance.
 4. Deploy this branch only after the migration gate; verify on the deployed origin, not localhost.
-5. Complete the independent-audit gate in `docs/run9/audit-handoff.md` and address any remaining findings.
+5. The independent-audit gate is complete (3 passes, no blocking defect at `60d3eb5`). Next: two-account acceptance with disposable accounts, then owner-authorized deployment.

@@ -174,6 +174,19 @@ accurately, and the same-origin bundled-game isolation claim is corrected.
   contains no terminal `</html>`, and that earlier line counts refer to these
   same extracts. The BLOCKED decision is unchanged.
 
+### 5.3 Final audit
+
+The third independent audit at `60d3eb5` reproduced no blocking defect: the
+player, exit/fullscreen, Back/Forward history (length `4,4,4` across three
+cycles; a second Back reaches the landing page), weak-hardware still mode,
+Sandstone absence, Krillion and Everythingle loads, and the `file://` boot and
+game launch all passed its own checks. Its remaining items are not defects in
+this slice: signed-in cloud save, Realtime, chat and presence acceptance needs
+two disposable accounts, and production remains V1.5.0 pending explicit
+deployment authorization. Its design notes (`App.tsx` size, duplicated player
+shells, dead external branch) are recorded as follow-up work, not release
+blockers.
+
 ## 6. `file://`
 
 `npm run build:offline` creates `Geegle-offline.html` by inlining the app JS/CSS
@@ -266,6 +279,7 @@ steps are in `production-rollout.md`.
 ## 10. Delivery
 
 Recommended release PR: this branch (`run9/complete`), after owner review of the
-production migration gate. Do not merge or deploy automatically. The exact
-candidate SHA is stated in the final delivery and the PR description (the
-handoff file cannot contain the SHA of the commit that contains it).
+production migration gate. Do not merge or deploy automatically. Final audited
+code candidate: `60d3eb5a4e1bad6adb2e4d621f163d5da658d8f5`; the documentation
+commit sits on top of it. The handoff file cannot contain the SHA of the commit
+that contains it.

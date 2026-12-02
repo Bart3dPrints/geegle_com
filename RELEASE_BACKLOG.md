@@ -20,6 +20,11 @@ and observable interaction evidence in `docs/evidence/run9/`. GUST remains
 **BLOCKED**: the supplied GUST bundles are truncated, require public WISP relays
 and include a Discord user-token client; no endpoint was invented.
 
+The independent audit is complete: three passes, the final one at `60d3eb5`
+reproduced no blocking defect. Authenticated two-account acceptance and the
+owner-authorized production deployment remain open; design follow-ups are listed
+in `docs/run9/run9-report.md` section 5.3.
+
 The Run 8.2 production body gate is now reviewed: 37 Geegle functions, 30 body
 differences, 17 superseded by 0009–0025 and 20 last-defined bodies read. No
 unpublished Geegle hotfix was found; the full 25-file chain rehearses 25/25 on

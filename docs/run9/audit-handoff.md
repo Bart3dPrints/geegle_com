@@ -10,14 +10,14 @@ test contract for an independent auditor.
 - Branch: `run9/complete`
 - Base: `origin/main` `f931e6925c576532ea5817095da7693e9caaf4ec`
 - Code checkpoints: `0807736` (PR #40) and upstream `d1a31cc` (PR #42), merged into this branch
-- Audit history: first audit at `a4fe74503c1aa34e613bf4138204a1781cc0f4bc`;
-  its fixes are `709d30d`. Second audit at
-  `fd78cc8b6f08becbc24a788d2b1c59475cc4260b`; its fixes are the current code
-  tip.
-- Exact audited code HEAD: the newest commit touching `src/`, `tests/` or
-  `scripts/` on this branch (stated in the audit request and the final
-  delivery). This handoff file is committed on top of that code candidate in a
-  docs-only commit; a commit cannot contain its own SHA.
+- Audit history: first audit at `a4fe74503c1aa34e613bf4138204a1781cc0f4bc`
+  (fixes `709d30d`); second audit at
+  `fd78cc8b6f08becbc24a788d2b1c59475cc4260b` (fixes `60d3eb5`); third audit at
+  `60d3eb5` reproduced no blocking defect. Remaining gates are authenticated
+  two-account acceptance and owner-authorized deployment.
+- Exact audited code HEAD: `60d3eb5a4e1bad6adb2e4d621f163d5da658d8f5`
+  (final candidate). This handoff file is committed on top of that candidate in
+  a docs-only commit; a commit cannot contain its own SHA.
 - Post-audit fixes: background resume after the player closes, browser Back
   closing only the player, Static drawing no continuous frames, dead hidden
   icon and unused fullscreen helper removed, history entry consumption on exit,
