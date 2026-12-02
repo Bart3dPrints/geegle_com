@@ -98,7 +98,16 @@ const ALIASES: Record<string, string[]> = {
  * categories, Recently Played and Starred. These IDs are filtered even if a
  * historical restoration or saved-data reference tries to bring them back.
  */
-const EXCLUDED_IDS = new Set(['clpolytrackbutnotflagged', 'clpolytrackbutnotflagged-1']);
+const EXCLUDED_IDS = new Set([
+  'clpolytrackbutnotflagged',
+  'clpolytrackbutnotflagged-1',
+  // Not games: both are 1.9 MB single-file WISP proxy shells presented as the
+  // puzzle "Sandstone". Keeping them would host a filtering bypass on the
+  // Geegle origin and contradict the same rule that keeps GUST disabled. The
+  // raw catalog rows stay for provenance; the files are removed from public/.
+  'clsandstone',
+  'clsandstone-1',
+]);
 
 /** Derived secondary categories for accurate classification. */
 const CATEGORY_ADDITIONS: Record<string, Category[]> = {

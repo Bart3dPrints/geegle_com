@@ -2,15 +2,23 @@
 //
 // The component owns exactly one animation frame loop, pauses when the tab is
 // hidden or a game is open, and draws a single still frame when motion is
-// reduced or low-end mode is active. It never calls setState per frame, never
-// allocates particles in the loop, and caps the device pixel ratio at 1.5.
+// reduced, low-end mode is active, or the device reports a very small core or
+// memory budget. It never calls setState per frame, never allocates particles
+// in the loop, and caps the device pixel ratio at 1.5.
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BackgroundScene } from '../lib/backgroundRenderer';
 import { presetInfo, type InteractiveBackgroundSettings } from '../lib/interactiveBackground';
 
 function isDarkTheme(): boolean {
   return document.documentElement.classList.contains('dark');
+}
+
+/** Two cores or 2 GB or less gets one still frame instead of a 30 fps loop. */
+function weakHardware(): boolean {
+  const cores = navigator.hardwareConcurrency ?? 8;
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  return cores <= 2 || memory <= 2;
 }
 
 export function InteractiveBackground({
@@ -34,9 +42,11 @@ export function InteractiveBackground({
   const sceneRef = useRef<BackgroundScene | null>(null);
   const frameRef = useRef<number | null>(null);
   const pausedRef = useRef(paused);
-  // A preset that declares no animation must never run the frame loop, even
-  // when motion is otherwise allowed. This is what makes Static genuinely static.
-  const stillNow = still || !presetInfo(settings.preset).animated;
+  const [weakHardwareDevice] = useState(weakHardware);
+  // A preset that declares no animation, or a device that reports very little
+  // capacity, must never run the frame loop even when motion is otherwise
+  // allowed. This is what makes Static genuinely static.
+  const stillNow = still || weakHardwareDevice || !presetInfo(settings.preset).animated;
   const stillRef = useRef(stillNow);
   const settingsRef = useRef(settings);
   const startRef = useRef<() => void>(() => {});
@@ -199,6 +209,7 @@ export function InteractiveBackground({
       data-interactive-preview={preview ? 'true' : undefined}
       data-interactive-paused={paused ? 'true' : 'false'}
       data-interactive-still={stillNow ? 'true' : 'false'}
+      data-interactive-weak={weakHardwareDevice ? 'true' : 'false'}
       className={`pointer-events-none ${preview ? 'absolute inset-0 overflow-hidden rounded' : 'fixed inset-0 -z-30'} ${className}`}
       style={{
         opacity: settings.opacity,

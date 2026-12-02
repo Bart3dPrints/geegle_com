@@ -4,7 +4,9 @@
 // if they return:
 //   1. the background frame loop must resume after a player closes;
 //   2. browser Back must close only the player and keep the searched library;
-//   3. the Static preset must draw one frame, not run continuously.
+//   3. the Static preset must draw one frame, not run continuously;
+//   4. repeated launches must not grow the history stack;
+//   5. a device reporting two cores renders a still frame automatically.
 //
 // Usage: node scripts/qa/run9-player-history.mjs [baseUrl]
 // The server must already be running (npm run dev -- --host 127.0.0.1).
@@ -19,7 +21,7 @@ const record = (name, ok, detail = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`);
 };
 
-async function makePage(interactive) {
+async function makePage(interactive, extraInit) {
   const context = await browser.newContext({ viewport: { width: 1366, height: 768 } });
   await context.addInitScript((settings) => {
     localStorage.setItem('geegle-library-notice-dismissed', 'true');
@@ -38,6 +40,7 @@ async function makePage(interactive) {
       return orig.apply(this, args);
     };
   });
+  if (extraInit) await context.addInitScript(extraInit);
   await page.goto(`${BASE}/#games`, { waitUntil: 'networkidle' });
   await page.locator('[data-card-id]').first().waitFor({ state: 'visible', timeout: 20000 });
   return { context, page };
@@ -63,6 +66,7 @@ const particles = {
   const running = await arcsPerSecond(page);
   record('particles draw while the library is idle', running > 50, `${running} arc/s`);
 
+  const baseHistoryLength = await page.evaluate(() => history.length);
   const search = page.locator('input[aria-label="Search games, apps and proxies"]');
   await search.fill('1 (Classic)');
   await search.press('Enter');
@@ -86,6 +90,22 @@ const particles = {
 
   const cards = await page.locator('[data-card-id]').count();
   record('exit restores the searched library', cards > 0 && (await search.inputValue()) === '1 (Classic)', `${cards} cards`);
+
+  // Exit consumes the player entry. The first launch leaves one consumed
+  // forward entry, so length settles at base+1 and must stay there; before the
+  // fix it grew by one on every cycle.
+  const lengths = [await page.evaluate(() => history.length)];
+  for (let cycle = 0; cycle < 2; cycle += 1) {
+    await page.locator('[data-card-id]').first().click();
+    await page.waitForSelector('[data-game-player]', { timeout: 15000 });
+    await page.waitForTimeout(300);
+    await page.locator('[data-player-exit]').click();
+    await page.waitForSelector('[data-game-player]', { state: 'detached', timeout: 15000 });
+    await page.waitForTimeout(500);
+    lengths.push(await page.evaluate(() => history.length));
+  }
+  const stableLength = lengths.every((length) => length === lengths[0]) && lengths[0] <= baseHistoryLength + 1;
+  record('repeated launch/exit does not grow history', stableLength, `base ${baseHistoryLength}, cycles ${lengths.join(',')}`);
   await context.close();
 }
 
@@ -136,6 +156,19 @@ const particles = {
   await page.waitForTimeout(500);
   const stateReopenExit = await page.evaluate(() => history.state);
   record('reopen and exit keeps history clean', stateReopenExit?.geegleView === 'library' && !stateReopenExit?.geeglePlayer, JSON.stringify(stateReopenExit));
+  await context.close();
+}
+
+// --- D. Weak hardware gets a still frame automatically -----------------------
+{
+  const { context, page } = await makePage(particles, () => {
+    Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 2 });
+  });
+  await page.waitForTimeout(700);
+  const weak = await page.getAttribute('[data-interactive-background]', 'data-interactive-weak');
+  const stillWeak = await page.getAttribute('[data-interactive-background]', 'data-interactive-still');
+  const arcs = await arcsPerSecond(page, 1000);
+  record('weak hardware renders a still frame', weak === 'true' && stillWeak === 'true' && arcs === 0, `weak=${weak}, still=${stillWeak}, ${arcs} arc/s`);
   await context.close();
 }
 

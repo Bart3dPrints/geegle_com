@@ -53,6 +53,14 @@ test('the unwanted Poly Track build is gone and Polytrack (working) remains', ()
   assert.match(script, /clpolytrackbutnotflagged/);
 });
 
+test('the two Sandstone proxy shells stay quarantined and out of the shipped library', () => {
+  const catalog = readFileSync(new URL('src/data/catalog.ts', catalogRoot), 'utf8');
+  assert.match(catalog, /'clsandstone'/);
+  assert.match(catalog, /'clsandstone-1'/);
+  assert.equal(files.has('clsandstone.html'), false);
+  assert.equal(files.has('clsandstone(1).html'), false);
+});
+
 test('all four Snow Rider builds stay available with distinct IDs and local files', () => {
   const expected = [
     ['clsnowrider', 'Snow Rider'],

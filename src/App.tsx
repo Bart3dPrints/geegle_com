@@ -1083,16 +1083,15 @@ export default function App() {
   }, [active, activeProxy, youtubeOpen, showLanding, openLanding, closeGame]);
 
   // Exit buttons, tab switches and sign-out close the player without touching
-  // history. Normalize a stale player entry back to the view now on screen.
+  // history. Consume the player entry with a Back traversal instead of
+  // replacing it: replacing would leave a new library entry behind on every
+  // launch, so repeated opening grew history until Back no longer left the
+  // library. The player entry always has a library entry beneath it.
   useEffect(() => {
     if (active || activeProxy || youtubeOpen) return;
     if (!history.state?.geeglePlayer) return;
-    history.replaceState(
-      { geegleView: showLanding ? 'landing' : 'library' },
-      '',
-      location.pathname + location.search
-    );
-  }, [active, activeProxy, youtubeOpen, showLanding]);
+    history.back();
+  }, [active, activeProxy, youtubeOpen]);
 
   // Search indexes are built the first time a search needs them and reused
   // until this account's nicknames change. The landing page never builds them.

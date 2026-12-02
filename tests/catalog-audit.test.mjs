@@ -13,6 +13,10 @@ const unresolvedIds = new Set([
   'clgdwaveover100mb',
   'clprecisionclient',
   'clundertale-gameboy-1',
+  // Quarantined proxy shells, intentionally excluded from the catalog and
+  // removed from public/ (see docs/run9/gust-assessment.md).
+  'clsandstone',
+  'clsandstone-1',
 ]);
 
 test('catalog IDs are unique and local launch paths resolve by exact on-disk name', () => {
