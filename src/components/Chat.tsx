@@ -48,6 +48,8 @@ import {
   amModerator,
   attachmentUrl,
   discardAttachment,
+  releaseAttachment,
+  retryPendingAttachmentReleases,
   prepareAttachment,
   sendImageMessage,
   uploadAttachment,
@@ -945,6 +947,10 @@ export function Chat({
     void amModerator().then((value) => {
       if (!cancelled) setModerator(value);
     });
+    // Finish any attachment release a previous visit could not: a closed tab, a
+    // dropped connection or a failed delete leaves a pending record, and this
+    // pass is what stops it becoming a permanent orphan.
+    void retryPendingAttachmentReleases();
     return () => {
       cancelled = true;
     };
@@ -1399,10 +1405,11 @@ export function Chat({
     const attachmentPath = message.attachment?.path ?? null;
     const ok = await run('unsend', () => unsendMessage(message.id));
     if (ok) {
-      // The message disappears first, then the stored picture is deleted
-      // through the Storage API. A direct SQL delete is refused by the storage
-      // guard, so skipping this step would leave a live signed link behind.
-      if (attachmentPath) await discardAttachment(attachmentPath);
+      // The message disappears first, then the stored picture is released by the
+      // server function (or, when it is not deployed, by the Storage API under
+      // the bucket policy). A direct SQL delete is refused by the storage guard,
+      // so skipping this step would leave a live signed link behind.
+      if (attachmentPath) await releaseAttachment(attachmentPath);
       setMessages((current) => current.filter((row) => row.id !== message.id));
       await refreshConversations();
     }

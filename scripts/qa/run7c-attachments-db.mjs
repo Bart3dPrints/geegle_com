@@ -19,6 +19,8 @@ const STAMP = Date.now().toString(36);
 const accountA = { email: `run7c-img-a-${STAMP}@users.geegle.internal`, password: `pw-${STAMP}-A`, username: `r7cia${STAMP}`.slice(0, 20) };
 const accountB = { email: `run7c-img-b-${STAMP}@users.geegle.internal`, password: `pw-${STAMP}-B`, username: `r7cib${STAMP}`.slice(0, 20) };
 const accountC = { email: `run7c-img-c-${STAMP}@users.geegle.internal`, password: `pw-${STAMP}-C`, username: `r7cic${STAMP}`.slice(0, 20) };
+const accountD = { email: `run7c-img-d-${STAMP}@users.geegle.internal`, password: `pw-${STAMP}-D`, username: `r7cid${STAMP}`.slice(0, 20) };
+const accountE = { email: `run7c-img-e-${STAMP}@users.geegle.internal`, password: `pw-${STAMP}-E`, username: `r7cie${STAMP}`.slice(0, 20) };
 
 // A real 1x1 PNG so storage validates the actual payload, not just the header.
 const PNG = Uint8Array.from(
@@ -126,7 +128,20 @@ async function main() {
   await createAccount(accountA);
   await createAccount(accountB);
   await createAccount(accountC);
-  check('three disposable accounts sign in over the real API', Boolean(accountA.token && accountB.token && accountC.token));
+  await createAccount(accountD);
+  await createAccount(accountE);
+  check(
+    'five disposable accounts sign in over the real API',
+    Boolean(accountA.token && accountB.token && accountC.token && accountD.token && accountE.token),
+  );
+  // Manager rights are an explicit table grant, never a username convention.
+  const promote = await api('/rest/v1/geegle_managers', {
+    method: 'POST',
+    token: SERVICE,
+    key: SERVICE,
+    body: { user_id: accountD.id },
+  });
+  check('a manager grant is inserted for the moderation account', promote.ok, `status ${promote.status}`);
 
   const friendship = await api('/rest/v1/geegle_friendships', {
     method: 'POST',
@@ -303,6 +318,205 @@ async function main() {
 
   const unsignedRemoved = await api(`/rest/v1/geegle_attachment_releases?path=eq.${encodeURIComponent(path)}`, { method: 'DELETE', token: SERVICE, key: SERVICE });
   check('the release record can be cleared once the object is gone', unsignedRemoved.ok, `status ${unsignedRemoved.status}`);
+
+  // --- Run 8.1: server-side release and moderator removal -------------------
+  // A moderator must be able to remove another account's picture and release
+  // the bytes without the uploader being online. Every step below deliberately
+  // avoids accountA's token after the upload.
+  const modPath = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, modPath);
+  const modSent = await rpc(
+    'geegle_chat_send_image',
+    { ...image, p_path: modPath, p_caption: 'moderate me' },
+    accountA.token,
+  );
+  const modMessageId = modSent.data?.messageId ?? modSent.data?.messageid;
+  check('a picture is uploaded for moderation', modSent.ok && Boolean(modMessageId), `status ${modSent.status}`);
+
+  const outsiderModerate = await rpc(
+    'geegle_manager_unsend_message',
+    { p_message: modMessageId, p_reason: 'not my call' },
+    accountE.token,
+  );
+  check(
+    'an ordinary account cannot moderate another account’s message',
+    !outsiderModerate.ok && /not_manager/.test(String(outsiderModerate.data?.message ?? '')),
+    `status ${outsiderModerate.status}`,
+  );
+
+  const moderated = await rpc(
+    'geegle_manager_unsend_message',
+    { p_message: modMessageId, p_reason: 'contains a private detail' },
+    accountD.token,
+  );
+  check('a manager can remove another account’s picture message', moderated.ok, `status ${moderated.status}`);
+  check(
+    'the moderator response names the attachment still owed a release',
+    moderated.data?.attachmentPath === modPath,
+    String(moderated.data?.attachmentPath),
+  );
+
+  const queuedByTrigger = await api(
+    `/rest/v1/geegle_attachment_releases?path=eq.${encodeURIComponent(modPath)}&select=path,status,requested_by,requested_reason`,
+    { token: SERVICE, key: SERVICE },
+  );
+  const modRelease = (queuedByTrigger.data ?? [])[0];
+  check('a moderated picture enters the release queue as pending', modRelease?.status === 'pending', JSON.stringify(modRelease));
+  check('the queue records the uploader and the reason', modRelease?.requested_by === accountA.id && modRelease?.requested_reason === 'moderated', JSON.stringify(modRelease));
+
+  const objectStillThere = await api(`/storage/v1/object/${BUCKET}/${modPath}`, {
+    method: 'HEAD',
+    token: SERVICE,
+    key: SERVICE,
+  });
+  check('moderation alone leaves the object in storage', objectStillThere.ok, `status ${objectStillThere.status}`);
+
+  const outsiderQueue = await rpc('geegle_queue_attachment_release', { p_path: modPath }, accountE.token);
+  check('an outsider cannot queue another account’s attachment', !outsiderQueue.ok, `status ${outsiderQueue.status}`);
+
+  const outsiderComplete = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: modPath, p_error: null },
+    accountE.token,
+  );
+  check('an outsider cannot mark another account’s release complete', !outsiderComplete.ok, `status ${outsiderComplete.status}`);
+
+  const outsiderPending = await rpc('geegle_pending_attachment_releases', {}, accountE.token);
+  check(
+    'an outsider sees no pending releases',
+    Array.isArray(outsiderPending.data) && outsiderPending.data.length === 0,
+    JSON.stringify(outsiderPending.data),
+  );
+
+  const managerPending = await rpc('geegle_pending_attachment_releases', {}, accountD.token);
+  check(
+    'a manager sees the pending release in the queue',
+    Array.isArray(managerPending.data) && managerPending.data.some((row) => row.path === modPath),
+    JSON.stringify(managerPending.data),
+  );
+
+  // A manager's direct Storage API delete must stay refused: Storage resolves
+  // the object through storage.objects, so widening delete would mean letting
+  // managers select every private conversation's pictures. Authorization for a
+  // third-party delete belongs in the server function with the service key.
+  const managerDirect = await api(`/storage/v1/object/${BUCKET}/${modPath}`, {
+    method: 'DELETE',
+    token: accountD.token,
+  });
+  check('a manager cannot bypass the server function with a direct storage delete', !managerDirect.ok, `status ${managerDirect.status}`);
+
+  const callRelease = (token, path) =>
+    api('/functions/v1/release-attachment', { method: 'POST', token, body: { path } });
+
+  const outsiderRelease = await callRelease(accountE.token, modPath);
+  check('an outsider is refused by the release function', outsiderRelease.status === 403, `status ${outsiderRelease.status}`);
+
+  // The uploader's session is never used after the upload: the moderator's own
+  // call authorizes the delete server-side.
+  const managerRelease = await callRelease(accountD.token, modPath);
+  check(
+    'the server function releases a moderated picture without the uploader',
+    managerRelease.ok && managerRelease.data?.released === true,
+    `status ${managerRelease.status} ${JSON.stringify(managerRelease.data)}`,
+  );
+
+  const managerUnavailable = await callRelease(ANON, modPath);
+  check('the release function requires a session', managerUnavailable.status === 401, `status ${managerUnavailable.status}`);
+
+  const modObjectGone = await api(`/storage/v1/object/${BUCKET}/${modPath}`, {
+    method: 'HEAD',
+    token: SERVICE,
+    key: SERVICE,
+  });
+  check('the moderated object is actually gone from storage', !modObjectGone.ok, `status ${modObjectGone.status}`);
+
+  const modLinkAfter = await signUrl(accountB.token, modPath);
+  check('a link minted before moderation stops resolving', !modLinkAfter.ok, `status ${modLinkAfter.status}`);
+
+  const completed = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: modPath, p_error: null },
+    accountD.token,
+  );
+  check('the release is recorded as released', completed.data?.status === 'released', JSON.stringify(completed.data));
+
+  const completedAgain = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: modPath, p_error: null },
+    accountD.token,
+  );
+  check('a duplicate completion is idempotent', completedAgain.ok && completedAgain.data?.status === 'released', JSON.stringify(completedAgain.data));
+
+  const replay = await callRelease(accountD.token, modPath);
+  check(
+    'a duplicate release request is idempotent',
+    replay.ok && replay.data?.already === true,
+    `status ${replay.status} ${JSON.stringify(replay.data)}`,
+  );
+
+  const afterDuplicate = await api(`/storage/v1/object/${BUCKET}/${modPath}`, {
+    method: 'HEAD',
+    token: SERVICE,
+    key: SERVICE,
+  });
+  check('a duplicate release does not resurrect the object', !afterDuplicate.ok, `status ${afterDuplicate.status}`);
+
+  // A failed attempt is recorded, not swallowed, and the row stays retryable.
+  const retryPath = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, retryPath);
+  const retrySent = await rpc(
+    'geegle_chat_send_image',
+    { ...image, p_path: retryPath, p_caption: 'retry me' },
+    accountA.token,
+  );
+  const retryMessageId = retrySent.data?.messageId ?? retrySent.data?.messageid;
+  await rpc('geegle_chat_unsend', { p_message: retryMessageId }, accountA.token);
+
+  const uploaderPending = await rpc('geegle_pending_attachment_releases', {}, accountA.token);
+  check(
+    'the uploader sees their own pending release after an unsend',
+    Array.isArray(uploaderPending.data) && uploaderPending.data.some((row) => row.path === retryPath),
+    JSON.stringify(uploaderPending.data),
+  );
+
+  const failedAttempt = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: retryPath, p_error: 'network dropped mid-delete' },
+    accountA.token,
+  );
+  check(
+    'a failed attempt increments the attempt count and stays pending',
+    failedAttempt.data?.status === 'pending' && failedAttempt.data?.attempts === 1,
+    JSON.stringify(failedAttempt.data),
+  );
+
+  const stillPending = await rpc('geegle_pending_attachment_releases', {}, accountA.token);
+  const retryRow = (Array.isArray(stillPending.data) ? stillPending.data : []).find(
+    (row) => row.path === retryPath,
+  );
+  check(
+    'the pending row carries the recorded failure so a retry can resume',
+    retryRow?.attempts === 1 && /network dropped/.test(String(retryRow?.lastError)),
+    JSON.stringify(retryRow),
+  );
+
+  const resumed = await api(`/storage/v1/object/${BUCKET}/${retryPath}`, {
+    method: 'DELETE',
+    token: accountA.token,
+  });
+  check('the interrupted release resumes on the next attempt', resumed.ok, `status ${resumed.status}`);
+  const resumedDone = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: retryPath, p_error: null },
+    accountA.token,
+  );
+  check('the resumed release is recorded as released', resumedDone.data?.status === 'released', JSON.stringify(resumedDone.data));
+
+  const outsiderDelete = await api(`/storage/v1/object/${BUCKET}/${retryPath}`, {
+    method: 'DELETE',
+    token: accountE.token,
+  });
+  check('an outsider still cannot delete a released path', !outsiderDelete.ok, `status ${outsiderDelete.status}`);
 
   // --- forwarding ----------------------------------------------------------
   const group = await rpc('geegle_chat_create_group', { p_title: `Run 7C images ${STAMP}` }, accountA.token);

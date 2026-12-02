@@ -1,7 +1,29 @@
 # Geegle release backlog
 
-Last updated: 1 December 2026, Run 8
+Last updated: 1 December 2026, Run 8.1
 (`fix/run8-production-repair`, draft PR #40).
+
+## Run 8.1 status (1 December 2026)
+
+Attachment release is now complete rather than uploader-dependent. Migration
+`0024` adds a durable release queue (owner, state, attempts, last error), the
+missing moderation entry point `geegle_manager_unsend_message`, and the RPCs a
+client needs to queue, enumerate and complete a release; the `release-attachment`
+edge function performs the privileged delete with a key the browser never sees.
+Deletion is proven against the object (service-role HEAD returns 400 after) and
+against a previously minted signed link, not against metadata. Attachments
+77/77, notifications 37/37, unit tests 438 pass / 6 skip / 0 fail.
+
+The production schema was finally inspected read-only through the Supabase
+integration: **18 tables, 37 functions, 6 recorded migrations**, sharing `public`
+with an unrelated client-site app. A production-equivalent fixture was built and
+the whole 24-file chain was replayed against it: **24/24 clean**, 18→45 tables,
+2→134 functions, and the result matches a clean install on 789 normalized schema
+lines. Data survives (only 0009's documented forward-text purge and regenerated
+save revisions differ), and a dump/restore reproduces the data fingerprint
+exactly. Production is still untouched and needs owner authorization.
+
+See `docs/run81/run81-report.md` and `docs/run81/audit-handoff.md`.
 
 ## Run 8 status (1 December 2026)
 

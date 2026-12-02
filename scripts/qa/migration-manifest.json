@@ -1,5 +1,5 @@
 {
-  "generatedFor": "Run 8 (1 December 2026)",
+  "generatedFor": "Run 8.1 (1 December 2026)",
   "notes": [
     "Probes must be monotonic: true once the migration is applied and never true before it.",
     "requires is documentation plus a hard check when the earlier file is still pending.",
@@ -286,6 +286,21 @@
         "select exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'geegle_attachment_releases')",
         "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_release_attachment')",
         "select relrowsecurity from pg_class where oid = 'public.geegle_attachment_releases'::regclass"
+      ]
+    },
+    {
+      "version": "0024",
+      "file": "0024_geegle_run81_attachment_release_worker.sql",
+      "owner": "Run 8",
+      "requires": [
+        "0023"
+      ],
+      "probes": [
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_queue_attachment_release')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_pending_attachment_releases')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_complete_attachment_release')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_manager_unsend_message')",
+        "select exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'geegle_attachment_releases' and column_name = 'status')"
       ]
     }
   ]
