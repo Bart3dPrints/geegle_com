@@ -87,11 +87,39 @@ const scoped = (frame) => frame.evaluate(() => Object.fromEntries(
     .map((key) => [key.replace(/^geegle-game:[^:]+:[^:]+:/, ''), localStorage.getItem(key)]),
 ));
 
+async function dismissDialogs(page) {
+  // Signing in can surface the account reminder / release notice, which covers
+  // the grid with a modal. A real visitor would dismiss it before playing.
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const overlay = page.locator('.fixed.inset-0.z-50').first();
+    if (!(await overlay.count())) return;
+    const dismiss = overlay
+      .getByRole('button', { name: /got it|dismiss|close|later|skip|not now|ok/i })
+      .first();
+    if (await dismiss.count()) await dismiss.click({ timeout: 5000 }).catch(() => {});
+    else await page.keyboard.press('Escape').catch(() => {});
+    await page.waitForTimeout(250);
+  }
+}
+
 async function launch(page) {
-  await page.locator('#library-search').fill(TITLE);
+  // The library applies the filter on submit, not on every keystroke, so the
+  // title has to be committed with Enter before the card exists.
+  await dismissDialogs(page);
+  const search = page.locator('#library-search');
+  await search.fill(TITLE);
+  await search.press('Enter');
   const play = page.getByRole('button', { name: `Play ${TITLE}`, exact: true }).first();
-  await play.waitFor({ timeout: 10000 });
-  await play.click({ timeout: 10000 });
+  await play.waitFor({ timeout: 15000 });
+  // The first launch of a session can pause behind the reminder; answer it and
+  // let the pending launch continue rather than treating the overlay as a
+  // failure of the game.
+  await play.click({ timeout: 8000 }).catch(() => undefined);
+  await page.waitForTimeout(500);
+  await dismissDialogs(page);
+  if (!(await page.locator(`iframe[title="${TITLE}"]`).count())) {
+    await play.click({ timeout: 8000 }).catch(() => undefined);
+  }
   await page.waitForSelector(`iframe[title="${TITLE}"]`, { timeout: 30000 });
   let frame = null;
   for (let attempt = 0; attempt < 20 && !frame; attempt += 1) {
@@ -121,7 +149,20 @@ function progress(value) {
 }
 
 // ---- Session A: play, make progress, exit (which uploads) -----------------
-const contextA = await browser.newContext();
+// A real visitor dismisses the "Please wait" reminder once; the harness turns
+// it off up front so a modal cannot sit between the test and the card it clicks.
+async function freshContext() {
+  const context = await browser.newContext();
+  await context.addInitScript(() => {
+    localStorage.setItem('geegle-account-reminder-off', '1');
+    localStorage.setItem('geegle-entry-ok', '1');
+    // The guest reminder gates the first launch of a session; pre-answer it.
+    sessionStorage.setItem('geegle-account-reminder-dismissed', '1');
+  });
+  return context;
+}
+
+const contextA = await freshContext();
 const pageA = await contextA.newPage();
 pageA.on('dialog', (dialog) => dialog.accept());
 await library(pageA);
@@ -168,7 +209,7 @@ if (admin && userA) {
 await contextA.close();
 
 // ---- Session B: same account, fresh browser ------------------------------
-const contextB = await browser.newContext();
+const contextB = await freshContext();
 const pageB = await contextB.newPage();
 pageB.on('dialog', (dialog) => dialog.accept());
 await library(pageB);
@@ -214,7 +255,7 @@ await exit(pageB);
 await contextB.close();
 
 // ---- Account C: separate account must not see A's progress --------------
-const contextC = await browser.newContext();
+const contextC = await freshContext();
 const pageC = await contextC.newPage();
 pageC.on('dialog', (dialog) => dialog.accept());
 await library(pageC);

@@ -88,6 +88,11 @@ export async function loadMyServerReports(): Promise<ServerReport[]> {
 
 export async function amManager(): Promise<boolean> {
   if (!isSupabaseConfigured) return false;
+  // A signed-out visitor has no manager rights, so ask the server only when
+  // there is a session. Without this guard the guest page fired an authenticated
+  // RPC on every load and logged a 401.
+  const { data: session } = await supabase.auth.getSession();
+  if (!session.session) return false;
   const { data, error } = await supabase.rpc('geegle_is_manager');
   return !error && data === true;
 }
