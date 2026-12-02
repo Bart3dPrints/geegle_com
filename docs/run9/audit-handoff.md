@@ -11,16 +11,20 @@ test contract for an independent auditor.
 - Base: `origin/main` `f931e6925c576532ea5817095da7693e9caaf4ec`
 - Code checkpoints: `0807736` (PR #40) and upstream `d1a31cc` (PR #42), merged into this branch
 - Audit history: first audit at `a4fe74503c1aa34e613bf4138204a1781cc0f4bc`;
-  its fixes are `709d30d` plus a small dead-code cleanup on the branch tip.
-- Exact audited code HEAD: the newest commit touching `src/` or `scripts/` on
-  this branch (stated in the audit request and the final delivery). This handoff
-  file is committed on top of that code candidate in a docs-only commit; a
-  commit cannot contain its own SHA.
+  its fixes are `709d30d`. Second audit at
+  `fd78cc8b6f08becbc24a788d2b1c59475cc4260b`; its fixes are the current code
+  tip.
+- Exact audited code HEAD: the newest commit touching `src/`, `tests/` or
+  `scripts/` on this branch (stated in the audit request and the final
+  delivery). This handoff file is committed on top of that code candidate in a
+  docs-only commit; a commit cannot contain its own SHA.
 - Post-audit fixes: background resume after the player closes, browser Back
   closing only the player, Static drawing no continuous frames, dead hidden
-  icon and unused fullscreen helper removed, and documentation corrections
-  (Krillion exit corner, card counts, wallpaper precedence, bundled-game
-  isolation claim)
+  icon and unused fullscreen helper removed, history entry consumption on exit,
+  automatic still frame on weak hardware, Sandstone proxy shells quarantined
+  (excluded + files removed), GUST evidence corrected, and documentation
+  corrections (Krillion exit corner, card counts, wallpaper precedence,
+  bundled-game isolation claim)
 - Worktree: `.run9` (do not use the older root checkout)
 - Production is **not** running this branch. Production currently serves
   V1.5.0. Do not describe localhost results as production verification.
@@ -37,8 +41,8 @@ npm run build
 npm run build:offline
 ```
 
-Expected: typecheck 0, lint 0 errors (3 pre-existing warnings), 446 tests with
-440 pass/6 skip/0 fail, both builds exit 0. The 6 skips are presence tests that
+Expected: typecheck 0, lint 0 errors (3 pre-existing warnings), 447 tests with
+441 pass/6 skip/0 fail, both builds exit 0. The 6 skips are presence tests that
 need two isolated authenticated accounts; do not mark them passed. PR #42 also
 ships `scripts/qa/run9-apps-verify.mjs` for the three real browsers.
 
@@ -52,7 +56,7 @@ npm run dev -- --host 127.0.0.1 --port 4319
 
 The existing preview may be on 4318; confirm it is the Run 9 worktree before
 using it. `node scripts/qa/run9-player-history.mjs [baseUrl]` rechecks the
-post-audit player-history and background-lifecycle fixes (13 assertions).
+post-audit player-history and background-lifecycle fixes (15 assertions).
 
 ## What to verify by observation
 

@@ -79,6 +79,17 @@ render, while guess advancement is proven in both Krillion applications. The
 production site still serves V1.5.0 and does not contain this player, so
 deployed Run 9 behaviour is unverified until an authorized deployment.
 
+### 3.1 Sandstone catalogue quarantine
+
+The second audit found that two entries (`clsandstone`, `clsandstone-1`) are not
+the puzzle game their card and artwork imply. Both files are 1.9 MB single-file
+WISP proxy shells (`U.ProxyFrame`, public relay endpoints) served same-origin;
+the card opened a Sandstone-branded browser, not a game. This is the same
+filtering-bypass class as GUST, so the entries are quarantined: the IDs are
+added to the catalog exclusion list, the two HTML files are removed from
+`public/`, and a regression test asserts both facts. Raw catalogue rows are
+kept for provenance; no other game is affected and no artwork was deleted.
+
 ## 4. Startup animation
 
 The existing handwritten wordmark remains the startup sequence. Settings >
@@ -132,7 +143,8 @@ code path but were not measured on a Chromebook.
 ### 5.1 Fixes from the first independent audit
 
 The first independent audit reproduced three user-visible defects; all are
-fixed on this branch and re-checked in Chromium at 1366x768 (13/13 checks):
+fixed on this branch and re-checked in Chromium at 1366x768 (the browser script
+now runs 15 checks including the second-audit fixes):
 
 - the background frame loop now resumes after the player closes (1710 arc/s
   idle, 0 during the game, 1710 after exit);
@@ -146,6 +158,22 @@ wrapper exits top-left (only the external players exit bottom-left), rendered
 card counts are virtualization-dependent, the wallpaper precedence is described
 accurately, and the same-origin bundled-game isolation claim is corrected.
 
+### 5.2 Fixes from the second independent audit
+
+- **History growth.** Exiting a player now consumes its history entry with a
+  Back traversal instead of replacing it in place. The length settles at
+  base + 1 after the first launch and no longer grows across three
+  launch/exit cycles; the handoff's browser check asserts this.
+- **Sandstone quarantine.** Both proxy-shell entries are excluded from the
+  catalog and their files removed from `public/` (section 3.1).
+- **Weak hardware.** A device reporting two cores or 2 GB or less now draws a
+  single still frame automatically, in addition to reduced motion and the manual
+  low-end setting (`data-interactive-weak="true"`, `data-interactive-still="true"`).
+- **GUST evidence.** The assessment now states that all four supplied extracts
+  are capped at 1,000,000 characters, that the GUST extract ends mid-base64 and
+  contains no terminal `</html>`, and that earlier line counts refer to these
+  same extracts. The BLOCKED decision is unchanged.
+
 ## 6. `file://`
 
 `npm run build:offline` creates `Geegle-offline.html` by inlining the app JS/CSS
@@ -153,10 +181,11 @@ and rewriting root-relative asset requests to `./public/`. It opens from a real
 `file:///.../Geegle-offline.html` URL in Chromium:
 
 - title `Geegle`, protocol `file:`;
-- 63 cards;
+- the full guest catalog rendered (visible card count depends on
+  virtualization);
 - `1 (Classic)` launched in the player with iframe
   `./public/games/cl1.html`;
-- game rendered at full viewport; exit restored 63 cards;
+- game rendered at full viewport; exit restored the library and its search;
 - no page errors or JavaScript console errors.
 
 One expected failed request remains: the legacy `cl1.html` wrapper requests
@@ -209,11 +238,11 @@ steps are in `production-rollout.md`.
 |---|---|---|
 | Typecheck | `npm run typecheck` | exit 0 |
 | Lint | `npm run lint` | 0 errors, 3 pre-existing react-refresh warnings |
-| Unit/integration | `bun test tests` | 446 tests: 440 pass, 6 skip, 0 fail, 8088 assertions |
-| Production build | `npm run build` | exit 0; entry 1,136.03 kB / **316.87 kB gzip** |
+| Unit/integration | `bun test tests` | 447 tests: 441 pass, 6 skip, 0 fail, 8088 assertions |
+| Production build | `npm run build` | exit 0; entry ~1,137 kB / **~317 kB gzip** |
 | Offline build | `npm run build:offline` | exit 0; 1.44 MB single HTML |
 | Migration rehearsal | `bash scripts/qa/run82-rehearsal.sh` | 25/25 both shapes; unrelated unchanged; exit 0 |
-| `file://` boot | Playwright `file://` URL | 63 cards, local game, exit, no JS errors |
+| `file://` boot | Playwright `file://` URL | full guest library, local game, exit, no JS errors |
 | Production read-only | Supabase integration | 18/22 table split, 37/8 function split, 6 legacy rows, counts above |
 | Production site reachable | `curl -I` + Playwright | HTTP 200, title Geegle, V1.5.0; Run 9 not deployed |
 
@@ -238,4 +267,5 @@ steps are in `production-rollout.md`.
 
 Recommended release PR: this branch (`run9/complete`), after owner review of the
 production migration gate. Do not merge or deploy automatically. The exact
-candidate SHA is recorded in `audit-handoff.md` and the PR description.
+candidate SHA is stated in the final delivery and the PR description (the
+handoff file cannot contain the SHA of the commit that contains it).

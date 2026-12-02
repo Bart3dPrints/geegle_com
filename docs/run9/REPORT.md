@@ -42,10 +42,12 @@ below, the harness records **0 console errors from Geegle's own document**.
 All four are the same thing: the **GUST browser-in-a-browser** — one static
 HTML file with acorn 8.14.0 + acorn-walk 8.3.4 vendored inline (MIT) for an AST
 location rewriter, and `libcurl.js` 0.7.4 (LGPL v3) compiled from Emscripten as
-its HTTP engine over the WISP WebSocket protocol. `GUST.html` is 9,311 lines;
-the other three are 8,027 lines each and differ from one another by **two
-lines only** — the `<title>` ("Everythingle", "Krillion", "Krillion
-Unlimited") and the libcurl glue line — plus the trailing newline. Dependencies
+its HTTP engine over the WISP WebSocket protocol. `GUST.html` is 9,311 lines in
+the supplied 1,000,000-character extract; the other three are 8,027 lines each
+and differ from one another by **two lines only** — the `<title>`
+("Everythingle", "Krillion", "Krillion Unlimited") and the libcurl glue line —
+plus the trailing newline. All four extracts are capped, so none is a complete
+document. Dependencies
 at runtime: `cdn.jsdelivr.net/npm/iso-639-1@2.1.11`, Font Awesome 6.7.2,
 Google Fonts, and a WISP relay (`wss://wisp.mercurywork.shop/`,
 `wss://anura.pro/`, `wss://wisp.terbiumon.top/wisp/`).
@@ -103,7 +105,7 @@ kept, and Run 9 adds no GUST artifact, bundle or vendored copy — asserted by
 - `bun run build` — exit 0
 - `bun test tests` — 439 pass, 6 skip, 0 fail (446 tests, 64 files). These
   counts are from PR #42's branch; the merged `run9/complete` branch adds one
-  test and reports 440 pass, 6 skip, 0 fail.
+  test and reports 441 pass, 6 skip, 0 fail (447 tests).
 - `scripts/qa/run9-apps-verify.mjs` — Chromium/Firefox/WebKit: 3 PASS, 1 BLOCKED
 - New assertions in `tests/run7b-external.test.mjs` cover both fixes;
   `tests/changelog.test.mjs` now records the merged #41 release.
