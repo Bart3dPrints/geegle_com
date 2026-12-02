@@ -634,6 +634,57 @@ export function createSaveSession(
   };
 }
 
+/**
+ * Exports this account's cloud save without touching local game storage. Used
+ * by the library information menu, so save management does not need a player
+ * toolbar.
+ */
+export async function exportCloudSave(
+  gameId: string,
+  launchPath: string,
+  userId: string | null,
+): Promise<SaveResult & { json?: string }> {
+  if (!userId || !isSupabaseConfigured) return { ok: false, error: 'Sign in to manage cloud saves.' };
+  const adapter = adapterFor(gameId, launchPath);
+  if (!adapter) return { ok: false, error: 'This game does not keep a Geegle save.' };
+  try {
+    const row = await saveRemote(userId, gameId).read();
+    if (!row || isResetMarker(row.save_data)) {
+      return { ok: false, error: 'No cloud save has been recorded for this game yet.' };
+    }
+    const snapshot = adapter.validate(row.save_data, userId);
+    return { ok: true, json: JSON.stringify(snapshot, null, 2) };
+  } catch (error) {
+    return { ok: false, error: describe(error) };
+  }
+}
+
+/**
+ * Imports a Geegle save file into this account's cloud row. The file is
+ * validated by the same adapter the player uses; local storage is untouched,
+ * so a failed import can never destroy the device's progress.
+ */
+export async function importCloudSave(
+  gameId: string,
+  launchPath: string,
+  userId: string | null,
+  json: string,
+): Promise<SaveResult> {
+  if (!userId || !isSupabaseConfigured) return { ok: false, error: 'Sign in to manage cloud saves.' };
+  const adapter = adapterFor(gameId, launchPath);
+  if (!adapter) return { ok: false, error: 'This game does not keep a Geegle save.' };
+  try {
+    const snapshot = adapter.validate(JSON.parse(json), userId);
+    const remote = saveRemote(userId, gameId);
+    const row = await remote.read();
+    const next = await remote.write(snapshot, row?.revision ?? null, row?.epoch ?? null);
+    if (!next) return { ok: false, error: 'Cloud progress changed on another device. Reload and try again.' };
+    return { ok: true, uploaded: true };
+  } catch (error) {
+    return { ok: false, error: describe(error) };
+  }
+}
+
 export function startCloudSync(
   gameId: string,
   launchPath: string,

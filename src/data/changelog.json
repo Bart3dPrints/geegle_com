@@ -2,6 +2,11 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 41,
+      "mergedAt": "2026-12-02T03:30:34Z",
+      "summary": "The consolidated Run 8 release lands on current main: library, player, chat and cloud-save repairs together."
+    },
+    {
       "pr": 33,
       "mergedAt": "2026-12-01T12:37:25Z",
       "summary": "Faster first paint, fewer mounted cards and a lighter default appearance."

@@ -163,7 +163,7 @@ export const PROXY_SERVICES: ProxyService[] = [
       ...remote('Server 1', 'https://gust-browser.vercel.app/'),
       available: false,
       unavailableReason:
-        'This address now serves the GUST Patcher, a build tool, not a browser. Geegle does not host GUST: it is an unrestricted proxy with an AGPL-3.0 licence and a bundled Discord token client. See docs/run7/7B.md.',
+        'This address now serves the GUST Patcher, a build tool, not a browser. Geegle does not host GUST: its build needs a public WISP relay and includes a Discord user-token client, which Geegle will not run for visitors.',
     }],
   },
 ];

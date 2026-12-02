@@ -27,3 +27,7 @@ supabase/.temp/
 
 # Run 7A performance screenshots are reproducible from scripts/perf
 scripts/perf/results/*.png
+
+# Generated single-file build (open it from disk; rebuild with npm run build:offline)
+Geegle-offline.html
+.offline-build/

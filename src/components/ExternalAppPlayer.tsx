@@ -1,58 +1,47 @@
 // Dedicated player for external applications and proxy pages.
 //
-// This is intentionally separate from GamePlayer (which owns cloud saves and is
-// coordinated with Run 7D). External content has no Geegle save, no Geegle
-// storage bridge and no address bar: it renders one destination in one iframe,
-// with a minimal way back, reload, fullscreen and (for remote sites) open in a
-// new tab. The component mounts only for the active destination.
+// External content gets the whole viewport. The only persistent Geegle chrome
+// is an exit control (bottom-left, where external sites commonly keep their own
+// top-left navigation) and a fullscreen toggle (top-right). Title, destination
+// and source attribution live in the library information menu. Failure panels
+// keep Retry and Open in a new tab because those are genuine error recovery,
+// not routine chrome.
 
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  ArrowLeft,
-  ExternalLink,
-  Loader2,
-  Maximize2,
-  RefreshCw,
-  ShieldCheck,
-  Star,
-} from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import type { GameEntry } from '../types';
-import {
-  externalFramePolicy,
-  openExternalDestination,
-} from '../lib/externalFrame';
-
-const clusterButton =
-  'inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-black/60 text-white/90 backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+import { externalFramePolicy, openExternalDestination } from '../lib/externalFrame';
+import { assetUrl, IS_FILE_PROTOCOL } from '../lib/offline';
+import { PlayerExitButton, PlayerFullscreenButton, PlayerNotice } from './PlayerControls';
+import { usePlayerFullscreen } from '../hooks/usePlayerFullscreen';
 
 export function ExternalAppPlayer({
   entry,
   proxy,
   onExit,
-  onToggleFavorite,
-  isFavorite,
 }: {
   entry: GameEntry | null;
   proxy: { url: string; title: string } | null;
   onExit: () => void;
-  onToggleFavorite?: () => void;
-  isFavorite?: boolean;
 }) {
   const rawUrl = entry?.path ?? proxy?.url ?? '';
   const title = entry?.title ?? proxy?.title ?? 'External app';
   const policy = externalFramePolicy(rawUrl);
+  const rootRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [nonce, setNonce] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
   const [probeFailed, setProbeFailed] = useState(false);
+  const fullscreen = usePlayerFullscreen(rootRef);
+  const frameSource = policy ? assetUrl(policy.src) : '';
 
   useEffect(() => {
     setLoaded(false);
     setSlow(false);
     setProbeFailed(false);
-    if (!policy?.remote) return;
+    if (!policy?.remote || IS_FILE_PROTOCOL) return;
 
     // A cross-origin frame fires load even for the browser's error page. Probe
     // the destination separately (no-cors, metadata only) so a network failure
@@ -93,12 +82,8 @@ export function ExternalAppPlayer({
         animate={{ opacity: 1 }}
         transition={{ duration: 0.15 }}
       >
-        <p className="max-w-md text-sm text-neutral-300">
-          {title} has an address Geegle cannot open safely.
-        </p>
-        <button className="btn-secondary" onClick={onExit}>
-          Back to library
-        </button>
+        <p className="max-w-md text-sm text-neutral-300">{title} has an address Geegle cannot open safely.</p>
+        <button className="btn-secondary" onClick={onExit}>Back to library</button>
       </motion.div>
     );
   }
@@ -110,18 +95,9 @@ export function ExternalAppPlayer({
     setNonce((value) => value + 1);
   };
 
-  const fullscreen = () => {
-    try {
-      void frameRef.current?.requestFullscreen?.().catch(() => {
-        /* Fullscreen can be refused by the browser or the embedding context. */
-      });
-    } catch {
-      /* Older browsers may expose fullscreen without returning a promise. */
-    }
-  };
-
   return (
     <motion.div
+      ref={rootRef}
       className="fixed inset-0 z-50 bg-neutral-950"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -132,8 +108,8 @@ export function ExternalAppPlayer({
       <div className="absolute inset-0">
         <iframe
           ref={frameRef}
-          key={`${policy.src}:${nonce}`}
-          src={policy.src}
+          key={`${frameSource}:${nonce}`}
+          src={frameSource}
           title={title}
           className="h-full w-full border-0 bg-white"
           sandbox={policy.sandbox}
@@ -145,56 +121,11 @@ export function ExternalAppPlayer({
         />
       </div>
 
-      <div className="absolute bottom-3 left-3 z-20 flex min-w-0 max-w-[calc(100%-12rem)] items-center gap-2">
-        <button
-          className={clusterButton}
-          onClick={onExit}
-          aria-label="Back to library"
-          title="Back to library"
-        >
-          <ArrowLeft size={18} />
-        </button>
-        <div className="min-w-0 rounded-md border border-white/15 bg-black/60 px-3 py-1.5 text-white backdrop-blur">
-          <p className="max-w-[42vw] truncate text-sm font-medium sm:max-w-[32rem]">{title}</p>
-          <p className="flex items-center gap-1 truncate text-[11px] text-white/70">
-            <ShieldCheck size={12} aria-hidden="true" />
-            {policy.remote ? `External site · ${policy.host}` : 'Bundled app · isolated from your session'}
-          </p>
-        </div>
+      <div className="absolute bottom-3 left-3 z-20">
+        <PlayerExitButton onClick={onExit} />
       </div>
-
-      <div className="absolute bottom-3 right-3 z-20 flex shrink-0 items-center gap-1.5">
-        {entry && onToggleFavorite && (
-          <button
-            className={clusterButton}
-            onClick={onToggleFavorite}
-            aria-label="Toggle favorite"
-            aria-pressed={isFavorite}
-            title="Favorite"
-          >
-            <Star size={16} className={isFavorite ? 'fill-white text-white' : ''} />
-          </button>
-        )}
-        <button className={clusterButton} onClick={reload} aria-label="Reload" title="Reload">
-          <RefreshCw size={16} />
-        </button>
-        {policy.remote && (
-          <button
-            className={clusterButton}
-            onClick={() => {
-              // A popup blocker can refuse this; do not reload the application
-              // as a misleading fallback for a separate action.
-              openExternalDestination(policy.src);
-            }}
-            aria-label="Open in a new tab"
-            title="Open in a new tab"
-          >
-            <ExternalLink size={16} />
-          </button>
-        )}
-        <button className={clusterButton} onClick={fullscreen} aria-label="Fullscreen" title="Fullscreen">
-          <Maximize2 size={16} />
-        </button>
+      <div className="absolute right-3 top-3 z-20">
+        <PlayerFullscreenButton isFullscreen={fullscreen.isFullscreen} onClick={() => void fullscreen.toggle()} />
       </div>
 
       {!loaded && (
@@ -207,17 +138,12 @@ export function ExternalAppPlayer({
       )}
 
       {(probeFailed || (slow && !loaded)) && (
-        <div className="absolute inset-x-3 bottom-3 z-20 mx-auto max-w-xl rounded-lg border border-white/15 bg-neutral-900/95 p-3 text-center text-sm text-neutral-200 shadow-lg">
+        <div className="absolute inset-x-3 bottom-16 z-20 mx-auto max-w-xl rounded-lg border border-white/15 bg-neutral-900/95 p-3 text-center text-sm text-neutral-200 shadow-lg">
           <p>{probeFailed ? `${title} did not answer.` : `${title} is taking longer than expected.`}</p>
           <div className="mt-2 flex flex-wrap justify-center gap-2">
             <button className="btn-secondary" onClick={reload}>Retry</button>
             {policy.remote && (
-              <button
-                className="btn-secondary"
-                onClick={() => {
-                  openExternalDestination(policy.src);
-                }}
-              >
+              <button className="btn-secondary" onClick={() => { openExternalDestination(policy.src); }}>
                 Open in a new tab
               </button>
             )}
@@ -225,6 +151,8 @@ export function ExternalAppPlayer({
           </div>
         </div>
       )}
+
+      {fullscreen.message && <PlayerNotice>{fullscreen.message}</PlayerNotice>}
     </motion.div>
   );
 }

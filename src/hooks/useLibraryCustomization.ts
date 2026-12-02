@@ -72,6 +72,7 @@ import {
   validateCollectionName,
   type CollectionMember,
 } from '../lib/collections';
+import { exportCloudSave, importCloudSave as writeCloudSave } from '../lib/cloudSaves';
 import type { InfoMenuActions } from '../components/GameInfoMenu';
 import type { CardSize, CardView } from '../components/GameCard';
 
@@ -551,6 +552,27 @@ export function useLibraryCustomization({
   const randomFrom = (entries: GameEntry[]): GameEntry | null =>
     entries.length ? entries[Math.floor(Math.random() * entries.length)] : null;
 
+  // Save management used to live in the player toolbar. It now belongs to the
+  // library information menu, so the player keeps only exit and fullscreen.
+  const exportSaveFor = useCallback(async (game: GameEntry): Promise<string> => {
+    const result = await exportCloudSave(game.id, game.path, userId);
+    if (!result.ok || !result.json) return result.error ?? 'Nothing to export yet.';
+    const blob = new Blob([result.json], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `${game.id}-save.json`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    return 'Save file downloaded.';
+  }, [userId]);
+
+  const importSaveFor = useCallback(async (game: GameEntry, file: File): Promise<string> => {
+    const result = await writeCloudSave(game.id, game.path, userId, await file.text());
+    return result.ok
+      ? 'Save imported. It will load the next time you open the game.'
+      : result.error ?? 'Import failed.';
+  }, [userId]);
+
   const buildInfo = (game: GameEntry): InfoMenuActions => ({
     signedIn,
     isFavorite: favorites.includes(game.id),
@@ -589,6 +611,8 @@ export function useLibraryCustomization({
     onReset: () => {
       /* Reset appears only when Run 5 reports verified support. */
     },
+    onExportSave: signedIn ? () => exportSaveFor(game) : undefined,
+    onImportSave: signedIn ? (file) => importSaveFor(game, file) : undefined,
   });
 
   // The information menu's actions are rebuilt only when their inputs change,
@@ -605,6 +629,8 @@ export function useLibraryCustomization({
     collections,
     onLaunch,
     onToggleFavorite,
+    exportSaveFor,
+    importSaveFor,
   ];
   const infoCache = useRef<{ signature: unknown[]; map: Map<string, InfoMenuActions> }>({
     signature: [],

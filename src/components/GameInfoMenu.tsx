@@ -11,6 +11,7 @@ import { createPortal } from 'react-dom';
 import {
   Check,
   Copy,
+  Download,
   Flag,
   Gamepad2,
   ListPlus,
@@ -18,6 +19,7 @@ import {
   RotateCcw,
   Share2,
   Star,
+  Upload,
   X,
 } from 'lucide-react';
 import type { GameEntry } from '../types';
@@ -49,6 +51,18 @@ export interface InfoMenuActions {
   onShare: () => void;
   onReport: () => void;
   onReset: () => void;
+  /** Cloud-only save export/import; no player toolbar is required. */
+  onExportSave?: () => Promise<string>;
+  onImportSave?: (file: File) => Promise<string>;
+}
+
+function destinationOf(game: GameEntry): string {
+  if (!/^https?:\/\//.test(game.path)) return 'Bundled in this library';
+  try {
+    return new URL(game.path).host;
+  } catch {
+    return 'External site';
+  }
 }
 
 function categoryNames(game: GameEntry): string {
@@ -80,6 +94,9 @@ export function GameInfoMenu({
   const [saved, setSaved] = useState<'nickname' | 'note' | null>(null);
   const [pendingStars, setPendingStars] = useState<number | null>(null);
   const [collectionId, setCollectionId] = useState('');
+  const [saveBusy, setSaveBusy] = useState(false);
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const importRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setNickname(actions.nickname ?? '');
@@ -184,6 +201,9 @@ export function GameInfoMenu({
           <p className="mt-0.5 truncate text-xs text-[var(--geegle-muted)]">{categoryNames(game)}</p>
           <p className="mt-1 text-xs text-[var(--geegle-muted)]" data-card-rating>
             {ratingLabel(actions.aggregate)}
+          </p>
+          <p className="mt-0.5 truncate text-[11px] text-[var(--geegle-muted)]" title={game.source ?? destinationOf(game)} data-card-source>
+            {destinationOf(game)}{game.source ? ` · ${game.source}` : ''}
           </p>
         </div>
         <button type="button" onClick={onClose} aria-label="Close details" className="rounded p-1 hover:bg-[var(--geegle-elevated)]">
@@ -325,6 +345,63 @@ export function GameInfoMenu({
             <p className="text-xs text-[var(--geegle-muted)]">Sign in to keep private notes.</p>
           )}
         </div>
+
+        {actions.signedIn && (actions.onExportSave || actions.onImportSave) && (
+          <div className="mb-3 rounded border border-[var(--geegle-border)] p-2" data-card-save-management>
+            <p className="mb-1 text-xs text-[var(--geegle-muted)]">Cloud save</p>
+            <div className="flex flex-wrap gap-2">
+              {actions.onExportSave && (
+                <button
+                  type="button"
+                  className="btn-secondary py-1.5 text-xs"
+                  disabled={saveBusy}
+                  onClick={async () => {
+                    setSaveBusy(true);
+                    setSaveMessage(null);
+                    try {
+                      setSaveMessage(await actions.onExportSave!());
+                    } finally {
+                      setSaveBusy(false);
+                    }
+                  }}
+                >
+                  <Download size={14} /> Export save
+                </button>
+              )}
+              {actions.onImportSave && (
+                <>
+                  <button
+                    type="button"
+                    className="btn-secondary py-1.5 text-xs"
+                    disabled={saveBusy}
+                    onClick={() => importRef.current?.click()}
+                  >
+                    <Upload size={14} /> Import save
+                  </button>
+                  <input
+                    ref={importRef}
+                    type="file"
+                    accept="application/json,.json"
+                    className="hidden"
+                    onChange={async (event) => {
+                      const file = event.target.files?.[0];
+                      event.target.value = '';
+                      if (!file) return;
+                      setSaveBusy(true);
+                      setSaveMessage(null);
+                      try {
+                        setSaveMessage(await actions.onImportSave!(file));
+                      } finally {
+                        setSaveBusy(false);
+                      }
+                    }}
+                  />
+                </>
+              )}
+            </div>
+            {saveMessage && <p className="mt-1 text-[11px] text-[var(--geegle-muted)]" role="status">{saveMessage}</p>}
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-2 border-t border-[var(--geegle-border)] pt-3">
           <button type="button" className="btn-secondary py-1.5 text-xs" onClick={actions.onShare} data-tutorial="card-share" data-card-share>

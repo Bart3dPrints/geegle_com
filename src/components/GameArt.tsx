@@ -10,6 +10,7 @@ import { Image } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { artworkFor } from '../data/artworkManifest';
 import { scheduleArtworkLoad } from '../lib/artworkQueue';
+import { assetUrl } from '../lib/offline';
 import type { GameEntry } from '../types';
 
 function ArtworkImage({ url, className }: { url?: string; className: string }) {
@@ -55,7 +56,7 @@ function ArtworkImage({ url, className }: { url?: string; className: string }) {
 
   return (
     <img
-      src={ready ? url : undefined}
+      src={ready ? assetUrl(url) : undefined}
       alt=""
       loading="lazy"
       decoding="async"

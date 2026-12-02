@@ -1,4 +1,5 @@
 import { installStorageGuard } from './lib/storageGuard';
+import { supportsStorageServices } from './lib/offline';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
@@ -11,7 +12,7 @@ installStorageGuard();
 // The service worker injects the per-account storage shim into local game
 // documents (see public/geegle-sw.js). Registration is best-effort: without it
 // games still run, they just do not get cloud saves.
-if ('serviceWorker' in navigator) {
+if (supportsStorageServices()) {
   navigator.serviceWorker.register('/geegle-sw.js').catch(() => { /* unsupported context */ });
 }
 

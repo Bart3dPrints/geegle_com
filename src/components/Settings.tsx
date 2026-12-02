@@ -32,6 +32,7 @@ import { DEFAULT_THEME_ID, THEME_PRESETS } from '../theme/palette';
 import { previewTheme } from '../theme/apply';
 import { prepareWallpaper } from '../lib/wallpaper';
 import { AdvancedAppearance } from './settings/AdvancedAppearance';
+import { InteractiveBackgroundSettings } from './settings/InteractiveBackgroundSettings';
 import { DayNightSettings } from './settings/DayNightSettings';
 import { PerformancePanel } from './settings/PerformancePanel';
 import { PasswordInput } from './PasswordInput';
@@ -650,6 +651,7 @@ export function Settings({
                 <div data-tutorial="appearance-typography">
                   <AdvancedAppearance draft={draft} applyDraft={applyDraft} />
                 </div>
+                <InteractiveBackgroundSettings draft={draft} applyDraft={applyDraft} />
                 <div data-tutorial="appearance-colors">
                   <GroupHeading
                     onReset={() => applyDraft({ background: null, card: null })}

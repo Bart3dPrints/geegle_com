@@ -95,6 +95,7 @@ const ReportIssueDialog = deferred(
   lazy(() => import('./components/ReportIssueDialog').then((module) => ({ default: module.ReportIssueDialog }))),
 );
 import { WallpaperLayer } from './components/WallpaperLayer';
+import { InteractiveBackground } from './components/InteractiveBackground';
 import { useLibraryCustomization } from './hooks/useLibraryCustomization';
 import { applyAdvancedAppearance } from './theme/advanced';
 import { resolveRendering } from './lib/performanceSettings';
@@ -1450,6 +1451,13 @@ export default function App() {
       style={{ backgroundColor: effectiveWallpaper ? 'transparent' : 'var(--geegle-bg)' }}
     >
       <WallpaperLayer rendering={rendering} />
+      {appearance.interactive.enabled && !rendering.wallpaper && (
+        <InteractiveBackground
+          settings={appearance.interactive}
+          paused={Boolean(active || activeProxy || youtubeOpen)}
+          still={!rendering.animations || rendering.lowEnd}
+        />
+      )}
       {rendering.ambient && (
         <AmbientLayer
           palette={ambientPalette}
@@ -1991,8 +1999,6 @@ export default function App() {
             setActive(null);
             setActiveProxy(null);
           }}
-          onToggleFavorite={() => active && toggleFav(active.id)}
-          isFavorite={active ? favorites.includes(active.id) : false}
         />
       ) : (
         <GamePlayer
@@ -2004,8 +2010,6 @@ export default function App() {
             setActive(null);
             setActiveProxy(null);
           }}
-          onToggleFavorite={() => active && toggleFav(active.id)}
-          isFavorite={active ? favorites.includes(active.id) : false}
           registerSaveHandle={(handle) => {
             saveHandleRef.current = handle;
           }}
