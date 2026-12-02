@@ -302,6 +302,19 @@
         "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_manager_unsend_message')",
         "select exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'geegle_attachment_releases' and column_name = 'status')"
       ]
+    },
+    {
+      "version": "0025",
+      "file": "0025_geegle_run82_attachment_hardening.sql",
+      "owner": "Run 8",
+      "requires": [
+        "0024"
+      ],
+      "probes": [
+        "select exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'geegle_attachment_releases' and column_name = 'next_attempt_at')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_requeue_attachment_release')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_attachment_release_backlog')"
+      ]
     }
   ]
 }

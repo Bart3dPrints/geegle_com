@@ -490,13 +490,19 @@ async function main() {
     JSON.stringify(failedAttempt.data),
   );
 
-  const stillPending = await rpc('geegle_pending_attachment_releases', {}, accountA.token);
-  const retryRow = (Array.isArray(stillPending.data) ? stillPending.data : []).find(
-    (row) => row.path === retryPath,
+  // The failure is durable in the row (visible to the operator) even though the
+  // account-facing queue hides it until the backoff elapses.
+  const retryRowResponse = await api(
+    `/rest/v1/geegle_attachment_releases?path=eq.${encodeURIComponent(retryPath)}&select=status,attempts,last_error,next_attempt_at`,
+    { token: SERVICE, key: SERVICE },
   );
+  const retryRow = (retryRowResponse.data ?? [])[0];
   check(
     'the pending row carries the recorded failure so a retry can resume',
-    retryRow?.attempts === 1 && /network dropped/.test(String(retryRow?.lastError)),
+    retryRow?.status === 'pending' &&
+      retryRow?.attempts === 1 &&
+      /network dropped/.test(String(retryRow?.last_error)) &&
+      Boolean(retryRow?.next_attempt_at),
     JSON.stringify(retryRow),
   );
 
@@ -517,6 +523,223 @@ async function main() {
     token: accountE.token,
   });
   check('an outsider still cannot delete a released path', !outsiderDelete.ok, `status ${outsiderDelete.status}`);
+
+  // --- Run 8.2: release authorization, verification and retry limits --------
+  const livePath = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, livePath);
+  const liveSent = await rpc(
+    'geegle_chat_send_image',
+    { ...image, p_path: livePath, p_caption: 'still visible' },
+    accountA.token,
+  );
+  const liveMessageId = liveSent.data?.messageId ?? liveSent.data?.messageid;
+  check(
+    'a live picture message is sent for the release-guard checks',
+    liveSent.ok && Boolean(liveMessageId),
+    `status ${liveSent.status}`,
+  );
+
+  const liveQueue = await rpc('geegle_queue_attachment_release', { p_path: livePath }, accountA.token);
+  check(
+    'a visible picture cannot be queued for release',
+    !liveQueue.ok && /attachment_in_use/.test(String(liveQueue.data?.message ?? '')),
+    `status ${liveQueue.status}`,
+  );
+
+  const liveComplete = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: livePath, p_error: null },
+    accountA.token,
+  );
+  check(
+    'a visible picture cannot be marked released',
+    liveComplete.data?.status !== 'released',
+    `status ${liveComplete.status} ${JSON.stringify(liveComplete.data)}`,
+  );
+  const noReleaseRow = await api(
+    `/rest/v1/geegle_attachment_releases?path=eq.${encodeURIComponent(livePath)}&select=path`,
+    { token: SERVICE, key: SERVICE },
+  );
+  check(
+    'no release is recorded for a visible picture',
+    (noReleaseRow.data ?? []).length === 0,
+    JSON.stringify(noReleaseRow.data),
+  );
+  const liveStillStored = await api(`/storage/v1/object/${BUCKET}/${livePath}`, {
+    method: 'HEAD',
+    token: SERVICE,
+    key: SERVICE,
+  });
+  check('the visible picture survives the refused release', liveStillStored.ok, `status ${liveStillStored.status}`);
+
+  // A client claim without proof does not mark a row released.
+  const claimPath = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, claimPath);
+  const claimSent = await rpc('geegle_chat_send_image', { ...image, p_path: claimPath }, accountA.token);
+  const claimMessageId = claimSent.data?.messageId ?? claimSent.data?.messageid;
+  await rpc('geegle_chat_unsend', { p_message: claimMessageId }, accountA.token);
+  const falseClaim = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: claimPath, p_error: null },
+    accountA.token,
+  );
+  check(
+    'a bare claim of success is verified, not recorded as released',
+    falseClaim.data?.status === 'pending' && falseClaim.data?.verified === true,
+    JSON.stringify(falseClaim.data),
+  );
+  const claimRow = await api(
+    `/rest/v1/geegle_attachment_releases?path=eq.${encodeURIComponent(claimPath)}&select=status,last_error`,
+    { token: SERVICE, key: SERVICE },
+  );
+  check(
+    'the release stays pending with the reason recorded',
+    (claimRow.data ?? [])[0]?.status === 'pending' &&
+      (claimRow.data ?? [])[0]?.last_error === 'object_still_present',
+    JSON.stringify(claimRow.data),
+  );
+
+  const claimDeleted = await api(`/storage/v1/object/${BUCKET}/${claimPath}`, {
+    method: 'DELETE',
+    token: accountA.token,
+  });
+  check('the uploader deletes the claimed object', claimDeleted.ok, `status ${claimDeleted.status}`);
+  const verified = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: claimPath, p_error: null },
+    accountA.token,
+  );
+  check(
+    'a verified delete is recorded as released',
+    verified.data?.status === 'released' && verified.data?.verified === true,
+    JSON.stringify(verified.data),
+  );
+
+  // A row already marked released is not trusted if the object is present again.
+  await upload(SERVICE, claimPath);
+  const resurrected = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: claimPath, p_error: null },
+    accountD.token,
+  );
+  check(
+    'a released row with a present object is reopened, not trusted',
+    resurrected.data?.status === 'pending',
+    JSON.stringify(resurrected.data),
+  );
+  await api(`/storage/v1/object/${BUCKET}/${claimPath}`, { method: 'DELETE', token: SERVICE, key: SERVICE });
+  const reopened = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: claimPath, p_error: null },
+    accountD.token,
+  );
+  check('the reopened release is released once the object is gone', reopened.data?.status === 'released', JSON.stringify(reopened.data));
+
+  // A failure backs off instead of spinning.
+  const backoffPath = `${conversationId}/${crypto.randomUUID()}.png`;
+  await upload(accountA.token, backoffPath);
+  const backoffSent = await rpc('geegle_chat_send_image', { ...image, p_path: backoffPath }, accountA.token);
+  await rpc(
+    'geegle_chat_unsend',
+    { p_message: backoffSent.data?.messageId ?? backoffSent.data?.messageid },
+    accountA.token,
+  );
+  const backoffFailure = await rpc(
+    'geegle_complete_attachment_release',
+    { p_path: backoffPath, p_error: 'gateway timeout' },
+    accountA.token,
+  );
+  check(
+    'a failure is recorded with a future retry time',
+    backoffFailure.data?.status === 'pending' && Boolean(backoffFailure.data?.nextAttemptAt),
+    JSON.stringify(backoffFailure.data),
+  );
+  const hiddenDuringBackoff = await rpc('geegle_pending_attachment_releases', {}, accountA.token);
+  check(
+    'a failing release is not retried before its backoff elapses',
+    !(Array.isArray(hiddenDuringBackoff.data) ? hiddenDuringBackoff.data : []).some(
+      (row) => row.path === backoffPath,
+    ),
+    JSON.stringify(hiddenDuringBackoff.data),
+  );
+  const managerBacklog = await rpc('geegle_attachment_release_backlog', {}, accountD.token);
+  const backlogRow = (Array.isArray(managerBacklog.data) ? managerBacklog.data : []).find(
+    (row) => row.path === backoffPath,
+  );
+  check(
+    'a manager sees the waiting release with its error',
+    backlogRow?.attempts === 1 && /gateway timeout/.test(String(backlogRow?.lastError)),
+    JSON.stringify(backlogRow),
+  );
+  const outsiderRequeue = await rpc(
+    'geegle_requeue_attachment_release',
+    { p_path: backoffPath },
+    accountE.token,
+  );
+  check(
+    'an ordinary account cannot reset a failing release',
+    !outsiderRequeue.ok && /not_manager/.test(String(outsiderRequeue.data?.message ?? '')),
+    `status ${outsiderRequeue.status}`,
+  );
+  const managerRequeue = await rpc(
+    'geegle_requeue_attachment_release',
+    { p_path: backoffPath },
+    accountD.token,
+  );
+  check('a manager can requeue a failing release', managerRequeue.ok, `status ${managerRequeue.status}`);
+  const dueAgain = await rpc('geegle_pending_attachment_releases', {}, accountA.token);
+  check(
+    'the requeued release is due again for its owner',
+    (Array.isArray(dueAgain.data) ? dueAgain.data : []).some((row) => row.path === backoffPath),
+    JSON.stringify(dueAgain.data),
+  );
+
+  // Queue paths are validated, never arbitrary.
+  const queueTraversal = await rpc('geegle_queue_attachment_release', { p_path: '../escape.png' }, accountA.token);
+  check(
+    'a path with traversal is refused by the queue',
+    !queueTraversal.ok && /attachment_invalid/.test(String(queueTraversal.data?.message ?? '')),
+    `status ${queueTraversal.status}`,
+  );
+  const unknownQueue = await rpc(
+    'geegle_queue_attachment_release',
+    { p_path: `${conversationId}/${crypto.randomUUID()}.png` },
+    accountA.token,
+  );
+  check(
+    'an unknown path is refused by the queue',
+    !unknownQueue.ok && /attachment_unknown/.test(String(unknownQueue.data?.message ?? '')),
+    `status ${unknownQueue.status}`,
+  );
+
+  const anonCanRelease = await api('/rest/v1/rpc/geegle_can_release_attachment', {
+    method: 'POST',
+    body: { p_path: claimPath },
+    key: ANON,
+    token: ANON,
+  });
+  check(
+    'the release authorization helper is not callable anonymously',
+    !anonCanRelease.ok,
+    `status ${anonCanRelease.status}`,
+  );
+
+  // Moderation writes an audit row. `geegle_mod_history` is moderator-only, and
+  // this account holds the manager grant instead, so the row is read with the
+  // service role rather than widening either role.
+  const audit = await api(
+    `/rest/v1/geegle_moderation_actions?target_message=eq.${modMessageId}&select=action,target_message,reason,moderator_id`,
+    { token: SERVICE, key: SERVICE },
+  );
+  const auditRow = (audit.data ?? [])[0];
+  check(
+    'the moderator removal is written to the moderation history',
+    auditRow?.action === 'remove_message' &&
+      auditRow?.target_message === modMessageId &&
+      /private detail/.test(String(auditRow?.reason)) &&
+      auditRow?.moderator_id === accountD.id,
+    JSON.stringify(auditRow),
+  );
 
   // --- forwarding ----------------------------------------------------------
   const group = await rpc('geegle_chat_create_group', { p_title: `Run 7C images ${STAMP}` }, accountA.token);

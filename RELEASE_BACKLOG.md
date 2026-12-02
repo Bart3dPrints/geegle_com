@@ -1,7 +1,41 @@
-# Geegle release backlog
+# Release backlog
 
-Last updated: 1 December 2026, Run 8.1
+Last updated: 2 December 2026, Run 8.2
 (`fix/run8-production-repair`, draft PR #40).
+
+## Run 8.2 status (2 December 2026)
+
+Attachment release is now verified rather than asserted. Migration `0025` makes
+the release authorization queue-backed (a live message can never be released),
+replaces client-claimed completion with a read of `storage.objects`, adds bounded
+exponential backoff with a manager-only backlog and requeue, and records manager
+removals in the moderation history. The release edge function requires a queued
+row, checks the conversation prefix, re-checks storage instead of trusting a
+`released` row, and fails closed on listing errors. The moderator unsend control
+is wired into the message menu for accounts the database names as managers.
+Attachments + moderation **98/98**, notifications 37/37, unit tests 444 (438
+pass, 6 skip, 0 fail), typecheck 0, lint 0 errors, build 306.32 kB gzip entry.
+
+The production rehearsal was rebuilt from read-only introspection instead of the
+two-function fixture: 18 exact tables, 45 real function signatures/owners/ACLs,
+77 policies, both buckets, the realtime set, the six legacy history rows and
+synthetic data at production counts. The full chain now applies **25/25** to the
+production-shaped database and to an empty one, with unrelated client-site
+objects unchanged and Geegle row counts preserved.
+
+**New release blocker:** production records no repository migration and 30 of the
+37 shared function bodies differ from the repository's 0001-0008 definitions, so
+replaying those files would silently replace live behaviour. Rollout is gated on
+per-function review (`docs/run82/production-rollout.md`). Production is still
+untouched and needs owner authorization.
+
+Not verified in this run: actual gameplay cloud saves, two-client Realtime and
+presence, browser review of the moderator dialog and responsive layouts,
+ratings/library/settings passes, catalog integrity, GUST gameplay, and any
+performance measurement.
+
+See `docs/run82/run82-report.md`, `docs/run82/task-manifest.md` and
+`docs/run82/audit-handoff.md`.
 
 ## Run 8.1 status (1 December 2026)
 

@@ -1115,6 +1115,8 @@ export interface PendingAttachmentRelease {
   conversationId: string | null;
   attempts: number;
   lastError: string | null;
+  /** Set while the release is waiting for its next bounded retry. */
+  nextAttemptAt: string | null;
 }
 
 /** Records that one stored picture still owes a release. Idempotent. */
@@ -1123,16 +1125,29 @@ export async function queueAttachmentRelease(path: string): Promise<void> {
   await call<unknown>('geegle_queue_attachment_release', { p_path: path });
 }
 
-/** Reports the outcome of one release attempt. Idempotent in both directions. */
+/**
+ * Reports the outcome of one release attempt. Idempotent in both directions.
+ *
+ * With an error the server records the failure and its bounded backoff. Without
+ * one the server does NOT take the claim on trust: it reads storage.objects and
+ * reports `released` only when the object is verifiably gone. The answer is the
+ * verified status, so the client never shows a release the server could not
+ * confirm.
+ */
 export async function completeAttachmentRelease(
   path: string,
   error?: string,
-): Promise<void> {
-  if (!isSupabaseConfigured) return;
-  await call<unknown>('geegle_complete_attachment_release', {
-    p_path: path,
-    p_error: error ?? null,
-  });
+): Promise<'released' | 'pending' | 'unknown'> {
+  if (!isSupabaseConfigured) return 'pending';
+  const result = await call<{ status?: unknown }>(
+    'geegle_complete_attachment_release',
+    { p_path: path, p_error: error ?? null },
+  );
+  if (!result.ok) return 'pending';
+  const status = text(result.data?.status);
+  if (status === 'released') return 'released';
+  if (status === 'unknown') return 'unknown';
+  return 'pending';
 }
 
 /** Everything this account (or a manager) still owes a release for. */
@@ -1152,6 +1167,7 @@ export async function pendingAttachmentReleases(): Promise<PendingAttachmentRele
         conversationId: nullableText(entry.conversationId),
         attempts: Number(entry.attempts ?? 0),
         lastError: nullableText(entry.lastError),
+        nextAttemptAt: nullableText(entry.nextAttemptAt),
       };
     })
     .filter((entry): entry is PendingAttachmentRelease => Boolean(entry));
@@ -1197,22 +1213,21 @@ export async function releaseAttachment(path: string): Promise<'released' | 'pen
       serverAttempted = false;
     }
 
-    if (serverReleased) {
-      await completeAttachmentRelease(path);
-      return 'released';
-    }
+    if (serverReleased) return 'released';
+    // The function answered `pending`: it either recorded the retry itself or
+    // refused the path. Do not loop against it from here.
+    if (serverAttempted) return 'pending';
 
-    // Direct Storage API delete: server-enforced by the bucket policy.
+    // Direct Storage API delete: server-enforced by the bucket policy. The
+    // outcome is verified server-side by completeAttachmentRelease; a 2xx delete
+    // response alone is never reported to the reader as proof.
     const { error } = await supabase.storage.from(ATTACHMENT_BUCKET).remove([path]);
     if (!error) {
-      await completeAttachmentRelease(path);
-      return 'released';
+      const verified = await completeAttachmentRelease(path);
+      return verified === 'released' ? 'released' : 'pending';
     }
 
-    await completeAttachmentRelease(
-      path,
-      error.message || (serverAttempted ? 'server_release_failed' : 'release_failed'),
-    );
+    await completeAttachmentRelease(path, error.message || 'release_failed');
     return 'pending';
   })();
 
@@ -1492,6 +1507,17 @@ export interface ModerationAction {
 export async function amModerator(): Promise<boolean> {
   if (!isSupabaseConfigured) return false;
   const { data, error } = await supabase.rpc('geegle_is_moderator');
+  return !error && data === true;
+}
+
+/**
+ * Whether this account holds the manager grant. Asked of the database with the
+ * account's own session; the interface never infers it. The server re-checks it
+ * on every privileged action, so hiding a control is ergonomics, not security.
+ */
+export async function amManager(): Promise<boolean> {
+  if (!isSupabaseConfigured) return false;
+  const { data, error } = await supabase.rpc('geegle_is_manager');
   return !error && data === true;
 }
 
