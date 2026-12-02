@@ -10,7 +10,9 @@ test contract for an independent auditor.
 - Branch: `run9/complete`
 - Base: `origin/main` `f931e6925c576532ea5817095da7693e9caaf4ec`
 - Code checkpoints: `0807736` (PR #40) and upstream `d1a31cc` (PR #42), merged into this branch
-- Exact audited HEAD: `__CANDIDATE_SHA__`
+- Exact audited code HEAD: `a4fe74503c1aa34e613bf4138204a1781cc0f4bc`
+  (this handoff file is committed on top of that candidate in a docs-only
+  commit; the audited code is the commit above)
 - Worktree: `.run9` (do not use the older root checkout)
 - Production is **not** running this branch. Production currently serves
   V1.5.0. Do not describe localhost results as production verification.
