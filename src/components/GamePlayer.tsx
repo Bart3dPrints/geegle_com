@@ -758,7 +758,7 @@ export function GamePlayer({
               });
             }}
             onError={() => setLoadFailed(true)}
-            allow="autoplay; fullscreen; gamepad; pointer-lock"
+            allow="autoplay; fullscreen; gamepad"
           />
         )}
       </div>

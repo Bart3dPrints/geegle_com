@@ -2,6 +2,11 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 41,
+      "mergedAt": "2026-12-02T03:30:34Z",
+      "summary": "External apps now open with a reliable player: Krillion reports when it is ready instead of staying on a loading line, and the player no longer asks for an invalid browser permission."
+    },
+    {
       "pr": 33,
       "mergedAt": "2026-12-01T12:37:25Z",
       "summary": "Faster first paint, fewer mounted cards and a lighter default appearance."

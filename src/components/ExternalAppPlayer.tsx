@@ -138,7 +138,7 @@ export function ExternalAppPlayer({
           className="h-full w-full border-0 bg-white"
           sandbox={policy.sandbox}
           referrerPolicy="no-referrer"
-          allow="autoplay; fullscreen; gamepad; pointer-lock"
+          allow="autoplay; fullscreen; gamepad"
           allowFullScreen
           onLoad={() => setLoaded(true)}
           onError={() => setSlow(true)}
