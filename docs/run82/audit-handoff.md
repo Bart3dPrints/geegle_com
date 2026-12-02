@@ -95,3 +95,11 @@ restores from the image's own `postgres` database (see `ensure_aux`).
   catalog recount, no GUST gameplay, and **no performance measurement**.
 - Production was read-only throughout: no migration, no function deploy, no
   merge.
+
+## Audit status
+
+No independent audit has been performed. An auditor agent was requested against
+`a935e7d` on 2 December 2026 and the runtime rejected the spawn with
+`freebuff_catalog_stale` ("This model list is out of date"), the same failure
+recorded in Run 8.1. The implementer does not certify this work as audited; this
+gate is **PENDING** until an independent session runs the checks above.
