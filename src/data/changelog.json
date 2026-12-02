@@ -2,9 +2,14 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 42,
+      "mergedAt": "2026-12-02T21:56:18Z",
+      "summary": "Run 9: verify and repair the four external applications"
+    },
+    {
       "pr": 41,
       "mergedAt": "2026-12-02T03:30:34Z",
-      "summary": "The consolidated Run 8 release lands on current main: library, player, chat and cloud-save repairs together."
+      "summary": "External apps now open with a reliable player: Krillion reports when it is ready instead of staying on a loading line, and the player no longer asks for an invalid browser permission."
     },
     {
       "pr": 33,

@@ -286,7 +286,7 @@ export function GamePlayer({
             className="h-full w-full border-0"
             onLoad={() => setLoaded(true)}
             onError={() => setLoadFailed(true)}
-            allow="autoplay; fullscreen; gamepad; pointer-lock"
+            allow="autoplay; fullscreen; gamepad"
             allowFullScreen
           />
         )}

@@ -13,7 +13,7 @@ procedural backgrounds with Appearance controls and pause/reduced-motion/DPR
 limits. It also builds `Geegle-offline.html`, which opens from a real `file://`
 URL and launches a local game while keeping its sibling `public/` assets.
 
-Verified locally: typecheck 0, lint 0 errors, 444 tests (438 pass, 6 skip,
+Verified locally: typecheck 0, lint 0 errors, 446 tests (440 pass, 6 skip,
 0 fail), production build 316.87 kB gzip entry, offline build 1.44 MB. Player,
 startup, backgrounds, Everythingle, Krillion and Krillion Backup have screenshots
 and observable interaction evidence in `docs/evidence/run9/`. GUST remains

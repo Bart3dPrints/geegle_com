@@ -9,7 +9,7 @@ test contract for an independent auditor.
 - Repository: `https://github.com/Bart3dPrints/geegle_com`
 - Branch: `run9/complete`
 - Base: `origin/main` `f931e6925c576532ea5817095da7693e9caaf4ec`
-- Code checkpoint before audit: `0807736` (merge of PR #40)
+- Code checkpoints: `0807736` (PR #40) and upstream `d1a31cc` (PR #42), merged into this branch
 - Exact audited HEAD: `__CANDIDATE_SHA__`
 - Worktree: `.run9` (do not use the older root checkout)
 - Production is **not** running this branch. Production currently serves
@@ -27,9 +27,10 @@ npm run build
 npm run build:offline
 ```
 
-Expected: typecheck 0, lint 0 errors (3 pre-existing warnings), 444 tests with
-438 pass/6 skip/0 fail, both builds exit 0. The 6 skips are presence tests that
-need two isolated authenticated accounts; do not mark them passed.
+Expected: typecheck 0, lint 0 errors (3 pre-existing warnings), 446 tests with
+440 pass/6 skip/0 fail, both builds exit 0. The 6 skips are presence tests that
+need two isolated authenticated accounts; do not mark them passed. PR #42 also
+ships `scripts/qa/run9-apps-verify.mjs` for the three real browsers.
 
 For browser work, Playwright is available at the workspace-level
 `node_modules/playwright/index.mjs`; Chromium is installed. Start a server on

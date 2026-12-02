@@ -14,6 +14,11 @@ production.
   migrations `0023`–`0025`, `release-attachment`, chat safety and Run 8/8.1/8.2
   evidence. Only the changelog notes and generated JSON conflicted; both
   histories were kept.
+- final integration — merge of `origin/main` `d1a31cc` (PR #42), preserving the
+  three-engine external-app verification and its two real fixes: the invalid
+  `pointer-lock` permission was removed from both players, and the Krillion
+  wrapper fallback no longer leaves a permanent loading line when Firefox does
+  not deliver the embed's `ready` message.
 - PR #25 and #27 remain open/conflicting, but their functional history is already
   on main (`6a94ef3`, `e779378`, `03dc871`, `a5a4987`); no unique source change
   was discarded or blindly merged.
@@ -62,9 +67,14 @@ Each was opened from the actual local library, not by pasting a URL.
 | Krillion Backup | **PASS (local interaction)** | `https://krillionunlimited.org/` loaded; DIVE IN and typed input worked; a deliberately wrong answer for the cliff prompt was rejected with “no sonar return, try again” (correct rejection, not a false success claim) |
 | GUST | **BLOCKED** | Supplied GUST bundles are not a safe integrable library. See `gust-assessment.md`. Card remains disabled with a user-facing reason; no endpoint invented; Bull-33 remains withdrawn |
 
-These are local-browser results against the Run 9 branch. The production site
-still serves V1.5.0 and does not contain this player, so production behaviour is
-unverified until an authorized deployment.
+These are local-browser results against the Run 9 branch. They are corroborated
+by PR #42's independent harness (`scripts/qa/run9-apps-verify.mjs`), which
+records 3 PASS / 1 BLOCKED in Chromium, Firefox and WebKit and adds the
+Chromium/Firefox/WebKit evidence directories under `../evidence/run9/`. That
+harness still does not complete a Wordle guess; the board, keyboard and rules
+render, while guess advancement is proven in both Krillion applications. The
+production site still serves V1.5.0 and does not contain this player, so
+deployed Run 9 behaviour is unverified until an authorized deployment.
 
 ## 4. Startup animation
 
@@ -174,7 +184,7 @@ steps are in `production-rollout.md`.
 |---|---|---|
 | Typecheck | `npm run typecheck` | exit 0 |
 | Lint | `npm run lint` | 0 errors, 3 pre-existing react-refresh warnings |
-| Unit/integration | `bun test tests` | 444 tests: 438 pass, 6 skip, 0 fail, 8088 assertions |
+| Unit/integration | `bun test tests` | 446 tests: 440 pass, 6 skip, 0 fail, 8088 assertions |
 | Production build | `npm run build` | exit 0; entry 1,136.03 kB / **316.87 kB gzip** |
 | Offline build | `npm run build:offline` | exit 0; 1.44 MB single HTML |
 | Migration rehearsal | `bash scripts/qa/run82-rehearsal.sh` | 25/25 both shapes; unrelated unchanged; exit 0 |

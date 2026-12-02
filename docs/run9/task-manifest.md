@@ -1,6 +1,6 @@
 # Run 9 — task manifest
 
-Branch: `run9/complete` (detached worktree `.run9`, based on `origin/main` `f931e69`).
+Branch: `run9/complete` (worktree `.run9`, based on `origin/main` `f931e69`, then integrated `origin/main` `d1a31cc` / PR #42).
 Status vocabulary: **VERIFIED**, **IMPLEMENTED BUT UNVERIFIED**, **BLOCKED**, **NOT STARTED**.
 Production was inspected read-only only. No production migration, function deployment, merge or site deployment was performed.
 
@@ -22,6 +22,7 @@ Production was inspected read-only only. No production migration, function deplo
 | Production function reconciliation | VERIFIED read-only | 37 Geegle functions: 7 byte-identical to 0001–0008, 30 differ; 20 last-defined in 0001–0008 reviewed; 17 superseded by 0009–0025; 8 unrelated-app functions untouched; no unpublished hotfix |
 | Production-shaped migration rehearsal | VERIFIED in isolated Docker database | 25/25 migrations on production-shaped fixture and on empty DB; unrelated app objects unchanged; `scripts/qa/run82-rehearsal.sh` exit 0 |
 | PR 40 integration | VERIFIED locally | Merge commit preserves migrations 0023–0025, release function, chat safety and Run 8 docs; typecheck/lint/tests/build pass |
+| PR 42 integration | VERIFIED locally | Merged latest main; preserves the pointer-lock removal and Krillion load fallback; 3-engine external checks imported; no upstream fix dropped |
 
 ## Checked, but not fully verifiable here
 
