@@ -1,7 +1,88 @@
-# Geegle release backlog
+# Release backlog
 
-Last updated: 1 December 2026, Run 7G
-(`release/run7-integrated`, draft PR #39).
+Last updated: 2 December 2026, Run 8.2
+(`fix/run8-production-repair`, draft PR #40).
+
+## Run 8.2 status (2 December 2026)
+
+Attachment release is now verified rather than asserted. Migration `0025` makes
+the release authorization queue-backed (a live message can never be released),
+replaces client-claimed completion with a read of `storage.objects`, adds bounded
+exponential backoff with a manager-only backlog and requeue, and records manager
+removals in the moderation history. The release edge function requires a queued
+row, checks the conversation prefix, re-checks storage instead of trusting a
+`released` row, and fails closed on listing errors. The moderator unsend control
+is wired into the message menu for accounts the database names as managers.
+Attachments + moderation **98/98**, notifications 37/37, unit tests 444 (438
+pass, 6 skip, 0 fail), typecheck 0, lint 0 errors, build 306.32 kB gzip entry.
+
+The production rehearsal was rebuilt from read-only introspection instead of the
+two-function fixture: 18 exact tables, 45 real function signatures/owners/ACLs,
+77 policies, both buckets, the realtime set, the six legacy history rows and
+synthetic data at production counts. The full chain now applies **25/25** to the
+production-shaped database and to an empty one, with unrelated client-site
+objects unchanged and Geegle row counts preserved.
+
+**New release blocker:** production records no repository migration and 30 of the
+37 shared function bodies differ from the repository's 0001-0008 definitions, so
+replaying those files would silently replace live behaviour. Rollout is gated on
+per-function review (`docs/run82/production-rollout.md`). Production is still
+untouched and needs owner authorization.
+
+Not verified in this run: actual gameplay cloud saves, two-client Realtime and
+presence, browser review of the moderator dialog and responsive layouts,
+ratings/library/settings passes, catalog integrity, GUST gameplay, and any
+performance measurement.
+
+See `docs/run82/run82-report.md`, `docs/run82/task-manifest.md` and
+`docs/run82/audit-handoff.md`.
+
+## Run 8.1 status (1 December 2026)
+
+Attachment release is now complete rather than uploader-dependent. Migration
+`0024` adds a durable release queue (owner, state, attempts, last error), the
+missing moderation entry point `geegle_manager_unsend_message`, and the RPCs a
+client needs to queue, enumerate and complete a release; the `release-attachment`
+edge function performs the privileged delete with a key the browser never sees.
+Deletion is proven against the object (service-role HEAD returns 400 after) and
+against a previously minted signed link, not against metadata. Attachments
+77/77, notifications 37/37, unit tests 438 pass / 6 skip / 0 fail.
+
+The production schema was finally inspected read-only through the Supabase
+integration: **18 tables, 37 functions, 6 recorded migrations**, sharing `public`
+with an unrelated client-site app. A production-equivalent fixture was built and
+the whole 24-file chain was replayed against it: **24/24 clean**, 18→45 tables,
+2→134 functions, and the result matches a clean install on 789 normalized schema
+lines. Data survives (only 0009's documented forward-text purge and regenerated
+save revisions differ), and a dump/restore reproduces the data fingerprint
+exactly. Production is still untouched and needs owner authorization.
+
+See `docs/run81/run81-report.md` and `docs/run81/audit-handoff.md`.
+
+## Run 8 status (1 December 2026)
+
+Run 7 was merged and deployed (`82320bf`, live at
+`geegle-com-av2k.onrender.com`), but **production runs a Run 6-era database**.
+A read-only probe found 18 of 44 tables and 3 of 129 functions; notifications,
+ratings, notes, collections, queue, presence and receipts do not exist there.
+That single mismatch is why the owner saw broken notifications, ratings and
+game information. Nothing in Run 8 makes production work; only an approved
+migration does.
+
+Repaired and verified on an isolated stack this run: unsending a picture now
+releases the stored object through the Storage API instead of only deleting its
+metadata row (the false proof this backlog must never accept again), the
+information menu can no longer open above the viewport, Bull-33 is withdrawn
+from every surface, and a signed-out visitor no longer calls a manager RPC.
+
+Evidence: notifications 37/37, attachments 49/49, guest browser audit 15/15,
+authenticated browser audit 10/10 (two accounts, real rating writes, real DM
+delivery), unit tests 437 pass / 7 skip / 0 fail, typecheck and build clean.
+See `docs/run8/repair-report.md` and `docs/run8/task-manifest.md`.
+
+Still blocked: the owner must supply read-only production database access and
+authorize the reconciliation; the seven old source PRs stay open until an
+independent audit of this candidate passes.
 
 Nothing here is cancelled. Each item keeps the workstream that owns it, what is
 actually missing, how to reproduce the gap, what it depends on, and what would

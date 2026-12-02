@@ -105,6 +105,7 @@ test('the committed changelog holds the real merged history', () => {
     assert.ok(byPr.has(pr), `PR ${pr} is in the merged history`);
   }
   // Run 6 family: integration (#24, #26, #30) and the 6.1 repairs (#31, #32).
+  // Any of them may be the newest merge depending on which branch landed last.
   // Run 7 merged after Run 6 (#33 and #39 landed together), so the newest
   // release may be either family. What matters is that it carries a written
   // note, which the loop below checks for every entry.

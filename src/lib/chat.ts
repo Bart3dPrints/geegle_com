@@ -1109,6 +1109,168 @@ export async function discardAttachment(path: string): Promise<void> {
   await supabase.storage.from(ATTACHMENT_BUCKET).remove([path]);
 }
 
+export interface PendingAttachmentRelease {
+  path: string;
+  messageId: string | null;
+  conversationId: string | null;
+  attempts: number;
+  lastError: string | null;
+  /** Set while the release is waiting for its next bounded retry. */
+  nextAttemptAt: string | null;
+}
+
+/** Records that one stored picture still owes a release. Idempotent. */
+export async function queueAttachmentRelease(path: string): Promise<void> {
+  if (!isSupabaseConfigured) return;
+  await call<unknown>('geegle_queue_attachment_release', { p_path: path });
+}
+
+/**
+ * Reports the outcome of one release attempt. Idempotent in both directions.
+ *
+ * With an error the server records the failure and its bounded backoff. Without
+ * one the server does NOT take the claim on trust: it reads storage.objects and
+ * reports `released` only when the object is verifiably gone. The answer is the
+ * verified status, so the client never shows a release the server could not
+ * confirm.
+ */
+export async function completeAttachmentRelease(
+  path: string,
+  error?: string,
+): Promise<'released' | 'pending' | 'unknown'> {
+  if (!isSupabaseConfigured) return 'pending';
+  const result = await call<{ status?: unknown }>(
+    'geegle_complete_attachment_release',
+    { p_path: path, p_error: error ?? null },
+  );
+  if (!result.ok) return 'pending';
+  const status = text(result.data?.status);
+  if (status === 'released') return 'released';
+  if (status === 'unknown') return 'unknown';
+  return 'pending';
+}
+
+/** Everything this account (or a manager) still owes a release for. */
+export async function pendingAttachmentReleases(): Promise<PendingAttachmentRelease[]> {
+  if (!isSupabaseConfigured) return [];
+  const result = await call<unknown>('geegle_pending_attachment_releases');
+  if (!result.ok) return [];
+  const rows = Array.isArray(result.data) ? result.data : [];
+  return rows
+    .map((entry) => {
+      if (!isObject(entry)) return null;
+      const path = text(entry.path);
+      if (!path) return null;
+      return {
+        path,
+        messageId: nullableText(entry.messageId),
+        conversationId: nullableText(entry.conversationId),
+        attempts: Number(entry.attempts ?? 0),
+        lastError: nullableText(entry.lastError),
+        nextAttemptAt: nullableText(entry.nextAttemptAt),
+      };
+    })
+    .filter((entry): entry is PendingAttachmentRelease => Boolean(entry));
+}
+
+// One release per page and object at a time: a retry loop, a reconnect and a
+// manual unsend must not race each other into duplicate deletes.
+const releasing = new Map<string, Promise<'released' | 'pending'>>();
+
+/**
+ * Releases one stored picture and records the outcome.
+ *
+ * The privileged path is the `release-attachment` edge function, which
+ * authorizes the caller server-side and deletes with a key the browser never
+ * sees. When the function is not deployed the Storage API is used directly:
+ * the storage policy still decides, so an uploader and a manager can delete and
+ * nobody else can. Either way the object is actually removed, and a failure is
+ * recorded as pending so the next sign-in retries it rather than pretending it
+ * worked.
+ */
+export async function releaseAttachment(path: string): Promise<'released' | 'pending'> {
+  if (!isSupabaseConfigured) return 'pending';
+  const inFlight = releasing.get(path);
+  if (inFlight) return inFlight;
+
+  const work = (async (): Promise<'released' | 'pending'> => {
+    attachmentUrls.delete(path);
+
+    let serverAttempted = false;
+    let serverReleased = false;
+    try {
+      const { data, error } = await supabase.functions.invoke('release-attachment', {
+        body: { path },
+      });
+      serverAttempted = true;
+      serverReleased =
+        !error &&
+        isObject(data) &&
+        (data as { released?: unknown }).released === true;
+    } catch {
+      // A missing function or an offline runtime falls through to the Storage
+      // API. Nothing is claimed released on this branch alone.
+      serverAttempted = false;
+    }
+
+    if (serverReleased) return 'released';
+    // The function answered `pending`: it either recorded the retry itself or
+    // refused the path. Do not loop against it from here.
+    if (serverAttempted) return 'pending';
+
+    // Direct Storage API delete: server-enforced by the bucket policy. The
+    // outcome is verified server-side by completeAttachmentRelease; a 2xx delete
+    // response alone is never reported to the reader as proof.
+    const { error } = await supabase.storage.from(ATTACHMENT_BUCKET).remove([path]);
+    if (!error) {
+      const verified = await completeAttachmentRelease(path);
+      return verified === 'released' ? 'released' : 'pending';
+    }
+
+    await completeAttachmentRelease(path, error.message || 'release_failed');
+    return 'pending';
+  })();
+
+  releasing.set(path, work);
+  try {
+    return await work;
+  } finally {
+    releasing.delete(path);
+  }
+}
+
+/**
+ * Resumes every release this account still owes. Called after sign-in and when
+ * the chat opens, so an interrupted unsend (closed tab, dropped connection,
+ * failed delete) finishes on the next visit instead of leaving an orphan and a
+ * live signed link behind. Returns how many were settled.
+ */
+export async function retryPendingAttachmentReleases(): Promise<number> {
+  const pending = await pendingAttachmentReleases();
+  let released = 0;
+  for (const entry of pending) {
+    if (entry.attempts >= 20) continue;
+    if ((await releaseAttachment(entry.path)) === 'released') released += 1;
+  }
+  return released;
+}
+
+/** Moderator removal of another account's message (authorized server-side). */
+export async function managerUnsendMessage(
+  messageId: string,
+  reason?: string,
+): Promise<{ status: string; attachmentPath: string | null }> {
+  const result = await call<{ status?: unknown; attachmentPath?: unknown }>(
+    'geegle_manager_unsend_message',
+    { p_message: messageId, p_reason: reason ?? null },
+  );
+  if (!result.ok) throw new Error(result.error);
+  return {
+    status: text(result.data?.status) || 'moderated',
+    attachmentPath: nullableText(result.data?.attachmentPath),
+  };
+}
+
 // --- presentation helpers --------------------------------------------------
 
 /** Local wall-clock time for one message. */
@@ -1345,6 +1507,17 @@ export interface ModerationAction {
 export async function amModerator(): Promise<boolean> {
   if (!isSupabaseConfigured) return false;
   const { data, error } = await supabase.rpc('geegle_is_moderator');
+  return !error && data === true;
+}
+
+/**
+ * Whether this account holds the manager grant. Asked of the database with the
+ * account's own session; the interface never infers it. The server re-checks it
+ * on every privileged action, so hiding a control is ergonomics, not security.
+ */
+export async function amManager(): Promise<boolean> {
+  if (!isSupabaseConfigured) return false;
+  const { data, error } = await supabase.rpc('geegle_is_manager');
   return !error && data === true;
 }
 
