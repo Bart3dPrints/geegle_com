@@ -1,7 +1,38 @@
 # Release backlog
 
-Last updated: 2 December 2026, Run 8.2
-(`fix/run8-production-repair`, draft PR #40).
+Last updated: 2 December 2026, Run 9
+(`run9/complete`, based on PR #41 and PR #40).
+
+## Run 9 status (2 December 2026)
+
+Run 9 replaces the player chrome with a full-viewport surface and two icon
+controls (EXIT top-left, or bottom-left for external apps; FULLSCREEN top-right),
+returns to the exact library view on exit, moves save management into the card
+information menu, adds the startup on/off preference, and adds six opt-in
+procedural backgrounds with Appearance controls and pause/reduced-motion/DPR
+limits. It also builds `Geegle-offline.html`, which opens from a real `file://`
+URL and launches a local game while keeping its sibling `public/` assets.
+
+Verified locally: typecheck 0, lint 0 errors, 444 tests (438 pass, 6 skip,
+0 fail), production build 316.87 kB gzip entry, offline build 1.44 MB. Player,
+startup, backgrounds, Everythingle, Krillion and Krillion Backup have screenshots
+and observable interaction evidence in `docs/evidence/run9/`. GUST remains
+**BLOCKED**: the supplied GUST bundles are truncated, require public WISP relays
+and include a Discord user-token client; no endpoint was invented.
+
+The Run 8.2 production body gate is now reviewed: 37 Geegle functions, 30 body
+differences, 17 superseded by 0009–0025 and 20 last-defined bodies read. No
+unpublished Geegle hotfix was found; the full 25-file chain rehearses 25/25 on
+the production-shaped fixture and an empty database. Production is still
+untouched and still serves V1.5.0. See `docs/run9/production-rollout.md`.
+
+Not verified in Run 9: signed-in cloud saves, two-account Realtime/presence,
+chat/moderation, ratings/collections/notes, cross-device settings sync, physical
+Chromebook performance, and any deployed Run 9 behavior. Production migrations
+and the frontend deployment require explicit owner authorization.
+
+See `docs/run9/task-manifest.md`, `docs/run9/run9-report.md`,
+`docs/run9/gust-assessment.md` and `docs/run9/audit-handoff.md`.
 
 ## Run 8.2 status (2 December 2026)
 
@@ -26,8 +57,9 @@ objects unchanged and Geegle row counts preserved.
 **New release blocker:** production records no repository migration and 30 of the
 37 shared function bodies differ from the repository's 0001-0008 definitions, so
 replaying those files would silently replace live behaviour. Rollout is gated on
-per-function review (`docs/run82/production-rollout.md`). Production is still
-untouched and needs owner authorization.
+per-function review (`docs/run82/production-rollout.md`). **Run 9 completed that
+review** — see `docs/run9/production-rollout.md`; there is no unreviewed Geegle
+hotfix. Production is still untouched and needs owner authorization.
 
 Not verified in this run: actual gameplay cloud saves, two-client Realtime and
 presence, browser review of the moderator dialog and responsive layouts,

@@ -1,0 +1,202 @@
+# Run 9 — implementation and verification report
+
+Run 9 continues from `origin/main` (`f931e69`, PR #41 merged), integrates the
+outstanding security work from PR #40, and replaces the remaining heavy player
+chrome with one minimal interface. Nothing was merged, deployed or written to
+production.
+
+## 1. Integration state
+
+- `9152195` — Run 9 minimal player, startup setting, six backgrounds, offline
+  build and save-management relocation. This checkpoint was cut from current
+  `origin/main`, not the old root checkout.
+- `0807736` — merge of `fix/run8-production-repair` (PR #40), preserving
+  migrations `0023`–`0025`, `release-attachment`, chat safety and Run 8/8.1/8.2
+  evidence. Only the changelog notes and generated JSON conflicted; both
+  histories were kept.
+- PR #25 and #27 remain open/conflicting, but their functional history is already
+  on main (`6a94ef3`, `e779378`, `03dc871`, `a5a4987`); no unique source change
+  was discarded or blindly merged.
+- PR #40's old production gate ("30 differing bodies, unreviewed") is now
+  resolved by the read-only body review in `docs/run9/production-rollout.md`.
+
+## 2. Player
+
+One active player at a time. Native games and external applications use the same
+two-control contract: an icon-only EXIT and FULLSCREEN control, no Geegle header,
+address bar, duplicate launch button, save toolbar or repeated title.
+
+Measurements at 1366x768:
+
+| Surface | Player | EXIT | FULLSCREEN |
+|---|---|---|---|
+| Native `1 (Classic)` | 1366x768 iframe | top-left, 12,12, 36x36 desktop | top-right, 1318,12 |
+| Everythingle | 1366x768 iframe | bottom-left, 12,720, 36x36 | top-right |
+| External Krillion / Backup | 1366x768 iframe | bottom-left | top-right |
+
+- Touch targets are 44 px at mobile sizes.
+- Exit returns to the exact library view: search text, filters and card count are
+  preserved. Reopening the same card works.
+- Fullscreen uses the browser API, changes icon when active, reports rejection
+  and exits on explicit Escape. The Escape key does not close the player.
+- Closing disposes the iframe and stops audio/game execution. One launch effect
+  and one iframe are created per open.
+- Save, export/import, reset, favorite and sharing actions live in the card
+  information menu or settings, not in the player.
+- `data-game-player` / `data-external-player` markers make the two shells
+  distinguishable without duplicating the control implementation.
+
+Screenshots: `../evidence/run9/player-game.png`,
+`player-gameplay.png`, `player-fullscreen.png`,
+`player-everythingle*.png`, `player-krillion*.png`,
+`player-krillion-backup*.png`.
+
+## 3. External applications
+
+Each was opened from the actual local library, not by pasting a URL.
+
+| Application | Result | What was actually observed |
+|---|---|---|
+| Everythingle | **PASS (local)** | Real catalogue inside the full-viewport iframe; interactive controls used; exit lower-left; no console errors or failed requests; cleanup verified |
+| Krillion | **PASS (local)** | Official wrapper `/games/krillion.html`; Daily/Unlimited UI; typed and submitted “swan lake”; score increased by 10 PTS and distance advanced 100 m; fullscreen/exit verified |
+| Krillion Backup | **PASS (local interaction)** | `https://krillionunlimited.org/` loaded; DIVE IN and typed input worked; a deliberately wrong answer for the cliff prompt was rejected with “no sonar return, try again” (correct rejection, not a false success claim) |
+| GUST | **BLOCKED** | Supplied GUST bundles are not a safe integrable library. See `gust-assessment.md`. Card remains disabled with a user-facing reason; no endpoint invented; Bull-33 remains withdrawn |
+
+These are local-browser results against the Run 9 branch. The production site
+still serves V1.5.0 and does not contain this player, so production behaviour is
+unverified until an authorized deployment.
+
+## 4. Startup animation
+
+The existing handwritten wordmark remains the startup sequence. Settings >
+Preferences exposes “Play Geegle startup animation”.
+
+- Default: on. The overlay is present at load (`#3a3a3a`) and clears after the
+  wordmark; 63 cards are visible afterwards.
+- Off: no overlay, library opens immediately (45 rendered cards in the same
+  1366x768 viewport), reload keeps it off.
+- Reduced motion: no overlay.
+- Guest persistence: `geegle-startup-animation` in local storage.
+- Signed-in cross-device sync uses the existing settings path, but no account
+  was available to exercise it in this run.
+
+Screenshots: `startup-wordmark.png`, `startup-disabled.png`.
+
+## 5. Interactive backgrounds
+
+Six original procedural presets, one shared canvas, no graphics dependency:
+Particle Network, Aurora, Contour Waves, Interactive Grid, Starfield, Static.
+
+Appearance settings provide enable, preset selection, live preview, colours,
+intensity, speed, density, cursor interaction, opacity and reset. Guest choices
+persist; the default is disabled so a visitor's existing wallpaper/appearance is
+never overwritten. The feature is opt-in.
+
+Behaviour:
+
+- canvas is `fixed inset-0 -z-30`, pointer-transparent, behind readable cards;
+- device pixel ratio capped, particle/star counts bounded, 30 fps target;
+- no React state update per frame; one animation frame and one set of pointer
+  listeners;
+- pauses when hidden and when a game is open; stops when disabled;
+- reduced motion renders a still frame (`data-interactive-still="true"`);
+- static fallback is the Static preset / disabled canvas.
+
+Visual evidence: `background-settings.png` and all twelve
+`background-*-{light,dark}.png` files.
+
+Headless desktop Chromium measurement over 4 seconds: off 4–7 ms main-thread
+task; on 156–177 ms (~4% of the window); paused during game ~1 ms; no long tasks;
+JS heap 11–13 MB. These are desktop headless figures, not a physical Chromebook
+claim. Chromebook-specific quality adaptation and static fallback remain in the
+code path but were not measured on a Chromebook.
+
+## 6. `file://`
+
+`npm run build:offline` creates `Geegle-offline.html` by inlining the app JS/CSS
+and rewriting root-relative asset requests to `./public/`. It opens from a real
+`file:///.../Geegle-offline.html` URL in Chromium:
+
+- title `Geegle`, protocol `file:`;
+- 63 cards;
+- `1 (Classic)` launched in the player with iframe
+  `./public/games/cl1.html`;
+- game rendered at full viewport; exit restored 63 cards;
+- no page errors or JavaScript console errors.
+
+One expected failed request remains: the legacy `cl1.html` wrapper requests
+`/js/main.js`, which never existed. The real engine loads from its CDN and the
+game is playable. The offline document must stay next to `public/`; copying only
+the HTML file will lose artwork and local games. Offline runs as a guest, so
+accounts and cloud saves are unavailable and the app warns about that.
+
+## 7. Production database — read-only findings
+
+Project `oizdbkxnzwatytxcrvoo` is shared with an unrelated client-site app:
+
+- 40 public tables: 18 `geegle_*` + 22 unrelated;
+- 45 public functions: 37 Geegle + 8 unrelated;
+- 68 public policies: 26 Geegle + 42 unrelated;
+- 2 storage buckets: `geegle-chat-backgrounds`, `site-assets`;
+- six legacy migration-history rows, none of the repository's `0001`–`0025`;
+- 30 Geegle auth accounts, 5 unrelated accounts;
+- rows: 33 messages, 30 saves, 30 profiles, 5 conversations, 6 favourites,
+  3 friendships;
+- one forwarded message still has a copied body (0009 will purge that one).
+
+Geegle schema is still pre-0009: `geegle_messages` has no `kind`,
+`moderated_at`, `reply_to` or attachment columns; `geegle_managers`,
+`geegle_attachment_releases` and `geegle_moderation_actions` are absent.
+
+Function review:
+
+- 37 Geegle signatures; 7 bodies byte-identical to repository `0001`–`0008`,
+  30 differ.
+- 17 of the 30 are redefined by `0009`–`0025` and are intentionally superseded.
+- 20 are last defined in `0001`–`0008`; all 20 production bodies were read.
+  Nineteen are semantically equal to the repository (some only differ by
+  formatting/comments), and `geegle_verify_entry_password` uses production's
+  equivalent `extensions.digest`/`extensions.crypt` qualification where the
+  repository uses migration `0003`'s restricted `pg_catalog, extensions`
+  search path. The repository version also adds the 24-hour attempt cleanup.
+- 8 production-only functions belong to the unrelated application
+  (`client_sites`, leads, billing, launch codes, domains). They must not be
+  touched.
+
+No unpublished Geegle hotfix was found. The full chain rehearses 25/25 on both
+the production-shaped fixture and an empty database; unrelated objects are
+unchanged. Production remains untouched. Exact rollout, backup and rollback
+steps are in `production-rollout.md`.
+
+## 8. Verification actually run
+
+| Check | Command | Result |
+|---|---|---|
+| Typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npm run lint` | 0 errors, 3 pre-existing react-refresh warnings |
+| Unit/integration | `bun test tests` | 444 tests: 438 pass, 6 skip, 0 fail, 8088 assertions |
+| Production build | `npm run build` | exit 0; entry 1,136.03 kB / **316.87 kB gzip** |
+| Offline build | `npm run build:offline` | exit 0; 1.44 MB single HTML |
+| Migration rehearsal | `bash scripts/qa/run82-rehearsal.sh` | 25/25 both shapes; unrelated unchanged; exit 0 |
+| `file://` boot | Playwright `file://` URL | 63 cards, local game, exit, no JS errors |
+| Production read-only | Supabase integration | 18/22 table split, 37/8 function split, 6 legacy rows, counts above |
+| Production site reachable | `curl -I` + Playwright | HTTP 200, title Geegle, V1.5.0; Run 9 not deployed |
+
+## 9. Not verified / remaining gates
+
+- No signed-in, second-account, Realtime, presence, chat, moderation, ratings,
+  notes, collections or cloud-save restoration tests in this run. The six
+  presence tests remain skipped and are not claimed as passing.
+- No physical Chromebook. No mobile/Chromebook hardware performance claim.
+- No production migration, function deployment, merge or site deploy.
+- GUST cannot be integrated from the supplied files; this is a hard blocker,
+  not a missing implementation detail.
+- The current production build is V1.5.0; screenshots of the new player are from
+  the local Run 9 branch. Do not describe production as running Run 9.
+- One legacy `cl1` request fails; gameplay still renders and is playable.
+
+## 10. Delivery
+
+Recommended release PR: this branch (`run9/complete`), after owner review of the
+production migration gate. Do not merge or deploy automatically. The exact
+candidate SHA is recorded in `audit-handoff.md` and the PR description.
