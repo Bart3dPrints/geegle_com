@@ -61,5 +61,5 @@ export function usePlayerFullscreen(ref: RefObject<HTMLElement | null>) {
     }
   }, [notify, ref]);
 
-  return { isFullscreen, toggle, message, clearMessage: () => setMessage(null) };
+  return { isFullscreen, toggle, message };
 }

@@ -10,7 +10,6 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Check,
-  Copy,
   Download,
   Flag,
   Gamepad2,
@@ -423,9 +422,6 @@ export function GameInfoMenu({
       </div>
       <span className="sr-only" aria-live="polite">
         {saved ? `${saved} saved` : ''}
-      </span>
-      <span className="hidden">
-        <Copy size={0} />
       </span>
     </div>,
     document.body,

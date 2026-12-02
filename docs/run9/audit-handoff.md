@@ -10,13 +10,17 @@ test contract for an independent auditor.
 - Branch: `run9/complete`
 - Base: `origin/main` `f931e6925c576532ea5817095da7693e9caaf4ec`
 - Code checkpoints: `0807736` (PR #40) and upstream `d1a31cc` (PR #42), merged into this branch
-- Exact audited code HEAD: `a4fe74503c1aa34e613bf4138204a1781cc0f4bc`
-  (this handoff file is committed on top of that candidate in a docs-only
-  commit; the audited code is the commit above)
-- Post-audit fixes on this branch: background resume after the player closes,
-  browser Back closing only the player, Static drawing no continuous frames,
-  and documentation corrections (Krillion exit corner, card counts, wallpaper
-  precedence, bundled-game isolation claim)
+- Audit history: first audit at `a4fe74503c1aa34e613bf4138204a1781cc0f4bc`;
+  its fixes are `709d30d` plus a small dead-code cleanup on the branch tip.
+- Exact audited code HEAD: the newest commit touching `src/` or `scripts/` on
+  this branch (stated in the audit request and the final delivery). This handoff
+  file is committed on top of that code candidate in a docs-only commit; a
+  commit cannot contain its own SHA.
+- Post-audit fixes: background resume after the player closes, browser Back
+  closing only the player, Static drawing no continuous frames, dead hidden
+  icon and unused fullscreen helper removed, and documentation corrections
+  (Krillion exit corner, card counts, wallpaper precedence, bundled-game
+  isolation claim)
 - Worktree: `.run9` (do not use the older root checkout)
 - Production is **not** running this branch. Production currently serves
   V1.5.0. Do not describe localhost results as production verification.
