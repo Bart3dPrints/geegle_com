@@ -2,6 +2,16 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 33,
+      "mergedAt": "2026-12-01T12:37:25Z",
+      "summary": "Faster first paint, fewer mounted cards and a lighter default appearance."
+    },
+    {
+      "pr": 39,
+      "mergedAt": "2026-12-01T12:37:23Z",
+      "summary": "Runs 7A to 7F land together: a faster library, chat and notifications, catalog search repairs, cloud saves and one consolidated interface."
+    },
+    {
       "pr": 32,
       "mergedAt": "2026-11-30T12:36:07Z",
       "summary": "Cleanup after the integration release: duplicate interface code removed, the header compiled into one row, and the handwritten wordmark made unmistakable."

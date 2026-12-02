@@ -87,23 +87,11 @@ export const PROXY_SERVICES: ProxyService[] = [
       remote('Server 14', 'https://writing80376.z13.web.core.windows.net/'),
     ],
   },
-  {
-    // Bull-33 endpoints were previously listed under an Astra card; Astra is no
-    // longer offered, and only the endpoints that identify themselves as Bull-33
-    // are kept here rather than relabelled as another provider.
-    id: 'bull-33',
-    name: 'Bull-33',
-    endpoints: [
-      remote('Server 1', 'https://bull33.gcranjit.com.np/'),
-      {
-        ...remote('Server 2', 'https://playbull.stockfun.net/'),
-        available: false,
-        unavailableReason: 'This server did not resolve when checked on 2026-11-30.',
-      },
-      remote('Server 3', 'https://bull-site.thevoiceexchange.com/'),
-      remote('Server 4', 'https://bull.education.veranda.co.id/'),
-    ],
-  },
+  // Bull-33 was withdrawn from the catalogue by the owner (Run 8): it is gone
+  // from the service list, so it cannot appear in the grid, search results, a
+  // server selector or a related launch control. A saved server preference for
+  // its id is simply never read again; favourites and other stored ids are
+  // untouched, so nothing else is lost.
   {
     // Xylora's only known address stopped resolving (NXDOMAIN on 2026-11-27),
     // so the endpoint is disabled rather than launched into a dead host. The

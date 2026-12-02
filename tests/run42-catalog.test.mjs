@@ -28,10 +28,30 @@ test('exactly one GUST proxy with one official endpoint', () => {
 });
 
 test('existing proxies are untouched', () => {
-  for (const id of ['helios', 'arctic', 'cherry', 'soluos', 'achroma', 'bull-33', 'xylora', 'backup']) {
+  for (const id of ['helios', 'arctic', 'cherry', 'soluos', 'achroma', 'xylora', 'backup']) {
     assert.ok(proxies.includes(`id: '${id}'`), `${id} still listed`);
   }
   assert.ok(proxies.includes("remote('Server 1'"), 'server labels unchanged');
+});
+
+test('Bull-33 is withdrawn from every surface', () => {
+  // Removed by the owner in Run 8. It must not be reachable from the grid, a
+  // server selector, search results or a related launch control, and no artwork
+  // entry may keep it half-present.
+  assert.equal((proxies.match(/id: 'bull-33'/g) ?? []).length, 0, 'no service entry');
+  assert.equal((proxies.match(/https:\/\/bull33\./g) ?? []).length, 0, 'no endpoint');
+  assert.equal((proxies.match(/Bull-33/g) ?? []).length, 1, 'only the removal note mentions it');
+  const art = readFileSync('src/data/serviceArtwork.ts', 'utf8');
+  assert.equal((art.match(/bull-33/g) ?? []).length, 0, 'no artwork entry');
+});
+
+test('every visible service still labels its servers as Server N', () => {
+  const labels = proxies.match(/remote\('([^']+)'/g) ?? [];
+  assert.ok(labels.length > 0);
+  for (const label of labels) {
+    assert.match(label, /remote\('Server \d+'/, `${label} is a plain Server N label`);
+  }
+  assert.ok(!/remote\('Server \d+',\s*'[^']*\/\/.*\/\//.test(proxies), 'no URL shown in a normal control label');
 });
 
 test('both cards have artwork on disk', () => {

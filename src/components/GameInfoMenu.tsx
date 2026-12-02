@@ -121,9 +121,14 @@ export function GameInfoMenu({
     Math.max(8, anchor.left + anchor.width / 2 - width / 2),
     Math.max(8, window.innerWidth - width - 8),
   );
-  const openUp = anchor.bottom + 320 > window.innerHeight && anchor.top > 340;
-  const top = openUp ? Math.max(8, anchor.top - 8) : anchor.bottom + 6;
-  const panelHeight = Math.min(460, window.innerHeight - 16);
+  // Fit the panel to the side that actually has room. A tall panel anchored by
+  // its bottom edge used to overflow past the top of the viewport whenever the
+  // card sat mid-screen, which put the header and close button off-screen.
+  const roomAbove = Math.max(160, anchor.top - 16);
+  const roomBelow = Math.max(160, window.innerHeight - anchor.bottom - 12);
+  const openUp = roomBelow < 320 && roomAbove > roomBelow;
+  const panelHeight = Math.min(460, openUp ? roomAbove : roomBelow);
+  const top = Math.max(8, openUp ? anchor.top - 8 - panelHeight : anchor.bottom + 6);
 
   const saveNickname = async () => {
     setSavingNickname(true);
@@ -164,11 +169,7 @@ export function GameInfoMenu({
       aria-label={`${game.title} details`}
       data-info-menu={game.id}
       className="card fixed z-[60] flex flex-col overflow-hidden p-0 shadow-xl"
-      style={{
-        width,
-        left,
-        ...(openUp ? { bottom: window.innerHeight - top, maxHeight: panelHeight } : { top, maxHeight: panelHeight }),
-      }}
+      style={{ width, left, top, maxHeight: panelHeight }}
       onClick={(event) => event.stopPropagation()}
     >
       <div className="flex items-start gap-3 border-b border-[var(--geegle-border)] p-3">
