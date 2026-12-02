@@ -236,8 +236,8 @@ export function InteractiveBackgroundSettings({
         </div>
 
         <p className="text-[11px] text-[var(--geegle-muted)]">
-          Adapts to light and dark themes. A custom wallpaper stays in front and is never replaced; reduced motion or
-          low-end mode draws a single still frame.
+          Adapts to light and dark themes. A custom wallpaper takes precedence: the interactive layer is not drawn over
+          it, and your wallpaper is never replaced. Reduced motion or low-end mode draws a single still frame.
         </p>
       </div>
     </section>

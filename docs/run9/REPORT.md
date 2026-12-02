@@ -101,7 +101,9 @@ kept, and Run 9 adds no GUST artifact, bundle or vendored copy — asserted by
 
 - `bun run typecheck` — exit 0
 - `bun run build` — exit 0
-- `bun test tests` — 439 pass, 6 skip, 0 fail (446 tests, 64 files)
+- `bun test tests` — 439 pass, 6 skip, 0 fail (446 tests, 64 files). These
+  counts are from PR #42's branch; the merged `run9/complete` branch adds one
+  test and reports 440 pass, 6 skip, 0 fail.
 - `scripts/qa/run9-apps-verify.mjs` — Chromium/Firefox/WebKit: 3 PASS, 1 BLOCKED
 - New assertions in `tests/run7b-external.test.mjs` cover both fixes;
   `tests/changelog.test.mjs` now records the merged #41 release.

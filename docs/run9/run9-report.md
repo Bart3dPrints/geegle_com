@@ -37,11 +37,14 @@ Measurements at 1366x768:
 |---|---|---|---|
 | Native `1 (Classic)` | 1366x768 iframe | top-left, 12,12, 36x36 desktop | top-right, 1318,12 |
 | Everythingle | 1366x768 iframe | bottom-left, 12,720, 36x36 | top-right |
-| External Krillion / Backup | 1366x768 iframe | bottom-left | top-right |
+| Krillion (bundled wrapper) | 1366x768 iframe | top-left, 12,12 | top-right |
+| Krillion Backup (external) | 1366x768 iframe | bottom-left, 12,720 | top-right |
 
 - Touch targets are 44 px at mobile sizes.
 - Exit returns to the exact library view: search text, filters and card count are
-  preserved. Reopening the same card works.
+  preserved. Reopening the same card works. Browser Back closes only the player,
+  keeps the searched/filtered library, and Forward cannot resurrect a closed
+  player; exit normalizes the history entry.
 - Fullscreen uses the browser API, changes icon when active, reports rejection
   and exits on explicit Escape. The Escape key does not close the player.
 - Closing disposes the iframe and stops audio/game execution. One launch effect
@@ -82,7 +85,9 @@ The existing handwritten wordmark remains the startup sequence. Settings >
 Preferences exposes “Play Geegle startup animation”.
 
 - Default: on. The overlay is present at load (`#3a3a3a`) and clears after the
-  wordmark; 63 cards are visible afterwards.
+  wordmark. The number of rendered cards then depends on virtualization: 45
+  `[data-card-id]` cards at 1366x768 in the audit pass, while the `file://`
+  document showed 63.
 - Off: no overlay, library opens immediately (45 rendered cards in the same
   1366x768 viewport), reload keeps it off.
 - Reduced motion: no overlay.
@@ -108,8 +113,11 @@ Behaviour:
 - device pixel ratio capped, particle/star counts bounded, 30 fps target;
 - no React state update per frame; one animation frame and one set of pointer
   listeners;
-- pauses when hidden and when a game is open; stops when disabled;
+- pauses when hidden and when a game is open; resumes when the player closes;
+  stops when disabled;
 - reduced motion renders a still frame (`data-interactive-still="true"`);
+- Static declares itself non-animated: one frame is drawn, then no frame is
+  scheduled (`data-interactive-still="true"`, 0 canvas arcs over 2 seconds);
 - static fallback is the Static preset / disabled canvas.
 
 Visual evidence: `background-settings.png` and all twelve
@@ -120,6 +128,23 @@ task; on 156–177 ms (~4% of the window); paused during game ~1 ms; no long tas
 JS heap 11–13 MB. These are desktop headless figures, not a physical Chromebook
 claim. Chromebook-specific quality adaptation and static fallback remain in the
 code path but were not measured on a Chromebook.
+
+### 5.1 Fixes from the first independent audit
+
+The first independent audit reproduced three user-visible defects; all are
+fixed on this branch and re-checked in Chromium at 1366x768 (13/13 checks):
+
+- the background frame loop now resumes after the player closes (1710 arc/s
+  idle, 0 during the game, 1710 after exit);
+- Browser Back closes the player and keeps the library and its search, instead
+  of returning to the landing page; Forward normalizes its stale entry;
+- Static is treated as a still preset: 11,130 arcs on the initial frame, then 0
+  arcs over the next 2 seconds.
+
+The audit's documentation corrections are also applied: Krillion's bundled
+wrapper exits top-left (only the external players exit bottom-left), rendered
+card counts are virtualization-dependent, the wallpaper precedence is described
+accurately, and the same-origin bundled-game isolation claim is corrected.
 
 ## 6. `file://`
 
@@ -201,6 +226,10 @@ steps are in `production-rollout.md`.
 - No production migration, function deployment, merge or site deploy.
 - GUST cannot be integrated from the supplied files; this is a hard blocker,
   not a missing implementation detail.
+- Bundled games run same-origin with Geegle. The storage guard hides auth keys,
+  but a malicious bundled game can read non-auth `localStorage` and the parent
+  DOM. A separate game origin (or sandbox plus a storage bridge) is required for
+  a full fix; this is an owner gate, not a completed control.
 - The current production build is V1.5.0; screenshots of the new player are from
   the local Run 9 branch. Do not describe production as running Run 9.
 - One legacy `cl1` request fails; gameplay still renders and is playable.

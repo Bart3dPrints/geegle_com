@@ -13,6 +13,10 @@ test contract for an independent auditor.
 - Exact audited code HEAD: `a4fe74503c1aa34e613bf4138204a1781cc0f4bc`
   (this handoff file is committed on top of that candidate in a docs-only
   commit; the audited code is the commit above)
+- Post-audit fixes on this branch: background resume after the player closes,
+  browser Back closing only the player, Static drawing no continuous frames,
+  and documentation corrections (Krillion exit corner, card counts, wallpaper
+  precedence, bundled-game isolation claim)
 - Worktree: `.run9` (do not use the older root checkout)
 - Production is **not** running this branch. Production currently serves
   V1.5.0. Do not describe localhost results as production verification.
@@ -43,7 +47,8 @@ npm run dev -- --host 127.0.0.1 --port 4319
 ```
 
 The existing preview may be on 4318; confirm it is the Run 9 worktree before
-using it.
+using it. `node scripts/qa/run9-player-history.mjs [baseUrl]` rechecks the
+post-audit player-history and background-lifecycle fixes (13 assertions).
 
 ## What to verify by observation
 
@@ -77,8 +82,12 @@ using it.
 
 ## Security attack cases
 
-- Player iframe permissions: no `allow-same-origin` for untrusted external
-  origins; no access to Geegle storage/cookies from a third-party frame.
+- Player iframe permissions: remote external apps are on their own origins and
+  cannot read Geegle storage; do not add `allow-same-origin` to untrusted remote
+  frames. Bundled game files are same-origin by architecture and can read
+  non-auth Geegle `localStorage` and the parent DOM; the storage guard masks only
+  auth keys. Full origin isolation for bundled games is an owner gate, not a
+  completed control (see Known limitations).
 - External URL handling: no `javascript:`/`data:`/`file:` injection into an
   iframe; destination shown in the information menu must match the actual URL.
 - Share payloads: malformed/foreign shared cards must not open an unintended
@@ -116,6 +125,10 @@ before/after row dump, not a plan.
 - Production writes and deployment require explicit owner authorization.
 - GUST cannot be integrated from the supplied truncated/relay-dependent files;
   document it as BLOCKED if rechecked, not as a failed UI.
+- Bundled games run same-origin. The storage guard hides auth keys, but a
+  malicious bundled game can read other Geegle localStorage and the parent DOM.
+  A separate game origin, or a sandbox plus a storage bridge, is required for a
+  full fix; do not apply a quick sandbox patch that breaks the save shims.
 
 ## Deliverable
 

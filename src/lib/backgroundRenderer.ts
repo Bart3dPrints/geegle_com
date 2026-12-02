@@ -182,15 +182,11 @@ export class BackgroundScene {
     }
   }
 
-  private particleSpeed(): number {
-    return this.options.speed;
-  }
-
   private drawParticles(context: CanvasRenderingContext2D, time: number, delta: number, still: boolean): void {
     const intensity = this.options.intensity;
     const accent = this.options.accent;
     const dark = this.options.dark;
-    const step = still ? 0 : delta * this.particleSpeed();
+    const step = still ? 0 : delta * this.options.speed;
     const connection = 118;
     const connectionSquared = connection * connection;
     const pointerRadius = 150;
@@ -394,15 +390,14 @@ export class BackgroundScene {
           star.y = Math.random() * 2 - 1;
         }
       }
-      const depth = still ? star.z : star.z;
-      const x = centerX + (star.x / depth) * scale * 0.12;
-      const y = centerY + (star.y / depth) * scale * 0.12;
+      const x = centerX + (star.x / star.z) * scale * 0.12;
+      const y = centerY + (star.y / star.z) * scale * 0.12;
       if (x < -4 || x > this.width + 4 || y < -4 || y > this.height + 4) continue;
       const twinkle = 0.65 + Math.sin(time * 0.001 + star.phase) * 0.35;
-      const alpha = clamp((1 - depth) * 0.9 + 0.1, 0.05, 0.9) * intensity * twinkle;
+      const alpha = clamp((1 - star.z) * 0.9 + 0.1, 0.05, 0.9) * intensity * twinkle;
       context.fillStyle = rgba(accent, dark ? alpha : alpha * 0.8);
       context.beginPath();
-      context.arc(x, y, 0.8 + (1 - depth) * 1.4, 0, Math.PI * 2);
+      context.arc(x, y, 0.8 + (1 - star.z) * 1.4, 0, Math.PI * 2);
       context.fill();
     }
   }

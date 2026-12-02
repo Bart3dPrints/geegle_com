@@ -6,19 +6,24 @@ Date: 2 December 2026. Sources supplied in the Run 9 chat:
 
 ## What the files actually are
 
-All four extracted texts begin with the same GUST-generated single-file HTML
-template (the first 4 KB hash is identical). The title and destination differ:
+All four supplied files begin with the same GUST-generated single-file HTML
+template (the first 4 KB hash is identical). The title and destination differ.
 
-| File | Title | Extracted size | `</html>` present |
-|---|---|---:|---|
-| `everythingle-gust.html` | Everythingle | 1,003,193 chars/cap | no |
-| `GUST.html` | GUST Browser | 1,003,613 chars | 1 |
-| `krillion-backup-gust.html` | Krillion Unlimited | 1,003,193 chars/cap | no |
-| `krillion-gust.html` | Krillion | 1,003,193 chars/cap | no |
+| File | Title | Raw size (bytes) | Chat extract | Literal `</html>` in extract |
+|---|---|---:|---|---|
+| `everythingle-gust.html` | Everythingle | 1,003,193 | first 1,000,000 chars | no |
+| `GUST.html` | GUST Browser | 1,003,613 | first 1,000,000 chars | one, inside an escaped template at ~626k, not the document end |
+| `krillion-backup-gust.html` | Krillion Unlimited | 1,003,193 | first 1,000,000 chars | no |
+| `krillion-gust.html` | Krillion | 1,003,193 | first 1,000,000 chars | no |
 
-Three are truncated at the 1,000,000-character extraction limit. A truncated
-WASM/HTML document cannot be installed or validated as a working build; treating
-it as complete would be a false integration.
+The extractor caps every supplied file at 1,000,000 characters, so the raw byte
+counts are larger than the text inspected in the chat. The raw `GUST.html` was
+also inspected directly (9,311 lines) and may close; the three retitled raw
+files are 8,027 lines each and differ only in title and glue. That does not
+change the conclusion: three copies are truncated proxy shells, and even a
+complete `GUST.html` is not a working build of Everythingle, Krillion or
+Krillion Backup. Treating any of them as the named application would be a false
+integration.
 
 ## Runtime design
 
@@ -41,10 +46,10 @@ make Geegle the operator of a forwarding service.
 
 ## Why it is not integrated
 
-1. **No complete artifact.** Three supplied documents are truncated; a fourth
-   closes but still depends on remote WASM and relay endpoints that were not
-   supplied. There is no reproducible build hash or pinned relay controlled by
-   the owner.
+1. **No complete artifact.** Three supplied extracts are truncated at the
+   1,000,000-character cap; even the raw `GUST.html` depends on remote WASM and
+   relay endpoints that were not supplied. There is no reproducible build hash
+   or pinned relay controlled by the owner.
 2. **No authorized relay.** The bundle probes public Wisp relays. Geegle does
    not operate or have authorization to depend on those relays. The presence of
    a placeholder fallback confirms this is not a production-ready destination.

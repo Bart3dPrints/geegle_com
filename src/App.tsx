@@ -980,6 +980,24 @@ export default function App() {
     setShowLanding(false);
   };
 
+  // A player gets its own history entry so Back closes the player and keeps the
+  // library state (search, filters, scroll) instead of leaving the library.
+  // Exit replaces that entry, so Forward never resurrects a closed player.
+  const pushPlayerHistory = useCallback((id: string) => {
+    const url = location.pathname + location.search;
+    const state = { geegleView: 'library', geeglePlayer: id };
+    if (history.state?.geeglePlayer) {
+      history.replaceState(state, '', url);
+      return;
+    }
+    // Back must land on the library, not on the landing page: if the player was
+    // opened from a non-library entry, give it a library entry to return to.
+    if (history.state?.geegleView !== 'library') {
+      history.pushState({ geegleView: 'library' }, '', url);
+    }
+    history.pushState(state, '', url);
+  }, []);
+
   const commitSearch = useCallback(() => {
     setSearchQuery(searchInput.trim());
     setSearchOpen(false);
@@ -1038,12 +1056,43 @@ export default function App() {
 
   useEffect(() => {
     const navigate = () => {
+      if (history.state?.geeglePlayer) {
+        // Forward into a visited player entry: leave the player closed and
+        // normalize the entry so it behaves like the library it now shows.
+        history.replaceState({ geegleView: 'library' }, '', location.pathname + location.search);
+        setShowLanding(false);
+        return;
+      }
+      if (active || activeProxy || youtubeOpen) {
+        // Back from a player: close it and keep the mounted library exactly as
+        // it was. Do not route through openLanding, which would leave the library.
+        void (async () => {
+          if (!await closeGame()) return;
+          setActive(null);
+          setActiveProxy(null);
+          setYoutubeOpen(false);
+          setShowLanding(false);
+        })();
+        return;
+      }
       if (history.state?.geegleView === 'library') setShowLanding(false);
       else if (!showLanding) void openLanding(true);
     };
     window.addEventListener('popstate', navigate);
     return () => window.removeEventListener('popstate', navigate);
-  }, [showLanding, openLanding]);
+  }, [active, activeProxy, youtubeOpen, showLanding, openLanding, closeGame]);
+
+  // Exit buttons, tab switches and sign-out close the player without touching
+  // history. Normalize a stale player entry back to the view now on screen.
+  useEffect(() => {
+    if (active || activeProxy || youtubeOpen) return;
+    if (!history.state?.geeglePlayer) return;
+    history.replaceState(
+      { geegleView: showLanding ? 'landing' : 'library' },
+      '',
+      location.pathname + location.search
+    );
+  }, [active, activeProxy, youtubeOpen, showLanding]);
 
   // Search indexes are built the first time a search needs them and reused
   // until this account's nicknames change. The landing page never builds them.
@@ -1157,16 +1206,18 @@ export default function App() {
       setActive(null);
       setActiveProxy(null);
       if (g.kind === 'stream' && g.id === 'youtube') {
+        pushPlayerHistory(g.id);
         setYoutubeOpen(true);
         return;
       }
+      pushPlayerHistory(g.id);
       setActive(g);
       const res = await trackPlay(g.id, userId);
       if (ownerRef.current !== userId) return;
       if (res.ok && res.data) setRecent(res.data);
       else if (res.error) setSyncError(res.error);
     },
-    [active?.id, userId, closeGame]
+    [active?.id, userId, closeGame, pushPlayerHistory]
   );
 
   // The guest reminder pauses the first launch of a browsing session without
@@ -1871,6 +1922,7 @@ export default function App() {
           <ProxyNotice
             onCancel={() => setPendingProxy(null)}
             onConfirm={() => {
+              pushPlayerHistory(`proxy:${pendingProxy.title}`);
               setActiveProxy(pendingProxy);
               setActive(null);
               setPendingProxy(null);

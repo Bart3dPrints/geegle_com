@@ -7,7 +7,7 @@
 
 import { useEffect, useRef } from 'react';
 import { BackgroundScene } from '../lib/backgroundRenderer';
-import type { InteractiveBackgroundSettings } from '../lib/interactiveBackground';
+import { presetInfo, type InteractiveBackgroundSettings } from '../lib/interactiveBackground';
 
 function isDarkTheme(): boolean {
   return document.documentElement.classList.contains('dark');
@@ -34,10 +34,16 @@ export function InteractiveBackground({
   const sceneRef = useRef<BackgroundScene | null>(null);
   const frameRef = useRef<number | null>(null);
   const pausedRef = useRef(paused);
-  const stillRef = useRef(still);
+  // A preset that declares no animation must never run the frame loop, even
+  // when motion is otherwise allowed. This is what makes Static genuinely static.
+  const stillNow = still || !presetInfo(settings.preset).animated;
+  const stillRef = useRef(stillNow);
   const settingsRef = useRef(settings);
+  const startRef = useRef<() => void>(() => {});
+  const stopRef = useRef<() => void>(() => {});
+  const drawOnceRef = useRef<() => void>(() => {});
   pausedRef.current = paused;
-  stillRef.current = still;
+  stillRef.current = stillNow;
   settingsRef.current = settings;
 
   useEffect(() => {
@@ -105,6 +111,12 @@ export function InteractiveBackground({
       }
     };
 
+    // The props effect below uses these to resume the loop after the player
+    // closes, reduced motion is switched off, or an animated preset returns.
+    startRef.current = start;
+    stopRef.current = stop;
+    drawOnceRef.current = drawOnce;
+
     const onPointer = (event: PointerEvent) => {
       if (!settingsRef.current.cursor) return;
       const rect = host.getBoundingClientRect();
@@ -167,6 +179,18 @@ export function InteractiveBackground({
     });
   }, [settings.preset, settings.intensity, settings.speed, settings.density, settings.cursor, settings.accent]);
 
+  // `tick` stops scheduling frames while paused/still, and nothing else used to
+  // restart it: closing a game left the background frozen until a resize or a
+  // tab switch. This effect is the single start/stop switch for those props.
+  useEffect(() => {
+    if (!settings.enabled || paused || stillNow) {
+      stopRef.current();
+      if (!document.hidden) drawOnceRef.current();
+      return;
+    }
+    if (!document.hidden) startRef.current();
+  }, [settings.enabled, settings.preset, paused, stillNow]);
+
   return (
     <div
       ref={hostRef}
@@ -174,7 +198,7 @@ export function InteractiveBackground({
       data-interactive-background={settings.preset}
       data-interactive-preview={preview ? 'true' : undefined}
       data-interactive-paused={paused ? 'true' : 'false'}
-      data-interactive-still={still ? 'true' : 'false'}
+      data-interactive-still={stillNow ? 'true' : 'false'}
       className={`pointer-events-none ${preview ? 'absolute inset-0 overflow-hidden rounded' : 'fixed inset-0 -z-30'} ${className}`}
       style={{
         opacity: settings.opacity,

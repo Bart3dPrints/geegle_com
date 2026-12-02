@@ -9,13 +9,15 @@ Production was inspected read-only only. No production migration, function deplo
 | Area | Status | Evidence |
 |---|---|---|
 | One full-viewport player for native games | VERIFIED — local Chromium 1366x768 | `player-game.png`, `player-gameplay.png`, `player-fullscreen.png`; iframe exactly 1366x768; exit top-left, fullscreen top-right; score 1024 and tile progress observed |
-| External-app shell | VERIFIED — local Chromium, Everythingle/Krillion/Backup | `player-everythingle*.png`, `player-krillion*.png`, `player-krillion-backup*.png`; exit bottom-left, fullscreen top-right |
+| External-app shells | VERIFIED — local Chromium, Everythingle/Krillion Backup | `player-everythingle*.png`, `player-krillion-backup*.png`; exit bottom-left, fullscreen top-right |
+| Bundled Krillion wrapper | VERIFIED — local Chromium | `player-krillion*.png`; uses the game player, exit top-left, fullscreen top-right |
 | Exit restores the previous library view | VERIFIED — local Chromium | Search `1 (Classic)` and card count preserved after exit; reopen works |
+| Browser Back and history | VERIFIED — local Chromium, 13/13 checks | Back closes only the player and keeps the searched library; Forward normalizes the stale entry; exit leaves `{geegleView:'library'}` with no player |
 | True browser fullscreen and Escape | VERIFIED — local Chromium | Fullscreen entered; explicit Escape exits without closing the game; rejection notice implemented |
 | Remove duplicate player chrome and save bar | VERIFIED — source + screenshots | Only two controls in the player; save actions moved to the information menu |
 | Startup animation toggle | VERIFIED for guests and reduced motion | Default overlay present and clears after the wordmark; `false` skips it; reduced motion skips it; persisted in `geegle-startup-animation`; `startup-disabled.png`, `startup-wordmark.png` |
 | Six interactive backgrounds | VERIFIED visually, light/dark | `background-{particles,aurora,contour,grid,starfield,static}[-dark].png`, `background-settings.png` |
-| Background settings and persistence | VERIFIED for guest | Enable, preset, preview, colors, sliders, reset; opacity .5, intensity .35 survived reload; paused during game; reduced-motion still mode |
+| Background settings and persistence | VERIFIED for guest | Enable, preset, preview, colors, sliders, reset; opacity .5, intensity .35 survived reload; paused during game; resumes after exit (1710 arc/s → 0 → 1710); Static draws once then 0 arcs over 2 s; reduced-motion still mode |
 | Background performance | VERIFIED — headless desktop Chromium, 4 s sample | Off 4–7 ms main-thread task; on 156–177 ms (~4%); paused game ~1 ms; no long tasks; JS heap 11–13 MB |
 | `file://` client | VERIFIED — local Chromium, actual disk URL | `Geegle-offline.html` 1.44 MB; library 63 cards; `1 (Classic)` launched in iframe `./public/games/cl1.html`; exit restored 63 cards; no page/JS errors; `offline-file-player.png` |
 | GUST supplied bundles | BLOCKED, documented | `docs/run9/gust-assessment.md`; three attachments truncated; GUST needs public WISP relays and includes a Discord user-token client |
@@ -43,6 +45,7 @@ Production was inspected read-only only. No production migration, function deplo
 - The offline client has no Supabase session in `file://` mode; it runs as a guest. Accounts and cloud saves are unavailable and the app says so. Local catalog and bundled games work.
 - One legacy game wrapper (`public/games/cl1.html`) requests `/js/main.js`; the file does not exist, under either HTTP or `file://`. The actual game engine loads and renders. It is recorded as a known failed request, not hidden.
 - GUST is intentionally disabled. There is no invented Geegle-hosted GUST endpoint and Bull-33 remains withdrawn.
+- Bundled games run same-origin. The storage guard hides auth keys, but a malicious bundled game can read other Geegle storage and the parent DOM. Full origin isolation remains an owner gate.
 - Production migration history is still the six legacy rows. The rollout is prepared, rehearsed and **not applied**.
 
 ## Resume point
@@ -51,4 +54,4 @@ Production was inspected read-only only. No production migration, function deplo
 2. Obtain explicit authorization, a Geegle-scoped backup and a maintenance window.
 3. Apply 0001–0025 per file, validate counts/functions/policies, deploy `release-attachment`, then run guest and two-account acceptance.
 4. Deploy this branch only after the migration gate; verify on the deployed origin, not localhost.
-5. Run the independent audit handoff in `docs/run9/audit-handoff.md`.
+5. Complete the independent-audit gate in `docs/run9/audit-handoff.md` and address any remaining findings.
