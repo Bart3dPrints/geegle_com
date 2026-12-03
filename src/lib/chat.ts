@@ -451,6 +451,38 @@ export async function loadMessages(
   return { ok: true, data: parseMessages(result.data) };
 }
 
+/**
+ * Merges a freshly fetched newest page into an already loaded thread.
+ *
+ * Rows older than the fetched window are kept (the reader may have paged back),
+ * rows inside the window that the server no longer returns are removed (an
+ * unsent or moderated message must not survive), and fresh rows replace their
+ * older copies. Replacing the whole array with the newest 30 silently deleted
+ * every earlier page on each reconciliation.
+ */
+export function mergeMessageWindow(
+  current: ChatMessage[],
+  fresh: ChatMessage[],
+  completeHistory = false,
+): ChatMessage[] {
+  if (fresh.length === 0) return [];
+  const freshIds = new Set(fresh.map((message) => message.id));
+  const oldest = fresh[0];
+  // A partial window keeps anything older that was not fetched. A complete
+  // history (the server returned its last page) is authoritative: any current
+  // row absent from it was removed, including the last loaded row.
+  const kept = completeHistory
+    ? []
+    : current.filter(
+        (message) => !freshIds.has(message.id) && message.createdAt < oldest.createdAt,
+      );
+  const merged = [...kept, ...fresh];
+  merged.sort((a, b) =>
+    a.createdAt === b.createdAt ? a.id.localeCompare(b.id) : a.createdAt < b.createdAt ? -1 : 1,
+  );
+  return merged;
+}
+
 export const openDirectMessage = (userId: string) =>
   call<{ conversationId: string }>('geegle_chat_open_dm', { p_other: userId });
 

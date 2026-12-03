@@ -1,12 +1,12 @@
 # Run 10B two-account browser acceptance
-# 2026-12-03T22:30:48Z app=http://127.0.0.1:4319 stack=http://127.0.0.1:58321
+# 2026-12-03T23:22:51Z app=http://127.0.0.1:4319 stack=http://127.0.0.1:58321
 
 PASS  two disposable accounts exist and authenticate over the API
 PASS  account A signs in through the real dialog
 PASS  account B signs in in an independent browser context
 PASS  the notification baseline is empty before the message test  (badge=0)
 PASS  presence is live for a signed-in account, not a grey dot or dash  (dot=live)
-PASS  the visitor count includes both signed-in accounts  (visitors=3 present=2)
+PASS  the visitor count includes both signed-in accounts  (visitors=11 present=2)
 PASS  a username search and request reach the other account  (incoming=1)
 PASS  accepting a request creates the friendship on both sides  (A=1 B=1)
 PASS  an online friend shows the online indicator, not the grey dot  (dots=1)
@@ -54,15 +54,18 @@ PASS  an ordinary account is refused the manager removal RPC  (status=400)
 PASS  blocking removes the friendship, lists the block and refuses contact  (blocked=1 friend=0 request=400)
 PASS  the isolated manager account is authorized by an explicit grant  (status=201)
 PASS  a manager removal destroys the message for the author live  (placeholder=true text=0)
-PASS  the moderation history keeps the required reason  (12/3/2026, 5:32:19 PM · remove_message · r10amx84p5jd — abusive content - run10b | 12/3/2026, 5:28:15 PM · remove_message · r10amx84k3st — abusive content - run10b)
+PASS  the moderation history keeps the required reason  (12/3/2026, 6:24:23 PM · remove_message · r10amx86k336 — abusive content - run10b | 12/3/2026, 6:21:37 PM · remove_message · r10amx86gjlm — abusive content - run10b)
 PASS  switching accounts leaves none of the previous account's messages or notifications  (messages=0 leaked=0)
 PASS  the switched-to account sees only its own conversations  (conversations=1)
 PASS  desktop 1366x768: header and composer stay visible, panel scrolls internally  (composer=true title=true pageOverflow=0 innerScroll=true)
 PASS  chromebook 1024x600: header and composer stay visible, panel scrolls internally  (composer=true title=true pageOverflow=0 innerScroll=true)
 PASS  mobile 390x844: header and composer stay visible, panel scrolls internally  (composer=true title=true pageOverflow=0 innerScroll=true)
-PASS  the last message opens its menu upward and stays inside the viewport  (placement=up y=183 h=294)
+PASS  the last message opens its menu upward and stays inside the viewport  (placement=up y=184 h=294)
+PASS  the reconciliation backstop keeps earlier loaded pages  (initial=30 earlier=32 later=32)
+PASS  the reconciliation backstop keeps the reader position  (before=82 after=82)
+PASS  a removed message older than the newest page disappears from loaded history
 known library 401s (same URL, deduped): 1
 PASS  no uncaught page errors and no failed API calls during the run
 
-61/61 checks passed
+64/64 checks passed
 exit=0

@@ -71,6 +71,7 @@ import {
   loadModerationQueue,
   loadConversations,
   loadMessages,
+  mergeMessageWindow,
   loadPinnedMessages,
   loadSavedMessages,
   loadTyping,
@@ -870,8 +871,8 @@ export function Chat({
   // current value without re-subscribing on every scroll event.
   const stickToBottom = useRef(true);
   const pendingAnchor = useRef<{ height: number; top: number } | null>(null);
-  const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom, picker });
-  stateRef.current = { selectedId, hasMore, loadedId, atBottom, picker };
+  const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom, picker, messages });
+  stateRef.current = { selectedId, hasMore, loadedId, atBottom, picker, messages };
   // A message row changed even if the event did not carry every column.
   const messageDirty = useRef(false);
   // A message count alone cannot identify a change: hiding one row while a
@@ -915,20 +916,38 @@ export function Chat({
     return result.data ?? [];
   }, [userId]);
 
+  // A block or a removed membership can leave a selection the server no
+  // longer allows. Drop it once instead of retrying an unreadable id on every
+  // reconciliation tick.
+  const dropUnreadableConversation = useCallback((error: string | null): boolean => {
+    if (!error || !/conversation_not_found|not_member/i.test(error)) return false;
+    setSelectedId(null);
+    setMessages([]);
+    setLoadedId(null);
+    setThreadError(null);
+    void refreshConversations();
+    return true;
+  }, [refreshConversations]);
+
   const loadThread = useCallback(async (id: string) => {
     const ticket = ++threadTicket.current;
     const result = await loadMessages(id, null, 30);
     if (ticket !== threadTicket.current) return;
     if (!result.ok) {
-      setThreadError(result.error ?? 'Messages could not be loaded.');
+      if (!dropUnreadableConversation(result.error ?? null)) {
+        setThreadError(result.error ?? 'Messages could not be loaded.');
+      }
       return;
     }
     const rows = result.data ?? [];
-    setMessages(rows);
+    // A reload of the same conversation must not discard earlier pages; a
+    // switch to another conversation must not merge the two threads.
+    const sameConversation = stateRef.current.loadedId === id;
+    setMessages((current) => (sameConversation ? mergeMessageWindow(current, rows) : rows));
     setHasMore(rows.length === 30);
     setThreadError(null);
     setLoadedId(id);
-  }, []);
+  }, [dropUnreadableConversation]);
 
   // Re-reads the open thread without moving the reader: a removal must clear
   // text even when somebody is reading older messages. The server response is
@@ -938,17 +957,38 @@ export function Chat({
     const top = element?.scrollTop ?? 0;
     const ticket = ++threadTicket.current;
     const result = await loadMessages(id, null, 30);
+    if (!result.ok) {
+      dropUnreadableConversation(result.error ?? null);
+      return;
+    }
+    let rows = result.data ?? [];
+    let completeHistory = rows.length < 30;
+    // If the reader has paged back, fetch the pages that cover what is loaded:
+    // a removal in older history must disappear too, and merging only the
+    // newest page would leave it. At most five extra pages (180 rows).
+    const oldestLoaded = stateRef.current.messages[0];
+    for (let page = 0; page < 5 && rows.length === 30 && oldestLoaded; page += 1) {
+      if (!rows[0] || rows[0].createdAt <= oldestLoaded.createdAt) break;
+      const older = await loadMessages(id, { createdAt: rows[0].createdAt, id: rows[0].id }, 30);
+      if (!older.ok) break;
+      if (!older.data?.length) {
+        completeHistory = true;
+        break;
+      }
+      rows = [...older.data, ...rows];
+      if (older.data.length < 30) {
+        completeHistory = true;
+        break;
+      }
+    }
     if (ticket !== threadTicket.current) return;
-    if (!result.ok) return;
-    const rows = result.data ?? [];
-    setMessages(rows);
-    setHasMore(rows.length === 30);
+    setMessages((current) => mergeMessageWindow(current, rows, completeHistory));
     setThreadError(null);
     setLoadedId(id);
     window.requestAnimationFrame(() => {
       if (threadRef.current) threadRef.current.scrollTop = top;
     });
-  }, []);
+  }, [dropUnreadableConversation]);
 
   useEffect(() => {
     setConversations([]);
@@ -1058,6 +1098,10 @@ export function Chat({
     if (!userId) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState !== 'visible') return;
+        // A hidden tab keeps the component mounted in some layouts; hidden
+        // chat must not poll a conversation nobody can see.
+        const element = threadRef.current;
+        if (!element || element.getClientRects().length === 0) return;
       const current = stateRef.current;
       // An open picker is as visible as the thread; keep it reconciled even
       // when the removal event is not delivered.
@@ -1107,6 +1151,16 @@ export function Chat({
     const first = conversations.find((entry) => entry.kind === 'public') ?? conversations[0];
     setSelectedId(first.id);
   }, [conversations, selectedId, initialConversationId]);
+
+  useEffect(() => {
+    // The list is the authority on what this account can still open. A stale
+    // selection (blocked, removed from the group) must not fire a load.
+    if (!selectedId || loading || conversations.length === 0) return;
+    if (conversations.some((entry) => entry.id === selectedId)) return;
+    setSelectedId(null);
+    setMessages([]);
+    setLoadedId(null);
+  }, [conversations, selectedId, loading]);
 
   // A notification can open a specific conversation and message.
   useEffect(() => {

@@ -167,6 +167,8 @@ async function openChat(page) {
 }
 
 async function send(page, text) {
+  // The library notice can open after settings resolve; it covers the composer.
+  await dismissOverlays(page);
   const composer = page.locator('textarea[aria-label="Message text"], input[aria-label="Message text"]').first();
   await composer.waitFor({ state: 'visible', timeout: 10000 });
   await composer.fill(text);
@@ -816,6 +818,60 @@ try {
   check('the last message opens its menu upward and stays inside the viewport',
     placement === 'up' && Boolean(menuBox && menuBox.y >= 0 && menuBox.y + menuBox.height <= 600),
     `placement=${placement} y=${menuBox?.y?.toFixed(0)} h=${menuBox?.height?.toFixed(0)}`);
+
+  // --- 15. the reconciliation backstop must not eat loaded history --------
+  const historyTitle = `history-${stamp}`;
+  const historyGroup = await rpc(B.token, 'geegle_chat_create_group', { p_title: historyTitle });
+  const historyId = historyGroup.data?.conversationId;
+  for (let i = 0; i < 32; i += 1) {
+    await rpc(B.token, 'geegle_chat_send', {
+      p_conversation: historyId,
+      p_body: `history-${i}-${stamp}`,
+    });
+  }
+  // Return to chat with a fresh mount: B blocked A earlier, and a stale DM
+  // selection in a still-mounted chat would poll an unreadable conversation.
+  await enterLibrary(b.page);
+  await openChat(b.page);
+  const historyRow = b.page.locator('[data-conversation]').filter({ hasText: historyTitle }).last();
+  await historyRow.waitFor({ state: 'visible', timeout: 10000 });
+  // The row is a div with the main button and a trailing menu button; click the
+  // main button so the thread actually switches.
+  await historyRow.locator('button').first().click({ force: true });
+  await b.page.locator('[data-chat-title]').filter({ hasText: historyTitle }).waitFor({ state: 'visible', timeout: 10000 });
+  await b.page.locator('[data-chat-thread]').waitFor({ state: 'visible', timeout: 10000 });
+  await b.page.waitForTimeout(800);
+  const initiallyLoaded = await b.page.locator('[data-message]').count();
+  await dismissOverlays(b.page);
+  await b.page.getByRole('button', { name: /load earlier messages/i }).click({ force: true });
+  await b.page.waitForTimeout(800);
+  const afterLoadEarlier = await b.page.locator('[data-message]').count();
+  const scrollBefore = await b.page.locator('[data-chat-thread]').evaluate((el) => el.scrollTop);
+  await b.page.waitForTimeout(11_000);
+  const afterBackstop = await b.page.locator('[data-message]').count();
+  const scrollAfter = await b.page.locator('[data-chat-thread]').evaluate((el) => el.scrollTop);
+  check('the reconciliation backstop keeps earlier loaded pages',
+    initiallyLoaded >= 30 && afterLoadEarlier > initiallyLoaded && afterBackstop === afterLoadEarlier,
+    `initial=${initiallyLoaded} earlier=${afterLoadEarlier} later=${afterBackstop}`);
+  check('the reconciliation backstop keeps the reader position',
+    Math.abs(scrollAfter - scrollBefore) <= 2, `before=${scrollBefore} after=${scrollAfter}`);
+
+  const oldestRows = await api(
+    `/rest/v1/geegle_messages?conversation_id=eq.${historyId}&body=eq.history-0-${stamp}&select=id`,
+    { token: SERVICE, key: SERVICE },
+  );
+  const oldestId = Array.isArray(oldestRows.data) ? oldestRows.data[0]?.id : null;
+  const oldestUnsend = await rpc(B.token, 'geegle_chat_unsend', { p_message: oldestId });
+  let oldestGone = false;
+  for (let i = 0; i < 30; i += 1) {
+    if ((await b.page.getByText(`history-0-${stamp}`, { exact: false }).count()) === 0) {
+      oldestGone = true;
+      break;
+    }
+    await b.page.waitForTimeout(500);
+  }
+  check('a removed message older than the newest page disappears from loaded history',
+    Boolean(oldestId) && oldestUnsend.ok && oldestGone);
 
   // --- console health ----------------------------------------------------
   const noisy = [...a.errors, ...b.errors, ...m.errors].filter((line) => !/ResizeObserver|favicon/.test(line));

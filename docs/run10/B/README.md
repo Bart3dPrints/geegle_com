@@ -22,10 +22,10 @@ re-verified. No merge was performed.
 
 | Check | Result |
 | --- | --- |
-| Two-account browser acceptance (`scripts/qa/run10b-social.mjs`) | **61/61 PASS, exit 0** |
+| Two-account browser acceptance (`scripts/qa/run10b-social.mjs`) | **64/64 PASS, exit 0** |
 | Six previously skipped presence suites | **6/6 PASS, exit 0** |
 | Migration 0026 derivative-purge probe | **3/3 PASS + cleanup, exit 0** |
-| Unit suite | **456 pass, 1 skip, 0 fail** (457 tests, 65 files, 8,088 assertions) |
+| Unit suite | **460 pass, 1 skip, 0 fail** (461 tests, 66 files, 8,088 assertions) |
 | TypeScript (`tsc --noEmit -p tsconfig.app.json`) | exit 0 |
 | ESLint on every touched source file and the harness | exit 0 |
 | Production build (`vite build`, isolated env) | exit 0, entry ~1.14 MB / 319 kB gzip |
@@ -61,7 +61,8 @@ The notification list is now **server-authoritative**. It used to union the new
 page into the loaded rows, which kept a purged message's preview on screen and
 left the badge disagreeing with the list in the other direction. A row that
 arrives during a request is picked up by the next event or the 15-second
-reconciliation.
+reconciliation. Overlapping refreshes carry a ticket, so a slower earlier
+response cannot overwrite a newer list or reset its unread marker.
 
 ### 2. Signed-in presence showed a dash, and a socket hiccup showed a grey dot
 
@@ -94,14 +95,17 @@ stayed readable because those surfaces only re-read when they opened (the chat
 only loaded at the bottom; the saved/pinned pickers loaded once; the
 notification list unioned old rows).
 
-Removal now reconciles every loaded surface immediately:
+Removal now reconciles every loaded surface on message events, with a
+10-second backstop while the chat is actually visible:
 
 - the chat patches the removed row and every reply/forward embed that pointed at
   it, then also re-reads the open thread from the server on message events,
-  preserving the reader's scroll position;
+  preserving the reader's scroll position and every already-loaded older page;
 - a **10-second backstop** re-reads the open thread, saved picker and pinned
   picker while chat is visible, because a row that becomes unsent can disappear
-  from the subscriber's visible set and its event never arrives;
+  from the subscriber's visible set and its event never arrives. It pauses when
+  the document is hidden or the thread has no layout box, and a selection that
+  is no longer readable or listed is dropped instead of polled;
 - saved and pinned pickers refresh on message changes and on that backstop;
 - the notification panel replaces its list from the server instead of merging.
 
@@ -154,6 +158,26 @@ control is not rendered when `selected.kind === 'public'`, and
 `geegle_chat_send_image` raises `images_not_allowed` for the public room before
 touching storage. The browser run calls the RPC directly and receives 400.
 
+### 10. Loaded history was reconciled as if it were the newest page
+
+The first reconciliation pass replaced the thread with the newest 30 rows, so a
+reader who had loaded earlier pages silently lost them on the next backstop. The
+second audit caught this; the browser run now measures it.
+
+Reconciliation now fetches the newest page, then walks older pages until it
+covers the oldest row the reader already holds (up to five extra pages). The
+merge is windowed: rows older than a **partial** fetched window are kept, rows
+inside it that the server no longer returns are dropped, and when the server
+returns its final short page the whole loaded range is authoritative, so even a
+removed oldest row cannot survive outside the window. Scroll position is
+restored after the merge.
+
+Two related guards prevent background noise from a chat the reader cannot see:
+the 10-second poll skips hidden documents and unlaid-out threads, and a selected
+conversation missing from a non-empty conversation list, or one the server
+reports as `conversation_not_found`/`not_member`, is cleared with one
+conversation refresh instead of being retried.
+
 ## Verification
 
 Commands were run from `.run10b` against the isolated stack
@@ -161,9 +185,9 @@ Commands were run from `.run10b` against the isolated stack
 served at `http://127.0.0.1:4319`.
 
 ```
-node scripts/qa/run10b-social.mjs http://127.0.0.1:4319   # 61/61, exit 0
+node scripts/qa/run10b-social.mjs http://127.0.0.1:4319   # 64/64, exit 0
 bun test tests/presence-identity.test.mjs                 # 6/6, exit 0
-bun test tests                                            # 456 pass, 1 skip, 0 fail
+bun test tests                                            # 460 pass, 1 skip, 0 fail
 npx tsc --noEmit -p tsconfig.app.json                     # exit 0
 npx eslint <touched files> scripts/qa/run10b-social.mjs   # exit 0
 vite build --outDir dist-qa                               # exit 0
@@ -189,18 +213,21 @@ with reason; moderation history retains the reason; account switch leaves no
 messages, notifications or conversations from the previous account; 1366×768,
 1024×600 and 390×844 layouts keep header/composer visible with internal
 scrolling; the last message menu opens upward inside the viewport; no uncaught
-page errors and no failed API calls.
+page errors and no failed API calls. The final section loads 32 messages, waits
+out two reconciliation backstops, confirms the earlier page and scroll position
+survive, then unsends the oldest loaded row and requires it to disappear from
+that loaded history without a reload.
 
 Evidence:
 
 | File | Contents |
 | --- | --- |
-| `docs/run10/B/browser-acceptance.log` | 61/61 PASS, exit 0, 2026-12-03 22:30 UTC |
+| `docs/run10/B/browser-acceptance.log` | 64/64 PASS, exit 0, 2026-12-03 23:22 UTC |
 | `docs/run10/B/presence-suites.log` | 6/6 PASS, exit 0 |
 | `docs/run10/B/derivative-purge.log` | normal edit keeps rows; author unsend purges; moderator removal purges; cleanup |
 | `docs/evidence/run10b/chat-desktop.png` | chat at 1366×768 |
 | `docs/evidence/run10b/chat-mobile.png` | chat at 390×844 |
-| `scripts/qa/run10b-social.mjs` | the 61-check harness |
+| `scripts/qa/run10b-social.mjs` | the 64-check harness |
 | `scripts/qa/run10b-purge-probe.sql` | disposable SQL probe for migration 0026 |
 
 The only ignored console noise is the pre-existing 401 on
@@ -226,7 +253,9 @@ any other 4xx/5xx fails the run.
 | Six previously skipped presence suites | VERIFIED | `tests/presence-identity.test.mjs` 6/6 |
 | Public chat uploads stay disabled | VERIFIED | UI omits the attach control; direct RPC returns 400 `images_not_allowed` |
 | Manager moderation UI and audit history | VERIFIED | Manager opens the panel, removes a public message live, history retains the required reason; ordinary account gets 400 |
-| Chat/message features: reply, edit, unsend, typing, reaction, delete-for-me, save, pin, groups, block | VERIFIED | Each observed in the other browser or in the server list during the 61-check run |
+| Loaded history survives reconciliation | VERIFIED | 30 new messages sent, one earlier page loaded (32 rows), two backstops waited out: still 32 rows and the same scroll offset |
+| A removed row older than the newest page leaves loaded history | VERIFIED | The oldest of 32 loaded rows is unsent; the next backstop drops it without a reload (complete-history merge) |
+| Chat/message features: reply, edit, unsend, typing, reaction, delete-for-me, save, pin, groups, block | VERIFIED | Each observed in the other browser or in the server list during the 64-check run |
 | Concurrent DM acknowledgements | VERIFIED | 16 simultaneous acks from both accounts, all 200; serialized per conversation in 0026 |
 | Migration 0026 applied and probed | VERIFIED on the isolated stack only | Applied with `ON_ERROR_STOP=1`; four manifest probes; purge probe passes |
 | Migration 0026 applied to production | BLOCKED | Not authorized; production untouched |
@@ -290,7 +319,7 @@ docker exec -i supabase_db_geegle-run8-qa psql -U postgres -d postgres \
 ```sh
 cd .run10b
 bun install
-bun test tests                                   # 456 pass, 1 skip, 0 fail
+bun test tests                                   # 460 pass, 1 skip, 0 fail
 npx tsc --noEmit -p tsconfig.app.json
 npx eslint src/App.tsx src/components/Chat.tsx src/components/Friends.tsx \
   src/components/Notifications.tsx src/hooks/useSocialPresence.ts \

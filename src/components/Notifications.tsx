@@ -1,6 +1,6 @@
 // Notification centre: live delivery, one unread counter, real destinations.
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Bell, Check, Loader2 } from 'lucide-react';
 import {
   getNotificationUnread,
@@ -53,10 +53,16 @@ export function Notifications({
     getNotificationUnread,
     getNotificationUnread,
   );
+  // Only the newest request may write the list: an event refresh and the
+  // 15-second timer can overlap, and the slower old response must not replace
+  // a newer page.
+  const refreshTicket = useRef(0);
 
   const refresh = useCallback(async () => {
     if (!userId) return;
+    const ticket = ++refreshTicket.current;
     const result = await loadNotifications();
+    if (ticket !== refreshTicket.current) return;
     if (!result.ok) {
       setError(result.error ?? 'Notifications could not be loaded.');
       setLoading(false);
@@ -70,10 +76,13 @@ export function Notifications({
     // purged preview on screen and left the badge disagreeing with the list.
     setItems(result.data ?? []);
     setLoading(false);
-    setNotificationUnread(await loadNotificationUnread());
+    const unread = await loadNotificationUnread();
+    if (ticket === refreshTicket.current) setNotificationUnread(unread);
   }, [userId]);
 
   useEffect(() => {
+    // Invalidate a response for the previous account before clearing.
+    refreshTicket.current += 1;
     setItems([]);
     setLoading(Boolean(userId));
     setError(null);
