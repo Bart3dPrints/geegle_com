@@ -6,8 +6,10 @@
 
 ## Exact commits
 
-Four commits are unique to this branch (`run9/complete` merged the *earlier* Run 10C
-work as `d47ce40`, but not these):
+`run9/complete` merged the *earlier* Run 10C work as `d47ce40`, but none of the
+commits below. The list of commits unique to this branch is authoritative from
+`git log --oneline origin/run9/complete..origin/run10/player-cloud-saves`; the
+four that matter are:
 
 | Commit | Subject | What it carries |
 | --- | --- | --- |
@@ -16,9 +18,13 @@ work as `d47ce40`, but not these):
 | `7d08b2e` | Prove authenticated gameplay cloud saves for two accounts | the two-account harness, the Spacebar and Pokemon Gold fixes, their regression tests, the reports |
 | `645fb4b` | Record the audit fixes and the integration handoff | this document, tracked check evidence, battery boot evidence, one harness selector |
 
-`git log --oneline origin/run9/complete..origin/run10/player-cloud-saves` prints
-exactly those four; the branch tip is `git rev-parse origin/run10/player-cloud-saves`.
-A later docs-only commit may add the regenerated check log described below.
+Everything in this branch that changes **application behaviour** is in `2307924`,
+`e332eb5` and `7d08b2e`. Every commit after `7d08b2e` touches only documentation,
+QA scripts, test evidence and one whitespace revert — check it with
+`git diff 7d08b2e..origin/run10/player-cloud-saves --stat`.
+
+The branch tip is `git rev-parse origin/run10/player-cloud-saves`; the last commit
+adds the check log described below and rewords this section, nothing else.
 
 `run9/complete` already contains an earlier merge of this branch (`d47ce40`), so
 **only the commits above are unique**:

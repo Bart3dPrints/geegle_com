@@ -1,9 +1,8 @@
 Run 10C final checks
-head: bcfaf0a1c9cd1242c102fb352b6547b946baab00
-dirty-files: 1
-date: 2026-12-03T23:23:10Z
+head: d549b12c846fa1ef8ee112e607ba7693e4d1a9b8
+dirty-files: 0
+date: 2026-12-03T23:23:38Z
 
-WARNING: 1 uncommitted files — this log then proves the tree, not bcfaf0a1c9cd1242c102fb352b6547b946baab00
 === typecheck ===
 $ tsc --noEmit -p tsconfig.app.json
 EXIT[typecheck]=0
@@ -26,279 +25,279 @@ EXIT[lint]=0
 bun test v1.4.5 (826ef2a6f)
 
 tests/navigation-shortcut.test.mjs:
-(pass) the default shortcut is a single backslash to the configured site [0.68ms]
-(pass) destinations gain exactly one https scheme [0.11ms]
-(pass) destinations reject malformed or unsafe values [0.02ms]
-(pass) only single printable symbol keys are assignable [0.03ms]
-(pass) parsing keeps valid values and repairs invalid ones [0.31ms]
+(pass) the default shortcut is a single backslash to the configured site [0.86ms]
+(pass) destinations gain exactly one https scheme [0.26ms]
+(pass) destinations reject malformed or unsafe values [0.03ms]
+(pass) only single printable symbol keys are assignable [0.05ms]
+(pass) parsing keeps valid values and repairs invalid ones [0.07ms]
 (pass) a disabled shortcut never matches [0.03ms]
-(pass) typing surfaces are treated as editable [0.02ms]
+(pass) typing surfaces are treated as editable [0.03ms]
 
 tests/run44-tutorial.test.mjs:
-(pass) every declared target is a real data-tutorial attribute [0.04ms]
-(pass) steps carry the registry fields the central tutorial system requires [0.07ms]
-(pass) the registrar hands the steps to the central registry without a second engine [0.04ms]
+(pass) every declared target is a real data-tutorial attribute [0.08ms]
+(pass) steps carry the registry fields the central tutorial system requires [0.18ms]
+(pass) the registrar hands the steps to the central registry without a second engine [0.32ms]
 
 tests/run44-search.test.mjs:
-(pass) an exact canonical title ranks first [7.52ms]
-(pass) verified abbreviations and alternative names are searchable [11.63ms]
-(pass) punctuation and spacing variations resolve to the same game [3.70ms]
-(pass) personal nicknames are private to the account that owns them [8.28ms]
-(pass) exact titles outrank fuzzy neighbours and unrelated games stay out [2.36ms]
-(pass) a query without real matches does not return the whole catalog [3.38ms]
-(pass) compact BTD5 prioritizes Bloons TD 5 above the shorthand card [1.18ms]
-(pass) short queries do not fuzzy-match unrelated long titles [3.61ms]
-(pass) prefix and alias matches outrank fuzzy matches [1.69ms]
-(pass) search across the whole catalog stays responsive [167.40ms]
-(pass) the index is built from real catalog ids without touching them [0.80ms]
+(pass) an exact canonical title ranks first [6.88ms]
+(pass) verified abbreviations and alternative names are searchable [14.29ms]
+(pass) punctuation and spacing variations resolve to the same game [6.72ms]
+(pass) personal nicknames are private to the account that owns them [11.82ms]
+(pass) exact titles outrank fuzzy neighbours and unrelated games stay out [3.09ms]
+(pass) a query without real matches does not return the whole catalog [4.22ms]
+(pass) compact BTD5 prioritizes Bloons TD 5 above the shorthand card [1.62ms]
+(pass) short queries do not fuzzy-match unrelated long titles [4.14ms]
+(pass) prefix and alias matches outrank fuzzy matches [2.32ms]
+(pass) search across the whole catalog stays responsive [189.63ms]
+(pass) the index is built from real catalog ids without touching them [6.29ms]
 
 tests/account-reminder.test.mjs:
 (pass) a guest is offered the reminder until it is dismissed [0.04ms]
-(pass) signed-in users never receive the reminder [0.01ms]
+(pass) signed-in users never receive the reminder
 (pass) external proxy destinations keep their own notice, not this reminder
-(pass) dismissal lives in session storage, so it covers one browsing session [0.05ms]
+(pass) dismissal lives in session storage, so it covers one browsing session [0.04ms]
 (pass) unavailable storage never blocks gameplay [0.03ms]
-(pass) the reminder uses the approved wording and offers all three choices [0.11ms]
-(pass) the app keeps the destination and launches it only after a choice [0.09ms]
+(pass) the reminder uses the approved wording and offers all three choices [0.12ms]
+(pass) the app keeps the destination and launches it only after a choice [0.08ms]
 (pass) the account forms carry the short secondary sentence [0.08ms]
-(pass) the permanent dismissal lives in persistent storage and overrides the session flag [0.04ms]
-(pass) permanent dismissal is stored in localStorage, never sessionStorage alone [0.05ms]
-(pass) the checkbox is present, unchecked by default and lets guest launches opt out permanently [0.05ms]
-(pass) Preferences offers a reset action for the account reminder [0.05ms]
+(pass) the permanent dismissal lives in persistent storage and overrides the session flag [0.05ms]
+(pass) permanent dismissal is stored in localStorage, never sessionStorage alone [0.04ms]
+(pass) the checkbox is present, unchecked by default and lets guest launches opt out permanently [0.07ms]
+(pass) Preferences offers a reset action for the account reminder [0.06ms]
 
 tests/run42-catalog.test.mjs:
 (pass) exactly one Everythingle entry, pointing at everythingle.com [0.05ms]
 (pass) Everythingle is added to the Apps grid exactly once [0.05ms]
-(pass) exactly one GUST proxy with one official endpoint [0.03ms]
-(pass) existing proxies are untouched [0.03ms]
-(pass) Bull-33 is withdrawn from every surface [0.04ms]
-(pass) Xylora is canceled and gone from every surface [0.69ms]
-(pass) every visible service still labels its servers as Server N [0.10ms]
+(pass) exactly one GUST proxy with one official endpoint [0.02ms]
+(pass) existing proxies are untouched [0.04ms]
+(pass) Bull-33 is withdrawn from every surface [0.03ms]
+(pass) Xylora is canceled and gone from every surface [0.78ms]
+(pass) every visible service still labels its servers as Server N [0.11ms]
 (pass) both cards have artwork on disk [0.04ms]
 
 tests/library-alphabet.test.mjs:
-(pass) titles map to one uppercase letter or the # bucket [0.06ms]
-(pass) sections are ordered # first, then A–Z [0.10ms]
-(pass) every entry appears exactly once [0.04ms]
+(pass) titles map to one uppercase letter or the # bucket [0.08ms]
+(pass) sections are ordered # first, then A–Z [0.11ms]
+(pass) every entry appears exactly once [0.03ms]
 
 tests/pokemon-gold-wrapper.test.mjs:
-(pass) Pokemon Gold wrapper > never calls the parent API unguarded [0.18ms]
-(pass) Pokemon Gold wrapper > uses the Game Boy core for a GB/GBC ROM [0.04ms]
-(pass) Pokemon Gold wrapper > starts from a battery-backed ROM that the wrapper declares [0.05ms]
+(pass) Pokemon Gold wrapper > never calls the parent API unguarded [0.05ms]
+(pass) Pokemon Gold wrapper > uses the Game Boy core for a GB/GBC ROM [0.02ms]
+(pass) Pokemon Gold wrapper > starts from a battery-backed ROM that the wrapper declares [0.02ms]
 (pass) Pokemon Gold wrapper > keeps save states in browser storage for cloud capture
 (pass) Pokemon Gold wrapper > loads the runtime from the pinned data path
 
 tests/storage-guard.test.mjs:
-(pass) the auth session is sensitive; ordinary platform state is not [0.05ms]
-(pass) the guarded view cannot read, write or delete the session [0.17ms]
-(pass) clear() keeps the session and property access still works [0.04ms]
-(pass) installStorageGuard replaces window storage but keeps the private reference [0.06ms]
+(pass) the auth session is sensitive; ordinary platform state is not [0.04ms]
+(pass) the guarded view cannot read, write or delete the session [0.15ms]
+(pass) clear() keeps the session and property access still works [0.03ms]
+(pass) installStorageGuard replaces window storage but keeps the private reference [0.05ms]
 
 tests/public-content.test.mjs:
-(pass) the browser tab title is exactly Geegle [0.23ms]
-(pass) the library footer is exactly the requested sentence [0.12ms]
-(pass) the site ships the owner-supplied favicon in every required size [5.47ms]
-(pass) no development or agent wording appears in authored interface text [39.46ms]
-(pass) served HTML and public assets contain no development wording [13.73ms]
-(pass) the library has no secondary password page [0.16ms]
-(pass) the landing page has no visible Games shortcut [0.03ms]
-(pass) development documentation and secrets are not published [11.05ms]
-(pass) the production build carries none of the prohibited wording [23.59ms]
+(pass) the browser tab title is exactly Geegle [0.16ms]
+(pass) the library footer is exactly the requested sentence [0.10ms]
+(pass) the site ships the owner-supplied favicon in every required size [5.69ms]
+(pass) no development or agent wording appears in authored interface text [55.97ms]
+(pass) served HTML and public assets contain no development wording [15.96ms]
+(pass) the library has no secondary password page [0.31ms]
+(pass) the landing page has no visible Games shortcut [0.07ms]
+(pass) development documentation and secrets are not published [15.73ms]
+(pass) the production build carries none of the prohibited wording [23.37ms]
 
 tests/landing-appearance.test.mjs:
-(pass) landing appearance parsing > accepts a valid value and returns only the versioned fields [0.15ms]
-(pass) landing appearance parsing > rejects malformed versions, modes, and values [0.09ms]
+(pass) landing appearance parsing > accepts a valid value and returns only the versioned fields [0.19ms]
+(pass) landing appearance parsing > rejects malformed versions, modes, and values [0.10ms]
 (pass) landing appearance parsing > accepts bounded WebP and JPEG data URIs produced by the image compressor [0.01ms]
-(pass) landing appearance parsing > exposes immutable preset data [0.29ms]
-(pass) landing appearance storage > uses separate guest and per-account keys [0.13ms]
-(pass) landing appearance storage > distinguishes a missing cache from the default appearance [0.04ms]
-(pass) landing appearance storage > returns the default for invalid stored data and throws when writes are unavailable [0.58ms]
-(pass) appearance color and image helpers > chooses dark ink based on relative luminance [0.20ms]
-(pass) appearance color and image helpers > rejects unsafe image types, oversized files, and excessive pixel dimensions before decoding [2.81ms]
+(pass) landing appearance parsing > exposes immutable preset data [0.11ms]
+(pass) landing appearance storage > uses separate guest and per-account keys [0.10ms]
+(pass) landing appearance storage > distinguishes a missing cache from the default appearance [0.03ms]
+(pass) landing appearance storage > returns the default for invalid stored data and throws when writes are unavailable [0.17ms]
+(pass) appearance color and image helpers > chooses dark ink based on relative luminance [0.13ms]
+(pass) appearance color and image helpers > rejects unsafe image types, oversized files, and excessive pixel dimensions before decoding [1.73ms]
 
 tests/run43a-feedback-blocked.test.mjs:
-(pass) the Suggestions application is presented as Feedback [0.09ms]
+(pass) the Suggestions application is presented as Feedback [0.06ms]
 (pass) Settings renders the complete blocked-account list with unblock [0.04ms]
-(pass) the chat surface occupies the viewport and has a resizable, persisted list [0.18ms]
-(pass) private and group messages use the central separator rule [0.06ms]
+(pass) the chat surface occupies the viewport and has a resizable, persisted list [0.63ms]
+(pass) private and group messages use the central separator rule [0.11ms]
 
 tests/friends.test.mjs:
 [geegle] Supabase is not configured; accounts and cloud sync are unavailable.
-(pass) a search term is trimmed, lower-cased and needs two characters [6.07ms]
-(pass) a social snapshot keeps only permitted fields [0.22ms]
-(pass) a malformed social snapshot degrades to empty lists [0.04ms]
-(pass) the visitor count counts distinct presence keys, not connections [0.02ms]
+(pass) a search term is trimmed, lower-cased and needs two characters [0.04ms]
+(pass) a social snapshot keeps only permitted fields [0.10ms]
+(pass) a malformed social snapshot degrades to empty lists [0.02ms]
+(pass) the visitor count counts distinct presence keys, not connections [0.01ms]
 (pass) only anonymous sessions count as guests [0.02ms]
-(pass) presence keys are stable for an account and opaque [1.17ms]
-(pass) presence keys are stable per account, with no second hidden identity [0.06ms]
+(pass) presence keys are stable for an account and opaque [0.20ms]
+(pass) presence keys are stable per account, with no second hidden identity [0.05ms]
 
 tests/e2e.spec.ts:
 
 tests/save-reset.test.mjs:
-(pass) reset clears only the selected game for the active account [1.54ms]
-(pass) reset keeps a 30-day recovery snapshot and lists it [0.23ms]
-(pass) a reset game starts from scratch and saves new progress under the new epoch [0.30ms]
-(pass) stale device cannot upload or keep old progress over a reset [0.40ms]
-(pass) a fresh browser does not conflict with a reset marker [0.09ms]
-(pass) a device catches up to a reset even with older cached progress [0.12ms]
-(pass) restoring a recovery snapshot brings back the pre-reset progress [0.32ms]
-(pass) expired recovery snapshots are hidden and unknown ids are rejected [0.10ms]
+(pass) reset clears only the selected game for the active account [1.11ms]
+(pass) reset keeps a 30-day recovery snapshot and lists it [0.24ms]
+(pass) a reset game starts from scratch and saves new progress under the new epoch [0.29ms]
+(pass) stale device cannot upload or keep old progress over a reset [0.47ms]
+(pass) a fresh browser does not conflict with a reset marker [0.08ms]
+(pass) a device catches up to a reset even with older cached progress [0.11ms]
+(pass) restoring a recovery snapshot brings back the pre-reset progress [0.27ms]
+(pass) expired recovery snapshots are hidden and unknown ids are rejected [0.18ms]
 (pass) reset is reported as unsupported when the backend cannot snapshot or clear [0.09ms]
-(pass) a reset is refused when the cloud row changed after it was read [0.08ms]
-(pass) reset uses the atomic server transaction when the backend provides it [0.10ms]
+(pass) a reset is refused when the cloud row changed after it was read [0.11ms]
+(pass) reset uses the atomic server transaction when the backend provides it [0.12ms]
 (pass) an atomic reset conflict leaves local progress untouched [0.09ms]
 
 tests/landing-isolation.test.mjs:
 (pass) landing appearance isolation > never maps landing colours onto authenticated theme variables [0.03ms]
 (pass) landing appearance isolation > defines a complete independent light and dark palette [0.08ms]
 (pass) landing appearance isolation > keeps the authenticated ambient layer out of the landing surface [0.02ms]
-(pass) landing appearance isolation > overrides the document surface while the landing is shown [0.04ms]
+(pass) landing appearance isolation > overrides the document surface while the landing is shown [0.03ms]
 
 tests/migration-acl.test.mjs:
-(pass) authenticated may execute geegle_are_friends at the end of the chain [4.17ms]
-(pass) anonymous callers may not execute geegle_are_friends [0.83ms]
-(pass) the helper every other client callable function keeps its grant [0.72ms]
-(pass) the chain is contiguous and 0022 restores the revoked grant [0.10ms]
-(pass) the migration manifest lists every migration file [0.26ms]
+(pass) authenticated may execute geegle_are_friends at the end of the chain [3.23ms]
+(pass) anonymous callers may not execute geegle_are_friends [0.60ms]
+(pass) the helper every other client callable function keeps its grant [0.64ms]
+(pass) the chain is contiguous and 0022 restores the revoked grant [0.07ms]
+(pass) the migration manifest lists every migration file [0.23ms]
 
 tests/save-isolation.test.mjs:
-(pass) a save from another game is rejected, not restored [0.22ms]
-(pass) a save cannot reference a database outside this game/account namespace [0.18ms]
-(pass) capture reads only this account’s namespaced data [0.24ms]
-(pass) capture ignores databases that are not this account’s [0.49ms]
-(pass) a blocked database delete fails the restore instead of reporting success [0.66ms]
-(pass) restore replaces this account’s databases and never touches foreign ones [0.16ms]
-(pass) an empty database list protects existing progress [0.05ms]
-(pass) isolation is structural and independent of any delete [0.06ms]
+(pass) a save from another game is rejected, not restored [0.17ms]
+(pass) a save cannot reference a database outside this game/account namespace [0.14ms]
+(pass) capture reads only this account’s namespaced data [0.46ms]
+(pass) capture ignores databases that are not this account’s [0.26ms]
+(pass) a blocked database delete fails the restore instead of reporting success [0.27ms]
+(pass) restore replaces this account’s databases and never touches foreign ones [0.12ms]
+(pass) an empty database list protects existing progress [0.04ms]
+(pass) isolation is structural and independent of any delete [0.05ms]
 
 tests/run7e-catalog-integrity.test.mjs:
-(pass) the wrapper parser resolves base URLs, object data and player targets [0.59ms]
+(pass) the wrapper parser resolves base URLs, object data and player targets [0.41ms]
 (pass) Ruffle placeholder loads and i-forgot names are recognized [0.03ms]
-(pass) the generated audit is self-consistent and has no duplicate paths [0.18ms]
-(pass) all catalog categories are declared filter categories [0.53ms]
-(pass) placeholder display names were repaired from the catalog title [1.21ms]
-(pass) the verified dedupe set stays removed and distinct restored rows stay present [0.13ms]
+(pass) the generated audit is self-consistent and has no duplicate paths [0.17ms]
+(pass) all catalog categories are declared filter categories [0.50ms]
+(pass) placeholder display names were repaired from the catalog title [1.18ms]
+(pass) the verified dedupe set stays removed and distinct restored rows stay present [0.09ms]
 (pass) the only shared build is the explicitly retained Snow Rider pair [0.02ms]
-(pass) a shared content hash is recognised across mirrors [0.08ms]
-(pass) no duplicate build or duplicate-title card survives the audit [0.52ms]
-(pass) the retained Ragdoll Hit card loads the versioned asset repo [0.17ms]
+(pass) a shared content hash is recognised across mirrors [0.05ms]
+(pass) no duplicate build or duplicate-title card survives the audit [0.33ms]
+(pass) the retained Ragdoll Hit card loads the versioned asset repo [0.08ms]
 
 tests/run7c-notifications.test.mjs:
 [geegle] Supabase is not configured; accounts and cloud sync are unavailable.
 [geegle] Supabase is not configured; accounts and cloud sync are unavailable.
-(pass) public chat is first regardless of recency, unread or pins [0.08ms]
+(pass) public chat is first regardless of recency, unread or pins [0.09ms]
 (pass) duplicate conversation rows collapse to one [0.01ms]
-(pass) notification pages merge by id, newest first, bounded [0.15ms]
-(pass) the unread store is shared, clamped and observable [0.05ms]
-(pass) the notification header reads the shared counter, not a page slice [0.12ms]
+(pass) notification pages merge by id, newest first, bounded [0.17ms]
+(pass) the unread store is shared, clamped and observable [0.07ms]
+(pass) the notification header reads the shared counter, not a page slice [0.14ms]
 
 tests/collections.test.mjs:
-(pass) names and descriptions are validated [0.11ms]
-(pass) only the owner may rename, delete, share or manage members [0.05ms]
+(pass) names and descriptions are validated [0.10ms]
+(pass) only the owner may rename, delete, share or manage members [0.06ms]
 (pass) private collections are owner-only; friends-only needs a friendship [0.03ms]
 (pass) deleted collections are recoverable for 30 days [0.04ms]
 (pass) game ids are unique and bounded [0.03ms]
 (pass) share payloads use stable ids and parse defensively [0.04ms]
 
 tests/run44-filters.test.mjs:
-(pass) empty filters change nothing and are not "active" [0.07ms]
-(pass) a positive capability filter excludes unknown instead of calling it unsupported [0.09ms]
+(pass) empty filters change nothing and are not "active" [0.04ms]
+(pass) a positive capability filter excludes unknown instead of calling it unsupported [0.07ms]
 (pass) player count matches a supported range [0.02ms]
 (pass) values inside a facet are OR, facets combine with AND [0.03ms]
 (pass) platform filtering keeps unknown out unless requested [0.02ms]
 (pass) facet counts describe the current view [0.06ms]
 
 tests/chat-send-compat.test.mjs:
-(pass) the legacy two-argument send signature is recognised [0.09ms]
+(pass) the legacy two-argument send signature is recognised [0.12ms]
 (pass) only the schema-cache answer for this exact function is a signature mismatch [0.02ms]
-(pass) a reply is never retried through the legacy two-argument signature
+(pass) a reply is never retried through the legacy two-argument signature [0.01ms]
 
 tests/theme-unread.test.mjs:
-(pass) public unread alone uses a dot, never a number [0.09ms]
+(pass) public unread alone uses a dot, never a number [0.10ms]
 (pass) private and group unread combine and ignore public messages [0.02ms]
 (pass) the numeric badge wins over the dot when both kinds are unread
 (pass) counts above ninety-nine display as 99+ [0.01ms]
 (pass) summaries never go negative on malformed rows
-(pass) every preset is a complete palette with hierarchy [1.35ms]
-(pass) text keeps a readable contrast against every surface it sits on [1.79ms]
-(pass) theme variables cover the semantic surface set [0.16ms]
-(pass) an unknown preset falls back to the default palette [0.08ms]
-(pass) the neutral presets are visually distinct, not recoloured duplicates [0.32ms]
-(pass) white is genuinely bright and black is genuinely dark [0.16ms]
-(pass) text fields follow the theme and keep readable ink [0.76ms]
-(pass) an explicit override cannot make text unreadable [0.05ms]
-(pass) component overrides only change their own surface [0.05ms]
+(pass) every preset is a complete palette with hierarchy [1.15ms]
+(pass) text keeps a readable contrast against every surface it sits on [1.53ms]
+(pass) theme variables cover the semantic surface set [0.09ms]
+(pass) an unknown preset falls back to the default palette [0.05ms]
+(pass) the neutral presets are visually distinct, not recoloured duplicates [0.20ms]
+(pass) white is genuinely bright and black is genuinely dark [0.15ms]
+(pass) text fields follow the theme and keep readable ink [3.11ms]
+(pass) an explicit override cannot make text unreadable [0.12ms]
+(pass) component overrides only change their own surface [0.07ms]
 
 tests/emulator-save-location.test.mjs:
-(pass) every EmulatorJS wrapper is pinned and keeps save states in the browser [1108.37ms]
-(pass) the service worker injects the storage shim into every game document [0.29ms]
-(pass) the captured emulator databases are the runtime persistence databases [0.03ms]
-(pass) the save adapters capture and restore the emulator store [3.80ms]
+(pass) every EmulatorJS wrapper is pinned and keeps save states in the browser [1232.59ms]
+(pass) the service worker injects the storage shim into every game document [0.46ms]
+(pass) the captured emulator databases are the runtime persistence databases [0.05ms]
+(pass) the save adapters capture and restore the emulator store [8.29ms]
 
 tests/game-compatibility.test.mjs:
-(pass) every catalog entry has one record with a stable canonical id [4.32ms]
-(pass) a missing wrapper file is reported as missing, not playable [0.02ms]
-(pass) playable and broken gameplay claims require recorded evidence [0.03ms]
+(pass) every catalog entry has one record with a stable canonical id [5.70ms]
+(pass) a missing wrapper file is reported as missing, not playable [0.05ms]
+(pass) playable and broken gameplay claims require recorded evidence [0.04ms]
 (pass) runtime is classified from the detected storage mechanism [0.03ms]
 (pass) external services never claim cloud saves or reset support [0.02ms]
-(pass) the committed manifest covers the whole catalog and matches generation [4.59ms]
-(pass) Spacebar Clicker initializes its archived item list and guards its parent API [0.15ms]
-(pass) emulator wrappers do not load the blocked genizy core mirror [721.79ms]
-(pass) a loaded wrapper does not imply verified gameplay or persistence [0.12ms]
-(pass) no game claims verified cloud saves without a recorded observation [1.79ms]
+(pass) the committed manifest covers the whole catalog and matches generation [5.85ms]
+(pass) Spacebar Clicker initializes its archived item list and guards its parent API [0.26ms]
+(pass) emulator wrappers do not load the blocked genizy core mirror [669.06ms]
+(pass) a loaded wrapper does not imply verified gameplay or persistence [0.11ms]
+(pass) no game claims verified cloud saves without a recorded observation [1.62ms]
 
 tests/youtube-search.test.mjs:
-(pass) search results keep only genuine, complete videos [0.10ms]
-(pass) durations parse from ISO 8601 and format accurately [0.08ms]
+(pass) search results keep only genuine, complete videos [0.23ms]
+(pass) durations parse from ISO 8601 and format accurately [0.10ms]
 (pass) video details add duration and embedding permission [0.06ms]
-(pass) quota exhaustion and invalid keys are reported distinctly [0.06ms]
-(pass) without a key search refuses honestly instead of faking results [0.17ms]
-(pass) search issues two API calls and merges durations [0.40ms]
-(pass) a failed details lookup still returns search results without durations [0.06ms]
+(pass) quota exhaustion and invalid keys are reported distinctly [0.09ms]
+(pass) without a key search refuses honestly instead of faking results [0.20ms]
+(pass) search issues two API calls and merges durations [0.27ms]
+(pass) a failed details lookup still returns search results without durations [0.07ms]
 (pass) shared video payloads validate the identifier [0.04ms]
 
 tests/storage-shim.test.mjs:
-(pass) legacy progress is adopted once, never copied into a second account [0.90ms]
-(pass) removeItem never deletes unscoped keys of other games or platform state [0.14ms]
-(pass) clear only removes this account’s keys for this game [0.12ms]
-(pass) property-style access and enumeration behave like Storage [0.13ms]
+(pass) legacy progress is adopted once, never copied into a second account [0.78ms]
+(pass) removeItem never deletes unscoped keys of other games or platform state [0.13ms]
+(pass) clear only removes this account’s keys for this game [0.14ms]
+(pass) property-style access and enumeration behave like Storage [0.14ms]
 (pass) IndexedDB names are namespaced per game and account [0.13ms]
-(pass) the catalog id from the launch URL wins over the file name [0.09ms]
-(pass) sessionStorage is scoped too, and guests are left untouched [0.16ms]
-(pass) same-origin nested frames inherit the parent game namespace [0.12ms]
+(pass) the catalog id from the launch URL wins over the file name [0.08ms]
+(pass) sessionStorage is scoped too, and guests are left untouched [0.15ms]
+(pass) same-origin nested frames inherit the parent game namespace [0.10ms]
 (pass) the shim provides geegleSaveKey for signed-in play [0.08ms]
 (pass) the shim provides geegleSaveKey for guest play too [0.07ms]
-(pass) a key written through geegleSaveKey lands in this account namespace [0.08ms]
+(pass) a key written through geegleSaveKey lands in this account namespace [0.09ms]
 (pass) an already-namespaced geegleSaveKey is not prefixed twice [0.09ms]
 (pass) an absolute key from another game or account is not readable or writable [0.09ms]
-(pass) progress written by an older double-prefixed build is still readable [0.15ms]
+(pass) progress written by an older double-prefixed build is still readable [0.08ms]
 
 tests/tutorial-registry.test.mjs:
-(pass) every step has one stable id and a complete registration [0.18ms]
-(pass) every declared user-facing feature has a tutorial registration [0.04ms]
-(pass) every available target exists as a data-tutorial attribute in the source [9.56ms]
-(pass) pending features are registered but never presented [0.15ms]
-(pass) steps that require an account are hidden from guests [0.04ms]
-(pass) a single section can be replayed without the rest of the tour [0.03ms]
-(pass) Skip is bottom-left; Back and Next/Finish are bottom-right exactly [0.03ms]
-(pass) completion is tracked per feature and version, not per visit [0.12ms]
-(pass) pending steps have no progress share, so section counts stay honest [0.04ms]
-(pass) the release version is centralized and the label matches it [0.32ms]
-(pass) the announcement appears once per release and not after a repeat unlock [0.02ms]
-(pass) newly listed entries are real source data, not invented games [0.06ms]
+(pass) every step has one stable id and a complete registration [1.23ms]
+(pass) every declared user-facing feature has a tutorial registration [0.08ms]
+(pass) every available target exists as a data-tutorial attribute in the source [12.73ms]
+(pass) pending features are registered but never presented [0.18ms]
+(pass) steps that require an account are hidden from guests [0.05ms]
+(pass) a single section can be replayed without the rest of the tour [0.05ms]
+(pass) Skip is bottom-left; Back and Next/Finish are bottom-right exactly [0.04ms]
+(pass) completion is tracked per feature and version, not per visit [0.26ms]
+(pass) pending steps have no progress share, so section counts stay honest [0.15ms]
+(pass) the release version is centralized and the label matches it [0.18ms]
+(pass) the announcement appears once per release and not after a repeat unlock [0.01ms]
+(pass) newly listed entries are real source data, not invented games [0.07ms]
 (pass) the new-feature walkthrough has at least one available step [0.03ms]
-(pass) documentation exists for the tutorial development requirement [0.30ms]
+(pass) documentation exists for the tutorial development requirement [0.27ms]
 
 tests/run7c-migrations.test.mjs:
-(pass) explicit 0019-style BEGIN/COMMIT is removed, unusual control refused [0.12ms]
+(pass) explicit 0019-style BEGIN/COMMIT is removed, unusual control refused [0.14ms]
 (pass) classification separates pending, applied-unrecorded, recorded and partial [0.02ms]
-(pass) a recorded later migration with a pending earlier one is a history gap [0.15ms]
-(pass) applied-but-unrecorded files are recorded, not replayed [0.03ms]
+(pass) a recorded later migration with a pending earlier one is a history gap [0.16ms]
+(pass) applied-but-unrecorded files are recorded, not replayed [0.04ms]
 (pass) a partial migration stops the plan and blocks its dependants [0.02ms]
-(pass) a present migration cannot depend on a partial or pending file [0.02ms]
+(pass) a present migration cannot depend on a partial or pending file [0.04ms]
 (pass) missing probe answers are an error, not a silent pass [0.03ms]
 (pass) manifest versions are contiguous and probes are labelled [0.08ms]
-(pass) the committed manifest describes every migration on disk, in order [0.19ms]
+(pass) the committed manifest describes every migration on disk, in order [0.20ms]
 
 tests/presence-identity.test.mjs:
 (skip) a heartbeat writes the verified account, and one account counts once
@@ -309,35 +308,35 @@ tests/presence-identity.test.mjs:
 (skip) expired heartbeats stop counting
 
 tests/game-meta.test.mjs:
-(pass) averages use one rating per account and ignore invalid rows [0.11ms]
+(pass) averages use one rating per account and ignore invalid rows [0.13ms]
 (pass) a game without ratings is null, never zero [0.04ms]
-(pass) sorting distinguishes rated and unrated games [0.07ms]
-(pass) nicknames are trimmed, bounded and clearable [0.04ms]
-(pass) notes are private text with a bound, and empty clears them [0.31ms]
-(pass) queue add is idempotent and order preserving [0.07ms]
-(pass) continue playing uses the most recent genuine launch of a known game [0.04ms]
+(pass) sorting distinguishes rated and unrated games [0.08ms]
+(pass) nicknames are trimmed, bounded and clearable [0.05ms]
+(pass) notes are private text with a bound, and empty clears them [0.12ms]
+(pass) queue add is idempotent and order preserving [0.08ms]
+(pass) continue playing uses the most recent genuine launch of a known game [0.03ms]
 
 tests/run43a-messaging.test.mjs:
-(pass) a message keeps replies, reactions, pins, saved state and receipts [0.22ms]
-(pass) an unavailable reply exposes no identity or body [0.02ms]
-(pass) a group invitation payload is validated, not trusted [0.03ms]
+(pass) a message keeps replies, reactions, pins, saved state and receipts [0.24ms]
+(pass) an unavailable reply exposes no identity or body [0.03ms]
+(pass) a group invitation payload is validated, not trusted [0.04ms]
 (pass) conversations expose mute and icon state [0.05ms]
-(pass) notifications keep only known categories and fields [0.07ms]
-(pass) session descriptions are honest about unknown agents [0.04ms]
-(pass) unsend leaves no placeholder in the conversation surface [0.14ms]
+(pass) notifications keep only known categories and fields [0.08ms]
+(pass) session descriptions are honest about unknown agents [0.03ms]
+(pass) unsend leaves no placeholder in the conversation surface [0.16ms]
 
 tests/run7f-recovery-write.test.mjs:
-(pass) a note over an expired deleted row is recreated instead of returning HTTP 500 [0.18ms]
+(pass) a note over an expired deleted row is recreated instead of returning HTTP 500 [0.22ms]
 (pass) a nickname over an expired deleted row is recreated and becomes visible [0.08ms]
-(pass) an ordinary note failure keeps its own message and does not delete anything [0.05ms]
+(pass) an ordinary note failure keeps its own message and does not delete anything [0.06ms]
 (pass) a nickname write clears a within-window deletion so the name appears again [0.03ms]
 
 tests/run7f-settings-write.test.mjs:
-(pass) a lost conditional write retries and merges the newer document [0.75ms]
-(pass) four consecutive conflicts report a retryable save error [0.05ms]
+(pass) a lost conditional write retries and merges the newer document [0.18ms]
+(pass) four consecutive conflicts report a retryable save error [0.06ms]
 
 tests/run7b-external.test.mjs:
-(pass) remote destinations keep their own origin but never top-navigate [0.16ms]
+(pass) remote destinations keep their own origin but never top-navigate [0.15ms]
 (pass) bundled application pages get an opaque origin [0.02ms]
 (pass) only /games/ pages and https destinations are frameable [0.03ms]
 (pass) isRemoteExternal distinguishes a destination from a bundled page [0.02ms]
@@ -345,14 +344,14 @@ tests/run7b-external.test.mjs:
 (pass) App mounts external content in the dedicated player, not GamePlayer [0.05ms]
 (pass) the Krillion wrapper keeps its embed sandboxed without top navigation [0.02ms]
 (pass) GUST is disabled with the real Patcher reason, not silently removed [0.03ms]
-(pass) no GUST artifact or token client is shipped [0.07ms]
-(pass) the three authorized destinations are direct external entries [0.03ms]
+(pass) no GUST artifact or token client is shipped [0.06ms]
+(pass) the three authorized destinations are direct external entries [0.04ms]
 (pass) Helios uses its own origin instead of a same-origin bundled copy [0.03ms]
 (pass) every unusable proxy endpoint explains why and cannot launch [0.05ms]
 (pass) proxy ids and Server labels stay unique and stable [0.04ms]
-(pass) the three authorized destinations are https and the GUST card stays disabled [0.04ms]
-(pass) frames do not request the invalid pointer-lock permissions feature [0.12ms]
-(pass) the Krillion status line cannot stay on Loading forever [0.03ms]
+(pass) the three authorized destinations are https and the GUST card stays disabled [0.02ms]
+(pass) frames do not request the invalid pointer-lock permissions feature [0.07ms]
+(pass) the Krillion status line cannot stay on Loading forever [0.01ms]
 
 tests/run7a-performance.test.mjs:
 (pass) low-end device mode > removes blur, ambient light, wallpaper filtering and decorative animation [0.06ms]
@@ -360,213 +359,213 @@ tests/run7a-performance.test.mjs:
 (pass) low-end device mode > lowers the virtualized overscan to a small buffer, and to 50 cards otherwise
 (pass) low-end device mode > manual overrides still work outside low-end mode
 (pass) low-end device mode > an explicit choice survives parsing; an untouched profile gets a cautious default [0.04ms]
-(pass) artwork index > covers every artwork record and prefers verified artwork [0.76ms]
-(pass) artwork index > resolves a card to its image, and an unknown id to the placeholder [0.02ms]
-(pass) artwork load queue > starts at most eight loads at once and drains as slots free up [0.11ms]
-(pass) artwork load queue > a cancelled card never starts its request [0.05ms]
+(pass) artwork index > covers every artwork record and prefers verified artwork [0.77ms]
+(pass) artwork index > resolves a card to its image, and an unknown id to the placeholder [0.03ms]
+(pass) artwork load queue > starts at most eight loads at once and drains as slots free up [0.12ms]
+(pass) artwork load queue > a cancelled card never starts its request [0.04ms]
 
 tests/profile-fields.test.mjs:
-(pass) profile fields > adds the fields without rewriting existing rows [0.08ms]
+(pass) profile fields > adds the fields without rewriting existing rows [0.09ms]
 (pass) profile fields > keeps the username as the canonical sign-in handle [0.04ms]
 (pass) profile fields > never exposes a profile to a non-friend [0.03ms]
 (pass) profile fields > bounds what one account can write [0.03ms]
 (pass) profile fields > keeps avatars private and inside the owner folder [0.03ms]
 (pass) profile fields > is reachable only by signed-in accounts [0.03ms]
-(pass) profile fields > is wired into Settings for signed-in accounts [0.06ms]
+(pass) profile fields > is wired into Settings for signed-in accounts [0.07ms]
 
 tests/save-menu-actions.test.mjs:
-(pass) Save now uploads this device’s progress for this account only [0.60ms]
+(pass) Save now uploads this device’s progress for this account only [0.57ms]
 (pass) Save now refuses to overwrite progress that was reset [0.08ms]
 (pass) Save now reports a conflict rather than clobbering a newer revision [0.07ms]
 (pass) Save now explains that there is nothing to upload yet [0.03ms]
-(pass) Restore writes the cloud copy into this account’s local storage only [0.29ms]
+(pass) Restore writes the cloud copy into this account’s local storage only [0.22ms]
 (pass) Restore refuses a reset tombstone and keeps the device’s progress [0.04ms]
 (pass) Restore refuses when no cloud row exists and clears nothing [0.03ms]
-(pass) Restore refuses another game’s snapshot without touching progress [0.04ms]
+(pass) Restore refuses another game’s snapshot without touching progress [0.05ms]
 (pass) a signed-out call is refused before it reaches the backend [0.03ms]
 (pass) a game without a save adapter is told so instead of pretending [0.04ms]
 
 tests/spacebar-clicker-init.test.mjs:
-(pass) Spacebar Clicker bootstrap > starts the game itself, exactly once [0.03ms]
-(pass) Spacebar Clicker bootstrap > the click handler does not call an undefined start function [0.31ms]
+(pass) Spacebar Clicker bootstrap > starts the game itself, exactly once [0.04ms]
+(pass) Spacebar Clicker bootstrap > the click handler does not call an undefined start function [0.30ms]
 (pass) Spacebar Clicker bootstrap > keeps its own save through geegleSaveKey [0.01ms]
 (pass) Spacebar Clicker bootstrap > the click handler is still registered and removed once
 (pass) Spacebar Clicker particle cleanup > removes expired particles without indexing past the array
 
 tests/local-file-paths.test.mjs:
-(pass) a served page keeps its root-absolute paths [0.06ms]
-(pass) file:// with public/ copied next to the document strips only the slash [0.02ms]
-(pass) the single-file build declares its sibling public/ directory [0.03ms]
-(pass) other sites and already-relative paths are never rewritten [0.02ms]
+(pass) a served page keeps its root-absolute paths [0.08ms]
+(pass) file:// with public/ copied next to the document strips only the slash [0.03ms]
+(pass) the single-file build declares its sibling public/ directory [0.04ms]
+(pass) other sites and already-relative paths are never rewritten [0.03ms]
 
 tests/startup.test.mjs:
-(pass) one mark is consumed by exactly one animation [0.08ms]
-(pass) an unlock notifies the current page immediately [0.03ms]
-(pass) disabled session storage degrades quietly [0.04ms]
+(pass) one mark is consumed by exactly one animation [0.15ms]
+(pass) an unlock notifies the current page immediately [0.04ms]
+(pass) disabled session storage degrades quietly [0.03ms]
 
 tests/chat.test.mjs:
-(pass) a conversation keeps only permitted fields [0.14ms]
+(pass) a conversation keeps only permitted fields [0.12ms]
 (pass) malformed conversations are dropped, not rendered [0.03ms]
 (pass) messages are parsed defensively and sorted oldest first [0.04ms]
 (pass) an unsent message carries no body [0.01ms]
-(pass) a forwarded preview keeps its stable reference [0.03ms]
+(pass) a forwarded preview keeps its stable reference [0.02ms]
 (pass) a background is clamped and unknown kinds reset to default [0.04ms]
-(pass) an unsupported upload is refused before any decoding [0.17ms]
-(pass) day separators and relative stamps read naturally [1.45ms]
-(pass) invalid timestamps never render as a fake time [0.02ms]
-(pass) a missing migration is reported as unavailable, not as empty data [0.08ms]
+(pass) an unsupported upload is refused before any decoding [0.15ms]
+(pass) day separators and relative stamps read naturally [2.95ms]
+(pass) invalid timestamps never render as a fake time [0.04ms]
+(pass) a missing migration is reported as unavailable, not as empty data [0.10ms]
 
 tests/external-url.test.mjs:
-(pass) a bare hostname gains one https scheme [0.09ms]
-(pass) an existing https address is never prefixed again [0.02ms]
-(pass) http is upgraded to https exactly once
+(pass) a bare hostname gains one https scheme [0.18ms]
+(pass) an existing https address is never prefixed again [0.04ms]
+(pass) http is upgraded to https exactly once [0.01ms]
 (pass) doubled schemes are rejected instead of rewritten [0.01ms]
 (pass) relative application paths stay relative
-(pass) unsupported or dangerous protocols are rejected [0.24ms]
-(pass) isSingleHttpsUrl confirms exactly one scheme [0.03ms]
-(pass) every configured proxy endpoint is a single valid https address [0.15ms]
+(pass) unsupported or dangerous protocols are rejected [0.08ms]
+(pass) isSingleHttpsUrl confirms exactly one scheme [0.05ms]
+(pass) every configured proxy endpoint is a single valid https address [0.24ms]
 (pass) the YouTube player normalizes once and stays on YouTube hosts [0.07ms]
 
 tests/sun.test.mjs:
 (pass) the fixed location is Manhasset, New York on Eastern Time [0.03ms]
-(pass) midsummer sunrise and sunset match the published Eastern times [2.03ms]
-(pass) midwinter sunrise and sunset match the published Eastern times [0.15ms]
+(pass) midsummer sunrise and sunset match the published Eastern times [1.36ms]
+(pass) midwinter sunrise and sunset match the published Eastern times [0.16ms]
 (pass) daylight saving time is applied by Eastern formatting, not an offset [0.11ms]
 (pass) the daylight state flips around the real sunrise and sunset [0.05ms]
 (pass) the next transition is the coming sunrise or sunset [0.05ms]
 (pass) a polar date with no event is reported as unavailable rather than guessed [0.04ms]
-(pass) a later date in New York is calculated for that local calendar date [0.06ms]
+(pass) a later date in New York is calculated for that local calendar date [0.07ms]
 
 tests/emulator-saves.test.mjs:
-(pass) the whole emulator catalog is inventoried by architecture, not by hand [0.07ms]
-(pass) every declared core maps to a known architecture [0.17ms]
-(pass) a representative wrapper per architecture loads a live, inventoried runtime [668.42ms]
-(pass) capture uploads emulator progress and never the runtime caches [1.04ms]
-(pass) resetting an emulator removes progress but keeps its re-downloadable caches [0.20ms]
-(pass) two games of the same architecture never share or overwrite a save [0.11ms]
-(pass) one account’s emulator progress is invisible to another account [0.06ms]
+(pass) the whole emulator catalog is inventoried by architecture, not by hand [0.09ms]
+(pass) every declared core maps to a known architecture [0.19ms]
+(pass) a representative wrapper per architecture loads a live, inventoried runtime [722.59ms]
+(pass) capture uploads emulator progress and never the runtime caches [0.94ms]
+(pass) resetting an emulator removes progress but keeps its re-downloadable caches [1.15ms]
+(pass) two games of the same architecture never share or overwrite a save [0.23ms]
+(pass) one account’s emulator progress is invisible to another account [0.20ms]
 
 tests/layouts.test.mjs:
-(pass) a stored view is repaired instead of trusted [0.07ms]
-(pass) names are trimmed, required and unique per target [0.13ms]
-(pass) at most 30 active views are kept [0.16ms]
+(pass) a stored view is repaired instead of trusted [0.11ms]
+(pass) names are trimmed, required and unique per target [0.14ms]
+(pass) at most 30 active views are kept [0.18ms]
 (pass) deleted views are recoverable for 30 days, then purged [0.07ms]
 
 tests/cloud-saves.test.mjs:
-(pass) each supported HTML game uses exactly the keys used by its adapter [1.67ms]
-(pass) every local game gets generic storage-based cloud saves [0.17ms]
-(pass) restore from cloud before a game opens with empty browser storage [0.28ms]
-(pass) conditional writes never turn a zero-row update into an HTTP 406 [0.12ms]
-(pass) guest progress and another account’s local saves are never uploaded [0.06ms]
-(pass) an unsuccessful restore never authorizes a write [0.06ms]
-(pass) failed first restore can be retried explicitly [0.15ms]
-(pass) offline progress retries on reconnection and remains on this device [0.17ms]
-(pass) latest cloud progress is pulled if this device has not changed [0.17ms]
-(pass) cloud and local edits conflict without overwriting either side [0.15ms]
-(pass) a first-save race is treated as a conflict, not an upsert [0.05ms]
-(pass) exit captures newer progress after waiting for an in-flight upload [0.14ms]
-(pass) missing migration fails closed with local data intact [0.06ms]
-(pass) an offline initial launch can resume without overwriting a remote save [0.06ms]
+(pass) each supported HTML game uses exactly the keys used by its adapter [2.91ms]
+(pass) every local game gets generic storage-based cloud saves [0.34ms]
+(pass) restore from cloud before a game opens with empty browser storage [0.49ms]
+(pass) conditional writes never turn a zero-row update into an HTTP 406 [0.20ms]
+(pass) guest progress and another account’s local saves are never uploaded [0.09ms]
+(pass) an unsuccessful restore never authorizes a write [0.11ms]
+(pass) failed first restore can be retried explicitly [0.22ms]
+(pass) offline progress retries on reconnection and remains on this device [0.15ms]
+(pass) latest cloud progress is pulled if this device has not changed [0.15ms]
+(pass) cloud and local edits conflict without overwriting either side [0.28ms]
+(pass) a first-save race is treated as a conflict, not an upsert [0.15ms]
+(pass) exit captures newer progress after waiting for an in-flight upload [0.29ms]
+(pass) missing migration fails closed with local data intact [0.07ms]
+(pass) an offline initial launch can resume without overwriting a remote save [0.09ms]
 
 tests/tutorial-steps.test.mjs:
-(pass) every required save and player topic has a tutorial step [0.05ms]
-(pass) each step has player-visible copy and a stable anchor [0.05ms]
-(pass) lookup by id returns the step and rejects unknown ids [0.02ms]
+(pass) every required save and player topic has a tutorial step [0.10ms]
+(pass) each step has player-visible copy and a stable anchor [0.06ms]
+(pass) lookup by id returns the step and rejects unknown ids [0.11ms]
 
 tests/chat-separators.test.mjs:
 [geegle] Supabase is not configured; accounts and cloud sync are unavailable.
-(pass) the first message of a thread gets a date separator [0.06ms]
-(pass) a new calendar day gets a date separator [0.01ms]
-(pass) a meaningful same-day pause gets a time separator [0.19ms]
-(pass) rapid messages and sub-threshold gaps get no separator [0.01ms]
-(pass) the threshold is exactly thirty minutes and exported once [0.07ms]
-(pass) a stored sidebar width is clamped to the usable range [0.03ms]
+(pass) the first message of a thread gets a date separator [0.10ms]
+(pass) a new calendar day gets a date separator [0.02ms]
+(pass) a meaningful same-day pause gets a time separator [0.38ms]
+(pass) rapid messages and sub-threshold gaps get no separator [0.02ms]
+(pass) the threshold is exactly thirty minutes and exported once [0.04ms]
+(pass) a stored sidebar width is clamped to the usable range [0.02ms]
 (pass) invalid timestamps never produce a broken separator [0.01ms]
 
 tests/personalization.test.mjs:
 [geegle] Supabase is not configured; accounts and cloud sync are unavailable.
-(pass) the default personalization is the current neutral appearance [0.02ms]
-(pass) invalid stored values never become an applied preference [0.08ms]
-(pass) valid values round-trip and unknown keys are dropped [0.30ms]
-(pass) accent text switches to stay readable [0.05ms]
-(pass) every font option resolves to a self-hosted or system stack [0.04ms]
-(pass) wallpaper files are type and size checked before decoding [0.03ms]
-(pass) only raster data URLs are accepted as a stored wallpaper
-(pass) the stored appearance keeps every personalization field [0.17ms]
-(pass) the Settings window keeps one external size and scrolls internally [0.05ms]
-(pass) Settings has Theme, Profile, Appearance, Performance, Preferences, Time & Date, Tab appearance, Tutorial, Deleted and a final Changelog [0.03ms]
-(pass) personalization groups are individually resettable and resettable together [0.08ms]
+(pass) the default personalization is the current neutral appearance [0.08ms]
+(pass) invalid stored values never become an applied preference [0.30ms]
+(pass) valid values round-trip and unknown keys are dropped [0.26ms]
+(pass) accent text switches to stay readable [0.06ms]
+(pass) every font option resolves to a self-hosted or system stack [0.07ms]
+(pass) wallpaper files are type and size checked before decoding [0.04ms]
+(pass) only raster data URLs are accepted as a stored wallpaper [0.01ms]
+(pass) the stored appearance keeps every personalization field [0.43ms]
+(pass) the Settings window keeps one external size and scrolls internally [0.09ms]
+(pass) Settings has Theme, Profile, Appearance, Performance, Preferences, Time & Date, Tab appearance, Tutorial, Deleted and a final Changelog [0.05ms]
+(pass) personalization groups are individually resettable and resettable together [0.11ms]
 (pass) wallpaper upload validates before storing and offers removal [0.03ms]
-(pass) settings changes are saved without a success toast [0.02ms]
-(pass) the account dropdown offers Preferences above Sign out [0.02ms]
+(pass) settings changes are saved without a success toast [0.03ms]
+(pass) the account dropdown offers Preferences above Sign out [0.03ms]
 
 tests/dock.test.mjs:
 (pass) the legacy default dock is the four primary sections [0.07ms]
-(pass) invalid shortcuts are dropped and duplicates collapse [0.11ms]
+(pass) invalid shortcuts are dropped and duplicates collapse [0.12ms]
 (pass) the stored list is capped [0.05ms]
 
 tests/storage-snapshot.test.mjs:
-(pass) primitives, dates and special numbers survive a round trip [0.36ms]
-(pass) binary values keep their exact bytes and view type [0.13ms]
-(pass) Blobs keep their bytes and MIME type [0.05ms]
+(pass) primitives, dates and special numbers survive a round trip [0.45ms]
+(pass) binary values keep their exact bytes and view type [0.17ms]
+(pass) Blobs keep their bytes and MIME type [0.06ms]
 (pass) nested records, maps and sets round trip without losing structure [0.11ms]
-(pass) unserializable values are rejected instead of silently lost [0.08ms]
+(pass) unserializable values are rejected instead of silently lost [0.12ms]
 
 tests/cloud-save-status.test.mjs:
-(pass) exit and fullscreen are the only persistent player controls [0.06ms]
+(pass) exit and fullscreen are the only persistent player controls [0.08ms]
 (pass) secondary actions stay collapsed until the player opens them [0.04ms]
-(pass) save management lives in the cluster, never in a permanent toolbar [0.07ms]
-(pass) routine sync raises a temporary pill, never a status bar [0.04ms]
-(pass) save management is also reachable from the card information menu [0.05ms]
+(pass) save management lives in the cluster, never in a permanent toolbar [0.08ms]
+(pass) routine sync raises a temporary pill, never a status bar [0.06ms]
+(pass) save management is also reachable from the card information menu [0.08ms]
 
 tests/catalog-restoration.test.mjs:
-(pass) every HOBO installment keeps its stable ID and carries its real subtitle [0.02ms]
-(pass) the Henry Stickmin installments stay present under stable IDs [0.04ms]
-(pass) the unwanted Poly Track build is gone and Polytrack (working) remains [0.46ms]
-(pass) the two Sandstone proxy shells stay quarantined and out of the shipped library [0.06ms]
-(pass) all four Snow Rider builds stay available with distinct IDs and local files [0.03ms]
-(pass) the restoration script is idempotent and keeps previously restored rows [52.23ms]
-(pass) no legitimate historical game entry is missing beyond the documented exclusions [0.07ms]
+(pass) every HOBO installment keeps its stable ID and carries its real subtitle [0.06ms]
+(pass) the Henry Stickmin installments stay present under stable IDs [0.05ms]
+(pass) the unwanted Poly Track build is gone and Polytrack (working) remains [0.94ms]
+(pass) the two Sandstone proxy shells stay quarantined and out of the shipped library [0.08ms]
+(pass) all four Snow Rider builds stay available with distinct IDs and local files [0.05ms]
+(pass) the restoration script is idempotent and keeps previously restored rows [70.20ms]
+(pass) no legitimate historical game entry is missing beyond the documented exclusions [0.14ms]
 
 tests/startup-entry.test.mjs:
-(pass) the library entry action starts the sequence in the same event as the view switch [0.05ms]
-(pass) only the library entry requests the sequence [0.05ms]
-(pass) the startup screen is theme independent: solid gray, pure white ink [0.06ms]
-(pass) release notes, notices, tours and reminders wait for the startup screen [0.05ms]
+(pass) the library entry action starts the sequence in the same event as the view switch [0.09ms]
+(pass) only the library entry requests the sequence [0.07ms]
+(pass) the startup screen is theme independent: solid gray, pure white ink [0.08ms]
+(pass) release notes, notices, tours and reminders wait for the startup screen [0.06ms]
 
 tests/catalog-audit.test.mjs:
-(pass) catalog IDs are unique and local launch paths resolve by exact on-disk name [0.72ms]
-(pass) previously misdirected series have distinct source evidence [0.22ms]
-(pass) the Krillion Backup card uses the same ID and path across Games and Apps [0.07ms]
+(pass) catalog IDs are unique and local launch paths resolve by exact on-disk name [0.97ms]
+(pass) previously misdirected series have distinct source evidence [2.28ms]
+(pass) the Krillion Backup card uses the same ID and path across Games and Apps [0.18ms]
 
 tests/appearance-advanced.test.mjs:
-(pass) advanced appearance defaults leave the current design unchanged [0.09ms]
-(pass) out-of-range and hostile values are clamped or rejected, never applied [0.06ms]
-(pass) named custom presets require a name, a real base and unique ids [0.13ms]
-(pass) gradient backgrounds are only produced from complete hex pairs [0.01ms]
-(pass) performance defaults favour visible artwork but keep full effects [0.04ms]
-(pass) simplified appearance suppresses effects without changing stored styling [0.04ms]
+(pass) advanced appearance defaults leave the current design unchanged [0.16ms]
+(pass) out-of-range and hostile values are clamped or rejected, never applied [0.09ms]
+(pass) named custom presets require a name, a real base and unique ids [0.19ms]
+(pass) gradient backgrounds are only produced from complete hex pairs [0.02ms]
+(pass) performance defaults favour visible artwork but keep full effects [0.05ms]
+(pass) simplified appearance suppresses effects without changing stored styling [0.06ms]
 (pass) every performance toggle has a real rendering consequence [0.02ms]
-(pass) the operating system reduced-motion preference is respected [0.01ms]
+(pass) the operating system reduced-motion preference is respected
 
 tests/password-visibility.test.mjs:
-(pass) password fields are hidden until the eye is pressed [0.02ms]
-(pass) the eye is a real button that cannot submit the form [0.02ms]
-(pass) the toggle is labelled Show password / Hide password [0.03ms]
-(pass) each field owns its visibility state, so fields toggle independently [0.03ms]
-(pass) the sign-in and account creation form uses it [0.04ms]
-(pass) both Settings password fields use it [0.03ms]
-(pass) plaintext passwords are never logged or persisted [0.17ms]
+(pass) password fields are hidden until the eye is pressed [0.09ms]
+(pass) the eye is a real button that cannot submit the form [0.04ms]
+(pass) the toggle is labelled Show password / Hide password [0.04ms]
+(pass) each field owns its visibility state, so fields toggle independently [0.04ms]
+(pass) the sign-in and account creation form uses it [0.05ms]
+(pass) both Settings password fields use it [0.05ms]
+(pass) plaintext passwords are never logged or persisted [0.21ms]
 
 tests/entry-gate.test.mjs:
-(pass) the gate distinguishes an unconfigured backend from an invalid password [0.43ms]
+(pass) the gate distinguishes an unconfigured backend from an invalid password [3.45ms]
 
 tests/startup-wordmark.test.mjs:
-(pass) the word is written in 2-3 seconds, then held and cross-faded [0.03ms]
-(pass) no two strokes are drawn at the same time, and none can start early [0.03ms]
-(pass) simple sweeps run faster than the curves they connect [0.03ms]
-(pass) the letterforms are custom geometry in the order G-e-e-g-l-e [0.05ms]
-(pass) consecutive strokes meet, with exactly one documented pen lift [0.08ms]
+(pass) the word is written in 2-3 seconds, then held and cross-faded [0.05ms]
+(pass) no two strokes are drawn at the same time, and none can start early [0.05ms]
+(pass) simple sweeps run faster than the curves they connect [0.08ms]
+(pass) the letterforms are custom geometry in the order G-e-e-g-l-e [0.12ms]
+(pass) consecutive strokes meet, with exactly one documented pen lift [0.10ms]
 (pass) the ink reveal cannot leave a premature cap or dot [0.07ms]
 (pass) the startup screen is a solid gray field with white ink in every theme [0.03ms]
 (pass) the wordmark stays large and readable at any width [0.02ms]
@@ -574,74 +573,74 @@ tests/startup-wordmark.test.mjs:
 (pass) the wordmark geometry is authored here, not imported from a font [0.02ms]
 
 tests/run44-metadata.test.mjs:
-(pass) inventory matches the real catalog exactly, with no duplicate ids [0.43ms]
-(pass) platform detection reads the shipped artifact, not the title [0.14ms]
-(pass) canonical identifiers are preserved and every metadata id is a catalog id [0.22ms]
-(pass) every researched batch validates against the shared schema [0.86ms]
-(pass) unresolved entries are marked unknown instead of guessed [0.03ms]
-(pass) a game with gameplay claims always carries a citation [0.23ms]
+(pass) inventory matches the real catalog exactly, with no duplicate ids [0.78ms]
+(pass) platform detection reads the shipped artifact, not the title [0.22ms]
+(pass) canonical identifiers are preserved and every metadata id is a catalog id [0.30ms]
+(pass) every researched batch validates against the shared schema [1.23ms]
+(pass) unresolved entries are marked unknown instead of guessed [0.05ms]
+(pass) a game with gameplay claims always carries a citation [0.27ms]
 
 tests/artwork-integrity.test.mjs:
-(pass) every artwork record has a decodable WebP with matching bytes [404.89ms]
-(pass) no unrelated titles share the same artwork [0.91ms]
-(pass) rejected artwork is never present in runtime records [0.19ms]
-(pass) every captured screen is marked for review, never silently verified [0.30ms]
+(pass) every artwork record has a decodable WebP with matching bytes [360.96ms]
+(pass) no unrelated titles share the same artwork [1.28ms]
+(pass) rejected artwork is never present in runtime records [0.20ms]
+(pass) every captured screen is marked for review, never silently verified [0.28ms]
 
 tests/time-settings.test.mjs:
-(pass) the default is Eastern Time on a 12-hour clock [0.06ms]
-(pass) stored time settings are validated, never trusted [0.22ms]
-(pass) automatic detection reports a usable browser zone [0.15ms]
-(pass) daylight saving time is applied instead of a fixed offset [0.16ms]
-(pass) 12-hour and 24-hour formats are independent of the zone [0.12ms]
-(pass) the date follows the selected zone too [0.13ms]
-(pass) the described zone includes its current abbreviation [0.29ms]
+(pass) the default is Eastern Time on a 12-hour clock [0.59ms]
+(pass) stored time settings are validated, never trusted [0.30ms]
+(pass) automatic detection reports a usable browser zone [0.20ms]
+(pass) daylight saving time is applied instead of a fixed offset [0.12ms]
+(pass) 12-hour and 24-hour formats are independent of the zone [0.13ms]
+(pass) the date follows the selected zone too [0.10ms]
+(pass) the described zone includes its current abbreviation [0.37ms]
 
 tests/save-manifest.test.mjs:
 (pass) a game is only "verified" when it is in the recorded evidence list [0.14ms]
 (pass) 2048 is not advertised as individually verified [0.02ms]
-(pass) the two fresh-context gameplay restorations are recorded as verified [0.06ms]
+(pass) the two fresh-context gameplay restorations are recorded as verified [0.07ms]
 (pass) an injectable game with a detected mechanism is engine-compatible, not verified [0.05ms]
-(pass) an injectable game with no detected mechanism is experimental, never automatic [0.05ms]
+(pass) an injectable game with no detected mechanism is experimental, never automatic [0.04ms]
 (pass) cross-origin, oversize, external and unknown games make no save claim [0.02ms]
 (pass) automatic capture is attempted for unverified injectable games, reported honestly [0.02ms]
-(pass) no injectable game outside the evidence list is reported as verified [0.82ms]
+(pass) no injectable game outside the evidence list is reported as verified [0.79ms]
 
 tests/changelog.test.mjs:
-(pass) only merged pull requests become changelog entries [0.13ms]
-(pass) entries are keyed by PR number, so a repeated pull is not duplicated [0.04ms]
-(pass) newest release comes first [0.02ms]
+(pass) only merged pull requests become changelog entries [0.09ms]
+(pass) entries are keyed by PR number, so a repeated pull is not duplicated [0.03ms]
+(pass) newest release comes first [0.04ms]
 (pass) a written note is used, otherwise the pull request title is the summary [0.02ms]
-(pass) merge times are converted to Eastern Time with the DST adjustment [0.38ms]
-(pass) the committed changelog holds the real merged history [0.33ms]
-(pass) the Changelog offers both sort directions and no sorting explanation [0.08ms]
+(pass) merge times are converted to Eastern Time with the DST adjustment [0.36ms]
+(pass) the committed changelog holds the real merged history [0.30ms]
+(pass) the Changelog offers both sort directions and no sorting explanation [0.07ms]
 (pass) Changelog is the last Settings tab and its own component renders the list [0.11ms]
 
 tests/reset-capability.test.mjs:
-(pass) an available shimmed game can be reset [0.11ms]
-(pass) external services cannot claim reset support [0.15ms]
-(pass) a missing game file is not offered a reset [0.06ms]
-(pass) the missing-file set matches the committed manifest exactly [2.53ms]
+(pass) an available shimmed game can be reset [0.15ms]
+(pass) external services cannot claim reset support [0.04ms]
+(pass) a missing game file is not offered a reset [0.02ms]
+(pass) the missing-file set matches the committed manifest exactly [2.44ms]
 
 tests/account-menu.test.mjs:
-(pass) the account dropdown has exactly two actions [0.03ms]
-(pass) Preferences opens account settings above "Sign out" [0.05ms]
+(pass) the account dropdown has exactly two actions [0.07ms]
+(pass) Preferences opens account settings above "Sign out" [0.04ms]
 (pass) the dropdown carries no duplicate Settings entry and no username line [0.04ms]
 (pass) selecting Sign out runs the existing awaited logout [0.04ms]
 (pass) Settings stays a header button next to the wordmark [0.03ms]
 (pass) the wordmark is ~30-40% larger than the previous 16px label [0.04ms]
-(pass) the wordmark typeface is self-hosted and licensed [0.25ms]
-(pass) the header brand is text only, with no circular badge [0.06ms]
+(pass) the wordmark typeface is self-hosted and licensed [0.22ms]
+(pass) the header brand is text only, with no circular badge [0.03ms]
 
 tests/run43a-game-share.test.mjs:
-(pass) a shared game round-trips its permanent id and title [0.11ms]
+(pass) a shared game round-trips its permanent id and title [0.07ms]
 (pass) separators in the title cannot forge a second field [0.02ms]
-(pass) malformed or foreign payloads stay ordinary text [0.03ms]
-(pass) collection payloads are parsed by the same shared contract [0.03ms]
+(pass) malformed or foreign payloads stay ordinary text [0.02ms]
+(pass) collection payloads are parsed by the same shared contract [0.04ms]
 (pass) an overlong title is truncated rather than rejected [0.01ms]
 
 tests/landing/search.test.mjs:
-(pass) library aliases only request guarded navigation, in both modes [0.05ms]
-(pass) submits encoded text to web search, not a user-provided origin [0.05ms]
+(pass) library aliases only request guarded navigation, in both modes [0.06ms]
+(pass) submits encoded text to web search, not a user-provided origin [0.06ms]
 
 6 tests skipped:
 (skip) a heartbeat writes the verified account, and one account counts once
@@ -655,7 +654,7 @@ tests/landing/search.test.mjs:
  6 skip
  0 fail
  8106 expect() calls
-Ran 475 tests across 69 files. [3.94s]
+Ran 475 tests across 69 files. [4.22s]
 EXIT[tests]=0
 
 === build ===
@@ -719,7 +718,7 @@ dist/assets/index-BJLgj7Kb.js                1,142.53 kB │ gzip: 319.32 kB
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 4.08s
+✓ built in 3.79s
 EXIT[build]=0
 
 === build-local ===
@@ -740,7 +739,7 @@ dist-local/assets/index.js   1,576.65 kB │ gzip: 437.01 kB
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 3.90s
+✓ built in 3.53s
 Rewrote 1 script tag(s) as classic scripts in dist-local/index.html
 EXIT[build-local]=0
 
@@ -755,4 +754,4 @@ EXIT[build-local]=0
 EXIT[emulator-save-location-check]=0
 
 === all checks done, aggregate=0 ===
-SHA=bcfaf0a1c9cd1242c102fb352b6547b946baab00
+SHA=d549b12c846fa1ef8ee112e607ba7693e4d1a9b8
