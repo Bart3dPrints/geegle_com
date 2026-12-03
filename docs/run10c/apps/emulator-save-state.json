@@ -1,0 +1,25 @@
+{
+  "game": "cl1942nes",
+  "userId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+  "base": "http://127.0.0.1:4174",
+  "checks": {
+    "booted": true,
+    "setting": "browser",
+    "storageApi": {
+      "states": "function",
+      "baseName": "1942 (NES)"
+    },
+    "saved": {
+      "name": "1942 (NES).state",
+      "size": 13832
+    },
+    "storageAfterSave": 13832,
+    "rebooted": true,
+    "loaded": {
+      "found": true,
+      "size": 13832,
+      "loaded": true
+    },
+    "stateAfterLoad": 13832
+  }
+}
