@@ -23,7 +23,7 @@ UNVERIFIED**, **FAILED**, **BLOCKED**, **NOT STARTED**.
 | 4 | EmulatorJS save states | VERIFIED at `e332eb5`, not re-run | 13,832-byte state created through the runtime, restored in a fresh context, account B `null` |
 | 4 | EmulatorJS battery saves | IMPLEMENTED BUT UNVERIFIED | See §5 |
 | 5 | A battery-backed title boots and is playable in Geegle | **VERIFIED** | `clpokemongold` with the repaired wrapper: core `gb`, Gambatte + ROM loaded, canvas 1272×900, screenshots of splash → title → intro → `NEW GAME / OPTION` |
-| 5 | Actual in-game progress and the game's own save | **FAILED this turn** | Real input reached the `NEW GAME / OPTION` menu; scripted navigation of the naming screen, dialogue and START-menu `SAVE` did not land. No battery data produced |
+| 5 | Actual in-game progress and the game's own save | **FAILED this turn** | Real input reached gameplay: `NEW GAME`, name, Oak's speech, and Mom's clock request in the player's room (`shots/clpokemongold-gameplay.png`). The START-menu `SAVE` was not reached, so no battery data was produced; the attract loop makes a fixed press plan land differently each run |
 | 5 | Battery save captured, uploaded, restored, recognised by the game | NOT STARTED | Depends on the previous row |
 | 5 | Pokemon Gold's 404 claim | **CORRECTED** | The same ROM URL answers HTTP 200, `application/zip`, 748,283 bytes today, so that blocker no longer exists; the earlier 404 is not disproven, only superseded |
 | 5 | Pokemon Gold's `maeExportApis_` failure | **FIXED** | Unguarded host call guarded; `tests/pokemon-gold-wrapper.test.mjs` (failed before, passes after) |

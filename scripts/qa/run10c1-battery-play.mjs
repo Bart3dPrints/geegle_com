@@ -1,8 +1,17 @@
 // Run 10C.1: play the Game Boy title with real keyboard input and report the
 // battery-save storage the runtime writes.
 //
-// The plan is a comma-separated list of `<key>x<count>` steps, e.g. `x*12,Enter,x*30`.
+// The plan is a comma-separated list of `<key>x<count>` steps, e.g. `z*8,Enter,ArrowDown`.
 // A screenshot is taken after each step so the game's own screen can be read.
+//
+// What this tool has shown: a fixed plan does not converge on this title. The
+// attract loop runs a variable number of frames, so the same plan lands seconds
+// earlier or later each run and the presses are consumed by different screens —
+// one run reached Mom's clock request in the player's room, the identical repeat
+// reached Oak's `……` box. A reliable route has to read the screen (a frame
+// signature per screen) before pressing, not count presses. Until then this file
+// proves the title boots and plays, and prints what the battery storage holds at
+// each step; it asserts nothing, so it is not evidence of a save.
 //
 // Run: GEEGLE_AUTH_BASE=http://127.0.0.1:4174 \
 //        node --env-file=.env.local scripts/qa/run10c1-battery-play.mjs <tag> [plan]

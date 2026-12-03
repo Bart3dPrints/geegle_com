@@ -112,7 +112,7 @@ required by these commits.
 
 | Item | Status |
 | --- | --- |
-| EmulatorJS **battery** save written by a game | IMPLEMENTED BUT UNVERIFIED — the title boots the right core and reaches `NEW GAME / OPTION`; scripted navigation to the START-menu `SAVE` did not land. `scripts/qa/run10c1-battery-play.mjs` is the scaffolding for that one remaining step |
+| EmulatorJS **battery** save written by a game | IMPLEMENTED BUT UNVERIFIED — the title boots the right core, starts a new game and reaches the player's room (`shots/clpokemongold-gameplay.png`); the START-menu `SAVE` was not reached because the attract loop makes a fixed press plan land differently each run. `scripts/qa/run10c1-battery-play.mjs` is the scaffolding, and the next step is a frame-signature-driven play script |
 | Representative **game-written IndexedDB** save | IMPLEMENTED BUT UNVERIFIED |
 | Save-management UI run (conflict, reset, recovery, import/export) against two live accounts | IMPLEMENTED BUT UNVERIFIED this turn |
 | Local `file://` browser checks at this candidate | IMPLEMENTED BUT UNVERIFIED (the build exits 0; Run 9.1's browser results are not this candidate's) |

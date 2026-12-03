@@ -101,10 +101,11 @@ the pinned data path; 2 of its checks failed before the fix.
 After the repair the title **boots the real Game Boy core**. That is recorded in
 `battery-boot.json`, not just in a terminal: `core: "gb"`, `hasEmulator: true`,
 a 1272×900 canvas, the core store carrying `gambatte-legacy-wasm.data`, the ROM
-store carrying the Pokemon Gold zip, and no battery database yet. The screenshots
-show the GAME FREAK splash, the Gold title screen, the intro cutscene and the
-`NEW GAME / OPTION` menu (`shots/clpokemongold-boot.png`,
-`shots/p1-step3-zx12.png`, `shots/p3-step7-zx30.png`).
+store carrying the Pokemon Gold zip, and no battery database yet. The screenshots show the GAME FREAK splash, the Gold title screen, the intro cutscene,
+the `NEW GAME / OPTION` menu and then real gameplay — Mom asking the player to
+check the clock in the player's room (`shots/clpokemongold-boot.png`,
+`shots/p1-step3-zx12.png`, `shots/p3-step7-zx30.png`,
+`shots/clpokemongold-gameplay.png`).
 
 ## 5. Emulator battery saves — IMPLEMENTED BUT UNVERIFIED
 
@@ -115,17 +116,29 @@ battery saves, save states and NVRAM (`battery-boot.json` records this, includin
 `hasBatteryDatabase: false`).
 
 `scripts/qa/run10c1-battery-play.mjs` is the scaffolding for the remaining work:
-it boots the title, presses real keys through a plan and prints the runtime's
-storage after each step. It asserts nothing and is not evidence on its own.
+it boots the title, presses real keys through a plan, screenshots every step and
+prints the runtime's storage after each step. It asserts nothing, and a battery
+claim cannot be made from it — only from a `states: true` reading it prints and a
+screenshot of the game's own save confirmation.
 
 What is **not** proven: a battery save written by a game. Two things are missing,
 and neither is a platform defect:
 
 1. **No in-game save was reached.** Pokemon Gold saves only from its START menu.
-   The harness played real input through the splash, the title, the intro cutscene
-   and reached the `NEW GAME / OPTION` menu, but scripted navigation of the
-   naming screen, the dialogue and the menu did not land on `SAVE` in this turn.
-   The remaining work is one title-specific play script per battery-backed game.
+   The harness played real input through the splash, the title, the intro
+   cutscene, `NEW GAME`, the naming screen and Oak's speech **into the game
+   itself**: `shots/clpokemongold-gameplay.png` shows Mom asking the player to
+   check the clock, in the player's room, with the app's own *Saved to cloud*
+   toast on screen. That is gameplay, not a menu.
+
+   The scripted route past that point does not converge, and the reason is the
+   game, not the wrapper: the title's attract loop runs for a variable number of
+   frames, so an identical key plan lands seconds earlier or later from run to
+   run and is consumed by different screens (the same plan reached Mom's dialogue
+   once and Oak's `……` box the next time). A reliable script needs to *read* the
+   screen — a frame signature per screen — instead of counting presses. That is
+   the remaining work, and it is one title-specific script per battery-backed
+   game.
 2. Run 10C's claim that `clpokemongold` could not boot is corrected above: it
    boots. The claim that 1942 has no battery still holds, so 1942 cannot prove a
    battery save.
