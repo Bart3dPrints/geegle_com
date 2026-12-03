@@ -47,12 +47,17 @@ function sessionLock<R>(name: string, acquireTimeout: number, run: () => Promise
   const controller = new AbortController();
   const bound = Math.max(acquireTimeout, 10_000);
   const timer = window.setTimeout(() => controller.abort(), bound);
+  let started = false;
   return locks
-    .request(name, { signal: controller.signal }, () => run())
+    .request(name, { signal: controller.signal }, () => {
+      started = true;
+      return run();
+    })
     .catch((error: unknown) => {
-      // Only a refused acquisition falls back; an error thrown by the wrapped
-      // auth operation must reach the SDK unchanged.
-      if ((error as { name?: string } | null)?.name === 'AbortError') return run();
+      // Only a refused acquisition falls back. Once the wrapped operation has
+      // started, any error (including its own AbortError) reaches the SDK
+      // unchanged, so an aborted request is never retried behind its back.
+      if (!started && (error as { name?: string } | null)?.name === 'AbortError') return run();
       throw error;
     })
     .finally(() => window.clearTimeout(timer));

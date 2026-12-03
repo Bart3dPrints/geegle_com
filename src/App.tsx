@@ -1878,6 +1878,7 @@ export default function App() {
       <AnimatePresence>
         {pendingProxy && (
           <ProxyNotice
+            destination={pendingProxy.url}
             onCancel={() => setPendingProxy(null)}
             onConfirm={() => {
               setActiveProxy(pendingProxy);

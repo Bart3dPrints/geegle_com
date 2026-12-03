@@ -35,6 +35,7 @@ import {
   playerControl,
   playerSecondary,
   playerSecondaryOpen,
+  playerToolsDock,
   playerToolsTrigger,
 } from '../lib/playerChrome';
 import { usePlayerFullscreen } from '../lib/usePlayerFullscreen';
@@ -60,6 +61,7 @@ export function ExternalAppPlayer({
   const policy = externalFramePolicy(rawUrl);
   const containerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
   const [nonce, setNonce] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -68,6 +70,24 @@ export function ExternalAppPlayer({
   const { isFullscreen, toggleFullscreen } = usePlayerFullscreen(containerRef);
   // Browser Back closes the player onto the library, like EXIT.
   usePlayerHistory(onExit);
+
+  // Close the tools when the player moves on: a tap elsewhere in Geegle, or a
+  // click/tap that focuses the destination iframe. The second case is why
+  // window blur is watched too — pointer events inside a cross-origin frame
+  // never reach this document.
+  useEffect(() => {
+    if (!toolsOpen) return;
+    const close = (event: PointerEvent) => {
+      if (!toolsRef.current?.contains(event.target as Node)) setToolsOpen(false);
+    };
+    const blur = () => setToolsOpen(false);
+    document.addEventListener('pointerdown', close, true);
+    window.addEventListener('blur', blur);
+    return () => {
+      document.removeEventListener('pointerdown', close, true);
+      window.removeEventListener('blur', blur);
+    };
+  }, [toolsOpen]);
 
   useEffect(() => {
     setLoaded(false);
@@ -181,7 +201,19 @@ export function ExternalAppPlayer({
           </button>
         </div>
 
-        <div className="group pointer-events-auto absolute bottom-3 right-3 z-20 flex items-end gap-1.5">
+        <div
+          ref={toolsRef}
+          className={playerToolsDock}
+          onPointerEnter={(event) => {
+            if (event.pointerType === 'mouse') setToolsOpen(true);
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType === 'mouse') setToolsOpen(false);
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setToolsOpen(false);
+          }}
+        >
           <div
             className={`${playerSecondary} ${toolsOpen ? playerSecondaryOpen : ''}`}
             data-player-secondary
@@ -221,7 +253,14 @@ export function ExternalAppPlayer({
             aria-label="Player tools"
             aria-expanded={toolsOpen}
             title="Player tools"
-            onClick={() => setToolsOpen((open) => !open)}
+            onClick={(event) => {
+              // Keyboard activation arrives as detail 0 and focus already opened
+              // the cluster; a real tap/click toggles it.
+              if (event.detail > 0) setToolsOpen((open) => !open);
+            }}
+            onFocus={(event) => {
+              if (event.currentTarget.matches(':focus-visible')) setToolsOpen(true);
+            }}
           >
             <MoreHorizontal size={16} />
           </button>

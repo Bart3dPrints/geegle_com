@@ -133,18 +133,26 @@ with exactly two persistent controls:
   so EXIT stays reachable
 
 Favourite, reload, new tab and the save controls live in a bottom-right
-cluster that opens from that corner's small tools target, or from keyboard
-focus — hovering the destination itself no longer paints Geegle buttons over
-it. The trigger is invisible until hovered or focused on a pointer that can
-hover, and visible on a no-hover screen, where save management must stay
-reachable. The harness measures the cluster's computed `opacity`/`pointer-events`
-with the pointer over the middle of the destination and asserts that the only
-visible buttons are EXIT and FULLSCREEN, then opens the cluster through the
-corner target. The title/host bar, Shield icon, source URL, duplicate
-fullscreen button and launch screens were removed. The destination address and
-the source attribution are rendered in the library information menu (`Source:`
-and `Destination:`, or `Bundled with Geegle` for a bundled wrapper), so the
-information survives outside the player.
+cluster that opens from a small corner tools target. The dock's layout box is
+exactly that 28px target — the cluster is positioned beside it — so the rest of
+the destination receives its own clicks; hovering the destination no longer
+paints Geegle buttons over it. Hover opens the cluster on a mouse, keyboard
+focus opens it, and a tap opens it on touch; moving away, focusing the
+destination (window blur) or tapping outside closes it. The trigger is
+invisible until hovered or focused on a hover-capable pointer, and visible on a
+no-hover screen, where save management must stay reachable. The harness parks
+the pointer over the middle of the destination, asserts the cluster's computed
+`opacity`/`pointer-events` and that the only visible buttons are EXIT and
+FULLSCREEN, then opens the cluster through the corner target and checks it
+closes again. A separate touch-emulated context checks the trigger is visible,
+a tap opens (`aria-expanded="true"`) and a tap in the destination closes it.
+The title/host bar, Shield icon, source URL, duplicate fullscreen button and
+launch screens were removed. The destination address and the source
+attribution are rendered in the library information menu (`Destination:` plus
+`Source:`, with `Bundled with Geegle` for a bundled file and `In-app view` for
+an embedded view such as YouTube). A proxy has no information menu, so its
+safety notice carries the exact server `Destination:` before it opens, and the
+proxy cards themselves keep the plain `Server N` labels.
 
 Player cleanup evidence: one frame while open, zero after exit, no duplicate
 frames, Back closes the player onto the library, search kept, and EXIT steps off
@@ -168,9 +176,11 @@ The only post-launch errors come from the "1" game's own missing `/js/main.js`,
 which is absent from the repository and 404s over http as well; they are recorded
 separately from shell errors. The launched game still renders and plays.
 
-Service-worker registration is skipped on `file:`. Session storage keeps the
-Supabase auth lock working where Web Locks is available, and bypasses it on
-disk, so no unhandled lock error appears in any engine.
+Service-worker registration is skipped on `file:`. The Supabase session lock
+waits for the Web Locks lock with a 10s bound instead of rejecting the SDK's
+zero-timeout refresh tick (which Firefox reports as an uncaught page error),
+and runs directly after the bound or on disk, where there is no second tab to
+coordinate with. No unhandled lock error appears in any engine.
 
 ## 9. Checks
 
@@ -181,7 +191,7 @@ disk, so no unhandled lock error appears in any engine.
 | `bun test tests` | 441 pass, 6 skip, 0 fail (447 tests, 64 files) |
 | `bun run build` | PASS |
 | `bun run build:local` | PASS |
-| `node scripts/qa/run91-apps-verify.mjs <url> chromium` | PASS: apps, strict chrome, provenance, history marker, Xylora search, 0 shell errors |
+| `node scripts/qa/run91-apps-verify.mjs <url> chromium` | PASS: apps, strict chrome, tools hover/leave, touch emulation, provenance, proxy destination, history marker, Xylora search, 0 shell errors |
 | `node scripts/qa/run91-apps-verify.mjs <url> firefox` | PASS: apps and chrome checks, 0 shell errors |
 | `node scripts/qa/run91-apps-verify.mjs <url> webkit` | PASS: apps and chrome checks, 0 shell errors |
 | `node scripts/qa/run91-file-check.mjs` | PASS in all three engines |
@@ -202,10 +212,11 @@ available in this environment, and the failure predates this branch.
 - Deployment requirements: the ordinary Vite build output; Supabase public
   `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` at build time for accounts and
   saves. `build:local` is optional and only for opening the copy from disk.
-- Not verified: touch input on a physical touch device, audible audio cut-off
-  when closing, and the deployed site's behaviour after a future rollout. The
-  no-hover path is exercised by CSS and by the tools trigger's click toggle,
-  not on physical hardware; the harness checks frame teardown, not sound.
+- Not verified: touch input on physical hardware, audible audio cut-off when
+  closing, and the deployed site's behaviour after a future rollout. Touch is
+exercised in a touch-emulated Chromium context (visible trigger, tap opens, tap
+  in the destination closes), not on a physical device; the harness checks frame
+  teardown, not sound.
 - External destinations are third-party sites; their own prompts rotate daily,
   so the harness records whether its answer scored on the day rather than
   assuming a particular prompt.

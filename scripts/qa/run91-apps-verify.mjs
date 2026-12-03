@@ -149,23 +149,61 @@ async function playerChrome(page) {
 async function checkTools(page) {
   const trigger = page.locator('.player-tools-trigger');
   const box = await trigger.boundingBox();
-  if (!box) return false;
-  // Move to the corner first: on a hover-capable pointer the cluster opens on
-  // hover, then the trigger's click toggles it (the path a touch screen uses).
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForTimeout(250);
+  if (!box) return { hoverOpens: false, closesOnLeave: false, expanded: false };
   const read = () =>
     page.locator('[data-player-secondary]').evaluate((node) => {
       const style = getComputedStyle(node);
       return style.opacity === '1' && style.pointerEvents === 'auto';
     });
-  const onHover = await read();
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForTimeout(200);
-  const onClick = await read();
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForTimeout(150);
-  return onHover || onClick;
+  // Hover opens the cluster and updates aria-expanded; moving off it closes it
+  // again, so the tools cannot linger over the destination.
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(250);
+  const hoverOpens = await read();
+  const expanded = (await trigger.getAttribute('aria-expanded')) === 'true';
+  // The dock's layout box must be the trigger alone; a wide wrapper would
+  // swallow clicks in the destination even while the cluster is closed.
+  const dockWidth = await trigger.evaluate((node) => node.parentElement?.getBoundingClientRect().width ?? 0);
+  await page.mouse.move(640, 450);
+  await page.waitForTimeout(250);
+  const closesOnLeave = !(await read());
+  return { hoverOpens, closesOnLeave, expanded, dockWidth, dockNarrow: dockWidth <= 32 };
+}
+
+/** A touch screen has no hover: the trigger is visible, a tap opens, a tap in the destination closes. */
+async function checkTouchTools(baseUrl) {
+  const browser = await chromium.launch();
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    deviceScaleFactor: 2,
+  });
+  await prepare(context);
+  const page = await context.newPage();
+  try {
+    await openCard(page, 'everythingle', 'everythingle');
+    await waitForFrame(page, (frame) => frame.url().includes('everythingle.com'));
+    const trigger = page.locator('.player-tools-trigger');
+    const triggerVisible = await trigger.evaluate((node) => Number(getComputedStyle(node).opacity) > 0.5);
+    await trigger.tap();
+    await page.waitForTimeout(350);
+    const read = () =>
+      page.locator('[data-player-secondary]').evaluate((node) => {
+        const style = getComputedStyle(node);
+        return style.opacity === '1' && style.pointerEvents === 'auto';
+      });
+    const opened = await read();
+    const expanded = (await trigger.getAttribute('aria-expanded')) === 'true';
+    // Tapping the destination focuses its frame, which blurs this window.
+    await page.touchscreen.tap(195, 420);
+    await page.waitForTimeout(400);
+    const closed = !(await read());
+    return { triggerVisible, opened, expanded, closed };
+  } finally {
+    await context.close();
+    await browser.close();
+  }
 }
 
 /** Destination and attribution live in the information menu, not the player. */
@@ -179,8 +217,61 @@ async function checkProvenance(page, cardId) {
   await page.getByRole('button', { name: 'Close details' }).click().catch(() => {});
   return {
     text: text.slice(0, 240),
-    hasDestination: /Destination:\s*https?:\/\//.test(text) || /Bundled with Geegle/.test(text),
+    hasDestination: /Destination:\s*(https?:\/\/|Bundled with Geegle|In-app view)/.test(text),
     hasSource: /Source:\s*\S/.test(text),
+  };
+}
+
+/** The proxy safety notice carries the destination the player no longer shows. */
+async function checkProxyDestination(page) {
+  let step = 'clear-search';
+  try {
+    // The active search is shared across tabs; 'xylora' matches no proxy and
+    // would leave the grid empty.
+    const search = page.getByRole('combobox', { name: /search games, apps and proxies/i });
+    if (await search.count()) {
+      await search.fill('');
+      await search.press('Enter');
+      await page.waitForTimeout(500);
+    }
+    step = 'tab';
+    await page.locator('[data-tab="proxies"]').click({ timeout: 10000 });
+    await page.waitForTimeout(900);
+    step = 'open';
+    // The proxy grid marks its cards aria-hidden while the tab settles, so a role
+    // query can miss them; the visible text control is the reliable handle.
+    await page.locator('button').filter({ hasText: /^Open$/ }).first().click({ timeout: 10000 });
+    step = 'notice';
+    const destination = page.locator('[data-proxy-destination]');
+    await destination.waitFor({ timeout: 8000 });
+    const text = (await destination.innerText()).replace(/\s+/g, ' ').trim();
+    step = 'cancel';
+    await page.locator('button').filter({ hasText: /^Cancel$/ }).first().click({ timeout: 10000 });
+    return { text: text.slice(0, 220), hasUrl: /Destination:\s*https?:\/\//.test(text) };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return { step, error: message.split('\n').slice(0, 8).join(' | '), hasUrl: false };
+  }
+}
+
+/** YouTube is an in-app view, never a file bundled with Geegle. */
+async function checkYoutubeLabel(page) {
+  const search = page.getByRole('combobox', { name: /search games, apps and proxies/i });
+  await search.fill('youtube');
+  await search.press('Enter');
+  await page.waitForTimeout(800);
+  const card = page.locator('[data-card-id="youtube"]');
+  if (!(await card.count())) return { found: false, inApp: false, source: false };
+  await card.locator('[data-card-info-button]').click();
+  const panel = page.locator('[data-card-provenance]');
+  await panel.waitFor({ timeout: 8000 });
+  const text = (await panel.innerText()).replace(/\s+/g, ' ').trim();
+  await page.getByRole('button', { name: 'Close details' }).click().catch(() => {});
+  return {
+    found: true,
+    text: text.slice(0, 220),
+    inApp: /Destination:\s*In-app view/.test(text),
+    source: /privacy-enhanced/.test(text),
   };
 }
 
@@ -188,6 +279,7 @@ async function checkProvenance(page, cardId) {
 async function checkXylora(page) {
   const search = page.getByRole('combobox', { name: /search games, apps and proxies/i });
   await search.fill('xylora');
+  await search.press('Enter');
   await page.waitForTimeout(800);
   const cards = await page.locator('[data-card]').evaluateAll((nodes) =>
     nodes.map((node) => ({
@@ -262,7 +354,7 @@ async function runEverythingle(page, deep) {
   report.destination = frame.url();
   report.tileFound = true;
   report.chrome = await playerChrome(page);
-  report.toolsOpened = await checkTools(page);
+  report.tools = await checkTools(page);
   await page.screenshot({ path: join(outDir, `${report.app}-${engineName}-catalogue.png`) });
 
   if (deep) {
@@ -290,11 +382,12 @@ async function runEverythingle(page, deep) {
     const letters = (await frame.locator('.row').first().innerText()).replace(/\s+/g, '');
     report.guess = {
       typed,
+      // Five evaluated tiles is the proof: the row was accepted and every
+      // letter scored. Whether any tile is green depends on the day's word.
+      evaluated: classes.length === 5 && classes.every((c) => /\bt [gxy]\b/.test(c)),
       submitted: classes.length === 5 && classes.every((c) => /\b[gxy]\b/.test(c)),
       letters,
       classes,
-      // Any scored tile proves the word was evaluated; a green tile is not
-      // guaranteed for every guess.
       revealed: classes.some((c) => /\b[gy]\b/.test(c)),
     };
     report.wordleUrl = frame.url();
@@ -380,7 +473,7 @@ async function runKrillion(page, deep) {
   }
 
   report.chrome = await playerChrome(page);
-  report.toolsOpened = await checkTools(page);
+  report.tools = await checkTools(page);
   report.duplicateFrames = await playerFrameCount(page);
   report.fullscreen = await checkFullscreen(page);
   report.exit = await checkExit(page, 'clkrillion', 'krillion');
@@ -441,7 +534,7 @@ async function runBackup(page, deep) {
   }
 
   report.chrome = await playerChrome(page);
-  report.toolsOpened = await checkTools(page);
+  report.tools = await checkTools(page);
   report.duplicateFrames = await playerFrameCount(page);
   report.fullscreen = await checkFullscreen(page);
   report.exit = await checkExit(page, 'clkrillion-backup', 'krillion');
@@ -549,7 +642,10 @@ for (const [name, engine] of Object.entries(engines)) {
         app.chrome.persistent.length === 2 &&
         app.chrome.persistent.includes('Back to library') &&
         app.chrome.persistent.includes('Fullscreen') &&
-        app.toolsOpened === true &&
+        app.tools?.hoverOpens === true &&
+        app.tools?.closesOnLeave === true &&
+        app.tools?.expanded === true &&
+        app.tools?.dockNarrow === true &&
         app.provenance?.hasDestination === true &&
         app.provenance?.hasSource === true &&
         (!app.fullscreen.supported || (app.fullscreen.entered && app.fullscreen.toggledLabel)) &&
@@ -564,7 +660,7 @@ for (const [name, engine] of Object.entries(engines)) {
         app.browserBack.cardVisible &&
         app.browserBack.searchKept;
       if (deep) {
-        if (label === 'Everythingle') app.ok &&= Boolean(app.guess?.submitted && app.guess?.revealed);
+        if (label === 'Everythingle') app.ok &&= Boolean(app.guess?.evaluated);
         if (label === 'Krillion') {
           app.ok &&= Boolean(app.modes.daily?.processed && app.modes.daily?.progressed);
           app.ok &&= Boolean(app.modes.unlimited?.processed && app.modes.unlimited?.progressed);
@@ -581,6 +677,15 @@ for (const [name, engine] of Object.entries(engines)) {
 
   if (name === 'chromium') {
     try {
+      engineReport.youtube = await checkYoutubeLabel(page);
+      if (!engineReport.youtube.found || !engineReport.youtube.inApp || !engineReport.youtube.source) {
+        failures.push(`YouTube provenance: ${JSON.stringify(engineReport.youtube)}`.slice(0, 300));
+      }
+    } catch (error) {
+      engineReport.youtube = { error: error.message.split('\n')[0] };
+      failures.push(`YouTube provenance: ${engineReport.youtube.error}`);
+    }
+    try {
       engineReport.xylora = await checkXylora(page);
       if (!engineReport.xylora.none) {
         failures.push(`Xylora: search still shows ${JSON.stringify(engineReport.xylora.cards)}`);
@@ -588,6 +693,23 @@ for (const [name, engine] of Object.entries(engines)) {
     } catch (error) {
       engineReport.xylora = { error: error.message.split('\n')[0], none: false };
       failures.push(`Xylora: ${engineReport.xylora.error}`);
+    }
+    try {
+      engineReport.proxy = await checkProxyDestination(page);
+      if (!engineReport.proxy.hasUrl) failures.push(`Proxy destination: ${engineReport.proxy.text}`);
+    } catch (error) {
+      engineReport.proxy = { error: error.message.split('\n')[0], hasUrl: false };
+      failures.push(`Proxy destination: ${engineReport.proxy.error}`);
+    }
+    try {
+      engineReport.touch = await checkTouchTools(base);
+      if (!engineReport.touch.triggerVisible || !engineReport.touch.opened
+        || !engineReport.touch.expanded || !engineReport.touch.closed) {
+        failures.push(`Touch tools: ${JSON.stringify(engineReport.touch)}`);
+      }
+    } catch (error) {
+      engineReport.touch = { error: error.message.split('\n')[0] };
+      failures.push(`Touch tools: ${engineReport.touch.error}`);
     }
   }
 
