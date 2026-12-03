@@ -11,7 +11,7 @@ function deployment or configuration change was made.
 | Public functions | 45 | 37 Geegle, 8 unrelated |
 | Public policies | 68 | |
 | Geegle tables with RLS | 18 / 18 | enabled, not forced |
-| Migration ledger | 6 rows | legacy numbering, none of `0001`–`0026` |
+| Migration ledger | 6 rows | legacy numbering, none of `0001`–`0027` |
 | Geegle buckets | 1 | `geegle-chat-backgrounds`, private, 0 objects |
 | Realtime publication | 5 Geegle tables | messages, conversations, members, friend requests, friendships |
 
@@ -23,7 +23,7 @@ attachment or moderation columns, and no managers, moderation or release tables.
 
 Method: compare each production function's identity (`proname` + identity
 arguments), owner, `SECURITY DEFINER`, `search_path` and a whitespace-normalized
-body digest with the fully upgraded schema (`0001`–`0026` on the
+body digest with the fully upgraded schema (`0001`–`0027` on the
 production-shaped fixture).
 
 | Class | Count | Evidence |
@@ -93,6 +93,27 @@ pins `search_path`, every Geegle table has RLS, and `anon` holds no table
 privilege. The audit's cross-account purge attempt now returns
 `ERROR: permission denied for function geegle_purge_expired_deleted`.
 
+### Run 10A.1: migration 0027
+
+`0027_geegle_attachment_release_claim.sql` adds the service-only
+`geegle_claim_attachment_releases(integer)` RPC used by the unattended worker.
+It leases due rows with `FOR UPDATE SKIP LOCKED`, so concurrent workers cannot
+process the same path, and a crashed worker's five-minute lease expires back
+into the queue. `PUBLIC`, `anon` and `authenticated` are explicitly revoked;
+`service_role` alone may execute it.
+
+The migration also adds a before-insert/update trigger that refuses to attach a
+path whose release is still pending. Without it, a new message could reuse an
+unsent picture's path and the queued cleanup would then delete live bytes; the
+A1 race suite reproduced exactly that before the fix.
+
+Finally, 0027 repairs inherited grants on system purge, trigger and helper
+functions. A database that had an earlier hand-patched 0026 could otherwise
+carry an authenticated grant on `geegle_purge_expired_deleted` and the other
+service-only helpers; the repair closes them without touching client RPCs. The
+fresh `0001`–`0027` chain does not depend on this repair, but an upgraded drift
+state is made safe.
+
 ## 4. Production-only index
 
 Production has `geegle_friend_requests_pending_pair_idx`, a non-unique duplicate
@@ -107,7 +128,7 @@ therefore accepts exactly this one structural difference and fails on any other.
 1. Owner authorizes the change and the maintenance window.
 2. Take the Geegle-scoped backup (`scripts/run10/backup.sh`) and verify it by
    restoring into an isolated database (see `backup-restore.md`).
-3. Apply `0001`–`0026` in order, one file per transaction, inserting each ledger
+3. Apply `0001`–`0027` in order, one file per transaction, inserting each ledger
    row in the same transaction (`docs/run9/production-rollout.md` §5).
 4. Validate counts, the function/RLS/grant audit
    (`scripts/run10/security-audit.sql`), and the compatibility gate against a

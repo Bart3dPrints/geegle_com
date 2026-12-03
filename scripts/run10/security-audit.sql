@@ -98,7 +98,8 @@ where n.nspname = 'public' and p.proname like 'geegle\_%'
     'geegle_tg_refresh_forwarded_from_message','geegle_tg_refresh_forwarded_from_hide',
     'geegle_enforce_recovery_window','geegle_purge_expired_library',
     'geegle_purge_expired_deleted','geegle_purge_expired_game_save_snapshots',
-    'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment')
+    'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment',
+    'geegle_claim_attachment_releases','geegle_refuse_pending_attachment_reuse')
   and has_function_privilege('authenticated', p.oid, 'EXECUTE');
 select 'PASS|service_only_execute|maintenance and trigger functions stay closed to authenticated'
 where not exists (
@@ -109,7 +110,8 @@ where not exists (
       'geegle_tg_refresh_forwarded_from_message','geegle_tg_refresh_forwarded_from_hide',
       'geegle_enforce_recovery_window','geegle_purge_expired_library',
       'geegle_purge_expired_deleted','geegle_purge_expired_game_save_snapshots',
-      'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment')
+      'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment',
+      'geegle_claim_attachment_releases','geegle_refuse_pending_attachment_reuse')
     and has_function_privilege('authenticated', p.oid, 'EXECUTE'));
 
 --------------------------------------------------------------------------------

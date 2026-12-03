@@ -1,34 +1,44 @@
-// Supabase Edge Function: release one chat attachment object.
+// Supabase Edge Function: release chat attachment objects.
+//
+// Two modes, decided by the bearer token, never by the request body:
+//
+//   user mode    A signed-in account releases one queued path it is allowed to
+//                release. The browser triggers this after unsend/moderation.
+//   worker mode  The service key claims a batch of due queue rows and releases
+//                them without any browser session. This is the unattended path;
+//                production scheduling is an owner action (docs/run10/A1).
 //
 // Why this exists: `storage.protect_delete` refuses every direct SQL delete on
-// storage.objects, so the server cannot release an object from a trigger. The
-// browser can delete its own upload, but a moderator unsending another account's
-// picture must not depend on the uploader being online.
-//
-// This function performs the privileged delete server-side. The service key is
-// read from the function's own environment and is never sent to the browser.
+// storage.objects, so the server cannot release an object from a trigger. A
+// moderator unsending another account's picture must not depend on the uploader
+// being online.
 //
 // Authorization is decided here, not by the caller:
-//   * the caller must present a valid session;
-//   * a queued release must exist for the path (the trigger or an authorized
-//     queue call wrote it) and its message must no longer be visible;
+//   * a user must present a valid session;
+//   * a queued release must exist for the path and its message must no longer be
+//     visible;
 //   * the caller must be the message author, the queued requester, or a manager
-//     (public.geegle_is_manager() evaluated as that user, never with the
-//     service key).
+//     (public.geegle_is_manager() evaluated as that user, never with the service
+//     key);
+//   * the worker is authorized by the service key only, and only processes rows
+//     the claim RPC leased to it.
 //
-// Hardening added in Run 8.2 after reviewing Run 8.1:
+// Hardening:
 //   * a path whose conversation prefix disagrees with the queued row is refused;
 //   * an existing `released` row is never trusted: storage is checked again;
 //   * a failed or ambiguous listing is a failure, never a success;
-//   * a delete that leaves the object in place records a bounded backoff.
+//   * a delete that leaves the object in place records a bounded backoff;
+//   * failures increment `attempts`, so the retry delay actually grows.
 //
 // Idempotency: a missing object counts as released. The Storage API reports 404
 // after the first successful delete, so retrying a timed-out request, a
 // duplicate request or a resumed pending release all converge on the same state.
 //
-// POST { path: string }
+// POST { path: string }        user mode
+// POST { limit?: number }      worker mode (service key)
 //   200 { released: true, already?: true, path, status: 'released' }
 //   200 { released: false, pending: true, path, retryAfter }
+//   200 { mode: 'worker', processed, results }        worker mode
 //   401 { error: 'unauthorized' }
 //   403 { error: 'not_allowed' }
 //   400 { error: 'invalid_path' }
@@ -76,46 +86,33 @@ function retryAt(attempts: number): string {
   return new Date(Date.now() + seconds * 1000).toISOString();
 }
 
-Deno.serve(async (req: Request) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
-  if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+type Admin = ReturnType<typeof createClient>;
 
-  const authorization = req.headers.get('Authorization') ?? '';
-  if (!authorization.toLowerCase().startsWith('bearer ')) {
-    return json({ error: 'unauthorized' }, 401);
+interface ReleaseResult {
+  status: number;
+  body: Record<string, unknown>;
+}
+
+/**
+ * Release one queued path. The caller has already established either a user
+ * identity allowed to act, or service-key authority from the worker mode.
+ */
+async function releasePath(
+  admin: Admin,
+  path: string,
+  callerId: string | null,
+  isManager: boolean,
+): Promise<ReleaseResult> {
+  if (!validPath(path)) {
+    await admin
+      .from('geegle_attachment_releases')
+      .update({
+        last_error: 'invalid_path',
+        last_attempt_at: new Date().toISOString(),
+      })
+      .eq('path', path);
+    return { status: 400, body: { error: 'invalid_path', path } };
   }
-
-  const url = Deno.env.get('SUPABASE_URL');
-  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  if (!url || !anonKey || !serviceKey) {
-    return json({ error: 'not_configured' }, 503);
-  }
-
-  // Identity comes from the caller's own token, never from the body.
-  const asCaller = createClient(url, anonKey, {
-    global: { headers: { Authorization: authorization } },
-    auth: { persistSession: false },
-  });
-  const { data: userData, error: userError } = await asCaller.auth.getUser();
-  if (userError || !userData?.user) return json({ error: 'unauthorized' }, 401);
-  const userId = userData.user.id;
-
-  let body: { path?: unknown };
-  try {
-    body = await req.json();
-  } catch {
-    return json({ error: 'invalid_json' }, 400);
-  }
-
-  const path = typeof body.path === 'string' ? body.path.trim() : '';
-  if (!validPath(path)) return json({ error: 'invalid_path' }, 400);
-
-  // Service role for the privileged read/delete; the caller's client for the
-  // authorization decision so manager status is evaluated with their own JWT.
-  const admin = createClient(url, serviceKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
 
   const { data: release, error: releaseError } = await admin
     .from('geegle_attachment_releases')
@@ -124,9 +121,9 @@ Deno.serve(async (req: Request) => {
     .maybeSingle();
   if (releaseError) {
     console.error('release lookup failed:', releaseError.message);
-    return json({ error: 'release_failed', detail: 'lookup_failed' }, 500);
+    return { status: 500, body: { error: 'release_failed', detail: 'lookup_failed', path } };
   }
-  if (!release) return json({ error: 'not_allowed' }, 403);
+  if (!release) return { status: 403, body: { error: 'not_allowed', path } };
 
   const { data: message, error: messageError } = await admin
     .from('geegle_messages')
@@ -135,7 +132,7 @@ Deno.serve(async (req: Request) => {
     .maybeSingle();
   if (messageError) {
     console.error('message lookup failed:', messageError.message);
-    return json({ error: 'release_failed', detail: 'lookup_failed' }, 500);
+    return { status: 500, body: { error: 'release_failed', detail: 'lookup_failed', path } };
   }
 
   // The queue row names a conversation; a path from another conversation (or a
@@ -143,25 +140,39 @@ Deno.serve(async (req: Request) => {
   const prefix = path.slice(0, path.indexOf('/'));
   const conversationId = release.conversation_id ?? message?.conversation_id ?? null;
   if (conversationId && prefix !== conversationId) {
-    return json({ error: 'not_allowed' }, 403);
+    return { status: 403, body: { error: 'not_allowed', path } };
   }
 
   // A live message still shows this picture: never delete it through the
-  // release path.
+  // release path, even if a stale row says it is due.
   if (message && message.unsent_at === null && message.moderated_at === null) {
-    return json({ error: 'attachment_in_use' }, 409);
+    return { status: 409, body: { error: 'attachment_in_use', path } };
   }
 
-  const { data: isManagerData, error: managerError } = await asCaller.rpc('geegle_is_manager');
-  if (managerError) {
-    console.error('manager check failed:', managerError.message);
-    return json({ error: 'release_failed', detail: 'authorization_failed' }, 500);
+  // The queue row names the old message. Another live message may already point
+  // at the same object (an old client, or a reuse raced the trigger). Never
+  // delete bytes that a visible message still renders.
+  const { count: liveUses, error: liveError } = await admin
+    .from('geegle_messages')
+    .select('id', { count: 'exact', head: true })
+    .eq('attachment_path', path)
+    .is('unsent_at', null)
+    .is('moderated_at', null);
+  if (liveError) {
+    console.error('live-use check failed:', liveError.message);
+    return { status: 500, body: { error: 'release_failed', detail: 'lookup_failed', path } };
   }
-  const isManager = isManagerData === true;
+  if ((liveUses ?? 0) > 0) {
+    return { status: 409, body: { error: 'attachment_in_use', path } };
+  }
 
-  const isAuthor = message?.author_id === userId;
-  const isRequester = release.requested_by === userId;
-  if (!isManager && !isAuthor && !isRequester) return json({ error: 'not_allowed' }, 403);
+  if (callerId !== null && !isManager) {
+    const isAuthor = message?.author_id === callerId;
+    const isRequester = release.requested_by === callerId;
+    if (!isAuthor && !isRequester) {
+      return { status: 403, body: { error: 'not_allowed', path } };
+    }
+  }
 
   const directory = path.slice(0, path.lastIndexOf('/'));
   const name = path.slice(path.lastIndexOf('/') + 1);
@@ -186,15 +197,16 @@ Deno.serve(async (req: Request) => {
       .from('geegle_attachment_releases')
       .update({
         status: 'pending',
+        attempts,
         last_error: 'verification_unavailable',
         last_attempt_at: new Date().toISOString(),
         next_attempt_at: retryAt(attempts),
       })
       .eq('path', path);
-    return json(
-      { released: false, pending: true, path, retryAfter: retryAt(attempts) },
-      200,
-    );
+    return {
+      status: 200,
+      body: { released: false, pending: true, path, retryAfter: retryAt(attempts) },
+    };
   }
 
   // Already gone: report success. A `released` row is only returned after this
@@ -210,12 +222,10 @@ Deno.serve(async (req: Request) => {
         next_attempt_at: null,
       })
       .eq('path', path);
-    return json({ released: true, already: true, path, status: 'released' });
+    return { status: 200, body: { released: true, already: true, path, status: 'released' } };
   }
 
-  const { data: removed, error: removeError } = await admin.storage
-    .from(BUCKET)
-    .remove([path]);
+  const { data: removed, error: removeError } = await admin.storage.from(BUCKET).remove([path]);
 
   if (removeError) {
     // A missing object is the desired end state, not a failure.
@@ -226,12 +236,13 @@ Deno.serve(async (req: Request) => {
       await admin
         .from('geegle_attachment_releases')
         .update({
+          attempts,
           last_error: (removeError.message ?? 'remove_failed').slice(0, 500),
           last_attempt_at: new Date().toISOString(),
           next_attempt_at: retryAt(attempts),
         })
         .eq('path', path);
-      return json({ error: 'release_failed', detail: 'storage_remove_failed' }, 500);
+      return { status: 500, body: { error: 'release_failed', detail: 'storage_remove_failed', path } };
     }
   }
 
@@ -252,15 +263,16 @@ Deno.serve(async (req: Request) => {
       await admin
         .from('geegle_attachment_releases')
         .update({
+          attempts,
           last_error: after === null ? 'verification_unavailable' : 'object_still_present',
           last_attempt_at: new Date().toISOString(),
           next_attempt_at: retryAt(attempts),
         })
         .eq('path', path);
-      return json(
-        { released: false, pending: true, path, retryAfter: retryAt(attempts) },
-        200,
-      );
+      return {
+        status: 200,
+        body: { released: false, pending: true, path, retryAfter: retryAt(attempts) },
+      };
     }
   }
 
@@ -279,5 +291,84 @@ Deno.serve(async (req: Request) => {
     console.error('release record update failed:', updateError.message);
   }
 
-  return json({ released: true, path, status: 'released' });
+  return { status: 200, body: { released: true, path, status: 'released' } };
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+
+  const authorization = req.headers.get('Authorization') ?? '';
+  if (!authorization.toLowerCase().startsWith('bearer ')) {
+    return json({ error: 'unauthorized' }, 401);
+  }
+
+  const url = Deno.env.get('SUPABASE_URL');
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (!url || !anonKey || !serviceKey) {
+    return json({ error: 'not_configured' }, 503);
+  }
+
+  const token = authorization.slice(7).trim();
+  const admin = createClient(url, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  // ---- Worker mode: service key only, no user session ---------------------
+  if (token === serviceKey) {
+    let requested = 20;
+    try {
+      const body = await req.json();
+      if (body && Number.isInteger(body.limit)) requested = body.limit;
+    } catch {
+      // An empty body is a valid worker invocation.
+    }
+
+    const { data: claimed, error: claimError } = await admin.rpc(
+      'geegle_claim_attachment_releases',
+      { p_limit: Math.min(Math.max(requested, 1), 100) },
+    );
+    if (claimError) {
+      console.error('claim failed:', claimError.message);
+      return json({ error: 'release_failed', detail: 'claim_failed' }, 500);
+    }
+
+    const results: Array<Record<string, unknown>> = [];
+    for (const entry of Array.isArray(claimed) ? claimed : []) {
+      const path = typeof entry?.path === 'string' ? entry.path : '';
+      if (!path) continue;
+      const result = await releasePath(admin, path, null, true);
+      results.push({ path, status: result.status, ...result.body });
+    }
+    return json({ mode: 'worker', processed: results.length, results });
+  }
+
+  // ---- User mode ----------------------------------------------------------
+  const asCaller = createClient(url, anonKey, {
+    global: { headers: { Authorization: authorization } },
+    auth: { persistSession: false },
+  });
+  const { data: userData, error: userError } = await asCaller.auth.getUser();
+  if (userError || !userData?.user) return json({ error: 'unauthorized' }, 401);
+  const userId = userData.user.id;
+
+  let body: { path?: unknown };
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: 'invalid_json' }, 400);
+  }
+
+  const path = typeof body.path === 'string' ? body.path.trim() : '';
+  if (!validPath(path)) return json({ error: 'invalid_path' }, 400);
+
+  const { data: isManagerData, error: managerError } = await asCaller.rpc('geegle_is_manager');
+  if (managerError) {
+    console.error('manager check failed:', managerError.message);
+    return json({ error: 'release_failed', detail: 'authorization_failed' }, 500);
+  }
+
+  const result = await releasePath(admin, path, userId, isManagerData === true);
+  return json(result.body, result.status);
 });
