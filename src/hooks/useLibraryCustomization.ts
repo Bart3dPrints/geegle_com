@@ -72,7 +72,7 @@ import {
   validateCollectionName,
   type CollectionMember,
 } from '../lib/collections';
-import { exportCloudSave, importCloudSave as writeCloudSave } from '../lib/cloudSaves';
+import { exportCloudSave, importCloudSave as writeCloudSave, restoreCloudSave, saveCloudNow } from '../lib/cloudSaves';
 import type { InfoMenuActions } from '../components/GameInfoMenu';
 import type { CardSize, CardView } from '../components/GameCard';
 
@@ -573,6 +573,55 @@ export function useLibraryCustomization({
       : result.error ?? 'Import failed.';
   }, [userId]);
 
+  const saveNowFor = useCallback(async (game: GameEntry): Promise<string> => {
+    const result = await saveCloudNow(game.id, game.path, userId);
+    return result.ok ? 'Progress saved to cloud.' : result.error ?? 'Save failed.';
+  }, [userId]);
+
+  const restoreSaveFor = useCallback(async (game: GameEntry): Promise<string> => {
+    if (!window.confirm('Replace the progress on this device with the saved cloud copy? The cloud copy is not changed.')) {
+      return 'Restore cancelled.';
+    }
+    const result = await restoreCloudSave(game.id, game.path, userId);
+    return result.ok ? 'Cloud save restored. Open the game to load it.' : result.error ?? 'Restore failed.';
+  }, [userId]);
+
+  const resetSaveFor = useCallback(async (game: GameEntry): Promise<string> => {
+    if (!userId) return 'Sign in to reset progress.';
+    if (!window.confirm('Reset all progress for this game? A recovery copy is kept for 30 days.')) {
+      return 'Reset cancelled.';
+    }
+    // Save classification and the reset transaction are only needed when the
+    // player actually resets, so they stay out of the entry chunk.
+    const [{ resetGameForAccount }, { resetCapabilityFor }] = await Promise.all([
+      import('../lib/gameReset'),
+      import('../lib/resetCapability'),
+    ]);
+    const capability = resetCapabilityFor(game);
+    if (!capability.canReset) return capability.reason ?? 'Reset is unavailable for this game.';
+    const result = await resetGameForAccount(game, userId);
+    if (!result.ok) return result.error ?? 'Reset failed.';
+    return result.snapshotId
+      ? 'Progress reset. A recovery copy is kept for 30 days.'
+      : 'Progress reset.';
+  }, [userId]);
+
+  // One stable resolver per game. The information menu re-runs its capability
+  // check whenever this identity changes and the action object is rebuilt on
+  // every library render, so a fresh closure here re-checked on each of those
+  // renders. Caching keeps the effect tied to the menu opening instead.
+  const resetResolvers = useRef(new Map<string, () => Promise<{ canReset: boolean; reason?: string }>>());
+  const resetResolverFor = (game: GameEntry) => {
+    const cached = resetResolvers.current.get(game.id);
+    if (cached) return cached;
+    const resolver = async () => {
+      const { resetCapabilityFor } = await import('../lib/resetCapability');
+      return resetCapabilityFor(game);
+    };
+    resetResolvers.current.set(game.id, resolver);
+    return resolver;
+  };
+
   const buildInfo = (game: GameEntry): InfoMenuActions => ({
     signedIn,
     isFavorite: favorites.includes(game.id),
@@ -585,7 +634,8 @@ export function useLibraryCustomization({
       .filter((entry) => !entry.collection.deletedAt)
       .map((entry) => ({ id: entry.collection.id, name: entry.collection.name, owner: entry.role === 'owner' })),
     canReset: false,
-    resetReason: 'Reset is unavailable until verified reset support is recorded for this game.',
+    resetReason: signedIn ? 'Checking reset support…' : 'Sign in to reset saved progress.',
+    onResolveReset: signedIn ? resetResolverFor(game) : undefined,
     onPlay: () => onLaunch(game),
     onToggleFavorite: () => onToggleFavorite(game.id),
     onRate: (stars) => submitRating(game, stars),
@@ -608,9 +658,9 @@ export function useLibraryCustomization({
         body: `geegle-game:${game.id}|${game.title.replace(/\|/g, ' ')}`,
       }),
     onReport: () => setReportGame(game),
-    onReset: () => {
-      /* Reset appears only when Run 5 reports verified support. */
-    },
+    onReset: () => resetSaveFor(game),
+    onSaveNow: signedIn ? () => saveNowFor(game) : undefined,
+    onRestoreSave: signedIn ? () => restoreSaveFor(game) : undefined,
     onExportSave: signedIn ? () => exportSaveFor(game) : undefined,
     onImportSave: signedIn ? (file) => importSaveFor(game, file) : undefined,
   });
@@ -629,6 +679,9 @@ export function useLibraryCustomization({
     collections,
     onLaunch,
     onToggleFavorite,
+    saveNowFor,
+    restoreSaveFor,
+    resetSaveFor,
     exportSaveFor,
     importSaveFor,
   ];

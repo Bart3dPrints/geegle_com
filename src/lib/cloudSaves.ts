@@ -685,6 +685,63 @@ export async function importCloudSave(
   }
 }
 
+/**
+ * Uploads the progress currently on this device, without a player toolbar.
+ * The information menu uses it for an explicit "Save now"; the revision check
+ * is the same one the automatic sync uses, so a stale device gets a conflict
+ * rather than overwriting newer cloud progress.
+ */
+export async function saveCloudNow(
+  gameId: string,
+  launchPath: string,
+  userId: string | null,
+): Promise<SaveResult> {
+  if (!userId || !isSupabaseConfigured) return { ok: false, error: 'Sign in to manage cloud saves.' };
+  const adapter = adapterFor(gameId, launchPath);
+  if (!adapter) return { ok: false, error: 'This game does not keep a Geegle save.' };
+  try {
+    const snapshot = await adapter.capture(userId);
+    if (!snapshot) return { ok: false, error: 'No saved progress on this device yet.' };
+    const remote = saveRemote(userId, gameId);
+    const row = await remote.read();
+    if (row && isResetMarker(row.save_data)) {
+      // A reset tombstone must not be overwritten with this device's old copy.
+      return { ok: false, error: 'Cloud progress was reset. Open the game to start fresh before saving.' };
+    }
+    const next = await remote.write(snapshot, row?.revision ?? null, row?.epoch ?? null);
+    if (!next) return { ok: false, error: 'Cloud progress changed on another device. Reload and try again.' };
+    return { ok: true, uploaded: true };
+  } catch (error) {
+    return { ok: false, error: describe(error) };
+  }
+}
+
+/**
+ * Restores the cloud snapshot into this device's account-scoped local storage.
+ * The caller confirms first; a missing row or a reset tombstone is refused, so
+ * a failed restore never clears the device's progress.
+ */
+export async function restoreCloudSave(
+  gameId: string,
+  launchPath: string,
+  userId: string | null,
+): Promise<RestoreResult> {
+  const refused = (error: string): RestoreResult => ({ ok: false, restored: false, error });
+  if (!userId || !isSupabaseConfigured) return refused('Sign in to manage cloud saves.');
+  const adapter = adapterFor(gameId, launchPath);
+  if (!adapter) return refused('This game does not keep a Geegle save.');
+  try {
+    const row = await saveRemote(userId, gameId).read();
+    if (!row) return refused('No cloud save has been recorded for this game yet.');
+    if (isResetMarker(row.save_data)) return refused('Cloud progress was reset; there is nothing to restore.');
+    const snapshot = adapter.validate(row.save_data, userId);
+    await adapter.restore(userId, snapshot);
+    return { ok: true, restored: true };
+  } catch (error) {
+    return refused(describe(error));
+  }
+}
+
 export function startCloudSync(
   gameId: string,
   launchPath: string,

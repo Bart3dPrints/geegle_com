@@ -32,3 +32,6 @@ scripts/perf/results/*.png
 Geegle-offline.html
 .offline-build/
 .env.qa.local
+
+# TypeScript incremental build info
+*.tsbuildinfo

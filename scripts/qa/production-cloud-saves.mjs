@@ -11,8 +11,8 @@
 // the platform failed — and instead of inventing a key the game never wrote.
 //
 // Flow per game that does persist: sign in, play with real input, wait for the
-// 15-second automatic sync, confirm the account-owned row in production
-// Supabase, exit, sign out, destroy the browser profile, open a brand-new
+// 15-second automatic sync, confirm the account-owned row in the target
+// Supabase project, exit, sign out, destroy the browser profile, open a brand-new
 // browser, sign in again, launch the game and compare what the game itself shows
 // with what it showed before the profile was destroyed.
 //
@@ -270,12 +270,12 @@ try {
   const setup = await freshBrowser();
   await openLibrary(setup.page);
   accountCreated = await signIn(setup.page, ACCOUNT, { register: true });
-  check('1. disposable account created through the production form', accountCreated);
+  check('1. disposable account created through the target signup form', accountCreated);
   await setup.context.close();
   await setup.browser.close();
   api = await apiFor(ACCOUNT);
   const { data: authUser } = await api.auth.getUser();
-  check('2. the account exists in production Supabase Auth', Boolean(authUser?.user?.id), authUser?.user?.id?.slice(0, 8) ?? 'none');
+  check('2. the account exists in the target Supabase Auth', Boolean(authUser?.user?.id), authUser?.user?.id?.slice(0, 8) ?? 'none');
 
   // ---------------------------------------------------------------- phase 1
   for (const game of GAMES) {
@@ -347,10 +347,9 @@ try {
 }
 
 // ---------------------------------------------------------------- phase 2
-// Manual controls live in the card information menu now. Run 9 has no
-// "save now" button: the player syncs every 15 seconds and on exit, so the
-// manual phase proves automatic capture, export/import validation and offline
-// recovery through the current chrome.
+// Save management now lives in the card information menu and is exercised on
+// Spacebar Clicker, which has genuine fresh-context restoration evidence.
+// There is no player toolbar and no "save now" button inside the player.
 let manualBrowser;
 try {
   manualBrowser = await chromium.launch();
@@ -361,23 +360,23 @@ try {
 
   const info = async () => {
     await dismissOverlays(page);
-    await page.locator('[data-card-id="cl2048"] [data-card-info-button]').first().click();
-    const dialog = page.locator('[data-info-menu="cl2048"]');
+    await page.locator('[data-card-id="clspacebarclicker"] [data-card-info-button]').first().click();
+    const dialog = page.locator('[data-info-menu="clspacebarclicker"]');
     await dialog.waitFor({ state: 'visible', timeout: 10_000 });
     return dialog;
   };
   const status = async (dialog) =>
     (await dialog.getByRole('status').last().innerText().catch(() => '')).trim();
+  const confirmNext = () => page.once('dialog', (dialog) => dialog.accept());
 
-  const frame = await launch(page, '2048', 'cl2048');
+  const frame = await launch(page, 'spacebar clicker', 'clspacebarclicker');
   check('4. game opens for the manual checks', Boolean(frame));
-  // The shim path is exercised by writing through the game's own storage view.
   await frame?.evaluate(() => localStorage.setItem('manualProgress', 'saved-here')).catch(() => {});
   await page.waitForTimeout(SYNC_WAIT_MS);
-  const autoSynced = await saved(api, 'cl2048');
+  const autoSynced = await saved(api, 'clspacebarclicker');
   check(
-    '5. automatic sync captured the changed storage',
-    Boolean(autoSynced) && JSON.stringify(autoSynced.save_data).includes('saved-here'),
+    '5. the account already holds the phase-1 save',
+    Boolean(autoSynced) && JSON.stringify(autoSynced.save_data).includes('spacebar_clicker_game'),
     autoSynced ? `revision=${String(autoSynced.revision).slice(0, 8)}` : 'no row'
   );
 
@@ -386,7 +385,20 @@ try {
   const dialog = await info();
   check(
     '6. the information menu exposes cloud-save controls',
-    (await dialog.locator('[data-card-save-management]').count()) === 1
+    (await dialog.locator('[data-card-save-management]').count()) === 1 &&
+      (await dialog.getByRole('button', { name: /Save now/i }).count()) === 1 &&
+      (await dialog.getByRole('button', { name: /Restore from cloud/i }).count()) === 1
+  );
+
+  const beforeSave = await saved(api, 'clspacebarclicker');
+  await dialog.getByRole('button', { name: /Save now/i }).click();
+  await page.waitForTimeout(3000);
+  const saveNowMessage = await status(dialog);
+  const afterSave = await saved(api, 'clspacebarclicker');
+  check(
+    '7. Save now uploads this device progress',
+    /saved to cloud/i.test(saveNowMessage) && Boolean(afterSave),
+    `${saveNowMessage} revision=${String(afterSave?.revision ?? beforeSave?.revision ?? '').slice(0, 8)}`
   );
 
   const downloadPromise = page.waitForEvent('download', { timeout: 15_000 }).catch(() => null);
@@ -399,15 +411,11 @@ try {
     exported = JSON.parse(readFileSync(path, 'utf8'));
   }
   check(
-    '7. a save file exports as JSON for this game',
-    Boolean(exported) && exported.gameId === 'cl2048' && 'manualProgress' in (exported.localStorage ?? {}),
+    '8. a save file exports as JSON for this game',
+    Boolean(exported) &&
+      exported.gameId === 'clspacebarclicker' &&
+      Object.keys(exported.localStorage ?? {}).length > 0,
     exported ? Object.keys(exported.localStorage ?? {}).join(',') : 'no download'
-  );
-
-  check(
-    '8. reset stays unavailable until verified support is recorded',
-    (await dialog.locator('[data-game-reset]').count()) === 0 &&
-      /Reset is unavailable/i.test(await dialog.innerText())
   );
 
   writeFileSync('/tmp/geegle-invalid.json', '{"format":"not-a-save","localStorage":{}}');
@@ -418,7 +426,7 @@ try {
 
   writeFileSync(
     '/tmp/geegle-foreign.json',
-    JSON.stringify({ format: 'geegle-storage-v3', gameId: 'clspacebarclicker', localStorage: { nope: '1' }, indexedDB: [] })
+    JSON.stringify({ format: 'geegle-storage-v3', gameId: 'cl2048', localStorage: { nope: '1' }, indexedDB: [] })
   );
   await dialog.locator('input[type=file]').setInputFiles('/tmp/geegle-foreign.json');
   await page.waitForTimeout(2500);
@@ -426,50 +434,86 @@ try {
   check('10. a save from another game is refused', /different game/i.test(foreignMessage), foreignMessage);
 
   if (exported) {
-    const beforeImport = await saved(api, 'cl2048');
+    const beforeImport = await saved(api, 'clspacebarclicker');
     writeFileSync('/tmp/geegle-valid.json', JSON.stringify(exported));
     await dialog.locator('input[type=file]').setInputFiles('/tmp/geegle-valid.json');
     await page.waitForTimeout(3000);
     const importMessage = await status(dialog);
     check('11. a valid save file is imported', /imported/i.test(importMessage), importMessage);
     await page.waitForTimeout(SYNC_WAIT_MS);
-    const afterImport = await saved(api, 'cl2048');
+    const afterImport = await saved(api, 'clspacebarclicker');
     check(
       '12. the imported save is persisted to the account',
       Boolean(afterImport) &&
         String(afterImport.revision) !== String(beforeImport?.revision ?? '') &&
-        JSON.stringify(afterImport.save_data).includes('manualProgress'),
+        JSON.stringify(afterImport.save_data).includes('spacebar_clicker_game'),
       `${String(beforeImport?.revision ?? '').slice(0, 8)} → ${String(afterImport?.revision ?? '').slice(0, 8)}`
     );
   }
 
+  confirmNext();
+  await dialog.getByRole('button', { name: /Restore from cloud/i }).click();
+  await page.waitForTimeout(3500);
+  const restoreMessage = await status(dialog);
+  check('13. Restore from cloud reports success', /restored/i.test(restoreMessage), restoreMessage);
+
+  const resetButton = dialog.locator('[data-game-reset]');
+  check('14. Reset is offered for a verified save-capable game', (await resetButton.count()) === 1);
+  if (await resetButton.count()) {
+    confirmNext();
+    await resetButton.click();
+    await page.waitForTimeout(4000);
+    const resetMessage = await status(dialog);
+    const afterReset = await saved(api, 'clspacebarclicker');
+    check(
+      '15. Reset clears progress and reports the recovery copy',
+      /reset/i.test(resetMessage) && (!afterReset || JSON.stringify(afterReset.save_data).includes('geegleReset')),
+      `${resetMessage} / ${afterReset ? 'tombstone' : 'no row'}`
+    );
+    if (exported) {
+      writeFileSync('/tmp/geegle-valid.json', JSON.stringify(exported));
+      await dialog.locator('input[type=file]').setInputFiles('/tmp/geegle-valid.json');
+      await page.waitForTimeout(3500);
+      check('16. progress can be imported again after a reset', /imported/i.test(await status(dialog)));
+    }
+  }
+
   await dialog.getByRole('button', { name: 'Close details' }).click();
-  const liveFrame = await launch(page, '2048', 'cl2048');
-  check('13. game reopens for the offline check', Boolean(liveFrame));
-  const beforeOffline = await saved(api, 'cl2048');
+  // Quantum's adapter captures the game's own qcSave key, so the offline
+  // change must be written through that key rather than an arbitrary one.
+  const liveFrame = await launch(page, 'quantum clicker', 'clquantumclicker');
+  check('17. game reopens for the offline check', Boolean(liveFrame));
+  const beforeOffline = await saved(api, 'clquantumclicker');
   const beforeRevision = String(beforeOffline?.revision ?? '');
   await context.setOffline(true);
-  await liveFrame?.evaluate(() => localStorage.setItem('manualProgress', 'offline-change')).catch(() => {});
+  await liveFrame
+    ?.evaluate(() => {
+      const raw = localStorage.getItem('qcSave');
+      const data = raw ? JSON.parse(raw) : {};
+      data.c = 777;
+      localStorage.setItem('qcSave', JSON.stringify(data));
+    })
+    .catch(() => {});
   await page.waitForTimeout(SYNC_WAIT_MS + 2000);
-  const duringOffline = await saved(api, 'cl2048');
+  const duringOffline = await saved(api, 'clquantumclicker');
   check(
-    '14. an offline change is not reported as saved',
+    '18. an offline change is not reported as saved',
     String(duringOffline?.revision ?? '') === beforeRevision,
     `${beforeRevision.slice(0, 8)} stayed ${String(duringOffline?.revision ?? '').slice(0, 8)}`
   );
 
   await context.setOffline(false);
   await page.waitForTimeout(SYNC_WAIT_MS + 6000);
-  const afterReconnect = await saved(api, 'cl2048');
+  const afterReconnect = await saved(api, 'clquantumclicker');
   check(
-    '15. reconnecting uploads the pending progress',
+    '19. reconnecting uploads the pending progress',
     String(afterReconnect?.revision ?? '') !== beforeRevision &&
-      JSON.stringify(afterReconnect?.save_data ?? '').includes('offline-change'),
+      JSON.stringify(afterReconnect?.save_data ?? '').includes('"c":777'),
     `revision=${String(afterReconnect?.revision ?? '').slice(0, 8)} (was ${beforeRevision.slice(0, 8)})`
   );
 
   check(
-    '16. the player shows no persistent cloud-save status box',
+    '20. the player shows no persistent cloud-save status box',
     (await page.locator('div.absolute.bottom-3.right-3').count()) === 0 &&
       (await page.locator('text=Saved to Cloud').count()) === 0
   );

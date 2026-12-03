@@ -15,7 +15,9 @@ import {
   Gamepad2,
   ListPlus,
   Loader2,
+  RefreshCw,
   RotateCcw,
+  Save,
   Share2,
   Star,
   Upload,
@@ -38,6 +40,8 @@ export interface InfoMenuActions {
   collections: { id: string; name: string; owner: boolean }[];
   canReset: boolean;
   resetReason?: string;
+  /** Resolves the lazy reset-capability check when the menu opens. */
+  onResolveReset?: () => Promise<{ canReset: boolean; reason?: string }>;
   onPlay: () => void;
   onToggleFavorite: () => void;
   onRate: (stars: number) => Promise<void> | void;
@@ -49,8 +53,10 @@ export interface InfoMenuActions {
   onSaveNote: (value: string) => Promise<void>;
   onShare: () => void;
   onReport: () => void;
-  onReset: () => void;
-  /** Cloud-only save export/import; no player toolbar is required. */
+  onReset: () => Promise<string>;
+  /** Cloud-only save management; no player toolbar is required. */
+  onSaveNow?: () => Promise<string>;
+  onRestoreSave?: () => Promise<string>;
   onExportSave?: () => Promise<string>;
   onImportSave?: (file: File) => Promise<string>;
 }
@@ -94,6 +100,7 @@ export function GameInfoMenu({
   const [pendingStars, setPendingStars] = useState<number | null>(null);
   const [collectionId, setCollectionId] = useState('');
   const [saveBusy, setSaveBusy] = useState(false);
+  const [resetCapability, setResetCapability] = useState<{ canReset: boolean; reason?: string } | null>(null);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const importRef = useRef<HTMLInputElement>(null);
 
@@ -101,6 +108,28 @@ export function GameInfoMenu({
     setNickname(actions.nickname ?? '');
     setNote(actions.note ?? '');
   }, [actions.nickname, actions.note, game.id]);
+
+  // Reset capability needs the full save-coverage table. Resolve it when the
+  // menu opens instead of shipping that table in the entry bundle. Signing out
+  // clears the answer so a stale capability cannot outlive the session.
+  const { signedIn: menuSignedIn, onResolveReset } = actions;
+  useEffect(() => {
+    if (!menuSignedIn || !onResolveReset) {
+      setResetCapability(null);
+      return;
+    }
+    let live = true;
+    void onResolveReset()
+      .then((capability) => {
+        if (live) setResetCapability(capability);
+      })
+      .catch(() => {
+        if (live) setResetCapability({ canReset: false, reason: 'Reset support could not be checked.' });
+      });
+    return () => {
+      live = false;
+    };
+  }, [menuSignedIn, onResolveReset]);
 
   // Escape closes; a pointer press outside closes. A page scroll closes so the
   // panel never floats away from its card, but scrolling inside the panel (the
@@ -345,10 +374,46 @@ export function GameInfoMenu({
           )}
         </div>
 
-        {actions.signedIn && (actions.onExportSave || actions.onImportSave) && (
+        {actions.signedIn && (actions.onSaveNow || actions.onRestoreSave || actions.onExportSave || actions.onImportSave) && (
           <div className="mb-3 rounded border border-[var(--geegle-border)] p-2" data-card-save-management>
             <p className="mb-1 text-xs text-[var(--geegle-muted)]">Cloud save</p>
             <div className="flex flex-wrap gap-2">
+              {actions.onSaveNow && (
+                <button
+                  type="button"
+                  className="btn-secondary py-1.5 text-xs"
+                  disabled={saveBusy}
+                  onClick={async () => {
+                    setSaveBusy(true);
+                    setSaveMessage(null);
+                    try {
+                      setSaveMessage(await actions.onSaveNow!());
+                    } finally {
+                      setSaveBusy(false);
+                    }
+                  }}
+                >
+                  <Save size={14} /> Save now
+                </button>
+              )}
+              {actions.onRestoreSave && (
+                <button
+                  type="button"
+                  className="btn-secondary py-1.5 text-xs"
+                  disabled={saveBusy}
+                  onClick={async () => {
+                    setSaveBusy(true);
+                    setSaveMessage(null);
+                    try {
+                      setSaveMessage(await actions.onRestoreSave!());
+                    } finally {
+                      setSaveBusy(false);
+                    }
+                  }}
+                >
+                  <RefreshCw size={14} /> Restore from cloud
+                </button>
+              )}
               {actions.onExportSave && (
                 <button
                   type="button"
@@ -409,13 +474,27 @@ export function GameInfoMenu({
           <button type="button" className="btn-secondary py-1.5 text-xs" onClick={actions.onReport} data-card-report data-tutorial="card-report">
             <Flag size={14} /> Report an issue
           </button>
-          {actions.canReset ? (
-            <button type="button" className="btn-secondary py-1.5 text-xs" onClick={actions.onReset} data-game-reset>
+          {(resetCapability?.canReset ?? actions.canReset) ? (
+            <button
+              type="button"
+              className="btn-secondary py-1.5 text-xs"
+              disabled={saveBusy}
+              onClick={async () => {
+                setSaveBusy(true);
+                setSaveMessage(null);
+                try {
+                  setSaveMessage(await actions.onReset());
+                } finally {
+                  setSaveBusy(false);
+                }
+              }}
+              data-game-reset
+            >
               <RotateCcw size={14} /> Reset game data
             </button>
           ) : (
             <span className="self-center text-[11px] text-[var(--geegle-muted)]">
-              {actions.resetReason ?? 'Reset is unavailable for this game.'}
+              {resetCapability?.reason ?? actions.resetReason ?? 'Reset is unavailable for this game.'}
             </span>
           )}
         </div>
