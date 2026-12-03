@@ -853,6 +853,10 @@ export function Chat({
   const pendingAnchor = useRef<{ height: number; top: number } | null>(null);
   const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom });
   stateRef.current = { selectedId, hasMore, loadedId, atBottom };
+  // A message count alone cannot identify a change: hiding one row while a
+  // new one arrives leaves the length identical. The newest row's id does
+  // change in that case, so receipts are re-sent without polling on refocus.
+  const lastMessageId = messages.length ? messages[messages.length - 1]?.id ?? '' : '';
   const threadTicket = useRef(0);
   const typingSentAt = useRef(0);
 
@@ -1048,7 +1052,7 @@ export function Chat({
   useEffect(() => {
     if (!selectedId || loadedId !== selectedId || selected?.kind !== 'dm') return;
     void acknowledgeMessages(selectedId, false);
-  }, [selectedId, loadedId, selected?.kind, messages.length]);
+  }, [selectedId, loadedId, selected?.kind, lastMessageId]);
 
   // Realtime is the primary receipt transport. When the deployment has no
   // Realtime service (or the socket is down), refresh the open thread while a
@@ -1084,7 +1088,7 @@ export function Chat({
     };
     // A live message in an already-open, visible thread is seen immediately;
     // without this the sender kept "Delivered" until the reader refocused.
-  }, [selectedId, loadedId, selected?.kind, messages.length]);
+  }, [selectedId, loadedId, selected?.kind, lastMessageId]);
 
   const backgroundConversationId =
     selected?.kind === 'dm' || selected?.kind === 'public' ? selected.id : null;

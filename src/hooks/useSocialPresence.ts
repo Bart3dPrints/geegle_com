@@ -66,7 +66,9 @@ let pollTimer: number | null = null;
 let detach: (() => void) | null = null;
 let lastLiveAt = 0;
 let lastFriendRefreshAt = 0;
-let friendRefreshInFlight = false;
+// Generation that owns the in-flight friend refresh, so a late reply from a
+// previous account can neither block nor clear the current account's refresh.
+let friendRefreshInFlight: number | null = null;
 let friendRefreshTimer: number | null = null;
 let state: SocialPresence = {
   status: 'connecting',
@@ -129,6 +131,7 @@ function clearTimers() {
   pollTimer = null;
   if (friendRefreshTimer !== null) window.clearTimeout(friendRefreshTimer);
   friendRefreshTimer = null;
+  friendRefreshInFlight = null;
   detach?.();
   detach = null;
 }
@@ -163,14 +166,14 @@ async function heartbeat(myGeneration: number): Promise<boolean> {
  * grey dot until the next 40-second heartbeat (the reported stale dot).
  */
 async function refreshFriendPresence(myGeneration: number): Promise<void> {
-  if (!currentUserId || generation !== myGeneration || friendRefreshInFlight) return;
-  const now = Date.now();
-  if (now - lastFriendRefreshAt < FRIEND_REFRESH_MS) return;
-  lastFriendRefreshAt = now;
-  friendRefreshInFlight = true;
+  if (!currentUserId || generation !== myGeneration) return;
+  if (friendRefreshInFlight === myGeneration) return;
+  if (Date.now() - lastFriendRefreshAt < FRIEND_REFRESH_MS) return;
+  friendRefreshInFlight = myGeneration;
   try {
     const { data, error } = await supabase.rpc('geegle_presence_online');
     if (generation !== myGeneration || error || !data) return;
+    lastFriendRefreshAt = Date.now();
     lastLiveAt = Date.now();
     const authenticated = Number((data as { authenticated?: number }).authenticated ?? 0);
     publish({
@@ -180,7 +183,8 @@ async function refreshFriendPresence(myGeneration: number): Promise<void> {
     });
     recompute();
   } finally {
-    friendRefreshInFlight = false;
+    // Do not clear a newer account's refresh that started while this one ran.
+    if (friendRefreshInFlight === myGeneration) friendRefreshInFlight = null;
   }
 }
 
@@ -419,7 +423,7 @@ export function resetPresenceForTests() {
   running = null;
   lastLiveAt = 0;
   lastFriendRefreshAt = 0;
-  friendRefreshInFlight = false;
+  friendRefreshInFlight = null;
   if (friendRefreshTimer !== null) window.clearTimeout(friendRefreshTimer);
   friendRefreshTimer = null;
   generation = 0;

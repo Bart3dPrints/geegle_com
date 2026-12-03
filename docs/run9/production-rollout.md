@@ -1,5 +1,11 @@
 # Run 9 — production rollout, backup and rollback
 
+> **3 December 2026:** re-read production read-only. The Geegle-scoped counts are
+> unchanged: 18 Geegle tables / 22 unrelated, 37 Geegle functions / 8 unrelated,
+> 40 public tables, 45 public functions, six legacy migration rows, both buckets
+> (`geegle-chat-backgrounds`, `site-assets`), 30 profiles, 30 saves, 33 messages.
+> No migration, function deployment or site deployment was performed.
+
 Project: `oizdbkxnzwatytxcrvoo` (shared with an unrelated client-site app).
 Status: **prepared and rehearsed; not executed**. No production write was made.
 
@@ -190,3 +196,23 @@ drop: they would destroy the unrelated app and its accounts.
   before the schema gate if the new UI depends on post-0009 RPCs.
 - No production writes were made in Run 9; this document is a plan, not an
   execution record.
+
+
+## 9. Production website and candidate deployment (3 December 2026)
+
+The primary production website is now `https://bartisawesome.livops.app`. It
+answers HTTP 200 and serves `assets/index-D-neWgvk.js` (1,097,347 bytes). That
+bundle is **older than this branch**: it contains Xylora and none of the Run 9
+player/background markers. The old Render URL is history, not production.
+
+Deploying this branch is a separate owner action after the database gate:
+
+1. Authorize and take the Geegle-scoped backup in section 4.
+2. Apply migrations 0001–0025 in order and validate section 6.
+3. Deploy the frontend build to the livops origin.
+4. Re-run guest and two-account acceptance on the deployed origin, including the
+   cloud-save journeys and the Xylora-absence check.
+5. Confirm the new bundle hash differs from `index-D-neWgvk.js` and that the
+   production Supabase project is `oizdbkxnzwatytxcrvoo`.
+
+Until then, localhost evidence must not be described as production verification.

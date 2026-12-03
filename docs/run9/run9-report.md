@@ -283,3 +283,94 @@ production migration gate. Do not merge or deploy automatically. Final audited
 code candidate: `60d3eb5a4e1bad6adb2e4d621f163d5da658d8f5`; the documentation
 commit sits on top of it. The handoff file cannot contain the SHA of the commit
 that contains it.
+
+
+## 11. Run 9.2 completion (3 December 2026)
+
+### 11.1 Xylora removal
+
+Xylora is canceled and gone, not hidden. Removed from `src/data/proxies.ts`,
+`generated-catalog.ts`, `saveCoverage.ts`, `serviceArtwork.ts`,
+`scripts/catalog-overrides.json`, `public/games/xylora.html` and
+`public/artwork/services/xylora.webp`. `scripts/restore-catalog.mjs` keeps
+`xylora` in its exclusion set so a catalog regeneration cannot resurrect it.
+Browser verification: the Proxies view contains no Xylora card, a library search
+for "xylora" renders **0 cards**, and `/games/xylora.html` serves the Geegle SPA
+(title Geegle), not the removed wrapper. Bull-33 and the Sandstone proxy shells
+were not restored.
+
+### 11.2 Production domain
+
+Active references now use `https://bartisawesome.livops.app` in the QA scripts
+and the auth/cloud-save/rollout documents. Historical Render URLs remain only as
+history. The new domain answers HTTP 200 and serves an **older** bundle
+(`index-D-neWgvk.js`, 1,097,347 bytes) that still contains Xylora and lacks the
+Run 9 player/background markers. It is not running this branch; deployment is
+owner-gated.
+
+### 11.3 Authenticated fixtures
+
+The isolated local Supabase stack (`geegle-run8-qa`, Kong `:58321`, Postgres
+`:58322`, 23 migrations) is configured in `.env.qa.local` (gitignored). Accounts
+are created through the real signup form with random disposable passwords; no
+production account or real credential is used. Presence tests now run instead of
+skipping: **6/6**.
+
+### 11.4 Defects fixed
+
+- Friend presence waited for the 40-second heartbeat. `useSocialPresence` now
+  re-reads `geegle_presence_online` on channel sync plus one delayed refresh, and
+  scopes the in-flight guard by generation so an account switch cannot suppress
+  the new account's refresh or let a failed call throttle the retry.
+- Seen stayed "Delivered" when a message arrived in an already-open thread.
+  Receipt effects now key on the newest message id, not `messages.length`, so
+  hiding one row while another arrives still triggers acknowledgement.
+- The header badge derived its count from a capped list and could disagree with
+  the tab (the reported 3-vs-2). Both now read the shared notification store; a
+  source guard covers it. The list page is 50, matching what the panel renders.
+
+### 11.5 Verification actually run (3 December 2026)
+
+| Check | Result |
+|---|---|
+| Typecheck | exit 0 |
+| Lint | 0 errors, 3 pre-existing warnings |
+| Unit/integration | **449 pass, 0 skip, 0 fail**, 8,088 assertions |
+| Production build | exit 0; 1,137.37 kB / **317.30 kB gzip** entry |
+| Offline build | exit 0; 1.44 MB `Geegle-offline.html` |
+| Presence (live DB) | 6/6 |
+| Realtime, two accounts | 15/15 (presence, message without refresh, typing, Seen, notification, reconnect, isolation) |
+| Messaging UI, two accounts | 30/30 |
+| Player history / backgrounds | 15/15 |
+| Moderation (DB/RPC) | all pass; required reason, audit row, restriction, non-manager refusal |
+| Forward privacy | all pass (unsent, delete-for-me, lost membership; no metadata leak) |
+| Attachments/release queue | **98/98** (private upload, unsend, moderator removal, object proof, backoff, requeue, traversal refusal) |
+| Notification DB | **37/37** (mark one/all, scoping, isolation, Realtime channel reachable) |
+| Cloud-save gameplay | **37/37, 1 honest skip** |
+| EmulatorJS runtime probe | boots 4.2.3, 13,832-byte state, account-scoped `/data/saves` |
+
+### 11.6 Cloud-save evidence (fresh contexts)
+
+- Spacebar Clicker: counter 13 → cloud revision → sign-out, new browser,
+  sign-in → counter **13**; a second account started at **0**.
+- Quantum Clicker: money 18 → cloud revision → new browser → money **18**;
+  account B started at **0**.
+- 2048 loads its scripts from a CDN and stores no progress; the round trip is
+  skipped with that reason, not passed.
+- Automatic sync captured a direct storage change; export produced
+  `cl2048-save.json` with `gameId=cl2048` and `manualProgress`; an invalid file
+  and another game's file were refused; a valid import persisted a new revision;
+  an offline change did not alter the stored revision and reconnected upload
+  did. The player exposes only Exit and Fullscreen; save controls are in the
+  card information menu.
+
+### 11.7 Remaining gates
+
+- EmulatorJS battery-save and save-state **reload** are not verified; only the
+  runtime/state/storage probe above.
+- Manager moderation was exercised at the RPC/DB level, not clicked through in
+  a browser.
+- Ratings/collections/notes PATCH/406/500, full appearance/tutorial re-audit,
+  origin isolation, and physical Chromebook performance remain open.
+- Production migration and deployment are not authorized or performed. The new
+  domain still serves the older bundle.

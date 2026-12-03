@@ -93,7 +93,7 @@ export function parseNotification(value: unknown): AppNotification | null {
   };
 }
 
-/** Newest first, one row per id, bounded to the page size the UI shows. */
+/** Newest first, one row per id, bounded to the page the panel shows. */
 export function mergeNotifications(
   current: AppNotification[],
   incoming: AppNotification[],
@@ -108,9 +108,9 @@ export function mergeNotifications(
 
 export async function loadNotifications(): Promise<OpResult<AppNotification[]>> {
   if (!isSupabaseConfigured) return unavailable();
-  // Ask for the largest page the RPC allows, so an unread row cannot sit
-  // outside the page the counter counts.
-  const { data, error } = await supabase.rpc('geegle_notifications', { p_limit: 100 });
+  // The badge comes from the server counter, not from this page, so the list
+  // only needs the page the panel renders.
+  const { data, error } = await supabase.rpc('geegle_notifications', { p_limit: 50 });
   if (error) return { ok: false, error: 'Notifications could not be loaded.' };
   const rows = Array.isArray(data) ? data : [];
   return {

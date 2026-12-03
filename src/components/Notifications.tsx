@@ -1,6 +1,6 @@
 // Notification centre: live delivery, one unread counter, real destinations.
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { Bell, Check, Loader2 } from 'lucide-react';
 import {
   getNotificationUnread,
@@ -49,11 +49,10 @@ export function Notifications({
   // The header badge and the tab badge are the same number, owned by the
   // shared store. Deriving it from `items` made a capped page disagree with
   // the server count (the reported "3 unread, badge says 2").
-  const [unreadTotal, setUnreadTotal] = useState(() => getNotificationUnread());
-
-  useEffect(
-    () => watchNotificationUnread(() => setUnreadTotal(getNotificationUnread())),
-    [],
+  const unreadTotal = useSyncExternalStore(
+    watchNotificationUnread,
+    getNotificationUnread,
+    getNotificationUnread,
   );
 
   const refresh = useCallback(async () => {

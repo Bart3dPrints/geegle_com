@@ -26,16 +26,21 @@ Production was inspected read-only only. No production migration, function deplo
 | Production-shaped migration rehearsal | VERIFIED in isolated Docker database | 25/25 migrations on production-shaped fixture and on empty DB; unrelated app objects unchanged; `scripts/qa/run82-rehearsal.sh` exit 0 |
 | PR 40 integration | VERIFIED locally | Merge commit preserves migrations 0023–0025, release function, chat safety and Run 8 docs; typecheck/lint/tests/build pass |
 | PR 42 integration | VERIFIED locally | Merged latest main; preserves the pointer-lock removal and Krillion load fallback; 3-engine external checks imported; no upstream fix dropped |
-| Independent audit | COMPLETE — 3 passes, final at `60d3eb5` | Third audit reproduced no blocking defect; remaining gates are authenticated two-account acceptance, physical Chromebook testing and owner-authorized deployment |
+| Remove Xylora | VERIFIED — source, build, browser | Proxy and catalogue rows, artwork, save coverage, aliases, wrapper and catalog override removed; `restore-catalog.mjs` excludes it; rendered search returns 0 cards and the old wrapper path serves the Geegle SPA; absence test in `tests/run42-catalog.test.mjs` |
+| Production domain updated | VERIFIED — source and docs | Active QA scripts and handoff/verification docs use `https://bartisawesome.livops.app`; historical URLs preserved only as history |
+| Run 9 audit | COMPLETE — 3 passes, final at `60d3eb5` | Third audit reproduced no blocking defect; its findings applied to the player/background work |
+| Run 9.2 independent audit | IN PROGRESS — candidate under audit | A prior audit does not cover the new fixes; final verdict recorded in `audit-handoff.md` after the last pass |
 
 ## Checked, but not fully verifiable here
 
 | Area | Status | Why |
 |---|---|---|
-| Signed-in startup sync across devices/accounts | IMPLEMENTED BUT UNVERIFIED | No test account; existing settings sync path not exercised against production |
-| Authenticated cloud saves and gameplay restore | NOT STARTED in Run 9 | Requires disposable accounts and production/isolated auth; previous local Quantum Clicker evidence remains the only gameplay-restore evidence |
-| Realtime, notifications, DM/group chat, presence | NOT STARTED in Run 9 | Requires two authenticated sessions; six presence tests remain skipped and are reported as skipped |
-| Ratings, collections, notes PATCH/500 investigation | NOT STARTED in Run 9 | Needs authenticated data and production schema |
+| Signed-in startup sync across devices/accounts | IMPLEMENTED BUT UNVERIFIED | Isolated QA accounts exist, but cross-device startup sync was not re-run in Run 9.2 |
+| Authenticated cloud saves and gameplay restore | VERIFIED — isolated local stack, fresh contexts | Spacebar Clicker 13→13 and Quantum Clicker 18→18 after sign-out/reload in a new browser; account B starts at 0; 2048 stores nothing (honest skip); automatic sync, export/import and offline recovery pass |
+| Realtime, notifications, DM/group chat, presence | VERIFIED — two isolated accounts | Realtime 15/15, messaging UI 30/30, presence 6/6, notifications 37/37; header and tab badges read one store; account switching cleared A's rows |
+| Ratings, collections, notes PATCH/500 investigation | NOT STARTED in Run 9.2 | Needs authenticated data and the production schema; not re-run in this slice |
+| EmulatorJS battery save / save state | PARTIAL — real runtime probe | Pinned 4.2.3 boots `cl1942nes`, `getState()` returns 13,832 bytes, quickSave writes to the account-scoped `/data/saves` database; a full reload/restore was not completed |
+| Manager moderation in a real browser | PARTIAL — database/RPC evidence only | Moderation suite passes at the RPC/DB level; the manager-only dialog was not clicked through in this run |
 | Production player/GUST/Everthingle behaviour on the deployed build | BLOCKED | Run 9 is not deployed; production currently serves V1.5.0. Deployment requires owner approval |
 | Physical Chromebook testing | BLOCKED | No physical device; only 1366x768/390x844/desktop Chromium emulation |
 | All catalog artwork/duplicate/missing-wrapper audit | NOT STARTED in Run 9 | No mass re-download or invented assets; existing catalog untouched except GUST status copy |
@@ -56,4 +61,17 @@ Production was inspected read-only only. No production migration, function deplo
 2. Obtain explicit authorization, a Geegle-scoped backup and a maintenance window.
 3. Apply 0001–0025 per file, validate counts/functions/policies, deploy `release-attachment`, then run guest and two-account acceptance.
 4. Deploy this branch only after the migration gate; verify on the deployed origin, not localhost.
-5. The independent-audit gate is complete (3 passes, no blocking defect at `60d3eb5`). Next: two-account acceptance with disposable accounts, then owner-authorized deployment.
+5. Run 9.2 completed two-account acceptance, cloud-save restoration and Xylora removal. Next: apply the final audit fixes, freeze the candidate SHA, update the five Run 9 documents with that SHA, and obtain owner authorization before production migration or deployment.
+
+## Run 9.2 completion (3 December 2026)
+
+| Area | Status | Evidence |
+|---|---|---|
+| Xylora removal | VERIFIED | Zero rendered/search cards; no proxy/catalog/artwork/wrapper; old path serves the SPA; absence test passes |
+| Production domain | VERIFIED in docs/scripts | Active references use `https://bartisawesome.livops.app`; the deployed bundle is still older than this branch |
+| Disposable auth fixtures | VERIFIED | Isolated local Supabase stack; two accounts through the real signup/sign-in UI; `.env.qa.local` gitignored |
+| Presence, Realtime, chat | VERIFIED | 6/6, 15/15, 30/30; friend dot and Seen fixes; header badge uses the shared unread store |
+| Moderation, attachments, notifications | VERIFIED at RPC/DB level | Moderation all pass; forward privacy all pass; attachments 98/98; notifications 37/37 |
+| Cloud-save gameplay | VERIFIED for Spacebar/Quantum | Fresh-context restore 13→13 and 18→18; B starts at 0; auto/export/import/offline 37/37, 1 skip (2048) |
+| Player regression | VERIFIED | 15/15 player-history and background lifecycle checks |
+| Unit/build gates | VERIFIED | 449 pass, 0 fail; typecheck 0; lint 0 errors; build 317.30 kB gzip; offline 1.44 MB |

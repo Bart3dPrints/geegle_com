@@ -1,39 +1,29 @@
-# Run 9 — independent audit handoff
+# Run 9.2 — independent audit handoff
 
-Audit the branch in this worktree. Do not modify production, do not deploy, and
-do not merge. The implementer cannot certify their own work; this document is the
-test contract for an independent auditor.
+Audit the branch in this worktree. Do not modify production, deploy or merge.
+The implementer cannot certify their own work; this is the test contract.
 
 ## Candidate
 
 - Repository: `https://github.com/Bart3dPrints/geegle_com`
 - Branch: `run9/complete`
-- Base: `origin/main` `f931e6925c576532ea5817095da7693e9caaf4ec`
-- Code checkpoints: `0807736` (PR #40) and upstream `d1a31cc` (PR #42), merged into this branch
-- Audit history: first audit at `a4fe74503c1aa34e613bf4138204a1781cc0f4bc`
-  (fixes `709d30d`); second audit at
-  `fd78cc8b6f08becbc24a788d2b1c59475cc4260b` (fixes `60d3eb5`); third audit at
-  `60d3eb5` reproduced no blocking defect. Remaining gates are authenticated
-  two-account acceptance and owner-authorized deployment.
-- Exact audited code HEAD: `60d3eb5a4e1bad6adb2e4d621f163d5da658d8f5`
-  (final candidate). This handoff file is committed on top of that candidate in
-  a docs-only commit; a commit cannot contain its own SHA.
-- Post-audit fixes: background resume after the player closes, browser Back
-  closing only the player, Static drawing no continuous frames, dead hidden
-  icon and unused fullscreen helper removed, history entry consumption on exit,
-  automatic still frame on weak hardware, Sandstone proxy shells quarantined
-  (excluded + files removed), GUST evidence corrected, and documentation
-  corrections (Krillion exit corner, card counts, wallpaper precedence,
-  bundled-game isolation claim)
-- Worktree: `.run9` (do not use the older root checkout)
-- Production is **not** running this branch. Production currently serves
-  V1.5.0. Do not describe localhost results as production verification.
+- Previous audited candidate: `60d3eb5a4e1bad6adb2e4d621f163d5da658d8f5`
+  (Run 9, three passes, no blocking defect at that SHA)
+- Run 9.2 code checkpoint: `a25c6f9` (Xylora removal, domain references,
+  presence/receipt/badge fixes, QA harness corrections). Audit-fix commits sit
+  on top; the exact final candidate SHA is the PR head and is also given in the
+  delivery message. A commit cannot contain its own SHA.
+- Worktree: `.run9` (not the older root checkout)
+- Production: **not running this branch**. `https://bartisawesome.livops.app`
+  serves the older `assets/index-D-neWgvk.js`, which still contains Xylora and
+  lacks the Run 9 player/background markers. Do not describe localhost as
+  production verification.
 
 ## Setup
 
 ```bash
 cd .run9
-bun install                # or npm ci; the lockfile is committed
+bun install
 npm run typecheck
 npm run lint
 bun test tests
@@ -41,105 +31,101 @@ npm run build
 npm run build:offline
 ```
 
-Expected: typecheck 0, lint 0 errors (3 pre-existing warnings), 447 tests with
-441 pass/6 skip/0 fail, both builds exit 0. The 6 skips are presence tests that
-need two isolated authenticated accounts; do not mark them passed. PR #42 also
-ships `scripts/qa/run9-apps-verify.mjs` for the three real browsers.
+Expected: typecheck 0; lint 0 errors (3 pre-existing react-refresh warnings);
+**449 tests, 449 pass, 0 skip, 0 fail**; entry **317.30 kB gzip**; offline
+**1.44 MB**. The presence tests are no longer skipped: `.env.qa.local` points at
+the isolated local Supabase stack (`geegle-run8-qa`, Kong `127.0.0.1:58321`,
+Postgres `:58322`). It is gitignored; never commit it or print its key.
 
-For browser work, Playwright is available at the workspace-level
-`node_modules/playwright/index.mjs`; Chromium is installed. Start a server on
-loopback only:
+Browser server (loopback only):
 
 ```bash
-npm run dev -- --host 127.0.0.1 --port 4319
+npm run dev -- --host 127.0.0.1 --port 4318
 ```
 
-The existing preview may be on 4318; confirm it is the Run 9 worktree before
-using it. `node scripts/qa/run9-player-history.mjs [baseUrl]` rechecks the
-post-audit player-history and background-lifecycle fixes (15 assertions).
+Two-account suites, with the local stack running:
+
+```bash
+GEEGLE_BASE=http://127.0.0.1:4318 GEEGLE_DB_URL=postgres://postgres:postgres@127.0.0.1:58322/postgres bun scripts/qa/run43a-realtime.mjs
+GEEGLE_BASE=http://127.0.0.1:4318 GEEGLE_DB_URL=postgres://postgres:postgres@127.0.0.1:58322/postgres bun scripts/qa/run43a-messaging-ui.mjs
+node scripts/qa/run9-player-history.mjs http://127.0.0.1:4318
+```
+
+Cloud saves and the DB suites need the local anon key plus a locally signed
+service token for the storage checks (see `scripts/qa/run7c-attachments-db.mjs`
+and `production-cloud-saves.mjs`). Expected fresh-context restoration:
+Spacebar Clicker 13→13 and Quantum Clicker 18→18, account B at 0. The 2048 round
+trip is an honest skip because that build stores nothing; do not count it as a
+pass.
 
 ## What to verify by observation
 
-1. **Player contract.** At 1366x768 and 390x844, open a native game from the
-   library. The iframe must fill the viewport. Only EXIT (top-left; external
-   apps bottom-left) and FULLSCREEN (top-right) are Geegle controls. Exit must
-   restore the previous search, filter and scroll. Fullscreen must use the
-   browser API, change icon, survive Escape correctly, and not leave a hidden
-   game running. Reopen twice and confirm one iframe/one launch effect.
-2. **External apps.** Independently open Everythingle, Krillion and Krillion
-   Backup. An iframe or HTTP 200 is not enough. Use a visible control, launch a
-   representative game, make an observable score/progress change, toggle
-   fullscreen, exit, reopen. Record console/network failures. GUST must remain
-   BLOCKED; confirm the card reason is user-facing and no invented endpoint was
-   added.
-3. **Startup.** Default on for a fresh guest, off skips the overlay, reduced
-   motion skips it, preference survives reload. Do not test signed-in sync
-   without a disposable account.
-4. **Backgrounds.** Six presets in light/dark. Enable, choose, preview, change
-   colours/intensity/speed/density/cursor/opacity, reset, reload persistence.
-   Confirm canvas is behind content, pointer-transparent, pauses when hidden and
-   during a game, and respects reduced motion. Re-measure task time with and
-   without the background; do not accept a claim without a fresh measurement.
-5. **`file://`.** Open the built `Geegle-offline.html` from disk with the sibling
-   `public/` folder present. Confirm the library renders, a local game launches
-   at `./public/games/cl1.html`, exit restores the library, and no page/JS errors
-   occur. The legacy `/js/main.js` 404 is known; decide whether it matters.
-6. **Production read-only.** Do not write. Recheck the counts and function
-   classification in `production-rollout.md` if credentials are available.
-   Confirm no migration or function deployment occurred.
+1. **Xylora is gone.** Search "xylora": 0 cards; no Xylora in Proxies; the old
+   `/games/xylora.html` serves the Geegle SPA, not a wrapper. Confirm Bull-33 and
+   the Sandstone shells were not restored. `restore-catalog.mjs` must keep
+   `xylora` excluded.
+2. **The three behavior fixes.** Two accounts: a friend's dot changes without
+   the 40-second heartbeat; Seen appears in an already-open thread without a
+   refresh; the header and tab unread counts match after mark-one, mark-all and
+   account switch. Check the in-flight friend refresh is scoped to the current
+   account generation and cannot suppress the next account's refresh.
+3. **Receipt edge case.** Hide/delete a message and receive another in the same
+   poll so the array length is unchanged; the newest id dependency must still
+   acknowledge. Do not accept a passing test that only grows the thread.
+4. **Cloud saves.** Launch Spacebar and Quantum, make progress, wait for the
+   15-second sync, sign out, use a brand-new browser context, sign in, reopen and
+   see the same score/money. A second account must start at 0. Then exercise
+   export/import (invalid, foreign game, valid) and offline/reconnect through the
+   card information menu. Save controls must not return to the player toolbar.
+5. **Harness honesty.** The production cloud-save harness now compares storage
+   *values*, not key names, because Quantum creates `qcSave` at zero. The manual
+   phase uses `[data-card-info-button]` and `[data-card-save-management]`; there
+   is no "Save progress to cloud" button in Run 9. Reset is correctly unavailable
+   until verified support is recorded. Reject any revision that restores the old
+   assertions.
+6. **Docs.** The five Run 9 documents must state the final SHA and 449/0, and
+   must not claim EmulatorJS reload, browser manager moderation, origin
+   isolation or production deployment as verified.
 
 ## Security attack cases
 
-- Player iframe permissions: remote external apps are on their own origins and
-  cannot read Geegle storage; do not add `allow-same-origin` to untrusted remote
-  frames. Bundled game files are same-origin by architecture and can read
-  non-auth Geegle `localStorage` and the parent DOM; the storage guard masks only
-  auth keys. Full origin isolation for bundled games is an owner gate, not a
-  completed control (see Known limitations).
-- External URL handling: no `javascript:`/`data:`/`file:` injection into an
-  iframe; destination shown in the information menu must match the actual URL.
-- Share payloads: malformed/foreign shared cards must not open an unintended
-  game or player; separators in titles must not forge fields.
-- Supabase: signed-out calls rejected; RLS/owner checks not weakened by the
-  new info-menu save actions; no service-role key in the client or built assets.
-- Attachment/release function: no client can claim an object was deleted when
-  it still exists; managers cannot list private images; public chat uploads stay
-  disabled.
-- GUST: do not run its token client or copy a Wisp relay credential into the
-  repository. Confirm no GUST bundle or token code was committed.
-- XSS: user-provided nicknames, notes, chat text and shared titles are rendered
-  as text, not HTML.
-- Secrets: scan the diff for keys, `.env` contents, service tokens and signed
-  storage URLs.
+- Account A cannot read B's saves, notifications, private conversations or
+  emulator/game storage; repeat after switching accounts in one browser.
+- An unsent/delete-for-me/lost-membership forward leaks no body, id,
+  conversation, author or time; a direct table select is denied.
+- The attachment queue refuses traversal, unknown paths and non-manager
+  requeue; a claimed delete is not trusted without an object check; backoff is
+  bounded; public chat images remain disabled.
+- No service-role key, `.env.qa.local`, production credential or private save
+  data is committed. The service token used by the local suite is signed from
+  the local stack secret, never production.
 
 ## False-pass detection
 
-Reject these as evidence: an iframe element alone; an HTTP 200; a page with many
-characters; a visible button that was clicked but produced no state change; a
-screenshot that only shows a loading screen; a unit test that mocks the player
-shell; or a localhost result presented as deployed production. For gameplay,
-record the exact observable state before/after (score, tiles, distance, answer
-feedback). For migrations, require a real isolated PostgreSQL run and a
-before/after row dump, not a plan.
+- A successful DB insert is not a Realtime test: require a second visible
+  session and no refresh.
+- A storage probe is not gameplay: the cloud-save pass requires the game's own
+  displayed value after a fresh sign-in.
+- 2048's skip is evidence of no storage manager, not a cloud-save pass.
+- EmulatorJS: the runtime probe proves boot/state/storage only. A full battery
+  save or save-state reload is still unverified; say so.
+- Moderation and attachments were exercised at the RPC/DB level, not clicked
+  through in the manager's browser; do not upgrade that status without doing it.
+- Localhost success is not production success. The new domain is still older.
 
-## Known limitations the auditor must preserve
+## Known limitations to preserve
 
-- No signed-in accounts: Realtime, chat, presence, moderation, ratings,
-  collections, notes, cross-device startup and cloud-save restore are **not**
-  verified in Run 9. Do not invent results.
-- No physical Chromebook: performance is headless desktop Chromium only.
-- Production database is shared with an unrelated client-site app; no full
-  project restore, role drop, or `supabase db reset`.
-- Production writes and deployment require explicit owner authorization.
-- GUST cannot be integrated from the supplied truncated/relay-dependent files;
-  document it as BLOCKED if rechecked, not as a failed UI.
-- Bundled games run same-origin. The storage guard hides auth keys, but a
-  malicious bundled game can read other Geegle localStorage and the parent DOM.
-  A separate game origin, or a sandbox plus a storage bridge, is required for a
-  full fix; do not apply a quick sandbox patch that breaks the save shims.
+- Bundled games remain same-origin; the storage shim is not a security boundary.
+  Origin isolation is an owner/infrastructure gate.
+- GUST remains BLOCKED (truncated bundles, WISP relays, Discord user token);
+  no endpoint was invented.
+- Physical Chromebook testing is unavailable; performance claims are desktop
+  headless Chromium at 1366x768/390x844.
+- Production migrations 0001–0025, the Geegle-scoped backup and the frontend
+  deployment require explicit owner authorization. Production was read only.
 
 ## Deliverable
 
-Report findings with reproduction steps and severity. Separate blocking defects
-from polish. Do not change files. The implementer will apply fixes and request a
-second audit, naming what changed.
+A verdict with evidence for each observation, explicit false passes, remaining
+blockers, and whether the candidate is safe to hand to the owner for a
+production rollout. Do not merge, deploy or change production.
