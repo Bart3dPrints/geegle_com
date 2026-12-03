@@ -228,17 +228,21 @@ Deployment checks at candidate `cc2a1d8`:
 | Check | Result | Reading |
 |---|---|---|
 | Vercel preview | **pass** | the application builds and deploys from this branch |
-| Workers Builds: geeglecom | **fail** | it **succeeds** on `main` `6e175ef` and fails at `cc2a1d8` and `11c1655`, so this one is branch-specific and unresolved |
+| Workers Builds: geeglecom | **fail** | it fails on every PR branch head (`3bebd6f`, `f568314`, `d0bea7f`, `cc2a1d8`, `11c1655`) and **succeeds** on `main` `6e175ef` — project-wide branch configuration, unresolved |
 | Cloudflare Pages | **fail** | it fails identically on `main` `6e175ef`, so it is not caused by this branch |
 
-`Workers Builds` is the one check that regressed against `main`, and it must not
-be waved through. No repository cause was found: there is no `wrangler.toml`,
-`wrangler.jsonc`, `_headers` or `_redirects`, `scripts/generate-changelog.mjs`
-cannot fail a build, and the production build here is green with the same output
-shape. Reading the build log requires the Cloudflare dashboard, so the cause is
-not yet known. Owner action: open
-`Workers & Pages → geeglecom → production → builds` for `11c1655` and read the
-failing step before this branch is merged.
+`Workers Builds` fails on every pull-request branch head, not just this one, and
+succeeds on `main`. That pattern is consistent with the Cloudflare project
+building only its production branch, so it is a project-wide configuration item
+rather than a regression introduced by this branch. It must still not be waved
+through: reading the build log requires the Cloudflare dashboard.
+
+No repository cause was found: there is no `wrangler.toml`, `wrangler.jsonc`,
+`_headers` or `_redirects`, `scripts/generate-changelog.mjs` cannot fail a build,
+and the production build here is green with the same output shape. Owner action:
+open `Workers & Pages → geeglecom → production → builds` for the candidate SHA
+and read the failing step, and decide whether non-production branches should
+build at all.
 
 The repository carries no `wrangler.toml`, `wrangler.jsonc`, `_headers`,
 `_redirects` or Node version pin, so the Pages/Workers build settings live in the

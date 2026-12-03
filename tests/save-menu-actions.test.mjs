@@ -19,7 +19,7 @@ const { outputFiles: [{ text }] } = await build({
   stdin: {
     resolveDir: process.cwd(),
     contents:
-      "export { saveCloudNow, restoreCloudSave } from './src/lib/cloudSaves.ts';" +
+      "export { saveCloudNow, restoreCloudSave, importCloudSave } from './src/lib/cloudSaves.ts';" +
       " export { adapterFor } from './src/lib/saveAdapters.ts';",
   },
   bundle: true,
@@ -41,7 +41,7 @@ const { outputFiles: [{ text }] } = await build({
     },
   }],
 });
-const { adapterFor, restoreCloudSave, saveCloudNow } = await import(
+const { adapterFor, importCloudSave, restoreCloudSave, saveCloudNow } = await import(
   `data:text/javascript;base64,${Buffer.from(text).toString('base64')}`
 );
 
@@ -163,15 +163,39 @@ test('Save now uploads this device’s progress for this account only', async ()
   assert.equal(globalThis.localStorage.getItem(key(other)), 'their level 2');
 });
 
-test('Save now adopts a reset instead of overwriting it', async () => {
+// A tombstone is authoritative, but adopting it clears this device. That is
+// correct on launch and unacceptable from a button labelled "Save now".
+test('Save now refuses a reset tombstone and leaves this device untouched', async () => {
   const marker = { geegleReset: true, at: '2026-12-01T00:00:00.000Z' };
   const cloud = backend({ row: marker });
   globalThis.localStorage.setItem(key(), 'stale level 9');
 
   const result = await saveCloudNow(game, path, user);
-  assert.deepEqual(result, { ok: true, uploaded: false, reason: 'empty' });
+  assert.equal(result.ok, false);
+  assert.match(result.error, /reset/i);
   assert.deepEqual(cloud.row().save_data, marker, 'the tombstone is never overwritten');
-  assert.equal(globalThis.localStorage.getItem(key()), null, 'the stale device adopts the reset');
+  assert.equal(globalThis.localStorage.getItem(key()), 'stale level 9', 'this device keeps its progress');
+});
+
+test('Save now while offline says so instead of describing a failed restore', async () => {
+  backend();
+  globalThis.localStorage.setItem(key(), 'device level 4');
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { onLine: false } });
+
+  const result = await saveCloudNow(game, path, user);
+  assert.equal(result.ok, false);
+  assert.match(result.error, /^Offline\./);
+  assert.equal(globalThis.localStorage.getItem(key()), 'device level 4');
+});
+
+test('an import cannot resurrect progress that was reset', async () => {
+  const marker = { geegleReset: true, at: '2026-12-01T00:00:00.000Z' };
+  const cloud = backend({ row: marker });
+
+  const result = await importCloudSave(game, path, user, JSON.stringify(snapshot('imported level 20')));
+  assert.equal(result.ok, false);
+  assert.match(result.error, /reset/i);
+  assert.deepEqual(cloud.row().save_data, marker);
 });
 
 // The blocking case: device B still holds the progress it last synced, device A

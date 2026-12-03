@@ -375,6 +375,7 @@ and resolves the fork by intent:
 New work in this continuation: Save now / Restore from cloud / Reset in the card
 information menu, with the reset-capability table fetched only when the menu
 opens, so it stays out of the entry chunk (it is a separate 30.19 kB gzip chunk).
+Thirteen behavioural tests cover the menu's save paths.
 
 ### Defects found and fixed while verifying
 
@@ -401,12 +402,12 @@ opens, so it stays out of the entry chunk (it is a separate 30.19 kB gzip chunk)
 | `npm run typecheck` | exit 0 |
 | `npm run lint` | exit 0, 0 errors, 3 pre-existing warnings |
 | `bun test tests` | **462 pass, 0 fail, 0 skip** (66 files) |
-| `npm run build` | exit 0; 43 chunks; entry `index-*.js` **311.45 kB gzip** (Node zlib) |
+| `npm run build` | exit 0; 43 chunks; entry `index-*.js` **311.65 kB gzip** (Node zlib) |
 | `npm run build:local` | exit 0; script tag rewritten as a classic script |
 | `npm run build:offline` | exit 0; `Geegle-offline.html` **1.56 MB**, one inline module script, no external script tags |
 | Offline smoke, Chromium over `file://` | **7/7**: mounts, landing search → 63 cards, `1 (Classic)` launches from `./public/games/cl1.html`, that file is inside this checkout, exit control present, exit returns to the library, no page script threw |
 | Offline network | one failed request: `/js/main.js` (inert scaffold reference in 15 wrappers) |
-| PR #43 | **MERGEABLE**; Vercel preview passes; Cloudflare Pages fails identically on `main`; **Workers Builds fails on this branch while succeeding on `main`** (unresolved — see below) |
+| PR #43 | **MERGEABLE**; Vercel preview passes; Cloudflare Pages fails identically on `main`; Workers Builds fails on every PR branch head and succeeds on `main` (unresolved — see below) |
 
 Entry size context: 310.71 kB gzip measured the same way before the merge and
 311.65 kB at the final candidate, so the whole merge plus the save-control work
@@ -432,14 +433,17 @@ than modelling a stale device.
 ### What this continuation did not verify
 
 **Unresolved deployment check.** `Workers Builds: geeglecom` completes as
-**failure** on this branch at both `cc2a1d8` and `11c1655`, while it succeeds on
-`main` `6e175ef`. The repository has no `wrangler.toml`, `wrangler.jsonc`,
-`_headers` or `_redirects`, so the build settings live in the Cloudflare
-dashboard and no repository change can be made to fix it; the build log needs
-dashboard access. This is recorded as an owner action, not as a pass. The
-single-file offline document is also not fully self-contained: it still carries
-the Google Fonts `<link>` and two preconnects, which fall back harmlessly when
-absent.
+**failure** on every pull-request branch head — `3bebd6f` (PR #44), `f568314`
+(PR #42), `d0bea7f` (PR #41), `cc2a1d8` and `11c1655` (this branch) — and
+**succeeds** on `main` `6e175ef`. That pattern points at the Cloudflare project's
+branch configuration (the production branch builds; other branches do not),
+not at this work. The repository has no `wrangler.toml`, `wrangler.jsonc`,
+`_headers` or `_redirects`, so the settings live in the Cloudflare dashboard and
+no repository change can fix it; the build log needs dashboard access. It is
+recorded as a project-wide owner item, not as a pass and not as a regression
+introduced here. The single-file offline document is also not fully
+self-contained: it still carries the Google Fonts `<link>` and two preconnects,
+which fall back harmlessly when absent.
 
 The two-account suites (Realtime, messaging, presence, moderation, attachments,
 notifications, cloud-save gameplay) were not re-run: this session did not start

@@ -86,7 +86,8 @@ PR head at delivery (a commit cannot contain its own SHA).
 | PR #43 conflict with main | RESOLVED | `4777493` merges `main` (`6e175ef`, PR #44); GitHub reports MERGEABLE; `origin/main` is an ancestor of HEAD |
 | Fork resolution (player/catalog/artwork/changelog) | VERIFIED | 16 conflicts resolved by taking main's shipped implementation; Run 9.2 work layered on top; typecheck/lint/tests/build green |
 | Dead fork modules removed | VERIFIED | `PlayerControls`, `lib/offline`, `hooks/usePlayerFullscreen` deleted; no references remain |
-| Information-menu save controls | IMPLEMENTED + UNIT VERIFIED | Save now / Restore from cloud / Reset; 10 behavioural tests in `tests/save-menu-actions.test.mjs` |
+| Information-menu save controls | IMPLEMENTED + UNIT VERIFIED | Save now / Restore from cloud / Reset; 13 behavioural tests in `tests/save-menu-actions.test.mjs` |
+| Reset tombstone from "Save now" | FIXED + RED-GREEN VERIFIED | a save from the menu no longer adopts a reset (which cleared the device); it refuses and leaves the device's progress, and import cannot resurrect a reset |
 | Capability-resolver re-render defect | FIXED | resolver memoized per game; effect no longer re-runs on every library render; signing out clears it |
 | `restoreCloudSave` result shape | FIXED | returns shared `RestoreResult` with `restored: false` on every refusal |
 | Offline build regression | FIXED + VERIFIED in browser | `.offline-build` outDir restored; single-file build declares `./public`; Chromium `file://` 7/7 checks |
@@ -95,7 +96,7 @@ PR head at delivery (a commit cannot contain its own SHA).
 | `/js/main.js` missing resource | INVESTIGATED — documented | inert scaffold reference in 15 wrappers; no file exists; not edited |
 | Save-now data-loss defect (found by audit) | FIXED + RED-GREEN VERIFIED | menu save now runs the player's save session; stale-device and never-synced tests fail on the old code and pass on the fix |
 | Cloudflare Pages check | BLOCKED — hosting side | fails identically on `main` `6e175ef`; no repo-side Pages/wrangler config |
-| Workers Builds check | BLOCKED — unresolved, branch-specific | fails on this branch, succeeds on `main` `6e175ef`; no repo cause found; needs the Cloudflare build log |
+| Workers Builds check | BLOCKED — unresolved, project-wide | fails on every PR branch head (`3bebd6f`, `f568314`, `d0bea7f`, `cc2a1d8`, `11c1655`) and succeeds on `main` `6e175ef`; no repo cause found; needs the Cloudflare build log |
 | Vercel preview | VERIFIED | check passes on the branch |
 | Two-account Realtime/messaging/presence/moderation/attachments/notifications | PREVIOUSLY VERIFIED, not re-run | passed earlier in Run 9.2; this session did not start the local Supabase stack |
 | Production deployment, migrations, origin isolation | BLOCKED — owner authorization | unchanged |

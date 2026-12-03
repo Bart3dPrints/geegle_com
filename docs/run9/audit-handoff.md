@@ -165,15 +165,18 @@ Since the handoff above was written, PR #44 (a parallel Run 9.1) merged into
 4. **`/js/main.js`.** Fifteen wrappers request it and no file satisfies it. It is
    documented, not hidden, and not edited. Confirm no functional dependency.
 5. **Check status.** Vercel preview passes. Cloudflare Pages fails identically on
-   `main`, so it is not this branch's defect — do not accept it as a pass, and do
-   not accept it as a blocker caused by this work either. **Workers Builds is the
-   opposite:** it succeeds on `main` and fails on this branch, so it is
-   branch-specific and unresolved. Treat it as an open blocker, not as noise.
-6. **Save-now ownership.** The first implementation wrote straight to the row and
-   could overwrite another device's newer progress. It now runs the player's save
-   session. Confirm the menu cannot bypass the checkpoint, epoch or reset rules,
-   and confirm the two stale-device tests genuinely fail against the previous
-   implementation rather than merely passing on this one.
+   `main`. `Workers Builds: geeglecom` fails on **every** PR branch head
+   (`3bebd6f`, `f568314`, `d0bea7f`, `cc2a1d8`, `11c1655`) and succeeds on `main`
+   `6e175ef`, which points at the Cloudflare project's branch configuration
+   rather than at this code. Treat it as an open owner item: do not record it as
+   a pass, and do not attribute it to this branch either.
+6. **Save-now ownership and non-destructiveness.** The first implementation wrote
+   straight to the row and could overwrite another device's newer progress. It now
+   runs the player's save session, and it refuses a reset tombstone before the
+   session can adopt one, because adopting it clears this device. Import refuses a
+   tombstone too. Confirm the menu cannot bypass the checkpoint, epoch or reset
+   rules, and confirm the stale-device and tombstone tests genuinely fail against
+   the previous implementations rather than merely passing on this one.
 
 Do not treat the earlier Run 9.2 two-account results as evidence for `cc2a1d8`:
 they were produced at an earlier SHA and were not re-run in this continuation.
