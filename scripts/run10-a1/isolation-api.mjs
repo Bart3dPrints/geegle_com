@@ -355,13 +355,19 @@ async function main() {
     ['geegle_tg_notify_friend_request', {}],
     ['geegle_tg_notify_login', {}],
     ['geegle_tg_notify_message', {}],
+    ['geegle_revision_game_save', {}],
+    ['geegle_guard_forwarded_attachment', {}],
+    ['geegle_tg_friendship_requires_no_block', {}],
+    ['geegle_tg_request_requires_no_block', {}],
   ];
   for (const [name, args] of internalCalls) {
     const result = await rpc(name, args, accountA.token);
     // Trigger functions return `trigger`, so PostgREST does not expose them at
     // all (404). Regular internal helpers must be refused (403). Both mean the
     // client has no callable path; the ACL check below proves the grant too.
-    const allowed = /^geegle_(handle_new_user|tg_notify_)/.test(name) ? [403, 404] : [403];
+    const allowed = /^geegle_(handle_new_user|tg_notify_|revision_game_save|guard_forwarded_attachment|tg_friendship_requires_no_block|tg_request_requires_no_block)/.test(name)
+      ? [403, 404]
+      : [403];
     check(`an ordinary account cannot call internal ${name}`, allowed.includes(result.status), `status ${result.status}`);
   }
   const notificationsAfter = await api(`/rest/v1/geegle_notifications?user_id=eq.${accountB.id}&select=id`, {

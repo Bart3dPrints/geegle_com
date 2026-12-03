@@ -19,7 +19,7 @@ preserved the existing database, security, backup, rollback and integration work
 Worker B (`run10/social-completion`, head `6b83196`) and worker D
 (`run10/library-appearance-performance`, head `62364ce`) were published after
 the earlier A1 pass. They were deliberately **not** merged here: B adds a
-competing migration `0026` and a grant that conflicts with `0027`; D is
+competing migration `0026` and a grant that conflicts with `0027`/`0028`; D is
 frontend-only. Their handoff and the exact collision are in §12 and
 `remaining-gates.md`. Worker C's verified handoff was integrated at `dceaacc`
 (branch head `2630fdf`, including `e332eb5` and `2307924`); worker E was not
@@ -28,7 +28,8 @@ otherwise active in this pass. The previous candidate
 
 The completed migrations `0023`–`0025`, the corrected per-function ACL model,
 the ledger-aware restore/rollback and the production compatibility gate are
-preserved. Migration `0026` was reviewed independently (see §8); `0027` is new.
+preserved. Migration `0026` was reviewed independently (see §8); `0027` and
+`0028` are new.
 
 ## 2. Presence — VERIFIED (local QA, real browser)
 
@@ -108,7 +109,7 @@ silently enabled.
 ## 6. Storage and account isolation — VERIFIED
 
 `bun scripts/run10-a1/isolation-api.mjs` with `SUPABASE_JWT_SECRET` →
-**59 PASS, 0 FAIL**, exit 0. Real PostgREST, Storage and RPC requests with three
+**63 PASS, 0 FAIL**, exit 0. Real PostgREST, Storage and RPC requests with three
 disposable accounts:
 
 - cross-account profile update is a no-op and B's profile is unchanged;
@@ -129,7 +130,7 @@ Legitimate authorized access is preserved in every case.
 
 ## 7. Manager dialog — VERIFIED (Chromium)
 
-`bun scripts/run10-a1/manager-dialog.mjs` → **22 PASS, 0 FAIL**, 1440×900.
+`bun scripts/run10-a1/manager-dialog.mjs` → **25 PASS, 0 FAIL**, 1440×900.
 
 The real message menu and dialog show: ordinary member has no moderation action;
 manager action visible on another account's picture; empty reason blocks removal
@@ -139,11 +140,13 @@ attachment path, updates the author's open session without reload, releases the
 target bytes, and preserves an unrelated picture and control text. The ordinary
 account is refused by the manager RPC.
 
+The dialog also proves the server invariant: a whitespace-only or null reason is
+refused by the RPC (`400 reason_required`) and leaves the message unmoderated.
 The only browser-test fixture defect was the synthetic email local part; it was
 corrected in the harness (the app derives email from username). No frontend
 defect in the dialog was found.
 
-## 8. Migration 0026 review — VERIFIED, with a repair in 0027
+## 8. Migration 0026 review — VERIFIED, with repairs in 0027 and 0028
 
 Independent catalog review: 135 Geegle functions are `SECURITY DEFINER`; 0 lack a
 pinned `search_path`; 0 are owned outside `postgres`/`supabase_admin`; no
@@ -159,10 +162,25 @@ earlier hand-patched state. The API suite exposed the expiry purge returning
 `PUBLIC`/`anon`/`authenticated` and grants only `service_role`, while leaving
 every client RPC alone. Ordinary calls now return `403` (or `404` for
 trigger-returning functions PostgREST does not expose), and the service backend
-still succeeds. The QA authenticated surface now equals the fresh chain exactly:
-**114 functions, zero extras**. The security audit is **11 PASS lines + 4 RLS
-notices, 0 FAIL**. The fresh 27-migration rehearsal proves the chain itself does
-not depend on the repair; the repair makes a drifted upgrade safe.
+still succeeds.
+
+A later audit found **four trigger-only functions** still executable by
+`authenticated` (`geegle_revision_game_save`,
+`geegle_guard_forwarded_attachment`,
+`geegle_tg_friendship_requires_no_block`,
+`geegle_tg_request_requires_no_block`) and that
+`geegle_manager_unsend_message` stored an empty reason. Migration `0028` closes
+those grants, requires a non-empty moderation reason (`reason_required`), and
+adds a catalog-derived audit check, because the fixed service-only name list is
+exactly how the four functions escaped the first repair. Red/green evidence:
+`/tmp/run10a1-0028-audit-red.log` (five trigger failures) versus
+`/tmp/run10a1-0028-audit-green.log` (**12 PASS lines + 4 RLS notices, 0 FAIL**);
+the RPC regression is red in `/tmp/run10a1-0028-manager-red.log` and green in
+`/tmp/run10a1-0028-manager-green2.log` (25/25).
+
+The QA authenticated surface still equals the fresh chain exactly: **114
+functions, zero extras**. The fresh **28-migration** rehearsal proves the chain
+itself does not depend on the repairs; they make a drifted upgrade safe.
 
 ## 9. Old PR review — VERIFIED (review only)
 
@@ -199,9 +217,9 @@ deployment was not run. Exact owner actions are in `remaining-gates.md`.
 
 ## 11. Backup and rollback — VERIFIED (preserved)
 
-- `bash scripts/run10/rehearsal.sh`: **15/15 PASS**, clean chain **27/27**,
-  production-shaped chain **27/27**, 30 users/33 messages preserved, six legacy
-  ledger rows, 27 new ledger rows, schema equivalence apart from the documented
+- `bash scripts/run10/rehearsal.sh`: **15/15 PASS**, clean chain **28/28**,
+  production-shaped chain **28/28**, 30 users/33 messages preserved, six legacy
+  ledger rows, 28 new ledger rows, schema equivalence apart from the documented
   production-only index, fingerprint restore, controlled failure changes
   nothing, committed-defect rollback restores the ledger and original state,
   unrelated objects unchanged.
@@ -254,10 +272,10 @@ gates are in `remaining-gates.md`, not silently accepted.
 See `verification.md` for every command and count. Summary on this head:
 typecheck 0, lint 0 errors/3 warnings, **481 tests pass** (69 files, 8,106
 assertions), build `assets/index-vTAxa7k8.js`, **319.42 kB gzip**, presence
-**16/16**, races **40/40**, outage **20/20**, isolation **59/59**, manager dialog
-**22/22**,
-security audit **11 PASS + 4 RLS notices, 0 FAIL**, attachment DB **10/10**,
-rehearsal **15/15** with **27/27** migrations, storage **8/8**, schema gate fails
+**16/16**, races **40/40**, outage **20/20**, isolation **63/63**, manager dialog
+**25/25**, security audit **12 PASS + 4 RLS notices, 0 FAIL** (16 checks),
+attachment DB **10/10**, rehearsal **15/15** with **28/28** migrations, storage
+**8/8**, schema gate fails
 on today's production as expected and passes on the upgraded catalog. Cloudflare, Firebase,
 production deployment and the production schedule are not verified.
 
@@ -265,6 +283,6 @@ production deployment and the production schedule are not verified.
 
 This pass updates PR #43 to the final SHA with this report and the verified
 changes. Do **not** merge or deploy automatically. The production sequence remains: owner authorization,
-Geegle-scoped backup + restore proof, apply `0001`–`0027`, deploy
+Geegle-scoped backup + restore proof, apply `0001`–`0028`, deploy
 `release-attachment`, run the security/compatibility gates, deploy the frontend,
 then re-run guest and two-account acceptance on the production origin.

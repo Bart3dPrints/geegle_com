@@ -71,12 +71,12 @@ on any difference.
 isolated Docker stack (`supabase_db_geegle-run8-qa`):
 
 ```
-PASS  clean chain applied 27 migrations
-PASS  production-shaped chain applied 27 migrations
+PASS  clean chain applied 28 migrations
+PASS  production-shaped chain applied 28 migrations
 PASS  fixture carries existing users (30) and messages (33)
 PASS  row counts preserved across the chain
 PASS  six legacy ledger rows survive
-PASS  the chain records 27 ledger rows
+PASS  the chain records 28 ledger rows
 PASS  clean and upgraded schemas are identical apart from the documented production-only index
 PASS  geegle-scoped backup written
 PASS  restore reproduces the backup fingerprint

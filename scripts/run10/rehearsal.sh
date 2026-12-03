@@ -152,14 +152,14 @@ fi
 
 echo "== 4. legacy migration history =="
 legacy_rows="$(psql_db run10_prod -At -c "select count(*) from supabase_migrations.schema_migrations where version not like '00%'")"
-chain_rows="$(psql_db run10_prod -At -c "select count(*) from supabase_migrations.schema_migrations where version between '0001' and '0027'")"
+chain_rows="$(psql_db run10_prod -At -c "select count(*) from supabase_migrations.schema_migrations where version between '0001' and '0028'")"
 if [ "$legacy_rows" = "6" ]; then
   pass "six legacy ledger rows survive"
 else
   fail "legacy ledger rows changed (found ${legacy_rows:-none})"
 fi
-if [ "$chain_rows" = "27" ]; then
-  pass "the chain records 27 ledger rows"
+if [ "$chain_rows" = "28" ]; then
+  pass "the chain records 28 ledger rows"
 else
   fail "the chain recorded ${chain_rows:-none} ledger rows"
 fi

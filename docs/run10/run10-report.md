@@ -7,7 +7,7 @@ deployment, merge to main or production write was performed.
 > `docs/run10/A1/REPORT.md` and `docs/run10/A1/verification.md`. Presence,
 > attachment concurrency, real Storage failure, unattended release, API-level
 > isolation and the manager dialog were subsequently run on this branch; the
-> chain is now `0001`–`0027`. Where this report's §9 matrix says “not re-run”
+> chain is now `0001`–`0028`. Where this report's §9 matrix says “not re-run”
 > or “IMPLEMENTED BUT UNVERIFIED”, the A1 documents supersede it.
 
 ## 1. Branch and integration state
@@ -55,7 +55,7 @@ regressions. The six presence requirements were re-run as browser checks in Run
 
 - Production was re-read read-only; counts still match (18 Geegle tables,
   37 Geegle functions, 68 policies, 6 legacy ledger rows, one Geegle bucket).
-- All 37 production function identities were compared with the `0001`–`0027`
+- All 37 production function identities were compared with the `0001`–`0028`
   outcome: 36 signatures match, 19 bodies identical after normalization, 1
   comment-only difference, 15 replaced by later migrations, 1 documented
   entry-gate hotfix, 1 superseded signature (`geegle_chat_send`, old forms
@@ -75,8 +75,13 @@ regressions. The six presence requirements were re-run as browser checks in Run
 - **`0027_geegle_attachment_release_claim.sql`** adds the service-only atomic
   claim used by the unattended release worker, refuses reuse of a path whose
   release is pending, and explicitly repairs stale service-only grants from a
-  previously hand-patched database. It is covered by the 15/15 security audit
-  and the 27-migration rehearsal.
+  previously hand-patched database. It is covered by the 16/16 security audit
+  and the 28-migration rehearsal.
+- **`0028_geegle_run10a1_hardening.sql`** closes four trigger-only functions
+  still executable by `authenticated`, requires a non-empty moderation reason
+  in `geegle_manager_unsend_message`, and adds a catalog-derived trigger check
+  to the security audit. Red/green evidence is in
+  `/tmp/run10a1-0028-audit-red.log` and `/tmp/run10a1-0028-audit-green.log`.
 - Backup/restore/rollback are rehearsed end to end: clean install,
   production-shaped upgrade with 30 users/33 messages, six legacy ledger rows,
   fingerprint-identical restore, a controlled failing migration that changes
@@ -179,7 +184,7 @@ deployed.
 
 1. Approve the schema change and a maintenance window.
 2. Geegle-scoped backup + isolated restore proof (`backup-restore.md`).
-3. Apply `0001`–`0027`, one file per transaction with ledger rows.
+3. Apply `0001`–`0028`, one file per transaction with ledger rows.
 4. Provision `geegle-chat-attachments`, then deploy `release-attachment`.
 5. Run `security-audit.sql` and the compatibility gate against the upgraded
    catalog.
@@ -200,10 +205,10 @@ deployed.
 | Function privilege model | **VERIFIED** (15/15 audit; purge exploit refused) |
 | Backup/restore/rollback tooling | **VERIFIED** in isolation (15/15 + 8/8) |
 | Controlled failure + committed-defect rollback with ledger | **VERIFIED** in isolation |
-| Migration matrix (clean, prod-shaped, data, legacy, failure, rollback) | **VERIFIED** (27/27, 15/15) |
-| Attachment completion/backoff/requeue/real RPC paths | **VERIFIED** at database level (10/10); A1 adds 40 race checks, 20 outage checks and 22 manager-dialog checks |
+| Migration matrix (clean, prod-shaped, data, legacy, failure, rollback) | **VERIFIED** (28/28, 15/15) |
+| Attachment completion/backoff/requeue/real RPC paths | **VERIFIED** at database level (10/10); A1 adds 40 race checks, 20 outage checks and 25 manager-dialog checks |
 | Frontend/schema compatibility guard | **VERIFIED** for names, tables and literal argument counts (fails on production with 46 incompatibilities, passes on upgrade); columns/dynamic params not covered |
-| Security: grants, RLS, definer paths, storage-policy catalog, save-read/manager/anon behavior | **VERIFIED** (15/15); A1 adds 59 real-API/Storage isolation checks including expired sessions |
+| Security: grants, RLS, definer paths, storage-policy catalog, save-read/manager/anon behavior | **VERIFIED** (16/16); A1 adds 63 real-API/Storage isolation checks including expired sessions |
 | Firebase deployment | **IMPLEMENTED BUT UNVERIFIED** (config inspected, install dry-run; the workflow now runs the production-env gate, but secrets/hosted deploy were not exercised) |
 | Cloudflare Pages / Workers Builds | **FAILED** at `acf7b9f` and Pages on `main`; **IN_PROGRESS** at final `d5ceed4` when recorded. Workers `geeglecom` succeeded on main, failed at `acf7b9f`, no run yet at `d5ceed4`. Dashboard owner action |
 | Production migration / deployment | **BLOCKED** — owner authorization required; intentionally not executed |
@@ -216,5 +221,5 @@ presence, attachment-race, storage-outage, unattended-release, isolation and
 manager-dialog verification and integrated C's verified handoff. It is still not
 a complete Run 10 delivery: B and D exist on origin but are deliberately
 unintegrated, and no production change is authorized. Merge readiness of PR #43
-depends on the owner accepting migrations `0001`–`0027` and the remaining
+depends on the owner accepting migrations `0001`–`0028` and the remaining
 hosting/merge gates. See `docs/run10/A1/remaining-gates.md`.

@@ -129,7 +129,7 @@ Command:
 SUPABASE_JWT_SECRET=... bun scripts/run10-a1/isolation-api.mjs
 ```
 
-Result: **59 PASS, 0 FAIL**, exit 0. Three disposable accounts, real REST,
+Result: **63 PASS, 0 FAIL**, exit 0. Three disposable accounts, real REST,
 Storage and RPC calls:
 
 - cross-account profile update is a no-op; B's username is unchanged;
@@ -147,8 +147,11 @@ Storage and RPC calls:
   expiry purge or claim unattended work (`403`);
 - an ordinary account cannot call `geegle_push_notification`,
   `geegle_notify_mentions`, `geegle_notification_allowed`,
-  `geegle_purge_expired_public`, `geegle_is_blocked` or
-  `geegle_require_moderation_reader` (`403`); trigger-returning helpers are not
+  `geegle_purge_expired_public`, `geegle_is_blocked`,
+  `geegle_require_moderation_reader`, `geegle_revision_game_save`,
+  `geegle_guard_forwarded_attachment`,
+  `geegle_tg_friendship_requires_no_block` or
+  `geegle_tg_request_requires_no_block`; trigger-returning helpers are not
   exposed by PostgREST (`404`). A forged notification does not reach the
   victim, while the service backend still succeeds;
 - a switched account's token cannot read the previous account's saves.
@@ -163,10 +166,13 @@ Command:
 GEEGLE_BASE=http://127.0.0.1:5176 bun scripts/run10-a1/manager-dialog.mjs
 ```
 
-Result: **22 PASS, 0 FAIL**, exit 0, Chromium at 1440×900.
+Result: **25 PASS, 0 FAIL**, exit 0, Chromium at 1440×900.
 
 - An ordinary group member sees no `Remove as moderator` action.
 - The manager sees the action on another account's picture.
+- A whitespace-only reason and a null reason are both refused by the RPC
+  (`400 reason_required`) and leave the message unmoderated, so the requirement
+  is a server invariant, not only a dialog rule.
 - Clearing the reason and confirming leaves the dialog open, shows the
   “Give a short reason” error and leaves `moderated_at` null.
 - With a real reason, only the target message is moderated; text is cleared,
@@ -190,17 +196,20 @@ Log: `/tmp/run10a1-final-manager.log`.
 
 | Gate | Command | Result |
 |---|---|---|
-| Security audit | `psql ... -f - < scripts/run10/security-audit.sql` | **11 PASS lines + 4 RLS notices, 0 FAIL** (15 checks), exit 0 |
+| Security audit | `psql ... -f - < scripts/run10/security-audit.sql` | **12 PASS lines + 4 RLS notices, 0 FAIL** (16 checks), exit 0 |
 | Attachment DB | `psql ... -f - < scripts/run10/attachments-db.sql` | **10/10 RUN10PASS**, 0 RUN10FAIL |
-| Migration rehearsal | `bash scripts/run10/rehearsal.sh` | **15/15 PASS**, 27 migrations, exit 0 |
+| Migration rehearsal | `bash scripts/run10/rehearsal.sh` | **15/15 PASS**, 28 migrations, exit 0 |
 | Storage round-trip | `bash scripts/run10/storage-rehearsal.sh` | **8/8 PASS**, exit 0 |
 | Schema gate, production | `check-schema-compat.mjs --catalog production-catalog.json` | **FAIL as expected:** 45 missing functions + 1 signature mismatch |
 | Schema gate, upgraded | `--catalog upgraded-catalog.json` | **PASS**, exit 0 |
 | 0027 ACL probes | `psql -f 0027...` | claim executable only by `service_role`; anon/authenticated refused |
+| 0028 red/green | audit before/after `psql -f 0028...` | red: 5 open trigger functions and empty reason accepted; green: 12 PASS/0 FAIL, reason `400` |
 
-Logs: `/tmp/run10a1-final-security.log`, `/tmp/run10a1-final-attdb.log`,
-`/tmp/run10a1-final-rehearsal.log`, `/tmp/run10a1-final-storage-rehearsal.log`,
-`/tmp/run10a1-0027-apply6.log`.
+Logs: `/tmp/run10a1-0028-audit-green.log`, `/tmp/run10a1-final-attdb.log`,
+`/tmp/run10a1-0028-rehearsal.log`, `/tmp/run10a1-final-storage-rehearsal.log`,
+`/tmp/run10a1-0028-audit-red.log`, `/tmp/run10a1-0028-manager-red.log`,
+`/tmp/run10a1-0028-manager-green2.log` (the pre-0028 audit/migrator logs are
+`/tmp/run10a1-0027-apply6.log` and `/tmp/run10a1-final-security.log`).
 
 The 0026 review found no ownership, definer or search-path defect: 135 Geegle
 functions are `SECURITY DEFINER`, **0** lack a pinned `search_path`, **0** are
@@ -208,11 +217,16 @@ owned outside `postgres`/`supabase_admin`, and **0** rely on a null/default ACL.
 The QA database did carry stale authenticated grants on **23** service-only
 functions from an earlier hand-patched state; `0027` explicitly revokes them and
 grants only `service_role`. The first audit forged a notification through one of
-them, which made the gap material. After reapplying `0027`, the QA authenticated
-surface and the fresh chain are identical: **114 functions, 0 extras, 0
-missing**, and the forged/helper calls are refused. The clean 27-migration
-rehearsal confirms the chain does not need that repair, while the repair makes a
-drifted upgrade safe.
+them, which made the gap material. A later audit found four trigger-only
+functions still open and an empty moderation reason accepted; `0028` closes the
+grants, raises `reason_required` for null/blank reasons, and replaces the fixed
+name-list assumption with a catalog-derived trigger check. Red evidence:
+`/tmp/run10a1-0028-audit-red.log` and `/tmp/run10a1-0028-manager-red.log`; green:
+`/tmp/run10a1-0028-audit-green.log` and `-manager-green2.log`. The QA
+authenticated surface and the fresh chain remain identical: **114 functions, 0
+extras, 0 missing**, and the forged/helper calls are refused. The clean
+28-migration rehearsal confirms the chain does not need the repairs, while they
+make a drifted upgrade safe.
 
 ## Not verified in this record
 

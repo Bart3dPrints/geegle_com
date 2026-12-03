@@ -188,6 +188,40 @@ async function main() {
   assert(keep.ok && keepId, `send keep image: ${keep.status}`);
   const control = await rpc('geegle_chat_send', { p_conversation: conversationId, p_body: `control-${stamp}` }, author.token);
   assert(control.ok, `send control text: ${control.status}`);
+  const controlId = control.data?.messageId ?? control.data?.messageid;
+  assert(controlId, `control message id: ${JSON.stringify(control.data)}`);
+
+  // The dialog requires a reason, but the RPC is directly callable. The server
+  // must enforce it too, including null and whitespace-only values.
+  const blankReason = await rpc(
+    'geegle_manager_unsend_message',
+    { p_message: controlId, p_reason: '   ' },
+    manager.token,
+  );
+  check(
+    'the manager RPC refuses a whitespace moderation reason',
+    !blankReason.ok && /reason_required/.test(String(blankReason.data?.message ?? '')),
+    `status ${blankReason.status}`,
+  );
+  const nullReason = await rpc(
+    'geegle_manager_unsend_message',
+    { p_message: controlId, p_reason: null },
+    manager.token,
+  );
+  check(
+    'the manager RPC refuses a null moderation reason',
+    !nullReason.ok && /reason_required/.test(String(nullReason.data?.message ?? '')),
+    `status ${nullReason.status}`,
+  );
+  const controlIntact = await api(
+    `/rest/v1/geegle_messages?id=eq.${controlId}&select=moderated_at`,
+    { token: SERVICE, key: SERVICE },
+  );
+  check(
+    'a refused reason leaves the message unmoderated',
+    controlIntact.data?.[0]?.moderated_at === null,
+    JSON.stringify(controlIntact.data),
+  );
 
   const browser = await chromium.launch();
   const contextAuthor = await browser.newContext({ viewport: { width: 1440, height: 900 } });

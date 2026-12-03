@@ -10,10 +10,11 @@ Required authorization before any production change:
 1. Approve a maintenance window and the schema change.
 2. Take the Geegle-scoped backup and prove the isolated restore
    (`docs/run10/backup-restore.md`).
-3. Apply `0001`–`0027` in order, one file per transaction with its ledger row.
+3. Apply `0001`–`0028` in order, one file per transaction with its ledger row.
    `0026` is the privilege migration; `0027` adds the service-only claim and the
-   pending-release reuse refusal. Skipping either is not acceptable.
-4. Deploy `supabase/functions/release-attachment` **after** `0027`.
+   pending-release reuse refusal; `0028` closes the remaining trigger grants and
+   requires a moderation reason. Skipping any is not acceptable.
+4. Deploy `supabase/functions/release-attachment` **after** `0028`.
 5. Run `scripts/run10/security-audit.sql` and the schema gate against the
    upgraded production catalog; verify the expiry purge is `403` for a normal
    account.
@@ -60,9 +61,9 @@ Run 10A PR. They need a separate integration pass:
   adds chat/presence/notification fixes and migration
   `0026_geegle_run10_social_integrity.sql`. That number **collides** with this
   candidate's `0026_geegle_run10_function_privileges.sql`. Renumber B after
-  `0027`, verify its `geegle_purge_message_derivatives` trigger and ledger, and
+  `0028`, verify its `geegle_purge_message_derivatives` trigger and ledger, and
   remove its `grant execute on geegle_require_moderation_reader() to
-  authenticated` — `0027` deliberately keeps that helper service-only. Then run
+  authenticated` — `0027`/`0028` deliberately keep that helper service-only. Then run
   the 28-migration rehearsal, security audit and B's two-account suite.
 - `run10/library-appearance-performance` — head
   `62364ce` (four commits from `cc2a1d8`, no migration). Review/rebase and run

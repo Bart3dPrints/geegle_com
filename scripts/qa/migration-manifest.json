@@ -343,6 +343,22 @@
         "select has_function_privilege('service_role', 'public.geegle_claim_attachment_releases(integer)', 'EXECUTE')",
         "select exists (select 1 from pg_trigger where tgname = 'geegle_messages_no_pending_attachment_reuse' and not tgisinternal)"
       ]
+    },
+    {
+      "version": "0028",
+      "file": "0028_geegle_run10a1_hardening.sql",
+      "owner": "Run 10",
+      "requires": [
+        "0027"
+      ],
+      "probes": [
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_manager_unsend_message' and p.prosrc like '%reason_required%')",
+        "select not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'geegle\\_%' and p.prorettype = 'trigger'::regtype and p.proname <> 'geegle_confirm_synthetic_email' and (has_function_privilege('anon', p.oid, 'EXECUTE') or has_function_privilege('authenticated', p.oid, 'EXECUTE')))",
+        "select not has_function_privilege('authenticated', 'public.geegle_revision_game_save()', 'EXECUTE')",
+        "select not has_function_privilege('authenticated', 'public.geegle_guard_forwarded_attachment()', 'EXECUTE')",
+        "select not has_function_privilege('authenticated', 'public.geegle_tg_friendship_requires_no_block()', 'EXECUTE')",
+        "select not has_function_privilege('authenticated', 'public.geegle_tg_request_requires_no_block()', 'EXECUTE')"
+      ]
     }
   ]
 }

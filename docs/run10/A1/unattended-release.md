@@ -42,7 +42,7 @@ delete failure keeps the row `pending`, records the error, increments
 
 ## Production schedule (owner action, not enabled)
 
-1. Apply migrations through `0027` and deploy the updated
+1. Apply migrations through `0028` and deploy the updated
    `release-attachment` function.
 2. Create a Supabase Vault secret containing the project's service-role key.
    Do not put the key in a migration, repository file or cron SQL literal.
