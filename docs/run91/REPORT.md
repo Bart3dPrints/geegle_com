@@ -156,8 +156,10 @@ proxy cards themselves keep the plain `Server N` labels.
 
 Player cleanup evidence: one frame while open, zero after exit, no duplicate
 frames, Back closes the player onto the library, search kept, and EXIT steps off
-the history marker it pushed (a second Back leaves the library instead of
-walking dead entries).
+the history marker it pushed, so no stale player step stays current. When the
+destination had navigated its own iframe, the browser's joint history holds
+those pages in front of the library; Back walks them first, as it would for any
+embedded site, instead of landing on a dead player entry.
 
 ## 8. `file://` build — implemented and verified
 
