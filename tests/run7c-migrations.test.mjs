@@ -112,5 +112,5 @@ test('the committed manifest describes every migration on disk, in order', () =>
   assert.ok(migrations.every((migration) => existsSync(join(root, 'supabase/migrations', migration.file))));
   assert.equal(migrations.at(-1).version, onDisk.at(-1).slice(0, 4));
   // The newest migration belongs to the run that added it.
-  assert.equal(migrations.at(-1).owner, 'Run 8');
+  assert.equal(migrations.at(-1).owner, 'Run 10B');
 });

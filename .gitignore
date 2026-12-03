@@ -36,3 +36,6 @@ Geegle-offline.html
 
 # TypeScript incremental build info
 *.tsbuildinfo
+
+# Isolated QA build output
+dist-qa/
