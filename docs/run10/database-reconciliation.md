@@ -69,19 +69,29 @@ and invisible.
 
 `0026`:
 
-- revokes `PUBLIC` and `anon` on every `public.geegle_*` function;
-- grants `authenticated` and `service_role` explicitly (exactly the access the
-  implicit default already gave them, so no client loses an ability);
+- captures each function's **real** `authenticated` privilege before changing
+  anything, then revokes `PUBLIC` and `anon` on every `public.geegle_*`
+  function;
+- grants `authenticated` back only where it already had EXECUTE. A blanket
+  grant was the first draft and was wrong: it silently undid the explicit
+  revokes in `0017`/`0018`/`0019`/`0021` on the expiry purges,
+  `geegle_snapshot_set_window` and `geegle_release_attachment`, which would let
+  any signed-in account run maintenance work;
+- grants `service_role` explicitly, which it previously had through `PUBLIC`;
 - keeps three intentionally anonymous entry points:
   `geegle_verify_entry_password` (pre-sign-in gate), `geegle_visitor_count`
-  (public counter) and `geegle_confirm_synthetic_email` (signup hook);
-- verifies its own result inside the transaction and raises if any `PUBLIC`
-  grant remains, if an intended anonymous grant is missing, or if any other
-  function is anonymous.
+  (public counter) and `geegle_confirm_synthetic_email` (signup hook). They also
+  keep an authenticated grant, because the browser sends a persisted session
+  token when one exists; this is deliberately wider than `0006` and documented;
+- verifies inside its transaction that PUBLIC has nothing, the anon set is
+  exactly those three, no service-only function gained an authenticated grant,
+  and no function that had one lost it.
 
-After `0026`: **0** functions executable by `PUBLIC`, **3** by `anon`, all
-`SECURITY DEFINER` functions pin `search_path`, every Geegle table has RLS, and
-`anon` holds no table privilege.
+After `0026`: **0** functions executable by `PUBLIC`, **3** by `anon`, the
+service-only set closed to `authenticated`, every `SECURITY DEFINER` function
+pins `search_path`, every Geegle table has RLS, and `anon` holds no table
+privilege. The audit's cross-account purge attempt now returns
+`ERROR: permission denied for function geegle_purge_expired_deleted`.
 
 ## 4. Production-only index
 

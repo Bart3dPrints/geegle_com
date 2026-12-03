@@ -46,7 +46,8 @@ DB_CONTAINER=<container> STORAGE_URL=... SERVICE_KEY=... \
   bash scripts/run10/restore.sh geegle_restore /secure/geegle-backups/<stamp> --replace
 ```
 
-Restore order is functions → tables → data → realtime membership, because table
+Restore order is functions → tables → data → migration ledger → realtime
+membership, because table
 definitions carry triggers and policies that name functions. Function bodies are
 created with `check_function_bodies = off` while the tables do not yet exist;
 data is copied with `session_replication_role = replica` so foreign keys do not
@@ -54,8 +55,15 @@ depend on dump order and audit triggers cannot rewrite restored values.
 
 Before dropping anything, `restore.sh` refuses when a non-Geegle view, policy,
 trigger or foreign key depends on a Geegle object. Only `public.geegle_*` objects
-are dropped. After restoring it re-computes the fingerprint and fails on any
-difference.
+are dropped.
+
+The migration ledger is restored for the Run 10 numbering range (`0001`–`0099`)
+only: rows in that range that the backup does not contain are removed, rows it
+does contain are re-inserted. Without this, rollback after a migration that
+committed its ledger row could never reproduce the fingerprint. Rows outside
+the range belong to the hosting platform or the unrelated application and are
+never touched. After restoring, the script re-computes the fingerprint and fails
+on any difference.
 
 ## Verified in this run
 
@@ -76,7 +84,7 @@ PASS  failing migration returned a non-zero status
 PASS  failing migration left no partial change
 PASS  defective migration applied and committed
 PASS  the committed defect really changed the database
-PASS  rollback restored the original state after a committed defect
+PASS  rollback restored the original state after a committed defect (the defect wrote its ledger row)
 PASS  unrelated object names unchanged in the fixture
 ```
 

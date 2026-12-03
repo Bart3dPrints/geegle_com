@@ -5,32 +5,36 @@ Last updated: 3 December 2026, Run 9.2
 
 ## Run 10A status (3 December 2026)
 
-The integration branch now contains a conflict-free merge of `origin/main`
-(PR #44) and is published as `run10/shared-base` at
-`cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059`. PR #43 is mergeable.
+The integration branch contains a conflict-free merge of `origin/main` (PR #44,
+then PR #45/46 hosting), the owner's save-menu work, and the published
+`run10/player-cloud-saves` branch (`6be63a5`, 911 EmulatorJS wrappers set to
+`save-state-location: browser`). It was published as `run10/shared-base` at
+`cc2a1d8`. PR #43 is mergeable. The two other worker branches were never
+published.
 
 Run 10 added migration `0026`, which removes the implicit `PUBLIC`/`anon`
-`EXECUTE` that the chain had left on 21 Geegle functions; the anonymous surface
-is now exactly the entry gate, the visitor counter and the signup confirmation.
+`EXECUTE` the chain had left on 21 Geegle functions while **preserving each
+function's real authenticated privilege**. A first draft granted authenticated
+everywhere and was caught by audit: it would have re-opened the expiry purges to
+any signed-in account. The fixed migration is verified by a cross-account purge
+attempt that is now refused, and the audit is 15/15.
+
 The production reconciliation was re-verified read-only: 36 of 37 signatures
 match the chain, 15 bodies are intentionally replaced, one differs only by
 comments, one is the documented entry-gate hotfix, and the old two-argument
 `geegle_chat_send` is dropped by `0016`.
 
 Geegle-scoped backup, restore and rollback are implemented. The rehearsal passes
-**15/15** on 26 migrations (clean install, production-shaped upgrade with 30
-users and 33 messages, legacy ledger, fingerprint-identical restore, controlled
-failure with no partial change, rollback after a committed defect). Storage
-bytes round-trip **8/8**. Attachment queue semantics pass **10/10**. Security
-audit passes **14/14**. Typecheck 0, lint 0 errors, **464 tests pass**, build
-319.25 kB gzip.
+**15/15** on 26 migrations, including rollback after a committed defect that
+writes its migration ledger row (the ledger is now restored). Storage bytes
+round-trip **8/8**. Attachment queue semantics pass **10/10** using the real
+unsend and manager-removal RPCs. Typecheck 0, lint 0 errors, **469 tests pass**,
+build 319.35 kB gzip.
 
 The frontend compatibility gate fails against today's production catalog (45 of
 48 RPCs missing) and passes against the upgraded catalog, so the schema must be
-applied before the frontend is deployed. The worker branches
-`run10/social-completion`, `run10/player-cloud-saves` and
-`run10/library-appearance-performance` were never published, so that integration
-remains **BLOCKED**. No production migration or deployment was performed.
+applied before the frontend is deployed. The gate checks names, not arguments.
+No production migration or deployment was performed.
 
 See `docs/run10/run10-report.md`, `docs/run10/database-reconciliation.md` and
 `docs/run10/backup-restore.md`.
