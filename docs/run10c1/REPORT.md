@@ -12,7 +12,8 @@
 ## Checks at this branch head
 
 Every command ran against the exact candidate; the log is
-`docs/run10c/checks/final-checks.log` and each command echoes its own exit code.
+`docs/run10c/checks/final-checks.txt` (a tracked file — `*.log` is gitignored) and
+each command echoes its own exit code.
 
 | Command | Result |
 | --- | --- |
@@ -87,18 +88,21 @@ and the safe loop is present; it was seen to fail before the fix.
 `public/games/clpokemongold.html` called `window.parent.maeExportApis_()`
 unguarded, so inside Geegle it threw `window.parent.maeExportApis_ is not a
 function` *before* the player existed, and it set `EJS_core = "gba"` for a
-**Game Boy / Game Boy Color** ROM. Run 10C recorded its ROM URL as a 404 as well;
-that was wrong — the URL answers **HTTP 200, `application/zip`, 748,283 bytes**.
+**Game Boy / Game Boy Color** ROM. Run 10C recorded its ROM URL as a 404; the
+same URL answers **HTTP 200, `application/zip`, 748,283 bytes** today, so that
+blocker no longer exists.
 
 Both are fixed: the host hook is guarded like the Spacebar wrapper already was,
 and the core is `gb`. `tests/pokemon-gold-wrapper.test.mjs` asserts the guard,
 the GB core, a declared battery-backed ROM, the browser save-state location and
 the pinned data path; 2 of its checks failed before the fix.
 
-After the repair the title **boots the real Game Boy core**: the runtime loads
-`gambatte-legacy-wasm.data` and the ROM, the canvas is 1272×900, and the
-screenshots show the GAME FREAK splash, the Gold title screen, the intro cutscene
-and the `NEW GAME / OPTION` menu (`shots/clpokemongold-boot.png`,
+After the repair the title **boots the real Game Boy core**. That is recorded in
+`battery-boot.json`, not just in a terminal: `core: "gb"`, `hasEmulator: true`,
+a 1272×900 canvas, the core store carrying `gambatte-legacy-wasm.data`, the ROM
+store carrying the Pokemon Gold zip, and no battery database yet. The screenshots
+show the GAME FREAK splash, the Gold title screen, the intro cutscene and the
+`NEW GAME / OPTION` menu (`shots/clpokemongold-boot.png`,
 `shots/p1-step3-zx12.png`, `shots/p3-step7-zx30.png`).
 
 ## 5. Emulator battery saves — IMPLEMENTED BUT UNVERIFIED
@@ -106,9 +110,12 @@ and the `NEW GAME / OPTION` menu (`shots/clpokemongold-boot.png`,
 The runtime's own storage now has exactly the expected shape for a
 battery-backed title: at boot it holds `/data/saves`, `EmulatorJS-core` and
 `EmulatorJS-roms`, and **no** `EmulatorJS-states` — the database that holds
-battery saves, save states and NVRAM. Its core store carries Gambatte and its ROM
-store carries the Pokemon Gold zip, so the core and ROM are proven to be the ones
-actually loaded.
+battery saves, save states and NVRAM (`battery-boot.json` records this, including
+`hasBatteryDatabase: false`).
+
+`scripts/qa/run10c1-battery-play.mjs` is the scaffolding for the remaining work:
+it boots the title, presses real keys through a plan and prints the runtime's
+storage after each step. It asserts nothing and is not evidence on its own.
 
 What is **not** proven: a battery save written by a game. Two things are missing,
 and neither is a platform defect:
@@ -118,9 +125,9 @@ and neither is a platform defect:
    and reached the `NEW GAME / OPTION` menu, but scripted navigation of the
    naming screen, the dialogue and the menu did not land on `SAVE` in this turn.
    The remaining work is one title-specific play script per battery-backed game.
-2. Run 10C's claim that `clpokemongold` could not boot at all is corrected above:
-   it boots. The claim that 1942 has no battery still holds, so 1942 cannot prove
-   a battery save.
+2. Run 10C's claim that `clpokemongold` could not boot is corrected above: it
+   boots. The claim that 1942 has no battery still holds, so 1942 cannot prove a
+   battery save.
 
 No synthetic file writes were used, and `/data/saves` being empty is **not**
 evidence of a battery save.
@@ -159,6 +166,22 @@ here.
 | Firefox / WebKit for the applications | NOT STARTED (Chromium only) |
 | Audio shutdown, memory recovery, physical touch, Chromebook performance | NOT STARTED |
 
+## 7a. Independent audit and its fixes
+
+An independent `freebuff-auditor` pass reproduced the authenticated cloud-save
+result (8/8 for Spacebar Clicker) and confirmed the two new test files are real
+red-green tests: 5 failures against the pre-fix files, 10 passes after. Every
+actionable finding it raised is fixed in this commit set:
+
+- the handoff it found missing is now `HANDOFF.md`;
+- the check evidence is a tracked `.txt` instead of a gitignored `.log`;
+- the boot-time runtime claims are in `battery-boot.json`, not only in a terminal;
+- "Run 10C's 404 was wrong" is corrected to what the evidence supports;
+- unused screenshots are removed and the play script is labelled as scaffolding;
+- the unrelated CRLF change in `clpokemongold.html` is reverted, so its diff is
+  exactly the guard and the core;
+- the older harness's stale 2048 selector is fixed and it passes 6/6 again.
+
 ## 8. Coordination
 
 - No migration, no schema change and no production change: the build reads the
@@ -171,3 +194,7 @@ here.
   wrapper is repaired.
 - The service worker remains the single owner of storage-shim injection; no static
   shim tags were reintroduced and no wrapper was edited for the shim.
+- `scripts/qa/check-cloud-save.mjs` is labelled as the mechanism probe it is, and
+  its stale `hasText: /^2048$/` card selector — the exact selector that broke the
+  first run of this turn — is fixed to address the card by catalogue id. The new
+  `run10c1-authenticated-cloud-saves.mjs` is the authoritative gameplay harness.

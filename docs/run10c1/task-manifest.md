@@ -41,5 +41,5 @@ UNVERIFIED**, **FAILED**, **BLOCKED**, **NOT STARTED**.
 | 12 | Other workers' scopes untouched | VERIFIED | No chat, social, appearance, catalog or Cloudflare files edited; no migration or schema change |
 | 13 | Independent audit after implementation | IN PROGRESS | `freebuff-auditor` runs after this commit; findings and fixes recorded in `HANDOFF.md` |
 | 14 | Final report and manifest | VERIFIED | `docs/run10c1/REPORT.md`, this file |
-| 15 | Push checkpoints and hand worker A the exact SHA | VERIFIED | Pushed to `run10/player-cloud-saves`; exact SHAs in `HANDOFF.md` |
+| 15 | Push checkpoints and hand worker A the exact SHA | VERIFIED | Pushed to `run10/player-cloud-saves`; commits, results, blockers and reproduce steps in `docs/run10c1/HANDOFF.md` |
 | — | Production deploy / production database | **BLOCKED** (owner authorization) | Nothing deployed; `oizdbkxnzwatytxcrvoo` untouched |

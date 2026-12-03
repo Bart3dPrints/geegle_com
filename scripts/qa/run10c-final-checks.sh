@@ -6,7 +6,9 @@ cd "$(dirname "$0")/../.." || exit 1
 
 OUT=${OUT:-docs/run10c/checks}
 mkdir -p "$OUT"
-LOG="$OUT/final-checks.log"
+# .txt, not .log: the repository gitignores *.log, and evidence that cannot be
+# checked out cannot be reviewed.
+LOG="$OUT/final-checks.txt"
 : > "$LOG"
 
 SHA=$(git rev-parse HEAD)
