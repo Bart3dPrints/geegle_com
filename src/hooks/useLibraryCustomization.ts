@@ -575,7 +575,11 @@ export function useLibraryCustomization({
 
   const saveNowFor = useCallback(async (game: GameEntry): Promise<string> => {
     const result = await saveCloudNow(game.id, game.path, userId);
-    return result.ok ? 'Progress saved to cloud.' : result.error ?? 'Save failed.';
+    if (!result.ok) return result.error ?? 'Save failed.';
+    if (result.uploaded) return 'Progress saved to cloud.';
+    return result.reason === 'empty'
+      ? 'There is no progress on this device to save yet.'
+      : 'Already up to date with the cloud.';
   }, [userId]);
 
   const restoreSaveFor = useCallback(async (game: GameEntry): Promise<string> => {
@@ -618,6 +622,9 @@ export function useLibraryCustomization({
       const { resetCapabilityFor } = await import('../lib/resetCapability');
       return resetCapabilityFor(game);
     };
+    // Bounded: a long session that opens hundreds of cards must not keep every
+    // resolver alive. Dropping the cache only costs one re-created closure.
+    if (resetResolvers.current.size >= 64) resetResolvers.current.clear();
     resetResolvers.current.set(game.id, resolver);
     return resolver;
   };

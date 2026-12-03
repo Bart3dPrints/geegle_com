@@ -228,8 +228,17 @@ Deployment checks at candidate `cc2a1d8`:
 | Check | Result | Reading |
 |---|---|---|
 | Vercel preview | **pass** | the application builds and deploys from this branch |
-| Workers Builds: geeglecom | running at time of writing | it succeeds on `main` `6e175ef` |
+| Workers Builds: geeglecom | **fail** | it **succeeds** on `main` `6e175ef` and fails at `cc2a1d8` and `11c1655`, so this one is branch-specific and unresolved |
 | Cloudflare Pages | **fail** | it fails identically on `main` `6e175ef`, so it is not caused by this branch |
+
+`Workers Builds` is the one check that regressed against `main`, and it must not
+be waved through. No repository cause was found: there is no `wrangler.toml`,
+`wrangler.jsonc`, `_headers` or `_redirects`, `scripts/generate-changelog.mjs`
+cannot fail a build, and the production build here is green with the same output
+shape. Reading the build log requires the Cloudflare dashboard, so the cause is
+not yet known. Owner action: open
+`Workers & Pages → geeglecom → production → builds` for `11c1655` and read the
+failing step before this branch is merged.
 
 The repository carries no `wrangler.toml`, `wrangler.jsonc`, `_headers`,
 `_redirects` or Node version pin, so the Pages/Workers build settings live in the

@@ -12,6 +12,7 @@
 -- `\gexec` is used for per-table row digests, which cannot be expressed in one
 -- static query. The generated queries are emitted in table-name order.
 
+\set QUIET on
 \pset tuples_only on
 \pset format unaligned
 \pset fieldsep '|'
@@ -57,7 +58,16 @@ select 'function|' || p.proname || '(' || pg_get_function_identity_arguments(p.o
   || '|' || pg_get_userbyid(p.proowner)
   || '|' || p.prosecdef::text
   || '|' || coalesce(array_to_string(p.proconfig, ','), '-')
-  || '|' || coalesce((select string_agg(a, ',' order by a) from unnest(p.proacl) a), '-')
+  -- A NULL proacl and an explicit ACL equal to the type default mean the same
+  -- thing. The restore writes the explicit form, so both are reported as
+  -- `default` and a real grant change still shows up.
+  || '|' || case
+       when p.proacl is null
+         or (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a)
+          = (select string_agg(a::text, ',' order by a::text) from unnest(acldefault('f', p.proowner)) a)
+       then 'default'
+       else (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a)
+     end
   || '|' || md5(pg_get_functiondef(p.oid))
 from pg_proc p
 join pg_namespace n on n.oid = p.pronamespace
@@ -65,8 +75,16 @@ where n.nspname = 'public' and p.proname like 'geegle\_%'
 order by 1;
 
 -- Table, view and sequence grants (function grants are in the line above).
-select 'relation_acl|' || c.relname || '|' || c.relkind
-  || '|' || coalesce((select string_agg(a, ',' order by a) from unnest(c.relacl) a), '-')
+select 'relation_acl|' || c.relname || '|' || c.relkind::text
+  || '|' || case
+       when c.relacl is null
+         or (select string_agg(a::text, ',' order by a::text) from unnest(c.relacl) a)
+          = (select string_agg(a::text, ',' order by a::text) from unnest(acldefault(
+              case c.relkind when 'S' then 's'::"char" when 'v' then 'v'::"char" else 'r'::"char" end,
+              c.relowner)) a)
+       then 'default'
+       else (select string_agg(a::text, ',' order by a::text) from unnest(c.relacl) a)
+     end
 from pg_class c
 join pg_namespace n on n.oid = c.relnamespace
 where n.nspname = 'public' and c.relname like 'geegle\_%'
@@ -81,7 +99,7 @@ where n.nspname = 'public' and c.relname like 'geegle\_%' and c.relkind = 'r'
 order by 1;
 
 select 'policy|' || tablename || '|' || policyname || '|' || permissive || '|' || cmd
-  || '|' || (select string_agg(r, ',' order by r) from unnest(roles) r)
+  || '|' || (select string_agg(r::text, ',' order by r::text) from unnest(roles) r)
   || '|' || coalesce(qual, '-') || '|' || coalesce(with_check, '-')
 from pg_policies
 where schemaname = 'public' and tablename like 'geegle\_%'
@@ -109,6 +127,7 @@ order by 1;
 
 -- Realtime membership for Geegle tables.
 select 'realtime|' || pubname || '|' || tablename
+  || '|' || coalesce(array_to_string(attnames, ','), '-')
 from pg_publication_tables
 where tablename like 'geegle\_%'
 order by 1;

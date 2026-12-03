@@ -134,10 +134,23 @@ else
   fi
 fi
 
-# 4. Restore in dependency order.
+# 4. Restore in dependency order. Functions come first because table
+#    definitions carry triggers and policies that name them; body validation is
+#    disabled only while creating them, since the tables they reference do not
+#    exist yet. Tables and data follow, then validation is normal again.
+{ echo 'set check_function_bodies = off;'; cat "$BACKUP/functions.sql"; } \
+  | psql_db -f - || { echo "[restore] FAILED functions" >&2; exit 1; }
 psql_db -f - <"$BACKUP/schema.sql" || { echo "[restore] FAILED schema" >&2; exit 1; }
-psql_db -f - <"$BACKUP/data.sql" || { echo "[restore] FAILED data" >&2; exit 1; }
-psql_db -f - <"$BACKUP/functions.sql" || { echo "[restore] FAILED functions" >&2; exit 1; }
+# COPY runs with triggers suppressed for this session so foreign keys do not
+# depend on dump order and audit triggers do not rewrite restored values. The
+# role is restored to `origin` before the session ends.
+{ echo 'set session_replication_role = replica;'; cat "$BACKUP/data.sql"; echo 'set session_replication_role = origin;'; } \
+  | psql_db -f - || { echo "[restore] FAILED data" >&2; exit 1; }
+
+# Publication membership (global object, not part of the table dump).
+if [ -s "$BACKUP/realtime.sql" ]; then
+  psql_db -f - <"$BACKUP/realtime.sql" || { echo "[restore] FAILED realtime membership" >&2; exit 1; }
+fi
 
 # 5. Optional storage contents (only when the backup captured them).
 if [ -d "$BACKUP/storage" ] && [ -n "${STORAGE_URL:-}" ] && [ -n "${SERVICE_KEY:-}" ]; then

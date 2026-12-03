@@ -78,7 +78,8 @@ Production was inspected read-only only. No production migration, function deplo
 
 ## Run 9.2 continuation — 3 December 2026
 
-Head at time of writing: `cc2a1d8` on `run9/complete`. PR #43 is **MERGEABLE**.
+Branch `run9/complete`; PR #43 is **MERGEABLE**. The exact candidate SHA is the
+PR head at delivery (a commit cannot contain its own SHA).
 
 | Area | Status | Evidence |
 |---|---|---|
@@ -92,17 +93,22 @@ Head at time of writing: `cc2a1d8` on `run9/complete`. PR #43 is **MERGEABLE**.
 | `file://` path resolution | FIXED + UNIT VERIFIED | `__GEEGLE_PUBLIC_PREFIX__`; `tests/local-file-paths.test.mjs` pins both layouts |
 | App.tsx player props after merge | FIXED | favorite state/action now passed to the merged player |
 | `/js/main.js` missing resource | INVESTIGATED — documented | inert scaffold reference in 15 wrappers; no file exists; not edited |
-| Cloudflare Pages check | BLOCKED — hosting side | fails identically on `main` `6e175ef`; Workers Builds succeeds on main; no repo-side Pages/wrangler config |
-| Vercel preview | VERIFIED | check passes on `cc2a1d8` |
+| Save-now data-loss defect (found by audit) | FIXED + RED-GREEN VERIFIED | menu save now runs the player's save session; stale-device and never-synced tests fail on the old code and pass on the fix |
+| Cloudflare Pages check | BLOCKED — hosting side | fails identically on `main` `6e175ef`; no repo-side Pages/wrangler config |
+| Workers Builds check | BLOCKED — unresolved, branch-specific | fails on this branch, succeeds on `main` `6e175ef`; no repo cause found; needs the Cloudflare build log |
+| Vercel preview | VERIFIED | check passes on the branch |
 | Two-account Realtime/messaging/presence/moderation/attachments/notifications | PREVIOUSLY VERIFIED, not re-run | passed earlier in Run 9.2; this session did not start the local Supabase stack |
 | Production deployment, migrations, origin isolation | BLOCKED — owner authorization | unchanged |
 
 ## Run 9.2 continuation — resume point
 
-1. Re-run the two-account suites against the isolated stack (`npm run dev` +
+1. Read the `Workers Builds: geeglecom` log for the candidate SHA in the
+   Cloudflare dashboard and fix whatever step fails; it succeeds on `main`, so
+   the cause is branch-specific and must be understood before merging.
+2. Re-run the two-account suites against the isolated stack (`npm run dev` +
    `scripts/qa/run43a-*.mjs`) to refresh the evidence for this SHA.
-2. Decide the Cloudflare Pages project with the owner (delete the stale Pages
+3. Decide the Cloudflare Pages project with the owner (delete the stale Pages
    project or point it at the same build as Workers Builds); it is not a code
    defect.
-3. Obtain authorization for migrations `0001`–`0025`, the Geegle-scoped backup
+4. Obtain authorization for migrations `0001`–`0025`, the Geegle-scoped backup
    and the frontend deployment.

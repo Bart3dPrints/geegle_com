@@ -15,6 +15,7 @@ import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 
 const player = readFileSync('src/components/GamePlayer.tsx', 'utf8');
+const external = readFileSync('src/components/ExternalAppPlayer.tsx', 'utf8');
 const chrome = readFileSync('src/lib/playerChrome.ts', 'utf8');
 const menu = readFileSync('src/components/GameInfoMenu.tsx', 'utf8');
 const hook = readFileSync('src/hooks/useLibraryCustomization.ts', 'utf8');
@@ -29,7 +30,10 @@ test('exit and fullscreen are the only persistent player controls', () => {
   // Exit sits in the top-left cluster, fullscreen in the top-right one.
   assert.match(player, /absolute left-3 top-3 flex items-center gap-1\.5">\s*\{backButton\}/);
   assert.match(player, /absolute right-3 top-3 flex items-center gap-1\.5">\s*\{fullscreenButton\}/);
-  assert.match(chrome, /EXIT \(top left\) and FULLSCREEN \(top/);
+  // Both players take their chrome from one module, so neither can drift.
+  assert.match(player, /from '\.\.\/lib\/playerChrome'/);
+  assert.match(external, /from '\.\.\/lib\/playerChrome'/);
+  assert.match(external, /playerToolsTrigger/);
 });
 
 test('secondary actions stay collapsed until the player opens them', () => {

@@ -38,9 +38,9 @@ npm run build:offline
 ```
 
 Expected: typecheck 0; lint 0 errors (3 pre-existing react-refresh warnings);
-**461 tests, 461 pass, 0 skip, 0 fail**; entry **311.45 kB gzip** (Node zlib on
-`dist/assets/index-*.js`; Vite's own reporter prints 318.17 for the same file, so
-compare like with like); single-file offline **1.56 MB**. `npm run build:local`
+**462 tests, 462 pass, 0 skip, 0 fail**; entry **311.65 kB gzip** (Node zlib on
+`dist/assets/index-*.js`; Vite's own reporter prints a different figure for the
+same file, so compare like with like); single-file offline **1.56 MB**. `npm run build:local`
 and `npm run build:offline` both exit 0. The presence tests are no longer
 skipped: `.env.qa.local` points at the isolated local Supabase stack
 (`geegle-run8-qa`, Kong `127.0.0.1:58321`, Postgres `:58322`). It is gitignored;
@@ -166,7 +166,14 @@ Since the handoff above was written, PR #44 (a parallel Run 9.1) merged into
    documented, not hidden, and not edited. Confirm no functional dependency.
 5. **Check status.** Vercel preview passes. Cloudflare Pages fails identically on
    `main`, so it is not this branch's defect — do not accept it as a pass, and do
-   not accept it as a blocker caused by this work either.
+   not accept it as a blocker caused by this work either. **Workers Builds is the
+   opposite:** it succeeds on `main` and fails on this branch, so it is
+   branch-specific and unresolved. Treat it as an open blocker, not as noise.
+6. **Save-now ownership.** The first implementation wrote straight to the row and
+   could overwrite another device's newer progress. It now runs the player's save
+   session. Confirm the menu cannot bypass the checkpoint, epoch or reset rules,
+   and confirm the two stale-device tests genuinely fail against the previous
+   implementation rather than merely passing on this one.
 
 Do not treat the earlier Run 9.2 two-account results as evidence for `cc2a1d8`:
 they were produced at an earlier SHA and were not re-run in this continuation.

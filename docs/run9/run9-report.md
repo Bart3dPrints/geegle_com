@@ -400,20 +400,46 @@ opens, so it stays out of the entry chunk (it is a separate 30.19 kB gzip chunk)
 |---|---|
 | `npm run typecheck` | exit 0 |
 | `npm run lint` | exit 0, 0 errors, 3 pre-existing warnings |
-| `bun test tests` | **461 pass, 0 fail, 0 skip** (66 files) |
+| `bun test tests` | **462 pass, 0 fail, 0 skip** (66 files) |
 | `npm run build` | exit 0; 43 chunks; entry `index-*.js` **311.45 kB gzip** (Node zlib) |
 | `npm run build:local` | exit 0; script tag rewritten as a classic script |
 | `npm run build:offline` | exit 0; `Geegle-offline.html` **1.56 MB**, one inline module script, no external script tags |
 | Offline smoke, Chromium over `file://` | **7/7**: mounts, landing search → 63 cards, `1 (Classic)` launches from `./public/games/cl1.html`, that file is inside this checkout, exit control present, exit returns to the library, no page script threw |
 | Offline network | one failed request: `/js/main.js` (inert scaffold reference in 15 wrappers) |
-| PR #43 | **MERGEABLE**; Vercel preview passes; Cloudflare Pages fails identically on `main`; Workers Builds in progress at time of writing |
+| PR #43 | **MERGEABLE**; Vercel preview passes; Cloudflare Pages fails identically on `main`; **Workers Builds fails on this branch while succeeding on `main`** (unresolved — see below) |
 
-Entry size context: 310.71 kB gzip measured the same way before the merge, so the
-merge cost **+0.24%** while absorbing PR #44's player work. The Run 9 figure of
+Entry size context: 310.71 kB gzip measured the same way before the merge and
+311.65 kB at the final candidate, so the whole merge plus the save-control work
+cost **+0.3%** while absorbing PR #44's player work. The Run 9 figure of
 317.22 kB gzip came from Vite's reporter on a different tree and is not directly
 comparable.
 
+### The save-menu data-loss defect (found by audit, fixed here)
+
+The first `saveCloudNow` wrote straight to the row using the revision it had just
+read. That only protects the milliseconds between read and write: it cannot see
+that *this device* is stale. Device B, holding progress it last synced before
+device A uploaded newer progress, would read the current revision and overwrite
+A with no conflict and no backup.
+
+`saveCloudNow` now runs the same save session the player uses, so the device
+checkpoint, reset epoch and conflict rules have exactly one owner. Two tests
+model the real scenario — a stale checkpoint, and a device with no sync history —
+and both fail against the old implementation (verified red-green) and pass now.
+The earlier test could not catch it because it forced every write to fail rather
+than modelling a stale device.
+
 ### What this continuation did not verify
+
+**Unresolved deployment check.** `Workers Builds: geeglecom` completes as
+**failure** on this branch at both `cc2a1d8` and `11c1655`, while it succeeds on
+`main` `6e175ef`. The repository has no `wrangler.toml`, `wrangler.jsonc`,
+`_headers` or `_redirects`, so the build settings live in the Cloudflare
+dashboard and no repository change can be made to fix it; the build log needs
+dashboard access. This is recorded as an owner action, not as a pass. The
+single-file offline document is also not fully self-contained: it still carries
+the Google Fonts `<link>` and two preconnects, which fall back harmlessly when
+absent.
 
 The two-account suites (Realtime, messaging, presence, moderation, attachments,
 notifications, cloud-save gameplay) were not re-run: this session did not start

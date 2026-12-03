@@ -265,8 +265,11 @@ PR #43 was CONFLICTING, not because of a defect, but because a parallel
 **PR #44 (Run 9.1)** merged into `main` while this branch was in review. #44
 shipped the same three headline items independently: minimal player, Xylora
 removal and a file:// build. The branch now merges `main` (`6e175ef`) and
-GitHub reports PR #43 **MERGEABLE**; its only failing check is Cloudflare Pages,
-which fails identically on `main` (see `docs/run9/production-rollout.md`).
+GitHub reports PR #43 **MERGEABLE**. Vercel's preview passes. Two checks from
+Cloudflare are not green: `Cloudflare Pages` fails identically on `main`, and
+`Workers Builds: geeglecom` fails **only** on this branch — it succeeds on
+`main`. The latter is unresolved and needs the Cloudflare build log; no
+repository cause was found (see `docs/run9/production-rollout.md`).
 
 Fork resolution: the player, catalog, artwork, changelog, `vite.config.ts` and
 `main.tsx` take main's merged implementation, because it is the one that
@@ -298,9 +301,18 @@ New in this continuation:
   than edited out of fifteen third-party-derived files.
 
 Verified in this continuation: typecheck 0, lint 0 errors (3 pre-existing
-warnings), **461 tests (461 pass, 0 skip, 0 fail)**, production build exit 0,
-`build:local` exit 0, offline build exit 0 at 1.56 MB, entry **311.45 kB gzip**
-(Node zlib; 310.71 before the merge, so +0.24% while absorbing #44).
+warnings), **462 tests (462 pass, 0 skip, 0 fail)**, production build exit 0,
+`build:local` exit 0, offline build exit 0 at 1.56 MB, entry **311.65 kB gzip**
+(Node zlib; 310.71 before the merge, so +0.3% while absorbing #44).
+
+**A data-loss defect was found by audit and fixed.** `saveCloudNow` originally
+wrote straight to the row using the revision it had just read, which only
+protects the read→write window: a device holding stale progress would read the
+current revision and overwrite another device's newer progress with no conflict
+and no backup. It now runs the same save session the player uses, so the
+device checkpoint, reset epoch and conflict rules have one owner. Two tests
+model a stale checkpoint and a device with no sync history; both fail against
+the old code (red-green verified) and pass on the fix.
 
 **Not re-run in this continuation:** the two-account Realtime, messaging,
 presence, moderation, attachment, notification and cloud-save browser suites.

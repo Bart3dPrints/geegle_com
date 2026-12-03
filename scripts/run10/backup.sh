@@ -45,19 +45,23 @@ dump_db() {
 echo "[backup] database=$DB container=$DB_CONTAINER"
 echo "[backup] output=$OUT"
 
-# 1. Schema: public.geegle_* tables, their constraints, indexes, triggers and
-#    policies. `--strict-names` fails loudly if the pattern matches nothing.
+# 1. Schema: public.geegle_* tables, their constraints, indexes, triggers,
+#    policies and table/sequence grants (privileges are kept; ownership is not,
+#    because the restore target may name the owner role differently).
+#    `--strict-names` fails loudly if the pattern matches nothing.
 if ! dump_db --schema-only --schema=public --table='public.geegle_*' \
-  --no-owner --no-privileges --strict-names >"$OUT/schema.sql" 2>"$OUT/schema.err"; then
+  --no-owner --strict-names >"$OUT/schema.sql" 2>"$OUT/schema.err"; then
   echo "[backup] FAILED schema dump:" >&2
   cat "$OUT/schema.err" >&2
   exit 1
 fi
 
-# 2. Data. Triggers are disabled during restore so rows land exactly as they
-#    were, including rows that would otherwise be rejected by a validity check.
+# 2. Data. Restore disables triggers for the COPY session so rows land exactly
+#    as they were, including rows a live validity trigger would now reject.
+#    (`--disable-triggers` is not used: the Supabase postgres role is not a
+#    superuser, and disabling a system RI trigger needs one.)
 if ! dump_db --data-only --schema=public --table='public.geegle_*' \
-  --no-owner --disable-triggers --strict-names >"$OUT/data.sql" 2>"$OUT/data.err"; then
+  --no-owner --strict-names >"$OUT/data.sql" 2>"$OUT/data.err"; then
   echo "[backup] FAILED data dump:" >&2
   cat "$OUT/data.err" >&2
   exit 1
@@ -67,7 +71,7 @@ fi
 #    functions, and dumping the whole public schema would include the unrelated
 #    application that shares this database.
 if ! psql_db -At >"$OUT/functions.sql" <<'SQL'
-select pg_get_functiondef(p.oid) || E'\n'
+select pg_get_functiondef(p.oid) || E';\n'
   || format('alter function public.%I(%s) owner to %I;',
             p.proname, pg_get_function_identity_arguments(p.oid),
             pg_get_userbyid(p.proowner)) || E'\n'
@@ -115,8 +119,23 @@ psql_db -At -F '|' -c "
   order by 1,2" >"$OUT/sequences.tsv" || exit 1
 
 psql_db -At -F '|' -c "
-  select pubname, tablename from pg_publication_tables
-  where tablename like 'geegle\\_%' order by 1,2" >"$OUT/realtime.tsv" || exit 1
+  select pubname, schemaname, tablename, coalesce(array_to_string(attnames, ','), '')
+  from pg_publication_tables
+  where tablename like 'geegle\\_%' order by 1,2,3" >"$OUT/realtime.tsv" || exit 1
+
+# Publication membership is a global object, so it is not part of a table dump.
+# Each table's column list is preserved (0014 deliberately publishes only safe
+# message columns), and the statement is a no-op when the member already exists.
+psql_db -At >"$OUT/realtime.sql" <<'SQL'
+select format(
+  'do $run10$ begin if exists (select 1 from pg_publication where pubname = %L) and not exists (select 1 from pg_publication_tables where pubname = %L and schemaname = %L and tablename = %L) then alter publication %I add table %I.%I%s; end if; end $run10$;',
+  pubname, pubname, schemaname, tablename, pubname, schemaname, tablename,
+  case when attnames is null or cardinality(attnames) = 0 then ''
+       else ' (' || array_to_string(attnames, ', ') || ')' end)
+from pg_publication_tables
+where tablename like 'geegle\_%'
+order by pubname, schemaname, tablename;
+SQL
 
 psql_db -At -F '|' -c "
   select version, name from supabase_migrations.schema_migrations order by version" \
@@ -129,7 +148,7 @@ psql_db -At -F '|' -c "
 
 # 5. The canonical fingerprint this backup must reproduce.
 if ! docker exec -i "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB" -At \
-  -f /dev/stdin <"$(dirname "$0")/fingerprint.sql" >"$OUT/fingerprint.txt" 2>"$OUT/fingerprint.err"; then
+   -f - <"$(dirname "$0")/fingerprint.sql" >"$OUT/fingerprint.txt" 2>"$OUT/fingerprint.err"; then
   echo "[backup] FAILED fingerprint:" >&2
   cat "$OUT/fingerprint.err" >&2
   exit 1
@@ -161,6 +180,7 @@ fi
   printf 'schema_sha256=%s\n' "$(shasum -a 256 "$OUT/schema.sql" | awk '{print $1}')"
   printf 'data_sha256=%s\n' "$(shasum -a 256 "$OUT/data.sql" | awk '{print $1}')"
   printf 'functions_sha256=%s\n' "$(shasum -a 256 "$OUT/functions.sql" | awk '{print $1}')"
+  printf 'realtime_sha256=%s\n' "$(shasum -a 256 "$OUT/realtime.sql" | awk '{print $1}')"
 } >"$OUT/MANIFEST"
 
 if ! grep -q '^fingerprint_sha256=.' "$OUT/MANIFEST"; then

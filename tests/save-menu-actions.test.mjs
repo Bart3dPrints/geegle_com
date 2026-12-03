@@ -74,11 +74,11 @@ const snapshot = (progress, gameId = game) => ({
  * awaited directly for writes and through maybeSingle() for reads. Rows are
  * keyed by identity so account isolation is exercised rather than assumed.
  */
-function backend({ row = null, conflict = false } = {}) {
+function backend({ row = null, revision = 'r1', conflict = false } = {}) {
   const store = new Map();
   const identityOf = (filter) => `${filter.user_id}|${filter.game_id}|${filter.save_key ?? 'default'}`;
   if (row) {
-    store.set(`${user}|${game}|default`, { revision: 'r1', epoch: 'e1', save_data: row });
+    store.set(`${user}|${game}|default`, { revision, epoch: 'e1', save_data: row });
   }
   let version = 1;
 
@@ -146,6 +146,9 @@ function backend({ row = null, conflict = false } = {}) {
 beforeEach(() => {
   globalThis.localStorage = storage();
   globalThis.indexedDB = { databases: async () => [], open() { throw new Error('unexpected open'); } };
+  // The save session refuses to upload while offline, so the network state is
+  // part of the fixture rather than an accident of the test runner.
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { onLine: true } });
 });
 
 test('Save now uploads this device’s progress for this account only', async () => {
@@ -160,32 +163,51 @@ test('Save now uploads this device’s progress for this account only', async ()
   assert.equal(globalThis.localStorage.getItem(key(other)), 'their level 2');
 });
 
-test('Save now refuses to overwrite progress that was reset', async () => {
-  const cloud = backend({ row: { geegleReset: true, at: '2026-12-01T00:00:00.000Z' } });
+test('Save now adopts a reset instead of overwriting it', async () => {
+  const marker = { geegleReset: true, at: '2026-12-01T00:00:00.000Z' };
+  const cloud = backend({ row: marker });
   globalThis.localStorage.setItem(key(), 'stale level 9');
 
   const result = await saveCloudNow(game, path, user);
-  assert.equal(result.ok, false);
-  assert.match(result.error, /reset/i);
-  assert.deepEqual(cloud.row().save_data, { geegleReset: true, at: '2026-12-01T00:00:00.000Z' });
+  assert.deepEqual(result, { ok: true, uploaded: false, reason: 'empty' });
+  assert.deepEqual(cloud.row().save_data, marker, 'the tombstone is never overwritten');
+  assert.equal(globalThis.localStorage.getItem(key()), null, 'the stale device adopts the reset');
 });
 
-test('Save now reports a conflict rather than clobbering a newer revision', async () => {
-  const cloud = backend({ row: snapshot('newer'), conflict: true });
-  globalThis.localStorage.setItem(key(), 'older');
+// The blocking case: device B still holds the progress it last synced, device A
+// has since uploaded newer progress, and B presses Save now from the info menu.
+// A revision-conditional write cannot see this — B would read the current
+// revision and write over A. Only the device checkpoint can.
+test('Save now refuses to overwrite newer cloud progress from a stale device', async () => {
+  const cloud = backend({ row: snapshot('newer from device A'), revision: 'r2' });
+  globalThis.localStorage.setItem(key(), 'older from device B');
+  globalThis.localStorage.setItem(
+    `geegle-save-checkpoint:${game}:${user}`,
+    JSON.stringify({ revision: 'r1', epoch: 'e1', digest: 'a-digest-that-is-not-this-devices-current-state' }),
+  );
 
   const result = await saveCloudNow(game, path, user);
   assert.equal(result.ok, false);
   assert.match(result.error, /changed on another device/i);
-  assert.equal(cloud.row().save_data.localStorage.slot, 'newer');
-  assert.equal(globalThis.localStorage.getItem(key()), 'older', 'local progress survives a failed save');
+  assert.equal(cloud.row().save_data.localStorage.slot, 'newer from device A');
+  assert.equal(globalThis.localStorage.getItem(key()), 'older from device B', 'the device keeps its own progress');
 });
 
-test('Save now explains that there is nothing to upload yet', async () => {
-  backend();
+test('Save now will not guess which copy is newer without a checkpoint', async () => {
+  const cloud = backend({ row: snapshot('someone else’s progress'), revision: 'r2' });
+  globalThis.localStorage.setItem(key(), 'device progress with no sync history');
+
   const result = await saveCloudNow(game, path, user);
   assert.equal(result.ok, false);
-  assert.match(result.error, /No saved progress on this device/i);
+  assert.match(result.error, /changed on another device/i);
+  assert.equal(cloud.row().save_data.localStorage.slot, 'someone else’s progress');
+  assert.equal(globalThis.localStorage.getItem(key()), 'device progress with no sync history');
+});
+
+test('Save now reports that there is nothing to upload yet', async () => {
+  backend();
+  const result = await saveCloudNow(game, path, user);
+  assert.deepEqual(result, { ok: true, uploaded: false, reason: 'empty' });
 });
 
 test('Restore writes the cloud copy into this account’s local storage only', async () => {
