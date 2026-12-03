@@ -9,7 +9,7 @@ All code, browser evidence and benchmark files are on
 | --- | --- |
 | Branch | `run10/library-appearance-performance` |
 | Shared base | `cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059` |
-| Verified code checkpoint | `89be5b30bb3e22c24caceb3c807e2dd0a800dde9` |
+| Verified code checkpoint | `bf157bc4f3aca94a054640b258c6f829c2aa3b66` |
 | Production touched | No |
 | Migrations added | No |
 | Production/QA data changed | No |
@@ -35,8 +35,9 @@ reported with the delivery.
     flat scatter.
   - Aurora is two soft ribbon curtains; contour is nested topographic curves;
     grid is a perspective field with pointer lean; particles is a sparse
-    network with distance-faded links. The settings preview scales particle
-    count and link distance to its surface, so it does not become a full mesh.
+    network whose links fade across three measured distance bands. The settings
+    preview scales particle count and link distance to its surface, so it does
+    not become a full mesh.
 - No proprietary artwork or code was copied. No generated wallpaper was added.
 - `readableAccent()` darkens the accent for light surfaces so light-mode
   particles/contours remain legible without a glow.
@@ -152,7 +153,7 @@ reported with the delivery.
 | 3 | One renderer, pause/resume, hidden tab, disabled stop | **VERIFIED** | Shared `BackgroundScene`; game pause, simulated visibility pause and resume checks |
 | 3 | DPR/density caps, listener/frame cleanup | **VERIFIED (CODE + HARNESS)** | 1.5 DPR, 110 particles, 190 stars; disposal stops RAF and removes listeners |
 | 3 | No click interception | **VERIFIED** | `pointer-events: none`, `elementFromPoint` outside host, menu opens normally |
-| 3 | Real rendering overhead | **VERIFIED (DESKTOP CHROMIUM)** | 0.01–0.25 ms average draw, 24 frames each, 1440×900 |
+| 3 | Real rendering overhead | **VERIFIED (DESKTOP CHROMIUM)** | 0.01–0.30 ms average draw, 24 frames each, 1440×900 |
 | 4 | Startup wordmark, visible toggle, default on, disabled/reduced skip | **VERIFIED** | 18 SVG paths, 760×305 painted wordmark; toggle screenshot and storage write; no node mounted when off/reduced |
 | 4 | Startup account persistence, switching, cross-device | **BLOCKED** | Same missing isolated QA account |
 | 5 | All 22 themes applied and distinct | **VERIFIED** | All 22 selected in the real picker; 22 distinct `background|accent` pairs; applied/selected ids correct |
@@ -206,7 +207,7 @@ Run from `.run10d` unless noted.
 npm run typecheck                    -> exit 0
 npm run lint                         -> exit 0, 0 errors, 3 pre-existing warnings
 bun test tests                       -> 462 pass, 6 skip, 0 fail (468 tests, 67 files)
-npm run build                        -> exit 0; entry index-*.js 1,121.94 kB, gzip 314.02 kB
+npm run build                        -> exit 0; entry index-*.js 1,122.05 kB, gzip 314.09 kB
 node scripts/qa/run10d-catalog.mjs   -> exit 0; report written
 node scripts/qa/run10d-backgrounds.mjs -> exit 0; 12 scene PNGs + 6 app PNGs
 node scripts/qa/run7f-appearance.mjs -> exit 0; no console errors
@@ -229,10 +230,10 @@ download profile. They are simulated low-end conditions, not a Chromebook.
 
 | Metric | Run 7A reference | Run 10D before lazy registry | Run 10D final (median of 3) |
 | --- | ---: | ---: | ---: |
-| Entry JS transfer | 304,850 B | 321,278 B | **314,300 B** |
-| Overlay paint | 157 ms | 120 ms | **107 ms** |
-| First card | 392 ms | 378 ms | **389 ms** |
-| Interactive library | 488 ms | 421 ms | **411 ms** |
+| Entry JS transfer | 304,850 B | 321,278 B | **314,393 B** |
+| Overlay paint | 157 ms | 120 ms | **108 ms** |
+| First card | 392 ms | 378 ms | **395 ms** |
+| Interactive library | 488 ms | 421 ms | **410 ms** |
 | Longest main-thread task | 88 ms | 66 ms | **63 ms** |
 | Mounted cards (entry) | ~? | 63 | **63** |
 | Maximum mounted while scrolling | ~132 | 132 | **132** |
@@ -240,15 +241,15 @@ download profile. They are simulated low-end conditions, not a Chromebook.
 | Heap after scroll | — | 10 MB | **10 MB** |
 | Console errors | 0 | 0 | **0** |
 
-Final runs: `scripts/perf/results/final3-{a,b,c}.json` at code head `89be5b3`.
+Final runs: `scripts/perf/results/final4-{a,b,c}.json` at code head `bf157bc`.
 Pre-optimisation checkpoint: `run10d.json`. Reference: `final-audit.json`.
-The final entry is 314,300 B (314.3 kB) as measured by the harness; Run 9 was
-~317 kB. It is 9.5 kB above the Run 7A reference and ~2.7 kB below Run 9.
+The final entry is 314,393 B (314.4 kB) as measured by the harness; Run 9 was
+~317 kB. It is 9.5 kB above the Run 7A reference and ~2.6 kB below Run 9.
 The regression against Run 7A is reported rather than hidden; the additional
 features (22 themes, interactive background, cloud/account surfaces) account for
 the difference.
 
-Background drawing itself is cheap: 0.01 ms (grid) to 0.25 ms (static) per
+Background drawing itself is cheap: 0.01 ms (grid) to 0.30 ms (static) per
 frame at 1440×900, measured over 24 frames per preset in
 `docs/evidence/run10/backgrounds.json`.
 
@@ -301,7 +302,7 @@ frame at 1440×900, measured over 24 frames per preset in
   mobile tutorial card.
 - `docs/evidence/run10/themes/` and `scripts/qa/shots-run7f/` — day/night,
   gray/white/black and automated appearance captures.
-- `scripts/perf/results/final3-*.json` — final low-end runs at `89be5b3`.
+- `scripts/perf/results/final4-*.json` — final low-end runs at `bf157bc`.
 
 ## 7. Blocked and unverified
 
