@@ -22,8 +22,8 @@ Geegle-scoped backup, restore and rollback are implemented. The rehearsal passes
 users and 33 messages, legacy ledger, fingerprint-identical restore, controlled
 failure with no partial change, rollback after a committed defect). Storage
 bytes round-trip **8/8**. Attachment queue semantics pass **10/10**. Security
-audit passes **14/14**. Typecheck 0, lint 0 errors, **461 tests pass**, build
-319.03 kB gzip.
+audit passes **14/14**. Typecheck 0, lint 0 errors, **464 tests pass**, build
+319.25 kB gzip.
 
 The frontend compatibility gate fails against today's production catalog (45 of
 48 RPCs missing) and passes against the upgraded catalog, so the schema must be

@@ -91,8 +91,9 @@ run_chain() {
 # The platform schemas (auth/storage) are not present in a database created by
 # `create database`; copy them from the stack's own postgres database.
 if ! docker exec -i "$DB_CONTAINER" pg_dump -U "$DB_USER" -d postgres \
-  --schema-only --schema=auth --schema=storage --no-owner --no-privileges \
-  | grep -v -e '^CREATE TRIGGER geegle_' -e '^CREATE POLICY' >"$AUX"; then
+  --schema-only --schema=auth --schema=storage --no-owner \
+  | grep -v -e '^CREATE TRIGGER geegle_' -e '^CREATE POLICY' \
+         -e '^ALTER DEFAULT PRIVILEGES' >"$AUX"; then
   echo "FAIL  could not capture the platform schemas" >&2
   exit 1
 fi
@@ -151,14 +152,14 @@ fi
 
 echo "== 4. legacy migration history =="
 legacy_rows="$(psql_db run10_prod -At -c "select count(*) from supabase_migrations.schema_migrations where version not like '00%'")"
-chain_rows="$(psql_db run10_prod -At -c "select count(*) from supabase_migrations.schema_migrations where version between '0001' and '0025'")"
+chain_rows="$(psql_db run10_prod -At -c "select count(*) from supabase_migrations.schema_migrations where version between '0001' and '0026'")"
 if [ "$legacy_rows" = "6" ]; then
   pass "six legacy ledger rows survive"
 else
   fail "legacy ledger rows changed (found ${legacy_rows:-none})"
 fi
-if [ "$chain_rows" = "25" ]; then
-  pass "the chain records 25 ledger rows"
+if [ "$chain_rows" = "26" ]; then
+  pass "the chain records 26 ledger rows"
 else
   fail "the chain recorded ${chain_rows:-none} ledger rows"
 fi
@@ -223,7 +224,7 @@ fi
 
 echo "== 7. controlled failure =="
 cp -R "$MIGRATIONS/." "$WORK/" || exit 1
-cat >"$WORK/0026_run10_controlled_failure.sql" <<'SQL'
+cat >"$WORK/0099_run10_controlled_failure.sql" <<'SQL'
 -- Deliberate failure used only by the rehearsal. Never shipped as a migration.
 begin;
 alter table public.geegle_profiles add column if not exists run10_probe text;
@@ -237,7 +238,7 @@ if docker exec -i "$DB_CONTAINER" psql -U "$DB_USER" -d postgres -q \
     -c "create database run10_fail template run10_prod" >"$OUT/clone.log" 2>&1; then
   fingerprint run10_fail >"$OUT/fail-before.fp"
   if psql_db run10_fail --single-transaction -f - \
-      <"$WORK/0026_run10_controlled_failure.sql" >"$OUT/controlled.log" 2>&1; then
+      <"$WORK/0099_run10_controlled_failure.sql" >"$OUT/controlled.log" 2>&1; then
     fail "controlled failure unexpectedly succeeded"
   else
     pass "failing migration returned a non-zero status"
@@ -251,7 +252,7 @@ else
 fi
 
 echo "== 8. committed defect rollback =="
-cat >"$WORK/0027_run10_committed_defect.sql" <<'SQL'
+cat >"$WORK/0098_run10_committed_defect.sql" <<'SQL'
 -- A defect that commits: schema and data both change. The rehearsal must be
 -- able to undo this from the backup, not by replaying the chain.
 begin;
@@ -262,7 +263,7 @@ update public.geegle_profiles set run10_bad = 'applied';
 commit;
 SQL
 if psql_db run10_fail --single-transaction -f - \
-    <"$WORK/0027_run10_committed_defect.sql" >>"$OUT/controlled.log" 2>&1; then
+    <"$WORK/0098_run10_committed_defect.sql" >>"$OUT/controlled.log" 2>&1; then
   pass "defective migration applied and committed"
 else
   fail "could not apply the committed defect to test rollback"
