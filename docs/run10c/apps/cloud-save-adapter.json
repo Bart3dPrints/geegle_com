@@ -5,18 +5,14 @@
   "userA": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   "userB": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
   "checks": {
+    "controlled": true,
+    "shim": true,
     "booted": true,
     "setting": "browser",
     "created": 13832,
-    "databaseNamesInGame": [
-      "EmulatorJS-core",
-      "EmulatorJS-roms",
-      "EmulatorJS-states"
-    ],
     "captured": {
       "format": "geegle-storage-v3",
       "gameId": "cl1942nes",
-      "localStorageKeys": 0,
       "databases": [
         {
           "name": "geegle-game:cl1942nes:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:EmulatorJS-states",
@@ -29,17 +25,12 @@
         }
       ]
     },
-    "captureIsNull": false,
     "restoredGame": {
       "found": true,
       "size": 13832,
-      "loaded": true
+      "loaded": true,
+      "shim": true
     },
-    "databaseNamesAfterRestore": [
-      "EmulatorJS-core",
-      "EmulatorJS-roms",
-      "EmulatorJS-states"
-    ],
     "otherAccount": null
   }
 }

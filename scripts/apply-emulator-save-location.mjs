@@ -26,12 +26,6 @@ const checkOnly = process.argv.includes('--check');
 const setting = "'save-state-location': 'browser'";
 const assignment = /EJS_defaultOptions\s*=\s*\{/g;
 
-/** Add the setting to one `EJS_defaultOptions` object body, inline. */
-function withSetting(html, match) {
-  const at = match.index + match[0].length;
-  return `${html.slice(0, at)} ${setting},${html.slice(at)}`;
-}
-
 function needsSetting(html) {
   // Every assignment must carry it: a later duplicate assignment that lacks
   // the property silently overrides an earlier one.

@@ -15,7 +15,7 @@
 | --- | --- |
 | `bun run typecheck` | exit 0 |
 | `bun run lint` | exit 0, 0 errors, 3 pre-existing fast-refresh warnings |
-| `bun test tests` | **458 pass, 6 skip, 0 fail** (464 tests, 67 files) |
+| `bun test tests` | **0 fail** (465 tests, 67 files; 6 presence suites skipped) |
 | `bun run build` | exit 0; entry 319.03 kB gzip (unchanged) |
 | `bun run build:local` | exit 0; rewrote one script tag as a classic script in `dist-local/index.html` |
 | `node scripts/apply-emulator-save-location.mjs --check` | exit 0; 911 wrappers set, 0 to change |
@@ -23,15 +23,18 @@
 | `bun scripts/qa/run10c-gust-verify.mjs` | exit 0; 3/3 launchers + failure path passed |
 | `bun scripts/qa/run10c-ejs-save-state-verify.mjs` | passed; 13,832-byte state restored after reopen |
 | `bun scripts/qa/run10c-cloud-save-adapter.mjs` | passed; real adapter captured the state, fresh-context restore returned 13,832 bytes, second account saw nothing |
-| `node scripts/inject-storage-shim.mjs` | 2,759 wrappers injected, 90 already scoped; a second run injects 0 |
+| `node scripts/inject-storage-shim.mjs` | **not run**: the base `/geegle-sw.js` already injects the shim into every `/games/*.html` navigation; no wrapper file needs the tag |
 
 The six skipped tests are the presence suites that require a live Supabase
 project. They are skipped, not failed; no live cloud-save run was made.
 
 ## 1. Supplied applications
 
-The four originals are complete (3.75–3.79 MB, `</html>`, SHA-256 equal to
-`gust-launchers/SHA256SUMS`); the chat extracts are 1 MB truncations. All four
+The four originals are complete (3.75–3.79 MB, `</html>`); the three launcher
+files' SHA-256 match `gust-launchers/SHA256SUMS` exactly, and `GUST.html` (not
+listed there) hashes to
+`386ebf86b90ee8dad6fb6ce23547992eecc597fb19d13850f61066e3016c417b`. The chat
+extracts are 1 MB truncations. All four
 are the **GUST proxy**, not the applications in their names. Their credentials
 are clean (no Discord client, no token), and their licensing obligations are
 AGPL-3.0 source + `LICENSE-GUST` + `NOTICE.md`. Details:
@@ -104,12 +107,17 @@ reopening the card, the same 13,832 bytes were read and `loadState()` loaded
 them, with `getState()` returning 13,832 bytes afterwards. This is the runtime
 path the Save State control uses.
 
-The adapter could not capture it either: the wrapper had not loaded the storage
-shim (only 1 of 911 emulator wrappers did), so the database was unprefixed and
-`capture()` returned `null`. The shim injector now covers the catalog (**2,759
-wrappers injected, 90 already scoped**, a second run injects 0), so the runtime
-writes `geegle-game:<game>:<account>:EmulatorJS-states`. The duplicate options
-objects are handled too: `clsupersmashbros.html` and 75 other wrappers assign
+The account scoping is the **existing service worker's** job: `public/geegle-sw.js`
+intercepts every `/games/*.html` navigation and injects
+`/games/geegle-storage-shim.js` at response time (the comment there explains
+why rewriting the wrapper files is the wrong approach). My first harness bypassed
+the worker by opening the wrapper directly, so `capture()` saw an unprefixed
+database and returned `null` — a harness artifact, not a product defect. The
+rebuilt harness registers the worker, computes the game URL with the player's own
+`launchPath(user)`, and then harness sees `__geegleStorageShim`, `capture()`
+returns `geegle-game:cl1942nes:aaaa…:EmulatorJS-states` and account B sees
+`null`. No wrapper file was edited for the shim. The duplicate options objects
+are handled too: `clsupersmashbros.html` and 75 other wrappers assign
 `EJS_defaultOptions` twice and every assignment now carries the setting.
 
 **Real adapter proof** (`docs/run10c/apps/cloud-save-adapter.json`, Chromium):
@@ -131,7 +139,7 @@ function`, so it is broken independently of Geegle and was not stubbed.
 
 Unchanged from Run 9.2 and still covered by the suite: revision conflicts,
 reset tombstones and epochs, recovery snapshots, export/import validation,
-offline recovery, account and game isolation (`464 tests`, 6 skip, 0 fail). Verified in Run 9.2
+offline recovery, account and game isolation (`465 tests`, 0 fail, 6 skip). Verified in Run 9.2
 on the isolated stack: Spacebar 13→13, Quantum 18→18 in a new browser context,
 second account at 0; 2048 honestly skipped. **Not re-run this turn** (no live
 Supabase), and production restoration remains owner-authorized.
@@ -157,13 +165,16 @@ full origin isolation remains **BLOCKED** on a separately hosted game origin.
   `scripts/qa/run10c-ejs-save-state-verify.mjs`,
   `scripts/qa/run10c-gust-verify.mjs`,
   `tests/emulator-save-location.test.mjs`, `docs/run10c/*`, plus the 911
-  wrapper option lines and the shim tag the existing injector added to 2,759
-  wrappers.
+  wrapper option lines. `public/geegle-sw.js` and `src/main.tsx` are unchanged:
+  the service worker that scopes storage already existed and is the test's
+  asserted owner of the injection.
 - `scripts/qa/run91-apps-verify.mjs` gained an `APPS_OUT_DIR` override so this
   run records its own screenshots instead of copying the 723-line harness, and
   its Backup check reads the destination's published day book instead of a fixed
   answer.
-- `scripts/inject-storage-shim.mjs` (existing) was applied to the catalog so
-  every wrapper scopes storage to the signed-in account; it is idempotent.
+- `src/data/changelog.json` is generated by `bun run build`
+  (`scripts/generate-changelog.mjs` fetches the merged PRs), which is why the
+  committed file is the base version while the test's newest-release allowlist
+  also covers the PRs the generator currently returns (45/46).
 - Share this branch's head SHA (reported with the push) with worker A; merge is
   the owner's decision, not automatic.

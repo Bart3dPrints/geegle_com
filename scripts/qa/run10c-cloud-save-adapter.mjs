@@ -1,15 +1,19 @@
-// Run 10C — the real save adapter around a real EmulatorJS save state.
+// Run 10C — the real save adapter around a real EmulatorJS save state, driven
+// the way the application launches a game.
 //
-// The adapter is the code the player uses. This harness:
-//   1. plays the real ROM in the real wrapper, under an account, and creates a
-//      save state through the runtime's own storage;
-//   2. captures it with adapterFor(...).capture() in the unshimmed platform
-//      page, and reports the databases and bytes it read;
-//   3. restores it with adapterFor(...).restore() in a brand-new browser
-//      context, then opens the game and checks the runtime reads the state;
-//   4. opens the game under a second account and checks it sees nothing.
+//   1. open the platform at `/`, which registers the service worker that
+//      injects the per-account storage shim into every `/games/*.html`
+//      navigation (the pre-existing mechanism; no wrapper file is edited for it);
+//   2. compute the game URL with the player's own `launchPath(user)` and open
+//      it, so the game document is the one the signed-in player receives;
+//   3. play the real ROM, create a 13,832-byte state through the runtime's
+//      own storage;
+//   4. capture it with `adapterFor(...).capture()` on the platform page,
+//      restore it in a brand-new browser context, reopen the game and check the
+//      runtime reads and loads the state;
+//   5. open the game under a second account and check it sees nothing.
 //
-// A rendered page is not accepted as proof: every claim below comes from the
+// A rendered page is not accepted as proof: every claim comes from the
 // adapter's own returned values and the runtime's own storage API.
 
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -21,10 +25,11 @@ const game = 'cl1942nes';
 const path = `/games/${game}.html`;
 const userA = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
 const userB = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+const stateName = '1942 (NES).state';
 const out = 'docs/run10c/apps';
 await mkdir(out, { recursive: true });
 
-const { outputFiles: [{ text }] } = await build({
+const { outputFiles: [{ text: adapterSource }] } = await build({
   stdin: {
     resolveDir: process.cwd(),
     contents: "export { adapterFor } from './src/lib/saveAdapters.ts';",
@@ -35,40 +40,51 @@ const { outputFiles: [{ text }] } = await build({
   format: 'iife',
   globalName: 'GeegleSave',
 });
-const adapterSource = text;
-const report = { game, path, base, userA, userB, checks: {} };
 
+const report = { game, path, base, userA, userB, checks: {} };
 const browser = await chromium.launch({ headless: true });
 
-async function context() {
-  return browser.newContext({ viewport: { width: 1280, height: 800 } });
+/** A fresh context with the platform loaded and its service worker in control. */
+async function platform(ctx) {
+  const page = await ctx.newPage();
+  await page.goto(`${base}/`, { waitUntil: 'load' });
+  report.checks.controlled = await page.evaluate(async () => {
+    const ready = await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((resolve) => {
+        navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
+        setTimeout(resolve, 8000);
+      });
+    }
+    return Boolean(ready.active) && Boolean(navigator.serviceWorker.controller);
+  });
+  await page.addScriptTag({ content: adapterSource });
+  return {
+    page,
+    capture: (user) => page.evaluate(([id, path, user]) => GeegleSave.adapterFor(id, path).capture(user), [game, path, user]),
+    restore: (user, snapshot) => page.evaluate(([id, path, user, snapshot]) => GeegleSave.adapterFor(id, path).restore(user, snapshot), [game, path, user, snapshot]),
+    launchPath: (user) => page.evaluate(([id, path, user]) => GeegleSave.adapterFor(id, path).launchPath(user), [game, path, user]),
+  };
 }
 
-async function openGame(ctx, user) {
-  const page = await ctx.newPage();
-  await page.goto(`${base}${path}?geegle_profile=${user}&geegle_game=${game}`);
+/** Open the game through the player's own launch URL and wait for boot. */
+async function play(platformPage, user) {
+  const launched = `${base}${await platformPage.launchPath(user)}`;
+  const page = platformPage.page ? platformPage.page : platformPage;
+  await page.goto(launched, { waitUntil: 'load' });
   for (let attempt = 0; attempt < 120; attempt += 1) {
     if (await page.evaluate(() => Boolean(window.EJS_emulator?.started)).catch(() => false)) break;
     await page.waitForTimeout(1000);
   }
+  report.checks.shim = await page.evaluate(() => Boolean(window.__geegleStorageShim));
   return page;
 }
 
-async function platform(page) {
-  await page.goto(`${base}/`, { waitUntil: 'load' });
-  await page.addScriptTag({ content: adapterSource });
-  return {
-    capture: (user) => page.evaluate(([id, path, user]) => GeegleSave.adapterFor(id, path).capture(user), [game, path, user]),
-    restore: (user, snapshot) => page.evaluate(([id, path, user, snapshot]) => GeegleSave.adapterFor(id, path).restore(user, snapshot), [game, path, user, snapshot]),
-  };
-}
-
-const stateName = '1942 (NES).state';
-
 try {
-  // 1. Play under account A and create a state through the runtime.
-  const ctxA = await context();
-  const gameA = await openGame(ctxA, userA);
+  // 1–3. Play under account A and create a state through the runtime.
+  const ctxA = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const platformA = await platform(ctxA);
+  const gameA = await play(platformA, userA);
   report.checks.booted = await gameA.evaluate(() => Boolean(window.EJS_emulator?.started));
   report.checks.setting = await gameA.evaluate(() => window.EJS_emulator.getSettingValue('save-state-location'));
   report.checks.created = await gameA.evaluate(async (name) => {
@@ -77,29 +93,25 @@ try {
     await emulator.storage.states.put(name, state);
     return state.length;
   }, stateName);
-  report.checks.databaseNamesInGame = await gameA.evaluate(() => indexedDB.databases().then((list) => list.map((entry) => entry.name).filter((name) => /EmulatorJS/.test(name ?? ''))));
 
-  // 2. Capture with the real adapter, in the unshimmed platform page.
-  const platformA = await platform(await ctxA.newPage());
-  const snapshot = await platformA.capture(userA);
+  // 4. Capture on the platform page, then restore in a new browser context.
+  const capture = await platform(ctxA);
+  const snapshot = await capture.capture(userA);
   report.checks.captured = snapshot ? {
     format: snapshot.format,
     gameId: snapshot.gameId,
-    localStorageKeys: Object.keys(snapshot.localStorage ?? {}).length,
     databases: (snapshot.indexedDB ?? []).map((database) => ({
       name: database.name,
       stores: database.stores.map((store) => ({ name: store.name, records: store.records.length })),
     })),
   } : null;
-  report.checks.captureIsNull = snapshot === null;
   await ctxA.close();
 
-  // 3. Restore into a brand-new browser context, then open the game.
   if (snapshot) {
-    const ctxB = await context();
-    const platformB = await platform(await ctxB.newPage());
-    await platformB.restore(userA, snapshot);
-    const gameB = await openGame(ctxB, userA);
+    const ctxB = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const restore = await platform(ctxB);
+    await restore.restore(userA, snapshot);
+    const gameB = await play(restore, userA);
     report.checks.restoredGame = await gameB.evaluate(async (name) => {
       const value = await window.EJS_emulator.storage.states.get(name);
       if (!value) return { found: false };
@@ -109,15 +121,15 @@ try {
       } catch (error) {
         return { found: true, size: bytes.length, error: String(error).slice(0, 160) };
       }
-      return { found: true, size: bytes.length, loaded: true };
+      return { found: true, size: bytes.length, loaded: true, shim: Boolean(window.__geegleStorageShim) };
     }, stateName);
-    report.checks.databaseNamesAfterRestore = await gameB.evaluate(() => indexedDB.databases().then((list) => list.map((entry) => entry.name).filter((name) => /EmulatorJS/.test(name ?? ''))));
     await gameB.screenshot({ path: `${out}/cloud-save-restored.png` });
     await ctxB.close();
 
-    // 4. Another account must not see account A's state.
-    const ctxC = await context();
-    const gameC = await openGame(ctxC, userB);
+    // 5. Another account must not see account A's state.
+    const ctxC = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const other = await platform(ctxC);
+    const gameC = await play(other, userB);
     report.checks.otherAccount = await gameC.evaluate(async (name) => {
       const value = await window.EJS_emulator.storage.states.get(name);
       return value ? (value.length ?? value.byteLength ?? 'present') : null;

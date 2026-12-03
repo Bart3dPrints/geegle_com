@@ -33,11 +33,21 @@ test('every EmulatorJS wrapper is pinned and keeps save states in the browser', 
       assert.match(html.slice(at, html.indexOf('}', at)), /'save-state-location':\s*'browser'/,
         `${file} keeps save states outside the browser`);
     }
-    // The adapter captures `geegle-game:<game>:<account>:EmulatorJS-states`,
-    // so the wrapper must either load the storage shim or scope keys itself.
-    const scoped = /data-geegle-storage/.test(html) || /geegleSaveKey/.test(html);
-    assert.ok(scoped, `${file} writes save data outside the account namespace`);
   }
+});
+
+test('the service worker injects the storage shim into every game document', async () => {
+  // The shim is injected at response time (each navigation), not written into
+  // the wrappers: see public/geegle-sw.js. This is the owner of the injection.
+  const worker = await readFile(new URL('../public/geegle-sw.js', import.meta.url), 'utf8');
+  assert.match(worker, /geegle-storage-shim\.js/, 'the worker loads the shim');
+  assert.match(worker, /data-geegle-storage/, 'the injected tag is marked');
+  assert.match(worker, /\/\^\\\/games\\\/\[\^\/\]\+\\\.html\$\/i/, 'the worker intercepts game documents');
+  assert.match(worker, /request\.mode !== 'navigate'/, 'only navigations are rewritten');
+  assert.match(worker, /self\.location\.origin/, 'the tag uses an absolute origin');
+  const main = await readFile(new URL('../src/main.tsx', import.meta.url), 'utf8');
+  assert.match(main, /serviceWorker\.register\('\/geegle-sw\.js'\)/, 'the app registers the worker');
+  assert.match(main, /location\.protocol !== 'file:'/, 'file:// builds are left alone');
 });
 
 test('the captured emulator databases are the runtime persistence databases', async () => {
@@ -67,10 +77,12 @@ test('the save adapters capture and restore the emulator store', async () => {
   const { adapterFor } = await import(`data:text/javascript;base64,${Buffer.from(text).toString('base64')}`);
   const adapter = adapterFor('cl1942nes', '/games/cl1942nes.html');
   assert.ok(adapter, 'the emulator game has an adapter');
-  assert.match(adapter.launchPath('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), /geegle_profile=/);
+  const user = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+  // The launch URL the player uses is the one the service worker wraps.
+  assert.equal(adapter.launchPath(user), `/games/cl1942nes.html?geegle_profile=${user}&geegle_game=cl1942nes`);
   // Restore refuses a save that belongs to another game (no cross-game writes).
   assert.throws(
-    () => adapter.validate({ format: 'geegle-storage-v3', gameId: 'clother', localStorage: {}, indexedDB: [] }, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+    () => adapter.validate({ format: 'geegle-storage-v3', gameId: 'clother', localStorage: {}, indexedDB: [] }, user),
     /different game/,
   );
   // And refuses a database outside this account's namespace.
@@ -80,7 +92,7 @@ test('the save adapters capture and restore the emulator store', async () => {
       gameId: 'cl1942nes',
       localStorage: {},
       indexedDB: [{ name: 'EmulatorJS-states', version: 1, stores: [] }],
-    }, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+    }, user),
     /does not belong to this game/,
   );
 });
