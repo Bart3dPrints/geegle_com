@@ -511,6 +511,7 @@ try {
 
   // Pin and save from the author's own menu, then read both lists back.
   const pinTarget = a.page.locator('[data-message][data-mine="true"]', { hasText: dmLines[0] }).last();
+  const pinId = await pinTarget.getAttribute('data-message');
   const pinMenu = await openMessageMenu(a.page, pinTarget);
   await pinMenu.getByRole('menuitem', { name: /pin message/i }).click();
   await a.page.waitForTimeout(800);
@@ -529,6 +530,21 @@ try {
   await a.page.locator('[data-pinned-message]').first().waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
   const pinnedCount = await a.page.locator('[data-pinned-message]').count();
   check('a pinned message appears in the pinned list', pinnedCount > 0, `rows=${pinnedCount}`);
+  const pinnedShown = Boolean(pinId)
+    && (await a.page.locator(`[data-pinned-message="${pinId}"]`).count()) > 0;
+  const pinnedUnsend = pinId
+    ? await rpc(A.token, 'geegle_chat_unsend', { p_message: pinId })
+    : { ok: false, status: 0 };
+  let pinnedGoneLive = false;
+  for (let i = 0; i < 30; i += 1) {
+    if ((await a.page.locator(`[data-pinned-message="${pinId}"]`).count()) === 0) {
+      pinnedGoneLive = true;
+      break;
+    }
+    await a.page.waitForTimeout(500);
+  }
+  check('an open pinned list drops a removed message without a reload',
+    pinnedShown && pinnedUnsend.ok && pinnedGoneLive);
   await a.page.getByRole('button', { name: /^close$/i }).first().click({ timeout: 4000 }).catch(() => {});
 
   // Reply through the menu; the recipient must still see the original text.
@@ -847,7 +863,7 @@ try {
   await b.page.waitForTimeout(800);
   const afterLoadEarlier = await b.page.locator('[data-message]').count();
   const scrollBefore = await b.page.locator('[data-chat-thread]').evaluate((el) => el.scrollTop);
-  await b.page.waitForTimeout(11_000);
+  await b.page.waitForTimeout(21_000);
   const afterBackstop = await b.page.locator('[data-message]').count();
   const scrollAfter = await b.page.locator('[data-chat-thread]').evaluate((el) => el.scrollTop);
   check('the reconciliation backstop keeps earlier loaded pages',
@@ -872,6 +888,29 @@ try {
   }
   check('a removed message older than the newest page disappears from loaded history',
     Boolean(oldestId) && oldestUnsend.ok && oldestGone);
+
+  // The same removal while the reader is following at the bottom: the backstop
+  // must reconcile loaded history there too, not only when scrolled up.
+  await b.page.locator('[data-chat-thread]').evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  await b.page.waitForTimeout(800);
+  const secondRows = await api(
+    `/rest/v1/geegle_messages?conversation_id=eq.${historyId}&body=eq.history-1-${stamp}&select=id`,
+    { token: SERVICE, key: SERVICE },
+  );
+  const secondId = Array.isArray(secondRows.data) ? secondRows.data[0]?.id : null;
+  const secondUnsend = secondId
+    ? await rpc(B.token, 'geegle_chat_unsend', { p_message: secondId })
+    : { ok: false, status: 0 };
+  let secondGone = false;
+  for (let i = 0; i < 40; i += 1) {
+    if ((await b.page.getByText(`history-1-${stamp}`, { exact: false }).count()) === 0) {
+      secondGone = true;
+      break;
+    }
+    await b.page.waitForTimeout(500);
+  }
+  check('a removed older message disappears while the reader is at the bottom',
+    Boolean(secondId) && secondUnsend.ok && secondGone);
 
   // --- console health ----------------------------------------------------
   const noisy = [...a.errors, ...b.errors, ...m.errors].filter((line) => !/ResizeObserver|favicon/.test(line));

@@ -317,13 +317,20 @@ export function parseMessage(value: unknown): ChatMessage | null {
   };
 }
 
+/** The thread and the pagination key both order by (created_at, id). */
+export function compareMessages(a: ChatMessage, b: ChatMessage): number {
+  return a.createdAt === b.createdAt
+    ? a.id.localeCompare(b.id)
+    : a.createdAt.localeCompare(b.createdAt);
+}
+
 export function parseMessages(value: unknown): ChatMessage[] {
   if (!Array.isArray(value)) return [];
   return value
     .map(parseMessage)
     .filter((entry): entry is ChatMessage => Boolean(entry))
     // The database returns newest first; the thread reads oldest first.
-    .sort((a, b) => (a.createdAt === b.createdAt ? a.id.localeCompare(b.id) : a.createdAt.localeCompare(b.createdAt)));
+    .sort(compareMessages);
 }
 
 export function parseBackground(value: unknown): ChatBackground {
@@ -474,12 +481,10 @@ export function mergeMessageWindow(
   const kept = completeHistory
     ? []
     : current.filter(
-        (message) => !freshIds.has(message.id) && message.createdAt < oldest.createdAt,
+        (message) => !freshIds.has(message.id) && compareMessages(message, oldest) < 0,
       );
   const merged = [...kept, ...fresh];
-  merged.sort((a, b) =>
-    a.createdAt === b.createdAt ? a.id.localeCompare(b.id) : a.createdAt < b.createdAt ? -1 : 1,
-  );
+  merged.sort(compareMessages);
   return merged;
 }
 

@@ -72,3 +72,19 @@ test('a complete server history drops the removed last loaded row', () => {
     ['a', 'b'],
   );
 });
+
+test('the merge boundary compares created_at and then id', () => {
+  const current = [
+    message('older', '2026-01-01T00:00:00Z'),
+    message('a', '2026-01-02T00:00:00Z'),
+    message('z', '2026-01-02T00:00:00Z'),
+  ];
+  const fresh = [
+    message('b', '2026-01-02T00:00:00Z'),
+    message('c', '2026-01-03T00:00:00Z'),
+  ];
+  assert.deepEqual(
+    chat.mergeMessageWindow(current, fresh).map((row) => row.id),
+    ['older', 'a', 'b', 'c'],
+  );
+});

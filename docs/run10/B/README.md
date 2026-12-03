@@ -22,10 +22,10 @@ re-verified. No merge was performed.
 
 | Check | Result |
 | --- | --- |
-| Two-account browser acceptance (`scripts/qa/run10b-social.mjs`) | **64/64 PASS, exit 0** |
+| Two-account browser acceptance (`scripts/qa/run10b-social.mjs`) | **66/66 PASS, exit 0** |
 | Six previously skipped presence suites | **6/6 PASS, exit 0** |
 | Migration 0026 derivative-purge probe | **3/3 PASS + cleanup, exit 0** |
-| Unit suite | **460 pass, 1 skip, 0 fail** (461 tests, 66 files, 8,088 assertions) |
+| Unit suite | **461 pass, 1 skip, 0 fail** (462 tests, 66 files, 8,088 assertions) |
 | TypeScript (`tsc --noEmit -p tsconfig.app.json`) | exit 0 |
 | ESLint on every touched source file and the harness | exit 0 |
 | Production build (`vite build`, isolated env) | exit 0, entry ~1.14 MB / 319 kB gzip |
@@ -165,12 +165,17 @@ reader who had loaded earlier pages silently lost them on the next backstop. The
 second audit caught this; the browser run now measures it.
 
 Reconciliation now fetches the newest page, then walks older pages until it
-covers the oldest row the reader already holds (up to five extra pages). The
+covers the oldest row the reader already holds; the page bound scales with the
+loaded row count instead of a fixed five-page cap. The
 merge is windowed: rows older than a **partial** fetched window are kept, rows
 inside it that the server no longer returns are dropped, and when the server
 returns its final short page the whole loaded range is authoritative, so even a
 removed oldest row cannot survive outside the window. Scroll position is
-restored after the merge.
+restored after the merge. Every background path now takes this full-range path
+once more than one page is loaded, including a message event or backstop while
+the reader is following at the bottom; only a short thread uses the cheap
+newest-page refresh. Boundary comparisons use the same `(created_at, id)` tuple
+as server pagination, so an equal-timestamp row on the older side is not lost.
 
 Two related guards prevent background noise from a chat the reader cannot see:
 the 10-second poll skips hidden documents and unlaid-out threads, and a selected
@@ -185,9 +190,9 @@ Commands were run from `.run10b` against the isolated stack
 served at `http://127.0.0.1:4319`.
 
 ```
-node scripts/qa/run10b-social.mjs http://127.0.0.1:4319   # 64/64, exit 0
+node scripts/qa/run10b-social.mjs http://127.0.0.1:4319   # 66/66, exit 0
 bun test tests/presence-identity.test.mjs                 # 6/6, exit 0
-bun test tests                                            # 460 pass, 1 skip, 0 fail
+bun test tests                                            # 461 pass, 1 skip, 0 fail
 npx tsc --noEmit -p tsconfig.app.json                     # exit 0
 npx eslint <touched files> scripts/qa/run10b-social.mjs   # exit 0
 vite build --outDir dist-qa                               # exit 0
@@ -216,18 +221,20 @@ scrolling; the last message menu opens upward inside the viewport; no uncaught
 page errors and no failed API calls. The final section loads 32 messages, waits
 out two reconciliation backstops, confirms the earlier page and scroll position
 survive, then unsends the oldest loaded row and requires it to disappear from
-that loaded history without a reload.
+that loaded history without a reload. It then scrolls back to the bottom and
+removes the next-oldest loaded row, proving the bottom-follow path reconciles
+loaded history too.
 
 Evidence:
 
 | File | Contents |
 | --- | --- |
-| `docs/run10/B/browser-acceptance.log` | 64/64 PASS, exit 0, 2026-12-03 23:22 UTC |
+| `docs/run10/B/browser-acceptance.log` | 66/66 PASS, exit 0, 2026-12-03 23:30 UTC |
 | `docs/run10/B/presence-suites.log` | 6/6 PASS, exit 0 |
 | `docs/run10/B/derivative-purge.log` | normal edit keeps rows; author unsend purges; moderator removal purges; cleanup |
 | `docs/evidence/run10b/chat-desktop.png` | chat at 1366×768 |
 | `docs/evidence/run10b/chat-mobile.png` | chat at 390×844 |
-| `scripts/qa/run10b-social.mjs` | the 64-check harness |
+| `scripts/qa/run10b-social.mjs` | the 66-check harness |
 | `scripts/qa/run10b-purge-probe.sql` | disposable SQL probe for migration 0026 |
 
 The only ignored console noise is the pre-existing 401 on
@@ -244,7 +251,7 @@ any other 4xx/5xx fails the run.
 | Message menus stay inside the viewport | VERIFIED | Bottom message: `placement=up`, y=183, h=294 |
 | No placeholder for an unsent message | VERIFIED | Recipient's text and row are gone live; the client renders no unsent bubble (only a moderator placeholder for moderated rows, as intended) |
 | No content leak through replies | VERIFIED | Live with the reader scrolled up: original gone, `data-reply-to="unavailable"`, no text or identity in the embed |
-| No content leak through saved/pinned lists | VERIFIED | An open saved list drops the row live; server lists no longer return it; 0026 probe confirms the rows are deleted |
+| No content leak through saved/pinned lists | VERIFIED | An open saved list and an open pinned list each drop a removed row live; server lists no longer return it; 0026 probe confirms the rows are deleted |
 | No content leak through notifications | VERIFIED | An open notification centre drops the preview live; badge equals the server afterward |
 | No content leak through forwards | IMPLEMENTED BUT UNVERIFIED | A forward is a deliberate copy; when its original is removed the embed reports `Original message is no longer available`, and the client drops identity/body even from a malformed server payload. This exact path was not exercised end-to-end |
 | Unread count agrees across panel, header, tab badge and server | VERIFIED | `header=4 badge=4 server=4`; marking one read → `header=3 badge=3`; conversation read clears only its rows (`badge=1`, `messageUnread=0`) |
@@ -255,7 +262,8 @@ any other 4xx/5xx fails the run.
 | Manager moderation UI and audit history | VERIFIED | Manager opens the panel, removes a public message live, history retains the required reason; ordinary account gets 400 |
 | Loaded history survives reconciliation | VERIFIED | 30 new messages sent, one earlier page loaded (32 rows), two backstops waited out: still 32 rows and the same scroll offset |
 | A removed row older than the newest page leaves loaded history | VERIFIED | The oldest of 32 loaded rows is unsent; the next backstop drops it without a reload (complete-history merge) |
-| Chat/message features: reply, edit, unsend, typing, reaction, delete-for-me, save, pin, groups, block | VERIFIED | Each observed in the other browser or in the server list during the 64-check run |
+| A removed older message leaves loaded history at the bottom | VERIFIED | Scrolls back to the bottom and unsends the next-oldest loaded row; the backstop drops it without a reload |
+| Chat/message features: reply, edit, unsend, typing, reaction, delete-for-me, save, pin, groups, block | VERIFIED | Each observed in the other browser or in the server list during the 66-check run |
 | Concurrent DM acknowledgements | VERIFIED | 16 simultaneous acks from both accounts, all 200; serialized per conversation in 0026 |
 | Migration 0026 applied and probed | VERIFIED on the isolated stack only | Applied with `ON_ERROR_STOP=1`; four manifest probes; purge probe passes |
 | Migration 0026 applied to production | BLOCKED | Not authorized; production untouched |
@@ -319,7 +327,7 @@ docker exec -i supabase_db_geegle-run8-qa psql -U postgres -d postgres \
 ```sh
 cd .run10b
 bun install
-bun test tests                                   # 460 pass, 1 skip, 0 fail
+bun test tests                                   # 461 pass, 1 skip, 0 fail
 npx tsc --noEmit -p tsconfig.app.json
 npx eslint src/App.tsx src/components/Chat.tsx src/components/Friends.tsx \
   src/components/Notifications.tsx src/hooks/useSocialPresence.ts \
@@ -357,6 +365,11 @@ project ref.
   does not retract an already-sent copy. That is normal chat semantics and is
   called out rather than hidden.
 - **Public uploads are intentionally unavailable**, so no upload path is tested.
+- **The stale-selection guard is not separately browser-verified.** The history
+  section returns to chat with a fresh mount so the run contains no expected
+  `conversation_not_found` refusal burst. The guard that drops an unreadable or
+  unlisted selection is implemented and type/lint checked, but a dedicated
+  no-reload assertion for it is not in the suite.
 - The SQL purge probe runs as `postgres`, so it proves trigger semantics, not
   client permissions. The browser run covers the authenticated author and
   manager paths (including the ordinary-account 400).

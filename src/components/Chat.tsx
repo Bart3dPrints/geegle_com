@@ -71,6 +71,7 @@ import {
   loadModerationQueue,
   loadConversations,
   loadMessages,
+  compareMessages,
   mergeMessageWindow,
   loadPinnedMessages,
   loadSavedMessages,
@@ -965,10 +966,13 @@ export function Chat({
     let completeHistory = rows.length < 30;
     // If the reader has paged back, fetch the pages that cover what is loaded:
     // a removal in older history must disappear too, and merging only the
-    // newest page would leave it. At most five extra pages (180 rows).
+    // newest page would leave it. The bound derives from the loaded row count
+    // (plus two pages for rows removed since), so a deep removal is not hidden
+    // behind a fixed cap.
     const oldestLoaded = stateRef.current.messages[0];
-    for (let page = 0; page < 5 && rows.length === 30 && oldestLoaded; page += 1) {
-      if (!rows[0] || rows[0].createdAt <= oldestLoaded.createdAt) break;
+    const pageLimit = Math.ceil(stateRef.current.messages.length / 30) + 2;
+    for (let page = 0; page < pageLimit && rows.length === 30 && oldestLoaded; page += 1) {
+      if (!rows[0] || compareMessages(rows[0], oldestLoaded) <= 0) break;
       const older = await loadMessages(id, { createdAt: rows[0].createdAt, id: rows[0].id }, 30);
       if (!older.ok) break;
       if (!older.data?.length) {
@@ -1069,7 +1073,10 @@ export function Chat({
         // reading earlier messages keeps their place and gets a badge instead;
         // the patch above has already removed any revoked text for them.
         if (current.selectedId && current.loadedId === current.selectedId) {
-          if (current.atBottom) {
+          // Follow new messages at the bottom only while there is no loaded
+          // older history; otherwise reconcile the whole range so an older
+          // removal cannot survive behind a partial newest-page merge.
+          if (current.atBottom && current.messages.length <= 30) {
             void loadThread(current.selectedId);
           } else if (messageDirty.current) {
             // The event may not carry enough to patch by id; re-read the open
@@ -1098,10 +1105,10 @@ export function Chat({
     if (!userId) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState !== 'visible') return;
-        // A hidden tab keeps the component mounted in some layouts; hidden
-        // chat must not poll a conversation nobody can see.
-        const element = threadRef.current;
-        if (!element || element.getClientRects().length === 0) return;
+      // A hidden tab keeps the component mounted in some layouts; hidden
+      // chat must not poll a conversation nobody can see.
+      const element = threadRef.current;
+      if (!element || element.getClientRects().length === 0) return;
       const current = stateRef.current;
       // An open picker is as visible as the thread; keep it reconciled even
       // when the removal event is not delivered.
@@ -1114,8 +1121,11 @@ export function Chat({
         void loadPinnedMessages(current.selectedId).then(setPinnedList);
       }
       if (!current.selectedId || current.loadedId !== current.selectedId) return;
-      if (current.atBottom) void loadThread(current.selectedId);
-      else void reconcileThread(current.selectedId);
+      // Reconcile the whole loaded range when the reader holds older pages.
+      // Running the newest-page loader at the bottom would leave an older
+      // removal in place, which is exactly what this backstop must prevent.
+      if (current.messages.length > 30) void reconcileThread(current.selectedId);
+      else void loadThread(current.selectedId);
     }, 10_000);
     return () => window.clearInterval(timer);
   }, [userId, loadThread, reconcileThread]);
