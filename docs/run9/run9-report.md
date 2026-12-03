@@ -247,43 +247,25 @@ steps are in `production-rollout.md`.
 
 ## 8. Verification actually run
 
-| Check | Command | Result |
-|---|---|---|
-| Typecheck | `npm run typecheck` | exit 0 |
-| Lint | `npm run lint` | 0 errors, 3 pre-existing react-refresh warnings |
-| Unit/integration | `bun test tests` | 447 tests: 441 pass, 6 skip, 0 fail, 8088 assertions |
-| Production build | `npm run build` | exit 0; entry ~1,137 kB / **~317 kB gzip** |
-| Offline build | `npm run build:offline` | exit 0; 1.44 MB single HTML |
-| Migration rehearsal | `bash scripts/qa/run82-rehearsal.sh` | 25/25 both shapes; unrelated unchanged; exit 0 |
-| `file://` boot | Playwright `file://` URL | full guest library, local game, exit, no JS errors |
-| Production read-only | Supabase integration | 18/22 table split, 37/8 function split, 6 legacy rows, counts above |
-| Production site reachable | `curl -I` + Playwright | HTTP 200, title Geegle, V1.5.0; Run 9 not deployed |
+The Run 9 baseline table is retained in git history. Current Run 9.2 counts and
+commands are in section 11.5: **450 tests, 450 pass, 0 fail**, typecheck 0, lint
+0 errors, build 317.29 kB gzip, offline 1.44 MB, plus the two-account suites.
 
 ## 9. Not verified / remaining gates
 
-- No signed-in, second-account, Realtime, presence, chat, moderation, ratings,
-  notes, collections or cloud-save restoration tests in this run. The six
-  presence tests remain skipped and are not claimed as passing.
-- No physical Chromebook. No mobile/Chromebook hardware performance claim.
-- No production migration, function deployment, merge or site deploy.
-- GUST cannot be integrated from the supplied files; this is a hard blocker,
-  not a missing implementation detail.
-- Bundled games run same-origin with Geegle. The storage guard hides auth keys,
-  but a malicious bundled game can read non-auth `localStorage` and the parent
-  DOM. A separate game origin (or sandbox plus a storage bridge) is required for
-  a full fix; this is an owner gate, not a completed control.
-- The current production build is V1.5.0; screenshots of the new player are from
-  the local Run 9 branch. Do not describe production as running Run 9.
-- One legacy `cl1` request fails; gameplay still renders and is playable.
+See section 11.7 for the current list. The Run 9 baseline gaps (no signed-in
+chat, no cloud-save restore, six skipped presence tests) are closed in the
+isolated environment; EmulatorJS reload, browser manager moderation,
+ratings/collections/notes, origin isolation, physical Chromebook testing and the
+production rollout remain open.
 
 ## 10. Delivery
 
-Recommended release PR: this branch (`run9/complete`), after owner review of the
-production migration gate. Do not merge or deploy automatically. Final audited
-code candidate: `60d3eb5a4e1bad6adb2e4d621f163d5da658d8f5`; the documentation
-commit sits on top of it. The handoff file cannot contain the SHA of the commit
-that contains it.
-
+Current candidate: this `run9/complete` head and PR #43. The exact audited SHA is
+recorded in `audit-handoff.md` and the PR description; a commit cannot contain
+its own SHA. Do not merge or deploy automatically. Production migrations, the
+Geegle-scoped backup and the frontend deployment require explicit owner
+authorization.
 
 ## 11. Run 9.2 completion (3 December 2026)
 
@@ -335,8 +317,8 @@ skipping: **6/6**.
 |---|---|
 | Typecheck | exit 0 |
 | Lint | 0 errors, 3 pre-existing warnings |
-| Unit/integration | **449 pass, 0 skip, 0 fail**, 8,088 assertions |
-| Production build | exit 0; 1,137.37 kB / **317.30 kB gzip** entry |
+| Unit/integration | **450 pass, 0 skip, 0 fail**, 8,088 assertions |
+| Production build | exit 0; 1,137.37 kB / **317.29 kB gzip** entry |
 | Offline build | exit 0; 1.44 MB `Geegle-offline.html` |
 | Presence (live DB) | 6/6 |
 | Realtime, two accounts | 15/15 (presence, message without refresh, typing, Seen, notification, reconnect, isolation) |

@@ -1,4 +1,9 @@
-// Genuine gameplay cloud-save verification on the live site.
+// Genuine gameplay cloud-save verification against an explicit target.
+//
+// Never infers a target: GEEGLE_PROD_BASE is required. A production host also
+// requires ALLOW_PRODUCTION_WRITES=1, because this script creates disposable
+// accounts and saves. Local QA uses the local Supabase URL/key from
+// .env.qa.local; production must be an explicit, authorized run.
 //
 // A game is only checked end to end when it writes storage of its own while
 // being played. If it stores nothing (some wrappers keep progress in memory
@@ -11,10 +16,16 @@
 // browser, sign in again, launch the game and compare what the game itself shows
 // with what it showed before the profile was destroyed.
 //
-// A second phase exercises the manual controls (save, restore, export, import,
-// invalid import, other-game import, offline upload and recovery).
+// A second phase exercises automatic sync, export/import validation and offline
+// recovery; Run 9 has no "save now" or "restore" toolbar button. Reset is
+// confirmed unavailable until verified support is recorded.
 //
-// Usage: node --env-file=.env.prod.local scripts/qa/production-cloud-saves.mjs
+// Local QA:
+//   GEEGLE_PROD_BASE=http://127.0.0.1:4318 \
+//   node --env-file=.env.qa.local scripts/qa/production-cloud-saves.mjs
+// Production (only with explicit authorization):
+//   GEEGLE_PROD_BASE=https://<authorized-host> ALLOW_PRODUCTION_WRITES=1 \
+//   node --env-file=.env.prod.local scripts/qa/production-cloud-saves.mjs
 // Randomized disposable credentials; no existing account is touched.
 
 import { chromium } from 'playwright';
@@ -22,13 +33,20 @@ import { createClient } from '@supabase/supabase-js';
 import { randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const BASE = process.env.GEEGLE_PROD_BASE ?? 'https://bartisawesome.livops.app';
+const BASE = process.env.GEEGLE_PROD_BASE;
 const SUPA_URL = process.env.VITE_SUPABASE_URL;
 const SUPA_KEY = process.env.VITE_SUPABASE_ANON_KEY;
-if (!SUPA_URL || !SUPA_KEY) {
-  console.error('Missing VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (use --env-file).');
+if (!BASE || !SUPA_URL || !SUPA_KEY) {
+  console.error('Set GEEGLE_PROD_BASE and VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY explicitly (use --env-file).');
   process.exit(1);
 }
+const TARGET = new URL(BASE);
+const PRODUCTION_HOST = /(^|\.)livops\.app$/i.test(TARGET.hostname) || /(^|\.)onrender\.com$/i.test(TARGET.hostname);
+if (PRODUCTION_HOST && process.env.ALLOW_PRODUCTION_WRITES !== '1') {
+  console.error('Refusing to create accounts or saves on a production host without ALLOW_PRODUCTION_WRITES=1.');
+  process.exit(1);
+}
+console.log(`target: ${BASE} (${PRODUCTION_HOST ? 'production writes authorized' : 'local/QA'})`);
 
 const tag = randomBytes(4).toString('hex');
 const makePassword = () => `${randomBytes(12).toString('base64url')}Aa1!`;

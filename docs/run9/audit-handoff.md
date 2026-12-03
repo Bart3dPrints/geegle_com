@@ -32,7 +32,7 @@ npm run build:offline
 ```
 
 Expected: typecheck 0; lint 0 errors (3 pre-existing react-refresh warnings);
-**449 tests, 449 pass, 0 skip, 0 fail**; entry **317.30 kB gzip**; offline
+**450 tests, 450 pass, 0 skip, 0 fail**; entry **317.29 kB gzip**; offline
 **1.44 MB**. The presence tests are no longer skipped: `.env.qa.local` points at
 the isolated local Supabase stack (`geegle-run8-qa`, Kong `127.0.0.1:58321`,
 Postgres `:58322`). It is gitignored; never commit it or print its key.
@@ -83,7 +83,7 @@ pass.
    is no "Save progress to cloud" button in Run 9. Reset is correctly unavailable
    until verified support is recorded. Reject any revision that restores the old
    assertions.
-6. **Docs.** The five Run 9 documents must state the final SHA and 449/0, and
+6. **Docs.** The five Run 9 documents must state the final SHA and 450/0, and
    must not claim EmulatorJS reload, browser manager moderation, origin
    isolation or production deployment as verified.
 

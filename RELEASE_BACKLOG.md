@@ -16,8 +16,8 @@ URL and launches a local game while keeping its sibling `public/` assets.
 Run 9.2 removed Xylora completely, moved active production references to
 `https://bartisawesome.livops.app`, provisioned an isolated local Supabase QA
 stack with two disposable accounts, and closed the authenticated gaps. Verified
-locally: typecheck 0, lint 0 errors, **449 tests (449 pass, 0 skip, 0 fail)**, a
-317.30 kB gzip entry (no regression from 317.22), and a 1.44 MB offline build. Player,
+locally: typecheck 0, lint 0 errors, **450 tests (450 pass, 0 skip, 0 fail)**, a
+317.29 kB gzip entry (no regression from 317.22), and a 1.44 MB offline build. Player,
 startup, backgrounds, Everythingle, Krillion and Krillion Backup have screenshots
 and observable interaction evidence in `docs/evidence/run9/`. GUST remains
 **BLOCKED**: the supplied GUST bundles are truncated, require public WISP relays
@@ -238,10 +238,10 @@ guarantees are proven.
 
 | # | Item | Status | Notes |
 | --- | --- | --- | --- |
-| F1 | Per-game gameplay verification | NOT STARTED | Only Quantum Clicker has genuine game-level cloud-save verification. Every other title is "mechanism compatible", not verified. |
-| F2 | 914 EmulatorJS wrappers | NOT STARTED | Untested as a class. |
-| F3 | Emulator battery saves and save states | NOT STARTED | Not handled; must not be claimed. |
-| F4 | Spacebar Clicker initialisation failure | NOT STARTED | Reproducible initialisation failure; needs a player-side diagnosis. |
+| F1 | Per-game gameplay verification | PARTIAL — 2 games verified | Spacebar Clicker (13→13) and Quantum Clicker (18→18) restored their own values in fresh browser contexts on the local QA stack; every other title is mechanism-compatible, not verified. |
+| F2 | 914 EmulatorJS wrappers | PARTIAL | One shared adapter is tested per architecture; a real 4.2.3 runtime probe boots `cl1942nes` with a 13.8 KB state and account-scoped storage. No 900-wrapper playthrough. |
+| F3 | Emulator battery saves and save states | PARTIAL — runtime only | Runtime/state/storage probe passes; a full battery-save or save-state reload is still unverified and must not be claimed. |
+| F4 | Spacebar Clicker initialisation failure | RESOLVED in the shimmed player | Spacebar initialised, accepted input, wrote its key and restored counter 13 in a fresh context. No initialisation failure observed on 3 December 2026. |
 | F5 | Reset isolation | IMPLEMENTED BUT UNVERIFIED | Resetting one game must not erase another game's saves; account switching must not carry progress over. |
 | F6 | Legitimate external loading failures | DOCUMENTED | Some embeds fail for network/permission reasons; they must keep accurate error text rather than a fake success. |
 
@@ -251,7 +251,7 @@ guarantees are proven.
 | --- | --- | --- | --- |
 | G1 | Memory and network profiling | NOT STARTED | No detailed profile was taken; only the build size is known (JS 2.9 MB, CSS 55 kB). |
 | G2 | Performance settings actually reducing work | IMPLEMENTED BUT UNVERIFIED | Verify that reduced animation/blur/ambient/wallpaper settings change rendering, and that leaving a game cleans up. |
-| G3 | Xylora configuration | BLOCKED | External dependency; needs authorized owner work. Do not invent endpoints. |
+| G3 | Xylora configuration | RESOLVED — removed | Xylora was canceled and removed from catalog, proxy, artwork, wrapper, coverage and overrides; a restore exclusion and absence test prevent resurrection. |
 | G4 | Cloudflare deployment failures | BLOCKED | Historical deploy failures; no deploy was attempted in this run. |
 | G5 | Changelog contiguity | RESOLVED BY DESIGN | #28/#29 merged out of order, so PR numbers can never be contiguous again. The guard now requires the 1–23 series to be complete and no repeats. Recorded so this is not "fixed" later by deleting entries. |
 | G6 | Production migration rollout | NOT STARTED | See `docs/RUN61_CHAT_REPAIR.md` and `docs/MIGRATION_SEQUENCE.md`. Requires owner authorization, a verified backup and `SUPABASE_DB_URL`; the ordered 0009–0019 runner is `scripts/qa/apply-run61-migrations.sh`. |

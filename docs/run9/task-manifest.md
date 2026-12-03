@@ -74,4 +74,4 @@ Production was inspected read-only only. No production migration, function deplo
 | Moderation, attachments, notifications | VERIFIED at RPC/DB level | Moderation all pass; forward privacy all pass; attachments 98/98; notifications 37/37 |
 | Cloud-save gameplay | VERIFIED for Spacebar/Quantum | Fresh-context restore 13→13 and 18→18; B starts at 0; auto/export/import/offline 37/37, 1 skip (2048) |
 | Player regression | VERIFIED | 15/15 player-history and background lifecycle checks |
-| Unit/build gates | VERIFIED | 449 pass, 0 fail; typecheck 0; lint 0 errors; build 317.30 kB gzip; offline 1.44 MB |
+| Unit/build gates | VERIFIED | 450 pass, 0 fail; typecheck 0; lint 0 errors; build 317.29 kB gzip; offline 1.44 MB |
