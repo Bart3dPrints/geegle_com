@@ -376,6 +376,14 @@ await check('startup animation is on by default, skippable, and respects reduced
   report.screenshots.push('shots/startup-wordmark.png');
   await enabled.page.waitForSelector('[data-startup-animation]', { state: 'detached', timeout: 12000 });
   const seen = await enabled.page.evaluate(() => window.__startupSeen);
+  // The wordmark plays once per authorized unlock, never on an ordinary
+  // reload of an already-unlocked session. A reload must keep the preference
+  // enabled and must not start a second sequence.
+  await enabled.page.reload({ waitUntil: 'load' });
+  await enabled.page.waitForSelector('[data-primary-dock]', { timeout: 30000 });
+  await enabled.page.waitForTimeout(900);
+  const reloadMounted = (await enabled.page.locator('[data-startup-animation]').count()) > 0;
+  const stillEnabled = await enabled.page.evaluate(() => localStorage.getItem('geegle-startup-animation') !== 'false');
   await enabled.context.close();
 
   const disabled = await open({ startup: false });
@@ -411,19 +419,37 @@ await check('startup animation is on by default, skippable, and respects reduced
   await reduced.context.close();
 
   assert.equal(seen, true, 'the wordmark actually mounts by default');
+  assert.equal(reloadMounted, false, 'an ordinary reload does not replay the one-per-unlock wordmark');
+  assert.equal(stillEnabled, true, 'the enabled preference survives a reload');
   assert.ok(wordmark > 0, 'the handwritten wordmark is present');
   assert.equal(skipped, false, 'disabled skips the whole sequence');
   assert.equal(reducedSeen, false, 'reduced motion skips the sequence');
-  return { wordmarkPaths: wordmark, painted, skipped, reducedSeen };
+  return { wordmarkPaths: wordmark, painted, skipped, reducedSeen, reloadMounted, stillEnabled };
 });
 
 await check('the information menu stays on screen, does not launch, and limits guests', async () => {
   const { context, page } = await open();
   await enter(page);
   const card = page.locator('[data-card]').first();
-  await card.locator('[data-card-info-button]').click();
+  const infoButton = card.locator('[data-card-info-button]');
+  await infoButton.focus();
+  await page.keyboard.press('Enter');
   const menu = page.locator('[data-info-menu]');
   await menu.waitFor({ state: 'visible', timeout: 5000 });
+  await page.waitForTimeout(120);
+  const focusInside = await page.evaluate(() => {
+    const panel = document.querySelector('[data-info-menu]');
+    return Boolean(panel && document.activeElement && panel.contains(document.activeElement));
+  });
+  assert.equal(focusInside, true, 'focus moves into the dialog');
+  for (let step = 0; step < 24; step += 1) {
+    await page.keyboard.press('Tab');
+    const trapped = await page.evaluate(() => {
+      const panel = document.querySelector('[data-info-menu]');
+      return Boolean(panel && document.activeElement && panel.contains(document.activeElement));
+    });
+    assert.equal(trapped, true, `Tab ${step + 1} stays inside the dialog`);
+  }
   const box = await menu.boundingBox();
   const viewport = page.viewportSize();
   assert.ok(box && box.y >= 0 && box.x >= 0, 'menu starts inside the viewport');
@@ -433,8 +459,10 @@ await check('the information menu stays on screen, does not launch, and limits g
   assert.match(await menu.innerText(), /Sign in to rate games\./);
   await page.keyboard.press('Escape');
   await menu.waitFor({ state: 'hidden', timeout: 5000 });
+  const restored = await page.evaluate(() => document.activeElement?.hasAttribute('data-card-info-button') === true);
+  assert.equal(restored, true, 'focus returns to the card details button');
   await context.close();
-  return { box, viewport };
+  return { box, viewport, focusInside, restored };
 });
 
 await check('a short viewport clamps the information menu', async () => {
@@ -502,6 +530,8 @@ await check('background pauses for a game and resumes after exit', async () => {
   });
   await enter(page);
   const search = await searchFor(page, '2048');
+  await page.getByRole('tab', { name: 'Puzzle', exact: true }).click();
+  await page.waitForTimeout(300);
   const before = await signature(page);
   assert.equal(before.paused, 'false');
   await page.locator('[data-card]').first().getByRole('button', { name: /^Play / }).click();
@@ -526,6 +556,11 @@ await check('background pauses for a game and resumes after exit', async () => {
   const resumedB = await signature(page);
   assert.notEqual(resumedA.hash, resumedB.hash, 'animation resumes after closing the player');
   assert.equal(await search.inputValue(), '2048', 'player exit keeps the search term');
+  assert.equal(
+    await page.getByRole('tab', { name: 'Puzzle', exact: true }).getAttribute('aria-selected'),
+    'true',
+    'player exit keeps the category filter',
+  );
   const recent = await page.evaluate(() => JSON.parse(localStorage.getItem('geegle-recently-played') ?? '[]'));
   assert.ok(recent.includes('cl2048'), `recently played recorded the launch, saw ${recent.slice(0, 3).join(', ')}`);
   await context.close();

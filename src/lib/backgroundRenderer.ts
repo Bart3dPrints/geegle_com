@@ -7,9 +7,10 @@
 // continuous work.
 //
 // Shapes are built from measured proportions rather than decorative filters:
-// no drop shadows, no blur passes and no per-frame gradients. The only cached
-// surfaces are the aurora's vertical falloff and the pointer's soft sprite,
-// both rebuilt only when a setting changes.
+// no drop shadows, no blur passes and no per-frame gradients. The aurora's
+// vertical falloff, the pointer sprite and the colour strings are cached and
+// rebuilt only when a setting changes. Geometry that depends on the surface
+// size is rebuilt on resize, not in the draw loop.
 
 import type { InteractiveBackgroundPreset } from './interactiveBackground';
 
@@ -47,6 +48,15 @@ const MAX_DPR = 1.5;
 const MAX_PARTICLES = 110;
 const MAX_STARS = 190;
 const TAU = Math.PI * 2;
+const REFERENCE_AREA = 1100 * 700;
+
+// Static's two sweeping arc families are proportional to the surface. Keeping
+// the fractions here lets the draw loop use numbers instead of allocating
+// origin objects every frame.
+const STATIC_ARCS = [
+  { x: 0.16, y: 0.84, reach: 0.62, phase: 0 },
+  { x: 0.88, y: 0.1, reach: 0.5, phase: 1.4 },
+] as const;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -125,8 +135,11 @@ export class BackgroundScene {
   private pointerY = 0;
   private pointerActive = false;
   private contourPhase: number[] = [0, 2.1, 4.2, 5.9];
-  /** Cached rgba() strings so the draw loop does not allocate colour text. */
-  private colorCache = new Map<string, string>();
+  private contourWidth = 0;
+  private contourHeight = 0;
+  private contourCenters: { x: number; y: number; radius: number }[] = [];
+  /** Quantised alpha to rgba string: one array lookup, no string key. */
+  private colorCache: string[] = [];
   private colorCacheAccent = '';
   private auroraGradient: CanvasGradient | null = null;
   private auroraGradientKey = '';
@@ -159,7 +172,7 @@ export class BackgroundScene {
     this.options = next;
     if (accentChanged) {
       this.sprites = [];
-      this.colorCache.clear();
+      this.colorCache = [];
       this.auroraGradient = null;
     }
     if (accentChanged || presetChanged) this.sprites = [];
@@ -172,22 +185,14 @@ export class BackgroundScene {
     this.pointerActive = active;
   }
 
-  /** Cached colour text, keyed by alpha rounded to three decimals. */
+  /** Cached colour text, quantised to 256 alpha steps. */
   private color(alpha: number): string {
-    const safe = Math.max(0, Math.min(1, alpha));
-    if (this.colorCacheAccent !== this.options.accent) {
-      this.colorCache.clear();
+    const index = Math.round(Math.max(0, Math.min(1, alpha)) * 255);
+    if (this.colorCacheAccent !== this.options.accent || this.colorCache.length === 0) {
+      this.colorCache = Array.from({ length: 256 }, (_, step) => rgba(this.options.accent, step / 255));
       this.colorCacheAccent = this.options.accent;
     }
-    const key = safe.toFixed(3);
-    const cached = this.colorCache.get(key);
-    if (cached) return cached;
-    const value = rgba(this.options.accent, safe);
-    // The alpha set is small and bounded; clear rather than grow if a caller
-    // ever produces an unbounded ramp.
-    if (this.colorCache.size > 96) this.colorCache.clear();
-    this.colorCache.set(key, value);
-    return value;
+    return this.colorCache[index];
   }
 
   private rebuild(): void {
@@ -201,8 +206,10 @@ export class BackgroundScene {
       this.particleHeight = this.height;
       // Stratified jitter: one candidate per cell keeps points apart, so the
       // network reads as an even field instead of a few dense clumps joined by
-      // long, empty chains.
-      const count = Math.round(clamp(18 + density * 82, 18, MAX_PARTICLES));
+      // long, empty chains. Small surfaces (the settings preview) get a
+      // proportionally smaller field so they do not become a full-mesh web.
+      const areaScale = clamp((this.width * this.height) / REFERENCE_AREA, 0.45, 1);
+      const count = Math.round(clamp((18 + density * 82) * areaScale, 18, MAX_PARTICLES));
       const columns = Math.max(1, Math.ceil(Math.sqrt(count * (this.width / Math.max(1, this.height)))));
       const rows = Math.max(1, Math.ceil(count / columns));
       const cellWidth = this.width / columns;
@@ -240,6 +247,17 @@ export class BackgroundScene {
         px: Number.NaN,
         py: Number.NaN,
       }));
+    }
+    if (this.contourWidth !== this.width || this.contourHeight !== this.height) {
+      this.contourWidth = this.width;
+      this.contourHeight = this.height;
+      const minSide = Math.min(this.width, this.height);
+      this.contourCenters = [
+        { x: this.width * 0.3, y: this.height * 0.42, radius: minSide * 0.09 },
+        { x: this.width * 0.72, y: this.height * 0.62, radius: minSide * 0.075 },
+        { x: this.width * 0.54, y: this.height * 0.22, radius: minSide * 0.055 },
+        { x: this.width * 0.18, y: this.height * 0.82, radius: minSide * 0.06 },
+      ];
     }
     // The aurora gradient depends on the surface height and the strength.
     const key = `${this.options.accent}|${this.options.dark}|${this.height}|${this.options.intensity.toFixed(2)}`;
@@ -282,7 +300,9 @@ export class BackgroundScene {
     const intensity = this.options.intensity;
     const dark = this.options.dark;
     const step = still ? 0 : delta * this.options.speed;
-    const connection = 122;
+    // A connection length tuned for the library would connect almost every
+    // pair in the short settings preview. Scale it with the surface instead.
+    const connection = 122 * clamp(Math.sqrt((this.width * this.height) / REFERENCE_AREA), 0.4, 1);
     const connectionSquared = connection * connection;
     const pointerRadius = 160;
     const pointerSquared = pointerRadius * pointerRadius;
@@ -354,9 +374,9 @@ export class BackgroundScene {
     // A curtain is brightest near its top, thins into the page and vanishes
     // before the bottom edge. Three stops keep the falloff smooth without a
     // blur pass or a large sprite.
-    gradient.addColorStop(0, this.color((dark ? 0.3 : 0.22) * intensity));
-    gradient.addColorStop(0.42, this.color((dark ? 0.17 : 0.12) * intensity));
-    gradient.addColorStop(0.78, this.color((dark ? 0.05 : 0.04) * intensity));
+    gradient.addColorStop(0, this.color((dark ? 0.42 : 0.28) * intensity));
+    gradient.addColorStop(0.42, this.color((dark ? 0.24 : 0.16) * intensity));
+    gradient.addColorStop(0.78, this.color((dark ? 0.07 : 0.05) * intensity));
     gradient.addColorStop(1, this.color(0));
     this.auroraGradient = gradient;
     return gradient;
@@ -458,18 +478,12 @@ export class BackgroundScene {
         this.contourPhase[i] += delta * this.options.speed * (0.16 + i * 0.05);
       }
     }
-    const minSide = Math.min(this.width, this.height);
     const centerCount = Math.round(1 + density * 3);
     const levels = Math.round(4 + density * 5);
-    const centers = [
-      { x: this.width * 0.3, y: this.height * 0.42, radius: minSide * 0.09 },
-      { x: this.width * 0.72, y: this.height * 0.62, radius: minSide * 0.075 },
-      { x: this.width * 0.54, y: this.height * 0.22, radius: minSide * 0.055 },
-      { x: this.width * 0.18, y: this.height * 0.82, radius: minSide * 0.06 },
-    ].slice(0, centerCount);
     context.lineWidth = 0.8;
-    for (let centerIndex = 0; centerIndex < centers.length; centerIndex += 1) {
-      const center = centers[centerIndex];
+    for (let centerIndex = 0; centerIndex < centerCount; centerIndex += 1) {
+      const center = this.contourCenters[centerIndex];
+      if (!center) continue;
       const phase = this.contourPhase[centerIndex % this.contourPhase.length];
       const px = this.pointerActive && this.options.cursor
         ? (this.pointerX - center.x) * 0.03
@@ -626,18 +640,17 @@ export class BackgroundScene {
 
     context.lineWidth = 0.65;
     context.strokeStyle = this.color((dark ? 0.2 : 0.15) * intensity);
-    const origins = [
-      { x: width * 0.16, y: height * 0.84, reach: minSide * 0.62, phase: 0 },
-      { x: width * 0.88, y: height * 0.1, reach: minSide * 0.5, phase: 1.4 },
-    ];
     const rings = Math.round(9 + density * 5);
-    for (const origin of origins) {
+    for (const origin of STATIC_ARCS) {
+      const originX = width * origin.x;
+      const originY = height * origin.y;
+      const reach = minSide * origin.reach;
       for (let ring = 1; ring <= rings; ring += 1) {
-        const radius = (ring / rings) * origin.reach;
+        const radius = (ring / rings) * reach;
         context.beginPath();
         // Arc only: a full circle would read as a target, while a sweeping arc
         // stays a compositional line.
-        context.arc(origin.x, origin.y, radius, -0.35 + origin.phase, Math.PI * 1.25 + origin.phase);
+        context.arc(originX, originY, radius, -0.35 + origin.phase, Math.PI * 1.25 + origin.phase);
         context.stroke();
       }
     }

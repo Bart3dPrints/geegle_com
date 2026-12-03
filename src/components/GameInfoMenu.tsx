@@ -98,6 +98,9 @@ export function GameInfoMenu({
   onClose: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const openedAt = useRef(typeof performance === 'undefined' ? 0 : performance.now());
   const [nickname, setNickname] = useState(actions.nickname ?? '');
   const [note, setNote] = useState(actions.note ?? '');
@@ -139,35 +142,66 @@ export function GameInfoMenu({
     };
   }, [menuSignedIn, onResolveReset]);
 
-  // Escape closes; a pointer press outside closes. A page scroll closes so the
-  // panel never floats away from its card, but scrolling inside the panel (the
-  // notes textarea, a long action list) must never close it and lose a note.
+  // The menu is a modal surface: move focus into it, keep Tab inside it, and
+  // hand focus back to the card button that opened it. Escape and outside
+  // presses close it. A page scroll closes so the panel never floats away from
+  // its card, but scrolling inside the panel (the notes textarea, a long action
+  // list) must never close it and lose a note.
   useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 0);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     const onPointer = (event: PointerEvent) => {
-      if (!panelRef.current?.contains(event.target as Node)) onClose();
+      if (!panelRef.current?.contains(event.target as Node)) onCloseRef.current();
     };
     const onScroll = (event: Event) => {
       if (panelRef.current?.contains(event.target as Node)) return;
       // The scroll that brings the clicked card into view can arrive a tick
       // after this panel mounts; ignore that one instead of closing instantly.
       if (performance.now() - openedAt.current < 300) return;
-      onClose();
+      onCloseRef.current();
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer, true);
     window.addEventListener('scroll', onScroll, true);
     return () => {
+      window.clearTimeout(focusTimer);
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onPointer, true);
       window.removeEventListener('scroll', onScroll, true);
+      // The card button is still mounted when the menu closes; returning focus
+      // there keeps keyboard navigation on the game the visitor was viewing.
+      previous?.focus();
     };
-  }, [onClose]);
+  }, []);
 
   const width = Math.min(340, Math.max(280, anchor.width));
   const left = Math.min(
@@ -233,8 +267,10 @@ export function GameInfoMenu({
     <div
       ref={panelRef}
       role="dialog"
+      aria-modal="true"
       aria-label={`${game.title} details`}
       data-info-menu={game.id}
+      tabIndex={-1}
       className="card fixed z-[60] flex flex-col overflow-hidden p-0 shadow-xl"
       style={{ width, left, top, maxHeight: panelHeight }}
       onClick={(event) => event.stopPropagation()}
@@ -256,7 +292,7 @@ export function GameInfoMenu({
             {destinationOf(game)}{game.source ? ` · ${game.source}` : ''}
           </p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close details" className="rounded p-1 hover:bg-[var(--geegle-elevated)]">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close details" className="rounded p-1 hover:bg-[var(--geegle-elevated)]">
           <X size={15} />
         </button>
       </div>

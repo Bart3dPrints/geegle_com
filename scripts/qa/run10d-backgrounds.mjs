@@ -133,7 +133,7 @@ const data = await page.evaluate(async () => {
     return { canvas, scene };
   };
   const snapshot = (canvas) => canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.slice();
-  const controls = { stillRepeatable: {}, animates: {}, densityChanges: {}, cursorChanges: {}, intensityChanges: {}, colorChanges: {} };
+  const controls = { stillRepeatable: {}, animates: {}, densityChanges: {}, cursorChanges: {}, intensityChanges: {}, colorChanges: {}, speedChanges: {} };
   for (const preset of presets) {
     const { canvas, scene } = makeScene(preset);
     scene.draw(1000, true);
@@ -197,6 +197,33 @@ const data = await page.evaluate(async () => {
     const cyan = hashCanvas(canvas);
     controls.colorChanges[preset] = strong.hash !== cyan.hash && cyan.ink > 0;
   }
+  // Animation speed must change the amount of motion, not just exist. Particle
+  // displacement is measured over the same one-second step at two speeds; the
+  // grid is deterministic, so the same scene can be redrawn at each speed.
+  const particleSpeed = (speed) => {
+    const { scene } = makeScene('particles', { speed });
+    scene.draw(1000, false);
+    const before = scene.particles.map((particle) => ({ x: particle.x, y: particle.y }));
+    scene.draw(2000, false);
+    const total = scene.particles.reduce((sum, particle, index) => {
+      const dx = particle.x - before[index].x;
+      const dy = particle.y - before[index].y;
+      return sum + Math.hypot(dx, dy);
+    }, 0);
+    return total / Math.max(1, scene.particles.length);
+  };
+  const slowMove = particleSpeed(0.2);
+  const fastMove = particleSpeed(1);
+  controls.speedChanges.particles = fastMove > slowMove * 2.5;
+
+  const { canvas: gridCanvas, scene: gridScene } = makeScene('grid', { speed: 0.1 });
+  gridScene.draw(1000, false);
+  const slowGrid = hashCanvas(gridCanvas);
+  gridScene.configure({ preset: 'grid', intensity: 0.8, speed: 1, density: 0.6, cursor: false, accent: '#9ca3af', dark: true });
+  gridScene.draw(1000, false);
+  const fastGrid = hashCanvas(gridCanvas);
+  controls.speedChanges.grid = slowGrid.hash !== fastGrid.hash;
+
   const interactive = ['particles', 'contour', 'grid', 'starfield'];
   const cursorHonest = interactive.every((preset) => controls.cursorChanges[preset])
     && ['aurora', 'static'].every((preset) => !controls.cursorChanges[preset]);

@@ -35,15 +35,18 @@ reported with the delivery.
     flat scatter.
   - Aurora is two soft ribbon curtains; contour is nested topographic curves;
     grid is a perspective field with pointer lean; particles is a sparse
-    network with distance-faded links.
+    network with distance-faded links. The settings preview scales particle
+    count and link distance to its surface, so it does not become a full mesh.
 - No proprietary artwork or code was copied. No generated wallpaper was added.
 - `readableAccent()` darkens the accent for light surfaces so light-mode
   particles/contours remain legible without a glow.
 - DPR is capped at 1.5. Particle count is capped at 110, stars at 190. Density
-  changes the actual particle/star count and the static/grid pitch. No objects
-  are allocated inside the frame loop.
-- Half-resolution scratch canvases are used for aurora; their gradients are
-  cached by accent/dark/height/intensity.
+  changes the actual particle/star count and the static/grid pitch. Geometry is
+  rebuilt on resize and colour strings are quantised and cached, so the draw
+  methods do not build app-level arrays or rgba strings per frame.
+- Aurora uses a cached linear gradient keyed by accent/dark/height/intensity.
+  There is no offscreen/scratch canvas; the layered curtain strips are painted
+  directly on the shared canvas.
 - The canvas host is `pointer-events: none`; it is never the hit target.
 - `InteractiveBackground.tsx` now redraws one still frame when settings change
   while motion is frozen (Static, reduced motion, low-end). Controls are no
@@ -89,7 +92,8 @@ reported with the delivery.
   shows a field-level `role="alert"` instead of pretending to save.
 - Information menu: height and top are clamped to the viewport, including a
   1000×420 viewport; opening it never mounts a game iframe; guests see the
-  sign-in restriction.
+  sign-in restriction. The dialog now takes focus on open, traps Tab, and
+  restores focus to the card's Details button on Escape/close.
 - Exactly one primary dock, queue control, collections control, library view
   toggle and sort control are present.
 
@@ -140,8 +144,8 @@ reported with the delivery.
 | --- | --- | --- | --- |
 | 1 | Six presets preserved and visually reviewed | **VERIFIED** | 18 PNGs in `docs/evidence/run10/backgrounds/`; all six render in-app |
 | 1 | Professional, restrained redesign | **VERIFIED (VISUAL)** | Renderer art reviewed in light/dark and in-app screenshots |
-| 2 | Every background control changes output | **VERIFIED** | `backgrounds.json`: density/colour/intensity/static all true; cursor true for the four cursor presets and honestly false for Aurora/Static |
-| 2 | Guest persistence and reload | **VERIFIED** | 16-check audit: stored settings, preset after reload, guest favorites/recent |
+| 2 | Every background control changes output | **VERIFIED** | `backgrounds.json`: density/colour/intensity/static all true; speed changes particle displacement and grid scroll; cursor true for the four cursor presets and honestly false for Aurora/Static |
+| 2 | Guest persistence and reload | **VERIFIED** | 17-check audit: stored settings, preset after reload, guest favorites/recent |
 | 2 | Authenticated persistence, cross-device, isolation | **BLOCKED** | No isolated QA credentials were available; production was not used |
 | 2 | Custom wallpapers preserved | **VERIFIED** | Run 7F appearance suite: upload paints, Remove clears |
 | 3 | One renderer, pause/resume, hidden tab, disabled stop | **VERIFIED** | Shared `BackgroundScene`; game pause, simulated visibility pause and resume checks |
@@ -158,7 +162,7 @@ reported with the delivery.
 | 5 | Landing customization, clock/date preserved | **VERIFIED (REGRESSION)** | Existing Run 7F/9 suites and landing checks remain green; no landing code changed |
 | 6 | Ratings 1–5, update/remove, aggregate, persistence | **BLOCKED (LIVE)** | Rating RPC paths and guest restriction are present and unit-covered; no authenticated QA session to exercise writes |
 | 6 | Menu inside viewport, no accidental launch | **VERIFIED** | 1440×900 and 1000×420; no iframe on open |
-| 6 | Guest restrictions, Escape/focus | **VERIFIED** | "Sign in to rate games."; Escape closes; focus returns to Settings in the tutorial check |
+| 6 | Guest restrictions, Escape/focus | **VERIFIED** | "Sign in to rate games."; dialog receives focus, 24 Tab presses stay inside, Escape returns focus to the Details button |
 | 7 | Favorites | **VERIFIED** | Browser toggle, storage, reload survival, removal |
 | 7 | Recently played | **VERIFIED** | Real launch records `cl2048`; player exit retains search |
 | 7 | Queue add and reorder | **VERIFIED (BROWSER)** | Two games added, "Move 2048 earlier" changes order |
@@ -173,9 +177,10 @@ reported with the delivery.
 | 8 | Duplicate builds / titles | **INVESTIGATED** | 12 title groups; 3 same-build duplicate imports preserved; no deletion |
 | 8 | Five missing wrappers / three incorrect SWFs | **VERIFIED** | Exactly 5 unresolved launch files remain (listed below); 3 placeholder SWF embeds and 3 dead `$1` Ruffle loads repaired; all 474 wrappers resolve |
 | 8 | Missing / placeholder artwork | **VERIFIED** | 0 broken indexed files; 25 games intentionally fall back to the neutral icon |
-| 8 | Categories, aliases, descriptions | **VERIFIED (NO REGRESSION)** | 0 uncategorized shipped rows; metadata tests and 462-test suite pass |
+| 8 | Categories and aliases | **VERIFIED (NO REGRESSION)** | 0 uncategorized shipped rows; aliases/search tests and the 462-test suite pass |
+| 8 | Descriptions | **GAP (HONESTLY IDENTIFIED)** | 0 of 2,680 legacy rows carry a description; only 3 curated apps do, and the info menu intentionally does not render them. No copy was fabricated. |
 | 9 | BTD5 ranks Bloons TD 5 first | **VERIFIED** | Real search shows `Bloons TD 5` first |
-| 9 | Query/filter preserved across grid/list and player exit | **VERIFIED** | Audit keeps `2048` after player exit; view toggle/sort checks |
+| 9 | Query/filter preserved across grid/list and player exit | **VERIFIED** | Audit keeps `2048` and the Puzzle category after player exit; grid/list and sort checks |
 | 9 | Aliases, short queries, relevance | **VERIFIED (UNIT)** | Existing search-index tests in the 462-test suite |
 | 10 | Familiar navigation, no redesign | **VERIFIED (VISUAL)** | Dock, tabs, cards and headings unchanged; only renderer and targeted menu/settings work |
 | 10 | Typography, spacing, contrast, hierarchy | **VERIFIED (VISUAL)** | Theme screenshots and contrast thresholds in Run 7F/Run 4 suites |
@@ -198,7 +203,7 @@ Run from `.run10d` unless noted.
 
 ```text
 npm run typecheck                    -> exit 0
-npm run lint                         -> exit 0, 0 errors, 6 pre-existing warnings
+npm run lint                         -> exit 0, 0 errors, 3 pre-existing warnings
 bun test tests                       -> 462 pass, 6 skip, 0 fail (468 tests, 67 files)
 npm run build                        -> exit 0; entry index-*.js 1,121.61 kB, gzip 313.90 kB
 node scripts/qa/run10d-catalog.mjs   -> exit 0; report written
@@ -230,7 +235,7 @@ download profile. They are simulated low-end conditions, not a Chromebook.
 | Longest main-thread task | 88 ms | 66 ms | **63 ms** |
 | Mounted cards (entry) | ~? | 63 | **63** |
 | Maximum mounted while scrolling | ~132 | 132 | **132** |
-| Search typing | — | 29–43 ms | **29–43 ms** |
+| Search typing | — | 29–43 ms | **28–44 ms** |
 | Heap after scroll | — | 10 MB | **10 MB** |
 | Console errors | 0 | 0 | **0** |
 
@@ -317,6 +322,10 @@ These are not claimed as working:
 6. **Live Supabase verification of the notes 500 and settings 406 fixes.**
    Both fixes live in the shared base and pass dedicated regression tests; no
    authenticated request was possible.
+7. **Catalog descriptions.** The source has no description copy for legacy
+   games, so “correct descriptions” cannot be verified without fabricating it.
+   Names and aliases are covered by the catalog/search tests. This is recorded
+   as a content gap for the owner, not silently filled.
 
 ## 8. Integration instructions for Worker A
 
