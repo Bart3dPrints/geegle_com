@@ -17,7 +17,8 @@
 --   * a manager sees the backlog and can requeue; an ordinary account cannot.
 --
 -- The edge function's storage *listing* failure path cannot be induced from SQL
--- and is covered separately by scripts/run10/attachment-edge-check.mjs.
+-- and is not exercised by this file; it requires a running edge function and an
+-- injected storage fault.
 
 \set QUIET on
 \pset tuples_only on
@@ -79,29 +80,43 @@ begin
     end if;
   end;
 
-  -- 2. Unsend queues exactly one row. The update is made as postgres because
-  --    the client cannot write message rows directly.
+  -- 2. The real author unsend RPC queues exactly one row.
+  perform set_config('request.jwt.claims', json_build_object('sub', v_a::text)::text, true);
+  set local role authenticated;
+  perform public.geegle_chat_unsend(v_msg);
   reset role;
-  -- The real unsend RPC clears the body in the same statement; the table's
-  -- constraint enforces that an unsent message carries no body.
-  update public.geegle_messages set unsent_at = now(), body = '' where id = v_msg;
   select count(*) into v_count from public.geegle_attachment_releases where path = v_path1;
   if v_count = 1 then
-    raise notice 'RUN10PASS|unsend_queues_once|unsend produced one release row';
+    raise notice 'RUN10PASS|unsend_queues_once|the author unsend RPC produced one release row';
   else
     raise notice 'RUN10FAIL|unsend_queues_once|found % release rows', v_count;
   end if;
 
-  -- 3. A concurrent moderation path must not create a second row or change the
-  --    queued state. Moderation also sets moderated_at and a moderator.
-  update public.geegle_messages
-     set moderated_at = now(), moderated_by = v_b, moderation_reason = 'run10 probe', body = ''
-   where id = v_msg;
-  select count(*) into v_count from public.geegle_attachment_releases where path = v_path1;
-  if v_count = 1 then
-    raise notice 'RUN10PASS|concurrent_unsend_moderation|moderation did not duplicate the queue row';
+  -- 3. The real manager-removal RPC is the other path to the same queue. It
+  --    must also produce exactly one row, and it must not touch the row the
+  --    author unsend already queued.
+  insert into public.geegle_messages
+    (conversation_id, author_id, body, kind, attachment_path, attachment_mime,
+     attachment_bytes, attachment_width, attachment_height)
+  values
+    (v_conv, v_a, 'run10 manager probe', 'image',
+     '10000000-0000-4000-8000-0000000000a4/probe.png', 'image/png', 68, 1, 1)
+  returning id into v_msg;
+  insert into storage.objects (bucket_id, name, owner, metadata)
+  values ('geegle-chat-attachments', '10000000-0000-4000-8000-0000000000a4/probe.png', v_a,
+          '{"size":68,"mimetype":"image/png"}'::jsonb)
+  on conflict do nothing;
+
+  perform set_config('request.jwt.claims', json_build_object('sub', v_b::text)::text, true);
+  set local role authenticated;
+  perform public.geegle_manager_unsend_message(v_msg, 'run10 probe');
+  reset role;
+  select count(*) into v_count from public.geegle_attachment_releases
+   where path in (v_path1, '10000000-0000-4000-8000-0000000000a4/probe.png');
+  if v_count = 2 then
+    raise notice 'RUN10PASS|unsend_and_moderation|both real RPCs queued one row each without duplication';
   else
-    raise notice 'RUN10FAIL|concurrent_unsend_moderation|found % release rows', v_count;
+    raise notice 'RUN10FAIL|unsend_and_moderation|found % release rows for two removed messages', v_count;
   end if;
 
   -- 4. A false completion is refused while the object exists.
@@ -138,7 +153,9 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', v_a::text)::text, true);
   set local role authenticated;
   v_result := public.geegle_complete_attachment_release('10000000-0000-4000-8000-0000000000a3/probe.png', 'storage_unavailable');
-  v_count := jsonb_array_length(public.geegle_pending_attachment_releases());
+  select count(*) into v_count
+  from jsonb_array_elements(public.geegle_pending_attachment_releases()) entry
+  where entry->>'path' = '10000000-0000-4000-8000-0000000000a3/probe.png';
   reset role;
   if v_result->>'status' = 'pending' and (v_result->>'nextAttemptAt') is not null and v_count = 0 then
     raise notice 'RUN10PASS|failure_backoff|failed release is delayed and not due yet';

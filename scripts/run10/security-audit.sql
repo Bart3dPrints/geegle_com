@@ -87,6 +87,31 @@ where not exists (
     where n.nspname = 'public' and p.proname = name
       and has_function_privilege('authenticated', p.oid, 'EXECUTE')));
 
+-- Maintenance, trigger and helper functions that were explicitly revoked from
+-- authenticated must stay revoked. 0026 preserves each function's real
+-- privilege; this check proves it did not blanket-grant them back.
+select 'FAIL|service_only_execute|' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')'
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public' and p.proname like 'geegle\_%'
+  and p.proname in (
+    'geegle_touch_updated_at','geegle_require_uid','geegle_rate_limit','geegle_pair_lock',
+    'geegle_tg_refresh_forwarded_from_message','geegle_tg_refresh_forwarded_from_hide',
+    'geegle_enforce_recovery_window','geegle_purge_expired_library',
+    'geegle_purge_expired_deleted','geegle_purge_expired_game_save_snapshots',
+    'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment')
+  and has_function_privilege('authenticated', p.oid, 'EXECUTE');
+select 'PASS|service_only_execute|maintenance and trigger functions stay closed to authenticated'
+where not exists (
+  select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'public' and p.proname like 'geegle\_%'
+    and p.proname in (
+      'geegle_touch_updated_at','geegle_require_uid','geegle_rate_limit','geegle_pair_lock',
+      'geegle_tg_refresh_forwarded_from_message','geegle_tg_refresh_forwarded_from_hide',
+      'geegle_enforce_recovery_window','geegle_purge_expired_library',
+      'geegle_purge_expired_deleted','geegle_purge_expired_game_save_snapshots',
+      'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment')
+    and has_function_privilege('authenticated', p.oid, 'EXECUTE'));
+
 --------------------------------------------------------------------------------
 -- 2. SECURITY DEFINER hygiene
 --------------------------------------------------------------------------------

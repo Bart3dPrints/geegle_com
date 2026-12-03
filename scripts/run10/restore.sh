@@ -147,6 +147,28 @@ psql_db -f - <"$BACKUP/schema.sql" || { echo "[restore] FAILED schema" >&2; exit
 { echo 'set session_replication_role = replica;'; cat "$BACKUP/data.sql"; echo 'set session_replication_role = origin;'; } \
   | psql_db -f - || { echo "[restore] FAILED data" >&2; exit 1; }
 
+# Migration ledger. The backup is authoritative for the Run 10 numbering range
+# (0001-0099) only: a committed migration writes a ledger row, so rolling it
+# back must remove that row as well or the fingerprint cannot match. Rows
+# outside the range belong to the hosting platform or the unrelated application
+# and are never touched.
+if [ -s "$BACKUP/ledger.tsv" ]; then
+  LEDGER_SQL="$(mktemp)"
+  {
+    echo 'create temp table run10_ledger_restore (version text primary key, name text);'
+    awk -F'|' '$1 ~ /^00[0-9][0-9]$/ { gsub(/\047/, "\047\047", $2); printf "insert into run10_ledger_restore (version, name) values (\047%s\047, \047%s\047);\n", $1, $2 }' "$BACKUP/ledger.tsv"
+    echo "delete from supabase_migrations.schema_migrations m where m.version ~ '^00[0-9]{2}\$' and not exists (select 1 from run10_ledger_restore r where r.version = m.version);"
+    echo 'insert into supabase_migrations.schema_migrations (version, name) select version, name from run10_ledger_restore on conflict (version) do update set name = excluded.name;'
+    echo 'drop table run10_ledger_restore;'
+  } >"$LEDGER_SQL"
+  if ! psql_db -f - <"$LEDGER_SQL"; then
+    rm -f "$LEDGER_SQL"
+    echo "[restore] FAILED migration ledger" >&2
+    exit 1
+  fi
+  rm -f "$LEDGER_SQL"
+fi
+
 # Publication membership (global object, not part of the table dump).
 if [ -s "$BACKUP/realtime.sql" ]; then
   psql_db -f - <"$BACKUP/realtime.sql" || { echo "[restore] FAILED realtime membership" >&2; exit 1; }

@@ -260,6 +260,12 @@ alter table public.geegle_profiles add column if not exists run10_bad text;
 create table if not exists public.geegle_run10_junk (id int primary key);
 insert into public.geegle_run10_junk values (1);
 update public.geegle_profiles set run10_bad = 'applied';
+-- A real runner records the applied file in the ledger in the same transaction.
+-- Without this row the rollback test would pass without exercising the ledger
+-- repair in restore.sh.
+insert into supabase_migrations.schema_migrations (version, name)
+values ('0098', '0098_run10_committed_defect.sql')
+on conflict (version) do update set name = excluded.name;
 commit;
 SQL
 if psql_db run10_fail --single-transaction -f - \
