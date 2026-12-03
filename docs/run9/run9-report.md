@@ -401,7 +401,7 @@ Thirteen behavioural tests cover the menu's save paths.
 |---|---|
 | `npm run typecheck` | exit 0 |
 | `npm run lint` | exit 0, 0 errors, 3 pre-existing warnings |
-| `bun test tests` | **462 pass, 0 fail, 0 skip** (66 files) |
+| `bun test tests` | **462 pass, 0 fail, 0 skip** in this worktree (its gitignored `.env.qa.local` enables the seven live suites); a clean checkout of the same commit is **457 pass / 7 skip / 0 fail** (464 tests, 66 files) |
 | `npm run build` | exit 0; 43 chunks; entry `index-*.js` **311.65 kB gzip** (Node zlib) |
 | `npm run build:local` | exit 0; script tag rewritten as a classic script |
 | `npm run build:offline` | exit 0; `Geegle-offline.html` **1.56 MB**, one inline module script, no external script tags |

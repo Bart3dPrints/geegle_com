@@ -38,9 +38,11 @@ npm run build:offline
 ```
 
 Expected: typecheck 0; lint 0 errors (3 pre-existing react-refresh warnings);
-**462 tests, 462 pass, 0 skip, 0 fail**; entry **311.65 kB gzip** (Node zlib on
-`dist/assets/index-*.js`; Vite's own reporter prints a different figure for the
-same file, so compare like with like); single-file offline **1.56 MB**. `npm run build:local`
+**464 tests: 462 pass, 0 skip, 0 fail in this worktree**, whose gitignored
+`.env.qa.local` enables the seven live-Supabase suites; a clean checkout without
+that file is **457 pass / 7 skip / 0 fail**. Entry **311.65 kB gzip** (Node zlib
+on `dist/assets/index-*.js`; Vite's own reporter prints a different figure for
+the same file, so compare like with like); single-file offline **1.56 MB**. `npm run build:local`
 and `npm run build:offline` both exit 0. The presence tests are no longer
 skipped: `.env.qa.local` points at the isolated local Supabase stack
 (`geegle-run8-qa`, Kong `127.0.0.1:58321`, Postgres `:58322`). It is gitignored;

@@ -3,6 +3,38 @@
 Last updated: 3 December 2026, Run 9.2
 (`run9/complete`, based on PR #41 and PR #40).
 
+## Run 10A status (3 December 2026)
+
+The integration branch now contains a conflict-free merge of `origin/main`
+(PR #44) and is published as `run10/shared-base` at
+`cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059`. PR #43 is mergeable.
+
+Run 10 added migration `0026`, which removes the implicit `PUBLIC`/`anon`
+`EXECUTE` that the chain had left on 21 Geegle functions; the anonymous surface
+is now exactly the entry gate, the visitor counter and the signup confirmation.
+The production reconciliation was re-verified read-only: 36 of 37 signatures
+match the chain, 15 bodies are intentionally replaced, one differs only by
+comments, one is the documented entry-gate hotfix, and the old two-argument
+`geegle_chat_send` is dropped by `0016`.
+
+Geegle-scoped backup, restore and rollback are implemented. The rehearsal passes
+**15/15** on 26 migrations (clean install, production-shaped upgrade with 30
+users and 33 messages, legacy ledger, fingerprint-identical restore, controlled
+failure with no partial change, rollback after a committed defect). Storage
+bytes round-trip **8/8**. Attachment queue semantics pass **10/10**. Security
+audit passes **14/14**. Typecheck 0, lint 0 errors, **461 tests pass**, build
+319.03 kB gzip.
+
+The frontend compatibility gate fails against today's production catalog (45 of
+48 RPCs missing) and passes against the upgraded catalog, so the schema must be
+applied before the frontend is deployed. The worker branches
+`run10/social-completion`, `run10/player-cloud-saves` and
+`run10/library-appearance-performance` were never published, so that integration
+remains **BLOCKED**. No production migration or deployment was performed.
+
+See `docs/run10/run10-report.md`, `docs/run10/database-reconciliation.md` and
+`docs/run10/backup-restore.md`.
+
 ## Run 9 status (2 December 2026)
 
 Run 9 replaces the player chrome with a full-viewport surface and two icon
@@ -303,7 +335,8 @@ New in this continuation:
   than edited out of fifteen third-party-derived files.
 
 Verified in this continuation: typecheck 0, lint 0 errors (3 pre-existing
-warnings), **462 tests (462 pass, 0 skip, 0 fail)**, production build exit 0,
+warnings), **464 tests — 462 pass / 0 skip / 0 fail in the QA worktree and 457
+pass / 7 skip / 0 fail in a clean checkout**, production build exit 0,
 `build:local` exit 0, offline build exit 0 at 1.56 MB, entry **311.65 kB gzip**
 (Node zlib; 310.71 before the merge, so +0.3% while absorbing #44).
 
