@@ -3,6 +3,10 @@
 Status vocabulary: **VERIFIED** (environment named), **IMPLEMENTED BUT
 UNVERIFIED**, **FAILED**, **BLOCKED**, **NOT STARTED**.
 
+> **Read `docs/run10c1/task-manifest.md` for the current state.** This file
+> describes `e332eb5`; Run 10C.1 moved the branch on (authenticated gameplay
+> cloud saves, repaired wrappers) and carries the newer statuses.
+
 - Branch: `run10/player-cloud-saves`
 - Base: worker A's shared base `cc2a1d8` (`origin/run10/shared-base`, also
   `origin/run9/complete`)

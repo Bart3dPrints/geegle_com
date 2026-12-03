@@ -1,5 +1,11 @@
 # Run 10C — applications, player and cloud saves
 
+> **Superseded by Run 10C.1 (`docs/run10c1/REPORT.md`).** The checks below
+> describe `e332eb5`, not the newer branch head. Run 10C.1 corrects two claims
+> here: `clpokemongold`'s ROM is **not** a 404 (it answers HTTP 200) and its
+> wrapper is repaired, and Spacebar Clicker's bootstrap/save path is fixed. Read
+> this file as the history of what was verified at `e332eb5`.
+
 - Branch: `run10/player-cloud-saves`
 - Shared base: `cc2a1d8` (worker A's `run10/shared-base`)
 - Environment: this machine, 2026-12-03. Chromium (Playwright bundle); local

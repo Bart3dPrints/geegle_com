@@ -1,0 +1,32 @@
+{
+  "rom": "clpokemongold",
+  "base": "http://127.0.0.1:4174",
+  "at": "2026-12-03T23:22:39.448Z",
+  "errors": [
+    "Wake Lock permission request denied"
+  ],
+  "frameUrl": "http://127.0.0.1:4174/games/clpokemongold.html?geegle_profile=aaaaaaaa-1111-4111-8111-111111111111&geegle_game=clpokemongold",
+  "runtime": {
+    "core": "gb",
+    "hasEmulator": true,
+    "canvas": {
+      "width": 1272,
+      "height": 900
+    },
+    "databases": [
+      "/data/saves",
+      "EmulatorJS-core",
+      "EmulatorJS-roms"
+    ],
+    "coreKeys": [
+      "?EJS_KEYS!",
+      "gambatte-legacy-wasm.data"
+    ],
+    "romKeys": [
+      "?EJS_KEYS!",
+      "Pokemon%20-%20Gold%20Version%20(USA%2C%20Europe)%20(SGB%20Enhanced)%20(GB%20Compatible).zip"
+    ],
+    "hasBatteryDatabase": false
+  },
+  "note": "Boot state only. Battery-save data appears after the game itself saves; hasBatteryDatabase is read from indexedDB, not asserted."
+}

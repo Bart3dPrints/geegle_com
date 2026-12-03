@@ -1,4 +1,7 @@
-// Real cloud-save round trip against the configured backend.
+// Mechanism probe: it writes its own progress key inside the game frame, so it
+// proves capture/upload/restore of account-scoped storage, not gameplay.
+// For a gameplay-written save use scripts/qa/run10c1-authenticated-cloud-saves.mjs,
+// which is the authoritative harness for that claim.
 //
 // 1. Sign in, launch 2048 (a game with verified save support), write the game's
 //    own progress key inside the game frame.
@@ -46,11 +49,13 @@ async function newSignedIn(user) {
 }
 
 async function launchGame(page) {
-  const search = page.getByRole('combobox', { name: 'Search games' });
+  const search = page.getByRole('combobox', { name: /Search games/ });
   await search.fill('2048');
   await search.press('Enter');
-  await page.waitForTimeout(300);
-  await page.locator('[data-card]').filter({ hasText: /^2048$/ }).locator('button').first().click();
+  await page.waitForTimeout(600);
+  // The card is addressed by its catalogue id: the card's text also carries the
+  // category, so a `hasText` match on the bare title never resolved.
+  await page.locator('[data-card-id="cl2048"]').first().locator('[data-card-focus]').first().click();
   await page.waitForSelector('iframe', { timeout: 30_000 });
   await page.waitForTimeout(2500);
   return page.frames().find((frame) => frame.url().includes('cl2048.html'));
