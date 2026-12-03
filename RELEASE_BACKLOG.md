@@ -116,7 +116,6 @@ guarantees are proven.
 | --- | --- | --- | --- |
 | G1 | Memory and network profiling | NOT STARTED | No detailed profile was taken; only the build size is known (JS 2.9 MB, CSS 55 kB). |
 | G2 | Performance settings actually reducing work | IMPLEMENTED BUT UNVERIFIED | Verify that reduced animation/blur/ambient/wallpaper settings change rendering, and that leaving a game cleans up. |
-| G3 | Xylora configuration | BLOCKED | External dependency; needs authorized owner work. Do not invent endpoints. |
 | G4 | Cloudflare deployment failures | BLOCKED | Historical deploy failures; no deploy was attempted in this run. |
 | G5 | Changelog contiguity | RESOLVED BY DESIGN | #28/#29 merged out of order, so PR numbers can never be contiguous again. The guard now requires the 1–23 series to be complete and no repeats. Recorded so this is not "fixed" later by deleting entries. |
 | G6 | Production migration rollout | NOT STARTED | See `docs/RUN61_CHAT_REPAIR.md` and `docs/MIGRATION_SEQUENCE.md`. Requires owner authorization, a verified backup and `SUPABASE_DB_URL`; the ordered 0009–0019 runner is `scripts/qa/apply-run61-migrations.sh`. |

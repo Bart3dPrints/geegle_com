@@ -2,9 +2,16 @@
 //
 // This is intentionally separate from GamePlayer (which owns cloud saves and is
 // coordinated with Run 7D). External content has no Geegle save, no Geegle
-// storage bridge and no address bar: it renders one destination in one iframe,
-// with a minimal way back, reload, fullscreen and (for remote sites) open in a
-// new tab. The component mounts only for the active destination.
+// storage bridge and no address bar: it renders one destination in one iframe
+// that fills the viewport.
+//
+// Minimal player chrome (Run 9.1): exactly two controls stay on screen — EXIT at
+// the top left and FULLSCREEN at the top right. Destination name, host and
+// source attribution are not repeated inside the player; they stay available in
+// the library's information menu. Reload, open-in-a-new-tab and favourite are
+// secondary actions that appear only while the pointer is over the player (or
+// when they receive keyboard focus), so they never sit on top of the
+// destination's own controls.
 
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
@@ -13,8 +20,9 @@ import {
   ExternalLink,
   Loader2,
   Maximize2,
+  Minimize2,
+  MoreHorizontal,
   RefreshCw,
-  ShieldCheck,
   Star,
 } from 'lucide-react';
 import type { GameEntry } from '../types';
@@ -22,9 +30,18 @@ import {
   externalFramePolicy,
   openExternalDestination,
 } from '../lib/externalFrame';
+import { resolvePublicPath } from '../lib/localFile';
+import {
+  playerControl,
+  playerSecondary,
+  playerSecondaryOpen,
+  playerToolsDock,
+  playerToolsTrigger,
+} from '../lib/playerChrome';
+import { usePlayerFullscreen } from '../lib/usePlayerFullscreen';
+import { usePlayerHistory } from '../lib/usePlayerHistory';
 
-const clusterButton =
-  'inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-black/60 text-white/90 backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+const clusterButton = playerControl;
 
 export function ExternalAppPlayer({
   entry,
@@ -42,11 +59,35 @@ export function ExternalAppPlayer({
   const rawUrl = entry?.path ?? proxy?.url ?? '';
   const title = entry?.title ?? proxy?.title ?? 'External app';
   const policy = externalFramePolicy(rawUrl);
+  const containerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
   const [nonce, setNonce] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
   const [probeFailed, setProbeFailed] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const { isFullscreen, toggleFullscreen } = usePlayerFullscreen(containerRef);
+  // Browser Back closes the player onto the library, like EXIT.
+  usePlayerHistory(onExit);
+
+  // Close the tools when the player moves on: a tap elsewhere in Geegle, or a
+  // click/tap that focuses the destination iframe. The second case is why
+  // window blur is watched too — pointer events inside a cross-origin frame
+  // never reach this document.
+  useEffect(() => {
+    if (!toolsOpen) return;
+    const close = (event: PointerEvent) => {
+      if (!toolsRef.current?.contains(event.target as Node)) setToolsOpen(false);
+    };
+    const blur = () => setToolsOpen(false);
+    document.addEventListener('pointerdown', close, true);
+    window.addEventListener('blur', blur);
+    return () => {
+      document.removeEventListener('pointerdown', close, true);
+      window.removeEventListener('blur', blur);
+    };
+  }, [toolsOpen]);
 
   useEffect(() => {
     setLoaded(false);
@@ -110,18 +151,9 @@ export function ExternalAppPlayer({
     setNonce((value) => value + 1);
   };
 
-  const fullscreen = () => {
-    try {
-      void frameRef.current?.requestFullscreen?.().catch(() => {
-        /* Fullscreen can be refused by the browser or the embedding context. */
-      });
-    } catch {
-      /* Older browsers may expose fullscreen without returning a promise. */
-    }
-  };
-
   return (
     <motion.div
+      ref={containerRef}
       className="fixed inset-0 z-50 bg-neutral-950"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -133,7 +165,7 @@ export function ExternalAppPlayer({
         <iframe
           ref={frameRef}
           key={`${policy.src}:${nonce}`}
-          src={policy.src}
+          src={resolvePublicPath(policy.src)}
           title={title}
           className="h-full w-full border-0 bg-white"
           sandbox={policy.sandbox}
@@ -145,56 +177,94 @@ export function ExternalAppPlayer({
         />
       </div>
 
-      <div className="absolute bottom-3 left-3 z-20 flex min-w-0 max-w-[calc(100%-12rem)] items-center gap-2">
-        <button
-          className={clusterButton}
-          onClick={onExit}
-          aria-label="Back to library"
-          title="Back to library"
-        >
-          <ArrowLeft size={18} />
-        </button>
-        <div className="min-w-0 rounded-md border border-white/15 bg-black/60 px-3 py-1.5 text-white backdrop-blur">
-          <p className="max-w-[42vw] truncate text-sm font-medium sm:max-w-[32rem]">{title}</p>
-          <p className="flex items-center gap-1 truncate text-[11px] text-white/70">
-            <ShieldCheck size={12} aria-hidden="true" />
-            {policy.remote ? `External site · ${policy.host}` : 'Bundled app · isolated from your session'}
-          </p>
+      <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-auto absolute left-3 top-3 flex items-center gap-1.5">
+          <button
+            className={clusterButton}
+            onClick={onExit}
+            aria-label="Back to library"
+            title="Back to library"
+          >
+            <ArrowLeft size={18} />
+          </button>
         </div>
-      </div>
 
-      <div className="absolute bottom-3 right-3 z-20 flex shrink-0 items-center gap-1.5">
-        {entry && onToggleFavorite && (
+        <div className="pointer-events-auto absolute right-3 top-3 flex items-center gap-1.5">
           <button
             className={clusterButton}
-            onClick={onToggleFavorite}
-            aria-label="Toggle favorite"
-            aria-pressed={isFavorite}
-            title="Favorite"
+            onClick={toggleFullscreen}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+            aria-pressed={isFullscreen}
+            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
           >
-            <Star size={16} className={isFavorite ? 'fill-white text-white' : ''} />
+            {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
           </button>
-        )}
-        <button className={clusterButton} onClick={reload} aria-label="Reload" title="Reload">
-          <RefreshCw size={16} />
-        </button>
-        {policy.remote && (
+        </div>
+
+        <div
+          ref={toolsRef}
+          className={playerToolsDock}
+          onPointerEnter={(event) => {
+            if (event.pointerType === 'mouse') setToolsOpen(true);
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType === 'mouse') setToolsOpen(false);
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setToolsOpen(false);
+          }}
+        >
+          <div
+            className={`${playerSecondary} ${toolsOpen ? playerSecondaryOpen : ''}`}
+            data-player-secondary
+          >
+            {entry && onToggleFavorite && (
+              <button
+                className={clusterButton}
+                onClick={onToggleFavorite}
+                aria-label="Toggle favorite"
+                aria-pressed={isFavorite}
+                title="Favorite"
+              >
+                <Star size={16} className={isFavorite ? 'fill-white text-white' : ''} />
+              </button>
+            )}
+            <button className={clusterButton} onClick={reload} aria-label="Reload" title="Reload">
+              <RefreshCw size={16} />
+            </button>
+            {policy.remote && (
+              <button
+                className={clusterButton}
+                onClick={() => {
+                  // A popup blocker can refuse this; do not reload the application
+                  // as a misleading fallback for a separate action.
+                  openExternalDestination(policy.src);
+                }}
+                aria-label="Open in a new tab"
+                title="Open in a new tab"
+              >
+                <ExternalLink size={16} />
+              </button>
+            )}
+          </div>
           <button
-            className={clusterButton}
-            onClick={() => {
-              // A popup blocker can refuse this; do not reload the application
-              // as a misleading fallback for a separate action.
-              openExternalDestination(policy.src);
+            type="button"
+            className={playerToolsTrigger}
+            aria-label="Player tools"
+            aria-expanded={toolsOpen}
+            title="Player tools"
+            onClick={(event) => {
+              // Keyboard activation arrives as detail 0 and focus already opened
+              // the cluster; a real tap/click toggles it.
+              if (event.detail > 0) setToolsOpen((open) => !open);
             }}
-            aria-label="Open in a new tab"
-            title="Open in a new tab"
+            onFocus={(event) => {
+              if (event.currentTarget.matches(':focus-visible')) setToolsOpen(true);
+            }}
           >
-            <ExternalLink size={16} />
+            <MoreHorizontal size={16} />
           </button>
-        )}
-        <button className={clusterButton} onClick={fullscreen} aria-label="Fullscreen" title="Fullscreen">
-          <Maximize2 size={16} />
-        </button>
+        </div>
       </div>
 
       {!loaded && (

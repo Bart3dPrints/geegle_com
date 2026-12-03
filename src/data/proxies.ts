@@ -93,20 +93,6 @@ export const PROXY_SERVICES: ProxyService[] = [
   // its id is simply never read again; favourites and other stored ids are
   // untouched, so nothing else is lost.
   {
-    // Xylora's only known address stopped resolving (NXDOMAIN on 2026-11-27),
-    // so the endpoint is disabled rather than launched into a dead host. The
-    // card and its artwork stay in place.
-    id: 'xylora',
-    name: 'Xylora',
-    endpoints: [{
-      label: 'Server 1',
-      url: '/games/xylora.html',
-      verified: true,
-      available: false,
-      unavailableReason: 'This service’s address no longer resolves (checked 2026-11-27).',
-    }],
-  },
-  {
     id: 'backup',
     name: 'Backup Proxies',
     endpoints: [

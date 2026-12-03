@@ -40,13 +40,22 @@ than relying on this gate. The separate `verify-entry-password` Edge Function
 is not used by the current frontend; do not deploy it as a substitute for the
 RPC without updating and testing the client and schema together.
 
-## Render deployment
+## Deployment
 
+- Production website: `https://bartisawesome.livops.app` (the Render services
+  named in older notes are suspended and are not production).
 - Build command: `npm ci && npm run build`
 - Publish directory: `dist`
 - Environment: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
 - Confirm the required Geegle migrations are applied before publishing a build
   that uses cloud-save revisions. Production migration and rollout require approval.
+
+## Running from disk (`file://`)
+
+A copy opened by double-clicking `index.html` cannot load ES modules, so the
+normal build does not run from disk. `npm run build:local` writes `dist-local/`
+with relative asset paths, one classic script and no service worker; open
+`dist-local/index.html` directly in a browser. The deployed build is unchanged.
 
 ## Layout
 

@@ -9,9 +9,12 @@ export const PROXY_NOTICE_TEXT =
   'These are third-party sites outside Geegle’s control; ignore and exit any pop-ups or redirects. They cannot read your Geegle account or saves.';
 
 export function ProxyNotice({
+  destination,
   onConfirm,
   onCancel,
 }: {
+  /** The server address the player will open. */
+  destination?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }) {
@@ -53,9 +56,18 @@ export function ProxyNotice({
         exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
         transition={{ duration: reduceMotion ? 0 : 0.16, ease: 'easeOut' }}
       >
-        <p id="proxy-notice-text" className="mb-5 text-sm">
+        <p id="proxy-notice-text" className="mb-3 text-sm">
           {PROXY_NOTICE_TEXT}
         </p>
+        {destination && (
+          <p
+            className="mb-5 break-all text-xs text-neutral-600 dark:text-neutral-400"
+            data-proxy-destination
+          >
+            <span className="font-medium">Destination: </span>
+            {destination}
+          </p>
+        )}
         <div className="flex justify-end gap-2">
           <button className="btn-secondary" onClick={onCancel}>
             Cancel

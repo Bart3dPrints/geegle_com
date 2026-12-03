@@ -9,6 +9,7 @@ import { motion } from 'motion/react';
 import {
   Star,
   ArrowLeft,
+  MoreHorizontal,
   Maximize2,
   Minimize2,
   Loader2,
@@ -27,7 +28,17 @@ import {
 import type { GameEntry } from '../types';
 import { attemptsAutomaticSave, saveSupportFor } from '../lib/saveManifest';
 import { MISSING_GAME_FILES } from '../lib/resetCapability';
+import { isFileProtocol, resolvePublicPath } from '../lib/localFile';
+import {
+  playerControl,
+  playerSecondary,
+  playerSecondaryOpen,
+  playerToolsDock,
+  playerToolsTrigger,
+} from '../lib/playerChrome';
+import { usePlayerFullscreen } from '../lib/usePlayerFullscreen';
 import { tutorialStep } from '../lib/tutorialSteps';
+import { usePlayerHistory } from '../lib/usePlayerHistory';
 import {
   startCloudSync,
   type CloudSaveHandle,
@@ -94,7 +105,9 @@ export function GamePlayer({
   /** Lets the app await the final save before logout (no timing guesses). */
   registerSaveHandle?: (handle: CloudSaveHandle | null) => void;
 }) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [missingSource, setMissingSource] = useState(false);
@@ -103,7 +116,28 @@ export function GamePlayer({
   const [notice, setNotice] = useState<Notice | null>(null);
   const [lockWaiting, setLockWaiting] = useState(false);
   const [errorDismissed, setErrorDismissed] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const { isFullscreen, toggleFullscreen } = usePlayerFullscreen(containerRef);
+
+  // Close the tools when the player moves on: a tap elsewhere in Geegle, or a
+  // click/tap that focuses the game iframe. The second case is why window blur
+  // is watched too — pointer events inside a cross-origin frame never reach
+  // this document.
+  useEffect(() => {
+    if (!toolsOpen) return;
+    const close = (event: PointerEvent) => {
+      if (!toolsRef.current?.contains(event.target as Node)) setToolsOpen(false);
+    };
+    const blur = () => setToolsOpen(false);
+    document.addEventListener('pointerdown', close, true);
+    window.addEventListener('blur', blur);
+    return () => {
+      document.removeEventListener('pointerdown', close, true);
+      window.removeEventListener('blur', blur);
+    };
+  }, [toolsOpen]);
+  // Browser Back closes the player onto the library, like EXIT.
+  usePlayerHistory(onExit);
   const saveHandleRef = useRef<CloudSaveHandle | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
   const noticeIdRef = useRef(0);
@@ -138,12 +172,6 @@ export function GamePlayer({
     }, notice.ttl);
     return () => window.clearTimeout(timer);
   }, [notice]);
-
-  useEffect(() => {
-    const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener('fullscreenchange', sync);
-    return () => document.removeEventListener('fullscreenchange', sync);
-  }, []);
 
   /** EmulatorJS keeps battery saves in its in-memory FS and flushes them to
    *  IndexedDB asynchronously. Ask it to write and sync before any capture or
@@ -206,6 +234,9 @@ export function GamePlayer({
     // A static host may answer an absent /games/*.html path with its SPA shell
     // and a 200, so the audited manifest is authoritative for known gaps.
     if (MISSING_GAME_FILES.has(entry.id)) return false;
+    // A file:// document cannot fetch another file: the scheme is rejected.
+    // The local copy is an explicit opt-in, so give the game its chance.
+    if (isFileProtocol()) return true;
     try {
       const response = await fetch(launchPath, { method: 'HEAD', cache: 'no-store' });
       return response.status !== 404;
@@ -314,11 +345,6 @@ export function GamePlayer({
     else if (syncStatus === 'offline' && previous !== 'offline') showNotice('Offline — progress kept on this device', 'warning', 6000);
     else if (syncStatus === 'error') setErrorDismissed(false);
   }, [syncStatus, supported, showNotice]);
-
-  const goFullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
-    else frameRef.current?.requestFullscreen?.();
-  };
 
   const reloadGame = async () => {
     if (busy) return;
@@ -548,8 +574,7 @@ export function GamePlayer({
       ? 'border-amber-300/40'
       : chipTone === 'success' ? 'border-emerald-300/40' : 'border-white/20';
 
-  const clusterButton =
-    'rounded-md border border-white/15 bg-neutral-950/70 p-2 text-neutral-100 transition-colors hover:bg-neutral-800/90';
+  const clusterButton = playerControl;
   const chipAction =
     'pointer-events-auto rounded-full bg-white/10 px-2 py-0.5 font-medium text-white transition-colors hover:bg-white/20 disabled:opacity-50';
   const isGame = entry?.kind === 'game';
@@ -570,8 +595,9 @@ export function GamePlayer({
   const fullscreenButton = (
     <button
       className={clusterButton}
-      onClick={goFullscreen}
+      onClick={toggleFullscreen}
       aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+      aria-pressed={isFullscreen}
       title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
     >
       {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
@@ -680,6 +706,8 @@ export function GamePlayer({
 
   return (
     <motion.div
+      ref={containerRef}
+      data-game-player
       className="fixed inset-0 z-50 bg-neutral-950"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -744,7 +772,7 @@ export function GamePlayer({
           <iframe
             ref={frameRef}
             key={`${iframePath ?? url}:${reloadNonce}`}
-            src={(gameId ? iframePath : url) ?? undefined}
+            src={resolvePublicPath(gameId ? iframePath : url) || undefined}
             referrerPolicy="no-referrer"
             title={title ?? 'Game'}
             className="h-full w-full border-0"
@@ -763,11 +791,36 @@ export function GamePlayer({
         )}
       </div>
 
-      {isGame ? (
-        <>
-          <div className="absolute left-3 top-3 z-20 flex items-center gap-1.5">{backButton}</div>
-          <div className="absolute right-3 top-3 z-20 flex max-w-[calc(100%-4.5rem)] flex-wrap items-center justify-end gap-1.5">
-              {entry && (
+      {/* Minimal chrome: EXIT top-left and FULLSCREEN top-right are the only
+          persistent controls. Favourite, reload and the save-management
+          controls sit in the bottom-right cluster, which opens from that
+          corner's small tools target (or keyboard focus) — hovering the game
+          itself never paints Geegle buttons over it. */}
+      <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-auto absolute left-3 top-3 flex items-center gap-1.5">
+          {backButton}
+        </div>
+        <div className="pointer-events-auto absolute right-3 top-3 flex items-center gap-1.5">
+          {fullscreenButton}
+        </div>
+        <div
+          ref={toolsRef}
+          className={playerToolsDock}
+          onPointerEnter={(event) => {
+            if (event.pointerType === 'mouse') setToolsOpen(true);
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType === 'mouse') setToolsOpen(false);
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setToolsOpen(false);
+          }}
+        >
+          <div
+            className={`${playerSecondary} ${toolsOpen ? playerSecondaryOpen : ''}`}
+            data-player-secondary
+          >
+            {entry && (
               <button
                 className={clusterButton}
                 onClick={onToggleFavorite}
@@ -778,20 +831,28 @@ export function GamePlayer({
                 <Star size={16} className={isFavorite ? 'fill-neutral-100 text-neutral-100' : ''} />
               </button>
             )}
-            {saveControls}
+            {isGame && saveControls}
             {reloadButton}
-            {fullscreenButton}
           </div>
-        </>
-      ) : (
-        <>
-          <div className="absolute bottom-3 left-3 z-20 flex items-center gap-1.5">{backButton}</div>
-          <div className="absolute right-3 top-3 z-20 flex items-center gap-1.5">
-            {reloadButton}
-            {fullscreenButton}
-          </div>
-        </>
-      )}
+          <button
+            type="button"
+            className={playerToolsTrigger}
+            aria-label="Player tools"
+            aria-expanded={toolsOpen}
+            title="Player tools"
+            onClick={(event) => {
+              // Keyboard activation arrives as detail 0 and focus already opened
+              // the cluster; a real tap/click toggles it.
+              if (event.detail > 0) setToolsOpen((open) => !open);
+            }}
+            onFocus={(event) => {
+              if (event.currentTarget.matches(':focus-visible')) setToolsOpen(true);
+            }}
+          >
+            <MoreHorizontal size={16} />
+          </button>
+        </div>
+      </div>
 
       {chipText && (
         <div

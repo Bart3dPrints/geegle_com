@@ -33331,17 +33331,6 @@ export const GENERATED_CATALOG: GeneratedEntry[] = [
     "description": null
   },
   {
-    "file": "xylora.html",
-    "path": "/games/xylora.html",
-    "title": "Xylora",
-    "categories": [],
-    "aliases": [],
-    "isApp": false,
-    "hidden": true,
-    "duplicateOf": null,
-    "description": null
-  },
-  {
     "file": "clyanderesimulator.html",
     "path": "/games/clyanderesimulator.html",
     "title": "YandereSimulator",
