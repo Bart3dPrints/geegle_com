@@ -233,15 +233,22 @@ export async function saveStartupAnimation(enabled: boolean, userId: string | nu
   return updateSettings(userId, (settings) => ({ ...settings, startupAnimation: enabled }));
 }
 
+/** The device's copy of the switch, readable before any network call. */
+export function readStartupAnimationLocal(): boolean {
+  return readJson(STARTUP_ANIMATION_KEY) !== false;
+}
+
 export async function loadStartupAnimation(userId: string | null): Promise<OpResult<boolean>> {
-  const local = readJson(STARTUP_ANIMATION_KEY) !== false;
+  const local = readStartupAnimationLocal();
   if (!userId || !isSupabaseConfigured) return { ok: true, data: local };
   const { data, error } = await supabase
     .from(T.settings)
     .select('value:settings->startupAnimation')
     .eq('id', userId)
     .maybeSingle();
-  if (error) return { ok: false, error: error.message };
+  // A failed read must not silently re-enable a switch the visitor turned off:
+  // the local mirror is the fallback, with the error still reported upstream.
+  if (error) return { ok: false, error: error.message, data: local };
   return { ok: true, data: data?.value !== false };
 }
 

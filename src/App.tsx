@@ -33,6 +33,7 @@ import {
   loadRecentVisible,
   saveRecentVisible,
   loadStartupAnimation,
+  readStartupAnimationLocal,
   saveStartupAnimation,
   loadLibraryNoticeDismissed,
   saveLibraryNoticeDismissed,
@@ -409,9 +410,10 @@ export default function App() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recent, setRecent] = useState<string[]>([]);
   const [showRecent, setShowRecent] = useState(false);
-  // The startup wordmark is on by default and restored before any entry
-  // transition can run, so turning it off takes effect on the next entry.
-  const [startupAnimation, setStartupAnimation] = useState(true);
+  // The startup wordmark is on by default. The device's mirror is read before
+  // the first render, so turning it off takes effect on the next entry even
+  // before an account's settings request resolves.
+  const [startupAnimation, setStartupAnimation] = useState(readStartupAnimationLocal);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
@@ -905,6 +907,14 @@ export default function App() {
     // A password unlock queued by the entry gate is this same visit; consume it
     // so the sequence cannot play a second time.
     consumeStartupPending();
+    // A signed-in account's stored value can still be in flight. Playing the
+    // wordmark against an unknown preference is the one outcome the switch
+    // promises cannot happen, so this unlock skips it instead.
+    if (userId && !settingsLoaded) {
+      setStartupStage('off');
+      setContentReady(true);
+      return;
+    }
     if (reduceMotion || !startupAnimation) {
       setStartupStage('off');
       setContentReady(true);
@@ -916,7 +926,7 @@ export default function App() {
     // Fetch (never mount) the catalog chunk while the ink is being drawn, so
     // the library is ready the moment the wordmark hands over.
     void import('./components/Library');
-  }, [reduceMotion, startupAnimation]);
+  }, [reduceMotion, startupAnimation, userId, settingsLoaded]);
 
   // Two frames: the first commits the overlay, the second lands after it has
   // been painted. Only then may the expensive catalog work begin.
@@ -943,6 +953,12 @@ export default function App() {
       consumeStartupPending();
       return;
     }
+    // Same rule as openLibrary: never start against an account preference that
+    // has not arrived yet. The unlock is consumed rather than replayed later.
+    if (userId && !settingsLoaded) {
+      consumeStartupPending();
+      return;
+    }
     const landingVisible = showLanding;
     const trigger = () => {
       if (landingVisible) return;
@@ -953,7 +969,7 @@ export default function App() {
     };
     trigger();
     return onEntryUnlock(trigger);
-  }, [showLanding, reduceMotion, startupAnimation]);
+  }, [showLanding, reduceMotion, startupAnimation, userId, settingsLoaded]);
 
   const handleStartupAnimation = (enabled: boolean) => {
     setStartupAnimation(enabled);
