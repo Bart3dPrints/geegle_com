@@ -1042,11 +1042,13 @@ export function Chat({
     });
   }, [selectedId, loadedId, conversations, refreshConversations]);
 
-  // Delivery means the recipient's session actually received the thread.
+  // Delivery means the recipient's session actually received the thread. A
+  // message that arrives over the socket while the thread is already open is
+  // still unacknowledged, so this must run again when the thread grows.
   useEffect(() => {
     if (!selectedId || loadedId !== selectedId || selected?.kind !== 'dm') return;
     void acknowledgeMessages(selectedId, false);
-  }, [selectedId, loadedId, selected?.kind]);
+  }, [selectedId, loadedId, selected?.kind, messages.length]);
 
   // Realtime is the primary receipt transport. When the deployment has no
   // Realtime service (or the socket is down), refresh the open thread while a
@@ -1080,7 +1082,9 @@ export function Chat({
       document.removeEventListener('visibilitychange', ack);
       window.removeEventListener('focus', ack);
     };
-  }, [selectedId, loadedId, selected?.kind]);
+    // A live message in an already-open, visible thread is seen immediately;
+    // without this the sender kept "Delivered" until the reader refocused.
+  }, [selectedId, loadedId, selected?.kind, messages.length]);
 
   const backgroundConversationId =
     selected?.kind === 'dm' || selected?.kind === 'public' ? selected.id : null;

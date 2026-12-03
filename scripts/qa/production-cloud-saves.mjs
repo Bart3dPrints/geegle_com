@@ -22,7 +22,7 @@ import { createClient } from '@supabase/supabase-js';
 import { randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const BASE = process.env.GEEGLE_PROD_BASE ?? 'https://bartisawesome.onrender.com';
+const BASE = process.env.GEEGLE_PROD_BASE ?? 'https://bartisawesome.livops.app';
 const SUPA_URL = process.env.VITE_SUPABASE_URL;
 const SUPA_KEY = process.env.VITE_SUPABASE_ANON_KEY;
 if (!SUPA_URL || !SUPA_KEY) {
@@ -86,6 +86,12 @@ async function signIn(page, account, { register = false } = {}) {
 }
 
 async function signOut(page) {
+  // The Run 9 player is full-viewport; leave it before touching the header.
+  const exit = page.locator('[data-player-exit]');
+  if (await exit.count()) {
+    await exit.first().click({ force: true });
+    await page.waitForTimeout(1200);
+  }
   const back = page.getByRole('button', { name: 'Back to library' });
   if (await back.count()) {
     await back.first().click({ force: true });
@@ -109,29 +115,50 @@ async function apiFor(account) {
   return client;
 }
 
-async function launch(page, searchTerm, cardPattern) {
+async function dismissOverlays(page) {
+  // A freshly signed-in account can get a welcome/tutorial dialog; it is
+  // dismissible and must not be mistaken for a broken card.
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const overlay = page.locator('div.fixed.inset-0.z-50').first();
+    if (!(await overlay.count())) return;
+    const named = overlay.getByRole('button', { name: /Got it|Close|Skip|Dismiss|Later|No thanks|Continue/i }).first();
+    if (await named.count()) await named.click({ force: true }).catch(() => {});
+    else await overlay.locator('button').last().click({ force: true }).catch(() => {});
+    await page.waitForTimeout(300);
+  }
+}
+
+async function launch(page, searchTerm, cardId) {
+  await dismissOverlays(page);
   await page.locator('#library-search').fill(searchTerm);
   await page.locator('#library-search').press('Enter');
   await page.waitForTimeout(800);
-  await page.locator('[data-card]').filter({ hasText: cardPattern }).locator('button').first().click();
+  // Text matching is ambiguous: "2048" also matches "2048 Cupcakes", and the
+  // first result is not guaranteed. Launch the exact catalogue id.
+  await page.locator(`[data-card-id="${cardId}"] button[data-card-focus]`).first().click();
   await page.waitForSelector('iframe', { timeout: 45_000 });
   await page.waitForTimeout(4500);
   return page.frames().find((frame) => frame !== page.mainFrame() && frame.url().includes('/games/'));
 }
 
 /** What the game wrote for itself, read through the account-scoped view. */
-const storedKeys = (frame) => frame.evaluate(() => {
+const storedKeys = (frame, known = []) => frame.evaluate((knownKeys) => {
   const keys = [];
   for (let index = 0; index < localStorage.length; index += 1) keys.push(localStorage.key(index));
+  // Some shim paths do not enumerate a key that was written through the
+  // scoped view; a direct read of the game's own key is still proof.
+  for (const key of knownKeys) {
+    if (!keys.includes(key) && localStorage.getItem(key) !== null) keys.push(key);
+  }
   return keys.filter(Boolean);
-});
+}, known);
 
 const GAMES = [
   {
     id: 'cl2048',
     label: '2048',
     search: '2048',
-    card: /^2048$/,
+    card: /^2048\b/,
     reason: 'this build loads every script from a CDN and ships no storage manager, so it keeps no progress',
     async play(frame) {
       await frame.click('.game-container', { position: { x: 40, y: 40 } }).catch(() => {});
@@ -172,20 +199,26 @@ const GAMES = [
   {
     id: 'clquantumclicker',
     label: 'Quantum Clicker',
+    storageKey: 'qcSave',
     search: 'quantum clicker',
     card: /quantum/i,
     reason: 'clicks on its main button added no storage of its own, so there was no game-written progress to verify',
     async play(frame) {
       for (let i = 0; i < 18; i += 1) {
-        await frame.click('#clickBtn').catch(() => {});
+        // The player overlays the frame edges; force the in-game button so a
+        // transient overlay cannot silently swallow every click.
+        await frame.click('#clickBtn', { force: true }).catch(() => {});
         await frame.waitForTimeout(110);
       }
     },
     async value(frame) {
-      return frame.evaluate(() => document.querySelector('#stats')?.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+      return frame.evaluate(() => ({
+        money: document.querySelector('#money')?.textContent?.trim() ?? '',
+        stats: document.querySelector('#stats')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      }));
     },
-    describe: (value) => String(value).slice(0, 80),
-    meaningful: (value) => /\d/.test(String(value)) && !/^0\b/.test(String(value).trim()),
+    describe: (value) => `money=${value?.money} stats=${String(value?.stats).slice(0, 40)}`,
+    meaningful: (value) => Number(String(value?.money ?? '').replace(/[^0-9]/g, '')) > 0,
   },
 ];
 
@@ -225,18 +258,19 @@ try {
     const before = await freshBrowser();
     await openLibrary(before.page);
     check(`${game.id}: signed in for the gameplay run`, await signIn(before.page, ACCOUNT));
-    const frame = await launch(before.page, game.search, game.card);
+    const frame = await launch(before.page, game.search, game.id);
     check(`${game.id}: launches`, Boolean(frame));
     if (!frame) {
       await before.context.close();
       await before.browser.close();
       continue;
     }
-    const keysBefore = await storedKeys(frame);
+    const known = game.storageKey ? [game.storageKey] : [];
+    const keysBefore = await storedKeys(frame, known);
     await game.play(frame);
     await frame.waitForTimeout(1500);
     const value = await game.value(frame);
-    const keysAfter = await storedKeys(frame);
+    const keysAfter = await storedKeys(frame, known);
     const keys = keysAfter.filter((key) => !keysBefore.includes(key));
     check(`${game.id}: real input changed what the game shows`, game.meaningful(value), game.describe(value));
 
@@ -260,7 +294,7 @@ try {
     const after = await freshBrowser();
     await openLibrary(after.page);
     check(`${game.id}: a brand-new browser signs in to the same account`, await signIn(after.page, ACCOUNT));
-    const restoredFrame = await launch(after.page, game.search, game.card);
+    const restoredFrame = await launch(after.page, game.search, game.id);
     await restoredFrame?.waitForTimeout(2500);
     const restoredValue = restoredFrame ? await game.value(restoredFrame) : null;
     check(
@@ -273,7 +307,7 @@ try {
     await signOut(after.page);
     const other = otherAccount(GAMES.indexOf(game));
     check(`${game.id}: second account created`, await signIn(after.page, other, { register: true }));
-    const otherFrame = await launch(after.page, game.search, game.card);
+    const otherFrame = await launch(after.page, game.search, game.id);
     const otherValue = otherFrame ? await game.value(otherFrame) : null;
     check(
       `${game.id}: a different account starts without that progress`,
@@ -297,7 +331,7 @@ try {
   await openLibrary(page);
   check('3. primary account signs in for the manual checks', await signIn(page, ACCOUNT));
 
-  const frame = await launch(page, '2048', /^2048$/);
+  const frame = await launch(page, '2048', 'cl2048');
   check('4. game opens for the manual checks', Boolean(frame));
   // The shim path is exercised by writing through the game's own storage view.
   await frame?.evaluate(() => localStorage.setItem('manualProgress', 'saved-here')).catch(() => {});

@@ -146,7 +146,6 @@ def main():
     lines.append("| Achroma Proxy | `/artwork/services/achroma.webp` |")
     lines.append("| Bull-33 | `/artwork/services/bull-33.webp` |")
     lines.append("| Soluos Proxy | `/artwork/services/soluos.webp` |")
-    lines.append("| Xylora | `/artwork/services/xylora.webp` |")
     lines.append("")
     lines.append("The previously unidentified dark-blue screenshot was confirmed by the owner as Soluos and is "
                  "now stored as `soluos.webp` and shown on the Soluos card. Xylora was missing from the "

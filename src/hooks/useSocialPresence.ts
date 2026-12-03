@@ -38,6 +38,8 @@ const RETRY_DELAY_MS = 1_500;
 const MAX_ATTEMPTS = 3;
 const HEARTBEAT_MS = 40_000;
 const POLL_MS = 45_000;
+/** Friend joins/leaves are re-read at most this often (channel sync is chatty). */
+const FRIEND_REFRESH_MS = 2_500;
 /** Older than the database window, so the count is never stale-green. */
 const STALE_MS = 110_000;
 
@@ -63,6 +65,9 @@ let staleTimer: number | null = null;
 let pollTimer: number | null = null;
 let detach: (() => void) | null = null;
 let lastLiveAt = 0;
+let lastFriendRefreshAt = 0;
+let friendRefreshInFlight = false;
+let friendRefreshTimer: number | null = null;
 let state: SocialPresence = {
   status: 'connecting',
   onlineKeys: new Set(),
@@ -122,6 +127,8 @@ function clearTimers() {
   heartbeatTimer = null;
   staleTimer = null;
   pollTimer = null;
+  if (friendRefreshTimer !== null) window.clearTimeout(friendRefreshTimer);
+  friendRefreshTimer = null;
   detach?.();
   detach = null;
 }
@@ -148,6 +155,33 @@ async function heartbeat(myGeneration: number): Promise<boolean> {
   });
   recompute('live');
   return true;
+}
+
+/**
+ * Re-reads the server's accepted-friend presence after somebody joins or
+ * leaves the shared channel. Without this a friend who came online stayed a
+ * grey dot until the next 40-second heartbeat (the reported stale dot).
+ */
+async function refreshFriendPresence(myGeneration: number): Promise<void> {
+  if (!currentUserId || generation !== myGeneration || friendRefreshInFlight) return;
+  const now = Date.now();
+  if (now - lastFriendRefreshAt < FRIEND_REFRESH_MS) return;
+  lastFriendRefreshAt = now;
+  friendRefreshInFlight = true;
+  try {
+    const { data, error } = await supabase.rpc('geegle_presence_online');
+    if (generation !== myGeneration || error || !data) return;
+    lastLiveAt = Date.now();
+    const authenticated = Number((data as { authenticated?: number }).authenticated ?? 0);
+    publish({
+      status: state.status === 'unavailable' ? 'live' : state.status,
+      authenticated,
+      onlineFriendIds: friendIdsFrom(data),
+    });
+    recompute();
+  } finally {
+    friendRefreshInFlight = false;
+  }
 }
 
 async function pollPublicCount(myGeneration: number): Promise<void> {
@@ -183,6 +217,19 @@ function watch(next: RealtimeChannel, myGeneration: number) {
     const presence = next.presenceState() as Record<string, unknown[]>;
     publish({ onlineKeys: new Set(Object.keys(presence)) });
     recompute();
+    // A channel sync is some visitor joining or leaving; if it was a friend,
+    // the dot must change now rather than on the next heartbeat. A join can be
+    // observed microseconds before that visitor's heartbeat row is written, so
+    // re-read once more after the throttle window as well.
+    if (currentUserId) {
+      void refreshFriendPresence(myGeneration);
+      if (friendRefreshTimer === null) {
+        friendRefreshTimer = window.setTimeout(() => {
+          friendRefreshTimer = null;
+          void refreshFriendPresence(myGeneration);
+        }, FRIEND_REFRESH_MS + 150);
+      }
+    }
   });
   // A reconnect re-joins the topic; the server forgets the old track, so the
   // visitor announces itself again and the guest count stays truthful. A
@@ -257,6 +304,7 @@ async function connect(userId: string | null, enabled: boolean) {
   currentKey = key;
   currentUserId = userId;
   lastLiveAt = 0;
+  lastFriendRefreshAt = 0;
   publish({ status: 'connecting', visitors: null });
 
   // One topic is shared by every visitor, so the old join has to be closed
@@ -370,5 +418,9 @@ export function resetPresenceForTests() {
   currentUserId = null;
   running = null;
   lastLiveAt = 0;
+  lastFriendRefreshAt = 0;
+  friendRefreshInFlight = false;
+  if (friendRefreshTimer !== null) window.clearTimeout(friendRefreshTimer);
+  friendRefreshTimer = null;
   generation = 0;
 }

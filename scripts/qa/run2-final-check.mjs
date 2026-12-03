@@ -133,13 +133,11 @@ try {
   check('Krillion appears in Apps', appTitles.some((text) => /^Krillion\b/i.test(text.trim())));
   check('Krillion (Backup) appears in Apps', appTitles.some((text) => /Krillion \(Backup\)/i.test(text)));
 
-  // ---- Xylora stays visible but disabled ---------------------------------
+  // ---- Xylora is fully removed (cancelled in Run 9.2) --------------------
   await page.getByRole('button', { name: 'proxies', exact: true }).click();
   await page.waitForTimeout(400);
   const xylora = page.getByRole('heading', { name: 'Xylora', exact: true });
-  check('the Xylora card is preserved', (await xylora.count()) > 0);
-  const unavailable = page.locator('text=/no longer resolves/i');
-  check('Xylora shows its unavailable reason instead of a dead launch', (await unavailable.count()) > 0);
+  check('no Xylora card remains', (await xylora.count()) === 0);
 
   const fatal = errors.filter((message) => !/Failed to load resource|net::ERR/.test(message));
   check('no unexpected page errors', fatal.length === 0, fatal.slice(0, 2).join(' | '));

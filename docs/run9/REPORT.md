@@ -19,11 +19,13 @@ Run against the live deployment (`https://geegle-com-av2k.onrender.com`) and
 against the production build of this branch, in Chromium 159, Firefox and
 WebKit 27.2. Screenshots are in `docs/evidence/run9/<engine>/`.
 
-Deployment note: `https://bartisawesome.onrender.com` — the address named in
-`docs/PRODUCTION_AUTH_HANDOFF.md` — returns **HTTP 503 "This service has been
-suspended by its owner"** (Render reports the service `suspended`, suspenders
-`["user"]`). Anything tested against that address looks broken. The live
-service for this repository is `geegle-com-av2k`.
+Deployment note: the current production website is
+**`https://bartisawesome.livops.app`** (HTTP 200, `server: cloudflare`). The
+older `https://bartisawesome.onrender.com` address — named in the original\xa0Run 9
+notes — returns **HTTP 503 "This service has been suspended by its owner"**, and
+`geegle-com-av2k.onrender.com` is a historical Render deployment. Results in
+this document were captured before the domain move and are labelled with the
+address actually used.
 
 ## Result
 

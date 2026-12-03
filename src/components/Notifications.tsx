@@ -11,6 +11,7 @@ import {
   mergeNotifications,
   NOTIFICATION_CATEGORIES,
   setNotificationUnread,
+  watchNotificationUnread,
   watchNotifications,
   type AppNotification,
   type NotificationCategory,
@@ -45,6 +46,15 @@ export function Notifications({
   const [filter, setFilter] = useState<NotificationCategory | 'all'>('all');
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  // The header badge and the tab badge are the same number, owned by the
+  // shared store. Deriving it from `items` made a capped page disagree with
+  // the server count (the reported "3 unread, badge says 2").
+  const [unreadTotal, setUnreadTotal] = useState(() => getNotificationUnread());
+
+  useEffect(
+    () => watchNotificationUnread(() => setUnreadTotal(getNotificationUnread())),
+    [],
+  );
 
   const refresh = useCallback(async () => {
     if (!userId) return;
@@ -155,7 +165,7 @@ export function Notifications({
     setNotificationUnread(await loadNotificationUnread());
   };
 
-  const unreadCount = items.filter((entry) => !entry.read).length;
+  const unreadCount = unreadTotal;
 
   return (
     <section aria-label="Notifications" data-tutorial="notifications" className="mx-auto w-full max-w-3xl">

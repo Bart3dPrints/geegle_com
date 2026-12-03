@@ -2,7 +2,9 @@
 
 Project: `oizdbkxnzwatytxcrvoo` (`https://oizdbkxnzwatytxcrvoo.supabase.co`), shared
 with one other application.
-Site: `https://bartisawesome.onrender.com`.
+Site: `https://bartisawesome.livops.app` (the current production address; the
+retired `https://bartisawesome.onrender.com` Render service returns 503 and is
+kept only as history).
 Applied through the connected Supabase integration on 2026-11-26. No credentials
 or user data are recorded here.
 

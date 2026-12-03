@@ -4,9 +4,6 @@
 //
 // The Soluos screenshot was previously stored as unidentified-dark-blue.webp;
 // the owner confirmed that dark-blue clock/shortcut screen is Soluos.
-//
-// Xylora is offered through this repository's own wrapper
-// (public/games/xylora.html), so the owner's screenshot has a card.
 
 export interface ServiceArtwork {
   url: string;
@@ -19,6 +16,5 @@ export const SERVICE_ARTWORK: Record<string, ServiceArtwork> = {
   cherry: { url: '/artwork/services/cherry.webp', alt: 'Cherry Proxy home screen with its search bar' },
   soluos: { url: '/artwork/services/soluos.webp', alt: 'Soluos Proxy home screen with its clock and shortcuts' },
   achroma: { url: '/artwork/services/achroma.webp', alt: 'Achroma Proxy home screen with its search bar' },
-  xylora: { url: '/artwork/services/xylora.webp', alt: 'Xylora home screen over a dark forest background' },
   gust: { url: '/artwork/gust.jpg', alt: 'GUST Patcher screen, the build tool now served at this address' },
 };

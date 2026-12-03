@@ -94,3 +94,11 @@ test('the unread store is shared, clamped and observable', () => {
   assert.equal(notifications.getNotificationUnread(), 9);
   assert.deepEqual(seen, [3, 0, 2]);
 });
+
+test('the notification header reads the shared counter, not a page slice', async () => {
+  const { readFileSync } = await import('node:fs');
+  const source = readFileSync('src/components/Notifications.tsx', 'utf8');
+  assert.match(source, /const unreadCount = unreadTotal/);
+  assert.doesNotMatch(source, /const unreadCount = items\.filter/);
+  assert.match(source, /watchNotificationUnread/);
+});

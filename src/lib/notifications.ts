@@ -108,7 +108,9 @@ export function mergeNotifications(
 
 export async function loadNotifications(): Promise<OpResult<AppNotification[]>> {
   if (!isSupabaseConfigured) return unavailable();
-  const { data, error } = await supabase.rpc('geegle_notifications', { p_limit: 50 });
+  // Ask for the largest page the RPC allows, so an unread row cannot sit
+  // outside the page the counter counts.
+  const { data, error } = await supabase.rpc('geegle_notifications', { p_limit: 100 });
   if (error) return { ok: false, error: 'Notifications could not be loaded.' };
   const rows = Array.isArray(data) ? data : [];
   return {

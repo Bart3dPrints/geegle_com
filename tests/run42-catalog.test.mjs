@@ -28,7 +28,7 @@ test('exactly one GUST proxy with one official endpoint', () => {
 });
 
 test('existing proxies are untouched', () => {
-  for (const id of ['helios', 'arctic', 'cherry', 'soluos', 'achroma', 'xylora', 'backup']) {
+  for (const id of ['helios', 'arctic', 'cherry', 'soluos', 'achroma', 'backup']) {
     assert.ok(proxies.includes(`id: '${id}'`), `${id} still listed`);
   }
   assert.ok(proxies.includes("remote('Server 1'"), 'server labels unchanged');
@@ -43,6 +43,31 @@ test('Bull-33 is withdrawn from every surface', () => {
   assert.equal((proxies.match(/Bull-33/g) ?? []).length, 1, 'only the removal note mentions it');
   const art = readFileSync('src/data/serviceArtwork.ts', 'utf8');
   assert.equal((art.match(/bull-33/g) ?? []).length, 0, 'no artwork entry');
+});
+
+test('Xylora is removed from every active surface', () => {
+  // The owner cancelled Xylora in Run 9.2. Unlike Bull-33 (disabled) and the
+  // Sandstone shells (quarantined for provenance), Xylora is gone: no service
+  // entry, catalogue row, artwork, save-coverage row or dedicated wrapper.
+  assert.equal((proxies.match(/id: 'xylora'/gi) ?? []).length, 0, 'no service entry');
+  assert.equal((proxies.match(/\/games\/xylora/gi) ?? []).length, 0, 'no destination URL');
+  assert.equal(
+    (readFileSync('src/data/generated-catalog.ts', 'utf8').match(/xylora/gi) ?? []).length,
+    0,
+    'no catalogue row'
+  );
+  assert.equal(
+    (readFileSync('src/data/serviceArtwork.ts', 'utf8').match(/xylora/gi) ?? []).length,
+    0,
+    'no artwork entry'
+  );
+  assert.equal(
+    (readFileSync('src/data/saveCoverage.ts', 'utf8').match(/xylora/gi) ?? []).length,
+    0,
+    'no save-coverage row'
+  );
+  assert.ok(!existsSync('public/games/xylora.html'), 'the dedicated wrapper is not distributed');
+  assert.ok(!existsSync('public/artwork/services/xylora.webp'), 'the artwork file is removed');
 });
 
 test('every visible service still labels its servers as Server N', () => {
