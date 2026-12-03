@@ -1,104 +1,184 @@
 {
+  "generatedAt": "2026-12-03T23:47:18.323Z",
+  "surface": {
+    "width": 960,
+    "height": 540,
+    "dpr": 1.5,
+    "note": "visual renders"
+  },
   "results": [
     {
       "preset": "particles",
       "dark": true,
-      "averageDrawMs": 0.15,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.11,
       "frames": 24
     },
     {
       "preset": "particles",
       "dark": false,
-      "averageDrawMs": 0.03,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.06,
       "frames": 24
     },
     {
       "preset": "aurora",
       "dark": true,
-      "averageDrawMs": 0.12,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.08,
       "frames": 24
     },
     {
       "preset": "aurora",
       "dark": false,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
       "averageDrawMs": 0.04,
       "frames": 24
     },
     {
       "preset": "contour",
       "dark": true,
-      "averageDrawMs": 0.17,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.08,
       "frames": 24
     },
     {
       "preset": "contour",
       "dark": false,
-      "averageDrawMs": 0.06,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.05,
       "frames": 24
     },
     {
       "preset": "grid",
       "dark": true,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
       "averageDrawMs": 0.02,
       "frames": 24
     },
     {
       "preset": "grid",
       "dark": false,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
       "averageDrawMs": 0.01,
       "frames": 24
     },
     {
       "preset": "starfield",
       "dark": true,
-      "averageDrawMs": 0.08,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.06,
       "frames": 24
     },
     {
       "preset": "starfield",
       "dark": false,
-      "averageDrawMs": 0.07,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.06,
       "frames": 24
     },
     {
       "preset": "static",
       "dark": true,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
       "averageDrawMs": 0.3,
       "frames": 1
     },
     {
       "preset": "static",
       "dark": false,
-      "averageDrawMs": 0.3,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.2,
       "frames": 1
     }
   ],
   "perf": [
     {
       "preset": "particles",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
       "averageDrawMs": 0.03
     },
     {
       "preset": "aurora",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
       "averageDrawMs": 0.04
     },
     {
       "preset": "contour",
-      "averageDrawMs": 0.06
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
+      "averageDrawMs": 0.05
     },
     {
       "preset": "grid",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
       "averageDrawMs": 0.01
     },
     {
       "preset": "starfield",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
       "averageDrawMs": 0.06
     },
     {
       "preset": "static",
-      "averageDrawMs": 0.25
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
+      "averageDrawMs": 0.24
     }
   ],
+  "perfSurface": {
+    "width": 1366,
+    "height": 768,
+    "dpr": 1.5,
+    "warmupFrames": 6,
+    "frames": 60
+  },
   "controls": {
     "stillRepeatable": {
       "particles": true,

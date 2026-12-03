@@ -55,7 +55,15 @@ const data = await page.evaluate(async () => {
         scene.draw(time, false);
         total += performance.now() - start;
       }
-      results.push({ preset, dark, averageDrawMs: Number((total / frames).toFixed(2)), frames });
+      results.push({
+        preset,
+        dark,
+        width: 960,
+        height: 540,
+        dpr: 1.5,
+        averageDrawMs: Number((total / frames).toFixed(2)),
+        frames,
+      });
       canvas.setAttribute('data-preset', `${preset}-${dark ? 'dark' : 'light'}`);
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       // The canvas is transparent by design; composite it onto the real theme
@@ -79,7 +87,9 @@ const data = await page.evaluate(async () => {
     }
   }
 
-  // Draw cost at a 1366x768 viewport, one preset per frame sample.
+  // Draw cost at the benchmark viewport: 60 timed frames after a 6-frame
+  // warm-up, on a canvas the renderer caps at DPR 1.5 like the app does.
+  const perfSurface = { width: 1366, height: 768, dpr: 1.5, warmupFrames: 6, frames: 60 };
   const perf = [];
   for (const preset of presets) {
     const canvas = document.createElement('canvas');
@@ -98,7 +108,11 @@ const data = await page.evaluate(async () => {
       time += 33;
       scene.draw(time, false);
     }
-    perf.push({ preset, averageDrawMs: Number(((performance.now() - start) / frames).toFixed(2)) });
+    perf.push({
+      preset,
+      ...perfSurface,
+      averageDrawMs: Number(((performance.now() - start) / frames).toFixed(2)),
+    });
   }
 
   // Control behaviour, measured on the real renderer. A hash is the FNV-1a
@@ -228,7 +242,7 @@ const data = await page.evaluate(async () => {
   const cursorHonest = interactive.every((preset) => controls.cursorChanges[preset])
     && ['aurora', 'static'].every((preset) => !controls.cursorChanges[preset]);
 
-  return { results, perf, controls: { ...controls, cursorHonest } };
+  return { results, perf, perfSurface, controls: { ...controls, cursorHonest } };
 });
 
 const { writeFile } = await import('node:fs/promises');
@@ -240,5 +254,15 @@ for (const shot of shots) {
   await writeFile(resolve(outDir, `${shot.name}.png`), Buffer.from(shot.bytes));
 }
 
-console.log(JSON.stringify({ ...data, outDir, shots: shots.map((shot) => shot.name) }, null, 2));
+// The harness owns its report: previously it only printed JSON, so the
+// committed file could drift from the renderer it claims to measure.
+const report = {
+  generatedAt: new Date().toISOString(),
+  surface: { width: 960, height: 540, dpr: 1.5, note: 'visual renders' },
+  ...data,
+  outDir,
+  shots: shots.map((shot) => shot.name),
+};
+await writeFile(resolve(outDir, '..', 'backgrounds.json'), `${JSON.stringify(report, null, 2)}\n`);
+console.log(JSON.stringify(report, null, 2));
 await browser.close();
