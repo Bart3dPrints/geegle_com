@@ -12,8 +12,9 @@
 ## Checks at this branch head
 
 Every command ran against the exact candidate; the log is
-`docs/run10c/checks/final-checks.txt` (a tracked file — `*.log` is gitignored) and
-each command echoes its own exit code.
+`docs/run10c/checks/final-checks.txt` (a tracked file — `*.log` is gitignored), it
+records the commit it ran at and whether the tree was dirty, and each command
+echoes its own exit code.
 
 | Command | Result |
 | --- | --- |

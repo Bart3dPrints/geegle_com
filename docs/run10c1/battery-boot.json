@@ -1,7 +1,7 @@
 {
   "rom": "clpokemongold",
   "base": "http://127.0.0.1:4174",
-  "at": "2026-12-03T22:49:24.331Z",
+  "at": "2026-12-03T23:22:39.448Z",
   "errors": [
     "Wake Lock permission request denied"
   ],
@@ -28,6 +28,5 @@
     ],
     "hasBatteryDatabase": false
   },
-  "batterySaveProduced": false,
-  "note": "Battery-save data appears only after the game itself saves; this run records the boot state and does not claim a battery save."
+  "note": "Boot state only. Battery-save data appears after the game itself saves; hasBatteryDatabase is read from indexedDB, not asserted."
 }

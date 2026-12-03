@@ -6,14 +6,19 @@
 
 ## Exact commits
 
-| Commit | Subject | Notes |
-| --- | --- | --- |
-| `7d08b2e` | Prove authenticated gameplay cloud saves for two accounts | harnesses, the two game fixes, the two regression tests, the reports |
-| the tip after this document | Record the audit fixes and the integration handoff | documentation, evidence files and one harness selector; no game or app behaviour change |
+Four commits are unique to this branch (`run9/complete` merged the *earlier* Run 10C
+work as `d47ce40`, but not these):
 
-The exact tip SHA is the one reported with the push and repeated in the message
-to the integration owner; `git rev-parse origin/run10/player-cloud-saves` is the
-same value.
+| Commit | Subject | What it carries |
+| --- | --- | --- |
+| `2307924` | Scope game storage to the signed-in account and prove save capture | the substance: account-scoped storage keys and the capture path |
+| `e332eb5` | Keep the storage shim owned by the service worker | shim injection stays in the service worker; no static shim tags |
+| `7d08b2e` | Prove authenticated gameplay cloud saves for two accounts | the two-account harness, the Spacebar and Pokemon Gold fixes, their regression tests, the reports |
+| `645fb4b` | Record the audit fixes and the integration handoff | this document, tracked check evidence, battery boot evidence, one harness selector |
+
+`git log --oneline origin/run9/complete..origin/run10/player-cloud-saves` prints
+exactly those four; the branch tip is `git rev-parse origin/run10/player-cloud-saves`.
+A later docs-only commit may add the regenerated check log described below.
 
 `run9/complete` already contains an earlier merge of this branch (`d47ce40`), so
 **only the commits above are unique**:
@@ -56,7 +61,10 @@ was touched.
 
 ## Test results at the candidate
 
-`docs/run10c/checks/final-checks.txt` records every command and its own exit code:
+`docs/run10c/checks/final-checks.txt` records every command and its own exit code,
+plus the commit it ran at and whether the tree was dirty. It is generated at the
+candidate and committed immediately afterwards as the only change, so a reviewer
+can tie the log to a commit:
 
 | Command | Result |
 | --- | --- |

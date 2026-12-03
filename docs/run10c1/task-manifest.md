@@ -13,7 +13,7 @@ UNVERIFIED**, **FAILED**, **BLOCKED**, **NOT STARTED**.
 | --- | --- | --- | --- |
 | 1 | Recover the existing worktree without restarting completed work | VERIFIED | `.run10c` was clean at `e332eb5`; fetched; `origin/run9/complete` at `65ce54e`; PR #43 `MERGEABLE`; no work rewritten |
 | 2 | Preserve the 911 wrapper fixes, runtime pins, multiple-`EJS_defaultOptions` handling, service-worker-only shim injection, removed static tags, adapter storage, player controls, Xylora removal | VERIFIED | `node scripts/apply-emulator-save-location.mjs --check` → 911 set, 0 to change; `git diff cc2a1d8 -- public/games | grep -c data-geegle-storage` → 0; `public/geegle-sw.js` unchanged |
-| 3 | Rerun typecheck, lint, tests, production build, local build, wrapper config check | VERIFIED | `docs/run10c/checks/final-checks.log`: every command exit 0, 0 test failures |
+| 3 | Rerun typecheck, lint, tests, production build, local build, wrapper config check | VERIFIED | `docs/run10c/checks/final-checks.txt`: every command exit 0, 0 test failures |
 | 3 | Correct the report so pre-revert results are not presented as final-commit verification | VERIFIED | `docs/run10c1/REPORT.md` states it supersedes Run 10C's table and lists what was not re-run |
 | 4 | Two disposable authenticated accounts, isolated QA environment | VERIFIED | `qauser1` (`aaaaaaaa-1111-4111-8111-111111111111`) and `qauser2` in `wkdlsaydqyymynoipmhl`, both email-confirmed; sign-in through the real dialog |
 | 4 | Spacebar Clicker — real gameplay cloud save round trip | **VERIFIED** | 0 → 12 by real clicks on the game's own SPACEBAR; game wrote 379 bytes; auto-sync row value 12; fresh context restored 12 before play; account B saw 0 and no row |
@@ -25,7 +25,7 @@ UNVERIFIED**, **FAILED**, **BLOCKED**, **NOT STARTED**.
 | 5 | A battery-backed title boots and is playable in Geegle | **VERIFIED** | `clpokemongold` with the repaired wrapper: core `gb`, Gambatte + ROM loaded, canvas 1272×900, screenshots of splash → title → intro → `NEW GAME / OPTION` |
 | 5 | Actual in-game progress and the game's own save | **FAILED this turn** | Real input reached the `NEW GAME / OPTION` menu; scripted navigation of the naming screen, dialogue and START-menu `SAVE` did not land. No battery data produced |
 | 5 | Battery save captured, uploaded, restored, recognised by the game | NOT STARTED | Depends on the previous row |
-| 5 | Pokemon Gold's 404 claim | **CORRECTED** | The ROM URL answers HTTP 200, `application/zip`, 748,283 bytes; Run 10C's 404 was wrong |
+| 5 | Pokemon Gold's 404 claim | **CORRECTED** | The same ROM URL answers HTTP 200, `application/zip`, 748,283 bytes today, so that blocker no longer exists; the earlier 404 is not disproven, only superseded |
 | 5 | Pokemon Gold's `maeExportApis_` failure | **FIXED** | Unguarded host call guarded; `tests/pokemon-gold-wrapper.test.mjs` (failed before, passes after) |
 | 5 | Pokemon Gold's wrong core | **FIXED** | `EJS_core` was `gba` for a GB/GBC ROM; now `gb`; asserted by the same test |
 | 6 | Save compatibility matrix updated | VERIFIED (no change needed) | No new mechanism this run; `docs/run10c` matrix stands |

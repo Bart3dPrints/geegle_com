@@ -85,9 +85,10 @@ try {
   });
 
   await page.screenshot({ path: `${OUT}/shots/${ROM}-boot.png` });
-  evidence.batterySaveProduced = false;
-  evidence.note = 'Battery-save data appears only after the game itself saves; '
-    + 'this run records the boot state and does not claim a battery save.';
+  // No claim about a battery save: `hasBatteryDatabase` is measured, and this run
+  // stops at boot, where no game has saved yet.
+  evidence.note = 'Boot state only. Battery-save data appears after the game '
+    + 'itself saves; hasBatteryDatabase is read from indexedDB, not asserted.';
   console.log(JSON.stringify(evidence.runtime, null, 2));
 } catch (error) {
   evidence.error = error instanceof Error ? error.message.split('\n')[0] : String(error);
