@@ -104,6 +104,7 @@ export function GameInfoMenu({
   const [savingNickname, setSavingNickname] = useState(false);
   const [savingNote, setSavingNote] = useState(false);
   const [saved, setSaved] = useState<'nickname' | 'note' | null>(null);
+  const [fieldError, setFieldError] = useState<string | null>(null);
   const [pendingStars, setPendingStars] = useState<number | null>(null);
   const [collectionId, setCollectionId] = useState('');
   const [saveBusy, setSaveBusy] = useState(false);
@@ -176,18 +177,29 @@ export function GameInfoMenu({
   // Fit the panel to the side that actually has room. A tall panel anchored by
   // its bottom edge used to overflow past the top of the viewport whenever the
   // card sat mid-screen, which put the header and close button off-screen.
-  const roomAbove = Math.max(160, anchor.top - 16);
-  const roomBelow = Math.max(160, window.innerHeight - anchor.bottom - 12);
+  const viewportHeight = typeof window === 'undefined' ? 800 : window.innerHeight;
+  const viewportLimit = Math.max(160, viewportHeight - 16);
+  const roomAbove = Math.max(0, anchor.top - 16);
+  const roomBelow = Math.max(0, viewportHeight - anchor.bottom - 12);
   const openUp = roomBelow < 320 && roomAbove > roomBelow;
-  const panelHeight = Math.min(460, openUp ? roomAbove : roomBelow);
-  const top = Math.max(8, openUp ? anchor.top - 8 - panelHeight : anchor.bottom + 6);
+  // Never taller than the window, and never placed past either edge. On a
+  // short viewport (a phone in landscape, a small Chromebook window) the old
+  // minimums could push the panel below the bottom edge.
+  const panelHeight = Math.min(460, viewportLimit, Math.max(160, openUp ? roomAbove : roomBelow));
+  const preferredTop = openUp ? anchor.top - 8 - panelHeight : anchor.bottom + 6;
+  const top = Math.max(8, Math.min(preferredTop, viewportHeight - panelHeight - 8));
 
   const saveNickname = async () => {
     setSavingNickname(true);
+    setFieldError(null);
     try {
       await actions.onSaveNickname(nickname);
       setSaved('nickname');
       window.setTimeout(() => setSaved(null), 1500);
+    } catch (error) {
+      // A rejected write must not show the saved tick. The shell also raises a
+      // sync banner, but the field itself has to say what happened.
+      setFieldError(error instanceof Error ? error.message : 'Nickname was not saved');
     } finally {
       setSavingNickname(false);
     }
@@ -195,10 +207,13 @@ export function GameInfoMenu({
 
   const saveNote = async () => {
     setSavingNote(true);
+    setFieldError(null);
     try {
       await actions.onSaveNote(note);
       setSaved('note');
       window.setTimeout(() => setSaved(null), 1500);
+    } catch (error) {
+      setFieldError(error instanceof Error ? error.message : 'Note was not saved');
     } finally {
       setSavingNote(false);
     }
@@ -364,6 +379,7 @@ export function GameInfoMenu({
                 </button>
               </div>
               <p className="mt-1 text-[11px] text-[var(--geegle-muted)]">Search finds both names. Only you can see this.</p>
+              {fieldError && <p className="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert">{fieldError}</p>}
             </>
           ) : (
             <p className="text-xs text-[var(--geegle-muted)]">Sign in to keep a personal nickname.</p>
@@ -390,6 +406,7 @@ export function GameInfoMenu({
                   {savingNote ? <Loader2 size={12} className="animate-spin" /> : saved === 'note' ? <Check size={12} /> : 'Save note'}
                 </button>
               </div>
+              {fieldError && <p className="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert">{fieldError}</p>}
             </>
           ) : (
             <p className="text-xs text-[var(--geegle-muted)]">Sign in to keep private notes.</p>

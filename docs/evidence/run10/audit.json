@@ -1,0 +1,346 @@
+{
+  "base": "http://127.0.0.1:41730/",
+  "startedAt": "2026-12-03T21:41:42.096Z",
+  "checks": {
+    "interactive background controls, persistence and guest reload": {
+      "before": 0,
+      "presetAfterReload": "particles",
+      "stored": {
+        "enabled": true,
+        "preset": "particles",
+        "intensity": 0.8,
+        "speed": 0.55,
+        "density": 0.6,
+        "cursor": true,
+        "opacity": 0.9,
+        "accent": "#9ca3af",
+        "background": null
+      }
+    },
+    "six presets draw in the app and are captured": {
+      "particles": {
+        "ink": 1978,
+        "bytes": 1296000
+      },
+      "aurora": {
+        "ink": 119525,
+        "bytes": 1296000
+      },
+      "contour": {
+        "ink": 7532,
+        "bytes": 1296000
+      },
+      "grid": {
+        "ink": 35317,
+        "bytes": 1296000
+      },
+      "starfield": {
+        "ink": 395,
+        "bytes": 1296000
+      },
+      "static": {
+        "ink": 6688,
+        "bytes": 1296000
+      }
+    },
+    "reduced motion and the weak-device still frame": {
+      "still": "true",
+      "ink": 2112
+    },
+    "hidden tabs and low-capacity devices stop the frame loop": {
+      "hiddenPaused": true,
+      "weak": "true",
+      "ink": 2127
+    },
+    "startup animation is on by default, skippable, and respects reduced motion": {
+      "wordmarkPaths": 18,
+      "painted": {
+        "width": 760,
+        "height": 305.484375,
+        "visible": true
+      },
+      "skipped": false,
+      "reducedSeen": false
+    },
+    "the information menu stays on screen, does not launch, and limits guests": {
+      "box": {
+        "x": 111.328125,
+        "y": 520,
+        "width": 280,
+        "height": 372
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "a short viewport clamps the information menu": {
+      "box": {
+        "x": 8,
+        "y": 8,
+        "width": 280,
+        "height": 216
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 420
+      }
+    },
+    "one dock, one queue and one collections control": {
+      "dock": 1,
+      "queue": 1,
+      "collections": 1,
+      "libraryViewToggle": 1,
+      "librarySort": 1
+    },
+    "BTD5 ranks Bloons TD 5 first and search survives view changes": {
+      "first": "Bloons TD 5",
+      "query": "bloons"
+    },
+    "background pauses for a game and resumes after exit": {
+      "pausedFrame": 3176965558,
+      "resumed": true,
+      "query": "2048",
+      "recent": [
+        "cl2048"
+      ]
+    },
+    "background never intercepts a click": {
+      "inside": false,
+      "pointerEvents": "none"
+    },
+    "dark, gray and black library surfaces are distinct": {
+      "white-light": {
+        "background": "rgb(251, 251, 251)",
+        "color": "rgb(29, 31, 32)",
+        "surface": "color(srgb 1 1 1)",
+        "dark": false
+      },
+      "gray-light": {
+        "background": "rgb(222, 222, 222)",
+        "color": "rgb(31, 31, 31)",
+        "surface": "color(srgb 0.96 0.96 0.96)",
+        "dark": false
+      },
+      "gray-dark": {
+        "background": "rgb(31, 31, 31)",
+        "color": "rgb(245, 245, 245)",
+        "surface": "color(srgb 0.18 0.18 0.18)",
+        "dark": true
+      },
+      "black-dark": {
+        "background": "rgb(5, 5, 5)",
+        "color": "rgb(245, 245, 245)",
+        "surface": "color(srgb 0.055 0.055 0.055)",
+        "dark": true
+      }
+    },
+    "guest favorites toggle and survive a reload": {
+      "id": "cl2048",
+      "saved": true,
+      "survivedReload": true,
+      "cleared": true
+    },
+    "all 22 theme presets apply distinct site tokens": {
+      "sampled": 22,
+      "distinct": 22,
+      "neutrals": {
+        "neutral": {
+          "applied": "neutral",
+          "selected": "neutral",
+          "bg": "rgb(249, 249, 249)",
+          "card": "hsl(0 0% 100%)",
+          "accent": "#171717"
+        },
+        "blue": {
+          "applied": "blue",
+          "selected": "blue",
+          "bg": "rgb(248, 248, 249)",
+          "card": "hsl(217 24% 100%)",
+          "accent": "#2563eb"
+        },
+        "sky": {
+          "applied": "sky",
+          "selected": "sky",
+          "bg": "rgb(247, 249, 250)",
+          "card": "hsl(200 26% 100%)",
+          "accent": "#0284c7"
+        },
+        "red": {
+          "applied": "red",
+          "selected": "red",
+          "bg": "rgb(249, 248, 249)",
+          "card": "hsl(0 22% 100%)",
+          "accent": "#dc2626"
+        },
+        "green": {
+          "applied": "green",
+          "selected": "green",
+          "bg": "rgb(248, 249, 248)",
+          "card": "hsl(145 20% 100%)",
+          "accent": "#16a34a"
+        },
+        "yellow": {
+          "applied": "yellow",
+          "selected": "yellow",
+          "bg": "rgb(250, 249, 247)",
+          "card": "hsl(45 26% 100%)",
+          "accent": "#ca8a04"
+        },
+        "orange": {
+          "applied": "orange",
+          "selected": "orange",
+          "bg": "rgb(250, 249, 247)",
+          "card": "hsl(24 28% 100%)",
+          "accent": "#ea580c"
+        },
+        "purple": {
+          "applied": "purple",
+          "selected": "purple",
+          "bg": "rgb(249, 248, 249)",
+          "card": "hsl(268 24% 100%)",
+          "accent": "#7c3aed"
+        },
+        "pink": {
+          "applied": "pink",
+          "selected": "pink",
+          "bg": "rgb(250, 247, 249)",
+          "card": "hsl(330 24% 100%)",
+          "accent": "#db2777"
+        },
+        "cyan": {
+          "applied": "cyan",
+          "selected": "cyan",
+          "bg": "rgb(248, 249, 250)",
+          "card": "hsl(188 24% 100%)",
+          "accent": "#0891b2"
+        },
+        "teal": {
+          "applied": "teal",
+          "selected": "teal",
+          "bg": "rgb(247, 250, 250)",
+          "card": "hsl(172 22% 100%)",
+          "accent": "#0d9488"
+        },
+        "indigo": {
+          "applied": "indigo",
+          "selected": "indigo",
+          "bg": "rgb(247, 248, 250)",
+          "card": "hsl(245 26% 100%)",
+          "accent": "#4f46e5"
+        },
+        "navy": {
+          "applied": "navy",
+          "selected": "navy",
+          "bg": "rgb(246, 247, 251)",
+          "card": "hsl(222 40% 100%)",
+          "accent": "#1e3a8a"
+        },
+        "lime": {
+          "applied": "lime",
+          "selected": "lime",
+          "bg": "rgb(247, 249, 249)",
+          "card": "hsl(90 24% 100%)",
+          "accent": "#65a30d"
+        },
+        "mint": {
+          "applied": "mint",
+          "selected": "mint",
+          "bg": "rgb(248, 250, 248)",
+          "card": "hsl(158 22% 100%)",
+          "accent": "#10b981"
+        },
+        "lavender": {
+          "applied": "lavender",
+          "selected": "lavender",
+          "bg": "rgb(248, 248, 250)",
+          "card": "hsl(275 30% 100%)",
+          "accent": "#7c3aed"
+        },
+        "rose": {
+          "applied": "rose",
+          "selected": "rose",
+          "bg": "rgb(250, 247, 248)",
+          "card": "hsl(350 26% 100%)",
+          "accent": "#e11d48"
+        },
+        "brown": {
+          "applied": "brown",
+          "selected": "brown",
+          "bg": "rgb(250, 248, 248)",
+          "card": "hsl(28 18% 100%)",
+          "accent": "#92400e"
+        },
+        "beige": {
+          "applied": "beige",
+          "selected": "beige",
+          "bg": "rgb(250, 249, 247)",
+          "card": "hsl(40 20% 100%)",
+          "accent": "#a16207"
+        },
+        "gray": {
+          "applied": "gray",
+          "selected": "gray",
+          "bg": "rgb(234, 234, 233)",
+          "card": "hsl(0 0% 96%)",
+          "accent": "#525252"
+        },
+        "white": {
+          "applied": "white",
+          "selected": "white",
+          "bg": "rgb(242, 242, 242)",
+          "card": "hsl(210 4% 100%)",
+          "accent": "#1f2937"
+        },
+        "black": {
+          "applied": "black",
+          "selected": "black",
+          "bg": "rgb(243, 243, 243)",
+          "card": "hsl(0 0% 99.5%)",
+          "accent": "#0a0a0a"
+        }
+      }
+    },
+    "startup toggle is visible, checked, and writes the preference": {
+      "box": {
+        "x": 573,
+        "y": 245,
+        "width": 454,
+        "height": 70
+      },
+      "checked": true,
+      "stored": "false"
+    },
+    "tutorial: library steps are live, keyboard works, and mobile keeps the card on screen": {
+      "box": {
+        "x": 12,
+        "y": 106,
+        "width": 320,
+        "height": 206.5
+      },
+      "first": "GAMES LIBRARY · 1 OF 15",
+      "second": "GAMES LIBRARY · 2 OF 15",
+      "focusAfterEscape": "Settings"
+    }
+  },
+  "screenshots": [
+    "shots/settings-appearance.png",
+    "backgrounds/app-particles.png",
+    "backgrounds/app-aurora.png",
+    "backgrounds/app-contour.png",
+    "backgrounds/app-grid.png",
+    "backgrounds/app-starfield.png",
+    "backgrounds/app-static.png",
+    "shots/startup-wordmark.png",
+    "shots/info-menu-short-viewport.png",
+    "shots/theme-white-light.png",
+    "shots/theme-gray-light.png",
+    "shots/theme-gray-dark.png",
+    "shots/theme-black-dark.png",
+    "shots/startup-toggle.png",
+    "shots/tutorial-mobile.png"
+  ],
+  "consoleErrors": [],
+  "failures": [],
+  "finishedAt": "2026-12-03T21:43:14.301Z"
+}

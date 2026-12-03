@@ -276,6 +276,10 @@ const GAME_ENTRIES = legacyCatalog.map(withCuratedProvenance);
 // this keeps thumbnails/descriptions without creating a second search card.
 const SEARCHABLE = [...new Map([...APPS_GRID, ...legacyCatalog].map((entry) => [entry.id, entry])).values()]
   .map(withCuratedProvenance);
+// Two hot paths resolve a game by id: the recently-played list and the
+// collections panel. A linear find over ~2,700 entries per row is measurable
+// work on a low-end machine, so the index is built once.
+const SEARCHABLE_BY_ID = new Map(SEARCHABLE.map((game) => [game.id, game]));
 
 type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'notifications' | 'chat';
 
@@ -1376,7 +1380,7 @@ export default function App() {
     });
   };
 
-  const byId = useCallback((id: string) => SEARCHABLE.find((g) => g.id === id), []);
+  const byId = useCallback((id: string) => SEARCHABLE_BY_ID.get(id), []);
   const recentEntries = useMemo(
     () => recent.map(byId).filter((g): g is GameEntry => Boolean(g)),
     [recent, byId]
@@ -2034,8 +2038,9 @@ export default function App() {
       {collectionsOpen && (
         <CollectionsPanel
           signedIn={Boolean(userId)}
+          userId={userId}
           entries={custom.collections}
-          gamesById={new Map(SEARCHABLE.map((game) => [game.id, game]))}
+          gamesById={SEARCHABLE_BY_ID}
           friends={socialFriends}
           membersFor={(id) => custom.members[id] ?? []}
           onLoadMembers={custom.loadMembers}

@@ -6,8 +6,8 @@
 // instruction, so a missing element can never break the page.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { selectTutorialSteps } from './logic';
-import { tutorialTargetSelector } from './logic';
+import { filterTutorialSteps } from './select';
+import { tutorialTargetSelector } from './select';
 import type {
   TutorialNavigation,
   TutorialSectionId,
@@ -41,21 +41,32 @@ export function useTutorial({
   const [centered, setCentered] = useState(false);
   const runRef = useRef(run);
   runRef.current = run;
+  // A run request survives the registry import; a newer request wins so a
+  // quick second click cannot open one tour and start another.
+  const startRequest = useRef(0);
 
   const step = run ? run.steps[run.index] ?? null : null;
 
   const start = useCallback(
     (section: TutorialSectionId | 'all') => {
-      const steps = selectTutorialSteps(section, { signedIn });
-      if (steps.length === 0) return;
-      setRect(null);
-      setCentered(false);
-      setRun({ section, steps, index: 0 });
+      const request = startRequest.current + 1;
+      startRequest.current = request;
+      // The step registry is only needed once a tour begins. Keeping it out of
+      // the eager hook import saves its copy from the entry bundle.
+      void import('./registry').then(({ TUTORIAL_STEPS }) => {
+        if (startRequest.current !== request) return;
+        const steps = filterTutorialSteps(TUTORIAL_STEPS, section, { signedIn });
+        if (steps.length === 0) return;
+        setRect(null);
+        setCentered(false);
+        setRun({ section, steps, index: 0 });
+      });
     },
     [signedIn],
   );
 
   const close = useCallback(() => {
+    startRequest.current += 1;
     setRun(null);
     setRect(null);
     setCentered(false);

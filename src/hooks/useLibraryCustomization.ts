@@ -172,15 +172,37 @@ export function useLibraryCustomization({
     else fail(result.error, 'Could not load saved views');
   }, [fail, userId]);
 
+  // Role from `geegle_list_collections` only distinguishes owner from
+  // non-owner; a friend who can merely view a friends-only collection is also
+  // reported as `contributor`. Edit permission therefore comes from the real
+  // membership rows, which are loaded alongside the list.
+  const refreshMembers = useCallback(async (entries: CollectionListEntry[], ownerId: string | null) => {
+    const shared = entries.filter((entry) => entry.collection.ownerId !== ownerId);
+    if (shared.length === 0) {
+      setMembers({});
+      return;
+    }
+    const rows = await Promise.all(
+      shared.map(async (entry) => {
+        const result = await loadCollectionMembers(entry.collection.id);
+        return [entry.collection.id, result.ok && result.data ? result.data : []] as const;
+      }),
+    );
+    setMembers(Object.fromEntries(rows));
+  }, []);
+
   const refreshCollections = useCallback(async () => {
     if (!userId) {
       setCollections([]);
+      setMembers({});
       return;
     }
     const result = await loadCollections();
-    if (result.ok && result.data) setCollections(result.data);
-    else fail(result.error, 'Could not load collections');
-  }, [fail, userId]);
+    if (result.ok && result.data) {
+      setCollections(result.data);
+      await refreshMembers(result.data, userId);
+    } else fail(result.error, 'Could not load collections');
+  }, [fail, refreshMembers, userId]);
 
   // Load everything for the current identity.
   useEffect(() => {
@@ -311,7 +333,8 @@ export function useLibraryCustomization({
     const result = await saveNickname(game.id, parsed.value, userId);
     if (!result.ok) {
       fail(result.error, 'Nickname was not saved');
-      return;
+      // The menu must not show a success tick for a rejected write.
+      throw new Error(result.error ?? 'Nickname was not saved');
     }
     setNicknames((current) => {
       const next = { ...current };
@@ -332,7 +355,7 @@ export function useLibraryCustomization({
       : await deleteNote(game.id, userId);
     if (!result.ok) {
       fail(result.error, 'Note was not saved');
-      return;
+      throw new Error(result.error ?? 'Note was not saved');
     }
     setNotes((current) => {
       const next = { ...current };
@@ -421,7 +444,10 @@ export function useLibraryCustomization({
   const addGameToCollection = (game: GameEntry, collectionId: string) => {
     const entry = collections.find((row) => row.collection.id === collectionId);
     if (!entry) return;
-    if (!can(entry.collection, members[collectionId] ?? [], userId, 'edit-games') && entry.role !== 'contributor') {
+    // `entry.role` is not an edit grant: the list RPC calls every non-owner a
+    // contributor, including friends who may only view the collection. The
+    // membership rows are the authority the database also uses.
+    if (!can(entry.collection, members[collectionId] ?? [], userId, 'edit-games')) {
       onSyncError('You do not have permission to change that collection.');
       return;
     }
@@ -630,9 +656,11 @@ export function useLibraryCustomization({
     note: notes[game.id] ?? null,
     aggregate: ratings.get(game.id),
     myStars: myRatings[game.id] ?? null,
+    // Only collections this account can change are offered for adding games.
     collections: collections
       .filter((entry) => !entry.collection.deletedAt)
-      .map((entry) => ({ id: entry.collection.id, name: entry.collection.name, owner: entry.role === 'owner' })),
+      .filter((entry) => can(entry.collection, members[entry.collection.id] ?? [], userId, 'edit-games'))
+      .map((entry) => ({ id: entry.collection.id, name: entry.collection.name, owner: entry.collection.ownerId === userId })),
     canReset: false,
     resetReason: signedIn ? 'Checking reset support…' : 'Sign in to reset saved progress.',
     onResolveReset: signedIn ? resetResolverFor(game) : undefined,
@@ -677,6 +705,7 @@ export function useLibraryCustomization({
     ratings,
     myRatings,
     collections,
+    members,
     onLaunch,
     onToggleFavorite,
     saveNowFor,

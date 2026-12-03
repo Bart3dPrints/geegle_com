@@ -6,6 +6,7 @@
 // the existing preview, debounce, guest persistence and account sync.
 
 import { RotateCcw } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 import type { AppearanceSettings } from '../../lib/userData';
 import {
   DEFAULT_INTERACTIVE_BACKGROUND,
@@ -69,6 +70,9 @@ export function InteractiveBackgroundSettings({
 }) {
   const settings = draft.interactive;
   const info = presetInfo(settings.preset);
+  // The preview must show what the visitor will actually get: with reduced
+  // motion the library draws a single still frame, so the preview does too.
+  const reduceMotion = useReducedMotion();
   const patch = (value: Partial<AppearanceSettings['interactive']>) =>
     applyDraft({ interactive: { ...settings, ...value } });
 
@@ -129,7 +133,7 @@ export function InteractiveBackgroundSettings({
             <InteractiveBackground
               settings={{ ...settings, enabled: true }}
               preview
-              still={!info.animated}
+              still={!info.animated || Boolean(reduceMotion)}
             />
           ) : (
             <p className="flex h-full items-center justify-center text-xs text-[var(--geegle-muted)]">
@@ -164,13 +168,15 @@ export function InteractiveBackgroundSettings({
           testId="interactive-speed"
         />
         <Slider
-          label="Motion density"
+          label="Density"
           value={settings.density}
           min={0.1}
           max={1}
           step={0.05}
           suffix=""
-          disabled={!settings.enabled || !info.animated}
+          // Every preset reads density: point count, curtain count, contour
+          // rings, grid spacing or the static pattern's pitch.
+          disabled={!settings.enabled}
           onChange={(density) => patch({ density })}
           testId="interactive-density"
         />

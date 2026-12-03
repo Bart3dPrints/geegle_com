@@ -1,0 +1,63 @@
+{
+  "label": "run10d",
+  "simulatedLowEnd": true,
+  "cpuThrottle": 6,
+  "viewport": "1366x768",
+  "wallMs": 12187,
+  "initialLoad": {
+    "jsFiles": [
+      {
+        "name": "index-CBVEGOad.js",
+        "bytes": 321278
+      }
+    ],
+    "jsTransferBytes": 321278,
+    "jsDecodedBytes": 1149648,
+    "cssTransferBytes": 11715,
+    "requestCount": 3,
+    "domContentLoaded": 1868,
+    "loadEvent": 1868
+  },
+  "landingHeapBytes": 10000000,
+  "entry": {
+    "entryWallMs": 8559,
+    "overlayDomMs": 1,
+    "overlayPaintMs": 120,
+    "firstCardMs": 412,
+    "interactiveMs": 435,
+    "mountedCards": 63,
+    "scrollHeight": 84516,
+    "longTasks": [
+      69,
+      68
+    ]
+  },
+  "scroll": {
+    "samples": [
+      63,
+      125,
+      125,
+      126,
+      121,
+      122,
+      116,
+      126,
+      123,
+      126,
+      112,
+      126,
+      132,
+      125,
+      57
+    ],
+    "maxMounted": 132
+  },
+  "searchTypingMs": [
+    39,
+    31,
+    34,
+    31
+  ],
+  "heapAfterBytes": 10000000,
+  "consoleErrors": []
+}

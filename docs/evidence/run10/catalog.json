@@ -1,0 +1,164 @@
+{
+  "generatedAt": "2026-12-03T21:34:32.201Z",
+  "catalogDigest": "1397991a3637c566",
+  "counts": {
+    "rawRows": 2684,
+    "rows": 2683,
+    "excluded": 1,
+    "uniqueIds": 2683,
+    "local": 2680,
+    "external": 3,
+    "filesInGames": 2860,
+    "categories": 20
+  },
+  "duplicates": {
+    "ids": [],
+    "paths": [],
+    "pathGroups": 0,
+    "titles": 12,
+    "titleSample": [
+      {
+        "title": "eaglercraft beta 1.3 offline",
+        "ids": [
+          "cleaglercraft-beta-1-3-offline",
+          "cleaglercraft-beta-13-offline"
+        ]
+      },
+      {
+        "title": "eaglercraft indev offline",
+        "ids": [
+          "cleaglercraft-indev-offline-1",
+          "eaglercraft-indev-offline--1"
+        ]
+      },
+      {
+        "title": "helios offline",
+        "ids": [
+          "clhelios-offline--1",
+          "helios-offline--1"
+        ]
+      },
+      {
+        "title": "pokemon rocket edition",
+        "ids": [
+          "clpokemonrocketedition",
+          "clpokerocketedition"
+        ]
+      },
+      {
+        "title": "pou",
+        "ids": [
+          "clpou",
+          "clpou-1"
+        ]
+      },
+      {
+        "title": "sonic in smw",
+        "ids": [
+          "clsonicinsmw-1",
+          "clsonicinsmw"
+        ]
+      },
+      {
+        "title": "cluster rush",
+        "ids": [
+          "clclusterrush",
+          "clusterrush"
+        ]
+      },
+      {
+        "title": "cookie clicker",
+        "ids": [
+          "clcookieclicker",
+          "clcookie-clicker"
+        ]
+      },
+      {
+        "title": "earthworm jim",
+        "ids": [
+          "clearthwormgg",
+          "clearthwormjim--1"
+        ]
+      },
+      {
+        "title": "friday night funkin'",
+        "ids": [
+          "clfridaynightfunkin",
+          "friday-night-funkin"
+        ]
+      }
+    ]
+  },
+  "missingLaunchFiles": {
+    "total": 5,
+    "knownUnresolved": [
+      "clu-can-t-believe",
+      "clgdwaveover100mb",
+      "clprecisionclient",
+      "clkengriffeyjr",
+      "clundertale-gameboy-1"
+    ],
+    "unexpected": []
+  },
+  "wrappers": {
+    "htmlWrappers": 474,
+    "ruffleWrappers": 474,
+    "missingTargets": [],
+    "placeholders": [],
+    "externalTargets": 474
+  },
+  "artwork": {
+    "indexed": 2687,
+    "tiers": {
+      "captured": 2655,
+      "verified": 3
+    },
+    "coveredGames": 2658,
+    "missing": 25,
+    "missingSample": [
+      "clblackout",
+      "clbloonstd2",
+      "clclover",
+      "clcreepyinternetstories",
+      "clcvooc",
+      "clfamilyguycorrupted",
+      "clffaf",
+      "clfireemblem",
+      "clgrannycreepy",
+      "clinsomniary",
+      "clloz1",
+      "clmaddenfootball",
+      "clmariominusrabbids",
+      "clmeowuwu",
+      "cloddfuture"
+    ],
+    "missingFiles": 0,
+    "missingFileSample": []
+  },
+  "metadata": {
+    "withCategories": 2683,
+    "withoutCategories": 0,
+    "categoryCounts": {
+      "action": 597,
+      "platformer": 388,
+      "puzzle": 257,
+      "arcade": 235,
+      "simulation": 193,
+      "sports": 162,
+      "pokemon": 143,
+      "racing": 139,
+      "adventure": 132,
+      "rhythm": 130,
+      "casual": 93,
+      "horror": 91,
+      "strategy": 68,
+      "multiplayer": 33,
+      "rpg": 32,
+      "retro": 10,
+      "sandbox": 7,
+      "shooting": 3,
+      "fighting": 2,
+      "party": 1
+    }
+  }
+}
