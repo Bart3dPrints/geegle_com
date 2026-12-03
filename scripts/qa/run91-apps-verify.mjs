@@ -101,6 +101,11 @@ async function waitForFrame(page, predicate, timeout = 30000) {
  * would otherwise count hover-revealed buttons as persistent.
  */
 async function playerChrome(page) {
+  // Park the pointer over the middle of the destination. The old hover-on-the-
+  // whole-player rule painted the cluster permanently at any position; this
+  // position is what a player actually sees while using the application.
+  await page.mouse.move(640, 450);
+  await page.waitForTimeout(250);
   const player = page.locator('[data-game-player], [data-external-player]').first();
   return player.evaluate((root) => {
     const label = (node) => node.getAttribute('aria-label') ?? node.textContent?.trim() ?? '';
@@ -108,21 +113,92 @@ async function playerChrome(page) {
       const box = root.querySelector(selector);
       return box ? [...box.querySelectorAll('button')].map(label) : [];
     };
-    const secondary = [...root.querySelectorAll('div')].find(
-      (div) =>
-        typeof div.className === 'string' &&
-        div.className.includes('opacity-0') &&
-        div.className.includes('group-hover:opacity-100') &&
-        div.querySelector('button'),
-    );
-    const secondaryBox = secondary?.getBoundingClientRect();
+    const secondary = root.querySelector('[data-player-secondary]');
+    const secondaryStyle = secondary ? getComputedStyle(secondary) : null;
+    // Everything the user can see and click that is not inside the secondary
+    // cluster. Must be exactly EXIT and FULLSCREEN; the tools trigger itself is
+    // transparent until hovered, so opacity is part of the test.
+    const persistent = [...root.querySelectorAll('button')]
+      .filter((button) => !secondary?.contains(button))
+      .filter((button) => {
+        const style = getComputedStyle(button);
+        const rect = button.getBoundingClientRect();
+        return (
+          style.display !== 'none' &&
+          style.visibility !== 'hidden' &&
+          Number(style.opacity) > 0.05 &&
+          rect.width > 0 &&
+          rect.height > 0
+        );
+      })
+      .map(label);
     return {
       exit: cluster('.absolute.left-3.top-3'),
       fullscreen: cluster('.absolute.right-3.top-3'),
       secondary: secondary ? [...secondary.querySelectorAll('button')].map(label) : [],
-      secondaryHiddenByDefault: Boolean(secondary) && secondaryBox.width > 0,
+      secondaryHidden:
+        Boolean(secondaryStyle) &&
+        secondaryStyle.opacity === '0' &&
+        secondaryStyle.pointerEvents === 'none',
+      persistent,
     };
   });
+}
+
+/** The corner target must open the secondary actions (its touch/keyboard path). */
+async function checkTools(page) {
+  const trigger = page.locator('.player-tools-trigger');
+  const box = await trigger.boundingBox();
+  if (!box) return false;
+  // Move to the corner first: on a hover-capable pointer the cluster opens on
+  // hover, then the trigger's click toggles it (the path a touch screen uses).
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(250);
+  const read = () =>
+    page.locator('[data-player-secondary]').evaluate((node) => {
+      const style = getComputedStyle(node);
+      return style.opacity === '1' && style.pointerEvents === 'auto';
+    });
+  const onHover = await read();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(200);
+  const onClick = await read();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(150);
+  return onHover || onClick;
+}
+
+/** Destination and attribution live in the information menu, not the player. */
+async function checkProvenance(page, cardId) {
+  const card = page.locator(`[data-card-id="${cardId}"]`);
+  await card.scrollIntoViewIfNeeded();
+  await card.locator('[data-card-info-button]').click();
+  const panel = page.locator('[data-card-provenance]');
+  await panel.waitFor({ timeout: 8000 });
+  const text = (await panel.innerText()).replace(/\s+/g, ' ').trim();
+  await page.getByRole('button', { name: 'Close details' }).click().catch(() => {});
+  return {
+    text: text.slice(0, 240),
+    hasDestination: /Destination:\s*https?:\/\//.test(text) || /Bundled with Geegle/.test(text),
+    hasSource: /Source:\s*\S/.test(text),
+  };
+}
+
+/** Xylora is canceled: no search may surface an application or proxy card. */
+async function checkXylora(page) {
+  const search = page.getByRole('combobox', { name: /search games, apps and proxies/i });
+  await search.fill('xylora');
+  await page.waitForTimeout(800);
+  const cards = await page.locator('[data-card]').evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      id: node.getAttribute('data-card-id'),
+      title: node.getAttribute('data-card-title') ?? node.innerText.slice(0, 60),
+    })),
+  );
+  return {
+    cards,
+    none: cards.every((card) => card.id !== 'xylora' && !/xylora/i.test(card.title)),
+  };
 }
 
 async function checkFullscreen(page) {
@@ -160,11 +236,22 @@ async function checkBrowserBack(page, cardId, term) {
 
 async function checkExit(page, cardId, term) {
   await page.getByRole('button', { name: 'Back to library' }).click();
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(700);
   const card = page.locator(`[data-card-id="${cardId}"]`);
   const cardVisible = await card.isVisible();
   const searchValue = await page.getByRole('combobox', { name: /search games, apps and proxies/i }).inputValue();
-  return { cardVisible, searchValue, searchKept: searchValue === term };
+  // EXIT must step off the history marker it pushed, or every close leaves a
+  // dead Back entry behind. The traversal can land a tick after the click
+  // (Chromium delays it while a fullscreen transition unwinds), so wait for it
+  // instead of sampling once.
+  let stateCleared = false;
+  let stateSample = null;
+  for (let attempt = 0; attempt < 30 && !stateCleared; attempt += 1) {
+    stateSample = await page.evaluate(() => window.history.state);
+    stateCleared = stateSample?.geeglePlayer == null;
+    if (!stateCleared) await page.waitForTimeout(100);
+  }
+  return { cardVisible, searchValue, searchKept: searchValue === term, stateCleared, stateSample };
 }
 
 async function runEverythingle(page, deep) {
@@ -175,6 +262,7 @@ async function runEverythingle(page, deep) {
   report.destination = frame.url();
   report.tileFound = true;
   report.chrome = await playerChrome(page);
+  report.toolsOpened = await checkTools(page);
   await page.screenshot({ path: join(outDir, `${report.app}-${engineName}-catalogue.png`) });
 
   if (deep) {
@@ -225,6 +313,7 @@ async function runEverythingle(page, deep) {
   report.fullscreen = await checkFullscreen(page);
   report.exit = await checkExit(page, 'everythingle', 'everythingle');
   report.framesAfterExit = await playerFrameCount(page);
+  report.provenance = await checkProvenance(page, 'everythingle');
 
   // Reopening must reach the destination again from the same card.
   await openCard(page, 'everythingle', 'everythingle');
@@ -291,10 +380,12 @@ async function runKrillion(page, deep) {
   }
 
   report.chrome = await playerChrome(page);
+  report.toolsOpened = await checkTools(page);
   report.duplicateFrames = await playerFrameCount(page);
   report.fullscreen = await checkFullscreen(page);
   report.exit = await checkExit(page, 'clkrillion', 'krillion');
   report.framesAfterExit = await playerFrameCount(page);
+  report.provenance = await checkProvenance(page, 'clkrillion');
 
   await openCard(page, 'krillion', 'clkrillion');
   const reopenedWrapper = await waitForFrame(page, (candidate) => candidate.url().includes('/games/krillion.html'));
@@ -350,10 +441,12 @@ async function runBackup(page, deep) {
   }
 
   report.chrome = await playerChrome(page);
+  report.toolsOpened = await checkTools(page);
   report.duplicateFrames = await playerFrameCount(page);
   report.fullscreen = await checkFullscreen(page);
   report.exit = await checkExit(page, 'clkrillion-backup', 'krillion');
   report.framesAfterExit = await playerFrameCount(page);
+  report.provenance = await checkProvenance(page, 'clkrillion-backup');
 
   await openCard(page, 'krillion', 'clkrillion-backup');
   const reopenedFrame = await waitForFrame(page, (candidate) => candidate.url().includes('krillionunlimited.org'));
@@ -386,6 +479,12 @@ for (const [name, engine] of Object.entries(engines)) {
       crossProtocol.push(message.slice(0, 200));
       return;
     }
+    // The embedded destination's own trackers surface as page errors in
+    // WebKit; they are the site's, not the shell's.
+    if (/due to access control checks|clarity\.ms|googletagmanager|google-analytics|doubleclick/i.test(message)) {
+      externalPageErrors.push({ app: currentApp, message: message.slice(0, 200) });
+      return;
+    }
     // Playwright also forwards errors thrown by cross-origin destinations.
     // Only a stack that resolves inside Geegle's own bundle is a shell error;
     // the rest belong to the site in the player and are reported separately.
@@ -398,9 +497,17 @@ for (const [name, engine] of Object.entries(engines)) {
   });
   page.on('console', (message) => {
     if (message.type() !== 'error') return;
+    const text = message.text().slice(0, 240);
+    // A destination's own tracker refusing a cross-origin request is reported
+    // against the wrapper document in some engines. It belongs to the embedded
+    // site, not to Geegle's shell.
+    if (/due to access control checks|clarity\.ms|googletagmanager|google-analytics|doubleclick/i.test(text)) {
+      thirdParty.push(text.slice(0, 160));
+      return;
+    }
     const from = message.location().url ?? '';
-    if (from.startsWith(base)) failures.push(message.text().slice(0, 200));
-    else thirdParty.push(message.text().slice(0, 160));
+    if (from.startsWith(base)) failures.push(text.slice(0, 200));
+    else thirdParty.push(text.slice(0, 160));
   });
   // A destination served over https cannot inspect an http://127.0.0.1 parent;
   // WebKit reports that refusal as a page error. It is the destination's own
@@ -438,10 +545,18 @@ for (const [name, engine] of Object.entries(engines)) {
         app.chrome.exit[0] === 'Back to library' &&
         app.chrome.fullscreen.length === 1 &&
         app.chrome.fullscreen[0] === 'Fullscreen' &&
+        app.chrome.secondaryHidden === true &&
+        app.chrome.persistent.length === 2 &&
+        app.chrome.persistent.includes('Back to library') &&
+        app.chrome.persistent.includes('Fullscreen') &&
+        app.toolsOpened === true &&
+        app.provenance?.hasDestination === true &&
+        app.provenance?.hasSource === true &&
         (!app.fullscreen.supported || (app.fullscreen.entered && app.fullscreen.toggledLabel)) &&
         !app.fullscreen.exited &&
         app.exit.cardVisible &&
         app.exit.searchKept &&
+        app.exit.stateCleared &&
         app.duplicateFrames === 1 &&
         app.framesAfterExit === 0 &&
         app.reopened &&
@@ -461,6 +576,18 @@ for (const [name, engine] of Object.entries(engines)) {
     } catch (error) {
       engineReport.apps.push({ app: label, ok: false, error: error.message.split('\n')[0] });
       failures.push(`${label}: ${error.message.split('\n')[0]}`);
+    }
+  }
+
+  if (name === 'chromium') {
+    try {
+      engineReport.xylora = await checkXylora(page);
+      if (!engineReport.xylora.none) {
+        failures.push(`Xylora: search still shows ${JSON.stringify(engineReport.xylora.cards)}`);
+      }
+    } catch (error) {
+      engineReport.xylora = { error: error.message.split('\n')[0], none: false };
+      failures.push(`Xylora: ${engineReport.xylora.error}`);
     }
   }
 

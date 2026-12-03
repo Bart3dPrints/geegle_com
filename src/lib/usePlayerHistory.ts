@@ -25,15 +25,26 @@ export function usePlayerHistory(onClose: () => void): void {
 
     return () => {
       window.removeEventListener('popstate', onPopState);
-      // The overlay was closed by its own EXIT control (or unmounted): remove
-      // the marker so pressing Back later does not land on an empty step.
-      if (window.history.state?.geeglePlayer === marker) {
-        window.history.replaceState(
-          { ...(window.history.state ?? {}), geeglePlayer: undefined },
-          '',
-          window.location.href,
-        );
-      }
+      // The overlay was closed by its own EXIT control (or unmounted), so step
+      // off the marker entry; replaceState alone would leave a Back step that
+      // does nothing. One step is not always enough to reach the marker:
+      // navigating inside the destination's iframe adds to the joint session
+      // history, so Back may undo an in-frame page first. Traversing further
+      // would risk skipping past the library, so instead the entry we land on
+      // has any remaining marker stripped from its state. Either way no stale
+      // player entry stays current.
+      // A tick later, so a remount (React StrictMode, a game switch) has already
+      // pushed its own entry and this cleanup cannot pop it by mistake.
+      window.setTimeout(() => {
+        if (window.history.state?.geeglePlayer !== marker) return;
+        window.history.back();
+        window.setTimeout(() => {
+          if (window.history.state?.geeglePlayer !== marker) return;
+          const rest = { ...(window.history.state ?? {}) } as Record<string, unknown>;
+          delete rest.geeglePlayer;
+          window.history.replaceState(rest, '', window.location.href);
+        }, 300);
+      }, 0);
     };
   }, []);
 }

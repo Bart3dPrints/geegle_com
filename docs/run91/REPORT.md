@@ -66,7 +66,7 @@ Chromium, through the real card (landing search → library search → card):
 | destination | `https://everythingle.com/`, its own catalogue rendered |
 | game selection | Wordle Unlimited tile opened `https://everythingle.com/games/wordle/` |
 | Wordle initialisation | board, six rows, on-screen keyboard rendered |
-| **completed guess** | typed `SLATE`, Enter → tiles evaluated `t y, t x, t x, t x, t x` (a scored guess) |
+| **completed guess** | typed `SLATE`, Enter → all five tiles evaluated (`t g` / `t x`; one green on the recorded run). The word rotates per round, so the proof is the evaluation, not a fixed colour pattern |
 | navigation between games | back to catalogue → Globle Unlimited opened (`/games/globle/`) |
 | fullscreen | entered, label changed to "Exit fullscreen", exited |
 | exit / reopen | card visible again with search kept; reopened to the catalogue |
@@ -105,6 +105,9 @@ Independent fan-made site, still titled **Krillion (Backup)** and using
 - `DESCEND ▼` → `PROMPT 2/7`
 - fullscreen, exit, reopen and Back all passed
 
+Searching `xylora` in the library renders no Xylora card (the browser check
+asserts no card carries that id or title; unrelated fuzzy matches are allowed).
+
 Screenshots: `docs/run91/apps/`.
 
 ## 6. Xylora — removed
@@ -129,15 +132,24 @@ with exactly two persistent controls:
   swapping to "Exit fullscreen"; the player container is the fullscreen element,
   so EXIT stays reachable
 
-Favourite, reload, new tab and the save controls are hidden until hover or
-keyboard focus (`group-hover` / `group-focus-within`), verified structurally by
-the harness. The title/host bar, Shield icon, source URL, duplicate fullscreen
-button and launch screens were removed; attribution and the destination address
-remain in the library information menu. Save management is unchanged and still
-reachable from the hover cluster.
+Favourite, reload, new tab and the save controls live in a bottom-right
+cluster that opens from that corner's small tools target, or from keyboard
+focus — hovering the destination itself no longer paints Geegle buttons over
+it. The trigger is invisible until hovered or focused on a pointer that can
+hover, and visible on a no-hover screen, where save management must stay
+reachable. The harness measures the cluster's computed `opacity`/`pointer-events`
+with the pointer over the middle of the destination and asserts that the only
+visible buttons are EXIT and FULLSCREEN, then opens the cluster through the
+corner target. The title/host bar, Shield icon, source URL, duplicate
+fullscreen button and launch screens were removed. The destination address and
+the source attribution are rendered in the library information menu (`Source:`
+and `Destination:`, or `Bundled with Geegle` for a bundled wrapper), so the
+information survives outside the player.
 
 Player cleanup evidence: one frame while open, zero after exit, no duplicate
-frames, Back closes the player onto the library, search kept.
+frames, Back closes the player onto the library, search kept, and EXIT steps off
+the history marker it pushed (a second Back leaves the library instead of
+walking dead entries).
 
 ## 8. `file://` build — implemented and verified
 
@@ -169,9 +181,9 @@ disk, so no unhandled lock error appears in any engine.
 | `bun test tests` | 441 pass, 6 skip, 0 fail (447 tests, 64 files) |
 | `bun run build` | PASS |
 | `bun run build:local` | PASS |
-| `node scripts/qa/run91-apps-verify.mjs <url> chromium` | PASS, 0 shell errors |
-| `node scripts/qa/run91-apps-verify.mjs <url> firefox` | PASS, 0 shell errors |
-| `node scripts/qa/run91-apps-verify.mjs <url> webkit` | PASS, 0 shell errors |
+| `node scripts/qa/run91-apps-verify.mjs <url> chromium` | PASS: apps, strict chrome, provenance, history marker, Xylora search, 0 shell errors |
+| `node scripts/qa/run91-apps-verify.mjs <url> firefox` | PASS: apps and chrome checks, 0 shell errors |
+| `node scripts/qa/run91-apps-verify.mjs <url> webkit` | PASS: apps and chrome checks, 0 shell errors |
 | `node scripts/qa/run91-file-check.mjs` | PASS in all three engines |
 
 The six skipped tests are the presence tests that need a live Supabase project;
@@ -192,7 +204,8 @@ available in this environment, and the failure predates this branch.
   saves. `build:local` is optional and only for opening the copy from disk.
 - Not verified: touch input on a physical touch device, audible audio cut-off
   when closing, and the deployed site's behaviour after a future rollout. The
-  harness checks frame teardown, not sound.
+  no-hover path is exercised by CSS and by the tools trigger's click toggle,
+  not on physical hardware; the harness checks frame teardown, not sound.
 - External destinations are third-party sites; their own prompts rotate daily,
   so the harness records whether its answer scored on the day rather than
   assuming a particular prompt.

@@ -9,6 +9,7 @@ import { motion } from 'motion/react';
 import {
   Star,
   ArrowLeft,
+  MoreHorizontal,
   Maximize2,
   Minimize2,
   Loader2,
@@ -28,6 +29,13 @@ import type { GameEntry } from '../types';
 import { attemptsAutomaticSave, saveSupportFor } from '../lib/saveManifest';
 import { MISSING_GAME_FILES } from '../lib/resetCapability';
 import { isFileProtocol, resolvePublicPath } from '../lib/localFile';
+import {
+  playerControl,
+  playerSecondary,
+  playerSecondaryOpen,
+  playerToolsTrigger,
+} from '../lib/playerChrome';
+import { usePlayerFullscreen } from '../lib/usePlayerFullscreen';
 import { tutorialStep } from '../lib/tutorialSteps';
 import { usePlayerHistory } from '../lib/usePlayerHistory';
 import {
@@ -106,7 +114,8 @@ export function GamePlayer({
   const [notice, setNotice] = useState<Notice | null>(null);
   const [lockWaiting, setLockWaiting] = useState(false);
   const [errorDismissed, setErrorDismissed] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const { isFullscreen, toggleFullscreen } = usePlayerFullscreen(containerRef);
   // Browser Back closes the player onto the library, like EXIT.
   usePlayerHistory(onExit);
   const saveHandleRef = useRef<CloudSaveHandle | null>(null);
@@ -143,12 +152,6 @@ export function GamePlayer({
     }, notice.ttl);
     return () => window.clearTimeout(timer);
   }, [notice]);
-
-  useEffect(() => {
-    const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener('fullscreenchange', sync);
-    return () => document.removeEventListener('fullscreenchange', sync);
-  }, []);
 
   /** EmulatorJS keeps battery saves in its in-memory FS and flushes them to
    *  IndexedDB asynchronously. Ask it to write and sync before any capture or
@@ -322,21 +325,6 @@ export function GamePlayer({
     else if (syncStatus === 'offline' && previous !== 'offline') showNotice('Offline — progress kept on this device', 'warning', 6000);
     else if (syncStatus === 'error') setErrorDismissed(false);
   }, [syncStatus, supported, showNotice]);
-
-  // Fullscreen the player container rather than the game iframe so EXIT stays
-  // reachable; fullscreenchange keeps the icon in sync when the browser or the
-  // user leaves fullscreen with Esc.
-  const goFullscreen = () => {
-    if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => undefined);
-      return;
-    }
-    try {
-      void Promise.resolve((containerRef.current ?? frameRef.current)?.requestFullscreen?.()).catch(() => undefined);
-    } catch {
-      /* Fullscreen can be refused by the browser or the embedding context. */
-    }
-  };
 
   const reloadGame = async () => {
     if (busy) return;
@@ -566,8 +554,7 @@ export function GamePlayer({
       ? 'border-amber-300/40'
       : chipTone === 'success' ? 'border-emerald-300/40' : 'border-white/20';
 
-  const clusterButton =
-    'rounded-md border border-white/15 bg-neutral-950/70 p-2 text-neutral-100 transition-colors hover:bg-neutral-800/90';
+  const clusterButton = playerControl;
   const chipAction =
     'pointer-events-auto rounded-full bg-white/10 px-2 py-0.5 font-medium text-white transition-colors hover:bg-white/20 disabled:opacity-50';
   const isGame = entry?.kind === 'game';
@@ -588,7 +575,7 @@ export function GamePlayer({
   const fullscreenButton = (
     <button
       className={clusterButton}
-      onClick={goFullscreen}
+      onClick={toggleFullscreen}
       aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
       aria-pressed={isFullscreen}
       title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
@@ -701,7 +688,7 @@ export function GamePlayer({
     <motion.div
       ref={containerRef}
       data-game-player
-      className="group fixed inset-0 z-50 bg-neutral-950"
+      className="fixed inset-0 z-50 bg-neutral-950"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.15, ease: 'easeOut' }}
@@ -786,8 +773,9 @@ export function GamePlayer({
 
       {/* Minimal chrome: EXIT top-left and FULLSCREEN top-right are the only
           persistent controls. Favourite, reload and the save-management
-          controls are secondary and appear only while the player is hovered or
-          they hold keyboard focus, so the game gets the whole viewport. */}
+          controls sit in the bottom-right cluster, which opens from that
+          corner's small tools target (or keyboard focus) — hovering the game
+          itself never paints Geegle buttons over it. */}
       <div className="pointer-events-none absolute inset-0 z-20">
         <div className="pointer-events-auto absolute left-3 top-3 flex items-center gap-1.5">
           {backButton}
@@ -795,20 +783,35 @@ export function GamePlayer({
         <div className="pointer-events-auto absolute right-3 top-3 flex items-center gap-1.5">
           {fullscreenButton}
         </div>
-        <div className="player-secondary pointer-events-none absolute bottom-3 right-3 flex max-w-[calc(100%-6rem)] flex-wrap items-center justify-end gap-1.5 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
-          {entry && (
-            <button
-              className={clusterButton}
-              onClick={onToggleFavorite}
-              aria-label="Toggle favorite"
-              aria-pressed={isFavorite}
-              title="Favorite"
-            >
-              <Star size={16} className={isFavorite ? 'fill-neutral-100 text-neutral-100' : ''} />
-            </button>
-          )}
-          {isGame && saveControls}
-          {reloadButton}
+        <div className="group pointer-events-auto absolute bottom-3 right-3 z-20 flex items-end gap-1.5">
+          <div
+            className={`${playerSecondary} ${toolsOpen ? playerSecondaryOpen : ''}`}
+            data-player-secondary
+          >
+            {entry && (
+              <button
+                className={clusterButton}
+                onClick={onToggleFavorite}
+                aria-label="Toggle favorite"
+                aria-pressed={isFavorite}
+                title="Favorite"
+              >
+                <Star size={16} className={isFavorite ? 'fill-neutral-100 text-neutral-100' : ''} />
+              </button>
+            )}
+            {isGame && saveControls}
+            {reloadButton}
+          </div>
+          <button
+            type="button"
+            className={playerToolsTrigger}
+            aria-label="Player tools"
+            aria-expanded={toolsOpen}
+            title="Player tools"
+            onClick={() => setToolsOpen((open) => !open)}
+          >
+            <MoreHorizontal size={16} />
+          </button>
         </div>
       </div>
 

@@ -21,6 +21,7 @@ import {
   Loader2,
   Maximize2,
   Minimize2,
+  MoreHorizontal,
   RefreshCw,
   Star,
 } from 'lucide-react';
@@ -30,14 +31,16 @@ import {
   openExternalDestination,
 } from '../lib/externalFrame';
 import { resolvePublicPath } from '../lib/localFile';
+import {
+  playerControl,
+  playerSecondary,
+  playerSecondaryOpen,
+  playerToolsTrigger,
+} from '../lib/playerChrome';
+import { usePlayerFullscreen } from '../lib/usePlayerFullscreen';
 import { usePlayerHistory } from '../lib/usePlayerHistory';
 
-const clusterButton =
-  'inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-black/60 text-white/90 backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
-
-/** Secondary actions: hidden until the player is hovered or focused. */
-const secondaryCluster =
-  'player-secondary pointer-events-none absolute bottom-3 right-3 z-20 flex max-w-[calc(100%-6rem)] flex-wrap items-center justify-end gap-1.5 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100';
+const clusterButton = playerControl;
 
 export function ExternalAppPlayer({
   entry,
@@ -61,15 +64,10 @@ export function ExternalAppPlayer({
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
   const [probeFailed, setProbeFailed] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const { isFullscreen, toggleFullscreen } = usePlayerFullscreen(containerRef);
   // Browser Back closes the player onto the library, like EXIT.
   usePlayerHistory(onExit);
-
-  useEffect(() => {
-    const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener('fullscreenchange', sync);
-    return () => document.removeEventListener('fullscreenchange', sync);
-  }, []);
 
   useEffect(() => {
     setLoaded(false);
@@ -133,26 +131,10 @@ export function ExternalAppPlayer({
     setNonce((value) => value + 1);
   };
 
-  // Fullscreen the player container, not the iframe: the EXIT control stays
-  // reachable while the destination fills the screen.
-  const toggleFullscreen = () => {
-    if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => undefined);
-      return;
-    }
-    try {
-      void Promise.resolve(containerRef.current?.requestFullscreen?.()).catch(() => {
-        /* Fullscreen can be refused by the browser or the embedding context. */
-      });
-    } catch {
-      /* Older browsers may expose fullscreen without returning a promise. */
-    }
-  };
-
   return (
     <motion.div
       ref={containerRef}
-      className="group fixed inset-0 z-50 bg-neutral-950"
+      className="fixed inset-0 z-50 bg-neutral-950"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.15, ease: 'easeOut' }}
@@ -199,8 +181,11 @@ export function ExternalAppPlayer({
           </button>
         </div>
 
-        {(entry && onToggleFavorite) || policy.remote ? (
-          <div className={secondaryCluster}>
+        <div className="group pointer-events-auto absolute bottom-3 right-3 z-20 flex items-end gap-1.5">
+          <div
+            className={`${playerSecondary} ${toolsOpen ? playerSecondaryOpen : ''}`}
+            data-player-secondary
+          >
             {entry && onToggleFavorite && (
               <button
                 className={clusterButton}
@@ -230,7 +215,17 @@ export function ExternalAppPlayer({
               </button>
             )}
           </div>
-        ) : null}
+          <button
+            type="button"
+            className={playerToolsTrigger}
+            aria-label="Player tools"
+            aria-expanded={toolsOpen}
+            title="Player tools"
+            onClick={() => setToolsOpen((open) => !open)}
+          >
+            <MoreHorizontal size={16} />
+          </button>
+        </div>
       </div>
 
       {!loaded && (

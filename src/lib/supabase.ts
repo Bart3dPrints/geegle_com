@@ -31,23 +31,31 @@ export const supabaseUrl = url ?? '';
 export const supabaseAnonKey = anonKey ?? '';
 
 /**
- * The SDK's default lock rejects a background refresh tick that asks for the
- * lock with a zero timeout while another session operation holds it; Firefox
- * surfaces that refusal as an uncaught page error. Waiting keeps refreshes
- * serialized — the reason the lock exists — without the spurious failure.
+ * Session lock. The SDK's default rejects a background refresh tick that asks
+ * with a zero timeout while another operation holds the lock, and Firefox
+ * reports that refusal as an uncaught page error; waiting keeps refreshes
+ * serialized (the reason the lock exists) without the spurious failure.
  *
- * A file:// document is not a secure context in every browser, so the Web
- * Locks API may reject there; with no other tab to coordinate with on disk the
- * operation runs directly.
+ * The wait is bounded: a lock held by a dead tab must not block sign-in
+ * forever, so after the bound the operation runs directly. A file:// document
+ * is not a secure context in every browser and has no other tab to coordinate
+ * with, so it runs directly from the start.
  */
-function sessionLock<R>(name: string, _acquireTimeout: number, run: () => Promise<R>): Promise<R> {
+function sessionLock<R>(name: string, acquireTimeout: number, run: () => Promise<R>): Promise<R> {
   const locks = !isFileProtocol() && typeof navigator !== 'undefined' ? navigator.locks : undefined;
   if (!locks || typeof locks.request !== 'function') return run();
-  try {
-    return locks.request(name, () => run());
-  } catch {
-    return run();
-  }
+  const controller = new AbortController();
+  const bound = Math.max(acquireTimeout, 10_000);
+  const timer = window.setTimeout(() => controller.abort(), bound);
+  return locks
+    .request(name, { signal: controller.signal }, () => run())
+    .catch((error: unknown) => {
+      // Only a refused acquisition falls back; an error thrown by the wrapped
+      // auth operation must reach the SDK unchanged.
+      if ((error as { name?: string } | null)?.name === 'AbortError') return run();
+      throw error;
+    })
+    .finally(() => window.clearTimeout(timer));
 }
 
 export const supabase = createClient(

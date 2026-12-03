@@ -51,6 +51,11 @@ export interface InfoMenuActions {
   onReset: () => void;
 }
 
+/** An address the player opens in a frame; bundled games have none. */
+function externalDestination(game: GameEntry): string | null {
+  return /^https?:\/\//i.test(game.path) ? game.path : null;
+}
+
 function categoryNames(game: GameEntry): string {
   if (game.categories.length === 0) return game.kind === 'app' ? 'Application' : 'Uncategorised';
   return game.categories
@@ -192,6 +197,25 @@ export function GameInfoMenu({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
+        {/* Destination and attribution belong here, not over the running
+            application: the player shows only EXIT and FULLSCREEN. */}
+        <div className="mb-3 space-y-0.5 text-[11px] leading-snug text-[var(--geegle-muted)]" data-card-provenance>
+          {externalDestination(game) ? (
+            <p className="break-all" data-card-destination>
+              <span className="font-medium text-[var(--geegle-text)]">Destination: </span>
+              {externalDestination(game)}
+            </p>
+          ) : (
+            <p data-card-destination>Bundled with Geegle</p>
+          )}
+          {game.source && (
+            <p className="break-words" data-card-source>
+              <span className="font-medium text-[var(--geegle-text)]">Source: </span>
+              {game.source}
+            </p>
+          )}
+        </div>
+
         <div className="mb-3 flex items-center gap-2">
           <button type="button" className="btn-primary flex-1 py-1.5" onClick={actions.onPlay}>
             <Gamepad2 size={15} /> {game.kind === 'app' ? 'Open' : 'Play game'}
