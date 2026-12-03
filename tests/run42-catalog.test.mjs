@@ -28,7 +28,7 @@ test('exactly one GUST proxy with one official endpoint', () => {
 });
 
 test('existing proxies are untouched', () => {
-  for (const id of ['helios', 'arctic', 'cherry', 'soluos', 'achroma', 'xylora', 'backup']) {
+  for (const id of ['helios', 'arctic', 'cherry', 'soluos', 'achroma', 'backup']) {
     assert.ok(proxies.includes(`id: '${id}'`), `${id} still listed`);
   }
   assert.ok(proxies.includes("remote('Server 1'"), 'server labels unchanged');
@@ -43,6 +43,19 @@ test('Bull-33 is withdrawn from every surface', () => {
   assert.equal((proxies.match(/Bull-33/g) ?? []).length, 1, 'only the removal note mentions it');
   const art = readFileSync('src/data/serviceArtwork.ts', 'utf8');
   assert.equal((art.match(/bull-33/g) ?? []).length, 0, 'no artwork entry');
+});
+
+test('Xylora is canceled and gone from every surface', () => {
+  // Owner decision: the service is canceled, not merely disabled. Nothing may
+  // keep it reachable or half-present, so a search for it returns no card.
+  assert.equal((proxies.match(/xylora/gi) ?? []).length, 0, 'no service entry or endpoint');
+  assert.ok(proxies.includes("id: 'backup'"), 'the neighbouring service is untouched');
+  const art = readFileSync('src/data/serviceArtwork.ts', 'utf8');
+  assert.equal((art.match(/xylora/gi) ?? []).length, 0, 'no artwork entry');
+  assert.equal(existsSync('public/games/xylora.html'), false, 'wrapper deleted');
+  assert.equal(existsSync('public/artwork/services/xylora.webp'), false, 'artwork deleted');
+  assert.equal((readFileSync('src/data/generated-catalog.ts', 'utf8').match(/xylora/gi) ?? []).length, 0, 'no catalog entry');
+  assert.equal((readFileSync('scripts/catalog-overrides.json', 'utf8').match(/xylora/gi) ?? []).length, 0, 'no override');
 });
 
 test('every visible service still labels its servers as Server N', () => {

@@ -2,7 +2,7 @@
 
 Project: `oizdbkxnzwatytxcrvoo` (`https://oizdbkxnzwatytxcrvoo.supabase.co`), shared
 with one other application.
-Site: `https://bartisawesome.onrender.com`.
+Site: `https://bartisawesome.livops.app`.
 Applied through the connected Supabase integration on 2026-11-26. No credentials
 or user data are recorded here.
 

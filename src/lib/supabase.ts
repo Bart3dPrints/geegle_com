@@ -8,6 +8,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { installStorageGuard, platformStorage } from './storageGuard';
+import { isFileProtocol } from './localFile';
 
 // The session must be written to the real Storage, not the guarded facade that
 // hides it from same-origin game frames. Install the guard first, then keep
@@ -29,6 +30,26 @@ export const isSupabaseConfigured = Boolean(url && anonKey);
 export const supabaseUrl = url ?? '';
 export const supabaseAnonKey = anonKey ?? '';
 
+/**
+ * The SDK's default lock rejects a background refresh tick that asks for the
+ * lock with a zero timeout while another session operation holds it; Firefox
+ * surfaces that refusal as an uncaught page error. Waiting keeps refreshes
+ * serialized — the reason the lock exists — without the spurious failure.
+ *
+ * A file:// document is not a secure context in every browser, so the Web
+ * Locks API may reject there; with no other tab to coordinate with on disk the
+ * operation runs directly.
+ */
+function sessionLock<R>(name: string, _acquireTimeout: number, run: () => Promise<R>): Promise<R> {
+  const locks = !isFileProtocol() && typeof navigator !== 'undefined' ? navigator.locks : undefined;
+  if (!locks || typeof locks.request !== 'function') return run();
+  try {
+    return locks.request(name, () => run());
+  } catch {
+    return run();
+  }
+}
+
 export const supabase = createClient(
   url ?? 'https://placeholder.invalid',
   anonKey ?? 'placeholder-anon-key',
@@ -39,6 +60,7 @@ export const supabase = createClient(
       storageKey: 'geegle-auth-session',
       // Never the guarded window.localStorage: it redacts this very key.
       ...(platformStorage ? { storage: platformStorage } : {}),
+      lock: sessionLock,
     },
   }
 );

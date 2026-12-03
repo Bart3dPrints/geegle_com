@@ -10,7 +10,7 @@
 //
 // Usage:
 //   node --env-file=.env.prod.local scripts/qa/production-acceptance.mjs
-//   GEEGLE_PROD_BASE=https://bartisawesome.onrender.com
+//   GEEGLE_PROD_BASE=https://bartisawesome.livops.app
 //
 // Randomized credentials only: no fixed or published test password is used, and
 // no existing account is touched.
@@ -19,7 +19,7 @@ import { chromium } from 'playwright';
 import { createClient } from '@supabase/supabase-js';
 import { randomBytes } from 'node:crypto';
 
-const BASE = process.env.GEEGLE_PROD_BASE ?? 'https://bartisawesome.onrender.com';
+const BASE = process.env.GEEGLE_PROD_BASE ?? 'https://bartisawesome.livops.app';
 const SUPA_URL = process.env.VITE_SUPABASE_URL;
 const SUPA_KEY = process.env.VITE_SUPABASE_ANON_KEY;
 if (!SUPA_URL || !SUPA_KEY) {

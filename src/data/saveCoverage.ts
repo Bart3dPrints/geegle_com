@@ -2829,8 +2829,7 @@ export const INJECTABLE_GAMES = new Set<string>([
   "voidproxy copy",
   "voidproxy1",
   "winterolympics",
-  "wolfchild",
-  "xylora"
+  "wolfchild"
 ]);
 
 /** Wrappers that only embed another origin; local storage is not theirs. */

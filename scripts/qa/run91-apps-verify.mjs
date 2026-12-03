@@ -1,0 +1,474 @@
+// Run 9.1 — real-browser verification of the external applications.
+//
+// Every application is opened the way a visitor opens it: from the library
+// search, through its own catalog card, then exercised inside the player that
+// Geegle actually renders. A rendered iframe is not accepted as proof: the
+// script waits for the destination's own interface and, in Chromium, completes
+// a real interaction (a submitted Wordle guess, a scored Krillion dive).
+//
+//   bun run build && bunx vite preview --host 127.0.0.1 --port 4174
+//   node scripts/qa/run91-apps-verify.mjs [baseUrl] [engine]
+//
+// Exit status 0 only when every check for every requested engine passed.
+
+import { chromium, firefox, webkit } from 'playwright';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const base = process.argv[2] ?? 'http://127.0.0.1:4174';
+const onlyEngine = process.argv[3];
+const outDir = join(process.cwd(), 'docs', 'run91', 'apps');
+mkdirSync(outDir, { recursive: true });
+
+const engines = { chromium, firefox, webkit };
+const results = [];
+
+const SOURCE_FLAGS = JSON.stringify({
+  'geegle-library-notice-dismissed': 'true',
+  'geegle-account-reminder-off': '1',
+});
+
+async function prepare(context) {
+  await context.addInitScript((flags) => {
+    try {
+      for (const [key, value] of Object.entries(flags)) localStorage.setItem(key, value);
+      sessionStorage.setItem('geegle-account-reminder-dismissed', '1');
+    } catch { /* storage disabled */ }
+  }, JSON.parse(SOURCE_FLAGS));
+}
+
+/**
+ * The visitor path: the landing search opens the library for the "games"
+ * keyword, then the library's own search narrows it to one card and its launch
+ * control is clicked.
+ */
+async function openCard(page, term, cardId) {
+  const step = async (name, run) => {
+    try {
+      return await run();
+    } catch (error) {
+      throw new Error(`${cardId}/${name}: ${error.message.split('\n')[0]}`);
+    }
+  };
+  await step('goto', () => page.goto(base + '/', { waitUntil: 'load' }));
+  const landing = page.getByRole('combobox', { name: /search the web/i });
+  const librarySearch = page.getByRole('combobox', { name: /search games, apps and proxies/i });
+  await step('landing-search', async () => {
+    // The app remembers the library view for the session, so a later visit can
+    // land in the library instead of on the search page. Handle both.
+    await Promise.race([
+      landing.waitFor({ timeout: 20000 }),
+      librarySearch.waitFor({ timeout: 20000 }),
+    ]);
+    if (await landing.isVisible().catch(() => false)) {
+      await landing.fill('games');
+      await landing.press('Enter');
+    }
+  });
+  await step('library-search', async () => {
+    await librarySearch.waitFor({ timeout: 20000 });
+    await librarySearch.fill(term);
+    await librarySearch.press('Enter');
+  });
+  await step('card', async () => {
+    const card = page.locator(`[data-card-id="${cardId}"]`);
+    await card.waitFor({ timeout: 20000 });
+    await card.scrollIntoViewIfNeeded();
+    await card.getByRole('button').first().click();
+  });
+}
+
+/** Iframe elements the player owns; more than one means a duplicated mount. */
+function playerFrameCount(page) {
+  return page.locator('[data-game-player] iframe, [data-external-player] iframe').count();
+}
+
+async function waitForFrame(page, predicate, timeout = 30000) {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    const frame = page.frames().find(predicate);
+    if (frame) return frame;
+    await page.waitForTimeout(250);
+  }
+  throw new Error('frame did not appear');
+}
+
+/**
+ * The persistent Geegle chrome: the top-left cluster must hold exactly EXIT and
+ * the top-right cluster exactly FULLSCREEN. Everything else must live in the
+ * secondary cluster whose base style hides it until hover or keyboard focus;
+ * checking computed opacity while the pointer happens to sit over the player
+ * would otherwise count hover-revealed buttons as persistent.
+ */
+async function playerChrome(page) {
+  const player = page.locator('[data-game-player], [data-external-player]').first();
+  return player.evaluate((root) => {
+    const label = (node) => node.getAttribute('aria-label') ?? node.textContent?.trim() ?? '';
+    const cluster = (selector) => {
+      const box = root.querySelector(selector);
+      return box ? [...box.querySelectorAll('button')].map(label) : [];
+    };
+    const secondary = [...root.querySelectorAll('div')].find(
+      (div) =>
+        typeof div.className === 'string' &&
+        div.className.includes('opacity-0') &&
+        div.className.includes('group-hover:opacity-100') &&
+        div.querySelector('button'),
+    );
+    const secondaryBox = secondary?.getBoundingClientRect();
+    return {
+      exit: cluster('.absolute.left-3.top-3'),
+      fullscreen: cluster('.absolute.right-3.top-3'),
+      secondary: secondary ? [...secondary.querySelectorAll('button')].map(label) : [],
+      secondaryHiddenByDefault: Boolean(secondary) && secondaryBox.width > 0,
+    };
+  });
+}
+
+async function checkFullscreen(page) {
+  // WebKit's headless build does not expose the Fullscreen API. Record that
+  // instead of claiming the toggle failed in an engine that cannot enter
+  // fullscreen at all.
+  const supported = await page.evaluate(() => document.fullscreenEnabled);
+  if (!supported) return { supported: false, entered: false, toggledLabel: false, exited: false };
+  const enter = page.getByRole('button', { name: 'Fullscreen', exact: true });
+  await enter.click();
+  await page.waitForTimeout(700);
+  const entered = await page.evaluate(() => Boolean(document.fullscreenElement));
+  const exit = page.getByRole('button', { name: 'Exit fullscreen', exact: true });
+  const toggledLabel = (await exit.count()) > 0;
+  if (entered) {
+    await exit.click();
+    await page.waitForTimeout(500);
+  }
+  const exited = await page.evaluate(() => Boolean(document.fullscreenElement));
+  return { supported: true, entered, toggledLabel, exited };
+}
+
+/** Back to the library: the card is visible again and the search kept. */
+async function checkBrowserBack(page, cardId, term) {
+  await page.goBack({ timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(900);
+  const card = page.locator(`[data-card-id="${cardId}"]`);
+  const searchValue = await page.getByRole('combobox', { name: /search games, apps and proxies/i }).inputValue();
+  return {
+    playerClosed: (await playerFrameCount(page)) === 0,
+    cardVisible: await card.isVisible().catch(() => false),
+    searchKept: searchValue === term,
+  };
+}
+
+async function checkExit(page, cardId, term) {
+  await page.getByRole('button', { name: 'Back to library' }).click();
+  await page.waitForTimeout(600);
+  const card = page.locator(`[data-card-id="${cardId}"]`);
+  const cardVisible = await card.isVisible();
+  const searchValue = await page.getByRole('combobox', { name: /search games, apps and proxies/i }).inputValue();
+  return { cardVisible, searchValue, searchKept: searchValue === term };
+}
+
+async function runEverythingle(page, deep) {
+  const report = { app: 'Everythingle', cardId: 'everythingle' };
+  await openCard(page, 'everythingle', 'everythingle');
+  const frame = await waitForFrame(page, (f) => f.url().includes('everythingle.com'));
+  await frame.waitForSelector('a[aria-label="Play Wordle Unlimited"]', { timeout: 30000 });
+  report.destination = frame.url();
+  report.tileFound = true;
+  report.chrome = await playerChrome(page);
+  await page.screenshot({ path: join(outDir, `${report.app}-${engineName}-catalogue.png`) });
+
+  if (deep) {
+    await frame.locator('a[aria-label="Play Wordle Unlimited"]').click();
+    await frame.waitForSelector('#board', { timeout: 30000 });
+    await frame.waitForTimeout(1200);
+    const closer = frame.locator('#dhelp button.cl');
+    if (await closer.isVisible().catch(() => false)) await closer.click();
+    await frame.locator('#board').click({ position: { x: 10, y: 10 } });
+    await page.keyboard.type('slate');
+    await page.waitForTimeout(400);
+    const typed = (await frame.locator('.row').first().innerText()).replace(/\s+/g, '');
+    if (typed.toUpperCase() !== 'SLATE') {
+      // Keyboard focus can be swallowed by a cross-origin frame; the game's own
+      // on-screen keyboard is the documented input path.
+      for (const key of ['s', 'l', 'a', 't', 'e']) {
+        await frame.locator(`#kb button[data-k="${key}"]`).click();
+      }
+    }
+    await page.keyboard.press('Enter');
+    await frame.waitForTimeout(1800);
+    const classes = await frame.locator('.row').first().locator('.t').evaluateAll((tiles) =>
+      tiles.map((tile) => tile.className),
+    );
+    const letters = (await frame.locator('.row').first().innerText()).replace(/\s+/g, '');
+    report.guess = {
+      typed,
+      submitted: classes.length === 5 && classes.every((c) => /\b[gxy]\b/.test(c)),
+      letters,
+      classes,
+      // Any scored tile proves the word was evaluated; a green tile is not
+      // guaranteed for every guess.
+      revealed: classes.some((c) => /\b[gy]\b/.test(c)),
+    };
+    report.wordleUrl = frame.url();
+    await page.screenshot({ path: join(outDir, `${report.app}-wordle-${engineName}.png`) });
+
+    // Navigation between the site's own games, still inside the one player.
+    await frame.locator('a.site-logo').click();
+    await frame.waitForSelector('a[aria-label="Play Globle Unlimited"]', { timeout: 20000 });
+    await frame.locator('a[aria-label="Play Globle Unlimited"]').click();
+    await frame.waitForTimeout(2500);
+    report.navigation = frame.url().includes('/games/globle/');
+    await page.screenshot({ path: join(outDir, `${report.app}-navigation-${engineName}.png`) });
+  }
+
+  report.duplicateFrames = await playerFrameCount(page);
+  report.fullscreen = await checkFullscreen(page);
+  report.exit = await checkExit(page, 'everythingle', 'everythingle');
+  report.framesAfterExit = await playerFrameCount(page);
+
+  // Reopening must reach the destination again from the same card.
+  await openCard(page, 'everythingle', 'everythingle');
+  const reopenedFrame = await waitForFrame(page, (candidate) => candidate.url().includes('everythingle.com'));
+  await reopenedFrame.waitForSelector('a[aria-label="Play Wordle Unlimited"]', { timeout: 30000 });
+  report.reopened = true;
+  report.browserBack = await checkBrowserBack(page, 'everythingle', 'everythingle');
+  return report;
+}
+
+async function runKrillion(page, deep) {
+  const report = { app: 'Krillion', cardId: 'clkrillion', modes: {} };
+  await openCard(page, 'krillion', 'clkrillion');
+  const wrapper = await waitForFrame(page, (f) => f.url().includes('/games/krillion.html'));
+  await wrapper.waitForSelector('button[data-mode="daily"]', { timeout: 20000 });
+  report.destination = wrapper.url();
+  report.modeChooser = true;
+
+  for (const mode of ['daily', 'unlimited']) {
+    await wrapper.locator(`button[data-mode="${mode}"]`).click();
+    const embed = await waitForFrame(
+      page,
+      (f) => f.url().includes('krillion.cc/embed') && f.url().includes(`mode=${mode}`),
+    );
+    await embed.waitForSelector('.kr-input', { timeout: 40000 });
+    const prompt = (await embed.locator('body').innerText()).replace(/\s+/g, ' ');
+    const loaded = await wrapper.locator('#status, [data-krillion-status]').innerText().catch(() => '');
+    const modeReport = {
+      prompt: prompt.slice(0, 140),
+      round: (prompt.match(/PROMPT \d+ OF 7/) ?? [])[0] ?? null,
+      status: loaded,
+    };
+
+    if (deep) {
+      // The daily prompt rotates every day, so submit an answer suited to the
+      // prompt when it is one of the recurring ones and otherwise a plain
+      // guess. Either way the game must evaluate it and offer the next round;
+      // whether that day's answer scores is recorded, not assumed.
+      let answer = 'Swan Lake';
+      if (/natalie portman/i.test(prompt)) answer = 'Black Swan';
+      else if (/tchaikovsky/i.test(prompt)) answer = 'Swan Lake';
+      else if (/fabric/i.test(prompt)) answer = 'cotton';
+      else if (/type of insurance/i.test(prompt)) answer = 'car';
+      else if (/curry/i.test(prompt)) answer = 'korma';
+      await embed.locator('.kr-input').fill(answer);
+      await embed.getByRole('button', { name: 'DIVE', exact: true }).click();
+      await embed.waitForTimeout(2600);
+      const after = (await embed.locator('body').innerText()).replace(/\s+/g, ' ');
+      modeReport.answer = answer;
+      modeReport.scored = /\+\d+ PTS/.test(after);
+      modeReport.result = (after.match(/“[^”]+”\s*\+\d+ PTS · sink \d+m/) ?? [])[0] ?? after.slice(-160);
+      modeReport.nextButton = (await embed.getByRole('button', { name: /NEXT/i }).count()) > 0;
+      modeReport.processed = modeReport.scored || modeReport.nextButton;
+      if (modeReport.nextButton) {
+        await embed.getByRole('button', { name: /NEXT/i }).click();
+        await embed.waitForTimeout(2000);
+        const next = (await embed.locator('body').innerText()).replace(/\s+/g, ' ');
+        modeReport.nextRound = (next.match(/PROMPT \d+ OF 7/) ?? [])[0] ?? null;
+        modeReport.progressed = modeReport.nextRound === 'PROMPT 2 OF 7';
+      }
+      await page.screenshot({ path: join(outDir, `Krillion-${mode}-dive-${engineName}.png`) });
+    }
+    report.modes[mode] = modeReport;
+  }
+
+  report.chrome = await playerChrome(page);
+  report.duplicateFrames = await playerFrameCount(page);
+  report.fullscreen = await checkFullscreen(page);
+  report.exit = await checkExit(page, 'clkrillion', 'krillion');
+  report.framesAfterExit = await playerFrameCount(page);
+
+  await openCard(page, 'krillion', 'clkrillion');
+  const reopenedWrapper = await waitForFrame(page, (candidate) => candidate.url().includes('/games/krillion.html'));
+  await reopenedWrapper.waitForSelector('button[data-mode="daily"]', { timeout: 20000 });
+  report.reopened = true;
+  report.browserBack = await checkBrowserBack(page, 'clkrillion', 'krillion');
+  return report;
+}
+
+async function runBackup(page, deep) {
+  const report = { app: 'Krillion Backup', cardId: 'clkrillion-backup' };
+  await openCard(page, 'krillion', 'clkrillion-backup');
+  const frame = await waitForFrame(page, (f) => f.url().includes('krillionunlimited.org'));
+  await frame.waitForSelector('#startBtn', { timeout: 30000 });
+  report.destination = frame.url();
+  report.title = await frame.title();
+  report.artwork = await page.locator('[data-card-id="clkrillion-backup"] img').first().getAttribute('src').catch(() => null);
+
+  if (deep) {
+    await frame.locator('#startBtn').click({ force: true });
+    await frame.waitForSelector('#promptBox:not([hidden])', { timeout: 15000 });
+    report.prompt = (await frame.locator('#promptBox').innerText()).replace(/\s+/g, ' ');
+    await frame.locator('#answerInput').scrollIntoViewIfNeeded();
+    await frame.locator('#answerInput').fill('El Capitan');
+    // The site's own submit control; Enter alone does not dispatch the form in
+    // every browser path, and the player sandbox is a different document.
+    await frame.locator('#submitBtn').click();
+    await frame.waitForTimeout(2600);
+    // The backup dismisses its feedback panel on a timer, so poll for it
+    // instead of sampling once and missing the proof of submission.
+    let feedback = '';
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      if (await frame.locator('#feedbackPanel').isVisible()) {
+        feedback = (await frame.locator('#feedbackPanel').innerText()).replace(/\s+/g, ' ').trim();
+        break;
+      }
+      await frame.waitForTimeout(100);
+    }
+    report.submitted = Boolean(feedback);
+    report.feedback = feedback.slice(0, 200);
+    // Then the round advances on its own, or through the panel's next control.
+    let round = '';
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      round = (await frame.locator('#hudRound').innerText()).trim();
+      if (round === 'PROMPT 2/7') break;
+      const descend = frame.getByRole('button', { name: /DESCEND|NEXT PROMPT/i }).first();
+      if (attempt === 10 && (await descend.count())) await descend.click({ force: true }).catch(() => {});
+      await frame.waitForTimeout(200);
+    }
+    report.nextRound = round;
+    report.progressed = round === 'PROMPT 2/7';
+    await page.screenshot({ path: join(outDir, `${report.app.replace(/\s+/g, '-')}-${engineName}.png`) });
+  }
+
+  report.chrome = await playerChrome(page);
+  report.duplicateFrames = await playerFrameCount(page);
+  report.fullscreen = await checkFullscreen(page);
+  report.exit = await checkExit(page, 'clkrillion-backup', 'krillion');
+  report.framesAfterExit = await playerFrameCount(page);
+
+  await openCard(page, 'krillion', 'clkrillion-backup');
+  const reopenedFrame = await waitForFrame(page, (candidate) => candidate.url().includes('krillionunlimited.org'));
+  // The site may resume a dive already in progress, so the intro button is not
+  // guaranteed on reopen; the answer field is part of the game either way.
+  await reopenedFrame.waitForSelector('#answerInput', { state: 'attached', timeout: 30000 });
+  report.reopened = true;
+  report.browserBack = await checkBrowserBack(page, 'clkrillion-backup', 'krillion');
+  return report;
+}
+
+let engineName = '';
+
+for (const [name, engine] of Object.entries(engines)) {
+  if (onlyEngine && onlyEngine !== name) continue;
+  engineName = name;
+  const browser = await engine.launch();
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await prepare(context);
+  const failures = [];
+  const thirdParty = [];
+  const crossProtocol = [];
+  const externalPageErrors = [];
+  let currentApp = 'startup';
+
+  const page = await context.newPage();
+  page.on('pageerror', (error) => {
+    const message = error.message.split('\n')[0];
+    if (isCrossProtocolFrameAccess(message)) {
+      crossProtocol.push(message.slice(0, 200));
+      return;
+    }
+    // Playwright also forwards errors thrown by cross-origin destinations.
+    // Only a stack that resolves inside Geegle's own bundle is a shell error;
+    // the rest belong to the site in the player and are reported separately.
+    const stack = error.stack ?? '';
+    if (stack.includes(base + '/assets/') || stack.includes(base + '/index.html')) {
+      failures.push(`${currentApp}: pageerror: ${message}`);
+    } else {
+      externalPageErrors.push({ app: currentApp, message: message.slice(0, 200) });
+    }
+  });
+  page.on('console', (message) => {
+    if (message.type() !== 'error') return;
+    const from = message.location().url ?? '';
+    if (from.startsWith(base)) failures.push(message.text().slice(0, 200));
+    else thirdParty.push(message.text().slice(0, 160));
+  });
+  // A destination served over https cannot inspect an http://127.0.0.1 parent;
+  // WebKit reports that refusal as a page error. It is the destination's own
+  // access attempt, caused by the local origin's protocol, not by Geegle, and
+  // it cannot occur when the site is served over https.
+  const isCrossProtocolFrameAccess = (text) =>
+    /from accessing a frame with origin|Protocols must match|Blocked a frame with origin/.test(text);
+  page.on('requestfailed', (request) => {
+    if (request.url().startsWith(base)) failures.push(`requestfailed: ${request.url()}`);
+  });
+
+  const engineReport = {
+    engine: name,
+    apps: [],
+    shellErrors: failures,
+    thirdPartyErrors: [...new Set(thirdParty)].slice(0, 8),
+    externalPageErrors: externalPageErrors.slice(0, 6),
+    crossProtocolFrameAccess: [...new Set(crossProtocol)].slice(0, 4),
+  };
+  const deep = name === 'chromium';
+  const onlyApp = process.env.RUN91_ONLY;
+
+  for (const [label, fn] of [
+    ['Everythingle', runEverythingle],
+    ['Krillion', runKrillion],
+    ['Krillion Backup', runBackup],
+  ]) {
+    if (onlyApp && onlyApp !== label) continue;
+    try {
+      currentApp = label;
+      const app = await fn(page, deep);
+      app.ok =
+        Boolean(app.destination) &&
+        app.chrome.exit.length === 1 &&
+        app.chrome.exit[0] === 'Back to library' &&
+        app.chrome.fullscreen.length === 1 &&
+        app.chrome.fullscreen[0] === 'Fullscreen' &&
+        (!app.fullscreen.supported || (app.fullscreen.entered && app.fullscreen.toggledLabel)) &&
+        !app.fullscreen.exited &&
+        app.exit.cardVisible &&
+        app.exit.searchKept &&
+        app.duplicateFrames === 1 &&
+        app.framesAfterExit === 0 &&
+        app.reopened &&
+        app.browserBack.playerClosed &&
+        app.browserBack.cardVisible &&
+        app.browserBack.searchKept;
+      if (deep) {
+        if (label === 'Everythingle') app.ok &&= Boolean(app.guess?.submitted && app.guess?.revealed);
+        if (label === 'Krillion') {
+          app.ok &&= Boolean(app.modes.daily?.processed && app.modes.daily?.progressed);
+          app.ok &&= Boolean(app.modes.unlimited?.processed && app.modes.unlimited?.progressed);
+        }
+        if (label === 'Krillion Backup') app.ok &&= Boolean(app.submitted && app.progressed);
+      }
+      engineReport.apps.push(app);
+      if (!app.ok) failures.push(`${label}: checks failed ${JSON.stringify(app)}`.slice(0, 400));
+    } catch (error) {
+      engineReport.apps.push({ app: label, ok: false, error: error.message.split('\n')[0] });
+      failures.push(`${label}: ${error.message.split('\n')[0]}`);
+    }
+  }
+
+  engineReport.pass = failures.length === 0;
+  results.push(engineReport);
+  await context.close();
+  await browser.close();
+}
+
+console.log(JSON.stringify(results, null, 2));
+process.exit(results.every((result) => result.pass) ? 0 : 1);

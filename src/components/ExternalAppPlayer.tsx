@@ -2,9 +2,16 @@
 //
 // This is intentionally separate from GamePlayer (which owns cloud saves and is
 // coordinated with Run 7D). External content has no Geegle save, no Geegle
-// storage bridge and no address bar: it renders one destination in one iframe,
-// with a minimal way back, reload, fullscreen and (for remote sites) open in a
-// new tab. The component mounts only for the active destination.
+// storage bridge and no address bar: it renders one destination in one iframe
+// that fills the viewport.
+//
+// Minimal player chrome (Run 9.1): exactly two controls stay on screen — EXIT at
+// the top left and FULLSCREEN at the top right. Destination name, host and
+// source attribution are not repeated inside the player; they stay available in
+// the library's information menu. Reload, open-in-a-new-tab and favourite are
+// secondary actions that appear only while the pointer is over the player (or
+// when they receive keyboard focus), so they never sit on top of the
+// destination's own controls.
 
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
@@ -13,8 +20,8 @@ import {
   ExternalLink,
   Loader2,
   Maximize2,
+  Minimize2,
   RefreshCw,
-  ShieldCheck,
   Star,
 } from 'lucide-react';
 import type { GameEntry } from '../types';
@@ -22,9 +29,15 @@ import {
   externalFramePolicy,
   openExternalDestination,
 } from '../lib/externalFrame';
+import { resolvePublicPath } from '../lib/localFile';
+import { usePlayerHistory } from '../lib/usePlayerHistory';
 
 const clusterButton =
   'inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-black/60 text-white/90 backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+
+/** Secondary actions: hidden until the player is hovered or focused. */
+const secondaryCluster =
+  'pointer-events-none absolute bottom-3 right-3 z-20 flex max-w-[calc(100%-6rem)] flex-wrap items-center justify-end gap-1.5 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100';
 
 export function ExternalAppPlayer({
   entry,
@@ -42,11 +55,21 @@ export function ExternalAppPlayer({
   const rawUrl = entry?.path ?? proxy?.url ?? '';
   const title = entry?.title ?? proxy?.title ?? 'External app';
   const policy = externalFramePolicy(rawUrl);
+  const containerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [nonce, setNonce] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
   const [probeFailed, setProbeFailed] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  // Browser Back closes the player onto the library, like EXIT.
+  usePlayerHistory(onExit);
+
+  useEffect(() => {
+    const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', sync);
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
 
   useEffect(() => {
     setLoaded(false);
@@ -110,9 +133,15 @@ export function ExternalAppPlayer({
     setNonce((value) => value + 1);
   };
 
-  const fullscreen = () => {
+  // Fullscreen the player container, not the iframe: the EXIT control stays
+  // reachable while the destination fills the screen.
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => undefined);
+      return;
+    }
     try {
-      void frameRef.current?.requestFullscreen?.().catch(() => {
+      void Promise.resolve(containerRef.current?.requestFullscreen?.()).catch(() => {
         /* Fullscreen can be refused by the browser or the embedding context. */
       });
     } catch {
@@ -122,7 +151,8 @@ export function ExternalAppPlayer({
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-neutral-950"
+      ref={containerRef}
+      className="group fixed inset-0 z-50 bg-neutral-950"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.15, ease: 'easeOut' }}
@@ -133,7 +163,7 @@ export function ExternalAppPlayer({
         <iframe
           ref={frameRef}
           key={`${policy.src}:${nonce}`}
-          src={policy.src}
+          src={resolvePublicPath(policy.src)}
           title={title}
           className="h-full w-full border-0 bg-white"
           sandbox={policy.sandbox}
@@ -145,56 +175,62 @@ export function ExternalAppPlayer({
         />
       </div>
 
-      <div className="absolute bottom-3 left-3 z-20 flex min-w-0 max-w-[calc(100%-12rem)] items-center gap-2">
-        <button
-          className={clusterButton}
-          onClick={onExit}
-          aria-label="Back to library"
-          title="Back to library"
-        >
-          <ArrowLeft size={18} />
-        </button>
-        <div className="min-w-0 rounded-md border border-white/15 bg-black/60 px-3 py-1.5 text-white backdrop-blur">
-          <p className="max-w-[42vw] truncate text-sm font-medium sm:max-w-[32rem]">{title}</p>
-          <p className="flex items-center gap-1 truncate text-[11px] text-white/70">
-            <ShieldCheck size={12} aria-hidden="true" />
-            {policy.remote ? `External site · ${policy.host}` : 'Bundled app · isolated from your session'}
-          </p>
+      <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-auto absolute left-3 top-3 flex items-center gap-1.5">
+          <button
+            className={clusterButton}
+            onClick={onExit}
+            aria-label="Back to library"
+            title="Back to library (Esc)"
+          >
+            <ArrowLeft size={18} />
+          </button>
         </div>
-      </div>
 
-      <div className="absolute bottom-3 right-3 z-20 flex shrink-0 items-center gap-1.5">
-        {entry && onToggleFavorite && (
+        <div className="pointer-events-auto absolute right-3 top-3 flex items-center gap-1.5">
           <button
             className={clusterButton}
-            onClick={onToggleFavorite}
-            aria-label="Toggle favorite"
-            aria-pressed={isFavorite}
-            title="Favorite"
+            onClick={toggleFullscreen}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+            aria-pressed={isFullscreen}
+            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
           >
-            <Star size={16} className={isFavorite ? 'fill-white text-white' : ''} />
+            {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
           </button>
-        )}
-        <button className={clusterButton} onClick={reload} aria-label="Reload" title="Reload">
-          <RefreshCw size={16} />
-        </button>
-        {policy.remote && (
-          <button
-            className={clusterButton}
-            onClick={() => {
-              // A popup blocker can refuse this; do not reload the application
-              // as a misleading fallback for a separate action.
-              openExternalDestination(policy.src);
-            }}
-            aria-label="Open in a new tab"
-            title="Open in a new tab"
-          >
-            <ExternalLink size={16} />
-          </button>
-        )}
-        <button className={clusterButton} onClick={fullscreen} aria-label="Fullscreen" title="Fullscreen">
-          <Maximize2 size={16} />
-        </button>
+        </div>
+
+        {(entry && onToggleFavorite) || policy.remote ? (
+          <div className={secondaryCluster}>
+            {entry && onToggleFavorite && (
+              <button
+                className={clusterButton}
+                onClick={onToggleFavorite}
+                aria-label="Toggle favorite"
+                aria-pressed={isFavorite}
+                title="Favorite"
+              >
+                <Star size={16} className={isFavorite ? 'fill-white text-white' : ''} />
+              </button>
+            )}
+            <button className={clusterButton} onClick={reload} aria-label="Reload" title="Reload">
+              <RefreshCw size={16} />
+            </button>
+            {policy.remote && (
+              <button
+                className={clusterButton}
+                onClick={() => {
+                  // A popup blocker can refuse this; do not reload the application
+                  // as a misleading fallback for a separate action.
+                  openExternalDestination(policy.src);
+                }}
+                aria-label="Open in a new tab"
+                title="Open in a new tab"
+              >
+                <ExternalLink size={16} />
+              </button>
+            )}
+          </div>
+        ) : null}
       </div>
 
       {!loaded && (

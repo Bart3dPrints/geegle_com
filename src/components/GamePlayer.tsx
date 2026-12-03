@@ -27,7 +27,9 @@ import {
 import type { GameEntry } from '../types';
 import { attemptsAutomaticSave, saveSupportFor } from '../lib/saveManifest';
 import { MISSING_GAME_FILES } from '../lib/resetCapability';
+import { isFileProtocol, resolvePublicPath } from '../lib/localFile';
 import { tutorialStep } from '../lib/tutorialSteps';
+import { usePlayerHistory } from '../lib/usePlayerHistory';
 import {
   startCloudSync,
   type CloudSaveHandle,
@@ -94,6 +96,7 @@ export function GamePlayer({
   /** Lets the app await the final save before logout (no timing guesses). */
   registerSaveHandle?: (handle: CloudSaveHandle | null) => void;
 }) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -104,6 +107,8 @@ export function GamePlayer({
   const [lockWaiting, setLockWaiting] = useState(false);
   const [errorDismissed, setErrorDismissed] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  // Browser Back closes the player onto the library, like EXIT.
+  usePlayerHistory(onExit);
   const saveHandleRef = useRef<CloudSaveHandle | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
   const noticeIdRef = useRef(0);
@@ -206,6 +211,9 @@ export function GamePlayer({
     // A static host may answer an absent /games/*.html path with its SPA shell
     // and a 200, so the audited manifest is authoritative for known gaps.
     if (MISSING_GAME_FILES.has(entry.id)) return false;
+    // A file:// document cannot fetch another file: the scheme is rejected.
+    // The local copy is an explicit opt-in, so give the game its chance.
+    if (isFileProtocol()) return true;
     try {
       const response = await fetch(launchPath, { method: 'HEAD', cache: 'no-store' });
       return response.status !== 404;
@@ -315,9 +323,19 @@ export function GamePlayer({
     else if (syncStatus === 'error') setErrorDismissed(false);
   }, [syncStatus, supported, showNotice]);
 
+  // Fullscreen the player container rather than the game iframe so EXIT stays
+  // reachable; fullscreenchange keeps the icon in sync when the browser or the
+  // user leaves fullscreen with Esc.
   const goFullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
-    else frameRef.current?.requestFullscreen?.();
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => undefined);
+      return;
+    }
+    try {
+      void Promise.resolve((containerRef.current ?? frameRef.current)?.requestFullscreen?.()).catch(() => undefined);
+    } catch {
+      /* Fullscreen can be refused by the browser or the embedding context. */
+    }
   };
 
   const reloadGame = async () => {
@@ -680,7 +698,9 @@ export function GamePlayer({
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-neutral-950"
+      ref={containerRef}
+      data-game-player
+      className="group fixed inset-0 z-50 bg-neutral-950"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.15, ease: 'easeOut' }}
@@ -744,7 +764,7 @@ export function GamePlayer({
           <iframe
             ref={frameRef}
             key={`${iframePath ?? url}:${reloadNonce}`}
-            src={(gameId ? iframePath : url) ?? undefined}
+            src={resolvePublicPath(gameId ? iframePath : url) || undefined}
             referrerPolicy="no-referrer"
             title={title ?? 'Game'}
             className="h-full w-full border-0"
@@ -763,35 +783,33 @@ export function GamePlayer({
         )}
       </div>
 
-      {isGame ? (
-        <>
-          <div className="absolute left-3 top-3 z-20 flex items-center gap-1.5">{backButton}</div>
-          <div className="absolute right-3 top-3 z-20 flex max-w-[calc(100%-4.5rem)] flex-wrap items-center justify-end gap-1.5">
-              {entry && (
-              <button
-                className={clusterButton}
-                onClick={onToggleFavorite}
-                aria-label="Toggle favorite"
-                aria-pressed={isFavorite}
-                title="Favorite"
-              >
-                <Star size={16} className={isFavorite ? 'fill-neutral-100 text-neutral-100' : ''} />
-              </button>
-            )}
-            {saveControls}
-            {reloadButton}
-            {fullscreenButton}
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="absolute bottom-3 left-3 z-20 flex items-center gap-1.5">{backButton}</div>
-          <div className="absolute right-3 top-3 z-20 flex items-center gap-1.5">
-            {reloadButton}
-            {fullscreenButton}
-          </div>
-        </>
-      )}
+      {/* Minimal chrome: EXIT top-left and FULLSCREEN top-right are the only
+          persistent controls. Favourite, reload and the save-management
+          controls are secondary and appear only while the player is hovered or
+          they hold keyboard focus, so the game gets the whole viewport. */}
+      <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-auto absolute left-3 top-3 flex items-center gap-1.5">
+          {backButton}
+        </div>
+        <div className="pointer-events-auto absolute right-3 top-3 flex items-center gap-1.5">
+          {fullscreenButton}
+        </div>
+        <div className="pointer-events-none absolute bottom-3 right-3 flex max-w-[calc(100%-6rem)] flex-wrap items-center justify-end gap-1.5 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+          {entry && (
+            <button
+              className={clusterButton}
+              onClick={onToggleFavorite}
+              aria-label="Toggle favorite"
+              aria-pressed={isFavorite}
+              title="Favorite"
+            >
+              <Star size={16} className={isFavorite ? 'fill-neutral-100 text-neutral-100' : ''} />
+            </button>
+          )}
+          {isGame && saveControls}
+          {reloadButton}
+        </div>
+      </div>
 
       {chipText && (
         <div

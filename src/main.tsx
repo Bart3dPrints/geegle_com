@@ -11,7 +11,9 @@ installStorageGuard();
 // The service worker injects the per-account storage shim into local game
 // documents (see public/geegle-sw.js). Registration is best-effort: without it
 // games still run, they just do not get cloud saves.
-if ('serviceWorker' in navigator) {
+// A file:// copy has no origin, so a worker cannot be registered there; the
+// local build simply runs without one.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('/geegle-sw.js').catch(() => { /* unsupported context */ });
 }
 

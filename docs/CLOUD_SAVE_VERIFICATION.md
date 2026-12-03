@@ -1,7 +1,7 @@
 # Cloud-save verification
 
 Statuses: NOT STARTED, IN PROGRESS, IMPLEMENTED BUT UNVERIFIED, VERIFIED, BLOCKED.
-Environment is stated per row: **production** is `https://bartisawesome.onrender.com`
+Environment is stated per row: **production** is `https://bartisawesome.livops.app`
 with project `oizdbkxnzwatytxcrvoo`; **local** is the local Supabase stack
 (Postgres + GoTrue with `GOTRUE_MAILER_AUTOCONFIRM=false`, migrations 0002/0005/0006).
 

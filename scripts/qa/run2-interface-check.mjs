@@ -310,20 +310,6 @@ try {
   );
   await closeSettings(page);
 
-  await openTab(page, 'proxies');
-  const xylora = page.getByRole('heading', { name: 'Xylora', exact: true }).locator('xpath=../..');
-  const xyloraDebug = {
-    cards: await xylora.count(),
-    images: await xylora.locator('img').count(),
-    disabled: await xylora.getByRole('button', { name: 'Open' }).isDisabled().catch(() => 'missing'),
-    reason: await xylora.getByText(/no longer resolves/).count(),
-  };
-  check(
-    'Xylora keeps its card and artwork but its dead endpoint is disabled',
-    xyloraDebug.cards === 1 && xyloraDebug.images === 1 && xyloraDebug.disabled === true && xyloraDebug.reason === 1,
-    JSON.stringify(xyloraDebug)
-  );
-
   // ── Branding assets ─────────────────────────────────────────────────────
   const favicon = await page.evaluate(async () => {
     const link = document.querySelector('link[rel="icon"]');
