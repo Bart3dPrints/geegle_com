@@ -466,7 +466,9 @@ function MessageRow({
       if (rect) {
         const below = window.innerHeight - rect.bottom;
         const above = rect.top;
-        setMenuUp(below < 288 && above > below);
+        // The menu is ~294 px tall. Open upward unless there is comfortably
+        // more room below; a 288 px threshold left the tallest menus clipped.
+        setMenuUp(below < 320 && above > below);
       }
     }
     onToggleMenu();
@@ -868,8 +870,10 @@ export function Chat({
   // current value without re-subscribing on every scroll event.
   const stickToBottom = useRef(true);
   const pendingAnchor = useRef<{ height: number; top: number } | null>(null);
-  const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom });
-  stateRef.current = { selectedId, hasMore, loadedId, atBottom };
+  const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom, picker });
+  stateRef.current = { selectedId, hasMore, loadedId, atBottom, picker };
+  // A message row changed even if the event did not carry every column.
+  const messageDirty = useRef(false);
   // A message count alone cannot identify a change: hiding one row while a
   // new one arrives leaves the length identical. The newest row's id does
   // change in that case, so receipts are re-sent without polling on refocus.
@@ -926,6 +930,26 @@ export function Chat({
     setLoadedId(id);
   }, []);
 
+  // Re-reads the open thread without moving the reader: a removal must clear
+  // text even when somebody is reading older messages. The server response is
+  // authoritative; the scroll position is restored after the paint.
+  const reconcileThread = useCallback(async (id: string) => {
+    const element = threadRef.current;
+    const top = element?.scrollTop ?? 0;
+    const ticket = ++threadTicket.current;
+    const result = await loadMessages(id, null, 30);
+    if (ticket !== threadTicket.current) return;
+    if (!result.ok) return;
+    const rows = result.data ?? [];
+    setMessages(rows);
+    setHasMore(rows.length === 30);
+    setThreadError(null);
+    setLoadedId(id);
+    window.requestAnimationFrame(() => {
+      if (threadRef.current) threadRef.current.scrollTop = top;
+    });
+  }, []);
+
   useEffect(() => {
     setConversations([]);
     setMessages([]);
@@ -959,15 +983,61 @@ export function Chat({
   useEffect(() => {
     if (!userId) return;
     let timer = 0;
-    return watchChat(userId, () => {
+    return watchChat(userId, (change) => {
+      // A removal is privacy-critical and must not wait for the next thread
+      // load: patch every loaded surface immediately, even when the reader is
+      // scrolled up. The server list omits unsent rows; moderated rows stay as
+      // an empty placeholder.
+      if (change?.table === 'geegle_messages') {
+        messageDirty.current = true;
+        // Open pickers must not keep a row the server has purged, even when
+        // the event does not identify which message changed.
+        const pickerNow = stateRef.current;
+        if (pickerNow.picker === 'saved') {
+          void loadSavedMessages().then((result) => {
+            if (result.ok) setSavedList(result.data ?? []);
+          });
+        }
+        if (pickerNow.picker === 'pinned' && pickerNow.selectedId) {
+          void loadPinnedMessages(pickerNow.selectedId).then(setPinnedList);
+        }
+      }
+      if (change?.table === 'geegle_messages' && change.row?.id) {
+        const removedId = change.row.id;
+        const moderated = change.eventType !== 'DELETE' && Boolean(change.row.moderated_at);
+        if (change.eventType === 'DELETE' || change.row.unsent_at || moderated) {
+          setMessages((current) => current.flatMap((message) => {
+            if (message.id === removedId) {
+              return moderated ? [{ ...message, body: null, moderated: true }] : [];
+            }
+            const replyTo = message.replyTo?.messageId === removedId
+              ? { messageId: '', authorName: 'Unknown', body: '', createdAt: '', available: false }
+              : message.replyTo;
+            const forwarded = message.forwarded?.messageId === removedId
+              ? { messageId: '', conversationId: null, authorName: '', createdAt: '', available: false }
+              : message.forwarded;
+            return replyTo !== message.replyTo || forwarded !== message.forwarded
+              ? [{ ...message, replyTo, forwarded }]
+              : [message];
+          }));
+        }
+      }
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         const current = stateRef.current;
         // Only the reader who is already at the bottom is moved. Someone
-        // reading earlier messages keeps their place and gets a badge instead.
-        if (current.selectedId && current.loadedId === current.selectedId && current.atBottom) {
-          void loadThread(current.selectedId);
+        // reading earlier messages keeps their place and gets a badge instead;
+        // the patch above has already removed any revoked text for them.
+        if (current.selectedId && current.loadedId === current.selectedId) {
+          if (current.atBottom) {
+            void loadThread(current.selectedId);
+          } else if (messageDirty.current) {
+            // The event may not carry enough to patch by id; re-read the open
+            // thread and keep the reader's scroll position.
+            void reconcileThread(current.selectedId);
+          }
         }
+        messageDirty.current = false;
         void refreshConversations().then((rows) => {
           if (!rows) return;
           const now = stateRef.current;
@@ -978,7 +1048,33 @@ export function Chat({
         if (current.selectedId) void loadTyping(current.selectedId).then(setTypingUsers);
       }, 250);
     });
-  }, [userId, refreshConversations, loadThread]);
+  }, [userId, refreshConversations, loadThread, reconcileThread]);
+
+  // Backstop for events the socket does not deliver: a row that becomes
+  // unsent can disappear from the subscriber's visible set, so the removal
+  // event never arrives. Re-read the open thread while it is visible; text
+  // must not outlive its message just because a socket policy hid the change.
+  useEffect(() => {
+    if (!userId) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      const current = stateRef.current;
+      // An open picker is as visible as the thread; keep it reconciled even
+      // when the removal event is not delivered.
+      if (current.picker === 'saved') {
+        void loadSavedMessages().then((result) => {
+          if (result.ok) setSavedList(result.data ?? []);
+        });
+      }
+      if (current.picker === 'pinned' && current.selectedId) {
+        void loadPinnedMessages(current.selectedId).then(setPinnedList);
+      }
+      if (!current.selectedId || current.loadedId !== current.selectedId) return;
+      if (current.atBottom) void loadThread(current.selectedId);
+      else void reconcileThread(current.selectedId);
+    }, 10_000);
+    return () => window.clearInterval(timer);
+  }, [userId, loadThread, reconcileThread]);
 
   useEffect(() => {
     setUnreadSummary(summarizeUnread(conversations));

@@ -93,6 +93,65 @@ where r.message_id = m.id
   and (m.unsent_at is not null or m.moderated_at is not null);
 
 -- ---------------------------------------------------------------------------
+-- Concurrent receipts from both members of a DM deadlocked: two
+-- INSERT ... ON CONFLICT sets locked the same receipt rows in different orders
+-- and Postgres aborted one with SQLSTATE 40P01. The client retried nothing, so
+-- the run saw a 500. Serialize acknowledgements for one conversation; different
+-- conversations still acknowledge in parallel.
+-- ---------------------------------------------------------------------------
+
+create or replace function public.geegle_chat_acknowledge(
+  p_conversation uuid,
+  p_seen boolean default false
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := public.geegle_require_uid();
+  v_kind text;
+  v_count int := 0;
+begin
+  if not public.geegle_can_read(p_conversation) then
+    raise exception 'conversation_not_found' using errcode = 'P0001';
+  end if;
+  select kind into v_kind from public.geegle_conversations where id = p_conversation;
+  -- Receipts exist for one-to-one private messages only.
+  if v_kind is distinct from 'dm' then
+    return jsonb_build_object('acknowledged', 0);
+  end if;
+
+  -- Transaction-scoped, so a failed request releases it. Both members ack the
+  -- same rows after opening the thread; without this lock their upserts can
+  -- deadlock.
+  perform pg_advisory_xact_lock(hashtextextended(p_conversation::text, 0));
+
+  insert into public.geegle_message_receipts (message_id, user_id, delivered_at, seen_at)
+  select m.id, v_uid, now(), case when coalesce(p_seen, false) then now() else null end
+  from public.geegle_messages m
+  where m.conversation_id = p_conversation
+    and m.author_id is distinct from v_uid
+    and m.unsent_at is null
+    and m.created_at > now() - interval '7 days'
+  order by m.id
+  on conflict (message_id, user_id) do update
+    set delivered_at = coalesce(public.geegle_message_receipts.delivered_at, excluded.delivered_at),
+        seen_at = case
+          when coalesce(p_seen, false) then coalesce(public.geegle_message_receipts.seen_at, now())
+          else public.geegle_message_receipts.seen_at
+        end;
+  get diagnostics v_count = row_count;
+
+  return jsonb_build_object('acknowledged', v_count);
+end;
+$$;
+
+revoke all on function public.geegle_chat_acknowledge(uuid, boolean) from public, anon;
+grant execute on function public.geegle_chat_acknowledge(uuid, boolean) to authenticated;
+
+-- ---------------------------------------------------------------------------
 -- The moderation log must be readable by whoever writes to it.
 --
 -- Run 10 gives the manager role its own removal RPC

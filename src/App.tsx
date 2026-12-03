@@ -691,8 +691,8 @@ export default function App() {
   useEffect(() => watchUnreadSummary(() => setUnread(getUnreadSummary())), []);
   useEffect(() => watchNotificationUnread(() => setNotificationUnreadState(getNotificationUnread())), []);
 
-  // Notifications arrive while any tab is open: one account-scoped Realtime
-  // channel and one counter, shared with the notification centre.
+  // Notifications arrive while any tab is open: one counter, reconciled by the
+  // notification store and shared with the notification centre.
   useEffect(() => {
     if (!userId) {
       disconnectNotifications();
@@ -705,17 +705,14 @@ export default function App() {
       if (!cancelled) setNotificationUnread(count);
     };
     void refresh();
+    // The notification store already reconciles on visibility, focus, online
+    // and its 15-second timer; this badge only reads the shared counter.
     const stop = watchNotifications(userId, () => {
       void refresh();
     });
-    const onResume = () => {
-      if (document.visibilityState === 'visible') void refresh();
-    };
-    document.addEventListener('visibilitychange', onResume);
     return () => {
       cancelled = true;
       stop();
-      document.removeEventListener('visibilitychange', onResume);
     };
   }, [userId]);
 
@@ -732,12 +729,13 @@ export default function App() {
       if (!cancelled && result.ok) setUnreadSummary(summarizeUnread(result.data ?? []));
     };
     void refresh();
-    const stop = watchChat(userId, () => {
+    const stop = watchChat(userId, (change) => {
       void refresh();
-      // A message is the most common notification source. The chat channel is
-      // already live, so use it as the hint and re-read the server counter
-      // rather than streaming private notification bodies to the badge.
-      refreshNotificationsNow();
+      // Only a message can create a notification. Typing and receipt events
+      // share the channel and must not cause counter reads on every keystroke.
+      if (!change?.table || change.table === 'geegle_messages') {
+        refreshNotificationsNow();
+      }
     });
     return () => {
       cancelled = true;

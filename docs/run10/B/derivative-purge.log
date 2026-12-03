@@ -1,8 +1,8 @@
 # Migration 0026 derivative-purge probe
-# 2026-12-03T22:06:48Z against isolated stack geegle-run8-qa (127.0.0.1:58322)
+# 2026-12-03T22:33:20Z against isolated stack geegle-run8-qa (127.0.0.1:58322)
 # Disposable rows only; the probe deletes everything it creates.
 
-NOTICE:  PASS  a normal edit leaves saved, pin, reaction and notification rows intact (notifications=2)
+NOTICE:  PASS  a normal edit leaves saved, pin, reaction and notification rows intact (notifications=1)
 NOTICE:  PASS  an author unsend destroys saved, pin, reaction and notification rows
 NOTICE:  PASS  a moderator removal destroys saved, pin, reaction and notification rows
 NOTICE:  PASS  probe rows cleaned up

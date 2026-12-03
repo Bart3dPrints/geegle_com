@@ -70,6 +70,8 @@ let lastFriendRefreshAt = 0;
 // previous account can neither block nor clear the current account's refresh.
 let friendRefreshInFlight: number | null = null;
 let friendRefreshTimer: number | null = null;
+let heartbeatRetryTimer: number | null = null;
+let heartbeatFailures = 0;
 let state: SocialPresence = {
   status: 'connecting',
   onlineKeys: new Set(),
@@ -131,6 +133,9 @@ function clearTimers() {
   pollTimer = null;
   if (friendRefreshTimer !== null) window.clearTimeout(friendRefreshTimer);
   friendRefreshTimer = null;
+  if (heartbeatRetryTimer !== null) window.clearTimeout(heartbeatRetryTimer);
+  heartbeatRetryTimer = null;
+  heartbeatFailures = 0;
   friendRefreshInFlight = null;
   detach?.();
   detach = null;
@@ -142,13 +147,32 @@ function friendIdsFrom(data: unknown): Set<string> {
   return new Set(raw.filter((value): value is string => typeof value === 'string'));
 }
 
+function scheduleHeartbeatRetry(myGeneration: number) {
+  if (heartbeatRetryTimer !== null) return;
+  heartbeatRetryTimer = window.setTimeout(() => {
+    heartbeatRetryTimer = null;
+    if (generation === myGeneration && currentUserId) void heartbeat(myGeneration);
+  }, 2_500);
+}
+
 async function heartbeat(myGeneration: number): Promise<boolean> {
   const { data, error } = await supabase.rpc('geegle_presence_ping');
   if (generation !== myGeneration) return true;
   if (error || !data) {
+    heartbeatFailures += 1;
+    // One failed ping is not proof that everyone vanished. Keep the last
+    // server-verified count while it is inside its liveness window and retry
+    // shortly; a signed-in visit used to flash a dash on a single REST error.
+    const insideWindow = lastLiveAt > 0 && Date.now() - lastLiveAt <= STALE_MS;
+    if ((state.status === 'connecting' || insideWindow) && heartbeatFailures <= 3) {
+      scheduleHeartbeatRetry(myGeneration);
+      return false;
+    }
+    if (insideWindow) return false;
     unavailable();
     return false;
   }
+  heartbeatFailures = 0;
   lastLiveAt = Date.now();
   const authenticated = Number((data as { authenticated?: number }).authenticated ?? 0);
   publish({
@@ -319,6 +343,7 @@ async function connect(userId: string | null, enabled: boolean) {
   currentUserId = userId;
   lastLiveAt = 0;
   lastFriendRefreshAt = 0;
+  heartbeatFailures = 0;
   publish({ status: 'connecting', visitors: null });
 
   // One topic is shared by every visitor, so the old join has to be closed

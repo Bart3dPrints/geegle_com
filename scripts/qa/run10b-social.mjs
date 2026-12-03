@@ -1,9 +1,10 @@
 // Run 10B: authenticated two-account acceptance against the isolated stack.
 //
-// Two independent Chromium contexts, two disposable accounts, real UI sign-in.
-// Every "delivered" claim is observed in the *other* browser's DOM without a
-// reload; database writes alone never count. The script prints PASS/FAIL per
-// check and exits non-zero on the first summary with failures.
+// Two primary independent Chromium contexts and disposable accounts, signed in
+// through the real dialog; a third context is only the isolated manager. Every
+// "delivered" claim is observed in the *other* browser's DOM without a reload;
+// database writes alone never count. The script prints PASS/FAIL per check and
+// exits non-zero on the first summary with failures.
 //
 //   node scripts/qa/run10b-social.mjs [appUrl]
 //
@@ -240,7 +241,22 @@ try {
     await a.page.waitForTimeout(500);
   }
   check('presence is live for a signed-in account, not a grey dot or dash', aDot === 'live', `dot=${aDot}`);
-  check('visitor count is a real number and includes both accounts', aVisitors >= 2, `visitors=${aVisitors}`);
+  // A count of two could include strangers. Read the server's presence rows to
+  // prove both test accounts are actually contributing to it.
+  let presentIds = new Set();
+  for (let i = 0; i < 40; i += 1) {
+    const presenceRows = await api(`/rest/v1/geegle_presence?user_id=in.(${A.id},${B.id})&select=user_id`, {
+      token: SERVICE, key: SERVICE,
+    });
+    presentIds = new Set(
+      Array.isArray(presenceRows.data) ? presenceRows.data.map((row) => row?.user_id) : [],
+    );
+    if (presentIds.has(A.id) && presentIds.has(B.id)) break;
+    await a.page.waitForTimeout(500);
+  }
+  check('the visitor count includes both signed-in accounts',
+    aVisitors >= 2 && presentIds.has(A.id) && presentIds.has(B.id),
+    `visitors=${aVisitors} present=${presentIds.size}`);
 
   // --- 3. friends through the UI -----------------------------------------
   await openTab(a.page, 'friends');
@@ -358,6 +374,20 @@ try {
   check('the badge equals the server unread count after three live messages',
     seenBadge === truth && truth === messageBaseline + 3,
     `badge=${seenBadge} server=${truth} baseline=${messageBaseline}`);
+
+  // Both members acknowledge overlapping receipt sets when a thread opens.
+  // This used to deadlock inside the RPC (a 500 the client could not retry).
+  const ackStorm = await Promise.all(
+    Array.from({ length: 16 }, (_, index) =>
+      rpc(index % 2 === 0 ? A.token : B.token, 'geegle_chat_acknowledge', {
+        p_conversation: dmId,
+        p_seen: false,
+      }),
+    ),
+  );
+  const ackStatuses = [...new Set(ackStorm.map((result) => result.status))];
+  check('concurrent acknowledgements from both members do not deadlock',
+    ackStorm.every((result) => result.ok), `statuses=${ackStatuses.join(',')}`);
 
   await openTab(b.page, 'notifications');
   await b.page.locator('[data-notification]').first().waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
@@ -508,8 +538,9 @@ try {
   await send(a.page, replyText);
   const replyEmbed = b.page.locator('[data-message]', { hasText: replyText }).locator('[data-reply-to]').first();
   await replyEmbed.waitFor({ state: 'visible', timeout: 12000 }).catch(() => {});
+  const replyEmbedText = await replyEmbed.innerText().catch(() => '');
   check('a reply carries the original text to the recipient',
-    (await replyEmbed.count()) > 0 && (await b.page.getByText(bLine, { exact: false }).count()) > 0);
+    (await replyEmbed.count()) > 0 && replyEmbedText.includes(bLine));
 
   // --- 8b. a removed original must not leak through reply, saved or pin --
   const leakOriginal = a.page.locator('[data-message][data-mine="false"]', { hasText: bLine }).last();
@@ -524,27 +555,108 @@ try {
       && JSON.stringify(pinnedBefore.data).includes(leakOriginalId),
     `saved=${leakSaved.status} pinned=${leakPinned.status}`);
 
+  // Fill the thread if needed, then leave the reader at the top: a removal must
+  // reconcile the visible surfaces even when the reader is not following.
+  const thread = a.page.locator('[data-chat-thread]');
+  for (let i = 0; i < 8; i += 1) {
+    if (await thread.evaluate((el) => el.scrollHeight > el.clientHeight + 60)) break;
+    await send(a.page, `leak-filler-${i}-${stamp}`);
+    await a.page.waitForTimeout(150);
+  }
+  await thread.evaluate((el) => { el.scrollTop = 0; });
+  await a.page.waitForTimeout(300);
+
   const leakUnsend = await rpc(B.token, 'geegle_chat_unsend', { p_message: leakOriginalId });
   check('the original\'s author can unsend it', leakUnsend.ok, `status=${leakUnsend.status}`);
 
-  // Reload rather than trusting the live event: the assertion is about what a
-  // fresh read is allowed to expose, not about delivery.
-  await enterLibrary(a.page);
-  await openChat(a.page);
-  await a.page.locator(`[data-conversation="${dmId}"]`).click({ force: true });
-  await a.page.locator('[data-chat-thread]').waitFor({ state: 'visible', timeout: 10000 });
-  await waitText(a.page, replyText, 10000);
-  const leakReply = a.page.locator('[data-message]', { hasText: replyText }).last();
-  const replyStillLeaks = (await leakReply.locator('[data-reply-to]').getAttribute('data-reply-to')) !== 'unavailable'
-    || (await leakReply.getByText(bLine, { exact: false }).count()) > 0;
-  const leakOriginalGone = (await a.page.locator(`[data-message="${leakOriginalId}"]`).count()) === 0;
-  check('a reply to a removed message exposes neither its text nor its identity', !replyStillLeaks && leakOriginalGone);
+  // No reload and no navigation: the open thread must lose the text, and the
+  // reply embed must lose the quoted text and identity.
+  let leakGoneLive = false;
+  let replySafeLive = false;
+  for (let i = 0; i < 30; i += 1) {
+    const originalCount = await a.page.locator(`[data-message="${leakOriginalId}"]`).count();
+    const bubble = a.page.locator('[data-message]', { hasText: replyText }).last();
+    const embed = bubble.locator('[data-reply-to]');
+    const embedAttr = await embed.getAttribute('data-reply-to').catch(() => null);
+    const embedText = await embed.innerText().catch(() => '');
+    if (originalCount === 0 && embedAttr === 'unavailable' && !embedText.includes(bLine)) {
+      leakGoneLive = true;
+      replySafeLive = true;
+      break;
+    }
+    await a.page.waitForTimeout(500);
+  }
+  check('an unsent message disappears live even when the reader is scrolled up', leakGoneLive);
+  check('its reply embed loses the text and identity live, without a reload', replySafeLive);
 
   const savedAfter = await rpc(A.token, 'geegle_saved_messages');
   const pinnedAfter = await rpc(A.token, 'geegle_chat_pinned_messages', { p_conversation: dmId });
   check('the saved and pinned lists no longer return the removed message',
     !JSON.stringify(savedAfter.data).includes(leakOriginalId)
       && !JSON.stringify(pinnedAfter.data).includes(leakOriginalId));
+
+  // The same rule for an already-open saved picker: the row must go away while
+  // the panel stays on screen.
+  const savedLine = `saved-leak-${stamp}`;
+  // Return to the bottom first; the previous probe deliberately left the
+  // reader at the top, where a new message is not auto-followed.
+  await thread.evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  await a.page.waitForTimeout(700);
+  await send(b.page, savedLine);
+  await waitText(a.page, savedLine, 10000);
+  const savedTarget = a.page.locator('[data-message][data-mine="false"]', { hasText: savedLine }).last();
+  const savedId = await savedTarget.getAttribute('data-message');
+  const savedSetup = await rpc(A.token, 'geegle_save_message', { p_message: savedId, p_saved: true });
+  check('a second message is saved for the open-picker probe', Boolean(savedId) && savedSetup.ok);
+  await dismissOverlays(a.page);
+  await a.page.locator('[data-saved-messages]').click();
+  await a.page.locator(`[data-saved-message="${savedId}"]`).waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
+  const savedShown = (await a.page.locator(`[data-saved-message="${savedId}"]`).count()) > 0;
+  const savedUnsend = await rpc(B.token, 'geegle_chat_unsend', { p_message: savedId });
+  let savedGoneLive = false;
+  for (let i = 0; i < 30; i += 1) {
+    if ((await a.page.locator(`[data-saved-message="${savedId}"]`).count()) === 0) {
+      savedGoneLive = true;
+      break;
+    }
+    await a.page.waitForTimeout(500);
+  }
+  check('an open saved list drops a removed message without a reload',
+    savedShown && savedUnsend.ok && savedGoneLive);
+  await a.page.getByRole('button', { name: /^close$/i }).first().click({ timeout: 4000 }).catch(() => {});
+
+  // And for the notification centre: B sends a fresh DM while A is looking at
+  // notifications, then unsends it. The loaded preview must disappear.
+  await openTab(a.page, 'notifications');
+  const notifLine = `notif-leak-${stamp}`;
+  await send(b.page, notifLine);
+  let notifShown = false;
+  for (let i = 0; i < 40; i += 1) {
+    if ((await a.page.locator('[data-notification]').filter({ hasText: notifLine }).count()) > 0) {
+      notifShown = true;
+      break;
+    }
+    await a.page.waitForTimeout(500);
+  }
+  check('a message notification shows its preview in the open centre', notifShown);
+  const notifTarget = b.page.locator('[data-message][data-mine="true"]', { hasText: notifLine }).last();
+  const notifMenu = await openMessageMenu(b.page, notifTarget);
+  await notifMenu.getByRole('menuitem', { name: /^unsend$/i }).click();
+  let notifGoneLive = false;
+  for (let i = 0; i < 50; i += 1) {
+    if ((await a.page.locator('[data-notification]').filter({ hasText: notifLine }).count()) === 0) {
+      notifGoneLive = true;
+      break;
+    }
+    await a.page.waitForTimeout(500);
+  }
+  check('a removed message disappears from an open notification centre without a reload', notifGoneLive);
+  const unreadAfterNotif = await serverUnread(A.token);
+  const badgeAfterNotif = await badge(a.page, '[data-notification-badge]');
+  check('the badge still matches the server after the notification row is removed',
+    unreadAfterNotif !== null && badgeAfterNotif === unreadAfterNotif,
+    `badge=${badgeAfterNotif} server=${unreadAfterNotif}`);
+  await openTab(a.page, 'chat');
 
   // --- 9. group creation and invitation ----------------------------------
   await dismissOverlays(a.page);
@@ -686,8 +798,10 @@ try {
     return { thread, composerBox };
   }
   await chatLayout(a.page, 1366, 768, 'desktop 1366x768');
+  await a.page.screenshot({ path: `${OUT}/chat-desktop.png` });
   await chatLayout(a.page, 1024, 600, 'chromebook 1024x600');
   await chatLayout(a.page, 390, 844, 'mobile 390x844');
+  await a.page.screenshot({ path: `${OUT}/chat-mobile.png` });
 
   // --- 10. action menu stays inside the viewport -------------------------
   await a.page.setViewportSize({ width: 1024, height: 600 });
@@ -702,11 +816,6 @@ try {
   check('the last message opens its menu upward and stays inside the viewport',
     placement === 'up' && Boolean(menuBox && menuBox.y >= 0 && menuBox.y + menuBox.height <= 600),
     `placement=${placement} y=${menuBox?.y?.toFixed(0)} h=${menuBox?.height?.toFixed(0)}`);
-
-  await a.page.screenshot({ path: `${OUT}/chat-desktop.png` });
-  await a.page.setViewportSize({ width: 390, height: 844 });
-  await a.page.waitForTimeout(500);
-  await a.page.screenshot({ path: `${OUT}/chat-mobile.png` });
 
   // --- console health ----------------------------------------------------
   const noisy = [...a.errors, ...b.errors, ...m.errors].filter((line) => !/ResizeObserver|favicon/.test(line));

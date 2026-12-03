@@ -326,7 +326,8 @@
       "probes": [
         "select exists (select 1 from pg_trigger where tgname = 'geegle_messages_derivative_purge')",
         "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_purge_message_derivatives')",
-        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_require_moderation_reader')"
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_require_moderation_reader')",
+        "select pg_get_functiondef('public.geegle_chat_acknowledge(uuid,boolean)'::regprocedure) like '%pg_advisory_xact_lock%'"
       ]
     }
   ]

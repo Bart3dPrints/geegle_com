@@ -8,7 +8,6 @@ import {
   loadNotifications,
   markAllNotifications,
   markNotification,
-  mergeNotifications,
   NOTIFICATION_CATEGORIES,
   setNotificationUnread,
   watchNotificationUnread,
@@ -64,9 +63,12 @@ export function Notifications({
       return;
     }
     setError(null);
-    // Merge instead of replacing: a Realtime event can land between the request
-    // and its response, and replacing would drop that newer row.
-    setItems((current) => mergeNotifications(current, result.data ?? []));
+    // The server list is authoritative. A row that was removed on the server
+    // (unsent/moderated message, deleted notification) must disappear even if
+    // this panel loaded it earlier; a row that lands mid-request is picked up
+    // by the next event or the 15-second reconciliation. A union merge kept a
+    // purged preview on screen and left the badge disagreeing with the list.
+    setItems(result.data ?? []);
     setLoading(false);
     setNotificationUnread(await loadNotificationUnread());
   }, [userId]);
@@ -78,21 +80,11 @@ export function Notifications({
     if (userId) void refresh();
   }, [userId, refresh]);
 
-  // One account-scoped channel, shared with the tab badge. No polling timer.
+  // One shared counter, one reconciliation timer in the notification store.
+  // This panel only subscribes; it does not add its own duplicate listeners.
   useEffect(() => {
     if (!userId) return;
-    const stop = watchNotifications(userId, () => void refresh());
-    const onResume = () => {
-      if (document.visibilityState === 'visible') void refresh();
-    };
-    const onOnline = () => void refresh();
-    document.addEventListener('visibilitychange', onResume);
-    window.addEventListener('online', onOnline);
-    return () => {
-      stop();
-      document.removeEventListener('visibilitychange', onResume);
-      window.removeEventListener('online', onOnline);
-    };
+    return watchNotifications(userId, () => void refresh());
   }, [userId, refresh]);
 
   const shown = useMemo(

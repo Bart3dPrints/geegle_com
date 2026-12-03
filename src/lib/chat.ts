@@ -717,10 +717,26 @@ export async function saveBackground(
 let chatChannel: RealtimeChannel | null = null;
 let chatChannelUser: string | null = null;
 let chatQueue: Promise<void> = Promise.resolve();
-const chatListeners = new Set<() => void>();
+const chatListeners = new Set<(change?: ChatChange) => void>();
 
-function notifyChat() {
-  for (const listener of chatListeners) listener();
+/** A refresh hint from the shared channel. Never used as trusted content. */
+export interface ChatChange {
+  table?: string;
+  eventType?: string;
+  row?: { id?: string; unsent_at?: string | null; moderated_at?: string | null } | null;
+}
+
+function hint(payload: { table?: string; eventType?: string; new?: unknown; old?: unknown }): ChatChange {
+  const row = (payload.new ?? payload.old) as ChatChange['row'];
+  return {
+    table: payload.table,
+    eventType: payload.eventType,
+    row: row && typeof row === 'object' ? row : null,
+  };
+}
+
+function notifyChat(change: ChatChange = {}) {
+  for (const listener of chatListeners) listener(change);
 }
 
 function connectChat(userId: string) {
@@ -732,26 +748,26 @@ function connectChat(userId: string) {
     chatChannelUser = userId;
     const channel = supabase
       .channel(`geegle:chat:${userId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_messages' }, notifyChat)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_conversations' }, notifyChat)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_conversation_members' }, notifyChat)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_message_reactions' }, notifyChat)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_message_receipts' }, notifyChat)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_typing' }, notifyChat);
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_messages' }, (payload) => notifyChat(hint(payload)))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_conversations' }, (payload) => notifyChat(hint(payload)))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_conversation_members' }, (payload) => notifyChat(hint(payload)))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_message_reactions' }, (payload) => notifyChat(hint(payload)))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_message_receipts' }, (payload) => notifyChat(hint(payload)))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_typing' }, (payload) => notifyChat(hint(payload)));
     chatChannel = channel;
     // Reconcile after (re)subscribe: a message that landed between the initial
     // read and the live subscription was lost, and a reconnect has the same
     // gap. Without this the open thread and the conversation list stay behind
     // until the next unrelated event.
     channel.subscribe((status) => {
-      if (status === 'SUBSCRIBED') notifyChat();
+      if (status === 'SUBSCRIBED') notifyChat({ eventType: 'SUBSCRIBED' });
     });
   });
   return chatQueue;
 }
 
 /** Subscribes to chat changes; returns an unsubscribe function. */
-export function watchChat(userId: string | null, onChange: () => void): () => void {
+export function watchChat(userId: string | null, onChange: (change?: ChatChange) => void): () => void {
   chatListeners.add(onChange);
   if (userId && isSupabaseConfigured) void connectChat(userId);
   return () => {
