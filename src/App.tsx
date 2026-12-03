@@ -253,12 +253,29 @@ const APPS: GameEntry[] = [
 // Apps grid shows APPS plus dual-section entries (Krillion backup appears in
 // BOTH Games and Apps from one stable ID, so favorites/history stay unified).
 const APPS_GRID = [...APPS, ...DUAL_SECTION_ENTRIES];
+
+// A catalogue row and its curated app row share one id. The catalogue row owns
+// the local artwork, launch path and stable id; the curated row supplies the
+// provenance (source and description) that the player no longer displays.
+const CURATED_BY_ID = new Map(APPS_GRID.map((entry) => [entry.id, entry]));
+function withCuratedProvenance(entry: GameEntry): GameEntry {
+  const curated = CURATED_BY_ID.get(entry.id);
+  if (!curated) return entry;
+  return {
+    ...entry,
+    source: entry.source ?? curated.source,
+    description: entry.description ?? curated.description,
+    aliases: [...new Set([...(entry.aliases ?? []), ...(curated.aliases ?? [])])],
+  };
+}
+
 // The Games grid already carries both Krillion titles from the catalogue
 // (clkrillion, clkrillion-backup), so they are not added a second time.
-const GAME_ENTRIES = legacyCatalog;
+const GAME_ENTRIES = legacyCatalog.map(withCuratedProvenance);
 // Curated Apps entries win when an ID also exists in the legacy catalogue;
 // this keeps thumbnails/descriptions without creating a second search card.
-const SEARCHABLE = [...new Map([...APPS_GRID, ...legacyCatalog].map((entry) => [entry.id, entry])).values()];
+const SEARCHABLE = [...new Map([...APPS_GRID, ...legacyCatalog].map((entry) => [entry.id, entry])).values()]
+  .map(withCuratedProvenance);
 
 type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'notifications' | 'chat';
 
@@ -1919,6 +1936,7 @@ export default function App() {
       <AnimatePresence>
         {pendingProxy && (
           <ProxyNotice
+            destination={pendingProxy.url}
             onCancel={() => setPendingProxy(null)}
             onConfirm={() => {
               pushPlayerHistory(`proxy:${pendingProxy.title}`);
@@ -2057,6 +2075,10 @@ export default function App() {
           entry={active}
           proxy={activeProxy}
           userId={userId}
+          isFavorite={active ? favorites.includes(active.id) : false}
+          onToggleFavorite={() => {
+            if (active) void toggleFav(active.id);
+          }}
           onExit={() => {
             setActive(null);
             setActiveProxy(null);

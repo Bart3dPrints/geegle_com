@@ -3,6 +3,26 @@
 @tailwind utilities;
 
 /*
+ * The corner target that opens the player's secondary actions (favourite,
+ * reload, save management). On a hover-capable pointer it is invisible until
+ * the pointer reaches the bottom-right corner or keyboard focus lands on it,
+ * so the player shows only EXIT and FULLSCREEN. A touch screen cannot hover,
+ * so there it stays visible: save management must remain reachable.
+ */
+.player-tools-trigger {
+  opacity: 0;
+}
+.player-tools-trigger:hover,
+.player-tools-trigger:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .player-tools-trigger {
+    opacity: 0.9;
+  }
+}
+
+/*
  * Geegle design system
  * - Spacing: Tailwind's 4px-based scale only (4/8px increments).
  * - Typography: single family (Inter), defined ramp, consistent line heights.

@@ -70,6 +70,13 @@ function destinationOf(game: GameEntry): string {
   }
 }
 
+/** What the player opens for this entry: a URL, a bundled file or an in-app view. */
+function destinationText(game: GameEntry): string {
+  if (/^https?:\/\//i.test(game.path)) return game.path;
+  if (game.path.startsWith('/games/')) return 'Bundled with Geegle';
+  return 'In-app view';
+}
+
 function categoryNames(game: GameEntry): string {
   if (game.categories.length === 0) return game.kind === 'app' ? 'Application' : 'Uncategorised';
   return game.categories
@@ -240,6 +247,21 @@ export function GameInfoMenu({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
+        {/* Destination and attribution belong here, not over the running
+            application: the player shows only EXIT and FULLSCREEN. */}
+        <div className="mb-3 space-y-0.5 text-[11px] leading-snug text-[var(--geegle-muted)]" data-card-provenance>
+          <p className="break-all" data-card-destination>
+            <span className="font-medium text-[var(--geegle-text)]">Destination: </span>
+            {destinationText(game)}
+          </p>
+          {game.source && (
+            <p className="break-words" data-card-source>
+              <span className="font-medium text-[var(--geegle-text)]">Source: </span>
+              {game.source}
+            </p>
+          )}
+        </div>
+
         <div className="mb-3 flex items-center gap-2">
           <button type="button" className="btn-primary flex-1 py-1.5" onClick={actions.onPlay}>
             <Gamepad2 size={15} /> {game.kind === 'app' ? 'Open' : 'Play game'}

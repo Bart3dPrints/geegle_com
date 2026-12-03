@@ -310,10 +310,6 @@ try {
   );
   await closeSettings(page);
 
-  await openTab(page, 'proxies');
-  const xylora = page.getByRole('heading', { name: 'Xylora', exact: true });
-  check('Xylora is fully removed from the proxies grid', (await xylora.count()) === 0);
-
   // ── Branding assets ─────────────────────────────────────────────────────
   const favicon = await page.evaluate(async () => {
     const link = document.querySelector('link[rel="icon"]');

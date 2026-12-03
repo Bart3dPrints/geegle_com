@@ -36,7 +36,9 @@ const restoredFile = path.join(rawDir, 'restored.txt');
 // and page/theme files that were never games.
 const EXCLUDE = new Set([
   'suggestions', 'code-editor', 'soundboard', 'chat-bot',
-  'celestial', 'doge', 'heilos', 'lucide', 'xylora', 'vapor', 'voidproxy1',
+  'celestial', 'doge', 'heilos', 'lucide', 'vapor', 'voidproxy1',
+  // Canceled by the owner (Run 9.1): the proxy page and its row must not return.
+  'xylora',
   'proxy1', 'proxy2', 'proxy3', 'default', 'liquidglass', 'claymorphism',
   'aurora', 'neubrutalism', 'abstract3d', 'dynamic', 'interactive', 'solid',
   'neural', 'circuit', 'packets', 'matrix', 'hologrid', 'smoke', 'flow',

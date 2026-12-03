@@ -4,6 +4,7 @@
 
 import type { ProxyService } from '../data/proxies';
 import { SERVICE_ARTWORK } from '../data/serviceArtwork';
+import { resolvePublicPath } from '../lib/localFile';
 
 export function ProxyCard({
   service,
@@ -22,7 +23,7 @@ export function ProxyCard({
     <div className="card p-4">
       {artwork && (
         <img
-          src={artwork.url}
+          src={resolvePublicPath(artwork.url)}
           alt={artwork.alt}
           width={640}
           height={360}

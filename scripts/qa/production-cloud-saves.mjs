@@ -33,7 +33,7 @@ import { createClient } from '@supabase/supabase-js';
 import { randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const BASE = process.env.GEEGLE_PROD_BASE;
+const BASE = process.env.GEEGLE_PROD_BASE ?? 'https://bartisawesome.livops.app';
 const SUPA_URL = process.env.VITE_SUPABASE_URL;
 const SUPA_KEY = process.env.VITE_SUPABASE_ANON_KEY;
 if (!BASE || !SUPA_URL || !SUPA_KEY) {

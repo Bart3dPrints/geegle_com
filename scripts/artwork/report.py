@@ -148,11 +148,9 @@ def main():
     lines.append("| Soluos Proxy | `/artwork/services/soluos.webp` |")
     lines.append("")
     lines.append("The previously unidentified dark-blue screenshot was confirmed by the owner as Soluos and is "
-                 "now stored as `soluos.webp` and shown on the Soluos card. Xylora was missing from the "
-                 "catalog even though this repository already ships its wrapper "
-                 "(`public/games/xylora.html`), so the card was added with that supported local wrapper as "
-                 "its only endpoint. Astra Proxy was removed from the catalog and its search results; its "
-                 "Bull-33 endpoints moved to the Bull-33 card instead of being relabelled.")
+                 "now stored as `soluos.webp` and shown on the Soluos card. Astra Proxy was removed from the "
+                 "catalog and its search results; its Bull-33 endpoints moved to the Bull-33 card instead of "
+                 "being relabelled.")
     lines.append("")
     lines.append("## Blocked")
     lines.append("")

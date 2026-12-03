@@ -8,6 +8,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { installStorageGuard, platformStorage } from './storageGuard';
+import { isFileProtocol } from './localFile';
 
 // The session must be written to the real Storage, not the guarded facade that
 // hides it from same-origin game frames. Install the guard first, then keep
@@ -29,6 +30,39 @@ export const isSupabaseConfigured = Boolean(url && anonKey);
 export const supabaseUrl = url ?? '';
 export const supabaseAnonKey = anonKey ?? '';
 
+/**
+ * Session lock. The SDK's default rejects a background refresh tick that asks
+ * with a zero timeout while another operation holds the lock, and Firefox
+ * reports that refusal as an uncaught page error; waiting keeps refreshes
+ * serialized (the reason the lock exists) without the spurious failure.
+ *
+ * The wait is bounded: a lock held by a dead tab must not block sign-in
+ * forever, so after the bound the operation runs directly. A file:// document
+ * is not a secure context in every browser and has no other tab to coordinate
+ * with, so it runs directly from the start.
+ */
+function sessionLock<R>(name: string, acquireTimeout: number, run: () => Promise<R>): Promise<R> {
+  const locks = !isFileProtocol() && typeof navigator !== 'undefined' ? navigator.locks : undefined;
+  if (!locks || typeof locks.request !== 'function') return run();
+  const controller = new AbortController();
+  const bound = Math.max(acquireTimeout, 10_000);
+  const timer = window.setTimeout(() => controller.abort(), bound);
+  let started = false;
+  return locks
+    .request(name, { signal: controller.signal }, () => {
+      started = true;
+      return run();
+    })
+    .catch((error: unknown) => {
+      // Only a refused acquisition falls back. Once the wrapped operation has
+      // started, any error (including its own AbortError) reaches the SDK
+      // unchanged, so an aborted request is never retried behind its back.
+      if (!started && (error as { name?: string } | null)?.name === 'AbortError') return run();
+      throw error;
+    })
+    .finally(() => window.clearTimeout(timer));
+}
+
 export const supabase = createClient(
   url ?? 'https://placeholder.invalid',
   anonKey ?? 'placeholder-anon-key',
@@ -39,6 +73,7 @@ export const supabase = createClient(
       storageKey: 'geegle-auth-session',
       // Never the guarded window.localStorage: it redacts this very key.
       ...(platformStorage ? { storage: platformStorage } : {}),
+      lock: sessionLock,
     },
   }
 );

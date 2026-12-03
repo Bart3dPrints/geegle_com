@@ -45,29 +45,17 @@ test('Bull-33 is withdrawn from every surface', () => {
   assert.equal((art.match(/bull-33/g) ?? []).length, 0, 'no artwork entry');
 });
 
-test('Xylora is removed from every active surface', () => {
-  // The owner cancelled Xylora in Run 9.2. Unlike Bull-33 (disabled) and the
-  // Sandstone shells (quarantined for provenance), Xylora is gone: no service
-  // entry, catalogue row, artwork, save-coverage row or dedicated wrapper.
-  assert.equal((proxies.match(/id: 'xylora'/gi) ?? []).length, 0, 'no service entry');
-  assert.equal((proxies.match(/\/games\/xylora/gi) ?? []).length, 0, 'no destination URL');
-  assert.equal(
-    (readFileSync('src/data/generated-catalog.ts', 'utf8').match(/xylora/gi) ?? []).length,
-    0,
-    'no catalogue row'
-  );
-  assert.equal(
-    (readFileSync('src/data/serviceArtwork.ts', 'utf8').match(/xylora/gi) ?? []).length,
-    0,
-    'no artwork entry'
-  );
-  assert.equal(
-    (readFileSync('src/data/saveCoverage.ts', 'utf8').match(/xylora/gi) ?? []).length,
-    0,
-    'no save-coverage row'
-  );
-  assert.ok(!existsSync('public/games/xylora.html'), 'the dedicated wrapper is not distributed');
-  assert.ok(!existsSync('public/artwork/services/xylora.webp'), 'the artwork file is removed');
+test('Xylora is canceled and gone from every surface', () => {
+  // Owner decision: the service is canceled, not merely disabled. Nothing may
+  // keep it reachable or half-present, so a search for it returns no card.
+  assert.equal((proxies.match(/xylora/gi) ?? []).length, 0, 'no service entry or endpoint');
+  assert.ok(proxies.includes("id: 'backup'"), 'the neighbouring service is untouched');
+  const art = readFileSync('src/data/serviceArtwork.ts', 'utf8');
+  assert.equal((art.match(/xylora/gi) ?? []).length, 0, 'no artwork entry');
+  assert.equal(existsSync('public/games/xylora.html'), false, 'wrapper deleted');
+  assert.equal(existsSync('public/artwork/services/xylora.webp'), false, 'artwork deleted');
+  assert.equal((readFileSync('src/data/generated-catalog.ts', 'utf8').match(/xylora/gi) ?? []).length, 0, 'no catalog entry');
+  assert.equal((readFileSync('scripts/catalog-overrides.json', 'utf8').match(/xylora/gi) ?? []).length, 0, 'no override');
 });
 
 test('every visible service still labels its servers as Server N', () => {

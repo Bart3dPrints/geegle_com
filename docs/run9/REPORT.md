@@ -27,6 +27,10 @@ notes — returns **HTTP 503 "This service has been suspended by its owner"**, a
 this document were captured before the domain move and are labelled with the
 address actually used.
 
+Correction added in Run 9.1 (2026-12-02): the current production website is
+`https://bartisawesome.livops.app`. Both Render services named in this historical
+report are suspended and must not be treated as current production.
+
 ## Result
 
 | Application | Verdict | Evidence |

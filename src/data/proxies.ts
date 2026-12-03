@@ -92,9 +92,6 @@ export const PROXY_SERVICES: ProxyService[] = [
   // server selector or a related launch control. A saved server preference for
   // its id is simply never read again; favourites and other stored ids are
   // untouched, so nothing else is lost.
-  // Xylora was cancelled by the owner (Run 9.2). Its service entry, wrapper,
-  // artwork and stored references are removed rather than left disabled. See
-  // tests/run42-catalog.test.mjs for the absence guard.
   {
     id: 'backup',
     name: 'Backup Proxies',
@@ -152,7 +149,7 @@ export const PROXY_SERVICES: ProxyService[] = [
       ...remote('Server 1', 'https://gust-browser.vercel.app/'),
       available: false,
       unavailableReason:
-        'This address now serves the GUST Patcher, a build tool, not a browser. Geegle does not host GUST: its build needs a public WISP relay and includes a Discord user-token client, which Geegle will not run for visitors.',
+        'This address now serves the GUST Patcher, a build tool, not a browser. Geegle does not host GUST: it is an unrestricted proxy with an AGPL-3.0 licence and a bundled Discord token client. See docs/run7/7B.md.',
     }],
   },
 ];
