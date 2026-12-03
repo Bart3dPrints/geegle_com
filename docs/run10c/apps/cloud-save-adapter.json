@@ -1,0 +1,36 @@
+{
+  "game": "cl1942nes",
+  "path": "/games/cl1942nes.html",
+  "base": "http://127.0.0.1:4174",
+  "userA": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+  "userB": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+  "checks": {
+    "controlled": true,
+    "shim": true,
+    "booted": true,
+    "setting": "browser",
+    "created": 13832,
+    "captured": {
+      "format": "geegle-storage-v3",
+      "gameId": "cl1942nes",
+      "databases": [
+        {
+          "name": "geegle-game:cl1942nes:aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:EmulatorJS-states",
+          "stores": [
+            {
+              "name": "states",
+              "records": 2
+            }
+          ]
+        }
+      ]
+    },
+    "restoredGame": {
+      "found": true,
+      "size": 13832,
+      "loaded": true,
+      "shim": true
+    },
+    "otherAccount": null
+  }
+}
