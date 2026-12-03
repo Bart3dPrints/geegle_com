@@ -6,19 +6,24 @@ Production: `https://bartisawesome.livops.app` · Production Supabase:
 `oizdbkxnzwatytxcrvoo` (read-only, untouched)
 Isolated QA: `wkdlsaydqyymynoipmhl`
 
-Date: **3 December 2026**. Candidate under verification: the merge of worker C
-`e332eb5` and the A1 changes described here. The PR head is the final pushed SHA;
-see the PR description for its exact value. No production schema, data, DNS,
-deployment or schedule was changed. No PR was merged or closed.
+Date: **3 December 2026**. Verified code head:
+`dceaacccc519556fef0a84e4329f17f429d8c31e` (the Run 10C.1 handoff merge on top
+of the A1 fixes); this documentation commit is the final PR head. No production
+schema, data, DNS, deployment or schedule was changed. No PR was merged or
+closed.
 
 ## 1. Scope and preservation
 
 Continued Run 10A only. Fetched `origin` and inspected the latest worker state;
 preserved the existing database, security, backup, rollback and integration work.
-Worker B (`run10/social-completion`) and worker D
-(`run10/library-appearance-performance`) still have no origin branch; nothing was
-fabricated for them. Worker C was integrated at `e332eb5` (including `2307924`);
-worker E was not otherwise active in this pass. The previous candidate
+Worker B (`run10/social-completion`, head `6b83196`) and worker D
+(`run10/library-appearance-performance`, head `62364ce`) were published after
+the earlier A1 pass. They were deliberately **not** merged here: B adds a
+competing migration `0026` and a grant that conflicts with `0027`; D is
+frontend-only. Their handoff and the exact collision are in §12 and
+`remaining-gates.md`. Worker C's verified handoff was integrated at `dceaacc`
+(branch head `2630fdf`, including `e332eb5` and `2307924`); worker E was not
+otherwise active in this pass. The previous candidate
 `65ce54e2e7469e8af3040d2ef72ed9730acc47c8` remains in history.
 
 The completed migrations `0023`–`0025`, the corrected per-function ACL model,
@@ -28,34 +33,47 @@ preserved. Migration `0026` was reviewed independently (see §8); `0027` is new.
 ## 2. Presence — VERIFIED (local QA, real browser)
 
 `GEEGLE_BASE=http://127.0.0.1:5176 bun scripts/qa/run43a-realtime.mjs`
-→ **15 PASS, 0 FAIL**. Fresh run on this candidate, two disposable accounts,
+→ **16 PASS, 0 FAIL**. Fresh run on this candidate, two disposable accounts,
 not the Run 9.2 result.
 
 All six required behaviours pass: online/offline live socket, multiple tabs
 collapse to one presence row, network disconnect/reconnect, account switching
 with subscription cleanup, real visitor count, and stale presence recovery.
 The same run covers live message, typing, Seen, notification, reconnect delivery
-and zero page errors. Detail: `verification.md`.
+and zero page errors. An explicit first-tab heartbeat assertion runs before the
+second tab opens, so the multi-tab result does not depend on a fixed delay.
+Detail: `verification.md`.
 
-No frontend presence defect was found, so no worker-B defect was raised.
+An earlier failing sequence was traced to the harness, not the product: without
+`GEEGLE_DB_URL` exported it read a stale port-55432 tunnel while the app wrote to
+the QA database on 58322, and the unit suite's global presence cleanup could
+remove the row mid-run. The harness now requires the QA URL and waits, bounded,
+for the tab's own heartbeat. No product presence code was changed.
 
-## 3. Attachment race safety — VERIFIED, with a fixed defect
+## 3. Attachment race safety — VERIFIED, with two fixed defects
 
-`bun scripts/run10-a1/attachment-races.mjs` → **36 PASS, 0 FAIL** after the fix.
-Independent author/manager/friend/outsider sessions and real RPC/Storage calls.
+`bun scripts/run10-a1/attachment-races.mjs` → **40 PASS, 0 FAIL** after both
+fixes. Independent author/manager/friend/outsider sessions and real RPC/Storage
+calls.
 
 Covered: simultaneous author unsend and manager removal; concurrent removal
 requests; duplicate cleanup; dropped response retry; concurrent workers on
-distinct rows; pending-path reuse; unrelated attachment preservation; author,
-manager, ordinary and anonymous authorization.
+distinct rows; pending-path reuse; released-path reuse; unrelated attachment
+preservation; author, manager, ordinary and anonymous authorization.
 
-**Defect reproduced red, then green:** a message could claim a path whose release
-was still pending (`HTTP 200` where the suite expects refusal). That would let
-queued cleanup delete a picture that had just become live again. Fixed with the
-`geegle_messages_no_pending_attachment_reuse` trigger in `0027` and a second
-live-use check in the edge function. The first run log
-`/tmp/run10a1-races.log` shows the failure; `/tmp/run10a1-races2.log` shows all
-36 passing.
+**Defect 1, pending-path reuse (red, then green):** a message could claim a path
+whose release was still pending (`HTTP 200` where the suite expects refusal).
+Queued cleanup could then delete a picture that had just become live again.
+Fixed with the `geegle_messages_no_pending_attachment_reuse` trigger in `0027`
+and a second live-use check in the edge function. Logs:
+`/tmp/run10a1-races.log` (red), `/tmp/run10a1-races2.log` (green).
+
+**Defect 2, released-path reuse (red, then green):** after a successful release,
+the same path could be re-uploaded and accepted as a new message. The queue row
+stayed `released`, so no worker would ever remove the new bytes. The trigger now
+refuses **any** path with a release record, pending or historical; the name is
+retained for migration stability. Logs: `/tmp/run10a1-races-red2.log` (HTTP 200)
+and `/tmp/run10a1-races-green2.log` (40/40).
 
 ## 4. Storage-listing failure — VERIFIED (genuine outage)
 
@@ -90,7 +108,7 @@ silently enabled.
 ## 6. Storage and account isolation — VERIFIED
 
 `bun scripts/run10-a1/isolation-api.mjs` with `SUPABASE_JWT_SECRET` →
-**45 PASS, 0 FAIL**, exit 0. Real PostgREST, Storage and RPC requests with three
+**59 PASS, 0 FAIL**, exit 0. Real PostgREST, Storage and RPC requests with three
 disposable accounts:
 
 - cross-account profile update is a no-op and B's profile is unchanged;
@@ -133,14 +151,18 @@ function relies on a null/default ACL. Overloads are handled per OID by
 `regprocedure`; defaults and trigger functions are untouched; the corrected
 per-function authenticated capture is preserved.
 
-The QA database carried stale authenticated grants on eight service-only helpers
-(purge, trigger and internal helpers) from an earlier hand-patched state. The API
-suite exposed it on `geegle_purge_expired_deleted` (ordinary call returned 200).
-`0027` now explicitly revokes all system purge, trigger and helper functions
-from `PUBLIC`/`anon`/`authenticated` and grants only `service_role`, while leaving
-every client RPC alone. The ordinary purge now returns `403`, and the 15-check
-security audit is clean. The fresh 27-migration rehearsal proves the chain itself
-does not depend on the repair; the repair makes a drifted upgrade safe.
+The QA database carried stale authenticated grants on **23** service-only
+functions (purges, triggers, notification helpers and internal checks) from an
+earlier hand-patched state. The API suite exposed the expiry purge returning
+`200`; the first audit then **forged a notification for another account** through
+`geegle_push_notification`. `0027` explicitly revokes the complete set from
+`PUBLIC`/`anon`/`authenticated` and grants only `service_role`, while leaving
+every client RPC alone. Ordinary calls now return `403` (or `404` for
+trigger-returning functions PostgREST does not expose), and the service backend
+still succeeds. The QA authenticated surface now equals the fresh chain exactly:
+**114 functions, zero extras**. The security audit is **11 PASS lines + 4 RLS
+notices, 0 FAIL**. The fresh 27-migration rehearsal proves the chain itself does
+not depend on the repair; the repair makes a drifted upgrade safe.
 
 ## 9. Old PR review — VERIFIED (review only)
 
@@ -188,41 +210,61 @@ deployment was not run. Exact owner actions are in `remaining-gates.md`.
 
 No production migration was executed.
 
-## 12. Integration — VERIFIED for worker C; absent branches not claimed
+## 12. Integration — VERIFIED for worker C; B and D handed off
 
-`run10/player-cloud-saves` advanced to `e332eb5` (from `2307924`). Its scope is
-the account-scoped storage shim, EmulatorJS save-state capture and evidence. It
-was merged into `run9/complete`; the merged tree passes typecheck, lint, 470
-tests and build, and the wrapper check reports 911 wrappers set/0 changed. One
-stale changelog assertion from C's older base was corrected to accept the real
-hosting merges #45/#46; the changelog content already had them. No migration was
-added by C.
+`run10/player-cloud-saves` advanced to `2630fdf` (`7d08b2e`, `645fb4b`,
+`d549b12`, `2630fdf` on top of the already-merged `e332eb5`/`2307924`). Its
+handoff (`docs/run10c1/HANDOFF.md`) adds two authenticated gameplay-save fixes
+(Spacebar Clicker's duplicate init/particle crash and Pokemon Gold's battery
+core), ten red-green tests and two-account evidence, with no migration or
+configuration change. It was merged normally at `dceaacc`; no commit was
+rewritten. The merged tree passes typecheck, lint, **481 tests**, build and the
+wrapper check (911 wrappers, 0 changed). One stale changelog assertion from C's
+older base was corrected to accept the real hosting merges #45/#46; those
+entries are now committed.
 
-B/D branches remain absent; no claim of integration was made.
+B was **not** integrated. Its four commits (`5151db7`, `5e1ec3d`, `d34ff0a`,
+`6b83196`) add social/chat fixes and migration
+`0026_geegle_run10_social_integrity.sql`. That version collides with this
+candidate's `0026_geegle_run10_function_privileges.sql`; worse, B grants
+`geegle_require_moderation_reader()` to `authenticated`, which `0027` now closes.
+Merging it as-is would skip its schema on an upgraded ledger and reopen the
+helper. D's commits through `62364ce` (`b06b02f`, `b8fbe3a`, `89be5b3`, `62364ce`)
+are frontend appearance/library/tutorial work with no migration. Both branches
+are for a separate integration pass; no B/D change is claimed here.
 
 ## 13. Independent audits
 
-Three focused independent reviews were run after the implementation:
-database/authorization, attachment concurrency/retry, and migration/backup/
-integration. Their confirmed findings were fixed and rechecked; the final
-results are recorded in `verification.md` and the PR description. Findings that
-were not reproducible or were out of Run 10A scope are listed in
-`remaining-gates.md` rather than silently accepted.
+Three focused independent reviews were run, each alone, against a frozen SHA:
+
+1. **Database/authorization** at `2af705a`: confirmed that an ordinary account
+   could call `geegle_push_notification` and forge a notification, and that the
+   manager dialog always claimed a release. Both fixed in `9884ab6`; the
+   authenticated surface was reconciled and the forged call now fails.
+2. **Attachment concurrency/retry** at `9884ab6`: confirmed the released-path
+   orphan leak. Fixed in `eb9a983` with the red-green regression above.
+3. **Migration/backup/integration** at `eb9a983`: no current code defect; it
+   caught the stale PR/B-D handoff, which this documentation pass corrects.
+
+All confirmed code findings were fixed and rechecked. Remaining owner/integration
+gates are in `remaining-gates.md`, not silently accepted.
 
 ## 14. Final verification
 
 See `verification.md` for every command and count. Summary on this head:
-typecheck 0, lint 0 errors/3 warnings, **470 tests pass**, build **319.35 kB
-gzip**, presence **15/15**, races **36/36**, outage **20/20**, isolation
-**45/45**, manager dialog **22/22**, security audit **15/15**, attachment DB
-**10/10**, rehearsal **15/15**, storage **8/8**, schema gate fails on today's
-production as expected and passes on the upgraded catalog. Cloudflare, Firebase,
+typecheck 0, lint 0 errors/3 warnings, **481 tests pass** (69 files, 8,106
+assertions), build `assets/index-vTAxa7k8.js`, **319.42 kB gzip**, presence
+**16/16**, races **40/40**, outage **20/20**, isolation **59/59**, manager dialog
+**22/22**,
+security audit **11 PASS + 4 RLS notices, 0 FAIL**, attachment DB **10/10**,
+rehearsal **15/15** with **27/27** migrations, storage **8/8**, schema gate fails
+on today's production as expected and passes on the upgraded catalog. Cloudflare, Firebase,
 production deployment and the production schedule are not verified.
 
 ## 15. Delivery
 
-PR #43 is updated with this report and the verified changes. Do **not** merge or
-deploy automatically. The production sequence remains: owner authorization,
+This pass updates PR #43 to the final SHA with this report and the verified
+changes. Do **not** merge or deploy automatically. The production sequence remains: owner authorization,
 Geegle-scoped backup + restore proof, apply `0001`–`0027`, deploy
 `release-attachment`, run the security/compatibility gates, deploy the frontend,
 then re-run guest and two-account acceptance on the production origin.

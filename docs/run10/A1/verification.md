@@ -15,13 +15,17 @@ nothing is inferred from a previous run.
 |---|---|---|
 | Typecheck | `bun run typecheck` | **0 errors**, exit 0 |
 | Lint | `bun run lint` | **0 errors, 3 pre-existing warnings**, exit 0 |
-| Unit/integration tests | `bun test tests` | **470 pass, 0 fail**, 67 files, 8,088 assertions |
-| Production build | `bun run build` | exit 0; entry `index-9qEgDMSS.js`, **319.35 kB gzip** |
+| Unit/integration tests | `bun test tests` | **481 pass, 0 fail**, 69 files, 8,106 assertions |
+| Production build | `bun run build` | exit 0; entry `index-vTAxa7k8.js`, **319.42 kB gzip** |
+| Local build | `bun run build:local` | exit 0; classic-script rewrite applied |
+| Offline build | `bun run build:offline` | exit 0; `Geegle-offline.html` written |
 | EmulatorJS wrappers | `node scripts/apply-emulator-save-location.mjs --check` | **911 wrappers, 0 changed** |
 
-Logs: `/tmp/run10a1-typecheck.log`, `/tmp/run10a1-lint.log`,
-`/tmp/run10a1-tests2.log`, `/tmp/run10a1-build.log`,
-`/tmp/run10a1-wrappers.log`.
+These were re-run after merging the verified Run 10C.1 handoff at `dceaacc`.
+Logs: `/tmp/run10a1-final-typecheck.log`, `/tmp/run10a1-final-lint.log`,
+`/tmp/run10a1-final-tests.log`, `/tmp/run10a1-final-build.log`,
+`/tmp/run10a1-final-build-local.log`, `/tmp/run10a1-final-build-offline.log`,
+`/tmp/run10a1-final-wrappers.log`.
 
 ## Presence and realtime browser checks
 
@@ -31,20 +35,32 @@ Command:
 GEEGLE_BASE=http://127.0.0.1:5176 bun scripts/qa/run43a-realtime.mjs
 ```
 
-Result: **15 PASS, 0 FAIL**, exit 0. This is a fresh run against the integrated
+Result: **16 PASS, 0 FAIL**, exit 0. This is a fresh run against the integrated
 candidate with two disposable accounts, not the Run 9.2 result. The six required
 presence behaviours are all covered:
 
 - live socket reported (`presence reports a live socket`);
-- visitor counter is a real number (`7`);
+- visitor counter is a real number (`9`);
 - accepted friend shown online;
 - presence recovers after the network returns;
+- the first tab writes its own presence row before a second opens (`1`);
 - two tabs of one account collapse into one presence row (`1`);
 - account switch establishes a new live subscription and removes the previous
   account's conversation (`0` leaked).
 
 It also passes live message, typing, Seen, notification, reconnect message
 delivery, and `no page errors were raised`.
+
+**Harness defect found and fixed (not a product defect):** the harness fell back
+to `postgres://…:55432`, a stale tunnel, whenever `GEEGLE_DB_URL` was not
+exported. The app wrote to the QA database on 58322, so the zero-row assertion
+read another database while the live socket and visitor count were genuinely
+working. The unit suite's `delete from public.geegle_presence` also wipes rows
+when another test process runs concurrently. The harness now requires the URL
+from `.env.qa.local`, polls (bounded by the 40-second heartbeat) for the first
+tab's row, and still asserts exactly one row with two tabs. The failing
+sequence is in `/tmp/run10a1-presence-final*.log`; the pass is
+`/tmp/run10a1-final-presence.log`.
 
 ## Attachment concurrency
 
@@ -54,7 +70,7 @@ Command:
 RELEASE_URL=http://127.0.0.1:58330 bun scripts/run10-a1/attachment-races.mjs
 ```
 
-Result: **36 PASS, 0 FAIL**, exit 0. Independent author, manager, friend and
+Result: **40 PASS, 0 FAIL**, exit 0. Independent author, manager, friend and
 outsider sessions; real uploads, real `geegle_chat_unsend`,
 `geegle_manager_unsend_message`, `geegle_chat_send_image`, Storage HEAD and
 service queue reads.
@@ -62,15 +78,23 @@ service queue reads.
 Covered: simultaneous author unsend + manager removal (one queue row, object
 retained); concurrent author/manager release; duplicate cleanup; interrupted
 request retry; two concurrent workers on distinct rows; worker-token rejection;
-outsider release refusal; unrelated attachment preservation.
+outsider release refusal; unrelated attachment preservation; pending and
+released path reuse.
 
-**Defect reproduced and fixed:** the first run failed
+**Defect 1 reproduced and fixed:** the first run failed
 `a path with a pending release cannot back a new message` with HTTP 200. A new
 message could reuse the unsent picture's path while cleanup was queued, so the
 queued delete could remove a live picture. Migration `0027` adds the
 `geegle_messages_no_pending_attachment_reuse` trigger, and the edge function now
 also refuses a path that any live message still references. The same suite then
 passed. Logs: `/tmp/run10a1-races.log` (red), `/tmp/run10a1-races2.log` (green).
+
+**Defect 2 reproduced and fixed:** after a completed release, the same path could
+be re-uploaded and accepted by `geegle_chat_send_image` (HTTP 200). The existing
+queue row stayed `released`, so no retry or worker would remove the new bytes.
+The trigger now refuses any path with a release record, not only a pending one.
+Logs: `/tmp/run10a1-races-red2.log` (red), `/tmp/run10a1-races-green2.log`
+(40/40).
 
 ## Genuine Storage-listing failure
 
@@ -93,7 +117,9 @@ exit 0. The script stops the real `supabase_storage_geegle-run8-qa` container
 - After Storage restarts (HTTP 200), the worker releases the row; the object
   bytes are actually gone and the backlog says `released`.
 
-Log: `/tmp/run10a1-storage-failure.log`.
+Log: `/tmp/run10a1-final-storage-failure2.log` (the first attempt in this pass
+omitted `RELEASE_URL` and therefore called the older Kong bundle, which answered
+401; the candidate edge on 58330 was not at fault).
 
 ## API and Storage isolation
 
@@ -103,7 +129,7 @@ Command:
 SUPABASE_JWT_SECRET=... bun scripts/run10-a1/isolation-api.mjs
 ```
 
-Result: **45 PASS, 0 FAIL**, exit 0. Three disposable accounts, real REST,
+Result: **59 PASS, 0 FAIL**, exit 0. Three disposable accounts, real REST,
 Storage and RPC calls:
 
 - cross-account profile update is a no-op; B's username is unchanged;
@@ -119,9 +145,15 @@ Storage and RPC calls:
   same claims with `exp` in the past are `401` for REST and RPC;
 - ordinary account cannot moderate, read the release backlog, requeue, run the
   expiry purge or claim unattended work (`403`);
+- an ordinary account cannot call `geegle_push_notification`,
+  `geegle_notify_mentions`, `geegle_notification_allowed`,
+  `geegle_purge_expired_public`, `geegle_is_blocked` or
+  `geegle_require_moderation_reader` (`403`); trigger-returning helpers are not
+  exposed by PostgREST (`404`). A forged notification does not reach the
+  victim, while the service backend still succeeds;
 - a switched account's token cannot read the previous account's saves.
 
-Log: `/tmp/run10a1-isolation3.log`.
+Log: `/tmp/run10a1-final-isolation.log`.
 
 ## Manager removal dialog
 
@@ -148,7 +180,11 @@ Result: **22 PASS, 0 FAIL**, exit 0, Chromium at 1440×900.
   surviving picture.
 - `no page errors were raised`.
 
-Log: `/tmp/run10a1-manager-dialog2.log`.
+The success path is browser-exercised. The pending/failure copy is covered by a
+unit test (`managerRemovalNotice(true, 'pending')` never says “released”); a
+browser click-through with Storage stopped was **not** run.
+
+Log: `/tmp/run10a1-final-manager.log`.
 
 ## Database, migration and security gates
 
@@ -162,17 +198,21 @@ Log: `/tmp/run10a1-manager-dialog2.log`.
 | Schema gate, upgraded | `--catalog upgraded-catalog.json` | **PASS**, exit 0 |
 | 0027 ACL probes | `psql -f 0027...` | claim executable only by `service_role`; anon/authenticated refused |
 
-Logs: `/tmp/run10a1-security2.log`, `/tmp/run10a1-attachments-db.log`,
-`/tmp/run10a1-rehearsal.log`, `/tmp/run10a1-storage-rehearsal.log`,
-`/tmp/run10a1-0027-apply3.log`.
+Logs: `/tmp/run10a1-final-security.log`, `/tmp/run10a1-final-attdb.log`,
+`/tmp/run10a1-final-rehearsal.log`, `/tmp/run10a1-final-storage-rehearsal.log`,
+`/tmp/run10a1-0027-apply6.log`.
 
 The 0026 review found no ownership, definer or search-path defect: 135 Geegle
 functions are `SECURITY DEFINER`, **0** lack a pinned `search_path`, **0** are
 owned outside `postgres`/`supabase_admin`, and **0** rely on a null/default ACL.
-The QA database did carry stale authenticated grants on eight service-only
-helpers from an earlier hand-patched state; `0027` explicitly revokes them and
-grants only `service_role`. The clean 27-migration rehearsal confirms the chain
-does not need that repair, while the repair makes a drifted upgrade safe.
+The QA database did carry stale authenticated grants on **23** service-only
+functions from an earlier hand-patched state; `0027` explicitly revokes them and
+grants only `service_role`. The first audit forged a notification through one of
+them, which made the gap material. After reapplying `0027`, the QA authenticated
+surface and the fresh chain are identical: **114 functions, 0 extras, 0
+missing**, and the forged/helper calls are refused. The clean 27-migration
+rehearsal confirms the chain does not need that repair, while the repair makes a
+drifted upgrade safe.
 
 ## Not verified in this record
 
@@ -180,7 +220,9 @@ does not need that repair, while the repair makes a drifted upgrade safe.
   **BLOCKED** on owner authorization.
 - Hosted Cloudflare/Firebase deployment: **BLOCKED**; available check summaries
   show build failures and the dashboard build logs were not accessible.
-- Worker B/D/E features: branches absent; not claimed.
+- Worker B/D features: both branches now exist but are deliberately unintegrated;
+  B's competing `0026` and its `geegle_require_moderation_reader` grant conflict
+  with this candidate. See `remaining-gates.md`.
 - Full matrix at 1366×768 and 390×844 for the manager dialog: not run; the
   dialog was exercised at 1440×900 only.
 - The app's local edge endpoint still serves the earlier function bundle; the

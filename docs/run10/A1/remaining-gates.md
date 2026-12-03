@@ -52,8 +52,24 @@ cannot be established from this environment. The owner should:
 4. Confirm the Pages project’s production branch and root directory. Do not
    disable either check to make the PR green.
 
-`run10/social-completion` and `run10/library-appearance-performance` still do not
-exist on origin, so there is no B/D handoff to reconcile here.
+Worker branches now exist on origin and are deliberately **not** merged into this
+Run 10A PR. They need a separate integration pass:
+
+- `run10/social-completion` — head
+  `6b8319657eb66e78fd0339e319da6242da12fafc` (four commits from `4777493`). It
+  adds chat/presence/notification fixes and migration
+  `0026_geegle_run10_social_integrity.sql`. That number **collides** with this
+  candidate's `0026_geegle_run10_function_privileges.sql`. Renumber B after
+  `0027`, verify its `geegle_purge_message_derivatives` trigger and ledger, and
+  remove its `grant execute on geegle_require_moderation_reader() to
+  authenticated` — `0027` deliberately keeps that helper service-only. Then run
+  the 28-migration rehearsal, security audit and B's two-account suite.
+- `run10/library-appearance-performance` — head
+  `62364ce` (four commits from `cc2a1d8`, no migration). Review/rebase and run
+  its appearance/tutorial tests against this candidate in its own PR; it is
+  frontend-only.
+
+Do not merge either branch silently into PR #43.
 
 ## 4. Firebase — IMPLEMENTED BUT UNVERIFIED
 
@@ -81,8 +97,11 @@ Before expecting a deploy:
 
 ## 6. Scope limits and handoffs
 
-- Worker B (social) and worker D (library/appearance) have no published branches.
-  Their features were not taken over or claimed as integrated.
+- Worker C's verified handoff (`2630fdf`) is integrated at `dceaacc`; its own
+  remaining verification limits are listed in `docs/run10c1/HANDOFF.md`.
+- Worker B (social) and worker D (library/appearance) have published branches,
+  but their features were not taken over or claimed as integrated. The exact B
+  migration/grant collision is above.
 - The manager dialog was exercised at 1440×900 only. A 390×844/1366×768 visual
   pass remains a frontend acceptance item, not a backend failure.
 - The local app’s edge endpoint served the earlier function bundle; the candidate
