@@ -3,7 +3,7 @@
   <!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
 <!-- Known issue: As of when I type this, jsdelivr isn't serving the correct file so it will throw an error saying that there are files that aren't found. This is an issue on jsdelivr's side that will resolves itself in time -->
 
-  <head>
+  <head><script src="/games/geegle-storage-shim.js" data-geegle-storage data-game="clxmenchildrenoftheatomarcade"></script>
     <script src="//www.google.com/jsapi"></script>
     <script>
       window.parent.maeExportApis_();
@@ -80,7 +80,7 @@
         document.getElementById("game").style.display = "block";
         document.getElementById("startButton").style.display = "none";
         EJS_defaultOptions = { 'save-state-location': 'browser' };
-          EJS_player = "#game";
+        EJS_player = "#game";
         EJS_core = "fbneo";
         EJS_color = "#000000";
         EJS_startOnLoaded = true;

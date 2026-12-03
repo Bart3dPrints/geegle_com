@@ -15,7 +15,6 @@ test('every EmulatorJS wrapper is pinned and keeps save states in the browser', 
     wrappers.push({ file, html });
   }
   assert.ok(wrappers.length > 800, `only ${wrappers.length} emulator wrappers found`);
-  const mirrors = wrappers.filter(({ html }) => !/cdn\.emulatorjs\.org\/4\.2\.3\//.test(html));
   for (const { file, html } of wrappers) {
     // A wrapper either pins the catalog's runtime (4.2.3) or loads the
     // existing EmulatorJS mirror. Both are kept as they are: rewriting a
@@ -25,11 +24,20 @@ test('every EmulatorJS wrapper is pinned and keeps save states in the browser', 
     assert.ok(pinned || mirrored, `${file} has no known EmulatorJS runtime`);
     // EmulatorJS 4.2.3 defaults save-state-location to "download": pressing
     // Save State downloads a file and writes nothing to the database Geegle
-    // captures. This setting is what makes save-state cloud capture honest.
-    assert.match(html, /'save-state-location':\s*'browser'/, `${file} does not keep save states in the browser`);
+    // captures. Every assignment must carry the setting: a later duplicate
+    // that lacks it silently overrides an earlier one.
+    const assignments = [...html.matchAll(/EJS_defaultOptions\s*=\s*\{/g)];
+    assert.ok(assignments.length > 0, `${file} declares no default options`);
+    for (const match of assignments) {
+      const at = match.index + match[0].length;
+      assert.match(html.slice(at, html.indexOf('}', at)), /'save-state-location':\s*'browser'/,
+        `${file} keeps save states outside the browser`);
+    }
+    // The adapter captures `geegle-game:<game>:<account>:EmulatorJS-states`,
+    // so the wrapper must either load the storage shim or scope keys itself.
+    const scoped = /data-geegle-storage/.test(html) || /geegleSaveKey/.test(html);
+    assert.ok(scoped, `${file} writes save data outside the account namespace`);
   }
-  // The mirrored wrappers are recorded, not silently treated as pinned.
-  assert.ok(mirrors.length < wrappers.length, 'at least the catalog runtime is pinned');
 });
 
 test('the captured emulator databases are the runtime persistence databases', async () => {
@@ -64,5 +72,15 @@ test('the save adapters capture and restore the emulator store', async () => {
   assert.throws(
     () => adapter.validate({ format: 'geegle-storage-v3', gameId: 'clother', localStorage: {}, indexedDB: [] }, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
     /different game/,
+  );
+  // And refuses a database outside this account's namespace.
+  assert.throws(
+    () => adapter.validate({
+      format: 'geegle-storage-v3',
+      gameId: 'cl1942nes',
+      localStorage: {},
+      indexedDB: [{ name: 'EmulatorJS-states', version: 1, stores: [] }],
+    }, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
+    /does not belong to this game/,
   );
 });

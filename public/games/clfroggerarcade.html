@@ -2,7 +2,7 @@
   <!-- Ultimate Game Stash file-->
   <!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
 
-  <head>
+  <head><script src="/games/geegle-storage-shim.js" data-geegle-storage data-game="clfroggerarcade"></script>
     <script src="//www.google.com/jsapi"></script>
     <script>
         alert("Known issue: this arcade game is intentionally rotated. To fix this, enter the graphics settings and change the video rotation to 270 deg. Make sure to set it back to 0 when playing a different game.");
@@ -80,7 +80,7 @@
         document.getElementById("game").style.display = "block";
         document.getElementById("startButton").style.display = "none";
         EJS_defaultOptions = { 'save-state-location': 'browser' };
-          EJS_player = "#game";
+        EJS_player = "#game";
         EJS_core = "arcade";
         EJS_color = "#000000";
         EJS_startOnLoaded = true;

@@ -6,7 +6,7 @@
 <!-- This is a fan continuation of B3313 and should not be confused with the regular B3313. EmuJS cannot read N64 games larger than 64 MB due to a bug. This is a modified version of B3313 Unabandoned A2 called Anniversary Edition which is compressed down to 48 MB (compressed further to 19.7 MB thanks to 7z compression to make faster download times). Info about the unabandoned builds can be found at https://romhacking.com/hack/b3313-unabandoned and https://b3313.fandom.com/wiki/List_of_Versions#Unabandoned_(A2_Anniversary_Edition). This is also why I haven't put out update 1.0.2. EmuJS will not load it because the base ROM is 96 MB. -->
 
 
-<head>
+<head><script src="/games/geegle-storage-shim.js" data-geegle-storage data-game="clb3313unabandoneda2"></script>
 	<script src="//www.google.com/jsapi"></script>
 	<script>
 		window.parent.maeExportApis_();
@@ -85,8 +85,7 @@
                 EJS_startOnLoaded = true;
                 EJS_pathtodata = "https://cdn.emulatorjs.org/4.2.3/data/";
                 EJS_gameUrl = "https://cdn.jsdelivr.net/gh/ap-math-class/exams@main/n64/B3313%20Unabandoned%20A2.7z";
-                EJS_defaultOptions = {
-            'save-state-location': 'browser',
+                EJS_defaultOptions = { 'save-state-location': 'browser',
         vsync: "disabled"
 }
                 loadGame(); 

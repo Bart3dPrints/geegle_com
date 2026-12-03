@@ -6,7 +6,7 @@
 <!-- Note to web developers thinking of adding this. The emulator does not handle this gracefully. Although it runs mostly smoothly, there are some graphical corruption bugs with no known solution. Please do not remove the alert tag unless you otherwise ensure people know about the graphical bugs. Also the game freezes briefly whenever a prompt to type in text shows up. It's unknown if that's an issue with the translation ROM hack or the game itself as this was originally released only in Japan. -->
 
 
-<head>
+<head><script src="/games/geegle-storage-shim.js" data-geegle-storage data-game="clanimalforestn64"></script>
 	<script src="//www.google.com/jsapi"></script>
 	<script>
 		window.parent.maeExportApis_();
@@ -86,8 +86,7 @@
                 EJS_startOnLoaded = true;
                 EJS_pathtodata = "https://cdn.emulatorjs.org/4.2.3/data/";
                 EJS_gameUrl = "https://cdn.jsdelivr.net/gh/ap-math-class/exams@main/n64/Doubutsu_no_Mori%20English.7z";
-                EJS_defaultOptions = {
-            'save-state-location': 'browser',
+                EJS_defaultOptions = { 'save-state-location': 'browser',
         vsync: "disabled"
 }
                 loadGame(); 

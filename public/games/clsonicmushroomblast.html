@@ -4,7 +4,7 @@
 <!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
 
 
-  <head>
+  <head><script src="/games/geegle-storage-shim.js" data-geegle-storage data-game="clsonicmushroomblast"></script>
     <script>
     alert("Known issue: this game runs terribly on EmulatorJS. Do not post about this game asking why it is slow. This is unavoidable in this ROM hack.")
       window.gameconfig = {
@@ -109,8 +109,7 @@
           EJS_startOnLoaded = true;
           EJS_pathtodata = "https://cdn.emulatorjs.org/4.2.3/data/";
           EJS_gameUrl = gameUrl;
-          EJS_defaultOptions = {
-            'save-state-location': 'browser',
+          EJS_defaultOptions = { 'save-state-location': 'browser',
         vsync: "disabled"
 }
           const script = document.createElement("script");

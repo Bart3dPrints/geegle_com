@@ -2,7 +2,7 @@
 <!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
 <!-- <!--this is a mod for mario 64 that lets you build levels. Uses jsdelivr--!> -->
 
-<!doctype html><html><head></head><body><!doctype html>
+<!doctype html><html><head><script src="/games/geegle-storage-shim.js" data-geegle-storage data-game="clmariobuilder64"></script></head><body><!doctype html>
 <html>
 <head></head>
 
@@ -97,8 +97,7 @@
                 EJS_startOnLoaded = true;
                 EJS_pathtodata = "https://cdn.emulatorjs.org/4.2.3/data/";
                                   EJS_gameUrl = "https://cdn.jsdelivr.net/gh/Stinkalistic/UGS@main/ROMs/Mario%20Builder%2064.zip";
-                  EJS_defaultOptions = {
-            'save-state-location': 'browser',
+                  EJS_defaultOptions = { 'save-state-location': 'browser',
         vsync: "disabled"
 }
                 loadGame();
