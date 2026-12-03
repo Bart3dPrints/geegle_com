@@ -206,6 +206,7 @@ import {
   disconnectNotifications,
   getNotificationUnread,
   loadNotificationUnread,
+  refreshNotificationsNow,
   setNotificationUnread,
   watchNotificationUnread,
   watchNotifications,
@@ -733,6 +734,10 @@ export default function App() {
     void refresh();
     const stop = watchChat(userId, () => {
       void refresh();
+      // A message is the most common notification source. The chat channel is
+      // already live, so use it as the hint and re-read the server counter
+      // rather than streaming private notification bodies to the badge.
+      refreshNotificationsNow();
     });
     return () => {
       cancelled = true;

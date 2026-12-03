@@ -20,7 +20,8 @@ import {
   type SearchUser,
   type SocialSnapshot,
 } from '../lib/friends';
-import type { PresenceStatus } from '../hooks/useSocialPresence';
+import { refreshPresenceNow, type PresenceStatus } from '../hooks/useSocialPresence';
+import { refreshNotificationsNow } from '../lib/notifications';
 import { Avatar } from './Avatar';
 import { ProfileView } from './ProfileView';
 
@@ -134,7 +135,23 @@ export function Friends({
 
   // Live updates: one shared subscription, and RLS decides which rows this
   // account may see.
-  useEffect(() => watchSocial(userId, () => void refresh()), [userId, refresh]);
+  // A relationship change also changes who is allowed to appear online, and
+  // the presence heartbeat may predate the friendship. Refresh it with the
+  // list so a newly accepted friend is green immediately, not after 40 s.
+  useEffect(
+    () => watchSocial(userId, () => {
+      void refresh();
+      refreshPresenceNow();
+      // Friend requests are notifications too; re-read the counter now.
+      refreshNotificationsNow();
+    }),
+    [userId, refresh],
+  );
+
+  useEffect(() => {
+    if (!userId) return;
+    refreshPresenceNow();
+  }, [userId]);
 
   // Debounced discovery.
   useEffect(() => {

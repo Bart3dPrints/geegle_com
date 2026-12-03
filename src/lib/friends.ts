@@ -196,7 +196,12 @@ function connectSocial(userId: string) {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_friend_requests' }, notifySocial)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_friendships' }, notifySocial);
     socialChannel = channel;
-    channel.subscribe();
+    // A request that arrived between the first load and the subscription is
+    // otherwise invisible until something else changes. Re-read on subscribe,
+    // and again after a reconnect.
+    channel.subscribe((status) => {
+      if (status === 'SUBSCRIBED') notifySocial();
+    });
   });
   return socialQueue;
 }

@@ -3,7 +3,6 @@
 // Every read is an RPC that scopes itself to the session's account. Nothing is
 // trusted from the browser: the server decides which notifications exist.
 
-import type { RealtimeChannel } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from './supabase';
 import type { OpResult } from '../types';
 
@@ -187,14 +186,30 @@ export async function markNotificationsForConversation(conversationId: string): 
   }
 }
 
-// --- live delivery --------------------------------------------------------
+// --- live counter reconciliation ------------------------------------------
 //
-// One channel per signed-in account for the whole app. Realtime applies the
-// own-row RLS policy from migration 0020, so the filter is a bandwidth hint,
-// not the security boundary.
+// The badge is a single server number, so it is reconciled by re-reading that
+// number rather than by streaming every notification row. Two measured facts
+// forced this design on the isolated stack:
+//
+//   * `postgres_changes` filters dropped 100% of events (A/B: 0 filtered vs 3
+//     unfiltered for identical inserts, on both a UUID and a text column), so
+//     the old filtered channel never delivered anything and the badge froze at
+//     whatever number the first load saw. That is the reported "3 unread,
+//     badge says 2".
+//   * Without a filter, the same Realtime build delivered another account's
+//     notification row to a subscriber, so it cannot be trusted with private
+//     bodies while RLS enforcement is unverified.
+//
+// Polling the counter is exact (it is the same value the panel shows), leaks
+// nothing, and behaves identically on a hosted deployment. Message and social
+// events call refreshNotificationsNow() so the common cases are immediate; the
+// interval is the backstop for everything else.
 
-let notificationChannel: RealtimeChannel | null = null;
-let notificationChannelUser: string | null = null;
+const SYNC_MS = 15_000;
+let syncTimer: number | null = null;
+let syncUser: string | null = null;
+let syncDetach: (() => void) | null = null;
 let notificationQueue: Promise<void> = Promise.resolve();
 const notificationListeners = new Set<() => void>();
 
@@ -202,36 +217,50 @@ function notifyNotificationListeners(): void {
   for (const listener of notificationListeners) listener();
 }
 
+/** The badge re-reads the counter now (a message or social event just landed). */
+export function refreshNotificationsNow(): void {
+  if (notificationListeners.size > 0) notifyNotificationListeners();
+}
+
+function stopSync(): void {
+  if (syncTimer !== null) window.clearInterval(syncTimer);
+  syncTimer = null;
+  syncDetach?.();
+  syncDetach = null;
+}
+
 function connectNotifications(userId: string): void {
   notificationQueue = notificationQueue.then(async () => {
-    if (notificationChannelUser === userId && notificationChannel) return;
-    const previous = notificationChannel;
-    notificationChannel = null;
-    notificationChannelUser = userId;
-    if (previous) await supabase.removeChannel(previous);
-    const channel = supabase
-      .channel(`geegle:notifications:${userId}`)
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'geegle_notifications', filter: `user_id=eq.${userId}` },
-        notifyNotificationListeners,
-      );
-    notificationChannel = channel;
-    channel.subscribe();
+    if (syncUser === userId && syncTimer !== null) return;
+    stopSync();
+    syncUser = userId;
+    const resync = () => {
+      if (document.visibilityState === 'visible') notifyNotificationListeners();
+    };
+    syncTimer = window.setInterval(resync, SYNC_MS);
+    document.addEventListener('visibilitychange', resync);
+    window.addEventListener('focus', resync);
+    window.addEventListener('online', resync);
+    syncDetach = () => {
+      document.removeEventListener('visibilitychange', resync);
+      window.removeEventListener('focus', resync);
+      window.removeEventListener('online', resync);
+    };
   });
 }
 
 export function disconnectNotifications(): void {
-  const previous = notificationChannel;
-  notificationChannel = null;
-  notificationChannelUser = null;
-  if (previous) void supabase.removeChannel(previous);
+  notificationQueue = notificationQueue.then(async () => {
+    stopSync();
+    syncUser = null;
+  });
 }
 
-/** Subscribes to this account's notification changes; returns an unsubscribe function. */
+/** Subscribes to this account's counter changes; returns an unsubscribe function. */
 export function watchNotifications(userId: string | null, onChange: () => void): () => void {
   notificationListeners.add(onChange);
   if (userId) connectNotifications(userId);
+  else stopSync();
   return () => {
     notificationListeners.delete(onChange);
   };

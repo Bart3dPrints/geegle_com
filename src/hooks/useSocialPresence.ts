@@ -245,6 +245,16 @@ function watch(next: RealtimeChannel, myGeneration: number) {
       if (currentUserId) void heartbeat(myGeneration);
       return;
     }
+    // A socket failure is not evidence that the people are gone. The
+    // authenticated count comes from a server heartbeat, so keep the last
+    // verified number while it is still inside the liveness window and
+    // re-verify now; only a failed heartbeat may mark presence unavailable.
+    // Wiping it here is what turned a Realtime hiccup into the reported grey
+    // dot for up to a heartbeat interval.
+    if (currentUserId && lastLiveAt > 0 && Date.now() - lastLiveAt <= STALE_MS) {
+      void heartbeat(myGeneration);
+      return;
+    }
     unavailable();
   });
 }
@@ -316,6 +326,15 @@ async function connect(userId: string | null, enabled: boolean) {
   await retire(previous);
   if (generation !== myGeneration) return;
 
+  // The signed-in count is server-verified and does not need the socket. Ask
+  // for it before joining: a deployment whose Realtime service is slow or
+  // absent used to show a dash for the whole join retry window (up to ~33 s)
+  // even though the heartbeat had already answered.
+  if (userId) {
+    await heartbeat(myGeneration);
+    if (generation !== myGeneration) return;
+  }
+
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     if (generation !== myGeneration) return;
     const joined = await join(key, myGeneration);
@@ -334,9 +353,6 @@ async function connect(userId: string | null, enabled: boolean) {
   if (generation !== myGeneration) return;
 
   if (userId) {
-    await heartbeat(myGeneration);
-    if (generation !== myGeneration) return;
-
     heartbeatTimer = window.setInterval(() => {
       if (generation !== myGeneration) return;
       if (document.visibilityState === 'visible') void heartbeat(myGeneration);
@@ -404,6 +420,17 @@ export function useSocialPresence({
   }, [userId, enabled]);
 
   return snapshot;
+}
+
+/**
+ * Re-reads the server's presence now. A friendship can be created while the
+ * page is open: the heartbeat that populated `onlineFriendIds` ran before the
+ * friendship existed, so the new friend stayed a grey dot until the next
+ * 40-second beat. Callers that just learned a relationship changed use this.
+ */
+export function refreshPresenceNow(): void {
+  if (!currentUserId) return;
+  void heartbeat(generation);
 }
 
 /** Test hook: forget the module state between cases. */

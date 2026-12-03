@@ -455,6 +455,22 @@ function MessageRow({
   onRespondInvitation: (invitationId: string, accept: boolean) => void;
 }) {
   const mine = message.mine;
+  // The menu is ~15rem tall. Near the bottom of the thread it must open
+  // upward, or the last messages' actions are clipped by the scroll surface
+  // and the composer. Measure at open time; the panel height is stable.
+  const menuAnchor = useRef<HTMLDivElement | null>(null);
+  const [menuUp, setMenuUp] = useState(false);
+  const toggleMenu = () => {
+    if (!menuOpen) {
+      const rect = menuAnchor.current?.getBoundingClientRect();
+      if (rect) {
+        const below = window.innerHeight - rect.bottom;
+        const above = rect.top;
+        setMenuUp(below < 288 && above > below);
+      }
+    }
+    onToggleMenu();
+  };
   const canEdit = mine && !message.moderated && !message.forwarded && message.kind === 'text';
   const canUnsend = mine && !message.moderated;
   const canForward = !message.moderated && message.kind === 'text';
@@ -465,13 +481,13 @@ function MessageRow({
   const receiptText = receipt?.seenAt ? 'Seen' : receipt?.deliveredAt ? 'Delivered' : 'Sent';
 
   const menu = (
-    <div className="relative shrink-0 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 data-[open=true]:opacity-100" data-open={menuOpen ? 'true' : 'false'}>
+    <div ref={menuAnchor} className="relative shrink-0 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 data-[open=true]:opacity-100" data-open={menuOpen ? 'true' : 'false'}>
       <button
         className={`${iconButton} h-6 w-6 p-0.5`}
         aria-label={`Message options for ${message.authorName}`}
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        onClick={onToggleMenu}
+        onClick={toggleMenu}
         data-message-menu={message.id}
       >
         <MoreVertical size={14} />
@@ -480,10 +496,11 @@ function MessageRow({
         <>
           <div className="fixed inset-0 z-10" onClick={onCloseMenu} aria-hidden="true" />
           <div
-            className={`absolute top-full z-20 w-48 overflow-hidden rounded-md border border-neutral-200 bg-[var(--geegle-card)] p-1 shadow-xl dark:border-[var(--geegle-border)] ${
-              mine ? 'right-0' : 'left-0'
-            }`}
+            className={`absolute z-20 w-48 overflow-hidden rounded-md border border-neutral-200 bg-[var(--geegle-card)] p-1 shadow-xl dark:border-[var(--geegle-border)] ${
+              menuUp ? 'bottom-full mb-1' : 'top-full'
+            } ${mine ? 'right-0' : 'left-0'}`}
             role="menu"
+            data-menu-placement={menuUp ? 'up' : 'down'}
           >
             {message.kind === 'text' && (
               <button className={menuItem} role="menuitem" onClick={onReply}>
@@ -1833,7 +1850,7 @@ export function Chat({
         <button className={smallButton} onClick={() => void openSaved()} data-saved-messages>
           <Bookmark size={13} className="mr-1 inline" /> Saved
         </button>
-        {moderator && (
+        {(moderator || manager) && (
           <button className={smallButton} onClick={() => void openModeration()} data-moderation-open>
             <Shield size={13} className="mr-1 inline" /> Moderation
           </button>
@@ -2625,21 +2642,28 @@ export function Chat({
                       {report.alreadyRemoved ? 'Message already removed.' : 'Private message — content withheld.'}
                     </p>
                   )}
-                  <div className="mt-1.5 flex flex-wrap gap-1">
-                    {report.kind === 'public' && !report.alreadyRemoved && (
-                      <button className={smallButton} disabled={modBusy} onClick={() => void moderateRemove(report)}>
-                        Remove message
+                  {moderator ? (
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {report.kind === 'public' && !report.alreadyRemoved && (
+                        <button className={smallButton} disabled={modBusy} onClick={() => void moderateRemove(report)}>
+                          Remove message
+                        </button>
+                      )}
+                      {report.kind === 'public' && (
+                        <button className={smallButton} disabled={modBusy} onClick={() => void moderateMute(report)}>
+                          Pause author
+                        </button>
+                      )}
+                      <button className={smallButton} disabled={modBusy} onClick={() => void moderateDismiss(report)}>
+                        Dismiss
                       </button>
-                    )}
-                    {report.kind === 'public' && (
-                      <button className={smallButton} disabled={modBusy} onClick={() => void moderateMute(report)}>
-                        Pause author
-                      </button>
-                    )}
-                    <button className={smallButton} disabled={modBusy} onClick={() => void moderateDismiss(report)}>
-                      Dismiss
-                    </button>
-                  </div>
+                    </div>
+                  ) : (
+                    <p className="mt-1.5 text-[11px] text-[var(--geegle-muted)]">
+                      Reports are actioned by chat moderators. Your removals are recorded in
+                      the history below.
+                    </p>
+                  )}
                 </div>
               ))
             )}

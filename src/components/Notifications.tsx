@@ -127,7 +127,10 @@ export function Notifications({
         setItems((current) =>
           current.map((row) => (row.id === entry.id ? { ...row, read: true } : row)),
         );
-        setNotificationUnread(Math.max(0, getNotificationUnread() - 1));
+        // Re-read the server counter instead of decrementing the local one: a
+        // message that lands between the mark and this line is a new unread,
+        // and a decrement would swallow it (the reported "3 unread, badge 2").
+        setNotificationUnread(await loadNotificationUnread());
       } else {
         setError('That notification could not be marked as read.');
       }
@@ -201,7 +204,9 @@ export function Notifications({
             }
             setError(null);
             setItems((current) => current.map((row) => ({ ...row, read: true })));
-            setNotificationUnread(0);
+            // A notification can arrive while "mark all" is in flight; the
+            // authoritative count is the server's, not a forced zero.
+            setNotificationUnread(await loadNotificationUnread());
           }}
           disabled={unreadCount === 0 || busy === 'all'}
           data-mark-all-read

@@ -739,7 +739,13 @@ function connectChat(userId: string) {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_message_receipts' }, notifyChat)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_typing' }, notifyChat);
     chatChannel = channel;
-    channel.subscribe();
+    // Reconcile after (re)subscribe: a message that landed between the initial
+    // read and the live subscription was lost, and a reconnect has the same
+    // gap. Without this the open thread and the conversation list stay behind
+    // until the next unrelated event.
+    channel.subscribe((status) => {
+      if (status === 'SUBSCRIBED') notifyChat();
+    });
   });
   return chatQueue;
 }
