@@ -1,0 +1,17 @@
+# Six previously skipped presence suites
+# 2026-12-03T22:12:28Z
+
+bun test v1.4.5 (826ef2a6f)
+
+tests/presence-identity.test.mjs:
+(pass) a heartbeat writes the verified account, and one account counts once [104.60ms]
+(pass) two accounts count as two authenticated visitors [76.05ms]
+(pass) the count is readable by guests and lists nobody [1.41ms]
+(pass) an ordinary client cannot write another account into presence [114.03ms]
+(pass) friend presence is disclosed only for accepted friends [89.91ms]
+(pass) expired heartbeats stop counting [63.12ms]
+
+ 6 pass
+ 0 fail
+Ran 6 tests across 1 file. [530.00ms]
+exit=0
