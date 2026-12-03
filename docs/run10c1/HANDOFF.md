@@ -23,19 +23,17 @@ Everything in this branch that changes **application behaviour** is in `2307924`
 QA scripts, test evidence and one whitespace revert — check it with
 `git diff 7d08b2e..origin/run10/player-cloud-saves --stat`.
 
-The branch tip is `git rev-parse origin/run10/player-cloud-saves`; the last commit
-adds the check log described below and rewords this section, nothing else.
+The branch tip is `git rev-parse origin/run10/player-cloud-saves`. The commits
+after `7d08b2e` add the check log, a gameplay screenshot and these report edits;
+none of them changes application behaviour, and the diff command above shows that.
 
 `run9/complete` already contains an earlier merge of this branch (`d47ce40`), so
-**only the commits above are unique**:
-
-```
-git log --oneline origin/run9/complete..origin/run10/player-cloud-saves
-```
+`git log --oneline origin/run9/complete..origin/run10/player-cloud-saves` is the
+authoritative list of what is new — use it rather than a count kept by hand.
 
 Integration is a normal merge of this branch into `run9/complete`; no migration,
-schema or configuration change is involved, and no file outside the list below
-was touched.
+schema or configuration change is involved, and no application file was touched
+after `7d08b2e`.
 
 ## What the unique commits do
 
@@ -112,7 +110,7 @@ required by these commits.
 
 | Item | Status |
 | --- | --- |
-| EmulatorJS **battery** save written by a game | IMPLEMENTED BUT UNVERIFIED — the title boots the right core, starts a new game and reaches the player's room (`shots/clpokemongold-gameplay.png`); the START-menu `SAVE` was not reached because the attract loop makes a fixed press plan land differently each run. `scripts/qa/run10c1-battery-play.mjs` is the scaffolding, and the next step is a frame-signature-driven play script |
+| EmulatorJS **battery** save written by a game | IMPLEMENTED BUT UNVERIFIED — the title boots the right core, starts a new game and reaches Mom's in-game clock line (`shots/clpokemongold-gameplay.png`); the START-menu `SAVE` was not reached because the attract loop makes a fixed press plan land differently each run. `scripts/qa/run10c1-battery-play.mjs` is the scaffolding, and the next step is a frame-signature-driven play script |
 | Representative **game-written IndexedDB** save | IMPLEMENTED BUT UNVERIFIED |
 | Save-management UI run (conflict, reset, recovery, import/export) against two live accounts | IMPLEMENTED BUT UNVERIFIED this turn |
 | Local `file://` browser checks at this candidate | IMPLEMENTED BUT UNVERIFIED (the build exits 0; Run 9.1's browser results are not this candidate's) |
