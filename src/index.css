@@ -3,6 +3,20 @@
 @tailwind utilities;
 
 /*
+ * Player secondary actions (favourite, reload, save management) are revealed on
+ * hover or keyboard focus. A touch screen cannot hover, so on a device with no
+ * hover-capable pointer they stay visible: save management must remain
+ * reachable there, and the two primary controls (EXIT, FULLSCREEN) are still
+ * the only ones a mouse or trackpad user sees without asking for them.
+ */
+@media (hover: none) {
+  .player-secondary {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/*
  * Geegle design system
  * - Spacing: Tailwind's 4px-based scale only (4/8px increments).
  * - Typography: single family (Inter), defined ramp, consistent line heights.

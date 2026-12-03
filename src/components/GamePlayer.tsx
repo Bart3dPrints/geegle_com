@@ -590,6 +590,7 @@ export function GamePlayer({
       className={clusterButton}
       onClick={goFullscreen}
       aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+      aria-pressed={isFullscreen}
       title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
     >
       {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
@@ -794,7 +795,7 @@ export function GamePlayer({
         <div className="pointer-events-auto absolute right-3 top-3 flex items-center gap-1.5">
           {fullscreenButton}
         </div>
-        <div className="pointer-events-none absolute bottom-3 right-3 flex max-w-[calc(100%-6rem)] flex-wrap items-center justify-end gap-1.5 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+        <div className="player-secondary pointer-events-none absolute bottom-3 right-3 flex max-w-[calc(100%-6rem)] flex-wrap items-center justify-end gap-1.5 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
           {entry && (
             <button
               className={clusterButton}

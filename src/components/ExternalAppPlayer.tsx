@@ -37,7 +37,7 @@ const clusterButton =
 
 /** Secondary actions: hidden until the player is hovered or focused. */
 const secondaryCluster =
-  'pointer-events-none absolute bottom-3 right-3 z-20 flex max-w-[calc(100%-6rem)] flex-wrap items-center justify-end gap-1.5 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100';
+  'player-secondary pointer-events-none absolute bottom-3 right-3 z-20 flex max-w-[calc(100%-6rem)] flex-wrap items-center justify-end gap-1.5 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100';
 
 export function ExternalAppPlayer({
   entry,
@@ -181,7 +181,7 @@ export function ExternalAppPlayer({
             className={clusterButton}
             onClick={onExit}
             aria-label="Back to library"
-            title="Back to library (Esc)"
+            title="Back to library"
           >
             <ArrowLeft size={18} />
           </button>
