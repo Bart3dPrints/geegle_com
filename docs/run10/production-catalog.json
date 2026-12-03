@@ -175,5 +175,10 @@
     "geegle_verify_entry_password": [
       2
     ]
+  },
+  "fallbackSignatures": {
+    "geegle_chat_send": [
+      2
+    ]
   }
 }

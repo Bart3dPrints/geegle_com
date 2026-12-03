@@ -223,23 +223,24 @@ PR #43 is now **MERGEABLE**. It was CONFLICTING because a parallel PR #44 merged
 into `main`; `4777493` merges `main` (`6e175ef`) into this branch. `origin/main`
 is an ancestor of the candidate, so no conflict resolution remains outstanding.
 
-Deployment checks at candidate `acf7b9f` (3 December 2026):
+Deployment checks at `acf7b9f` and the final head `d5ceed4` (3 December 2026):
 
 | Check | Result | Reading |
 |---|---|---|
 | Vercel preview | **pass** | the application builds and deploys from this branch |
-| Cloudflare Pages | **fail** | it fails identically on `main` `b136537` and on this head; the repository build is green without secrets and `wrangler deploy --dry-run` passes with the new `wrangler.jsonc`. The failure is only diagnosable in the Cloudflare dashboard |
-| Workers Builds: geeglecom | **absent** on the PR head, **succeeds** on `main` `b136537` | the project builds its production branch only; no PR-branch build exists to read |
-| Workers Builds: manhasset-instructure | **fail** | a different application in the same Cloudflare account; unrelated to this branch |
+| Cloudflare Pages | **fail** at `acf7b9f` and on `main` `b136537`; **in progress** at `d5ceed4` | the repository build is green without secrets and `wrangler deploy --dry-run` passes with the new `wrangler.jsonc`. The failure is only diagnosable in the Cloudflare dashboard |
+| Workers Builds: geeglecom | **fail** at `acf7b9f`, **success** on `main` `b136537`, **no run yet** at `d5ceed4` | a PR-branch build exists and fails while the production branch succeeds; read its log in the dashboard |
+| Workers Builds: manhasset-instructure | **fail** at `acf7b9f`, absent from the final head rollup | a different application in the same Cloudflare account; unrelated to this branch |
 
 `wrangler.jsonc` now exists (assets-only, `dist`, SPA fallback) and its dry-run
 passes, so the earlier statement that the repository had no Worker config is
 historical. That does **not** explain the Pages failure: `scripts/generate-changelog.mjs`
 cannot fail a build, and the same build command succeeds locally.
 
-Cloudflare Pages must be reported as **FAILED**, not "unverified". It is a
-pre-existing failing check on `main`, so it does not block a database review, but
-it does make PR #43's merge state `UNSTABLE` and it is an owner action: open
+Cloudflare Pages must be reported by its actual state, not "unverified": FAILED
+where it completed, IN_PROGRESS while the final head runs. It is pre-existing on
+`main`, so it does not block a database review, but it makes PR #43's merge
+state `UNSTABLE` and it is an owner action: open
 `Workers & Pages → geeglecom → builds` for the failing SHA and read the build log,
 or retire the stale Pages project. Do not delete or disable the check.
 

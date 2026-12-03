@@ -107,24 +107,25 @@ const availableSignatures = catalog.signatures ?? {};
 const missingFunctions = [...calls.keys()].filter((name) => !availableFunctions.has(name)).sort();
 const missingTables = [...tables.keys()].filter((name) => !availableTables.has(name)).sort();
 
-// One RPC may be called from more than one place, and an intentional legacy
-// fallback deliberately uses fewer parameters. The widest literal call is the
-// primary path: if the target has an overload for it, the dependency works.
-// `geegle_chat_send` is the case this exists for — the three-argument call must
-// be available, while the two-argument retry only runs when it is not.
-const callsByName = new Map();
-for (const call of signatures) {
-  if (call.args === 0) continue;
-  if (!callsByName.has(call.name)) callsByName.set(call.name, []);
-  callsByName.get(call.name).push(call);
-}
+// Every literal call site must match an overload the target actually has.
+// The one documented exception is a legacy retry that is deliberately written
+// against an older schema: it is listed per catalog in `fallbackSignatures` and
+// must never be the primary path. A lower-arity call that is not on that list is
+// a real incompatibility.
+const fallbacks = catalog.fallbackSignatures ?? {};
 const uniqueMismatches = [];
-for (const [name, callSites] of callsByName) {
-  const accepted = availableSignatures[name];
+for (const call of signatures) {
+  if (call.args === 0) continue; // no literal params to check
+  const accepted = availableSignatures[call.name];
   if (!accepted) continue; // not catalogued
-  const widest = Math.max(...callSites.map((call) => call.args));
-  if (!accepted.includes(widest)) {
-    uniqueMismatches.push({ name, calls: callSites, accepted, widest });
+  if (accepted.includes(call.args)) continue;
+  if ((fallbacks[call.name] ?? []).includes(call.args)) continue;
+  const existing = uniqueMismatches.find((entry) => entry.name === call.name);
+  if (existing) {
+    existing.calls.push(call);
+    existing.widest = Math.max(existing.widest, call.args);
+  } else {
+    uniqueMismatches.push({ name: call.name, calls: [call], accepted, widest: call.args });
   }
 }
 uniqueMismatches.sort((a, b) => a.name.localeCompare(b.name));

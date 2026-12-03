@@ -101,9 +101,10 @@ was not deployed.
   sends three parameters to `geegle_chat_send`, while production still has only
   the two-parameter form. That is **46 incompatible dependencies**; deploying the
   frontend first would break chat, notifications, collections, ratings and saves.
-- The gate checks names, tables and the literal argument count of each RPC call
-  (the widest call site is treated as the primary path, so an intentional legacy
-  retry does not mask a missing primary overload). It cannot see columns or
+- The gate checks names, tables and the literal argument count of **every** RPC
+  call site. A call that does not match an overload fails unless the catalog
+  explicitly lists that arity as a documented legacy fallback; only the
+  two-argument `geegle_chat_send` retry is listed. It cannot see columns or
   dynamic argument objects, so it is a dependency gate, not a full API contract.
 - Runtime fallbacks remain: cloud saves handle a missing `epoch` column and
   snapshot tables, library loads suppress missing-schema errors, and chat keeps
@@ -118,13 +119,15 @@ was not deployed.
 - The deployed origin is `https://bartisawesome.livops.app`; the source has no
   hardcoded host. That deployment serves a bundle older than this branch and
   still contains Xylora; no deployment was attempted.
-- **Cloudflare Pages is a failing check** (`FAILURE`) on this head and on `main`
-  `b136537`. Vercel passes. The repository build is green without secrets and the
-  new `wrangler.jsonc` passes `wrangler deploy --dry-run`, so the cause needs the
-  Cloudflare dashboard log. It is reported as FAILED, not unverified, and no
-  check was disabled. `Workers Builds: geeglecom` succeeds on `main` but has no
-  run on the PR head; the failing `manhasset-instructure` Worker is a different
-  application in the same account.
+- **CI state at the time of writing** (3 December 2026, 21:30 UTC): on the final
+  head `d5ceed4`, Cloudflare Pages is **IN_PROGRESS**, Vercel and Vercel Preview
+  Comments are **SUCCESS**, and the PR is **MERGEABLE / UNSTABLE** while checks
+  run. On the previous head `acf7b9f`, Cloudflare Pages **FAILED**, Workers
+  Builds `geeglecom` **FAILED**, and the unrelated `manhasset-instructure`
+  Worker **FAILED**. On `main` `b136537`, Workers `geeglecom` **SUCCEEDED** and
+  Pages **FAILED**. The repository build is green without secrets and the new
+  `wrangler.jsonc` passes `wrangler deploy --dry-run`, so the Pages cause needs
+  the Cloudflare dashboard log. No check was disabled.
 
 ## 6. Authentication and isolation
 
@@ -182,7 +185,7 @@ was not deployed.
 | Frontend/schema compatibility guard | **VERIFIED** for names, tables and literal argument counts (fails on production with 46 incompatibilities, passes on upgrade); columns/dynamic params not covered |
 | Security: grants, RLS, definer paths, storage-policy catalog, save-read/manager/anon behavior | **VERIFIED** (15/15); cross-account writes, storage-object access and session boundaries **NOT TESTED** |
 | Firebase deployment | **IMPLEMENTED BUT UNVERIFIED** (config inspected, install dry-run; the workflow now runs the production-env gate, but secrets/hosted deploy were not exercised) |
-| Cloudflare Pages / Workers Builds | **FAILED** (Pages fails on `main` and this head; Workers `geeglecom` succeeds on main, no PR run; unrelated Worker fails) — dashboard owner action |
+| Cloudflare Pages / Workers Builds | **FAILED** at `acf7b9f` and Pages on `main`; **IN_PROGRESS** at final `d5ceed4` when recorded. Workers `geeglecom` succeeded on main, failed at `acf7b9f`, no run yet at `d5ceed4`. Dashboard owner action |
 | Production migration / deployment | **BLOCKED** — owner authorization required; intentionally not executed |
 
 ## 10. Final verdict
