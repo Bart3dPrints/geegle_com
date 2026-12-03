@@ -107,7 +107,9 @@ export function GameInfoMenu({
   const [savingNickname, setSavingNickname] = useState(false);
   const [savingNote, setSavingNote] = useState(false);
   const [saved, setSaved] = useState<'nickname' | 'note' | null>(null);
-  const [fieldError, setFieldError] = useState<string | null>(null);
+  // Each field owns its error: a rejected note must not print under the
+  // nickname input, which is what one shared string did.
+  const [fieldError, setFieldError] = useState<{ field: 'nickname' | 'note'; message: string } | null>(null);
   const [pendingStars, setPendingStars] = useState<number | null>(null);
   const [collectionId, setCollectionId] = useState('');
   const [saveBusy, setSaveBusy] = useState(false);
@@ -233,7 +235,10 @@ export function GameInfoMenu({
     } catch (error) {
       // A rejected write must not show the saved tick. The shell also raises a
       // sync banner, but the field itself has to say what happened.
-      setFieldError(error instanceof Error ? error.message : 'Nickname was not saved');
+      setFieldError({
+        field: 'nickname',
+        message: error instanceof Error ? error.message : 'Nickname was not saved',
+      });
     } finally {
       setSavingNickname(false);
     }
@@ -247,7 +252,10 @@ export function GameInfoMenu({
       setSaved('note');
       window.setTimeout(() => setSaved(null), 1500);
     } catch (error) {
-      setFieldError(error instanceof Error ? error.message : 'Note was not saved');
+      setFieldError({
+        field: 'note',
+        message: error instanceof Error ? error.message : 'Note was not saved',
+      });
     } finally {
       setSavingNote(false);
     }
@@ -415,7 +423,9 @@ export function GameInfoMenu({
                 </button>
               </div>
               <p className="mt-1 text-[11px] text-[var(--geegle-muted)]">Search finds both names. Only you can see this.</p>
-              {fieldError && <p className="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert">{fieldError}</p>}
+              {fieldError?.field === 'nickname' && (
+                <p className="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert">{fieldError.message}</p>
+              )}
             </>
           ) : (
             <p className="text-xs text-[var(--geegle-muted)]">Sign in to keep a personal nickname.</p>
@@ -442,7 +452,9 @@ export function GameInfoMenu({
                   {savingNote ? <Loader2 size={12} className="animate-spin" /> : saved === 'note' ? <Check size={12} /> : 'Save note'}
                 </button>
               </div>
-              {fieldError && <p className="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert">{fieldError}</p>}
+              {fieldError?.field === 'note' && (
+                <p className="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert">{fieldError.message}</p>
+              )}
             </>
           ) : (
             <p className="text-xs text-[var(--geegle-muted)]">Sign in to keep private notes.</p>

@@ -328,7 +328,9 @@ export function useLibraryCustomization({
     const parsed = validateNickname(value);
     if (!parsed.ok) {
       onSyncError(parsed.error);
-      return;
+      // Reject, do not resolve: the menu shows its saved tick for any resolved
+      // save, and an invalid nickname was never saved.
+      throw new Error(parsed.error);
     }
     const result = await saveNickname(game.id, parsed.value, userId);
     if (!result.ok) {
@@ -348,7 +350,7 @@ export function useLibraryCustomization({
     const parsed = validateNote(value);
     if (!parsed.ok) {
       onSyncError(parsed.error);
-      return;
+      throw new Error(parsed.error);
     }
     const result = parsed.value
       ? await saveNote(game.id, parsed.value, userId)
