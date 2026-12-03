@@ -75,3 +75,34 @@ Production was inspected read-only only. No production migration, function deplo
 | Cloud-save gameplay | VERIFIED for Spacebar/Quantum | Fresh-context restore 13→13 and 18→18; B starts at 0; auto/export/import/offline 37/37, 1 skip (2048) |
 | Player regression | VERIFIED | 15/15 player-history and background lifecycle checks |
 | Unit/build gates | VERIFIED | 450 pass, 0 fail; typecheck 0; lint 0 errors; build 317.29 kB gzip; offline 1.44 MB |
+
+## Run 9.2 continuation — 3 December 2026
+
+Head at time of writing: `cc2a1d8` on `run9/complete`. PR #43 is **MERGEABLE**.
+
+| Area | Status | Evidence |
+|---|---|---|
+| PR #43 conflict with main | RESOLVED | `4777493` merges `main` (`6e175ef`, PR #44); GitHub reports MERGEABLE; `origin/main` is an ancestor of HEAD |
+| Fork resolution (player/catalog/artwork/changelog) | VERIFIED | 16 conflicts resolved by taking main's shipped implementation; Run 9.2 work layered on top; typecheck/lint/tests/build green |
+| Dead fork modules removed | VERIFIED | `PlayerControls`, `lib/offline`, `hooks/usePlayerFullscreen` deleted; no references remain |
+| Information-menu save controls | IMPLEMENTED + UNIT VERIFIED | Save now / Restore from cloud / Reset; 10 behavioural tests in `tests/save-menu-actions.test.mjs` |
+| Capability-resolver re-render defect | FIXED | resolver memoized per game; effect no longer re-runs on every library render; signing out clears it |
+| `restoreCloudSave` result shape | FIXED | returns shared `RestoreResult` with `restored: false` on every refusal |
+| Offline build regression | FIXED + VERIFIED in browser | `.offline-build` outDir restored; single-file build declares `./public`; Chromium `file://` 7/7 checks |
+| `file://` path resolution | FIXED + UNIT VERIFIED | `__GEEGLE_PUBLIC_PREFIX__`; `tests/local-file-paths.test.mjs` pins both layouts |
+| App.tsx player props after merge | FIXED | favorite state/action now passed to the merged player |
+| `/js/main.js` missing resource | INVESTIGATED — documented | inert scaffold reference in 15 wrappers; no file exists; not edited |
+| Cloudflare Pages check | BLOCKED — hosting side | fails identically on `main` `6e175ef`; Workers Builds succeeds on main; no repo-side Pages/wrangler config |
+| Vercel preview | VERIFIED | check passes on `cc2a1d8` |
+| Two-account Realtime/messaging/presence/moderation/attachments/notifications | PREVIOUSLY VERIFIED, not re-run | passed earlier in Run 9.2; this session did not start the local Supabase stack |
+| Production deployment, migrations, origin isolation | BLOCKED — owner authorization | unchanged |
+
+## Run 9.2 continuation — resume point
+
+1. Re-run the two-account suites against the isolated stack (`npm run dev` +
+   `scripts/qa/run43a-*.mjs`) to refresh the evidence for this SHA.
+2. Decide the Cloudflare Pages project with the owner (delete the stale Pages
+   project or point it at the same build as Workers Builds); it is not a code
+   defect.
+3. Obtain authorization for migrations `0001`–`0025`, the Geegle-scoped backup
+   and the frontend deployment.

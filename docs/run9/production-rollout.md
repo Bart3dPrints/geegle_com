@@ -216,3 +216,37 @@ Deploying this branch is a separate owner action after the database gate:
    production Supabase project is `oizdbkxnzwatytxcrvoo`.
 
 Until then, localhost evidence must not be described as production verification.
+
+## 8. Continuation status (3 December 2026)
+
+PR #43 is now **MERGEABLE**. It was CONFLICTING because a parallel PR #44 merged
+into `main`; `4777493` merges `main` (`6e175ef`) into this branch. `origin/main`
+is an ancestor of the candidate, so no conflict resolution remains outstanding.
+
+Deployment checks at candidate `cc2a1d8`:
+
+| Check | Result | Reading |
+|---|---|---|
+| Vercel preview | **pass** | the application builds and deploys from this branch |
+| Workers Builds: geeglecom | running at time of writing | it succeeds on `main` `6e175ef` |
+| Cloudflare Pages | **fail** | it fails identically on `main` `6e175ef`, so it is not caused by this branch |
+
+The repository carries no `wrangler.toml`, `wrangler.jsonc`, `_headers`,
+`_redirects` or Node version pin, so the Pages/Workers build settings live in the
+Cloudflare dashboard. Nothing in the repository can be repaired to fix the Pages
+check, and the check must not be deleted or disabled to hide it. Owner action:
+either retire the stale Cloudflare Pages project for `geegle-com` (Workers
+Builds already publishes the same site) or repoint it at the same build. This is
+a hosting decision, not a code change.
+
+Unchanged and still gated on explicit owner authorization:
+
+- migrations `0001`–`0025` against production `oizdbkxnzwatytxcrvoo` (shared with
+  an unrelated app; Geegle-scoped objects only);
+- the Geegle-scoped backup with owners, ACLs, policies, triggers, sequences,
+  constraints, realtime membership and storage objects;
+- deployment of this frontend to `https://bartisawesome.livops.app`;
+- origin isolation for bundled games, which needs a second origin.
+
+No production write, migration, function deployment or site deployment was
+performed in this continuation.

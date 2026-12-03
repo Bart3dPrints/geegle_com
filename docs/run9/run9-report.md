@@ -356,3 +356,67 @@ skipping: **6/6**.
   origin isolation, and physical Chromebook performance remain open.
 - Production migration and deployment are not authorized or performed. The new
   domain still serves the older bundle.
+
+## 12. Run 9.2 continuation (3 December 2026)
+
+### What changed
+
+PR #44 (a parallel Run 9.1) merged into `main` while this branch was in review,
+so PR #43 was CONFLICTING on sixteen files. `4777493` merges `main` (`6e175ef`)
+and resolves the fork by intent:
+
+| Files | Resolution |
+|---|---|
+| `GamePlayer`, `ExternalAppPlayer`, `GameArt`, `main.tsx` | main's shipped implementation (newer player work: corner tools target, destination info, precise history) |
+| `vite.config.ts`, `package.json` | main's `build:local` **plus** the branch's `build:offline` mode |
+| `proxies.ts`, `generated-catalog`, `serviceArtwork`, `saveCoverage`, changelog | no Xylora anywhere; PR #44 kept in the merged history |
+| Run 9.2 code and docs | preserved on top: presence/receipt/unread fixes, migrations `0023`–`0025`, release function, cloud-save harness, save controls |
+
+New work in this continuation: Save now / Restore from cloud / Reset in the card
+information menu, with the reset-capability table fetched only when the menu
+opens, so it stays out of the entry chunk (it is a separate 30.19 kB gzip chunk).
+
+### Defects found and fixed while verifying
+
+1. **The offline build silently reported success on stale input.** After the
+   merge, `build:offline` lost its `.offline-build` outDir: it wrote into
+   `dist/`, then inlined `.offline-build/index.html` — a file from the previous
+   run — and printed a success line. The offline branch of the Vite config is
+   restored and the artifact is rebuilt from an emptied directory.
+2. **`file://` assets resolved one directory too high.** `resolvePublicPath`
+   assumed `public/` sits beside the document (true for `build:local`, which
+   copies it) and did not account for the single-file layout that keeps a
+   sibling `public/`. Worse, the first fix prepended its own dot, producing
+   `../public/…`; that appeared to work only because this worktree's parent
+   folder contains an unrelated `public/`. Both are fixed and pinned by tests.
+3. **The player lost its favorite control** after the merge because `App.tsx`
+   still called the older prop signature.
+4. **The capability resolver re-ran on every library render**, because the
+   action object is rebuilt each render and the effect keyed on its identity.
+
+### Verification actually run in this continuation
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | exit 0 |
+| `npm run lint` | exit 0, 0 errors, 3 pre-existing warnings |
+| `bun test tests` | **461 pass, 0 fail, 0 skip** (66 files) |
+| `npm run build` | exit 0; 43 chunks; entry `index-*.js` **311.45 kB gzip** (Node zlib) |
+| `npm run build:local` | exit 0; script tag rewritten as a classic script |
+| `npm run build:offline` | exit 0; `Geegle-offline.html` **1.56 MB**, one inline module script, no external script tags |
+| Offline smoke, Chromium over `file://` | **7/7**: mounts, landing search → 63 cards, `1 (Classic)` launches from `./public/games/cl1.html`, that file is inside this checkout, exit control present, exit returns to the library, no page script threw |
+| Offline network | one failed request: `/js/main.js` (inert scaffold reference in 15 wrappers) |
+| PR #43 | **MERGEABLE**; Vercel preview passes; Cloudflare Pages fails identically on `main`; Workers Builds in progress at time of writing |
+
+Entry size context: 310.71 kB gzip measured the same way before the merge, so the
+merge cost **+0.24%** while absorbing PR #44's player work. The Run 9 figure of
+317.22 kB gzip came from Vite's reporter on a different tree and is not directly
+comparable.
+
+### What this continuation did not verify
+
+The two-account suites (Realtime, messaging, presence, moderation, attachments,
+notifications, cloud-save gameplay) were not re-run: this session did not start
+the isolated local Supabase stack. Their earlier Run 9.2 results stand as
+previously verified at an earlier SHA, not as evidence for `cc2a1d8`. Nothing was
+deployed, no migration was applied and production was not written to.

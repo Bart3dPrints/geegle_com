@@ -256,3 +256,57 @@ guarantees are proven.
 | G5 | Changelog contiguity | RESOLVED BY DESIGN | #28/#29 merged out of order, so PR numbers can never be contiguous again. The guard now requires the 1–23 series to be complete and no repeats. Recorded so this is not "fixed" later by deleting entries. |
 | G6 | Production migration rollout | NOT STARTED | See `docs/RUN61_CHAT_REPAIR.md` and `docs/MIGRATION_SEQUENCE.md`. Requires owner authorization, a verified backup and `SUPABASE_DB_URL`; the ordered 0009–0019 runner is `scripts/qa/apply-run61-migrations.sh`. |
 | G7 | Remaining integration and security review | IN PROGRESS | RLS, grant and auth review of `0015`–`0018` is pending a database. |
+
+---
+
+## Run 9.2 continuation (3 December 2026)
+
+PR #43 was CONFLICTING, not because of a defect, but because a parallel
+**PR #44 (Run 9.1)** merged into `main` while this branch was in review. #44
+shipped the same three headline items independently: minimal player, Xylora
+removal and a file:// build. The branch now merges `main` (`6e175ef`) and
+GitHub reports PR #43 **MERGEABLE**; its only failing check is Cloudflare Pages,
+which fails identically on `main` (see `docs/run9/production-rollout.md`).
+
+Fork resolution: the player, catalog, artwork, changelog, `vite.config.ts` and
+`main.tsx` take main's merged implementation, because it is the one that
+shipped and carries the newer player work. The Run 9.2 work is layered on top —
+presence/receipt/unread-badge fixes, migrations `0023`–`0025` with the release
+function, the cloud-save evidence harness, and information-menu save controls.
+Three parallel modules the fork left dead (`PlayerControls`, `lib/offline`,
+`hooks/usePlayerFullscreen`) are removed rather than left to rot.
+
+New in this continuation:
+
+- **Save management in the card information menu.** A signed-in player can now
+  Save now, Restore from cloud, Export, Import and Reset without opening the
+  game or restoring a player toolbar. Ten behavioural tests drive the new paths
+  through the real PostgREST call shape: account isolation, a reset tombstone
+  that must not be overwritten, a newer revision that must not be clobbered, and
+  refusals that leave the device's progress intact.
+- **The offline build actually works again.** The merge dropped the
+  `.offline-build` outDir, so `build:offline` wrote into `dist/` and then
+  assembled `Geegle-offline.html` from the *previous* run's HTML. It also left
+  asset paths at `./games/…`, which is wrong for a document that keeps its
+  assets in a sibling `public/`. Both are fixed, and a path test now pins the
+  two `file://` layouts. Chromium over a real `file://` URL: app mounts, landing
+  search opens 63 cards, `1 (Classic)` launches from `./public/games/cl1.html`,
+  exit returns to the library, no page script throws.
+- **`/js/main.js` investigated.** Fifteen wrappers request it; no file has ever
+  satisfied it under `file://` or http. Every game's real scripts load from its
+  own source, so the reference is inert scaffolding. It is documented rather
+  than edited out of fifteen third-party-derived files.
+
+Verified in this continuation: typecheck 0, lint 0 errors (3 pre-existing
+warnings), **461 tests (461 pass, 0 skip, 0 fail)**, production build exit 0,
+`build:local` exit 0, offline build exit 0 at 1.56 MB, entry **311.45 kB gzip**
+(Node zlib; 310.71 before the merge, so +0.24% while absorbing #44).
+
+**Not re-run in this continuation:** the two-account Realtime, messaging,
+presence, moderation, attachment, notification and cloud-save browser suites.
+They passed earlier in Run 9.2 against the isolated local stack, but this
+session did not start that stack, so their status here is *previously verified,
+not re-verified*. EmulatorJS save-state reload, browser manager moderation, the
+ratings/collections 406/500 investigation, full theme/tutorial re-audit, origin
+isolation, physical Chromebook testing and any deployed Run 9 behaviour remain
+as they were: open.
