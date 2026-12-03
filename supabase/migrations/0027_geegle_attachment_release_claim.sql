@@ -14,11 +14,13 @@
 -- No schedule is created here. Production scheduling is an owner action; see
 -- docs/run10/A1/unattended-release.md.
 
--- A path with a pending release still has live bytes. Refuse to back a new
--- message with it: otherwise the queued cleanup would delete the new message's
--- picture, and a manager's removal would silently erase a live attachment.
--- A trigger covers every insert path, including service-role fixtures, not just
--- the chat RPC.
+-- A path that has any release record is retired. While the row is pending its
+-- live bytes would be deleted by the queued cleanup, erasing a new message's
+-- picture. After it is released the queue will never process that path again,
+-- so new bytes would be orphaned, and a stale worker could delete them. Paths
+-- are random UUIDs, so refusing all historical paths costs nothing. A trigger
+-- covers every insert path, including service-role fixtures, not just the chat
+-- RPC.
 create or replace function public.geegle_refuse_pending_attachment_reuse()
 returns trigger
 language plpgsql
@@ -30,7 +32,6 @@ begin
     select 1
     from public.geegle_attachment_releases r
     where r.path = new.attachment_path
-      and r.status = 'pending'
   ) then
     raise exception 'attachment_pending_release' using errcode = 'P0001';
   end if;

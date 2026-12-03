@@ -338,6 +338,31 @@ async function main() {
   check('duplicate user releases report already-released', duplicates.slice(0, 2).every((entry) => entry.body?.released === true), JSON.stringify(duplicates.slice(0, 2).map((entry) => entry.body)));
   check('duplicates do not create another queue row', (await releaseRows(simultaneous.path)).length === 1);
 
+  // 3b. A path with a released record is retired permanently. Re-uploading it
+  // must not produce a message whose bytes no queue row will ever delete.
+  const releasedReupload = await upload(ctx.author.token, simultaneous.path);
+  check('the released path can be re-uploaded for the regression probe', releasedReupload.ok, `status ${releasedReupload.status}`);
+  const releasedReuse = await rpc(
+    'geegle_chat_send_image',
+    {
+      p_conversation: ctx.conversationId,
+      p_path: simultaneous.path,
+      p_mime: 'image/png',
+      p_bytes: PNG.byteLength,
+      p_width: 1,
+      p_height: 1,
+    },
+    ctx.author.token,
+  );
+  check('a path with a released record cannot back a new message', !releasedReuse.ok, `status ${releasedReuse.status} ${String(releasedReuse.data?.message ?? '')}`);
+  check('the refused reuse leaves the re-uploaded bytes for the uploader', await objectExists(simultaneous.path));
+  check('the refused reuse does not reopen the released row', (await releaseRows(simultaneous.path))[0]?.status === 'released');
+  await api(`/storage/v1/object/${BUCKET}/${simultaneous.path}`, {
+    method: 'DELETE',
+    token: ctx.author.token,
+    key: ANON,
+  });
+
   // 4. A path cannot be reused while its cleanup is pending.
   const reusable = await sendImage(ctx);
   const reuseRemove = await unsend(ctx, reusable.messageId);
