@@ -462,7 +462,7 @@ await check('the information menu stays on screen, does not launch, and limits g
   const restored = await page.evaluate(() => document.activeElement?.hasAttribute('data-card-info-button') === true);
   assert.equal(restored, true, 'focus returns to the card details button');
   await context.close();
-  return { box, viewport, focusInside, restored };
+  return { box, viewport, focusInside, restored, tabPresses: 24 };
 });
 
 await check('a short viewport clamps the information menu', async () => {
@@ -772,6 +772,34 @@ await check('tutorial: library steps are live, keyboard works, and mobile keeps 
   const focus = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent?.trim().slice(0, 60));
   await context.close();
   return { box, first, second, focusAfterEscape: focus };
+});
+
+await check('tutorial: a missing target falls back to a centered card', async () => {
+  const { context, page } = await open({ width: 1280, height: 800 });
+  await enter(page);
+  // Hide the first library step's real target. The overlay retries briefly,
+  // then must center the card instead of leaving it at a stale or off-screen
+  // position.
+
+  await page.locator('[data-tutorial="settings-open"]').click();
+  await page.waitForSelector('[data-tutorial="settings-tab-tutorial"]', { timeout: 5000 });
+  await page.locator('[data-tutorial="settings-tab-tutorial"]').click();
+  await page.getByRole('button', { name: 'Replay the Games library tutorial' }).click();
+  const card = page.locator('[data-tutorial-card]');
+  await card.waitFor({ state: 'visible', timeout: 12000 });
+  // Hide every step target, then advance. The next step cannot be located, so
+  // the overlay must retry briefly and settle in the viewport centre.
+  await page.addStyleTag({ content: '[data-tutorial] { display: none !important; }' });
+  await card.getByRole('button', { name: 'Next' }).click();
+  await page.waitForTimeout(5000);
+  const box = await card.boundingBox();
+  assert.ok(box, 'fallback card has a box');
+  const centerX = box.x + box.width / 2;
+  const centerY = box.y + box.height / 2;
+  assert.ok(Math.abs(centerX - 640) < 160, `fallback center x ${Math.round(centerX)} near 640`);
+  assert.ok(Math.abs(centerY - 400) < 160, `fallback center y ${Math.round(centerY)} near 400`);
+  await context.close();
+  return { box, centerX: Math.round(centerX), centerY: Math.round(centerY) };
 });
 
 report.consoleErrors = consoleErrors.filter(

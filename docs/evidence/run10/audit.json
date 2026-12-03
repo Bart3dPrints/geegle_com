@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:41730/",
-  "startedAt": "2026-12-03T22:28:32.322Z",
+  "startedAt": "2026-12-03T22:44:28.055Z",
   "checks": {
     "interactive background controls, persistence and guest reload": {
       "before": 0,
@@ -19,23 +19,23 @@
     },
     "six presets draw in the app and are captured": {
       "particles": {
-        "ink": 1983,
+        "ink": 1900,
         "bytes": 1296000
       },
       "aurora": {
-        "ink": 125086,
+        "ink": 125076,
         "bytes": 1296000
       },
       "contour": {
-        "ink": 7717,
+        "ink": 7532,
         "bytes": 1296000
       },
       "grid": {
-        "ink": 35669,
+        "ink": 35347,
         "bytes": 1296000
       },
       "starfield": {
-        "ink": 408,
+        "ink": 357,
         "bytes": 1296000
       },
       "static": {
@@ -45,12 +45,12 @@
     },
     "reduced motion and the weak-device still frame": {
       "still": "true",
-      "ink": 2298
+      "ink": 2322
     },
     "hidden tabs and low-capacity devices stop the frame loop": {
       "hiddenPaused": true,
       "weak": "true",
-      "ink": 2325
+      "ink": 1820
     },
     "startup animation is on by default, skippable, and respects reduced motion": {
       "wordmarkPaths": 18,
@@ -76,7 +76,8 @@
         "height": 900
       },
       "focusInside": true,
-      "restored": true
+      "restored": true,
+      "tabPresses": 24
     },
     "a short viewport clamps the information menu": {
       "box": {
@@ -102,7 +103,7 @@
       "query": "bloons"
     },
     "background pauses for a game and resumes after exit": {
-      "pausedFrame": 1294863963,
+      "pausedFrame": 1748896930,
       "resumed": true,
       "query": "2048",
       "recent": [
@@ -183,7 +184,7 @@
         "red": {
           "applied": "red",
           "selected": "red",
-          "bg": "rgb(249, 248, 248)",
+          "bg": "rgb(249, 248, 249)",
           "card": "hsl(0 22% 100%)",
           "accent": "#dc2626"
         },
@@ -218,14 +219,14 @@
         "pink": {
           "applied": "pink",
           "selected": "pink",
-          "bg": "rgb(250, 247, 249)",
+          "bg": "rgb(249, 247, 249)",
           "card": "hsl(330 24% 100%)",
           "accent": "#db2777"
         },
         "cyan": {
           "applied": "cyan",
           "selected": "cyan",
-          "bg": "rgb(248, 249, 250)",
+          "bg": "rgb(248, 249, 249)",
           "card": "hsl(188 24% 100%)",
           "accent": "#0891b2"
         },
@@ -253,7 +254,7 @@
         "lime": {
           "applied": "lime",
           "selected": "lime",
-          "bg": "rgb(248, 249, 249)",
+          "bg": "rgb(248, 249, 248)",
           "card": "hsl(90 24% 100%)",
           "accent": "#65a30d"
         },
@@ -274,7 +275,7 @@
         "rose": {
           "applied": "rose",
           "selected": "rose",
-          "bg": "rgb(250, 247, 249)",
+          "bg": "rgb(250, 247, 248)",
           "card": "hsl(350 26% 100%)",
           "accent": "#e11d48"
         },
@@ -302,14 +303,14 @@
         "white": {
           "applied": "white",
           "selected": "white",
-          "bg": "rgb(242, 242, 242)",
+          "bg": "rgb(240, 240, 240)",
           "card": "hsl(210 4% 100%)",
           "accent": "#1f2937"
         },
         "black": {
           "applied": "black",
           "selected": "black",
-          "bg": "rgb(244, 244, 244)",
+          "bg": "rgb(243, 244, 244)",
           "card": "hsl(0 0% 99.5%)",
           "accent": "#0a0a0a"
         }
@@ -335,6 +336,16 @@
       "first": "GAMES LIBRARY · 1 OF 15",
       "second": "GAMES LIBRARY · 2 OF 15",
       "focusAfterEscape": "Settings"
+    },
+    "tutorial: a missing target falls back to a centered card": {
+      "box": {
+        "x": 480,
+        "y": 296.75,
+        "width": 320,
+        "height": 206.5
+      },
+      "centerX": 640,
+      "centerY": 400
     }
   },
   "screenshots": [
@@ -356,5 +367,5 @@
   ],
   "consoleErrors": [],
   "failures": [],
-  "finishedAt": "2026-12-03T22:30:08.520Z"
+  "finishedAt": "2026-12-03T22:46:09.838Z"
 }
