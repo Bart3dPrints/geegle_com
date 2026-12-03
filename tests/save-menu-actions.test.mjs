@@ -192,10 +192,30 @@ test('an import cannot resurrect progress that was reset', async () => {
   const marker = { geegleReset: true, at: '2026-12-01T00:00:00.000Z' };
   const cloud = backend({ row: marker });
 
-  const result = await importCloudSave(game, path, user, JSON.stringify(snapshot('imported level 20')));
+  const result = await importCloudSave(game, path, user, JSON.stringify(snapshot('imported level 20')), { confirmed: true });
   assert.equal(result.ok, false);
   assert.match(result.error, /reset/i);
   assert.deepEqual(cloud.row().save_data, marker);
+});
+
+// Import is the only menu action that replaces progress the player cannot see.
+test('an import will not replace real cloud progress without confirmation', async () => {
+  const cloud = backend({ row: snapshot('NEWER from device A'), revision: 'r2' });
+
+  const result = await importCloudSave(game, path, user, JSON.stringify(snapshot('older file from a USB stick')));
+  assert.equal(result.ok, false);
+  assert.match(result.error, /confirm/i);
+  assert.deepEqual(cloud.row().save_data, snapshot('NEWER from device A'), 'nothing was written');
+});
+
+test('a confirmed import replaces the cloud copy', async () => {
+  const cloud = backend({ row: snapshot('NEWER from device A'), revision: 'r2' });
+
+  const result = await importCloudSave(
+    game, path, user, JSON.stringify(snapshot('imported level 20')), { confirmed: true },
+  );
+  assert.deepEqual(result, { ok: true, uploaded: true });
+  assert.deepEqual(cloud.row().save_data, snapshot('imported level 20'));
 });
 
 // The blocking case: device B still holds the progress it last synced, device A

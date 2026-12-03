@@ -88,6 +88,8 @@ PR head at delivery (a commit cannot contain its own SHA).
 | Dead fork modules removed | VERIFIED | `PlayerControls`, `lib/offline`, `hooks/usePlayerFullscreen` deleted; no references remain |
 | Information-menu save controls | IMPLEMENTED + UNIT VERIFIED | Save now / Restore from cloud / Reset; 13 behavioural tests in `tests/save-menu-actions.test.mjs` |
 | Reset tombstone from "Save now" | FIXED + RED-GREEN VERIFIED | a save from the menu no longer adopts a reset (which cleared the device); it refuses and leaves the device's progress, and import cannot resurrect a reset |
+| Import overwriting cloud progress | FIXED + RED-GREEN VERIFIED | refuses real cloud progress without `confirmed`; the menu asks first; a recovery copy needs a snapshot `reason` migration (0018 allows only `reset`) and is recorded as a limitation |
+| Branch scope | PRESERVED, OUT OF SCOPE | concurrent Run 10 commit `ddd3172` adds migration `0026` and `docs/run10/*`; freeze a commit and review it separately |
 | Capability-resolver re-render defect | FIXED | resolver memoized per game; effect no longer re-runs on every library render; signing out clears it |
 | `restoreCloudSave` result shape | FIXED | returns shared `RestoreResult` with `restored: false` on every refusal |
 | Offline build regression | FIXED + VERIFIED in browser | `.offline-build` outDir restored; single-file build declares `./public`; Chromium `file://` 7/7 checks |

@@ -401,8 +401,8 @@ Thirteen behavioural tests cover the menu's save paths.
 |---|---|
 | `npm run typecheck` | exit 0 |
 | `npm run lint` | exit 0, 0 errors, 3 pre-existing warnings |
-| `bun test tests` | **462 pass, 0 fail, 0 skip** in this worktree (its gitignored `.env.qa.local` enables the seven live suites); a clean checkout of the same commit is **457 pass / 7 skip / 0 fail** (464 tests, 66 files) |
-| `npm run build` | exit 0; 43 chunks; entry `index-*.js` **311.65 kB gzip** (Node zlib) |
+| `bun test tests` | **466 pass, 0 fail, 0 skip** in this worktree (its gitignored `.env.qa.local` enables the seven live suites); a clean checkout without that file is **459 pass / 7 skip / 0 fail** (466 tests, 66 files) |
+| `npm run build` | exit 0; 43 chunks; entry `index-*.js` **311.86 kB gzip** (Node zlib) |
 | `npm run build:local` | exit 0; script tag rewritten as a classic script |
 | `npm run build:offline` | exit 0; `Geegle-offline.html` **1.56 MB**, one inline module script, no external script tags |
 | Offline smoke, Chromium over `file://` | **7/7**: mounts, landing search → 63 cards, `1 (Classic)` launches from `./public/games/cl1.html`, that file is inside this checkout, exit control present, exit returns to the library, no page script threw |
@@ -410,8 +410,8 @@ Thirteen behavioural tests cover the menu's save paths.
 | PR #43 | **MERGEABLE**; Vercel preview passes; Cloudflare Pages fails identically on `main`; Workers Builds fails on every PR branch head and succeeds on `main` (unresolved — see below) |
 
 Entry size context: 310.71 kB gzip measured the same way before the merge and
-311.65 kB at the final candidate, so the whole merge plus the save-control work
-cost **+0.3%** while absorbing PR #44's player work. The Run 9 figure of
+311.86 kB at the final candidate, so the whole merge plus the save-control work
+cost **+0.37%** while absorbing PR #44's player work. The Run 9 figure of
 317.22 kB gzip came from Vite's reporter on a different tree and is not directly
 comparable.
 
@@ -429,6 +429,33 @@ model the real scenario — a stale checkpoint, and a device with no sync histor
 and both fail against the old implementation (verified red-green) and pass now.
 The earlier test could not catch it because it forced every write to fail rather
 than modelling a stale device.
+
+### The other two destructive paths, found by the next audits
+
+**Save now adopted resets.** A reset tombstone is authoritative, so the session
+adopts one by clearing this device. That is right on launch and wrong from a
+button labelled "Save now", which would delete the progress it then reported as
+absent. The menu reads the row first and refuses a tombstone, leaving the reset
+to the game's own launch flow.
+
+**Import overwrote cloud progress silently.** It read the row and wrote with the
+revision it had just read — the same always-wins shape — so a stale file could
+replace newer progress from another device with no prompt. Import now refuses
+real cloud progress unless the caller passes `confirmed`, and the menu asks with
+a dialog that names what is lost. One thing it cannot do yet: keep a recovery
+copy of the replaced row. The snapshot table's `reason` column is constrained to
+`('reset')` (migration 0018), so an import snapshot needs a small schema
+migration; the limitation is recorded rather than worked around.
+
+### Branch scope after Run 10
+
+A concurrent session committed Run 10 work to this same branch (`ddd3172`):
+migration `0026_geegle_run10_function_privileges.sql`, `docs/run10/*`,
+`scripts/run10/*` and a migration-manifest update. It is preserved, not reverted,
+but it sits outside the Run 9 documents' scope: the chain described above is
+`0001`–`0025`, and the branch now carries 26 migration files. A production
+decision must be made against a frozen commit and should review `docs/run10/*`
+on its own terms.
 
 ### What this continuation did not verify
 

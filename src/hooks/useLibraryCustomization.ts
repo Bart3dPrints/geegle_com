@@ -567,9 +567,14 @@ export function useLibraryCustomization({
   }, [userId]);
 
   const importSaveFor = useCallback(async (game: GameEntry, file: File): Promise<string> => {
-    const result = await writeCloudSave(game.id, game.path, userId, await file.text());
+    // Import overwrites the cloud copy, which may be newer than the file. Say so
+    // before writing; the library refuses an unconfirmed import on its own.
+    if (!window.confirm('Import this save file? It replaces the cloud save for this game, and newer progress saved on another device will be lost.')) {
+      return 'Import cancelled.';
+    }
+    const result = await writeCloudSave(game.id, game.path, userId, await file.text(), { confirmed: true });
     return result.ok
-      ? 'Save imported. It will load the next time you open the game.'
+      ? 'Save imported into your cloud account. Open the game and choose Restore from Cloud to load it.'
       : result.error ?? 'Import failed.';
   }, [userId]);
 

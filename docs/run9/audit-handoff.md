@@ -38,11 +38,14 @@ npm run build:offline
 ```
 
 Expected: typecheck 0; lint 0 errors (3 pre-existing react-refresh warnings);
-**464 tests: 462 pass, 0 skip, 0 fail in this worktree**, whose gitignored
+**466 tests: 466 pass, 0 skip, 0 fail in this worktree**, whose gitignored
 `.env.qa.local` enables the seven live-Supabase suites; a clean checkout without
-that file is **457 pass / 7 skip / 0 fail**. Entry **311.65 kB gzip** (Node zlib
+that file is **459 pass / 7 skip / 0 fail**. Entry **311.86 kB gzip** (Node zlib
 on `dist/assets/index-*.js`; Vite's own reporter prints a different figure for
-the same file, so compare like with like); single-file offline **1.56 MB**. `npm run build:local`
+the same file, so compare like with like); single-file offline **1.56 MB**.
+The branch also carries Run 10 work committed by a concurrent session (`ddd3172`,
+migration `0026`), so it holds 26 migrations while these Run 9 documents describe
+the `0001`–`0025` chain. Freeze a commit and review `docs/run10/*` separately. `npm run build:local`
 and `npm run build:offline` both exit 0. The presence tests are no longer
 skipped: `.env.qa.local` points at the isolated local Supabase stack
 (`geegle-run8-qa`, Kong `127.0.0.1:58321`, Postgres `:58322`). It is gitignored;
@@ -176,9 +179,12 @@ Since the handoff above was written, PR #44 (a parallel Run 9.1) merged into
    straight to the row and could overwrite another device's newer progress. It now
    runs the player's save session, and it refuses a reset tombstone before the
    session can adopt one, because adopting it clears this device. Import refuses a
-   tombstone too. Confirm the menu cannot bypass the checkpoint, epoch or reset
-   rules, and confirm the stale-device and tombstone tests genuinely fail against
-   the previous implementations rather than merely passing on this one.
+   tombstone, and refuses real cloud progress without an explicit `confirmed` flag
+   (the menu asks first). Confirm the menu cannot bypass the checkpoint, epoch or
+   reset rules, and confirm the stale-device, tombstone and unconfirmed-import
+   tests genuinely fail against the previous implementations rather than merely
+   passing on this one. Known limitation: an import cannot keep a recovery copy,
+   because snapshot `reason` is constrained to `('reset')` by migration 0018.
 
 Do not treat the earlier Run 9.2 two-account results as evidence for `cc2a1d8`:
 they were produced at an earlier SHA and were not re-run in this continuation.

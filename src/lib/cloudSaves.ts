@@ -669,6 +669,7 @@ export async function importCloudSave(
   launchPath: string,
   userId: string | null,
   json: string,
+  options: { confirmed?: boolean } = {},
 ): Promise<SaveResult> {
   if (!userId || !isSupabaseConfigured) return { ok: false, error: 'Sign in to manage cloud saves.' };
   const adapter = adapterFor(gameId, launchPath);
@@ -681,6 +682,12 @@ export async function importCloudSave(
     // an explicit overwrite of the cloud row, but a tombstone is not a save.
     if (row && isResetMarker(row.save_data)) {
       return { ok: false, error: 'Cloud progress was reset. Open the game before importing a save.' };
+    }
+    // Import is the one menu action that overwrites a save the player cannot see.
+    // Refusing until the caller has actually asked makes silence impossible: no
+    // caller can replace real cloud progress by accident.
+    if (row && !options.confirmed) {
+      return { ok: false, error: 'Importing replaces the cloud save for this game. Confirm before importing.' };
     }
     const next = await remote.write(snapshot, row?.revision ?? null, row?.epoch ?? null);
     if (!next) return { ok: false, error: 'Cloud progress changed on another device. Reload and try again.' };

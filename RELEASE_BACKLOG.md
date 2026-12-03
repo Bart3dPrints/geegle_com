@@ -335,10 +335,10 @@ New in this continuation:
   than edited out of fifteen third-party-derived files.
 
 Verified in this continuation: typecheck 0, lint 0 errors (3 pre-existing
-warnings), **464 tests — 462 pass / 0 skip / 0 fail in the QA worktree and 457
+warnings), **466 tests — 466 pass / 0 skip / 0 fail in the QA worktree and 459
 pass / 7 skip / 0 fail in a clean checkout**, production build exit 0,
-`build:local` exit 0, offline build exit 0 at 1.56 MB, entry **311.65 kB gzip**
-(Node zlib; 310.71 before the merge, so +0.3% while absorbing #44).
+`build:local` exit 0, offline build exit 0 at 1.56 MB, entry **311.86 kB gzip**
+(Node zlib; 310.71 before the merge, so +0.37% while absorbing #44).
 
 **A data-loss defect was found by audit and fixed.** `saveCloudNow` originally
 wrote straight to the row using the revision it had just read, which only
@@ -351,7 +351,17 @@ the old code (red-green verified) and pass on the fix. A second audit then found
 that adopting a reset tombstone from a button labelled "Save now" would delete
 this device's progress silently, and that `importCloudSave` could resurrect
 reset progress; both are refused now, with tests that fail against the previous
-implementation.
+implementation. A third audit then showed that **Import** still replaced newer
+cloud progress with no prompt: it now refuses unless the caller has confirmed,
+and the menu asks first. It cannot yet keep a recovery copy of the replaced row,
+because migration 0018 constrains snapshot `reason` to `('reset')`; that needs a
+small schema migration and is recorded as a limitation, not worked around.
+
+The branch also carries Run 10 work committed by a concurrent session (`ddd3172`:
+migration `0026`, `docs/run10/*`, `scripts/run10/*`). It is preserved rather than
+reverted, so the branch has 26 migrations while the Run 9 documents describe the
+`0001`–`0025` chain. Freeze a commit and review `docs/run10/*` separately before
+any production decision.
 
 **Not re-run in this continuation:** the two-account Realtime, messaging,
 presence, moderation, attachment, notification and cloud-save browser suites.
