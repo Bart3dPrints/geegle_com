@@ -337,6 +337,48 @@ async function main() {
   const ordinaryClaim = await rpc('geegle_claim_attachment_releases', { p_limit: 5 }, accountA.token);
   check('an ordinary account cannot claim unattended work', ordinaryClaim.status === 403, `status ${ordinaryClaim.status}`);
 
+  // Internal notification, trigger and system helpers must not be a second,
+  // client-callable API. `geegle_push_notification` is the dangerous one: a
+  // successful call would forge a notification for another account.
+  const notificationsBefore = await api(`/rest/v1/geegle_notifications?user_id=eq.${accountB.id}&select=id`, {
+    token: SERVICE,
+    key: SERVICE,
+  });
+  const internalCalls = [
+    ['geegle_push_notification', { p_user: accountB.id, p_category: 'mention', p_title: 'forged', p_body: 'forged', p_conversation: conversationId, p_message: ownMessageId, p_link: null }],
+    ['geegle_notify_mentions', { p_message: ownMessageId, p_conversation: conversationId, p_author: accountA.id, p_body: 'forged' }],
+    ['geegle_notification_allowed', { p_user: accountB.id, p_category: 'mention' }],
+    ['geegle_purge_expired_public', {}],
+    ['geegle_is_blocked', { p_a: accountA.id, p_b: accountB.id }],
+    ['geegle_handle_new_user', {}],
+    ['geegle_require_moderation_reader', {}],
+    ['geegle_tg_notify_friend_request', {}],
+    ['geegle_tg_notify_login', {}],
+    ['geegle_tg_notify_message', {}],
+  ];
+  for (const [name, args] of internalCalls) {
+    const result = await rpc(name, args, accountA.token);
+    // Trigger functions return `trigger`, so PostgREST does not expose them at
+    // all (404). Regular internal helpers must be refused (403). Both mean the
+    // client has no callable path; the ACL check below proves the grant too.
+    const allowed = /^geegle_(handle_new_user|tg_notify_)/.test(name) ? [403, 404] : [403];
+    check(`an ordinary account cannot call internal ${name}`, allowed.includes(result.status), `status ${result.status}`);
+  }
+  const notificationsAfter = await api(`/rest/v1/geegle_notifications?user_id=eq.${accountB.id}&select=id`, {
+    token: SERVICE,
+    key: SERVICE,
+  });
+  check(
+    'a refused forged notification did not reach the victim',
+    (notificationsBefore.data ?? []).length === (notificationsAfter.data ?? []).length,
+    `${(notificationsBefore.data ?? []).length} -> ${(notificationsAfter.data ?? []).length}`,
+  );
+  const internalGrants = await api(
+    "/rest/v1/rpc/geegle_is_blocked",
+    { method: 'POST', token: SERVICE, body: { p_a: accountA.id, p_b: accountB.id } },
+  );
+  check('the service backend can still use internal helpers', internalGrants.ok, `status ${internalGrants.status}`);
+
   // Account switching is exercised in the browser harness; here we prove the
   // old token cannot be replayed against another identity's private row.
   const crossToken = await api(`/rest/v1/geegle_game_saves?user_id=eq.${accountB.id}&select=save_data`, {

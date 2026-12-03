@@ -69,7 +69,17 @@ begin
     'geegle_snapshot_set_window()',
     'geegle_enforce_recovery_window()',
     'geegle_tg_refresh_forwarded_from_message()',
-    'geegle_tg_refresh_forwarded_from_hide()'
+    'geegle_tg_refresh_forwarded_from_hide()',
+    'geegle_handle_new_user()',
+    'geegle_is_blocked(uuid, uuid)',
+    'geegle_notification_allowed(uuid, text)',
+    'geegle_notify_mentions(uuid, uuid, uuid, text)',
+    'geegle_purge_expired_public()',
+    'geegle_push_notification(uuid, text, text, text, uuid, uuid, jsonb)',
+    'geegle_require_moderation_reader()',
+    'geegle_tg_notify_friend_request()',
+    'geegle_tg_notify_login()',
+    'geegle_tg_notify_message()'
   ] loop
     if to_regprocedure('public.' || v_signature) is not null then
       execute format(

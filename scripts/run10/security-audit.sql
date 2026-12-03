@@ -99,7 +99,11 @@ where n.nspname = 'public' and p.proname like 'geegle\_%'
     'geegle_enforce_recovery_window','geegle_purge_expired_library',
     'geegle_purge_expired_deleted','geegle_purge_expired_game_save_snapshots',
     'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment',
-    'geegle_claim_attachment_releases','geegle_refuse_pending_attachment_reuse')
+    'geegle_claim_attachment_releases','geegle_refuse_pending_attachment_reuse',
+    'geegle_handle_new_user','geegle_is_blocked','geegle_notification_allowed',
+    'geegle_notify_mentions','geegle_purge_expired_public','geegle_push_notification',
+    'geegle_require_moderation_reader','geegle_tg_notify_friend_request',
+    'geegle_tg_notify_login','geegle_tg_notify_message')
   and has_function_privilege('authenticated', p.oid, 'EXECUTE');
 select 'PASS|service_only_execute|maintenance and trigger functions stay closed to authenticated'
 where not exists (
@@ -111,7 +115,11 @@ where not exists (
       'geegle_enforce_recovery_window','geegle_purge_expired_library',
       'geegle_purge_expired_deleted','geegle_purge_expired_game_save_snapshots',
       'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment',
-      'geegle_claim_attachment_releases','geegle_refuse_pending_attachment_reuse')
+      'geegle_claim_attachment_releases','geegle_refuse_pending_attachment_reuse',
+      'geegle_handle_new_user','geegle_is_blocked','geegle_notification_allowed',
+      'geegle_notify_mentions','geegle_purge_expired_public','geegle_push_notification',
+      'geegle_require_moderation_reader','geegle_tg_notify_friend_request',
+      'geegle_tg_notify_login','geegle_tg_notify_message')
     and has_function_privilege('authenticated', p.oid, 'EXECUTE'));
 
 --------------------------------------------------------------------------------
