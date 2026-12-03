@@ -7,8 +7,9 @@
 --
 -- What is proven here:
 --   * a live message's object cannot be queued for release;
---   * unsend queues exactly one row, and a second concurrent path (moderation)
---     does not duplicate or resurrect it;
+--   * the author unsend RPC queues exactly one row, and the manager-removal
+--     path also queues exactly one and does not duplicate the first; the two
+--     paths are exercised sequentially, not as a two-session race;
 --   * a client claim that the object is gone is refused while the storage row
 --     exists, and accepted only when it is genuinely absent;
 --   * a failure applies bounded exponential backoff and hides the row from an

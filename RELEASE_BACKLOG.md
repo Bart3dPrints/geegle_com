@@ -31,10 +31,13 @@ round-trip **8/8**. Attachment queue semantics pass **10/10** using the real
 unsend and manager-removal RPCs. Typecheck 0, lint 0 errors, **469 tests pass**,
 build 319.35 kB gzip.
 
-The frontend compatibility gate fails against today's production catalog (45 of
-48 RPCs missing) and passes against the upgraded catalog, so the schema must be
-applied before the frontend is deployed. The gate checks names, not arguments.
-No production migration or deployment was performed.
+The frontend compatibility gate fails against today's production catalog (45
+names absent plus the three-argument `geegle_chat_send`, so 46 incompatible
+dependencies) and passes against the upgraded catalog, so the schema must be
+applied before the frontend is deployed. The gate checks names and literal
+argument counts, not columns. Cloudflare Pages is a pre-existing failing check
+on `main` and this branch; it is reported as FAILED with a dashboard owner
+action. No production migration or deployment was performed.
 
 See `docs/run10/run10-report.md`, `docs/run10/database-reconciliation.md` and
 `docs/run10/backup-restore.md`.

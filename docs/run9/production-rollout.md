@@ -11,13 +11,13 @@ Status: **prepared and rehearsed; not executed**. No production write was made.
 
 ## 1. Read-only state (2 December 2026)
 
-| Object | Production | Repository after 0025 |
+| Object | Production | Repository after 0026 |
 |---|---|---|
 | Public tables | 40 (18 Geegle + 22 unrelated) | Geegle schema adds collections, notifications, snapshots, attachments, etc. |
 | Public functions | 45 (37 Geegle + 8 unrelated) | 134+ after the full chain |
-| Public policies | 68 (26 Geegle + 42 unrelated) | Modern Geegle policies added by 0009–0025 |
+| Public policies | 68 (26 Geegle + 42 unrelated) | Modern Geegle policies added by 0009–0026 |
 | Buckets | `geegle-chat-backgrounds`, `site-assets` | Attachments bucket is not provisioned |
-| Migration ledger | 6 legacy rows (`20261125…`, `20261126…`) | No matching `0001`–`0025` rows |
+| Migration ledger | 6 legacy rows (`20261125…`, `20261126…`) | No matching `0001`–`0026` rows |
 | Geegle accounts / other accounts | 30 / 5 | 35 total, shared project |
 | Messages / saves / profiles / conversations | 33 / 30 / 30 / 5 | preserved except 0009's documented forward purge |
 | Favourites / friendships | 6 / 3 | preserved |
@@ -29,7 +29,7 @@ columns; no managers, moderation or attachment-release tables.
 ### Function bodies
 
 - 37 Geegle signatures: 7 identical to 0001–0008, 30 differ.
-- 17 differing bodies are replaced by 0009–0025; intentionally superseded.
+- 17 bodies differ from the chain outcome: 15 are replaced by 0009–0025, one differs only by comments, and one is the documented entry-gate hotfix (see `docs/run10/database-reconciliation.md`).
 - 20 bodies are last defined in 0001–0008. All 20 were read against the
   repository definitions:
   - 19 are semantically identical (differences are whitespace, comments,
@@ -57,8 +57,8 @@ rollout and the unrelated app must remain untouched.
 isolated Docker stack (`supabase_db_geegle-run8-qa`):
 
 ```
-production-shaped chain: RESULT applied=25 failed_at=none
-fresh chain:             RESULT applied=25 failed_at=none
+production-shaped chain: RESULT applied=26 failed_at=none
+fresh chain:             RESULT applied=26 failed_at=none
 unrelated objects unchanged
 ```
 
@@ -146,7 +146,7 @@ select count(*) from public.client_sites;                    -- unchanged
 select count(*) from supabase_migrations.schema_migrations
  where version in ('0001','0002','0003','0004','0005','0006','0007','0008',
                    '0009','0010','0011','0012','0013','0014','0015','0016',
-                   '0017','0018','0019','0020','0021','0022','0023','0024','0025'); -- 25
+                   '0017','0018','0019','0020','0021','0022','0023','0024','0025','0026'); -- 26
 select to_regclass('public.geegle_managers'),
        to_regclass('public.geegle_attachment_releases'),
        to_regclass('public.geegle_moderation_actions');       -- all non-null
@@ -188,7 +188,7 @@ drop: they would destroy the unrelated app and its accounts.
 
 - 0009 deliberately purges copied forward text; production currently has one
   such row.
-- 0009–0025 add columns and RPC signatures; old clients should use the legacy
+- 0009–0026 add columns, RPC signatures and the function privilege model; old clients should use the legacy
   send fallback.
 - 0025 needs `storage.objects`; the attachments bucket can remain unprovisioned,
   but attachment features then stay unavailable while migrations still apply.
@@ -208,7 +208,7 @@ player/background markers. The old Render URL is history, not production.
 Deploying this branch is a separate owner action after the database gate:
 
 1. Authorize and take the Geegle-scoped backup in section 4.
-2. Apply migrations 0001–0025 in order and validate section 6.
+2. Apply migrations 0001–0026 in order and validate section 6. **0026 is the privilege migration; skipping it ships the anon/PUBLIC exposure.**
 3. Deploy the frontend build to the livops origin.
 4. Re-run guest and two-account acceptance on the deployed origin, including the
    cloud-save journeys and the Xylora-absence check.
@@ -223,38 +223,29 @@ PR #43 is now **MERGEABLE**. It was CONFLICTING because a parallel PR #44 merged
 into `main`; `4777493` merges `main` (`6e175ef`) into this branch. `origin/main`
 is an ancestor of the candidate, so no conflict resolution remains outstanding.
 
-Deployment checks at candidate `cc2a1d8`:
+Deployment checks at candidate `acf7b9f` (3 December 2026):
 
 | Check | Result | Reading |
 |---|---|---|
 | Vercel preview | **pass** | the application builds and deploys from this branch |
-| Workers Builds: geeglecom | **fail** | it fails on every PR branch head (`3bebd6f`, `f568314`, `d0bea7f`, `cc2a1d8`, `11c1655`) and **succeeds** on `main` `6e175ef` — project-wide branch configuration, unresolved |
-| Cloudflare Pages | **fail** | it fails identically on `main` `6e175ef`, so it is not caused by this branch |
+| Cloudflare Pages | **fail** | it fails identically on `main` `b136537` and on this head; the repository build is green without secrets and `wrangler deploy --dry-run` passes with the new `wrangler.jsonc`. The failure is only diagnosable in the Cloudflare dashboard |
+| Workers Builds: geeglecom | **absent** on the PR head, **succeeds** on `main` `b136537` | the project builds its production branch only; no PR-branch build exists to read |
+| Workers Builds: manhasset-instructure | **fail** | a different application in the same Cloudflare account; unrelated to this branch |
 
-`Workers Builds` fails on every pull-request branch head, not just this one, and
-succeeds on `main`. That pattern is consistent with the Cloudflare project
-building only its production branch, so it is a project-wide configuration item
-rather than a regression introduced by this branch. It must still not be waved
-through: reading the build log requires the Cloudflare dashboard.
+`wrangler.jsonc` now exists (assets-only, `dist`, SPA fallback) and its dry-run
+passes, so the earlier statement that the repository had no Worker config is
+historical. That does **not** explain the Pages failure: `scripts/generate-changelog.mjs`
+cannot fail a build, and the same build command succeeds locally.
 
-No repository cause was found: there is no `wrangler.toml`, `wrangler.jsonc`,
-`_headers` or `_redirects`, `scripts/generate-changelog.mjs` cannot fail a build,
-and the production build here is green with the same output shape. Owner action:
-open `Workers & Pages → geeglecom → production → builds` for the candidate SHA
-and read the failing step, and decide whether non-production branches should
-build at all.
-
-The repository carries no `wrangler.toml`, `wrangler.jsonc`, `_headers`,
-`_redirects` or Node version pin, so the Pages/Workers build settings live in the
-Cloudflare dashboard. Nothing in the repository can be repaired to fix the Pages
-check, and the check must not be deleted or disabled to hide it. Owner action:
-either retire the stale Cloudflare Pages project for `geegle-com` (Workers
-Builds already publishes the same site) or repoint it at the same build. This is
-a hosting decision, not a code change.
+Cloudflare Pages must be reported as **FAILED**, not "unverified". It is a
+pre-existing failing check on `main`, so it does not block a database review, but
+it does make PR #43's merge state `UNSTABLE` and it is an owner action: open
+`Workers & Pages → geeglecom → builds` for the failing SHA and read the build log,
+or retire the stale Pages project. Do not delete or disable the check.
 
 Unchanged and still gated on explicit owner authorization:
 
-- migrations `0001`–`0025` against production `oizdbkxnzwatytxcrvoo` (shared with
+- migrations `0001`–`0026` against production `oizdbkxnzwatytxcrvoo` (shared with
   an unrelated app; Geegle-scoped objects only);
 - the Geegle-scoped backup with owners, ACLs, policies, triggers, sequences,
   constraints, realtime membership and storage objects;

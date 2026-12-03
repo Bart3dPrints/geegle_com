@@ -11,7 +11,7 @@ deployment, merge to main or production write was performed.
 | Initial shared base | `cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059` (`run10/shared-base`) |
 | Worker branch integrated | `run10/player-cloud-saves` `6be63a588448369c292a1a6825abbe6669af753a` |
 | Main merged | `b136537` (PR #45 Firebase, PR #46 Cloudflare) on top of `6e175ef` (PR #44) |
-| Integration merge | `81db929` (cloud saves) + the main-hosting merge immediately after |
+| Integration merges | `d47ce40` (cloud saves) and `81db929` (main hosting, PR #45/#46) |
 
 The branch preserves the PR #44 player/history work, the minimal player,
 interactive backgrounds, startup preference, Xylora removal, browser history
@@ -35,7 +35,7 @@ the cloud-save branch could be integrated. See §7.
 | Storage content round-trip | `bash scripts/run10/storage-rehearsal.sh` | **8/8 PASS**, exit 0 |
 | Security audit | `scripts/run10/security-audit.sql` | **15/15 PASS**, 0 FAIL |
 | Attachment queue | `scripts/run10/attachments-db.sql` | **10/10 PASS**, 0 FAIL |
-| Compatibility gate, today's production | `node scripts/run10/check-schema-compat.mjs --catalog docs/run10/production-catalog.json` | **FAIL, 45 missing functions** (expected; proves the order) |
+| Compatibility gate, today's production | `node scripts/run10/check-schema-compat.mjs --catalog docs/run10/production-catalog.json` | **FAIL: 45 missing functions + 1 signature mismatch** (expected; proves the order) |
 | Compatibility gate, upgraded schema | same, `docs/run10/upgraded-catalog.json` | **PASS** (48/48 functions) |
 | Firebase workflow install | `npm ci --ignore-scripts --dry-run` | exit 0; lockfile in sync |
 
@@ -97,12 +97,14 @@ was not deployed.
 ## 5. Production compatibility and hosting
 
 - The frontend calls **48 RPCs**. Today's production exposes 37 Geegle functions,
-  so **45 required RPCs are missing**; deploying the frontend first would break
-  chat, notifications, collections, ratings and saves.
-- The gate is executable in both directions: it fails on the production catalog
-  and passes on the upgraded catalog. Limit: it compares dependency **names**,
-  not argument lists or columns, so it is a missing-object gate, not proof of
-  every call signature.
+  so **45 required names are absent** and one more is incompatible: the frontend
+  sends three parameters to `geegle_chat_send`, while production still has only
+  the two-parameter form. That is **46 incompatible dependencies**; deploying the
+  frontend first would break chat, notifications, collections, ratings and saves.
+- The gate checks names, tables and the literal argument count of each RPC call
+  (the widest call site is treated as the primary path, so an intentional legacy
+  retry does not mask a missing primary overload). It cannot see columns or
+  dynamic argument objects, so it is a dependency gate, not a full API contract.
 - Runtime fallbacks remain: cloud saves handle a missing `epoch` column and
   snapshot tables, library loads suppress missing-schema errors, and chat keeps
   a two-argument legacy send fallback.
@@ -113,9 +115,16 @@ was not deployed.
   `FIREBASE_SERVICE_ACCOUNT_CLAINK_A736F` and `VITE_SUPABASE_*` secrets and was
   **not run**. No check was disabled. The Worker config has no build step of its
   own; it serves an existing `dist`.
-- Active production references use `https://bartisawesome.livops.app`. The
-  deployed bundle is older than this branch and still contains Xylora; no
-  deployment was attempted.
+- The deployed origin is `https://bartisawesome.livops.app`; the source has no
+  hardcoded host. That deployment serves a bundle older than this branch and
+  still contains Xylora; no deployment was attempted.
+- **Cloudflare Pages is a failing check** (`FAILURE`) on this head and on `main`
+  `b136537`. Vercel passes. The repository build is green without secrets and the
+  new `wrangler.jsonc` passes `wrangler deploy --dry-run`, so the cause needs the
+  Cloudflare dashboard log. It is reported as FAILED, not unverified, and no
+  check was disabled. `Workers Builds: geeglecom` succeeds on `main` but has no
+  run on the PR head; the failing `manhasset-instructure` Worker is a different
+  application in the same account.
 
 ## 6. Authentication and isolation
 
@@ -170,9 +179,10 @@ was not deployed.
 | Controlled failure + committed-defect rollback with ledger | **VERIFIED** in isolation |
 | Migration matrix (clean, prod-shaped, data, legacy, failure, rollback) | **VERIFIED** (26/26, 15/15) |
 | Attachment completion/backoff/requeue/real RPC paths | **VERIFIED** at database level (10/10); true race, listing fault and browser dialog **IMPLEMENTED BUT UNVERIFIED** |
-| Frontend/schema compatibility guard | **VERIFIED** as a name-level gate (fails on production, passes on upgrade) |
-| Security: grants, RLS, definer paths, storage policies, isolation | **VERIFIED** (15/15) |
-| Firebase/Cloudflare deployment | **IMPLEMENTED BUT UNVERIFIED** (config inspected, install dry-run only; secrets and hosted deploy not exercised) |
+| Frontend/schema compatibility guard | **VERIFIED** for names, tables and literal argument counts (fails on production with 46 incompatibilities, passes on upgrade); columns/dynamic params not covered |
+| Security: grants, RLS, definer paths, storage-policy catalog, save-read/manager/anon behavior | **VERIFIED** (15/15); cross-account writes, storage-object access and session boundaries **NOT TESTED** |
+| Firebase deployment | **IMPLEMENTED BUT UNVERIFIED** (config inspected, install dry-run; the workflow now runs the production-env gate, but secrets/hosted deploy were not exercised) |
+| Cloudflare Pages / Workers Builds | **FAILED** (Pages fails on `main` and this head; Workers `geeglecom` succeeds on main, no PR run; unrelated Worker fails) — dashboard owner action |
 | Production migration / deployment | **BLOCKED** — owner authorization required; intentionally not executed |
 
 ## 10. Final verdict

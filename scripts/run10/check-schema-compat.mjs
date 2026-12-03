@@ -8,6 +8,11 @@
 // when a dependency is missing: deploying this frontend against that database
 // would produce "function not found" / "table not found" errors.
 //
+// RPCs are checked by name *and* by the number of parameters the caller passes
+// when the catalog records signatures. A name that exists only as a different
+// overload (the two-argument `geegle_chat_send` production still has) is a real
+// incompatibility, so it is reported separately instead of passing silently.
+//
 // The catalog is generated read-only (see docs/run10/database-reconciliation.md)
 // and contains no credentials. Run it twice in a release: once against the
 // current production catalog (expected to fail before the migration) and once
@@ -38,7 +43,48 @@ async function sourceFiles(dir) {
   return files;
 }
 
+/**
+ * RPC calls with a literal parameter object: `.rpc('name', { p_a: ..., ... })`.
+ * Returns the number of top-level keys. Calls that pass a variable are skipped:
+ * their shape cannot be known statically.
+ */
+function rpcCalls(text, file) {
+  const out = [];
+  const pattern = /\.rpc\(\s*['"]([a-z_0-9]+)['"]\s*/g;
+  let match;
+  while ((match = pattern.exec(text))) {
+    let i = pattern.lastIndex;
+    while (i < text.length && /\s/.test(text[i])) i += 1;
+    if (text[i] !== ',') continue;
+    i += 1;
+    while (i < text.length && /\s/.test(text[i])) i += 1;
+    if (text[i] !== '{') continue; // argument variable, not a literal
+    let depth = 0;
+    let keys = 0;
+    let quote = null;
+    let escaped = false;
+    for (let j = i; j < text.length; j += 1) {
+      const ch = text[j];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
+      if (ch === '{' || ch === '[' || ch === '(') depth += 1;
+      else if (ch === '}' || ch === ']' || ch === ')') {
+        depth -= 1;
+        if (depth === 0) break;
+      } else if (ch === ':' && depth === 1) keys += 1;
+    }
+    out.push({ name: match[1], args: keys, file });
+  }
+  return out;
+}
+
 const calls = new Map();
+const signatures = [];
 const tables = new Map();
 for (const file of await sourceFiles('src')) {
   const text = await readFile(file, 'utf8');
@@ -46,6 +92,7 @@ for (const file of await sourceFiles('src')) {
     if (!calls.has(match[1])) calls.set(match[1], new Set());
     calls.get(match[1]).add(file);
   }
+  signatures.push(...rpcCalls(text, file));
   for (const match of text.matchAll(/\.from\(\s*['"]([a-z_0-9]+)['"]/g)) {
     if (!tables.has(match[1])) tables.set(match[1], new Set());
     tables.get(match[1]).add(file);
@@ -55,22 +102,55 @@ for (const file of await sourceFiles('src')) {
 const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
 const availableFunctions = new Set(catalog.functions ?? []);
 const availableTables = new Set(catalog.tables ?? []);
+const availableSignatures = catalog.signatures ?? {};
 
 const missingFunctions = [...calls.keys()].filter((name) => !availableFunctions.has(name)).sort();
 const missingTables = [...tables.keys()].filter((name) => !availableTables.has(name)).sort();
 
+// One RPC may be called from more than one place, and an intentional legacy
+// fallback deliberately uses fewer parameters. The widest literal call is the
+// primary path: if the target has an overload for it, the dependency works.
+// `geegle_chat_send` is the case this exists for — the three-argument call must
+// be available, while the two-argument retry only runs when it is not.
+const callsByName = new Map();
+for (const call of signatures) {
+  if (call.args === 0) continue;
+  if (!callsByName.has(call.name)) callsByName.set(call.name, []);
+  callsByName.get(call.name).push(call);
+}
+const uniqueMismatches = [];
+for (const [name, callSites] of callsByName) {
+  const accepted = availableSignatures[name];
+  if (!accepted) continue; // not catalogued
+  const widest = Math.max(...callSites.map((call) => call.args));
+  if (!accepted.includes(widest)) {
+    uniqueMismatches.push({ name, calls: callSites, accepted, widest });
+  }
+}
+uniqueMismatches.sort((a, b) => a.name.localeCompare(b.name));
+
 console.log(`catalog: ${catalog.project ?? catalogPath} captured ${catalog.capturedAt ?? 'unknown'}`);
-console.log(`functions required: ${calls.size}; tables required: ${tables.size}`);
+console.log(`functions required: ${calls.size}; tables required: ${tables.size}; literal-arg RPC calls: ${signatures.length}`);
 console.log(`functions available: ${availableFunctions.size}; tables available: ${availableTables.size}`);
 
-if (missingFunctions.length === 0 && missingTables.length === 0) {
+if (missingFunctions.length === 0 && missingTables.length === 0 && uniqueMismatches.length === 0) {
   console.log('PASS  every frontend database dependency exists in the catalog');
   process.exit(0);
 }
 
-console.log(`FAIL  ${missingFunctions.length} missing function(s), ${missingTables.length} missing table(s)`);
+console.log(
+  `FAIL  ${missingFunctions.length} missing function(s), ${missingTables.length} missing table(s), ` +
+  `${uniqueMismatches.length} signature mismatch(es)`,
+);
 for (const name of missingFunctions) {
   console.log(`  function ${name}  <- ${[...calls.get(name)].join(', ')}`);
+}
+for (const mismatch of uniqueMismatches) {
+  console.log(
+    `  signature ${mismatch.name} is called with ${mismatch.widest} argument(s), ` +
+    `catalog overloads have [${mismatch.accepted.join(', ')}]  <- ` +
+    [...new Set(mismatch.calls.map((call) => `${call.file} (${call.args} params)`))].join(', '),
+  );
 }
 for (const name of missingTables) {
   console.log(`  table    ${name}  <- ${[...tables.get(name)].join(', ')}`);
