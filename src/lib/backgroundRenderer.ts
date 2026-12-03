@@ -58,6 +58,16 @@ const STATIC_ARCS = [
   { x: 0.88, y: 0.1, reach: 0.5, phase: 1.4 },
 ] as const;
 
+// Particle links fade with their length in three measured bands. Three strokes
+// keep every line in one path without an rgba string per pair, so the field
+// reads as depth rather than a flat mesh. The alphas are chosen for the
+// default neutral accent on both surfaces: present, never a web of light.
+const LINK_BANDS = [
+  { cut: 0.25, dark: 0.46, light: 0.34 },
+  { cut: 0.6, dark: 0.3, light: 0.22 },
+  { cut: 1, dark: 0.16, light: 0.12 },
+] as const;
+
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
@@ -330,30 +340,34 @@ export class BackgroundScene {
     }
 
     // Connections first, then the points. A point is always drawn on top of
-    // its own lines, so the field keeps a clear, structural read.
+    // its own lines, so the field keeps a clear, structural read. Each band is
+    // one path: a link is drawn in exactly the band its length falls into.
     context.lineWidth = 0.65;
-    context.strokeStyle = this.color((dark ? 0.3 : 0.24) * intensity);
-    context.beginPath();
-    for (let i = 0; i < this.particles.length; i += 1) {
-      const a = this.particles[i];
-      for (let j = i + 1; j < this.particles.length; j += 1) {
-        const b = this.particles[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const squared = dx * dx + dy * dy;
-        if (squared < connectionSquared) {
-          // Fade a link with its length: distant pairs cannot form a hard
-          // web across the whole viewport.
-          context.moveTo(a.x, a.y);
-          context.lineTo(b.x, b.y);
+    let lower = 0;
+    for (const band of LINK_BANDS) {
+      const upper = connectionSquared * band.cut;
+      context.strokeStyle = this.color((dark ? band.dark : band.light) * intensity);
+      context.beginPath();
+      for (let i = 0; i < this.particles.length; i += 1) {
+        const a = this.particles[i];
+        for (let j = i + 1; j < this.particles.length; j += 1) {
+          const b = this.particles[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const squared = dx * dx + dy * dy;
+          if (squared >= lower && squared < upper) {
+            context.moveTo(a.x, a.y);
+            context.lineTo(b.x, b.y);
+          }
         }
       }
+      context.stroke();
+      lower = upper;
     }
-    context.stroke();
 
     for (const particle of this.particles) {
       const twinkle = still ? 1 : 0.8 + Math.sin(time * 0.0011 + particle.phase) * 0.2;
-      context.fillStyle = this.color((dark ? 0.7 : 0.58) * intensity * particle.depth);
+      context.fillStyle = this.color((dark ? 0.9 : 0.7) * intensity * particle.depth);
       context.beginPath();
       context.arc(particle.x, particle.y, particle.r * twinkle, 0, TAU);
       context.fill();
