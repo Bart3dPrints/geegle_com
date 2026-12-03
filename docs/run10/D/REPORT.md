@@ -9,7 +9,7 @@ All code, browser evidence and benchmark files are on
 | --- | --- |
 | Branch | `run10/library-appearance-performance` |
 | Shared base | `cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059` |
-| Verified code checkpoint | `bf157bc4f3aca94a054640b258c6f829c2aa3b66` |
+| Verified code checkpoint | `9e8de57bc9e669312062646febf121b150ac76eb` |
 | Production touched | No |
 | Migrations added | No |
 | Production/QA data changed | No |
@@ -70,7 +70,10 @@ reported with the delivery.
 - The handwritten wordmark was not recreated. The existing 18-path SVG remains.
 - The Preferences toggle is visible, checked by default and writes
   `geegle-startup-animation` immediately.
-- Disabled and reduced-motion reloads mount no startup node at all.
+- Disabled and reduced-motion reloads mount no startup node at all. The switch
+  is seeded from the device mirror before the first render, a failed account
+  read falls back to that mirror, and an unlock before the account value arrives
+  skips the sequence rather than guessing.
 - All 22 theme presets were selected through the real picker and applied live.
   Gray, white and black resolve to distinct surfaces.
 - Day/night automation, midnight/DST transitions and manual override continue to
@@ -89,8 +92,10 @@ reported with the delivery.
 - Collections: owner/contributor policy now comes from actual membership rows,
   never the list RPC's `role` field (which calls every viewer a contributor).
   Only collections the account can edit are offered in the game information menu.
-- Notes and nicknames: a rejected write now throws, clears the success tick and
-  shows a field-level `role="alert"` instead of pretending to save.
+- Notes and nicknames: a rejected write or an invalid value now throws, clears
+  the success tick and shows a field-level `role="alert"` instead of pretending
+  to save. Each field owns its error, so a note failure cannot print under the
+  nickname input.
 - Information menu: height and top are clamped to the viewport, including a
   1000×420 viewport; opening it never mounts a game iframe; guests see the
   sign-in restriction. The dialog now takes focus on open, traps Tab, and
@@ -153,7 +158,7 @@ reported with the delivery.
 | 3 | One renderer, pause/resume, hidden tab, disabled stop | **VERIFIED** | Shared `BackgroundScene`; game pause, simulated visibility pause and resume checks |
 | 3 | DPR/density caps, listener/frame cleanup | **VERIFIED (CODE + HARNESS)** | 1.5 DPR, 110 particles, 190 stars; disposal stops RAF and removes listeners |
 | 3 | No click interception | **VERIFIED** | `pointer-events: none`, `elementFromPoint` outside host, menu opens normally |
-| 3 | Real rendering overhead | **VERIFIED (DESKTOP CHROMIUM)** | 0.01–0.30 ms average draw, 24 frames each, 1440×900 |
+| 3 | Real rendering overhead | **VERIFIED (DESKTOP CHROMIUM)** | 0.01–0.24 ms average draw, 60 frames after a 6-frame warm-up, 1366×768 at DPR 1.5 |
 | 4 | Startup wordmark, visible toggle, default on, disabled/reduced skip | **VERIFIED** | 18 SVG paths, 760×305 painted wordmark; toggle screenshot and storage write; no node mounted when off/reduced |
 | 4 | Startup account persistence, switching, cross-device | **BLOCKED** | Same missing isolated QA account |
 | 5 | All 22 themes applied and distinct | **VERIFIED** | All 22 selected in the real picker; 22 distinct `background|accent` pairs; applied/selected ids correct |
@@ -162,7 +167,7 @@ reported with the delivery.
 | 5 | Wallpaper upload/removal | **VERIFIED** | Run 7F appearance suite |
 | 5 | Wallpaper cross-device sync | **BLOCKED** | No isolated QA account |
 | 5 | Landing customization, clock/date preserved | **VERIFIED (REGRESSION)** | Existing Run 7F/9 suites and landing checks remain green; no landing code changed |
-| 6 | Ratings 1–5, update/remove, aggregate, persistence | **BLOCKED (LIVE)** | Rating RPC paths and guest restriction are present and unit-covered; no authenticated QA session to exercise writes |
+| 6 | Ratings 1–5, update/remove, aggregate, persistence | **BLOCKED (LIVE)** | Guest restriction verified; aggregate and sort unit-tested. `rateGame`/`clearRating` writes have no authenticated session, so they are not claimed |
 | 6 | Menu inside viewport, no accidental launch | **VERIFIED** | 1440×900 and 1000×420; no iframe on open |
 | 6 | Guest restrictions, Escape/focus | **VERIFIED** | "Sign in to rate games."; dialog receives focus, 24 Tab presses stay inside, Escape returns focus to the Details button |
 | 7 | Favorites | **VERIFIED** | Browser toggle, storage, reload survival, removal |
@@ -207,7 +212,7 @@ Run from `.run10d` unless noted.
 npm run typecheck                    -> exit 0
 npm run lint                         -> exit 0, 0 errors, 3 pre-existing warnings
 bun test tests                       -> 462 pass, 6 skip, 0 fail (468 tests, 67 files)
-npm run build                        -> exit 0; entry index-*.js 1,122.05 kB, gzip 314.09 kB
+npm run build                        -> exit 0; entry index-*.js 1,122.19 kB, gzip 314.17 kB
 node scripts/qa/run10d-catalog.mjs   -> exit 0; report written
 node scripts/qa/run10d-backgrounds.mjs -> exit 0; 12 scene PNGs + 6 app PNGs
 node scripts/qa/run7f-appearance.mjs -> exit 0; no console errors
@@ -228,30 +233,31 @@ used `vite` on `127.0.0.1:57123`.
 All runs use Chromium, 1366×768, 6× CPU throttle, 60 ms RTT and a constrained
 download profile. They are simulated low-end conditions, not a Chromebook.
 
-| Metric | Run 7A reference | Run 10D before lazy registry | Run 10D final (median of 3) |
+| Metric | Run 7A reference | Run 10D pre-optimisation | Run 10D final (median of 3) |
 | --- | ---: | ---: | ---: |
-| Entry JS transfer | 304,850 B | 321,278 B | **314,393 B** |
-| Overlay paint | 157 ms | 120 ms | **108 ms** |
-| First card | 392 ms | 378 ms | **395 ms** |
-| Interactive library | 488 ms | 421 ms | **410 ms** |
-| Longest main-thread task | 88 ms | 66 ms | **63 ms** |
-| Mounted cards (entry) | ~? | 63 | **63** |
+| Entry JS transfer | 304,850 B | 321,278 B | **314,470 B** |
+| Overlay paint | 157 ms | 120 ms | **97 ms** |
+| First card | 392 ms | 412 ms | **384 ms** |
+| Interactive library | 488 ms | 435 ms | **400 ms** |
+| Longest main-thread task | 88 ms | 69 ms | **57 ms** |
+| Mounted cards (entry) | — | 63 | **63** |
 | Maximum mounted while scrolling | ~132 | 132 | **132** |
-| Search typing | — | 29–43 ms | **28–46 ms** |
+| Search typing | — | 31–39 ms | **27–41 ms** |
 | Heap after scroll | — | 10 MB | **10 MB** |
 | Console errors | 0 | 0 | **0** |
 
-Final runs: `scripts/perf/results/final4-{a,b,c}.json` at code head `bf157bc`.
+Final runs: `scripts/perf/results/final5-{a,b,c}.json` at code head `9e8de57`.
 Pre-optimisation checkpoint: `run10d.json`. Reference: `final-audit.json`.
-The final entry is 314,393 B (314.4 kB) as measured by the harness; Run 9 was
-~317 kB. It is 9.5 kB above the Run 7A reference and ~2.6 kB below Run 9.
+The final entry is 314,470 B (314.5 kB) as measured by the harness; Run 9 was
+~317 kB. It is 9.6 kB above the Run 7A reference and ~2.5 kB below Run 9.
 The regression against Run 7A is reported rather than hidden; the additional
 features (22 themes, interactive background, cloud/account surfaces) account for
 the difference.
 
-Background drawing itself is cheap: 0.01 ms (grid) to 0.30 ms (static) per
-frame at 1440×900, measured over 24 frames per preset in
-`docs/evidence/run10/backgrounds.json`.
+Background drawing itself is cheap: 0.01 ms (grid) to 0.24 ms (static) per
+frame at 1366×768 with the DPR capped at 1.5, measured over 60 frames after a
+6-frame warm-up in `docs/evidence/run10/backgrounds.json`. Static is redrawn
+for each benchmark frame; in the app it draws only when its settings change.
 
 ## 5. Catalog findings
 
@@ -263,9 +269,9 @@ frame at 1440×900, measured over 24 frames per preset in
   `clkengriffeyjr`, `clu-can-t-believe`, `clgdwaveover100mb`,
   `clprecisionclient`, `clundertale-gameboy-1`.
 - **Wrappers:** 474 HTML wrappers, all Ruffle-based; 0 missing declared targets
-  after resolving absolute and external-base targets. 471 absolute/external,
-  3 relative under external bases. External URLs were not fetched, so this is
-  target-resolution coverage, not proof of live CDN availability.
+  after resolving absolute and external-base targets. All 474 resolve through
+  an absolute URL or an external `<base href>`. External URLs were not fetched,
+  so this is target-resolution coverage, not proof of live CDN availability.
 - **Repaired wrappers:** `clpeggle.html`, `clgangstabean2.html`,
   `clnickelodeonsuperbrawl2.html` (placeholder embed source now matches the
   movie parameter).
@@ -292,7 +298,7 @@ frame at 1440×900, measured over 24 frames per preset in
 
 ## 6. Evidence and screenshots
 
-- `docs/evidence/run10/audit.json` — 17 browser checks and 15 screenshots.
+- `docs/evidence/run10/audit.json` — 18 browser checks and 15 screenshots.
 - `docs/evidence/run10/backgrounds.json` — control matrix and draw timings.
 - `docs/evidence/run10/catalog.json` — full recomputed catalog report.
 - `docs/evidence/run10/backgrounds/*.png` — dark/light renderer captures and
@@ -302,7 +308,7 @@ frame at 1440×900, measured over 24 frames per preset in
   mobile tutorial card.
 - `docs/evidence/run10/themes/` and `scripts/qa/shots-run7f/` — day/night,
   gray/white/black and automated appearance captures.
-- `scripts/perf/results/final4-*.json` — final low-end runs at `bf157bc`.
+- `scripts/perf/results/final5-*.json` — final low-end runs at `9e8de57`.
 
 ## 7. Blocked and unverified
 
@@ -330,6 +336,10 @@ These are not claimed as working:
    games, so “correct descriptions” cannot be verified without fabricating it.
    Names and aliases are covered by the catalog/search tests. This is recorded
    as a content gap for the owner, not silently filled.
+8. **Inherited Soundboard app.** `Soundboard` is still present in `src/App.tsx`
+   and its wrapper loads external ad scripts, but it comes from the shared base
+   `cc2a1d8`; Run 10D neither restored nor removed it. Removing a shipped app is
+   an owner product decision, so it is recorded here rather than changed.
 
 ## 8. Integration instructions for Worker A
 
@@ -354,5 +364,6 @@ These are not claimed as working:
 6. Do not restore Xylora, Bull-33, Sandstone proxy shells, Soundboard,
    inactivity-based account deletion or the canceled layout editor. The catalog
    report deliberately keeps Sandstone's raw rows but the app excludes them.
+   Soundboard remains inherited from the base; removing it needs owner approval.
 7. Before shipping, run the authenticated flows from section 7 against the
    isolated QA project. Those are the only remaining acceptance gaps.
