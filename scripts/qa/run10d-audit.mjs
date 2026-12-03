@@ -611,6 +611,36 @@ await check('guest favorites toggle and survive a reload', async () => {
   return { id, saved: true, survivedReload: true, cleared: true };
 });
 
+await check('queue accepts two games and reorders them', async () => {
+  const { context, page } = await open();
+  await enter(page);
+  const addToQueue = async (query) => {
+    await searchFor(page, query);
+    const card = page.locator('[data-card]').first();
+    await card.locator('[data-card-info-button]').click();
+    const menu = page.locator('[data-info-menu]');
+    await menu.waitFor({ state: 'visible', timeout: 5000 });
+    await menu.getByRole('button', { name: 'Add to queue' }).click();
+    await page.keyboard.press('Escape');
+    await menu.waitFor({ state: 'hidden', timeout: 5000 });
+  };
+  await addToQueue('2048 Cupcakes');
+  await addToQueue('2048');
+
+  await page.locator('[data-tutorial="queue-open"]').click();
+  const list = page.locator('ol[aria-label="Queued games, in order"]');
+  await list.waitFor({ state: 'visible', timeout: 5000 });
+  const before = await list.locator('li').allInnerTexts();
+  assert.equal(before.length, 2, 'both games are in the queue');
+  assert.match(before[0], /2048 Cupcakes/);
+  await page.getByRole('button', { name: 'Move 2048 earlier' }).click();
+  await page.waitForTimeout(200);
+  const after = await list.locator('li').allInnerTexts();
+  assert.match(after[0], /^1\s*2048\b/, 'the moved game is now first');
+  await context.close();
+  return { before, after };
+});
+
 await check('all 22 theme presets apply distinct site tokens', async () => {
   const ids = [
     'neutral', 'blue', 'sky', 'red', 'green', 'yellow', 'orange', 'purple', 'pink',

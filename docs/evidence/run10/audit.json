@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:41730/",
-  "startedAt": "2026-12-03T21:41:42.096Z",
+  "startedAt": "2026-12-03T22:05:55.304Z",
   "checks": {
     "interactive background controls, persistence and guest reload": {
       "before": 0,
@@ -19,15 +19,15 @@
     },
     "six presets draw in the app and are captured": {
       "particles": {
-        "ink": 1978,
+        "ink": 2334,
         "bytes": 1296000
       },
       "aurora": {
-        "ink": 119525,
+        "ink": 119257,
         "bytes": 1296000
       },
       "contour": {
-        "ink": 7532,
+        "ink": 7525,
         "bytes": 1296000
       },
       "grid": {
@@ -35,7 +35,7 @@
         "bytes": 1296000
       },
       "starfield": {
-        "ink": 395,
+        "ink": 385,
         "bytes": 1296000
       },
       "static": {
@@ -45,12 +45,12 @@
     },
     "reduced motion and the weak-device still frame": {
       "still": "true",
-      "ink": 2112
+      "ink": 1997
     },
     "hidden tabs and low-capacity devices stop the frame loop": {
       "hiddenPaused": true,
       "weak": "true",
-      "ink": 2127
+      "ink": 2392
     },
     "startup animation is on by default, skippable, and respects reduced motion": {
       "wordmarkPaths": 18,
@@ -98,7 +98,7 @@
       "query": "bloons"
     },
     "background pauses for a game and resumes after exit": {
-      "pausedFrame": 3176965558,
+      "pausedFrame": 4161099193,
       "resumed": true,
       "query": "2048",
       "recent": [
@@ -141,6 +141,16 @@
       "survivedReload": true,
       "cleared": true
     },
+    "queue accepts two games and reorders them": {
+      "before": [
+        "1\n2048 Cupcakes\n↑\n↓",
+        "2\n2048\n↑\n↓"
+      ],
+      "after": [
+        "1\n2048\n↑\n↓",
+        "2\n2048 Cupcakes\n↑\n↓"
+      ]
+    },
     "all 22 theme presets apply distinct site tokens": {
       "sampled": 22,
       "distinct": 22,
@@ -155,7 +165,7 @@
         "blue": {
           "applied": "blue",
           "selected": "blue",
-          "bg": "rgb(248, 248, 249)",
+          "bg": "rgb(248, 248, 250)",
           "card": "hsl(217 24% 100%)",
           "accent": "#2563eb"
         },
@@ -169,7 +179,7 @@
         "red": {
           "applied": "red",
           "selected": "red",
-          "bg": "rgb(249, 248, 249)",
+          "bg": "rgb(249, 248, 248)",
           "card": "hsl(0 22% 100%)",
           "accent": "#dc2626"
         },
@@ -183,7 +193,7 @@
         "yellow": {
           "applied": "yellow",
           "selected": "yellow",
-          "bg": "rgb(250, 249, 247)",
+          "bg": "rgb(249, 250, 247)",
           "card": "hsl(45 26% 100%)",
           "accent": "#ca8a04"
         },
@@ -232,14 +242,14 @@
         "navy": {
           "applied": "navy",
           "selected": "navy",
-          "bg": "rgb(246, 247, 251)",
+          "bg": "rgb(247, 247, 251)",
           "card": "hsl(222 40% 100%)",
           "accent": "#1e3a8a"
         },
         "lime": {
           "applied": "lime",
           "selected": "lime",
-          "bg": "rgb(247, 249, 249)",
+          "bg": "rgb(248, 249, 248)",
           "card": "hsl(90 24% 100%)",
           "accent": "#65a30d"
         },
@@ -253,21 +263,21 @@
         "lavender": {
           "applied": "lavender",
           "selected": "lavender",
-          "bg": "rgb(248, 248, 250)",
+          "bg": "rgb(249, 248, 250)",
           "card": "hsl(275 30% 100%)",
           "accent": "#7c3aed"
         },
         "rose": {
           "applied": "rose",
           "selected": "rose",
-          "bg": "rgb(250, 247, 248)",
+          "bg": "rgb(250, 247, 249)",
           "card": "hsl(350 26% 100%)",
           "accent": "#e11d48"
         },
         "brown": {
           "applied": "brown",
           "selected": "brown",
-          "bg": "rgb(250, 248, 248)",
+          "bg": "rgb(250, 248, 247)",
           "card": "hsl(28 18% 100%)",
           "accent": "#92400e"
         },
@@ -281,21 +291,21 @@
         "gray": {
           "applied": "gray",
           "selected": "gray",
-          "bg": "rgb(234, 234, 233)",
+          "bg": "rgb(231, 231, 231)",
           "card": "hsl(0 0% 96%)",
           "accent": "#525252"
         },
         "white": {
           "applied": "white",
           "selected": "white",
-          "bg": "rgb(242, 242, 242)",
+          "bg": "rgb(238, 238, 238)",
           "card": "hsl(210 4% 100%)",
           "accent": "#1f2937"
         },
         "black": {
           "applied": "black",
           "selected": "black",
-          "bg": "rgb(243, 243, 243)",
+          "bg": "rgb(244, 244, 244)",
           "card": "hsl(0 0% 99.5%)",
           "accent": "#0a0a0a"
         }
@@ -342,5 +352,5 @@
   ],
   "consoleErrors": [],
   "failures": [],
-  "finishedAt": "2026-12-03T21:43:14.301Z"
+  "finishedAt": "2026-12-03T22:07:27.627Z"
 }
