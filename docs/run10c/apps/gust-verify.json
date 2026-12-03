@@ -1,6 +1,201 @@
 {
   "engine": "chromium",
   "dir": "/Users/hobartwang/Downloads/freebuff-gust-kriion-everythingle",
-  "ranAt": "2026-12-03T20:51:41.234Z",
-  "results": []
+  "ranAt": "2026-12-03T20:54:49.498Z",
+  "results": [
+    {
+      "file": "everythingle-gust.html",
+      "label": "Everythingle",
+      "url": "file:///Users/hobartwang/Downloads/freebuff-gust-kriion-everythingle/everythingle-gust.html",
+      "checks": {
+        "overlayCleared": true,
+        "overlaySeconds": 2,
+        "error": false,
+        "errorText": null,
+        "libcurl": "undefined",
+        "frameSrcScheme": "blob",
+        "oneFrame": true,
+        "iframeTotal": 2,
+        "chromeHidden": {
+          "titlebar": true,
+          "navbar": true,
+          "omnibox": false,
+          "overflow": "hidden",
+          "scroll": [
+            1280,
+            800
+          ],
+          "viewport": [
+            1280,
+            800
+          ]
+        },
+        "frameRect": [
+          0,
+          0,
+          1280,
+          800
+        ],
+        "frameFillsViewport": true,
+        "frameTitle": "Everythingle – Unlimited Wordle, Globle, Worldle & More",
+        "frameTitleMatches": true,
+        "interaction": {
+          "step": "Wordle opened",
+          "rows": 6,
+          "title": "Wordle Unlimited – Free Wordle With No Daily Limit | Everythingle",
+          "url": "blob:null/8353ab27-cce7-40d6-93cd-38b9cf18eed4"
+        },
+        "frameTitleAfter": "Wordle Unlimited – Free Wordle With No Daily Limit | Everythingle",
+        "directDestinationRequests": [],
+        "consoleErrors": [
+          "Loading the image 'https://everythingle.com/favicon.ico?v=2' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+          "Loading the image 'https://everythingle.com/icon-192.png?v=2' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+          "Loading the image 'https://everythingle.com/favicon.svg?v=2' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+          "Loading the image 'https://everythingle.com/apple-touch-icon.png?v=2' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+          "Loading the image 'https://everythingle.com/games/wordle/favicon-32.png' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+          "Loading the image 'https://everythingle.com/games/wordle/apple-touch-icon.png' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked."
+        ]
+      },
+      "markup": {
+        "bakedToken": false,
+        "dtoken": false,
+        "discordApi": false,
+        "gateway": false
+      }
+    },
+    {
+      "file": "krillion-gust.html",
+      "label": "Krillion",
+      "url": "file:///Users/hobartwang/Downloads/freebuff-gust-kriion-everythingle/krillion-gust.html",
+      "checks": {
+        "overlayCleared": true,
+        "overlaySeconds": 2,
+        "error": false,
+        "errorText": null,
+        "libcurl": "undefined",
+        "frameSrcScheme": "blob",
+        "oneFrame": true,
+        "iframeTotal": 2,
+        "chromeHidden": {
+          "titlebar": true,
+          "navbar": true,
+          "omnibox": false,
+          "overflow": "hidden",
+          "scroll": [
+            1280,
+            800
+          ],
+          "viewport": [
+            1280,
+            800
+          ]
+        },
+        "frameRect": [
+          0,
+          0,
+          1280,
+          800
+        ],
+        "frameFillsViewport": true,
+        "frameTitle": "Krillion – The Free Rare-Answer Trivia Game | Daily Dive",
+        "frameTitleMatches": true,
+        "interaction": {
+          "step": "start pressed",
+          "prompt": null
+        },
+        "frameTitleAfter": "Krillion – The Free Rare-Answer Trivia Game | Daily Dive",
+        "directDestinationRequests": [
+          "https://krillion.cc/_next/static/media/591c50bbc7585aef-s.p.2tcyrya9o07vu.woff2",
+          "https://krillion.cc/icon.svg",
+          "https://krillion.cc/_next/static/chunks/3r_wi5swqt_uq.js"
+        ],
+        "consoleErrors": [
+          "Loading the font 'https://krillion.cc/_next/static/media/591c50bbc7585aef-s.p.2tcyrya9o07vu.woff2' violates the following Content Security Policy directive: \"font-src 'self' data: blob: https://fonts.",
+          "Loading the image 'https://krillion.cc/icon.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+          "Loading the script 'https://krillion.cc/_next/static/chunks/3r_wi5swqt_uq.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:\". N",
+          "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-9HW1TWE85T' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:\". N",
+          "Loading the script 'https://analytics.faceless-reels.io/js/pa-QP4QQCH1DTPjjIebiLl4n.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:",
+          "Loading the image 'https://krillion.cc/icon.svg?icon.3c_abco16_frk.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked."
+        ]
+      },
+      "markup": {
+        "bakedToken": false,
+        "dtoken": false,
+        "discordApi": false,
+        "gateway": false
+      }
+    },
+    {
+      "file": "krillion-backup-gust.html",
+      "label": "Krillion Backup",
+      "url": "file:///Users/hobartwang/Downloads/freebuff-gust-kriion-everythingle/krillion-backup-gust.html",
+      "checks": {
+        "overlayCleared": true,
+        "overlaySeconds": 2,
+        "error": false,
+        "errorText": null,
+        "libcurl": "undefined",
+        "frameSrcScheme": "blob",
+        "oneFrame": true,
+        "iframeTotal": 2,
+        "chromeHidden": {
+          "titlebar": true,
+          "navbar": true,
+          "omnibox": false,
+          "overflow": "hidden",
+          "scroll": [
+            1280,
+            800
+          ],
+          "viewport": [
+            1280,
+            800
+          ]
+        },
+        "frameRect": [
+          0,
+          0,
+          1280,
+          800
+        ],
+        "frameFillsViewport": true,
+        "frameTitle": "Krillion Unlimited: Free Unlimited Krillion Game · Dive #94",
+        "frameTitleMatches": true,
+        "interaction": {
+          "step": "DIVE IN pressed",
+          "prompt": "PROMPT 1/7"
+        },
+        "frameTitleAfter": "Krillion Unlimited: Free Unlimited Krillion Game · Dive #94",
+        "directDestinationRequests": [
+          "https://krillionunlimited.org/fonts/nunito-latin.woff2",
+          "https://krillionunlimited.org/fonts/Jersey15-Regular.ttf"
+        ],
+        "consoleErrors": [
+          "Loading the image 'https://krillionunlimited.org/favicon.png' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+          "Loading the image 'https://krillionunlimited.org/icon.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+          "Loading the image 'https://krillionunlimited.org/apple-touch-icon.png' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+          "Loading the font 'https://krillionunlimited.org/fonts/nunito-latin.woff2' violates the following Content Security Policy directive: \"font-src 'self' data: blob: https://fonts.gstatic.com https://cdnjs",
+          "Loading the font 'https://krillionunlimited.org/fonts/Jersey15-Regular.ttf' violates the following Content Security Policy directive: \"font-src 'self' data: blob: https://fonts.gstatic.com https://cdn"
+        ]
+      },
+      "markup": {
+        "bakedToken": false,
+        "dtoken": false,
+        "discordApi": false,
+        "gateway": false
+      }
+    },
+    {
+      "test": "relay blocked",
+      "url": "file:///Users/hobartwang/Downloads/freebuff-gust-kriion-everythingle/everythingle-gust.html",
+      "errorShown": true,
+      "errorText": "This launcher could not start Everythingle. The proxy did not produce a page within 100 seconds. The WISP relay may be unreachable from this network. Reload to retry. No direct fallback was used.",
+      "removed": false,
+      "overlaySeconds": 100,
+      "remainedOnLauncher": true,
+      "frameSrcEmpty": false,
+      "directRequests": [],
+      "iframeCount": 2
+    }
+  ]
 }

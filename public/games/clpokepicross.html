@@ -80,7 +80,8 @@
       function startGame() {
         document.getElementById("game").style.display = "block";
         document.getElementById("startButton").style.display = "none";
-        EJS_player = "#game";
+        EJS_defaultOptions = { 'save-state-location': 'browser' };
+          EJS_player = "#game";
         EJS_core = "gba";
         EJS_color = "#000000";
         EJS_startOnLoaded = true;
