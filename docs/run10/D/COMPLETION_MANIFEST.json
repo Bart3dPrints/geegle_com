@@ -71,7 +71,7 @@
   "commands": [
     { "command": "npm run typecheck", "result": "exit 0" },
     { "command": "npm run lint", "result": "exit 0; 0 errors, 3 pre-existing warnings" },
-    { "command": "bun test tests", "result": "462 pass, 6 skip, 0 fail (468 tests, 67 files)" },
+    { "command": "bun test tests", "result": "463 pass, 6 skip, 0 fail (469 tests, 67 files)" },
     { "command": "npm run build", "result": "exit 0; entry gzip 314.16 kB" },
     { "command": "BASE=http://127.0.0.1:41730/ node scripts/qa/run10d-audit.mjs", "result": "18 checks, 0 failures, 0 console errors, 15 screenshots" },
     { "command": "node scripts/qa/run10d-backgrounds.mjs", "result": "exit 0; 6 presets x light/dark, 6 in-app captures" },

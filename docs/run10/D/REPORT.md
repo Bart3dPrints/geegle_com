@@ -186,11 +186,11 @@ reported with the delivery.
 | 8 | Duplicate builds / titles | **INVESTIGATED** | 12 title groups; 3 same-build duplicate imports preserved; no deletion |
 | 8 | Five missing launch files / three incorrect SWFs | **VERIFIED (DECLARED TARGETS)** | Exactly 5 unresolved launch files remain; 3 placeholder SWF embeds and 3 dead `$1` Ruffle loads repaired. All 474 wrappers declare a local or absolute-external target. External CDN reachability was not network-tested. |
 | 8 | Missing / placeholder artwork | **VERIFIED** | 0 broken indexed files; 25 games intentionally fall back to the neutral icon |
-| 8 | Categories and aliases | **VERIFIED (NO REGRESSION)** | 0 uncategorized shipped rows; aliases/search tests and the 462-test suite pass |
+| 8 | Categories and aliases | **VERIFIED (NO REGRESSION)** | 0 uncategorized shipped rows; aliases/search tests and the 469-test suite pass |
 | 8 | Descriptions | **GAP (HONESTLY IDENTIFIED)** | 0 of 2,680 legacy rows carry a description; only 3 curated apps do, and the info menu intentionally does not render them. No copy was fabricated. |
 | 9 | BTD5 ranks Bloons TD 5 first | **VERIFIED** | Real search shows `Bloons TD 5` first |
 | 9 | Query/filter preserved across grid/list and player exit | **VERIFIED** | Audit keeps `2048` and the Puzzle category after player exit; grid/list and sort checks |
-| 9 | Aliases, short queries, relevance | **VERIFIED (UNIT)** | Existing search-index tests in the 462-test suite |
+| 9 | Aliases, short queries, relevance | **VERIFIED (UNIT)** | Existing search-index tests in the 469-test suite |
 | 10 | Familiar navigation, no redesign | **VERIFIED (VISUAL)** | Dock, tabs, cards and headings unchanged; only renderer and targeted menu/settings work |
 | 10 | Typography, spacing, contrast, hierarchy | **VERIFIED (VISUAL)** | Theme, background and surface captures (chat, friends, notifications, collections, player in dark/light); contrast thresholds in Run 7F/Run 4 suites |
 | 11 | Tutorial start/skip/next/back/replay/section replay | **VERIFIED** | `run7f-tutorial.mjs`: 15/15 library steps, 45 total, no disabled replays |
@@ -213,7 +213,7 @@ Run from `.run10d` unless noted.
 ```text
 npm run typecheck                    -> exit 0
 npm run lint                         -> exit 0, 0 errors, 3 pre-existing warnings
-bun test tests                       -> 462 pass, 6 skip, 0 fail (468 tests, 67 files)
+bun test tests                       -> 463 pass, 6 skip, 0 fail (469 tests, 67 files)
 npm run build                        -> exit 0; entry index-*.js 1,122.15 kB, gzip 314.16 kB
 node scripts/qa/run10d-catalog.mjs   -> exit 0; report written
 node scripts/qa/run10d-backgrounds.mjs -> exit 0; 12 scene PNGs + 6 app PNGs
