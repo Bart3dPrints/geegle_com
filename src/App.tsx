@@ -49,6 +49,12 @@ import {
   saveReleaseAcknowledged,
   type AppearanceSettings,
 } from './lib/userData';
+import {
+  acceptStartupValue,
+  beginStartupLoad,
+  markStartupTouched,
+  type StartupLoadState,
+} from './lib/startupPreference';
 import { FOOTER_TEXT, SITE_TITLE } from './lib/brand';
 /** Wraps a lazily loaded feature so its chunk loads on first use, not at boot. */
 function deferred<P extends object>(Component: ComponentType<P>) {
@@ -443,9 +449,8 @@ export default function App() {
   const [startupStage, setStartupStage] = useState<'off' | 'wordmark' | 'reveal'>('off');
   const startupTimer = useRef<number | undefined>(undefined);
   // A slow account read must not overwrite a switch the visitor just used.
-  // The ref resets only when the account changes, not on every settings retry.
-  const startupTouched = useRef(false);
-  const startupOwner = useRef<string | null | undefined>(undefined);
+  // The decision state resets only when the account changes, not on retries.
+  const startupLoad = useRef<StartupLoadState>({ owner: undefined, touched: false });
   // The catalog is mounted only after the startup overlay has had a painted
   // frame. Mounting 2,700 cards in the same commit as the wordmark is what used
   // to turn the unlock into a multi-second gray screen.
@@ -498,10 +503,7 @@ export default function App() {
     // Notifications belong to the account that was signed in.
     setUnreadSummary({ publicUnread: 0, privateUnread: 0 });
     const startupAccount = userId ?? null;
-    if (startupOwner.current !== startupAccount) {
-      startupOwner.current = startupAccount;
-      startupTouched.current = false;
-    }
+    startupLoad.current = beginStartupLoad(startupLoad.current, startupAccount);
     if (auth.loading) return;
     let cancelled = false;
     void Promise.all([
@@ -524,12 +526,18 @@ export default function App() {
       const saved = savedAppearance.data ?? DEFAULT_APPEARANCE_SETTINGS;
       setAppearance(saved);
       if (savedShortcut.data) setShortcut(savedShortcut.data);
-      // If the visitor used the switch while this read was in flight, their
-      // choice wins; otherwise accept the account value and mirror it locally.
-      if (!startupTouched.current) {
-        const startupValue = startup.data !== false;
-        setStartupAnimation(startupValue);
-        if (startup.ok) rememberStartupAnimationLocal(startupValue);
+      // If the visitor used the switch while this read was in flight, or the
+      // response belongs to a previous account, their choice wins; otherwise
+      // accept the account value and mirror it locally.
+      const accepted = acceptStartupValue(
+        startupLoad.current,
+        startupAccount,
+        startup.ok,
+        startup.data !== false,
+      );
+      if (accepted !== null) {
+        setStartupAnimation(accepted);
+        rememberStartupAnimationLocal(accepted);
       }
       const t = saved.mode !== 'system' ? saved.mode : savedTheme.data;
       setTheme(t === 'dark' || t === 'light' ? t : 'system');
@@ -919,6 +927,14 @@ export default function App() {
   // reload, tab change or account switch reaches it. The stage is set in the
   // same event as the view switch, so React commits one frame and the library
   // is never painted before the wordmark.
+  // One transition into the wordmark: openLibrary and the one-shot entry
+  // unlock both use it, so the two entry paths cannot drift apart.
+  const beginStartupStage = useCallback(() => {
+    window.clearTimeout(startupTimer.current);
+    setContentReady(false);
+    setStartupStage('wordmark');
+  }, []);
+
   const startStartup = useCallback(() => {
     // A password unlock queued by the entry gate is this same visit; consume it
     // so the sequence cannot play a second time.
@@ -928,13 +944,11 @@ export default function App() {
       setContentReady(true);
       return;
     }
-    window.clearTimeout(startupTimer.current);
-    setContentReady(false);
-    setStartupStage('wordmark');
+    beginStartupStage();
     // Fetch (never mount) the catalog chunk while the ink is being drawn, so
     // the library is ready the moment the wordmark hands over.
     void import('./components/Library');
-  }, [reduceMotion, startupAnimation]);
+  }, [reduceMotion, startupAnimation, beginStartupStage]);
 
   // Two frames: the first commits the overlay, the second lands after it has
   // been painted. Only then may the expensive catalog work begin.
@@ -964,17 +978,14 @@ export default function App() {
     const landingVisible = showLanding;
     const trigger = () => {
       if (landingVisible) return;
-      if (consumeStartupPending()) {
-        setContentReady(false);
-        setStartupStage('wordmark');
-      }
+      if (consumeStartupPending()) beginStartupStage();
     };
     trigger();
     return onEntryUnlock(trigger);
-  }, [showLanding, reduceMotion, startupAnimation]);
+  }, [showLanding, reduceMotion, startupAnimation, beginStartupStage]);
 
   const handleStartupAnimation = (enabled: boolean) => {
-    startupTouched.current = true;
+    startupLoad.current = markStartupTouched(startupLoad.current);
     setStartupAnimation(enabled);
     void saveStartupAnimation(enabled, userId).then((res) => {
       if (ownerRef.current === userId && !res.ok && res.error) {

@@ -43,7 +43,12 @@ test('only the library entry requests the sequence', () => {
     'exactly one call site: a reload, tab change or account switch must not replay the animation',
   );
   const start = declaration(app, 'startStartup');
-  assert.match(start, /setStartupStage\('wordmark'\)/, 'the entry sets the wordmark stage');
+  assert.match(start, /beginStartupStage\(\)/, 'the entry uses the one wordmark transition');
+  assert.equal(
+    occurrences(app, "setStartupStage('wordmark')"),
+    1,
+    'only the shared transition sets the stage, so the two entry paths cannot drift',
+  );
   assert.match(
     start,
     /if \(reduceMotion \|\| !startupAnimation\)/,
@@ -75,12 +80,12 @@ test('the device mirror decides the first unlock and survives a failed read', ()
   );
   assert.match(
     app,
-    /if \(!startupTouched\.current\) \{[\s\S]*?rememberStartupAnimationLocal\(startupValue\)/,
-    'the account value is mirrored only when the visitor has not touched the switch',
+    /acceptStartupValue\([\s\S]*?rememberStartupAnimationLocal\(accepted\)/,
+    'the account value is accepted through the decision and only then mirrored',
   );
   assert.match(
     app,
-    /startupTouched\.current = true/,
+    /startupLoad\.current = markStartupTouched\(startupLoad\.current\)/,
     'using the switch claims the choice before the save starts',
   );
 });
