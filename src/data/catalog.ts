@@ -115,6 +115,10 @@ const EXCLUDED_IDS = new Set([
   // provenance. The file-derived row pointed at the same wrapper and produced
   // a second "Krillion" card, so it is superseded rather than duplicated.
   'krillion.html',
+  // Run 10C.4: one card per game. The curated GUST cards own these stable
+  // IDs; keeping the legacy rows would show a second, direct card in Games.
+  'clkrillion',
+  'clkrillion-backup',
 ]);
 
 /** Derived secondary categories for accurate classification. */

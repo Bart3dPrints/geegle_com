@@ -49,9 +49,11 @@ test('previously misdirected series have distinct source evidence', () => {
   assert.equal(byId.get('clsnowrider').path, '/games/clsnowrider.html');
 });
 
-test('the Krillion Backup card uses the same ID and path across Games and Apps', () => {
-  const game = byId.get(KRILLION_BACKUP.id);
-  assert.ok(game);
-  assert.equal(game.path, KRILLION_BACKUP.path);
-  assert.equal(rows.filter(row => row.path === KRILLION_BACKUP.path).length, 1);
+test('the legacy Krillion rows are excluded in favor of the GUST cards', () => {
+  assert.equal(KRILLION_BACKUP.path, '/apps/gust/krillion-backup.html');
+  const catalog = readFileSync('src/data/catalog.ts', 'utf8');
+  for (const id of ['clkrillion', 'clkrillion-backup']) {
+    assert.match(catalog, new RegExp(`'${id}',`), `${id} is excluded from legacyCatalog`);
+  }
+  assert.ok(byId.get('clkrillion-backup'), 'the raw row remains available for audit');
 });

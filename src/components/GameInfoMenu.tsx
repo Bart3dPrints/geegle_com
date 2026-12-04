@@ -73,7 +73,7 @@ function destinationOf(game: GameEntry): string {
 /** What the player opens for this entry: a URL, a bundled file or an in-app view. */
 function destinationText(game: GameEntry): string {
   if (/^https?:\/\//i.test(game.path)) return game.path;
-  if (game.path.startsWith('/games/')) return 'Bundled with Geegle';
+  if (game.path.startsWith('/games/') || game.path.startsWith('/apps/')) return 'Bundled with Geegle';
   return 'In-app view';
 }
 

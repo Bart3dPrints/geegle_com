@@ -1,0 +1,55 @@
+# GUST bundles — provenance and notices
+
+These four documents are GUST Browser v4.0 builds. GUST is a client-side
+browser-in-a-browser that fetches a destination through a WISP WebSocket relay
+and renders the result in a sandboxed `blob:` frame. The three launchers add a
+fixed-destination bootstrap on top of the same build.
+
+The owner of this repository authorized bundling them for Run 10C.3. The file
+metadata still attributes GUST upstream to `nautilus-os/GUST`; the owner's
+statement of ownership is the authorization relied on here, and these notices
+preserve the upstream attribution rather than replacing it.
+
+## Shipped files
+
+| File | Bytes | SHA-256 | Source |
+| --- | ---: | --- | --- |
+| `GUST.html` | 3,745,812 | `3ba865cc621e78411fe90348379351396f6e46c0f1d2675afb2c8b672ccfe358` | Derived (see below) |
+| `everythingle.html` | 3,751,041 | `fdef407475acfaf9618dec98b037a38613968a0c13c05ce48d60b8ba919b55e3` | Supplied launcher, byte-identical |
+| `krillion.html` | 3,751,015 | `052e4a31292a7324c48e1aea3685fde1b8fd249201e94c5c3c7434b92ef6d21c` | Supplied launcher, byte-identical |
+| `krillion-backup.html` | 3,751,075 | `15cbb5e875227eb0083ac48397f59439819275938719f90e6aded1ac894d76f5` | Supplied launcher, byte-identical |
+
+`SHA256SUMS.txt` records these hashes and the supplied originals.
+
+## Modifications
+
+- The three launchers are copied byte-for-byte. They already differ from the
+  supplied general `GUST.html` by adding a CSP, removing the embedded Discord
+  Anywhere client, and adding the fixed-destination bootstrap.
+- `GUST.html` here is the same hardened build as `krillion.html`, with the
+  launcher-only stylesheet and overlay, the `GUST_LAUNCH_URL` constants, the
+  inserted `go(GUST_LAUNCH_URL)` call, and the tail auto-launch bootstrap
+  removed. Its title is `GUST Browser`. This keeps the general browser without
+  shipping the upstream Discord user-token client.
+- No other code was changed. The documents are complete single-file builds, so
+  the HTML file itself is the corresponding source (AGPL-3.0 section 13).
+
+## Licences
+
+- GUST: AGPL-3.0. Full text in `LICENSE-GUST.txt`.
+- libcurl.js 0.7.4, vendored inline: LGPL-3.0. Full text in
+  `LICENSE-LGPL-3.0.txt`.
+- acorn 8.14.0 and acorn-walk 8.3.4, vendored inline: MIT. Full text in
+  `LICENSE-ACORN-MIT.txt`.
+- Font Awesome Free 6.5.1 and Google Fonts are loaded from their CDNs under
+  their own licences; they are not vendored here.
+- WISP relays are third-party services. Geegle operates none of them and this
+  repository contains no relay credentials.
+
+## Runtime use
+
+All four documents are served from this Geegle origin but mounted inside the
+opaque-origin player (`sandbox` without `allow-same-origin`). They therefore
+cannot read Geegle's `localStorage`, `sessionStorage`, IndexedDB, cookies or
+authenticated account data. The player never offers "open in a new tab" for a
+bundled page, because a top-level page would no longer be sandboxed.

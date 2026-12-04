@@ -13,7 +13,7 @@
 import { normalizeExternalUrl } from './externalUrl';
 
 export interface ExternalFramePolicy {
-  /** Validated URL to put in the frame (absolute https or a /games/ path). */
+  /** Validated URL to put in the frame (absolute https or a /games/, /apps/ path). */
   src: string;
   /** True for another site, false for a page this application serves. */
   remote: boolean;
@@ -44,17 +44,22 @@ const BUNDLED_SANDBOX = [
   'allow-pointer-lock',
 ].join(' ');
 
+/** Bundled application pages this repository serves under /apps/. */
+const BUNDLED_APP_PAGE = /^\/apps\/[^?#]+\.html?$/i;
+
 /**
  * Validates an external destination and returns the frame policy, or null when
  * the destination is not safe to frame. Only absolute http(s) URLs and
- * application pages under /games/ are accepted.
+ * application pages under /games/ or /apps/ are accepted.
  */
 export function externalFramePolicy(input: string): ExternalFramePolicy | null {
   const src = normalizeExternalUrl(input);
   if (!src) return null;
 
   if (src.startsWith('/')) {
-    if (!src.startsWith('/games/') || src.includes('..')) return null;
+    const bundled =
+      (src.startsWith('/games/') && !src.includes('..')) || BUNDLED_APP_PAGE.test(src);
+    if (!bundled) return null;
     return { src, remote: false, host: 'Bundled app', sandbox: BUNDLED_SANDBOX };
   }
 
@@ -71,6 +76,16 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
 export function isRemoteExternal(input: string): boolean {
   const src = normalizeExternalUrl(input);
   return Boolean(src && !src.startsWith('/'));
+}
+
+/**
+ * True for a bundled application page under /apps/ (the GUST builds). These are
+ * same-origin files but untrusted third-party code, so they must use the
+ * opaque-origin player rather than the game player or an unsandboxed frame.
+ */
+export function isBundledExternalApp(input: string): boolean {
+  const src = normalizeExternalUrl(input);
+  return Boolean(src && BUNDLED_APP_PAGE.test(src));
 }
 
 /** Opens only validated remote destinations from a user gesture. */

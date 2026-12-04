@@ -140,16 +140,16 @@ export const PROXY_SERVICES: ProxyService[] = [
     // and stable id stay so the change is explicit instead of silently
     // replacing the destination with an unrelated mirror.
     //
-    // GUST is not bundled or hosted here. Upstream is AGPL-3.0, and running it
-    // would mean operating an unrestricted forwarding service with a bundled
-    // Discord user-token client. Direct destination iframes are the supported
-    // path; see docs/run7/7B.md.
+    // The GUST Browser itself is bundled as an app (see data/external.ts) and
+    // runs only in the opaque-origin player; this old external endpoint stays
+    // disabled. Upstream is AGPL-3.0, and the bundled builds exclude the
+    // upstream Discord user-token client. See docs/run10c3/REPORT.md.
     name: 'GUST',
     endpoints: [{
       ...remote('Server 1', 'https://gust-browser.vercel.app/'),
       available: false,
       unavailableReason:
-        'This address now serves the GUST Patcher, a build tool, not a browser. Geegle does not host GUST: it is an unrestricted proxy with an AGPL-3.0 licence and a bundled Discord token client. See docs/run7/7B.md.',
+        'This address serves the GUST Patcher, a build tool, not a browser. The GUST Browser is bundled as an app (AGPL-3.0); this external endpoint stays disabled. See docs/run10c3/REPORT.md.',
     }],
   },
 ];

@@ -17,7 +17,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { GameEntry, ThemePreference } from './types';
 import { legacyCatalog } from './data/catalog';
-import { DUAL_SECTION_ENTRIES, EVERYTHINGLE, KRILLION } from './data/external';
+import { GUST_ENTRIES } from './data/external';
 import { useAuth } from './hooks/useAuth';
 import {
   toggleFavorite,
@@ -133,7 +133,7 @@ const Settings = deferred(
 );
 import { SearchLanding } from './components/SearchLanding';
 import { PROXY_SERVICES, proxyUrl } from './data/proxies';
-import { isRemoteExternal } from './lib/externalFrame';
+import { isBundledExternalApp, isRemoteExternal } from './lib/externalFrame';
 import { DEFAULT_APPEARANCE, readCachedAppearance, type LandingAppearance } from './landing/appearance';
 import type { CloudSaveHandle } from './lib/cloudSaves';
 import { searchIndex } from './lib/search';
@@ -222,8 +222,7 @@ const APPS: GameEntry[] = [
     aliases: ['yt', 'videos', 'streaming', 'stream'],
     source: 'Official YouTube privacy-enhanced embed (youtube-nocookie.com)',
   },
-  KRILLION,
-  EVERYTHINGLE,
+  ...GUST_ENTRIES,
   {
     id: 'suggestions',
     title: 'Feedback',
@@ -250,9 +249,9 @@ const APPS: GameEntry[] = [
   },
 ];
 
-// Apps grid shows APPS plus dual-section entries (Krillion backup appears in
-// BOTH Games and Apps from one stable ID, so favorites/history stay unified).
-const APPS_GRID = [...APPS, ...DUAL_SECTION_ENTRIES];
+// One card per application: the GUST-launched cards are the only Everythingle,
+// Krillion and Krillion Backup entries, and GUST Browser has its own card.
+const APPS_GRID = [...APPS];
 
 // A catalogue row and its curated app row share one id. The catalogue row owns
 // the local artwork, launch path and stable id; the curated row supplies the
@@ -2059,7 +2058,9 @@ export default function App() {
         <ReportIssueDialog game={custom.reportGame} onClose={() => custom.setReportGame(null)} />
       )}
 
-      {(active || activeProxy) && (activeProxy || (active && isRemoteExternal(active.path)) ? (
+      {(active || activeProxy) &&
+      (activeProxy ||
+        (active && (isRemoteExternal(active.path) || isBundledExternalApp(active.path))) ? (
         <ExternalAppPlayer
           key={JSON.stringify(['external', userId, active?.id, activeProxy?.url])}
           entry={activeProxy ? null : active}
