@@ -9,7 +9,7 @@ All code, browser evidence and benchmark files are on
 | --- | --- |
 | Branch | `run10/library-appearance-performance` |
 | Shared base | `cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059` |
-| Verified code checkpoint | `9e8de57bc9e669312062646febf121b150ac76eb` |
+| Verified code checkpoint | `9950ca022dfb4fefbbd501eda702be5436a7bb03` |
 | Production touched | No |
 | Migrations added | No |
 | Production/QA data changed | No |
@@ -151,14 +151,14 @@ reported with the delivery.
 | --- | --- | --- | --- |
 | 1 | Six presets preserved and visually reviewed | **VERIFIED** | 18 PNGs in `docs/evidence/run10/backgrounds/`; all six render in-app |
 | 1 | Professional, restrained redesign | **VERIFIED (VISUAL)** | Renderer art reviewed in light/dark and in-app screenshots |
-| 2 | Every background control changes output | **VERIFIED** | `backgrounds.json`: density/colour/intensity/static all true; speed changes particle displacement and grid scroll; cursor true for the four cursor presets and honestly false for Aurora/Static |
+| 2 | Every background control changes output | **VERIFIED** | `backgrounds.json`: density/colour/intensity/static all true; speed measured on all five animated presets (particle displacement, grid/aurora/contour hashes, starfield depth movement); cursor true for the four cursor presets and honestly false for Aurora/Static |
 | 2 | Guest persistence and reload | **VERIFIED** | 18-check audit: stored settings, preset after reload, guest favorites/recent |
 | 2 | Authenticated persistence, cross-device, isolation | **BLOCKED** | No isolated QA credentials were available; production was not used |
 | 2 | Custom wallpapers preserved | **VERIFIED** | Run 7F appearance suite: upload paints, Remove clears |
 | 3 | One renderer, pause/resume, hidden tab, disabled stop | **VERIFIED** | Shared `BackgroundScene`; game pause, simulated visibility pause and resume checks |
 | 3 | DPR/density caps, listener/frame cleanup | **VERIFIED (CODE + HARNESS)** | 1.5 DPR, 110 particles, 190 stars; disposal stops RAF and removes listeners |
 | 3 | No click interception | **VERIFIED** | `pointer-events: none`, `elementFromPoint` outside host, menu opens normally |
-| 3 | Real rendering overhead | **VERIFIED (DESKTOP CHROMIUM)** | 0.01–0.24 ms average draw, 60 frames after a 6-frame warm-up, 1366×768 at DPR 1.5 |
+| 3 | Real rendering overhead | **VERIFIED (DESKTOP CHROMIUM)** | 0.01–0.25 ms average draw, 60 frames after a 6-frame warm-up, 1366×768 at DPR 1.5 |
 | 4 | Startup wordmark, visible toggle, default on, disabled/reduced skip | **VERIFIED** | 18 SVG paths, 760×305 painted wordmark; toggle screenshot and storage write; no node mounted when off/reduced |
 | 4 | Startup account persistence, switching, cross-device | **BLOCKED** | Same missing isolated QA account |
 | 5 | All 22 themes applied and distinct | **VERIFIED** | All 22 selected in the real picker; 22 distinct `background|accent` pairs; applied/selected ids correct |
@@ -190,7 +190,7 @@ reported with the delivery.
 | 9 | Query/filter preserved across grid/list and player exit | **VERIFIED** | Audit keeps `2048` and the Puzzle category after player exit; grid/list and sort checks |
 | 9 | Aliases, short queries, relevance | **VERIFIED (UNIT)** | Existing search-index tests in the 462-test suite |
 | 10 | Familiar navigation, no redesign | **VERIFIED (VISUAL)** | Dock, tabs, cards and headings unchanged; only renderer and targeted menu/settings work |
-| 10 | Typography, spacing, contrast, hierarchy | **VERIFIED (VISUAL)** | Theme screenshots and contrast thresholds in Run 7F/Run 4 suites |
+| 10 | Typography, spacing, contrast, hierarchy | **VERIFIED (VISUAL)** | Theme, background and surface captures (chat, friends, notifications, collections, player in dark/light); contrast thresholds in Run 7F/Run 4 suites |
 | 11 | Tutorial start/skip/next/back/replay/section replay | **VERIFIED** | `run7f-tutorial.mjs`: 15/15 library steps, 45 total, no disabled replays |
 | 11 | Keyboard, focus restoration, mobile | **VERIFIED** | Audit: arrow advancement, Escape returns focus to Settings, card 320×206 at 390×844; info dialog also traps 24 Tabs |
 | 11 | Missing-target recovery | **VERIFIED (BROWSER)** | Audit hides every target before Next; the overlay retries and settles the card at the viewport centre (x/y within 160 px of centre) |
@@ -212,9 +212,11 @@ Run from `.run10d` unless noted.
 npm run typecheck                    -> exit 0
 npm run lint                         -> exit 0, 0 errors, 3 pre-existing warnings
 bun test tests                       -> 462 pass, 6 skip, 0 fail (468 tests, 67 files)
-npm run build                        -> exit 0; entry index-*.js 1,122.19 kB, gzip 314.17 kB
+npm run build                        -> exit 0; entry index-*.js 1,122.21 kB, gzip 314.18 kB
 node scripts/qa/run10d-catalog.mjs   -> exit 0; report written
 node scripts/qa/run10d-backgrounds.mjs -> exit 0; 12 scene PNGs + 6 app PNGs
+BASE=http://127.0.0.1:41730/ node scripts/qa/run10d-surfaces.mjs
+                                     -> exit 0; 10 surface captures, 0 console errors
 node scripts/qa/run7f-appearance.mjs -> exit 0; no console errors
 node scripts/qa/run7f-tutorial.mjs   -> exit 0; 15/15 library steps, 45 total
 node scripts/qa/run10d-dev-check.mjs -> exit 0; 0 console errors
@@ -235,26 +237,29 @@ download profile. They are simulated low-end conditions, not a Chromebook.
 
 | Metric | Run 7A reference | Run 10D pre-optimisation | Run 10D final (median of 3) |
 | --- | ---: | ---: | ---: |
-| Entry JS transfer | 304,850 B | 321,278 B | **314,470 B** |
-| Overlay paint | 157 ms | 120 ms | **97 ms** |
-| First card | 392 ms | 412 ms | **384 ms** |
-| Interactive library | 488 ms | 435 ms | **400 ms** |
-| Longest main-thread task | 88 ms | 69 ms | **57 ms** |
+| Entry JS transfer | 304,850 B | 321,278 B | **314,484 B** |
+| Overlay paint | 157 ms | 120 ms | **112 ms** |
+| First card | 392 ms | 412 ms | **385 ms** |
+| Interactive library | 488 ms | 435 ms | **385 ms** |
+| Longest main-thread task | 88 ms | 69 ms | **66 ms** |
 | Mounted cards (entry) | — | 63 | **63** |
 | Maximum mounted while scrolling | ~132 | 132 | **132** |
-| Search typing | — | 31–39 ms | **27–41 ms** |
+| Search typing | — | 31–39 ms | **26–43 ms** |
 | Heap after scroll | — | 10 MB | **10 MB** |
 | Console errors | 0 | 0 | **0** |
 
-Final runs: `scripts/perf/results/final5-{a,b,c}.json` at code head `9e8de57`.
+Final runs: `scripts/perf/results/final6-{a,b,c}.json` at code head `9950ca0`.
 Pre-optimisation checkpoint: `run10d.json`. Reference: `final-audit.json`.
-The final entry is 314,470 B (314.5 kB) as measured by the harness; Run 9 was
+The final entry is 314,484 B (314.5 kB) as measured by the harness; Run 9 was
 ~317 kB. It is 9.6 kB above the Run 7A reference and ~2.5 kB below Run 9.
+Run-to-run variance on this host is roughly ±15 ms on the paint metrics; the
+final5 set measured 97/384/400/57 ms, so the table is one clean sample, not a
+precise ranking.
 The regression against Run 7A is reported rather than hidden; the additional
 features (22 themes, interactive background, cloud/account surfaces) account for
 the difference.
 
-Background drawing itself is cheap: 0.01 ms (grid) to 0.24 ms (static) per
+Background drawing itself is cheap: 0.01 ms (grid) to 0.25 ms (static) per
 frame at 1366×768 with the DPR capped at 1.5, measured over 60 frames after a
 6-frame warm-up in `docs/evidence/run10/backgrounds.json`. Static is redrawn
 for each benchmark frame; in the app it draws only when its settings change.
@@ -299,7 +304,11 @@ for each benchmark frame; in the app it draws only when its settings change.
 ## 6. Evidence and screenshots
 
 - `docs/evidence/run10/audit.json` — 18 browser checks and 15 screenshots.
-- `docs/evidence/run10/backgrounds.json` — control matrix and draw timings.
+- `docs/evidence/run10/backgrounds.json` — control matrix (including speed on
+  all five animated presets) and draw timings.
+- `docs/evidence/run10/surfaces/` — Chat, Friends, Notifications, Collections and
+  the player, each in dark and light, with `surfaces.json` recording 10 captures
+  and 0 console errors.
 - `docs/evidence/run10/catalog.json` — full recomputed catalog report.
 - `docs/evidence/run10/backgrounds/*.png` — dark/light renderer captures and
   in-app captures for all six presets.
@@ -308,7 +317,7 @@ for each benchmark frame; in the app it draws only when its settings change.
   mobile tutorial card.
 - `docs/evidence/run10/themes/` and `scripts/qa/shots-run7f/` — day/night,
   gray/white/black and automated appearance captures.
-- `scripts/perf/results/final5-*.json` — final low-end runs at `9e8de57`.
+- `scripts/perf/results/final6-*.json` — final low-end runs at `9950ca0`.
 
 ## 7. Blocked and unverified
 
