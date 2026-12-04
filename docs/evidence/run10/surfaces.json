@@ -1,0 +1,57 @@
+{
+  "base": "http://127.0.0.1:41730/",
+  "startedAt": "2026-12-04T00:07:53.816Z",
+  "captures": [
+    {
+      "name": "chat",
+      "colorScheme": "dark",
+      "path": "surfaces/chat-dark.png"
+    },
+    {
+      "name": "friends",
+      "colorScheme": "dark",
+      "path": "surfaces/friends-dark.png"
+    },
+    {
+      "name": "notifications",
+      "colorScheme": "dark",
+      "path": "surfaces/notifications-dark.png"
+    },
+    {
+      "name": "collections",
+      "colorScheme": "dark",
+      "path": "surfaces/collections-dark.png"
+    },
+    {
+      "name": "player",
+      "colorScheme": "dark",
+      "path": "surfaces/player-dark.png"
+    },
+    {
+      "name": "chat",
+      "colorScheme": "light",
+      "path": "surfaces/chat-light.png"
+    },
+    {
+      "name": "friends",
+      "colorScheme": "light",
+      "path": "surfaces/friends-light.png"
+    },
+    {
+      "name": "notifications",
+      "colorScheme": "light",
+      "path": "surfaces/notifications-light.png"
+    },
+    {
+      "name": "collections",
+      "colorScheme": "light",
+      "path": "surfaces/collections-light.png"
+    },
+    {
+      "name": "player",
+      "colorScheme": "light",
+      "path": "surfaces/player-light.png"
+    }
+  ],
+  "errors": []
+}

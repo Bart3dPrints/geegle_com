@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T23:47:18.323Z",
+  "generatedAt": "2026-12-04T00:04:15.220Z",
   "surface": {
     "width": 960,
     "height": 540,
@@ -13,7 +13,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.11,
+      "averageDrawMs": 0.15,
       "frames": 24
     },
     {
@@ -22,7 +22,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.06,
+      "averageDrawMs": 0.07,
       "frames": 24
     },
     {
@@ -31,7 +31,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.08,
+      "averageDrawMs": 0.11,
       "frames": 24
     },
     {
@@ -49,7 +49,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.08,
+      "averageDrawMs": 0.14,
       "frames": 24
     },
     {
@@ -58,7 +58,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.05,
+      "averageDrawMs": 0.07,
       "frames": 24
     },
     {
@@ -85,7 +85,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.06,
+      "averageDrawMs": 0.07,
       "frames": 24
     },
     {
@@ -103,7 +103,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.3,
+      "averageDrawMs": 0.4,
       "frames": 1
     },
     {
@@ -124,7 +124,7 @@
       "dpr": 1.5,
       "warmupFrames": 6,
       "frames": 60,
-      "averageDrawMs": 0.03
+      "averageDrawMs": 0.04
     },
     {
       "preset": "aurora",
@@ -160,7 +160,7 @@
       "dpr": 1.5,
       "warmupFrames": 6,
       "frames": 60,
-      "averageDrawMs": 0.06
+      "averageDrawMs": 0.07
     },
     {
       "preset": "static",
@@ -169,7 +169,7 @@
       "dpr": 1.5,
       "warmupFrames": 6,
       "frames": 60,
-      "averageDrawMs": 0.24
+      "averageDrawMs": 0.25
     }
   ],
   "perfSurface": {
@@ -229,7 +229,10 @@
     },
     "speedChanges": {
       "particles": true,
-      "grid": true
+      "grid": true,
+      "aurora": true,
+      "contour": true,
+      "starfield": true
     },
     "cursorHonest": true
   },

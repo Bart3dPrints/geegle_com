@@ -238,6 +238,29 @@ const data = await page.evaluate(async () => {
   const fastGrid = hashCanvas(gridCanvas);
   controls.speedChanges.grid = slowGrid.hash !== fastGrid.hash;
 
+  // Every animated preset exposes the same speed control, so every animated
+  // preset is measured. Aurora and Contour are deterministic for a given time
+  // and step, so the same frame at two speeds must differ. Starfield starts
+  // its stars at random depths, so it is sampled by mean depth movement.
+  const hashAtSpeed = (preset, speed) => {
+    const { canvas, scene } = makeScene(preset, { speed });
+    scene.draw(1000, false);
+    scene.draw(2000, false);
+    return hashCanvas(canvas).hash;
+  };
+  for (const preset of ['aurora', 'contour']) {
+    controls.speedChanges[preset] = hashAtSpeed(preset, 0.1) !== hashAtSpeed(preset, 2);
+  }
+  const starDepthMove = (speed) => {
+    const { scene } = makeScene('starfield', { speed });
+    scene.draw(1000, false);
+    const before = scene.stars.map((star) => star.z);
+    scene.draw(2000, false);
+    return scene.stars.reduce((sum, star, index) => sum + Math.abs(star.z - before[index]), 0)
+      / Math.max(1, scene.stars.length);
+  };
+  controls.speedChanges.starfield = starDepthMove(2) > starDepthMove(0.1) * 2.5;
+
   const interactive = ['particles', 'contour', 'grid', 'starfield'];
   const cursorHonest = interactive.every((preset) => controls.cursorChanges[preset])
     && ['aurora', 'static'].every((preset) => !controls.cursorChanges[preset]);
