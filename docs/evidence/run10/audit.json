@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:41730/",
-  "startedAt": "2026-12-04T00:04:41.937Z",
+  "startedAt": "2026-12-04T00:43:45.053Z",
   "checks": {
     "interactive background controls, persistence and guest reload": {
       "before": 0,
@@ -19,23 +19,23 @@
     },
     "six presets draw in the app and are captured": {
       "particles": {
-        "ink": 2066,
+        "ink": 2229,
         "bytes": 1296000
       },
       "aurora": {
-        "ink": 125086,
+        "ink": 125067,
         "bytes": 1296000
       },
       "contour": {
-        "ink": 7717,
+        "ink": 7527,
         "bytes": 1296000
       },
       "grid": {
-        "ink": 35987,
+        "ink": 35317,
         "bytes": 1296000
       },
       "starfield": {
-        "ink": 378,
+        "ink": 395,
         "bytes": 1296000
       },
       "static": {
@@ -45,12 +45,12 @@
     },
     "reduced motion and the weak-device still frame": {
       "still": "true",
-      "ink": 2061
+      "ink": 1939
     },
     "hidden tabs and low-capacity devices stop the frame loop": {
       "hiddenPaused": true,
       "weak": "true",
-      "ink": 1845
+      "ink": 2049
     },
     "startup animation is on by default, skippable, and respects reduced motion": {
       "wordmarkPaths": 18,
@@ -103,7 +103,7 @@
       "query": "bloons"
     },
     "background pauses for a game and resumes after exit": {
-      "pausedFrame": 2646543723,
+      "pausedFrame": 441968106,
       "resumed": true,
       "query": "2048",
       "recent": [
@@ -170,7 +170,7 @@
         "blue": {
           "applied": "blue",
           "selected": "blue",
-          "bg": "rgb(248, 248, 249)",
+          "bg": "rgb(247, 248, 250)",
           "card": "hsl(217 24% 100%)",
           "accent": "#2563eb"
         },
@@ -198,7 +198,7 @@
         "yellow": {
           "applied": "yellow",
           "selected": "yellow",
-          "bg": "rgb(250, 250, 247)",
+          "bg": "rgb(249, 249, 247)",
           "card": "hsl(45 26% 100%)",
           "accent": "#ca8a04"
         },
@@ -219,7 +219,7 @@
         "pink": {
           "applied": "pink",
           "selected": "pink",
-          "bg": "rgb(249, 247, 249)",
+          "bg": "rgb(250, 247, 249)",
           "card": "hsl(330 24% 100%)",
           "accent": "#db2777"
         },
@@ -254,14 +254,14 @@
         "lime": {
           "applied": "lime",
           "selected": "lime",
-          "bg": "rgb(248, 249, 248)",
+          "bg": "rgb(248, 249, 249)",
           "card": "hsl(90 24% 100%)",
           "accent": "#65a30d"
         },
         "mint": {
           "applied": "mint",
           "selected": "mint",
-          "bg": "rgb(248, 250, 248)",
+          "bg": "rgb(248, 250, 249)",
           "card": "hsl(158 22% 100%)",
           "accent": "#10b981"
         },
@@ -275,7 +275,7 @@
         "rose": {
           "applied": "rose",
           "selected": "rose",
-          "bg": "rgb(250, 247, 249)",
+          "bg": "rgb(250, 247, 248)",
           "card": "hsl(350 26% 100%)",
           "accent": "#e11d48"
         },
@@ -303,7 +303,7 @@
         "white": {
           "applied": "white",
           "selected": "white",
-          "bg": "rgb(242, 242, 242)",
+          "bg": "rgb(241, 242, 242)",
           "card": "hsl(210 4% 100%)",
           "accent": "#1f2937"
         },
@@ -367,5 +367,5 @@
   ],
   "consoleErrors": [],
   "failures": [],
-  "finishedAt": "2026-12-04T00:06:24.733Z"
+  "finishedAt": "2026-12-04T00:45:25.771Z"
 }

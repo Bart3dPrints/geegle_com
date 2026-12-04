@@ -9,7 +9,7 @@ All code, browser evidence and benchmark files are on
 | --- | --- |
 | Branch | `run10/library-appearance-performance` |
 | Shared base | `cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059` |
-| Verified code checkpoint | `9950ca022dfb4fefbbd501eda702be5436a7bb03` |
+| Verified code checkpoint | `95cd9d697a63ce512c4e42a4fd92e761d470ae5f` |
 | Production touched | No |
 | Migrations added | No |
 | Production/QA data changed | No |
@@ -214,7 +214,7 @@ Run from `.run10d` unless noted.
 npm run typecheck                    -> exit 0
 npm run lint                         -> exit 0, 0 errors, 3 pre-existing warnings
 bun test tests                       -> 462 pass, 6 skip, 0 fail (468 tests, 67 files)
-npm run build                        -> exit 0; entry index-*.js 1,122.21 kB, gzip 314.18 kB
+npm run build                        -> exit 0; entry index-*.js 1,122.15 kB, gzip 314.16 kB
 node scripts/qa/run10d-catalog.mjs   -> exit 0; report written
 node scripts/qa/run10d-backgrounds.mjs -> exit 0; 12 scene PNGs + 6 app PNGs
 BASE=http://127.0.0.1:41730/ node scripts/qa/run10d-surfaces.mjs
@@ -237,26 +237,27 @@ used `vite` on `127.0.0.1:57123`.
 All runs use Chromium, 1366×768, 6× CPU throttle, 60 ms RTT and a constrained
 download profile. They are simulated low-end conditions, not a Chromebook.
 
-| Metric | Run 7A reference | Run 10D pre-optimisation | Run 10D final (median of 3) |
+| Metric | Run 7A reference | Run 10D pre-optimisation | Run 10D final (median of 5) |
 | --- | ---: | ---: | ---: |
-| Entry JS transfer | 304,850 B | 321,278 B | **314,484 B** |
-| Overlay paint | 157 ms | 120 ms | **112 ms** |
-| First card | 392 ms | 412 ms | **385 ms** |
-| Interactive library | 488 ms | 435 ms | **385 ms** |
-| Longest main-thread task | 88 ms | 69 ms | **66 ms** |
+| Entry JS transfer | 304,850 B | 321,278 B | **314,461 B** |
+| Overlay paint | 157 ms | 120 ms | **116 ms** |
+| First card | 392 ms | 412 ms | **391 ms** |
+| Interactive library | 488 ms | 435 ms | **425 ms** |
+| Longest main-thread task | 88 ms | 69 ms | **69 ms** |
 | Mounted cards (entry) | — | 63 | **63** |
 | Maximum mounted while scrolling | ~132 | 132 | **132** |
-| Search typing | — | 31–39 ms | **26–43 ms** |
+| Search typing | — | 31–39 ms | **25–50 ms** |
 | Heap after scroll | — | 10 MB | **10 MB** |
 | Console errors | 0 | 0 | **0** |
 
-Final runs: `scripts/perf/results/final6-{a,b,c}.json` at code head `9950ca0`.
+Final runs: `scripts/perf/results/final7-{a,b,c,d,e}.json` at code head `95cd9d6`.
 Pre-optimisation checkpoint: `run10d.json`. Reference: `final-audit.json`.
-The final entry is 314,484 B (314.5 kB) as measured by the harness; Run 9 was
+The final entry is 314,461 B (314.5 kB) as measured by the harness; Run 9 was
 ~317 kB. It is 9.6 kB above the Run 7A reference and ~2.5 kB below Run 9.
-Run-to-run variance on this host is roughly ±15 ms on the paint metrics; the
-final5 set measured 97/384/400/57 ms, so the table is one clean sample, not a
-precise ranking.
+Five runs were taken because this host is noisy after a long session: overlay
+ranged 107–136 ms, first card 385–416 ms and interactive 385–435 ms. The table
+is the median of those five, not a best-of; earlier three-run sets measured
+faster (97/384/400 ms), so the comparison is directional, not precise.
 The regression against Run 7A is reported rather than hidden; the additional
 features (22 themes, interactive background, cloud/account surfaces) account for
 the difference.
@@ -319,7 +320,7 @@ for each benchmark frame; in the app it draws only when its settings change.
   mobile tutorial card.
 - `docs/evidence/run10/themes/` and `scripts/qa/shots-run7f/` — day/night,
   gray/white/black and automated appearance captures.
-- `scripts/perf/results/final6-*.json` — final low-end runs at `9950ca0`.
+- `scripts/perf/results/final7-*.json` — final low-end runs at `95cd9d6`.
 
 ## 7. Blocked and unverified
 
