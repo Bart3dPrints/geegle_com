@@ -15,10 +15,12 @@ All code, browser evidence and benchmark files are on
 | Production/QA data changed | No |
 | Accounts created | No |
 
-The checkpoint SHA is the last commit whose code was verified end to end. The
-`final9-*` performance files and refreshed audit evidence are committed with
-this report; the documentation commit follows the checkpoint. The exact pushed
-head is in the delivery message and `finalHead` in the manifest.
+The checkpoint SHA is the last commit whose code was verified end to end
+(`17372c1`). The `final9-*` performance files and refreshed audit evidence are
+committed with this report. The pushed branch head is the documentation commit
+that contains this report, one commit after the code checkpoint; the delivery
+message names its exact SHA, and the manifest records both the code head and
+where to read the pushed head.
 
 ## 1. What actually changed
 
