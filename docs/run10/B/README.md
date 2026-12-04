@@ -2,8 +2,9 @@
 
 Branch: `run10/social-completion` (worktree `.run10b`).
 Base: `65ce54e2e7469e8af3040d2ef72ed9730acc47c8` (`origin/run9/complete`, PR #43).
-Final head: `0403e6f` (the checkpoint in this file); later audit fixes are on the
-same branch and the delivery message names the final SHA.
+Verified code candidate: `0cfbf04889e77d3376375fec5e9a7abdaa4c390f`. This
+documentation-only commit follows it on the same branch; the delivery message
+names the resulting branch head.
 
 Status vocabulary: **VERIFIED**, **IMPLEMENTED BUT UNVERIFIED**, **FAILED**,
 **BLOCKED**. Production Supabase (`oizdbkxnzwatytxcrvoo`) was not modified,

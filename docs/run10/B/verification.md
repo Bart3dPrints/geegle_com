@@ -5,8 +5,9 @@ All commands were run from the `.run10b` worktree on the isolated QA stack
 production build served at `http://127.0.0.1:4319`. Disposable accounts only.
 Production Supabase `oizdbkxnzwatytxcrvoo` was not contacted or modified.
 
-Final branch SHA: the SHA in the delivery message and `git rev-parse HEAD` on
-`run10/social-completion`.
+Verified code candidate: `0cfbf04889e77d3376375fec5e9a7abdaa4c390f`. The
+documentation-only commit that records this line is the branch head in the
+delivery message.
 
 ## Commands and outcomes
 
