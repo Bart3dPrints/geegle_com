@@ -248,14 +248,6 @@ const APPS: GameEntry[] = [
     kind: 'app',
     aliases: ['vscode', 'editor', 'programming'],
   },
-  {
-    id: 'soundboard',
-    title: 'Soundboard',
-    path: '/games/Soundboard.html',
-    categories: [],
-    kind: 'app',
-    aliases: ['sounds', 'sfx'],
-  },
 ];
 
 // Apps grid shows APPS plus dual-section entries (Krillion backup appears in
