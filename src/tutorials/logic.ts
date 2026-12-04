@@ -2,6 +2,7 @@
 // No DOM and no React here, so every decision is unit-testable.
 
 import { TUTORIAL_SECTIONS, TUTORIAL_STEPS } from './registry';
+import { filterTutorialSteps } from './select';
 import type {
   TutorialProgress,
   TutorialSectionId,
@@ -10,12 +11,11 @@ import type {
   TutorialStepContext,
 } from './types';
 
-/** A step is presented only when its feature is shipped and the visitor may use it. */
-export function isStepEligible(step: TutorialStep, context: TutorialStepContext): boolean {
-  if (step.status !== 'available') return false;
-  if (step.requires?.signedIn && !context.signedIn) return false;
-  return Boolean(step.target || step.fallback === 'center');
-}
+// The pure selection rules live in `select.ts`, which does not import the step
+// registry. The tutorial engine loads that registry only when a run starts, so
+// the step copy stays out of the entry bundle; this module keeps the default
+// step list for Settings and the unit tests.
+export { filterTutorialSteps, isStepEligible, tutorialTargetSelector } from './select';
 
 /**
  * The ordered steps a run may present: the whole tour, or one section's steps.
@@ -27,11 +27,7 @@ export function selectTutorialSteps(
   context: TutorialStepContext,
   steps: TutorialStep[] = TUTORIAL_STEPS,
 ): TutorialStep[] {
-  return steps.filter(
-    (step) =>
-      (section === 'all' || !section || step.section === section) &&
-      isStepEligible(step, context),
-  );
+  return filterTutorialSteps(steps, section, context);
 }
 
 export type TutorialNavigationAction = 'back' | 'next' | 'finish';
@@ -88,11 +84,6 @@ export function tutorialSectionProgress(
       done: eligible.length > 0 && completed === eligible.length,
     };
   });
-}
-
-/** CSS selector for a stable target identifier. */
-export function tutorialTargetSelector(target: string): string {
-  return `[data-tutorial="${target}"]`;
 }
 
 export function clampToViewport(

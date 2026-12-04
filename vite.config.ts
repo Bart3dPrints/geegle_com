@@ -17,6 +17,14 @@ export default defineConfig(({ mode }) => {
     base: localBuild ? './' : '/',
     optimizeDeps: {
       exclude: ['lucide-react'],
+      // Vite's default dependency scan globs every HTML file under the project
+      // root, including the several thousand standalone game documents in
+      // `public/games/`. Their relative script imports resolve against the
+      // game's own folder, not the app, so the optimizer reported hundreds of
+      // missing dependencies and then stopped answering pre-transform
+      // requests: `npm run dev` served a blank page. The app has exactly one
+      // entry document, so name it instead of globbing.
+      entries: ['index.html'],
     },
     ...(offline ? { publicDir: false } : {}),
     build: offline

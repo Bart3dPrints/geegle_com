@@ -27598,39 +27598,6 @@ export const GENERATED_CATALOG: GeneratedEntry[] = [
     "description": null
   },
   {
-    "file": "Soundboard copy.html",
-    "path": "/games/Soundboard%20copy.html",
-    "title": "Soundboard",
-    "categories": [],
-    "aliases": [],
-    "isApp": false,
-    "hidden": false,
-    "duplicateOf": "Soundboard.html",
-    "description": null
-  },
-  {
-    "file": "Soundboard.html",
-    "path": "/games/Soundboard.html",
-    "title": "Soundboard",
-    "categories": [],
-    "aliases": [],
-    "isApp": true,
-    "hidden": false,
-    "duplicateOf": null,
-    "description": "A collection of sound effects."
-  },
-  {
-    "file": "clsoundboard.html",
-    "path": "/games/clsoundboard.html",
-    "title": "Soundboard",
-    "categories": [],
-    "aliases": [],
-    "isApp": false,
-    "hidden": false,
-    "duplicateOf": null,
-    "description": null
-  },
-  {
     "file": "clsouthparkn64.html",
     "path": "/games/clsouthparkn64.html",
     "title": "Southparkn64",

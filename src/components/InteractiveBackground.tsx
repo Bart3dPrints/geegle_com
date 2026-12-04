@@ -187,6 +187,12 @@ export function InteractiveBackground({
       accent: settings.accent,
       dark: isDarkTheme(),
     });
+    // A still layer has no frame loop to pick the new settings up. Without
+    // this, moving Density/Intensity/Accent on Static (or with reduced motion)
+    // left the old frame on screen and the control looked broken.
+    if (stillRef.current || pausedRef.current || !settingsRef.current.enabled) {
+      drawOnceRef.current();
+    }
   }, [settings.preset, settings.intensity, settings.speed, settings.density, settings.cursor, settings.accent]);
 
   // `tick` stops scheduling frames while paused/still, and nothing else used to

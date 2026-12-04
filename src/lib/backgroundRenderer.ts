@@ -2,9 +2,15 @@
 //
 // The renderer is deliberately a plain class with no React state: the
 // component owns one animation frame loop, and every draw reads preallocated
-// particles/sprites. Device pixel ratio is capped, particle counts are bounded,
+// particles/stars. Device pixel ratio is capped, particle counts are bounded,
 // and a still frame is a single draw so reduced-motion and low-end mode do no
 // continuous work.
+//
+// Shapes are built from measured proportions rather than decorative filters:
+// no drop shadows, no blur passes and no per-frame gradients. The aurora's
+// vertical falloff, the pointer sprite and the colour strings are cached and
+// rebuilt only when a setting changes. Geometry that depends on the surface
+// size is rebuilt on resize, not in the draw loop.
 
 import type { InteractiveBackgroundPreset } from './interactiveBackground';
 
@@ -25,6 +31,7 @@ interface Particle {
   vy: number;
   r: number;
   phase: number;
+  depth: number;
 }
 
 interface Star {
@@ -32,19 +39,42 @@ interface Star {
   y: number;
   z: number;
   phase: number;
+  /** Previous projected position, for the short depth trail. */
+  px: number;
+  py: number;
 }
 
 const MAX_DPR = 1.5;
-const MAX_PARTICLES = 84;
-const MAX_STARS = 180;
+const MAX_PARTICLES = 110;
+const MAX_STARS = 190;
+const TAU = Math.PI * 2;
+const REFERENCE_AREA = 1100 * 700;
+
+// Static's two sweeping arc families are proportional to the surface. Keeping
+// the fractions here lets the draw loop use numbers instead of allocating
+// origin objects every frame.
+const STATIC_ARCS = [
+  { x: 0.16, y: 0.84, reach: 0.62, phase: 0 },
+  { x: 0.88, y: 0.1, reach: 0.5, phase: 1.4 },
+] as const;
+
+// Particle links fade with their length in three measured bands. Three strokes
+// keep every line in one path without an rgba string per pair, so the field
+// reads as depth rather than a flat mesh. The alphas are chosen for the
+// default neutral accent on both surfaces: present, never a web of light.
+const LINK_BANDS = [
+  { cut: 0.25, dark: 0.46, light: 0.34 },
+  { cut: 0.6, dark: 0.3, light: 0.22 },
+  { cut: 1, dark: 0.16, light: 0.12 },
+] as const;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
 function rgba(hex: string, alpha: number): string {
-  // Parse the six hex digits directly: this runs inside draw calls, so it must
-  // not allocate a RegExp or a match array per invocation.
+  // Parse the six hex digits directly: this is only used when a colour string
+  // is not already cached, so it must not allocate a RegExp or match array.
   const clean = hex.startsWith('#') ? hex.slice(1) : hex;
   const int = Number.parseInt(clean, 16);
   if (!Number.isFinite(int) || clean.length !== 6) return `rgba(156, 163, 175, ${alpha})`;
@@ -54,6 +84,24 @@ function rgba(hex: string, alpha: number): string {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+// A light surface needs a deeper tint: the same pale cyan that reads on black
+// almost disappears on paper white. Mixing toward the ink colour keeps the
+// chosen accent recognisable without raising opacity or adding glow.
+function readableAccent(accent: string, dark: boolean): string {
+  if (dark) return accent;
+  const clean = accent.startsWith('#') ? accent.slice(1) : accent;
+  const source = Number.parseInt(clean, 16);
+  const ink = 0x14181d;
+  if (!Number.isFinite(source) || clean.length !== 6) return accent;
+  const mix = (shift: number) => {
+    const from = (source >> shift) & 255;
+    const to = (ink >> shift) & 255;
+    return Math.round(from * 0.58 + to * 0.42) & 255;
+  };
+  const value = (mix(16) << 16) | (mix(8) << 8) | mix(0);
+  return `#${value.toString(16).padStart(6, '0')}`;
+}
+
 function makeSprite(accent: string): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
@@ -61,8 +109,8 @@ function makeSprite(accent: string): HTMLCanvasElement {
   const context = canvas.getContext('2d');
   if (!context) return canvas;
   const gradient = context.createRadialGradient(128, 128, 0, 128, 128, 128);
-  gradient.addColorStop(0, rgba(accent, 0.55));
-  gradient.addColorStop(0.45, rgba(accent, 0.22));
+  gradient.addColorStop(0, rgba(accent, 0.4));
+  gradient.addColorStop(0.5, rgba(accent, 0.14));
   gradient.addColorStop(1, rgba(accent, 0));
   context.fillStyle = gradient;
   context.fillRect(0, 0, 256, 256);
@@ -87,15 +135,28 @@ export class BackgroundScene {
   private stars: Star[] = [];
   private sprites: HTMLCanvasElement[] = [];
   private particleDensity = -1;
+  private particleWidth = 0;
+  private particleHeight = 0;
   private starDensity = -1;
+  private starWidth = 0;
+  private starHeight = 0;
   private lastTime = 0;
   private pointerX = 0;
   private pointerY = 0;
   private pointerActive = false;
+  private contourPhase: number[] = [0, 2.1, 4.2, 5.9];
+  private contourWidth = 0;
+  private contourHeight = 0;
+  private contourCenters: { x: number; y: number; radius: number }[] = [];
+  /** Quantised alpha to rgba string: one array lookup, no string key. */
+  private colorCache: string[] = [];
+  private colorCacheAccent = '';
+  private auroraGradient: CanvasGradient | null = null;
+  private auroraGradientKey = '';
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
-    this.context = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    this.context = canvas.getContext('2d', { alpha: true });
   }
 
   resize(width: number, height: number, dpr: number): void {
@@ -115,9 +176,15 @@ export class BackgroundScene {
   }
 
   configure(options: RenderOptions): void {
-    const accentChanged = options.accent !== this.options.accent;
-    const presetChanged = options.preset !== this.options.preset;
-    this.options = options;
+    const next = { ...options, accent: readableAccent(options.accent, options.dark) };
+    const accentChanged = next.accent !== this.options.accent;
+    const presetChanged = next.preset !== this.options.preset;
+    this.options = next;
+    if (accentChanged) {
+      this.sprites = [];
+      this.colorCache = [];
+      this.auroraGradient = null;
+    }
     if (accentChanged || presetChanged) this.sprites = [];
     this.rebuild();
   }
@@ -128,28 +195,85 @@ export class BackgroundScene {
     this.pointerActive = active;
   }
 
-  private rebuild(): void {
-    if (this.options.preset === 'particles' && this.particleDensity !== this.options.density) {
-      this.particleDensity = this.options.density;
-      const count = Math.round(clamp(16 + this.options.density * 68, 16, MAX_PARTICLES));
-      this.particles = Array.from({ length: count }, () => ({
-        x: Math.random() * this.width,
-        y: Math.random() * this.height,
-        vx: (Math.random() - 0.5) * 9,
-        vy: (Math.random() - 0.5) * 9,
-        r: 0.7 + Math.random() * 1.3,
-        phase: Math.random() * Math.PI * 2,
-      }));
+  /** Cached colour text, quantised to 256 alpha steps. */
+  private color(alpha: number): string {
+    const index = Math.round(Math.max(0, Math.min(1, alpha)) * 255);
+    if (this.colorCacheAccent !== this.options.accent || this.colorCache.length === 0) {
+      this.colorCache = Array.from({ length: 256 }, (_, step) => rgba(this.options.accent, step / 255));
+      this.colorCacheAccent = this.options.accent;
     }
-    if (this.options.preset === 'starfield' && this.starDensity !== this.options.density) {
-      this.starDensity = this.options.density;
-      const count = Math.round(clamp(70 + this.options.density * 110, 70, MAX_STARS));
+    return this.colorCache[index];
+  }
+
+  private rebuild(): void {
+    const density = this.options.density;
+    if (
+      this.options.preset === 'particles' &&
+      (this.particleDensity !== density || this.particleWidth !== this.width || this.particleHeight !== this.height)
+    ) {
+      this.particleDensity = density;
+      this.particleWidth = this.width;
+      this.particleHeight = this.height;
+      // Stratified jitter: one candidate per cell keeps points apart, so the
+      // network reads as an even field instead of a few dense clumps joined by
+      // long, empty chains. Small surfaces (the settings preview) get a
+      // proportionally smaller field so they do not become a full-mesh web.
+      const areaScale = clamp((this.width * this.height) / REFERENCE_AREA, 0.45, 1);
+      const count = Math.round(clamp((18 + density * 82) * areaScale, 18, MAX_PARTICLES));
+      const columns = Math.max(1, Math.ceil(Math.sqrt(count * (this.width / Math.max(1, this.height)))));
+      const rows = Math.max(1, Math.ceil(count / columns));
+      const cellWidth = this.width / columns;
+      const cellHeight = this.height / rows;
+      const particles: Particle[] = [];
+      for (let index = 0; index < count; index += 1) {
+        const column = index % columns;
+        const row = Math.floor(index / columns);
+        const depth = 0.55 + Math.random() * 0.45;
+        particles.push({
+          x: (column + 0.15 + Math.random() * 0.7) * cellWidth,
+          y: (row + 0.15 + Math.random() * 0.7) * cellHeight,
+          vx: (Math.random() - 0.5) * 11 * depth,
+          vy: (Math.random() - 0.5) * 11 * depth,
+          r: (0.6 + Math.random() * 1.2) * depth,
+          phase: Math.random() * TAU,
+          depth,
+        });
+      }
+      this.particles = particles;
+    }
+    if (
+      this.options.preset === 'starfield' &&
+      (this.starDensity !== density || this.starWidth !== this.width || this.starHeight !== this.height)
+    ) {
+      this.starDensity = density;
+      this.starWidth = this.width;
+      this.starHeight = this.height;
+      const count = Math.round(clamp(90 + density * 120, 90, MAX_STARS));
       this.stars = Array.from({ length: count }, () => ({
         x: Math.random() * 2 - 1,
         y: Math.random() * 2 - 1,
         z: 0.08 + Math.random() * 0.92,
-        phase: Math.random() * Math.PI * 2,
+        phase: Math.random() * TAU,
+        px: Number.NaN,
+        py: Number.NaN,
       }));
+    }
+    if (this.contourWidth !== this.width || this.contourHeight !== this.height) {
+      this.contourWidth = this.width;
+      this.contourHeight = this.height;
+      const minSide = Math.min(this.width, this.height);
+      this.contourCenters = [
+        { x: this.width * 0.3, y: this.height * 0.42, radius: minSide * 0.09 },
+        { x: this.width * 0.72, y: this.height * 0.62, radius: minSide * 0.075 },
+        { x: this.width * 0.54, y: this.height * 0.22, radius: minSide * 0.055 },
+        { x: this.width * 0.18, y: this.height * 0.82, radius: minSide * 0.06 },
+      ];
+    }
+    // The aurora gradient depends on the surface height and the strength.
+    const key = `${this.options.accent}|${this.options.dark}|${this.height}|${this.options.intensity.toFixed(2)}`;
+    if (this.auroraGradientKey !== key) {
+      this.auroraGradientKey = key;
+      this.auroraGradient = null;
     }
   }
 
@@ -184,12 +308,13 @@ export class BackgroundScene {
 
   private drawParticles(context: CanvasRenderingContext2D, time: number, delta: number, still: boolean): void {
     const intensity = this.options.intensity;
-    const accent = this.options.accent;
     const dark = this.options.dark;
     const step = still ? 0 : delta * this.options.speed;
-    const connection = 118;
+    // A connection length tuned for the library would connect almost every
+    // pair in the short settings preview. Scale it with the surface instead.
+    const connection = 122 * clamp(Math.sqrt((this.width * this.height) / REFERENCE_AREA), 0.4, 1);
     const connectionSquared = connection * connection;
-    const pointerRadius = 150;
+    const pointerRadius = 160;
     const pointerSquared = pointerRadius * pointerRadius;
 
     for (const particle of this.particles) {
@@ -206,7 +331,7 @@ export class BackgroundScene {
         const dy = particle.y - this.pointerY;
         const distance = dx * dx + dy * dy;
         if (distance > 1 && distance < pointerSquared) {
-          const force = (1 - distance / pointerSquared) * 0.55;
+          const force = (1 - distance / pointerSquared) * 0.5;
           const length = Math.sqrt(distance);
           particle.x += (dx / length) * force;
           particle.y += (dy / length) * force;
@@ -214,28 +339,37 @@ export class BackgroundScene {
       }
     }
 
-    context.lineWidth = 0.7;
-    context.strokeStyle = rgba(accent, (dark ? 0.34 : 0.27) * intensity);
-    context.beginPath();
-    for (let i = 0; i < this.particles.length; i += 1) {
-      const a = this.particles[i];
-      for (let j = i + 1; j < this.particles.length; j += 1) {
-        const b = this.particles[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        if (dx * dx + dy * dy < connectionSquared) {
-          context.moveTo(a.x, a.y);
-          context.lineTo(b.x, b.y);
+    // Connections first, then the points. A point is always drawn on top of
+    // its own lines, so the field keeps a clear, structural read. Each band is
+    // one path: a link is drawn in exactly the band its length falls into.
+    context.lineWidth = 0.65;
+    let lower = 0;
+    for (const band of LINK_BANDS) {
+      const upper = connectionSquared * band.cut;
+      context.strokeStyle = this.color((dark ? band.dark : band.light) * intensity);
+      context.beginPath();
+      for (let i = 0; i < this.particles.length; i += 1) {
+        const a = this.particles[i];
+        for (let j = i + 1; j < this.particles.length; j += 1) {
+          const b = this.particles[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const squared = dx * dx + dy * dy;
+          if (squared >= lower && squared < upper) {
+            context.moveTo(a.x, a.y);
+            context.lineTo(b.x, b.y);
+          }
         }
       }
+      context.stroke();
+      lower = upper;
     }
-    context.stroke();
 
-    context.fillStyle = rgba(accent, (dark ? 0.75 : 0.62) * intensity);
     for (const particle of this.particles) {
-      const twinkle = still ? 1 : 0.75 + Math.sin(time * 0.0012 + particle.phase) * 0.25;
+      const twinkle = still ? 1 : 0.8 + Math.sin(time * 0.0011 + particle.phase) * 0.2;
+      context.fillStyle = this.color((dark ? 0.9 : 0.7) * intensity * particle.depth);
       context.beginPath();
-      context.arc(particle.x, particle.y, particle.r * twinkle, 0, Math.PI * 2);
+      context.arc(particle.x, particle.y, particle.r * twinkle, 0, TAU);
       context.fill();
     }
   }
@@ -246,76 +380,146 @@ export class BackgroundScene {
     }
   }
 
-  private drawAurora(context: CanvasRenderingContext2D, time: number, still: boolean): void {
-    this.ensureSprites();
-    const sprite = this.sprites[0];
-    const t = still ? 0 : time * 0.00008 * this.options.speed;
-    const intensity = this.options.intensity;
+  private auroraSurface(context: CanvasRenderingContext2D): CanvasGradient {
+    if (this.auroraGradient) return this.auroraGradient;
     const dark = this.options.dark;
+    const intensity = this.options.intensity;
+    const gradient = context.createLinearGradient(0, 0, 0, this.height);
+    // A curtain is brightest near its top, thins into the page and vanishes
+    // before the bottom edge. Three stops keep the falloff smooth without a
+    // blur pass or a large sprite.
+    gradient.addColorStop(0, this.color((dark ? 0.42 : 0.28) * intensity));
+    gradient.addColorStop(0.42, this.color((dark ? 0.24 : 0.16) * intensity));
+    gradient.addColorStop(0.78, this.color((dark ? 0.07 : 0.05) * intensity));
+    gradient.addColorStop(1, this.color(0));
+    this.auroraGradient = gradient;
+    return gradient;
+  }
+
+  private drawAurora(context: CanvasRenderingContext2D, time: number, still: boolean): void {
+    const t = still ? 0 : time * 0.00006 * this.options.speed;
+    const density = this.options.density;
+    const count = Math.round(3 + density * 4);
     const width = this.width;
     const height = this.height;
-    // Long, shallow ellipses read as curtains rather than round glows. They
-    // stay few in number and move slowly; the gradient sprite supplies the soft
-    // falloff so no hard edge is ever visible.
-    const curtains = [
-      { x: 0.28 + Math.sin(t * 1.1) * 0.07, y: 0.36 + Math.cos(t * 0.8) * 0.05, size: 0.58, tilt: -0.35, width: 2.2, height: 0.38 },
-      { x: 0.64 + Math.cos(t * 0.9) * 0.08, y: 0.52 + Math.sin(t * 1.2) * 0.05, size: 0.5, tilt: 0.42, width: 1.9, height: 0.42 },
-      { x: 0.48 + Math.sin(t * 0.6 + 1.6) * 0.1, y: 0.24 + Math.cos(t * 0.7 + 0.5) * 0.03, size: 0.66, tilt: 0.12, width: 2.5, height: 0.34 },
-    ];
+    const gradient = this.auroraSurface(context);
+    const dark = this.options.dark;
+    const intensity = this.options.intensity;
     context.save();
+    // Additive light only on a dark surface; on a light theme the curtain is
+    // painted normally so the accent stays a legible tint, never a glow.
     context.globalCompositeOperation = dark ? 'lighter' : 'source-over';
-    for (const curtain of curtains) {
-      const size = Math.max(width, height) * curtain.size;
-      context.save();
-      context.translate(curtain.x * width, curtain.y * height);
-      context.rotate(curtain.tilt);
-      context.scale(curtain.width, curtain.height);
-      context.globalAlpha = (dark ? 0.36 : 0.28) * intensity;
-      context.drawImage(sprite, -size / 2, -size / 2, size, size);
-      context.restore();
+    context.fillStyle = gradient;
+
+    const samples = 14;
+    // Each curtain is several thin strips with a bell-shaped alpha profile.
+    // That softens both vertical edges without a blur filter or a per-pixel
+    // gradient, so a curtain reads as light rather than a painted column.
+    const strips = 11;
+    for (let index = 0; index < count; index += 1) {
+      const spread = count === 1 ? 0.5 : index / (count - 1);
+      const baseX = width * (0.06 + spread * 0.88);
+      const sway = Math.sin(t * (0.7 + index * 0.11) + index * 1.7) * width * 0.035;
+      const band = width * (0.035 + ((index * 37) % 11) / 130);
+      // Every curtain runs past the bottom edge: the cached falloff reaches
+      // zero exactly at the canvas height, so stopping a ribbon mid-page would
+      // leave a hard horizontal cut. Length variation comes from the taper and
+      // the strand instead.
+      const bottom = height * 1.04;
+      const lean = Math.sin(index * 2.1) * width * 0.035;
+      const edgeWave = Math.sin(t * 0.9 + index * 2.3) * width * 0.012;
+
+      for (let strip = 0; strip < strips; strip += 1) {
+        const from = strip / strips;
+        const to = (strip + 1) / strips;
+        const middle = (from + to) / 2;
+        // Bell profile: the middle strip carries the light, the outer strips
+        // fall to nothing.
+        const profile = Math.pow(1 - Math.abs(middle * 2 - 1), 1.5);
+        context.globalAlpha = profile * (dark ? 0.55 : 0.5);
+        context.beginPath();
+        for (let step = 0; step <= samples; step += 1) {
+          const ratio = step / samples;
+          const y = -height * 0.08 + ratio * (bottom + height * 0.08);
+          const wave = Math.sin(ratio * 3.1 + t * 1.4 + index) * width * 0.012;
+          const taper = 0.5 + ratio * 0.5;
+          const x = baseX + sway + lean * ratio + wave + edgeWave * ratio
+            - band * taper + from * band * 2 * taper;
+          if (step === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        }
+        for (let step = samples; step >= 0; step -= 1) {
+          const ratio = step / samples;
+          const y = -height * 0.08 + ratio * (bottom + height * 0.08);
+          const wave = Math.sin(ratio * 3.1 + t * 1.4 + index) * width * 0.012;
+          const taper = 0.5 + ratio * 0.5;
+          const x = baseX + sway + lean * ratio + wave + edgeWave * ratio
+            - band * taper + to * band * 2 * taper;
+          context.lineTo(x, y);
+        }
+        context.closePath();
+        context.fill();
+      }
+
+      // One narrow strand per curtain gives the vertical striation that makes
+      // the shape read as aurora rather than a soft cloud.
+      context.globalAlpha = 1;
+      context.strokeStyle = this.color((dark ? 0.18 : 0.11) * intensity);
+      context.lineWidth = 0.7;
+      context.beginPath();
+      for (let step = 0; step <= samples; step += 1) {
+        const ratio = (step / samples) * 0.86;
+        const y = -height * 0.08 + ratio * (bottom + height * 0.08);
+        const wave = Math.sin(ratio * 3.1 + t * 1.4 + index) * width * 0.012;
+        const x = baseX + sway + lean * ratio + wave + edgeWave * ratio
+          + Math.sin(ratio * 7 + index) * band * 0.22;
+        if (step === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      }
+      context.stroke();
     }
     context.restore();
+    context.globalCompositeOperation = 'source-over';
     context.globalAlpha = 1;
   }
 
-  private contourPhase: number[] = [0, 2.1, 4.2];
-
   private drawContour(context: CanvasRenderingContext2D, delta: number, still: boolean): void {
     const intensity = this.options.intensity;
-    const accent = this.options.accent;
     const dark = this.options.dark;
+    const density = this.options.density;
     if (!still) {
       for (let i = 0; i < this.contourPhase.length; i += 1) {
         this.contourPhase[i] += delta * this.options.speed * (0.16 + i * 0.05);
       }
     }
-    const centers = [
-      { x: this.width * 0.32, y: this.height * 0.42, radius: Math.min(this.width, this.height) * 0.1 },
-      { x: this.width * 0.72, y: this.height * 0.62, radius: Math.min(this.width, this.height) * 0.08 },
-      { x: this.width * 0.54, y: this.height * 0.24, radius: Math.min(this.width, this.height) * 0.06 },
-    ];
+    const centerCount = Math.round(1 + density * 3);
+    const levels = Math.round(4 + density * 5);
     context.lineWidth = 0.8;
-    for (let centerIndex = 0; centerIndex < centers.length; centerIndex += 1) {
-      const center = centers[centerIndex];
-      const phase = this.contourPhase[centerIndex];
+    for (let centerIndex = 0; centerIndex < centerCount; centerIndex += 1) {
+      const center = this.contourCenters[centerIndex];
+      if (!center) continue;
+      const phase = this.contourPhase[centerIndex % this.contourPhase.length];
       const px = this.pointerActive && this.options.cursor
-        ? (this.pointerX - center.x) * 0.035
+        ? (this.pointerX - center.x) * 0.03
         : 0;
       const py = this.pointerActive && this.options.cursor
-        ? (this.pointerY - center.y) * 0.035
+        ? (this.pointerY - center.y) * 0.03
         : 0;
-      for (let level = 0; level < 7; level += 1) {
-        const radius = center.radius + level * 17 + Math.sin(phase + level * 0.5) * 4;
-        const alpha = (dark ? 0.42 : 0.3) * intensity * (1 - level * 0.09);
-        context.strokeStyle = rgba(accent, Math.max(0.04, alpha));
+      const spacing = 15 + (1 - density) * 10;
+      for (let level = 0; level < levels; level += 1) {
+        const radius = center.radius + level * spacing + Math.sin(phase + level * 0.5) * 3.5;
+        const alpha = (dark ? 0.4 : 0.28) * intensity * (1 - level * 0.055);
+        context.strokeStyle = this.color(Math.max(0.035, alpha));
         context.beginPath();
-        for (let step = 0; step <= 72; step += 1) {
-          const angle = (step / 72) * Math.PI * 2;
+        const segments = 72;
+        for (let step = 0; step <= segments; step += 1) {
+          const angle = (step / segments) * TAU;
+          // Two low harmonics: an organic contour, never a wobbly circle.
           const wobble =
-            Math.sin(angle * 3 + phase + level * 0.28) * 7 +
-            Math.sin(angle * 5 - phase * 0.7 + level * 0.16) * 3;
-          const x = center.x + px + Math.cos(angle) * (radius + wobble);
-          const y = center.y + py + Math.sin(angle) * (radius + wobble * 0.8);
+            Math.sin(angle * 3 + phase + level * 0.24) * 7 +
+            Math.sin(angle * 5 - phase * 0.7 + level * 0.14) * 3;
+          const x = center.x + px + Math.cos(angle) * (radius + wobble) * 1.12;
+          const y = center.y + py + Math.sin(angle) * (radius + wobble * 0.82);
           if (step === 0) context.moveTo(x, y);
           else context.lineTo(x, y);
         }
@@ -327,20 +531,22 @@ export class BackgroundScene {
 
   private drawGrid(context: CanvasRenderingContext2D, time: number, still: boolean): void {
     const intensity = this.options.intensity;
-    const accent = this.options.accent;
     const dark = this.options.dark;
+    const density = this.options.density;
     const horizon = this.height * 0.38;
     const bottom = this.height + 2;
     const vanishX = this.width / 2 + (this.pointerActive && this.options.cursor
       ? (this.pointerX - this.width / 2) * 0.14
       : 0);
-    const scroll = still ? 0 : (time * 0.00006 * this.options.speed) % 1;
+    const scroll = still ? 0 : (time * 0.00005 * this.options.speed) % 1;
+    const columns = Math.round(10 + density * 16);
+    const rows = Math.round(14 + density * 14);
     context.lineWidth = 0.65;
-    context.strokeStyle = rgba(accent, (dark ? 0.3 : 0.22) * intensity);
 
-    // Vertical lines converge on a single vanishing point.
+    // Vertical lines converge on a single vanishing point. The outer lines
+    // stop at the horizon so no stroke draws a hard edge above it.
+    context.strokeStyle = this.color((dark ? 0.26 : 0.19) * intensity);
     context.beginPath();
-    const columns = 18;
     for (let index = -columns; index <= columns; index += 1) {
       const x = this.width / 2 + (index / columns) * this.width * 1.5;
       context.moveTo(vanishX, horizon);
@@ -348,13 +554,13 @@ export class BackgroundScene {
     }
     context.stroke();
 
-    // Horizontal lines use a quadratic spacing so the near grid is wider.
-    context.beginPath();
-    for (let index = 0; index < 22; index += 1) {
-      const t = clamp((index + scroll) / 22, 0, 1);
-      const y = horizon + (bottom - horizon) * t * t;
-      const alpha = (dark ? 0.32 : 0.24) * intensity * (0.25 + t * 0.75);
-      context.strokeStyle = rgba(accent, Math.max(0.03, alpha));
+    // Horizontal lines use a quadratic spacing so the near grid is wider, and
+    // fade towards the horizon instead of stacking into a dense band.
+    for (let index = 0; index < rows; index += 1) {
+      const ratio = clamp((index + scroll) / rows, 0, 1);
+      const y = horizon + (bottom - horizon) * ratio * ratio;
+      const alpha = (dark ? 0.3 : 0.22) * intensity * (0.18 + ratio * 0.82);
+      context.strokeStyle = this.color(Math.max(0.025, alpha));
       context.beginPath();
       context.moveTo(0, y);
       context.lineTo(this.width, y);
@@ -366,7 +572,7 @@ export class BackgroundScene {
       const size = 220;
       context.save();
       context.globalCompositeOperation = 'lighter';
-      context.globalAlpha = 0.3 * intensity;
+      context.globalAlpha = 0.24 * intensity;
       context.drawImage(this.sprites[0], this.pointerX - size / 2, this.pointerY - size / 2, size, size);
       context.restore();
       context.globalAlpha = 1;
@@ -375,12 +581,20 @@ export class BackgroundScene {
 
   private drawStarfield(context: CanvasRenderingContext2D, time: number, delta: number, still: boolean): void {
     const intensity = this.options.intensity;
-    const accent = this.options.accent;
     const dark = this.options.dark;
-    const centerX = this.width / 2;
-    const centerY = this.height / 2;
+    // A restrained parallax: the whole field leans a little towards the
+    // pointer instead of any individual star chasing it.
+    const parallaxX = this.pointerActive && this.options.cursor
+      ? (this.pointerX - this.width / 2) * 0.05
+      : 0;
+    const parallaxY = this.pointerActive && this.options.cursor
+      ? (this.pointerY - this.height / 2) * 0.05
+      : 0;
+    const centerX = this.width / 2 + parallaxX;
+    const centerY = this.height / 2 + parallaxY;
     const scale = Math.max(this.width, this.height) * 0.55;
     const move = still ? 0 : delta * this.options.speed * 0.045;
+    context.lineWidth = 0.6;
     for (const star of this.stars) {
       if (!still) {
         star.z -= move;
@@ -388,46 +602,71 @@ export class BackgroundScene {
           star.z = 1;
           star.x = Math.random() * 2 - 1;
           star.y = Math.random() * 2 - 1;
+          star.px = Number.NaN;
+          star.py = Number.NaN;
         }
       }
       const x = centerX + (star.x / star.z) * scale * 0.12;
       const y = centerY + (star.y / star.z) * scale * 0.12;
       if (x < -4 || x > this.width + 4 || y < -4 || y > this.height + 4) continue;
-      const twinkle = 0.65 + Math.sin(time * 0.001 + star.phase) * 0.35;
-      const alpha = clamp((1 - star.z) * 0.9 + 0.1, 0.05, 0.9) * intensity * twinkle;
-      context.fillStyle = rgba(accent, dark ? alpha : alpha * 0.8);
+      const twinkle = 0.68 + Math.sin(time * 0.001 + star.phase) * 0.32;
+      // Keep the farthest stars just visible on a dark page: at the old floor
+      // only a handful of near stars survived a compressed screenshot.
+      const alpha = clamp((1 - star.z) * 0.78 + 0.2, 0.12, 0.9) * intensity * twinkle;
+      // A short trail on the closest stars only: motion is felt, not painted
+      // as long light streaks.
+      if (!still && star.z < 0.4 && Number.isFinite(star.px)) {
+        context.strokeStyle = this.color((dark ? alpha * 0.32 : alpha * 0.22));
+        context.beginPath();
+        context.moveTo(star.px, star.py);
+        context.lineTo(x, y);
+        context.stroke();
+      }
+      star.px = x;
+      star.py = y;
+      context.fillStyle = this.color(dark ? alpha : alpha * 0.85);
       context.beginPath();
-      context.arc(x, y, 0.8 + (1 - star.z) * 1.4, 0, Math.PI * 2);
+      context.arc(x, y, 0.7 + (1 - star.z) * 1.3, 0, TAU);
       context.fill();
     }
   }
 
   private drawStatic(context: CanvasRenderingContext2D): void {
     const intensity = this.options.intensity;
-    const accent = this.options.accent;
     const dark = this.options.dark;
-    context.fillStyle = rgba(accent, (dark ? 0.28 : 0.19) * intensity);
-    const spacing = 26;
-    for (let y = spacing / 2; y < this.height; y += spacing) {
-      for (let x = spacing / 2; x < this.width; x += spacing) {
-        const offset = (Math.floor(y / spacing) % 2) * (spacing / 2);
+    const density = this.options.density;
+    const width = this.width;
+    const height = this.height;
+    const minSide = Math.min(width, height);
+
+    // A fine dot matrix is the field; two families of concentric hairlines give
+    // it an engraved, deliberate composition. Everything is one weight and one
+    // colour, so the layer stays quiet behind text and cards.
+    const spacing = 34 - density * 12;
+    context.fillStyle = this.color((dark ? 0.16 : 0.12) * intensity);
+    for (let y = spacing / 2; y < height; y += spacing) {
+      for (let x = spacing / 2; x < width; x += spacing) {
         context.beginPath();
-        context.arc(x + offset, y, 0.7, 0, Math.PI * 2);
+        context.arc(x, y, 0.55, 0, TAU);
         context.fill();
       }
     }
-    context.strokeStyle = rgba(accent, (dark ? 0.16 : 0.11) * intensity);
-    context.lineWidth = 0.6;
-    context.beginPath();
-    for (let index = 0; index < 6; index += 1) {
-      const y = (this.height / 6) * index + this.height * 0.08;
-      context.moveTo(0, y);
-      context.bezierCurveTo(
-        this.width * 0.3, y - 24,
-        this.width * 0.7, y + 24,
-        this.width, y,
-      );
+
+    context.lineWidth = 0.65;
+    context.strokeStyle = this.color((dark ? 0.2 : 0.15) * intensity);
+    const rings = Math.round(9 + density * 5);
+    for (const origin of STATIC_ARCS) {
+      const originX = width * origin.x;
+      const originY = height * origin.y;
+      const reach = minSide * origin.reach;
+      for (let ring = 1; ring <= rings; ring += 1) {
+        const radius = (ring / rings) * reach;
+        context.beginPath();
+        // Arc only: a full circle would read as a target, while a sweeping arc
+        // stays a compositional line.
+        context.arc(originX, originY, radius, -0.35 + origin.phase, Math.PI * 1.25 + origin.phase);
+        context.stroke();
+      }
     }
-    context.stroke();
   }
 }

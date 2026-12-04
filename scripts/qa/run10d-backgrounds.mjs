@@ -1,0 +1,291 @@
+// Renderer review and draw-cost benchmark for the six interactive backgrounds.
+//
+// It imports the real `src/lib/backgroundRenderer.ts` from the Vite dev server,
+// draws every preset for a deterministic number of frames, writes a PNG per
+// preset and reports the average draw time. No mock renderer and no copied
+// artwork: this is the component the library ships.
+//
+//   node scripts/qa/run10d-backgrounds.mjs [devUrl] [outDir]
+//
+import { chromium } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const devUrl = process.argv[2] || 'http://127.0.0.1:57123/';
+const outDir = resolve(process.argv[3] || 'docs/evidence/run10/backgrounds');
+await mkdir(outDir, { recursive: true });
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto(devUrl, { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(1200);
+
+const data = await page.evaluate(async () => {
+  const { BackgroundScene } = await import('/src/lib/backgroundRenderer.ts');
+  document.body.innerHTML = '';
+  document.body.style.margin = '0';
+  document.body.style.background = '#101010';
+  const presets = ['particles', 'aurora', 'contour', 'grid', 'starfield', 'static'];
+  const results = [];
+  for (const preset of presets) {
+    for (const dark of [true, false]) {
+      const host = document.createElement('div');
+      host.style.cssText = 'position:relative;width:960px;height:540px;background:#101010;margin:0';
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'display:block;width:960px;height:540px';
+      host.appendChild(canvas);
+      document.body.appendChild(host);
+      const scene = new BackgroundScene(canvas);
+      scene.resize(960, 540, 2);
+      scene.configure({
+        preset,
+        intensity: 0.8,
+        speed: 0.55,
+        density: 0.6,
+        cursor: false,
+        accent: '#9ca3af',
+        dark,
+      });
+      let time = 0;
+      let total = 0;
+      const frames = preset === 'static' ? 1 : 24;
+      for (let i = 0; i < frames; i += 1) {
+        time += 33;
+        const start = performance.now();
+        scene.draw(time, false);
+        total += performance.now() - start;
+      }
+      results.push({
+        preset,
+        dark,
+        width: 960,
+        height: 540,
+        dpr: 1.5,
+        averageDrawMs: Number((total / frames).toFixed(2)),
+        frames,
+      });
+      canvas.setAttribute('data-preset', `${preset}-${dark ? 'dark' : 'light'}`);
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      // The canvas is transparent by design; composite it onto the real theme
+      // surface so the review shows what a visitor sees, not a white PNG.
+      const composite = document.createElement('canvas');
+      composite.width = canvas.width;
+      composite.height = canvas.height;
+      const context = composite.getContext('2d');
+      context.fillStyle = dark ? '#0b0b0c' : '#fafafa';
+      context.fillRect(0, 0, composite.width, composite.height);
+      context.drawImage(canvas, 0, 0);
+      const shot = await new Promise((done) => {
+        composite.toBlob(async (blob) => {
+          const buffer = await blob.arrayBuffer();
+          done({ buffer: Array.from(new Uint8Array(buffer)), type: blob.type });
+        }, 'image/png');
+      });
+      window.__shots = window.__shots || {};
+      window.__shots[`${preset}-${dark ? 'dark' : 'light'}`] = shot;
+      host.remove();
+    }
+  }
+
+  // Draw cost at the benchmark viewport: 60 timed frames after a 6-frame
+  // warm-up, on a canvas the renderer caps at DPR 1.5 like the app does.
+  const perfSurface = { width: 1366, height: 768, dpr: 1.5, warmupFrames: 6, frames: 60 };
+  const perf = [];
+  for (const preset of presets) {
+    const canvas = document.createElement('canvas');
+    const scene = new BackgroundScene(canvas);
+    scene.resize(1366, 768, 2);
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: true, accent: '#9ca3af', dark: true });
+    let time = 0;
+    // Warm up.
+    for (let i = 0; i < 6; i += 1) {
+      time += 33;
+      scene.draw(time, false);
+    }
+    const start = performance.now();
+    const frames = 60;
+    for (let i = 0; i < frames; i += 1) {
+      time += 33;
+      scene.draw(time, false);
+    }
+    perf.push({
+      preset,
+      ...perfSurface,
+      averageDrawMs: Number(((performance.now() - start) / frames).toFixed(2)),
+    });
+  }
+
+  // Control behaviour, measured on the real renderer. A hash is the FNV-1a
+  // digest of the alpha channel; it is only compared between frames of the
+  // same canvas and settings, where any difference is a visible change.
+  const hashCanvas = (canvas) => {
+    const context = canvas.getContext('2d');
+    const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    let hash = 2166136261;
+    let ink = 0;
+    for (let index = 3; index < data.length; index += 16) {
+      const alpha = data[index];
+      if (alpha) ink += 1;
+      hash = Math.imul(hash ^ alpha, 16777619) >>> 0;
+    }
+    return { hash, ink };
+  };
+  const makeScene = (preset, overrides = {}) => {
+    const canvas = document.createElement('canvas');
+    const scene = new BackgroundScene(canvas);
+    scene.resize(480, 270, 1);
+    scene.configure({
+      preset,
+      intensity: 0.8,
+      speed: 0.55,
+      density: 0.6,
+      cursor: false,
+      accent: '#9ca3af',
+      dark: true,
+      ...overrides,
+    });
+    return { canvas, scene };
+  };
+  const snapshot = (canvas) => canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.slice();
+  const controls = { stillRepeatable: {}, animates: {}, densityChanges: {}, cursorChanges: {}, intensityChanges: {}, colorChanges: {}, speedChanges: {} };
+  for (const preset of presets) {
+    const { canvas, scene } = makeScene(preset);
+    scene.draw(1000, true);
+    const first = hashCanvas(canvas);
+    const firstPixels = snapshot(canvas);
+    scene.draw(1000, true);
+    const second = hashCanvas(canvas);
+    const secondPixels = snapshot(canvas);
+    // Skia can differ by a level or two on a handful of antialiased edge
+    // pixels. The frame is still repeated when nothing visibly changed.
+    let visibleChanges = 0;
+    for (let index = 0; index < firstPixels.length; index += 4) {
+      if (Math.abs(firstPixels[index + 3] - secondPixels[index + 3]) > 8) visibleChanges += 1;
+    }
+    controls.stillRepeatable[preset] = visibleChanges < 40 && first.ink > 0;
+    if (preset !== 'static') {
+      scene.draw(1000, false);
+      const early = hashCanvas(canvas);
+      scene.draw(2000, false);
+      const late = hashCanvas(canvas);
+      controls.animates[preset] = early.hash !== late.hash;
+    }
+
+    // Density is changed on the same scene so random particle placement cannot
+    // account for a difference. Static's pitch is the cleanest demonstration;
+    // the particle and star arrays are counted directly.
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.2, cursor: false, accent: '#9ca3af', dark: true });
+    scene.draw(1000, true);
+    const sparse = hashCanvas(canvas);
+    const sparseCount = scene.particles.length + scene.stars.length;
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.9, cursor: false, accent: '#9ca3af', dark: true });
+    scene.draw(1000, true);
+    const dense = hashCanvas(canvas);
+    const denseCount = scene.particles.length + scene.stars.length;
+    controls.densityChanges[preset] =
+      preset === 'particles' || preset === 'starfield'
+        ? denseCount > sparseCount
+        : sparse.hash !== dense.hash;
+
+    // Pointer support must be enabled for the comparison; the renderer
+    // ignores the pointer when the visitor turned cursor interaction off.
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: true, accent: '#9ca3af', dark: true });
+    scene.setPointer(0, 0, false);
+    scene.draw(1000, true);
+    const withoutPointer = hashCanvas(canvas);
+    scene.setPointer(110, 80, true);
+    scene.draw(1000, true);
+    const withPointer = hashCanvas(canvas);
+    controls.cursorChanges[preset] = withPointer.hash !== withoutPointer.hash;
+
+    scene.configure({ preset, intensity: 0.25, speed: 0.55, density: 0.6, cursor: false, accent: '#9ca3af', dark: true });
+    scene.draw(1000, true);
+    const faint = hashCanvas(canvas);
+    scene.configure({ preset, intensity: 1, speed: 0.55, density: 0.6, cursor: false, accent: '#9ca3af', dark: true });
+    scene.draw(1000, true);
+    const strong = hashCanvas(canvas);
+    controls.intensityChanges[preset] = faint.hash !== strong.hash;
+
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: false, accent: '#38bdf8', dark: true });
+    scene.draw(1000, true);
+    const cyan = hashCanvas(canvas);
+    controls.colorChanges[preset] = strong.hash !== cyan.hash && cyan.ink > 0;
+  }
+  // Animation speed must change the amount of motion, not just exist. Particle
+  // displacement is measured over the same one-second step at two speeds; the
+  // grid is deterministic, so the same scene can be redrawn at each speed.
+  const particleSpeed = (speed) => {
+    const { scene } = makeScene('particles', { speed });
+    scene.draw(1000, false);
+    const before = scene.particles.map((particle) => ({ x: particle.x, y: particle.y }));
+    scene.draw(2000, false);
+    const total = scene.particles.reduce((sum, particle, index) => {
+      const dx = particle.x - before[index].x;
+      const dy = particle.y - before[index].y;
+      return sum + Math.hypot(dx, dy);
+    }, 0);
+    return total / Math.max(1, scene.particles.length);
+  };
+  const slowMove = particleSpeed(0.2);
+  const fastMove = particleSpeed(1);
+  controls.speedChanges.particles = fastMove > slowMove * 2.5;
+
+  const { canvas: gridCanvas, scene: gridScene } = makeScene('grid', { speed: 0.1 });
+  gridScene.draw(1000, false);
+  const slowGrid = hashCanvas(gridCanvas);
+  gridScene.configure({ preset: 'grid', intensity: 0.8, speed: 1, density: 0.6, cursor: false, accent: '#9ca3af', dark: true });
+  gridScene.draw(1000, false);
+  const fastGrid = hashCanvas(gridCanvas);
+  controls.speedChanges.grid = slowGrid.hash !== fastGrid.hash;
+
+  // Every animated preset exposes the same speed control, so every animated
+  // preset is measured. Aurora and Contour are deterministic for a given time
+  // and step, so the same frame at two speeds must differ. Starfield starts
+  // its stars at random depths, so it is sampled by mean depth movement.
+  const hashAtSpeed = (preset, speed) => {
+    const { canvas, scene } = makeScene(preset, { speed });
+    scene.draw(1000, false);
+    scene.draw(2000, false);
+    return hashCanvas(canvas).hash;
+  };
+  for (const preset of ['aurora', 'contour']) {
+    controls.speedChanges[preset] = hashAtSpeed(preset, 0.1) !== hashAtSpeed(preset, 2);
+  }
+  const starDepthMove = (speed) => {
+    const { scene } = makeScene('starfield', { speed });
+    scene.draw(1000, false);
+    const before = scene.stars.map((star) => star.z);
+    scene.draw(2000, false);
+    return scene.stars.reduce((sum, star, index) => sum + Math.abs(star.z - before[index]), 0)
+      / Math.max(1, scene.stars.length);
+  };
+  controls.speedChanges.starfield = starDepthMove(2) > starDepthMove(0.1) * 2.5;
+
+  const interactive = ['particles', 'contour', 'grid', 'starfield'];
+  const cursorHonest = interactive.every((preset) => controls.cursorChanges[preset])
+    && ['aurora', 'static'].every((preset) => !controls.cursorChanges[preset]);
+
+  return { results, perf, perfSurface, controls: { ...controls, cursorHonest } };
+});
+
+const { writeFile } = await import('node:fs/promises');
+const shots = await page.evaluate(() => {
+  const entries = Object.entries(window.__shots || {});
+  return entries.map(([name, shot]) => ({ name, bytes: shot.buffer, type: shot.type }));
+});
+for (const shot of shots) {
+  await writeFile(resolve(outDir, `${shot.name}.png`), Buffer.from(shot.bytes));
+}
+
+// The harness owns its report: previously it only printed JSON, so the
+// committed file could drift from the renderer it claims to measure.
+const report = {
+  generatedAt: new Date().toISOString(),
+  surface: { width: 960, height: 540, dpr: 1.5, note: 'visual renders' },
+  ...data,
+  outDir,
+  shots: shots.map((shot) => shot.name),
+};
+await writeFile(resolve(outDir, '..', 'backgrounds.json'), `${JSON.stringify(report, null, 2)}\n`);
+console.log(JSON.stringify(report, null, 2));
+await browser.close();

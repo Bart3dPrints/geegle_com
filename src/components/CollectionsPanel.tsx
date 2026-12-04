@@ -15,6 +15,7 @@ import { GameArt } from './GameArt';
 
 export function CollectionsPanel({
   signedIn,
+  userId,
   entries,
   gamesById,
   friends,
@@ -31,6 +32,7 @@ export function CollectionsPanel({
   onClose,
 }: {
   signedIn: boolean;
+  userId: string | null;
   entries: CollectionListEntry[];
   gamesById: Map<string, GameEntry>;
   friends: { userId: string; username: string }[];
@@ -79,8 +81,11 @@ export function CollectionsPanel({
   const active = useMemo(() => entries.filter((entry) => !entry.collection.deletedAt), [entries]);
   const deleted = useMemo(() => entries.filter((entry) => Boolean(entry.collection.deletedAt)), [entries]);
   const members = selected ? membersFor(selected.collection.id) : [];
-  const isOwner = Boolean(selected && selected.collection.ownerId && selected.role === 'owner');
-  const canEditGames = selected ? can(selected.collection, members, selected.collection.ownerId, 'edit-games') || selected.role === 'contributor' : false;
+  // Owner and contributor rights are decided by the same pure policy the
+  // database enforces. The list RPC reports every viewer as a contributor, so
+  // its `role` field is never used as a grant.
+  const isOwner = Boolean(selected && userId && selected.collection.ownerId === userId);
+  const canEditGames = selected ? can(selected.collection, members, userId, 'edit-games') : false;
 
   const run = async (action: () => Promise<void>) => {
     setBusy(true);

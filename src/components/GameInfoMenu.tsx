@@ -98,12 +98,18 @@ export function GameInfoMenu({
   onClose: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const openedAt = useRef(typeof performance === 'undefined' ? 0 : performance.now());
   const [nickname, setNickname] = useState(actions.nickname ?? '');
   const [note, setNote] = useState(actions.note ?? '');
   const [savingNickname, setSavingNickname] = useState(false);
   const [savingNote, setSavingNote] = useState(false);
   const [saved, setSaved] = useState<'nickname' | 'note' | null>(null);
+  // Each field owns its error: a rejected note must not print under the
+  // nickname input, which is what one shared string did.
+  const [fieldError, setFieldError] = useState<{ field: 'nickname' | 'note'; message: string } | null>(null);
   const [pendingStars, setPendingStars] = useState<number | null>(null);
   const [collectionId, setCollectionId] = useState('');
   const [saveBusy, setSaveBusy] = useState(false);
@@ -138,35 +144,66 @@ export function GameInfoMenu({
     };
   }, [menuSignedIn, onResolveReset]);
 
-  // Escape closes; a pointer press outside closes. A page scroll closes so the
-  // panel never floats away from its card, but scrolling inside the panel (the
-  // notes textarea, a long action list) must never close it and lose a note.
+  // The menu is a modal surface: move focus into it, keep Tab inside it, and
+  // hand focus back to the card button that opened it. Escape and outside
+  // presses close it. A page scroll closes so the panel never floats away from
+  // its card, but scrolling inside the panel (the notes textarea, a long action
+  // list) must never close it and lose a note.
   useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 0);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     const onPointer = (event: PointerEvent) => {
-      if (!panelRef.current?.contains(event.target as Node)) onClose();
+      if (!panelRef.current?.contains(event.target as Node)) onCloseRef.current();
     };
     const onScroll = (event: Event) => {
       if (panelRef.current?.contains(event.target as Node)) return;
       // The scroll that brings the clicked card into view can arrive a tick
       // after this panel mounts; ignore that one instead of closing instantly.
       if (performance.now() - openedAt.current < 300) return;
-      onClose();
+      onCloseRef.current();
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer, true);
     window.addEventListener('scroll', onScroll, true);
     return () => {
+      window.clearTimeout(focusTimer);
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onPointer, true);
       window.removeEventListener('scroll', onScroll, true);
+      // The card button is still mounted when the menu closes; returning focus
+      // there keeps keyboard navigation on the game the visitor was viewing.
+      previous?.focus();
     };
-  }, [onClose]);
+  }, []);
 
   const width = Math.min(340, Math.max(280, anchor.width));
   const left = Math.min(
@@ -176,18 +213,32 @@ export function GameInfoMenu({
   // Fit the panel to the side that actually has room. A tall panel anchored by
   // its bottom edge used to overflow past the top of the viewport whenever the
   // card sat mid-screen, which put the header and close button off-screen.
-  const roomAbove = Math.max(160, anchor.top - 16);
-  const roomBelow = Math.max(160, window.innerHeight - anchor.bottom - 12);
+  const viewportHeight = typeof window === 'undefined' ? 800 : window.innerHeight;
+  const viewportLimit = Math.max(160, viewportHeight - 16);
+  const roomAbove = Math.max(0, anchor.top - 16);
+  const roomBelow = Math.max(0, viewportHeight - anchor.bottom - 12);
   const openUp = roomBelow < 320 && roomAbove > roomBelow;
-  const panelHeight = Math.min(460, openUp ? roomAbove : roomBelow);
-  const top = Math.max(8, openUp ? anchor.top - 8 - panelHeight : anchor.bottom + 6);
+  // Never taller than the window, and never placed past either edge. On a
+  // short viewport (a phone in landscape, a small Chromebook window) the old
+  // minimums could push the panel below the bottom edge.
+  const panelHeight = Math.min(460, viewportLimit, Math.max(160, openUp ? roomAbove : roomBelow));
+  const preferredTop = openUp ? anchor.top - 8 - panelHeight : anchor.bottom + 6;
+  const top = Math.max(8, Math.min(preferredTop, viewportHeight - panelHeight - 8));
 
   const saveNickname = async () => {
     setSavingNickname(true);
+    setFieldError(null);
     try {
       await actions.onSaveNickname(nickname);
       setSaved('nickname');
       window.setTimeout(() => setSaved(null), 1500);
+    } catch (error) {
+      // A rejected write must not show the saved tick. The shell also raises a
+      // sync banner, but the field itself has to say what happened.
+      setFieldError({
+        field: 'nickname',
+        message: error instanceof Error ? error.message : 'Nickname was not saved',
+      });
     } finally {
       setSavingNickname(false);
     }
@@ -195,10 +246,16 @@ export function GameInfoMenu({
 
   const saveNote = async () => {
     setSavingNote(true);
+    setFieldError(null);
     try {
       await actions.onSaveNote(note);
       setSaved('note');
       window.setTimeout(() => setSaved(null), 1500);
+    } catch (error) {
+      setFieldError({
+        field: 'note',
+        message: error instanceof Error ? error.message : 'Note was not saved',
+      });
     } finally {
       setSavingNote(false);
     }
@@ -218,8 +275,10 @@ export function GameInfoMenu({
     <div
       ref={panelRef}
       role="dialog"
+      aria-modal="true"
       aria-label={`${game.title} details`}
       data-info-menu={game.id}
+      tabIndex={-1}
       className="card fixed z-[60] flex flex-col overflow-hidden p-0 shadow-xl"
       style={{ width, left, top, maxHeight: panelHeight }}
       onClick={(event) => event.stopPropagation()}
@@ -241,7 +300,7 @@ export function GameInfoMenu({
             {destinationOf(game)}{game.source ? ` · ${game.source}` : ''}
           </p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close details" className="rounded p-1 hover:bg-[var(--geegle-elevated)]">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close details" className="rounded p-1 hover:bg-[var(--geegle-elevated)]">
           <X size={15} />
         </button>
       </div>
@@ -364,6 +423,9 @@ export function GameInfoMenu({
                 </button>
               </div>
               <p className="mt-1 text-[11px] text-[var(--geegle-muted)]">Search finds both names. Only you can see this.</p>
+              {fieldError?.field === 'nickname' && (
+                <p className="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert">{fieldError.message}</p>
+              )}
             </>
           ) : (
             <p className="text-xs text-[var(--geegle-muted)]">Sign in to keep a personal nickname.</p>
@@ -390,6 +452,9 @@ export function GameInfoMenu({
                   {savingNote ? <Loader2 size={12} className="animate-spin" /> : saved === 'note' ? <Check size={12} /> : 'Save note'}
                 </button>
               </div>
+              {fieldError?.field === 'note' && (
+                <p className="mt-1 text-[11px] text-red-600 dark:text-red-400" role="alert">{fieldError.message}</p>
+              )}
             </>
           ) : (
             <p className="text-xs text-[var(--geegle-muted)]">Sign in to keep private notes.</p>

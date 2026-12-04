@@ -1,0 +1,63 @@
+{
+  "label": "final7-e",
+  "simulatedLowEnd": true,
+  "cpuThrottle": 6,
+  "viewport": "1366x768",
+  "wallMs": 12236,
+  "initialLoad": {
+    "jsFiles": [
+      {
+        "name": "index-DIOpsewI.js",
+        "bytes": 314461
+      }
+    ],
+    "jsTransferBytes": 314461,
+    "jsDecodedBytes": 1122183,
+    "cssTransferBytes": 11710,
+    "requestCount": 3,
+    "domContentLoaded": 1843,
+    "loadEvent": 1843
+  },
+  "landingHeapBytes": 10000000,
+  "entry": {
+    "entryWallMs": 8548,
+    "overlayDomMs": 0,
+    "overlayPaintMs": 107,
+    "firstCardMs": 385,
+    "interactiveMs": 385,
+    "mountedCards": 63,
+    "scrollHeight": 84516,
+    "longTasks": [
+      63,
+      55
+    ]
+  },
+  "scroll": {
+    "samples": [
+      63,
+      125,
+      125,
+      126,
+      121,
+      122,
+      116,
+      126,
+      123,
+      126,
+      112,
+      126,
+      132,
+      125,
+      57
+    ],
+    "maxMounted": 132
+  },
+  "searchTypingMs": [
+    40,
+    36,
+    42,
+    40
+  ],
+  "heapAfterBytes": 10000000,
+  "consoleErrors": []
+}

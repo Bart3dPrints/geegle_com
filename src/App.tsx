@@ -33,6 +33,8 @@ import {
   loadRecentVisible,
   saveRecentVisible,
   loadStartupAnimation,
+  readStartupAnimationLocal,
+  rememberStartupAnimationLocal,
   saveStartupAnimation,
   loadLibraryNoticeDismissed,
   saveLibraryNoticeDismissed,
@@ -47,6 +49,12 @@ import {
   saveReleaseAcknowledged,
   type AppearanceSettings,
 } from './lib/userData';
+import {
+  acceptStartupValue,
+  beginStartupLoad,
+  markStartupTouched,
+  type StartupLoadState,
+} from './lib/startupPreference';
 import { FOOTER_TEXT, SITE_TITLE } from './lib/brand';
 /** Wraps a lazily loaded feature so its chunk loads on first use, not at boot. */
 function deferred<P extends object>(Component: ComponentType<P>) {
@@ -238,14 +246,6 @@ const APPS: GameEntry[] = [
     kind: 'app',
     aliases: ['vscode', 'editor', 'programming'],
   },
-  {
-    id: 'soundboard',
-    title: 'Soundboard',
-    path: '/games/Soundboard.html',
-    categories: [],
-    kind: 'app',
-    aliases: ['sounds', 'sfx'],
-  },
 ];
 
 // One card per application: the GUST-launched cards are the only Everythingle,
@@ -274,6 +274,10 @@ const GAME_ENTRIES = legacyCatalog.map(withCuratedProvenance);
 // this keeps thumbnails/descriptions without creating a second search card.
 const SEARCHABLE = [...new Map([...APPS_GRID, ...legacyCatalog].map((entry) => [entry.id, entry])).values()]
   .map(withCuratedProvenance);
+// Two hot paths resolve a game by id: the recently-played list and the
+// collections panel. A linear find over ~2,700 entries per row is measurable
+// work on a low-end machine, so the index is built once.
+const SEARCHABLE_BY_ID = new Map(SEARCHABLE.map((game) => [game.id, game]));
 
 type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'notifications' | 'chat';
 
@@ -403,9 +407,10 @@ export default function App() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recent, setRecent] = useState<string[]>([]);
   const [showRecent, setShowRecent] = useState(false);
-  // The startup wordmark is on by default and restored before any entry
-  // transition can run, so turning it off takes effect on the next entry.
-  const [startupAnimation, setStartupAnimation] = useState(true);
+  // The startup wordmark is on by default. The device's mirror is read before
+  // the first render, so turning it off takes effect on the next entry even
+  // before an account's settings request resolves.
+  const [startupAnimation, setStartupAnimation] = useState(readStartupAnimationLocal);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
@@ -433,6 +438,9 @@ export default function App() {
   const [releaseDismissed, setReleaseDismissed] = useState(false);
   const [startupStage, setStartupStage] = useState<'off' | 'wordmark' | 'reveal'>('off');
   const startupTimer = useRef<number | undefined>(undefined);
+  // A slow account read must not overwrite a switch the visitor just used.
+  // The decision state resets only when the account changes, not on retries.
+  const startupLoad = useRef<StartupLoadState>({ owner: undefined, touched: false });
   // The catalog is mounted only after the startup overlay has had a painted
   // frame. Mounting 2,700 cards in the same commit as the wordmark is what used
   // to turn the unlock into a multi-second gray screen.
@@ -484,6 +492,8 @@ export default function App() {
     setNicknames(loadNicknames(userId));
     // Notifications belong to the account that was signed in.
     setUnreadSummary({ publicUnread: 0, privateUnread: 0 });
+    const startupAccount = userId ?? null;
+    startupLoad.current = beginStartupLoad(startupLoad.current, startupAccount);
     if (auth.loading) return;
     let cancelled = false;
     void Promise.all([
@@ -506,7 +516,19 @@ export default function App() {
       const saved = savedAppearance.data ?? DEFAULT_APPEARANCE_SETTINGS;
       setAppearance(saved);
       if (savedShortcut.data) setShortcut(savedShortcut.data);
-      setStartupAnimation(startup.data !== false);
+      // If the visitor used the switch while this read was in flight, or the
+      // response belongs to a previous account, their choice wins; otherwise
+      // accept the account value and mirror it locally.
+      const accepted = acceptStartupValue(
+        startupLoad.current,
+        startupAccount,
+        startup.ok,
+        startup.data !== false,
+      );
+      if (accepted !== null) {
+        setStartupAnimation(accepted);
+        rememberStartupAnimationLocal(accepted);
+      }
       const t = saved.mode !== 'system' ? saved.mode : savedTheme.data;
       setTheme(t === 'dark' || t === 'light' ? t : 'system');
       setSettingsLoaded(true);
@@ -902,6 +924,14 @@ export default function App() {
   // reload, tab change or account switch reaches it. The stage is set in the
   // same event as the view switch, so React commits one frame and the library
   // is never painted before the wordmark.
+  // One transition into the wordmark: openLibrary and the one-shot entry
+  // unlock both use it, so the two entry paths cannot drift apart.
+  const beginStartupStage = useCallback(() => {
+    window.clearTimeout(startupTimer.current);
+    setContentReady(false);
+    setStartupStage('wordmark');
+  }, []);
+
   const startStartup = useCallback(() => {
     // A password unlock queued by the entry gate is this same visit; consume it
     // so the sequence cannot play a second time.
@@ -911,13 +941,11 @@ export default function App() {
       setContentReady(true);
       return;
     }
-    window.clearTimeout(startupTimer.current);
-    setContentReady(false);
-    setStartupStage('wordmark');
+    beginStartupStage();
     // Fetch (never mount) the catalog chunk while the ink is being drawn, so
     // the library is ready the moment the wordmark hands over.
     void import('./components/Library');
-  }, [reduceMotion, startupAnimation]);
+  }, [reduceMotion, startupAnimation, beginStartupStage]);
 
   // Two frames: the first commits the overlay, the second lands after it has
   // been painted. Only then may the expensive catalog work begin.
@@ -947,16 +975,14 @@ export default function App() {
     const landingVisible = showLanding;
     const trigger = () => {
       if (landingVisible) return;
-      if (consumeStartupPending()) {
-        setContentReady(false);
-        setStartupStage('wordmark');
-      }
+      if (consumeStartupPending()) beginStartupStage();
     };
     trigger();
     return onEntryUnlock(trigger);
-  }, [showLanding, reduceMotion, startupAnimation]);
+  }, [showLanding, reduceMotion, startupAnimation, beginStartupStage]);
 
   const handleStartupAnimation = (enabled: boolean) => {
+    startupLoad.current = markStartupTouched(startupLoad.current);
     setStartupAnimation(enabled);
     void saveStartupAnimation(enabled, userId).then((res) => {
       if (ownerRef.current === userId && !res.ok && res.error) {
@@ -1396,7 +1422,7 @@ export default function App() {
     });
   };
 
-  const byId = useCallback((id: string) => SEARCHABLE.find((g) => g.id === id), []);
+  const byId = useCallback((id: string) => SEARCHABLE_BY_ID.get(id), []);
   const recentEntries = useMemo(
     () => recent.map(byId).filter((g): g is GameEntry => Boolean(g)),
     [recent, byId]
@@ -2054,8 +2080,9 @@ export default function App() {
       {collectionsOpen && (
         <CollectionsPanel
           signedIn={Boolean(userId)}
+          userId={userId}
           entries={custom.collections}
-          gamesById={new Map(SEARCHABLE.map((game) => [game.id, game]))}
+          gamesById={SEARCHABLE_BY_ID}
           friends={socialFriends}
           membersFor={(id) => custom.members[id] ?? []}
           onLoadMembers={custom.loadMembers}

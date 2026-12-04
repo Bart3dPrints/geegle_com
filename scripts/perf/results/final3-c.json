@@ -1,0 +1,63 @@
+{
+  "label": "final3-c",
+  "simulatedLowEnd": true,
+  "cpuThrottle": 6,
+  "viewport": "1366x768",
+  "wallMs": 12271,
+  "initialLoad": {
+    "jsFiles": [
+      {
+        "name": "index-7omS92AN.js",
+        "bytes": 314300
+      }
+    ],
+    "jsTransferBytes": 314300,
+    "jsDecodedBytes": 1121936,
+    "cssTransferBytes": 11710,
+    "requestCount": 3,
+    "domContentLoaded": 1834,
+    "loadEvent": 1834
+  },
+  "landingHeapBytes": 10000000,
+  "entry": {
+    "entryWallMs": 8539,
+    "overlayDomMs": 0,
+    "overlayPaintMs": 109,
+    "firstCardMs": 394,
+    "interactiveMs": 411,
+    "mountedCards": 63,
+    "scrollHeight": 84516,
+    "longTasks": [
+      66,
+      56
+    ]
+  },
+  "scroll": {
+    "samples": [
+      63,
+      125,
+      125,
+      126,
+      121,
+      122,
+      116,
+      126,
+      123,
+      126,
+      112,
+      126,
+      132,
+      125,
+      57
+    ],
+    "maxMounted": 132
+  },
+  "searchTypingMs": [
+    43,
+    34,
+    34,
+    33
+  ],
+  "heapAfterBytes": 10000000,
+  "consoleErrors": []
+}
