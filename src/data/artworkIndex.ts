@@ -2666,6 +2666,7 @@ export const ARTWORK_INDEX: Readonly<Record<string, { url: string; tier: Artwork
   "dta6": { url: "/artwork/dta6.webp", tier: 'captured' },
   "eaglercraft-indev-offline--1": { url: "/artwork/eaglercraft-indev-offline--1.webp", tier: 'captured' },
   "eb-client-v1-0-0r2-wasm": { url: "/artwork/eb-client-v1-0-0r2-wasm.webp", tier: 'captured' },
+  "everythingle": { url: "/artwork/everythingle.webp", tier: 'captured' },
   "friday-night-funkin": { url: "/artwork/friday-night-funkin.webp", tier: 'captured' },
   "geometrydashlite": { url: "/artwork/geometrydashlite.webp", tier: 'captured' },
   "helios-offline--1": { url: "/artwork/helios-offline--1.webp", tier: 'captured' },

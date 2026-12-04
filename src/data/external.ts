@@ -35,10 +35,16 @@ export const KRILLION: GameEntry = {
   description: 'Official Krillion — Daily and Unlimited rare-answer trivia.',
 };
 
-/** Fan-made backup site. NOT presented as the official game. */
+/**
+ * Fan-made backup site. NOT presented as the official game.
+ *
+ * Run 10C.3: displayed as "Krillion Backup" (no parenthetical suffix). The
+ * "krillion unlimited" alias stays here so a visitor searching for the site's
+ * own name still reaches this one card.
+ */
 export const KRILLION_BACKUP: GameEntry = {
   id: 'clkrillion-backup',
-  title: 'Krillion (Backup)',
+  title: 'Krillion Backup',
   path: 'https://krillionunlimited.org/',
   categories: ['puzzle', 'casual'],
   kind: 'game',
@@ -63,7 +69,7 @@ export const EVERYTHINGLE: GameEntry = {
   categories: [],
   kind: 'app',
   aliases: ['everything', 'everythingle games', 'retro games site'],
-  thumb: '/artwork/everythingle.jpg',
+  thumb: '/artwork/everythingle.webp',
   source: 'External site, https://everythingle.com/',
   description:
     'Everythingle opens its own catalogue of browser games; pick a game inside the site.',

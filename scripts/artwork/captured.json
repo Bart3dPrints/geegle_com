@@ -1659,6 +1659,19 @@
       "type": "official-icon",
       "url": "/artwork/clwordle.webp"
     },
+    "everythingle": {
+      "assetSha256": "daf1db313f5ce5b32296b33712d28444bdfc7c633796d00aead5d8ff3be00782",
+      "identityEvidence": "Open Graph image served by everythingle.com itself, the site this catalog embeds at https://everythingle.com/. Shows the Everythingle wordmark and its game catalogue, so the card uses the application's own logo rather than a generic icon.",
+      "methodsInvestigated": [
+        "fetched provider page metadata (official image)"
+      ],
+      "reuseEvidence": "Artwork published by the service's own site for this application and used only as its thumbnail on this platform. Rights remain with the owner and it is removed on request.",
+      "reviewStatus": "verified",
+      "source": "https://everythingle.com/og-image.png",
+      "title": "Everythingle",
+      "type": "official-og",
+      "url": "/artwork/everythingle.webp"
+    },
     "krillion": {
       "assetSha256": "e51dad0a53ebb1f7e95eeb7f1626440a1bbeafd33fed42d729fb9cc3ff792dea",
       "identityEvidence": "Open Graph image served by krillion.cc itself, the official game this catalog embeds at /games/krillion.html. Shows the Krillion wordmark and tagline.",
