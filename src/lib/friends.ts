@@ -169,44 +169,53 @@ export async function presenceKeyFor(userId: string | null): Promise<string> {
   return `u${(await sha256(PRESENCE_SALT + userId)).slice(0, 32)}`;
 }
 
-// --- live relationship changes -------------------------------------------
+// --- relationship reconciliation ------------------------------------------
 //
-// One channel per account for the whole app. React mounts effects twice in
-// development, and two channels on one topic fight each other, so the
-// connection is owned here instead of by a component.
+// `geegle_friend_requests` and `geegle_friendships` are not published to
+// Realtime (migration 0028). A change pings each involved account's private
+// `geegle:social:<id>` topic with `{at}` only; the Friends surface then re-reads
+// `geegle_list_social` and the server's RLS policies decide what is visible.
+// The slower poll is the fallback when the socket or trigger is unavailable.
+
+export const SOCIAL_POLL_MS = 30_000;
 
 let socialChannel: RealtimeChannel | null = null;
 let socialChannelUser: string | null = null;
-let socialQueue: Promise<void> = Promise.resolve();
 const socialListeners = new Set<() => void>();
 
 function notifySocial() {
   for (const listener of socialListeners) listener();
 }
 
-function connectSocial(userId: string) {
-  socialQueue = socialQueue.then(async () => {
-    if (socialChannelUser === userId && socialChannel) return;
-    const previous = socialChannel;
-    socialChannel = null;
-    if (previous) await supabase.removeChannel(previous);
-    socialChannelUser = userId;
-    const channel = supabase
-      .channel(`geegle:social:${userId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_friend_requests' }, notifySocial)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_friendships' }, notifySocial);
-    socialChannel = channel;
-    channel.subscribe();
-  });
-  return socialQueue;
+function disconnectSocial() {
+  const channel = socialChannel;
+  socialChannel = null;
+  socialChannelUser = null;
+  if (channel) void supabase.removeChannel(channel);
 }
 
-/** Subscribes to relationship changes; returns an unsubscribe function. */
+function connectSocial(userId: string) {
+  if (socialChannelUser === userId && socialChannel) return;
+  disconnectSocial();
+  socialChannelUser = userId;
+  const channel = supabase.channel(`geegle:social:${userId}`, { config: { private: true } });
+  channel.on('broadcast', { event: 'geegle_social' }, notifySocial);
+  channel.subscribe((status) => {
+    // A change that landed between the first read and the join is otherwise
+    // invisible until the next fallback poll.
+    if (status === 'SUBSCRIBED') notifySocial();
+  });
+  socialChannel = channel;
+}
+
+/** Subscribes to this account's private social hints; returns an unsubscribe. */
 export function watchSocial(userId: string | null, onChange: () => void): () => void {
   socialListeners.add(onChange);
-  if (userId && isSupabaseConfigured) void connectSocial(userId);
+  if (userId) connectSocial(userId);
+  else disconnectSocial();
   return () => {
     socialListeners.delete(onChange);
+    if (socialListeners.size === 0) disconnectSocial();
   };
 }
 

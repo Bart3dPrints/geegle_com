@@ -30,7 +30,7 @@ export const KRILLION: GameEntry = {
   categories: ['puzzle', 'casual'],
   kind: 'game',
   aliases: ['one in a krillion', 'trivia', 'daily dive', 'rare answer'],
-  thumb: 'https://krillion.cc/opengraph-image.png?opengraph-image.2nlv12kzc_1ph.png',
+  thumb: '/artwork/clkrillion.webp',
   source: 'Official embed, https://krillion.cc/embed-guide/',
   description: 'Official Krillion — Daily and Unlimited rare-answer trivia.',
 };
@@ -43,7 +43,7 @@ export const KRILLION_BACKUP: GameEntry = {
   categories: ['puzzle', 'casual'],
   kind: 'game',
   aliases: ['krillion unlimited', 'krillion backup', 'trivia backup'],
-  thumb: 'https://krillionunlimited.org/og.png',
+  thumb: '/artwork/clkrillion-backup.webp',
   source: 'External fan-made site (krillionunlimited.org); not affiliated with krillion.cc',
   description:
     'Independent fan-made Krillion-style trivia site. Not the official game.',

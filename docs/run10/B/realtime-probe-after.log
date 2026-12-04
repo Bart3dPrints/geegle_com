@@ -1,0 +1,59 @@
+# Realtime transport probe against http://127.0.0.1:58321 (Realtime 2.177.1, migration 0028)
+
+PASS  four disposable accounts authenticate
+# 0. Positive control: the listener can observe a published table
+NOTICE:  table "probe_realtime_control" does not exist, skipping
+PASS  a published control table accepts a postgres_changes subscription  (ok)
+PASS  the control insert arrives as an observable table frame  ({"data":{"table":"probe_realtime_control","type":"INSERT","record":{"id":1,"note":"control-mx8cfooh"},"columns":[{"name":"id","type":"int4"},{"name":"note","type":"text"}],"errors")
+PASS  no Geegle table is in the Realtime publication  (0 published)
+# 1. No Geegle table reaches account C (an uninvolved account)
+PASS  geegle_messages (unfiltered)  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  geegle_messages (filtered to the private conversation)  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  geegle_conversations  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  geegle_conversation_members  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  geegle_message_reactions  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  geegle_message_receipts  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  geegle_typing  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  geegle_friend_requests  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  geegle_friendships  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  geegle_notifications  (1 explicit not-published frame(s), 0 table payload(s))
+
+# 2. The publication is silent even for an authorized member
+PASS  A (a conversation member) receives no table payload  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  an UPDATE (edit) produces no table payload  (1 explicit not-published frame(s), 0 table payload(s))
+PASS  a DELETE (unsend) produces no table payload  (1 explicit not-published frame(s), 0 table payload(s))
+
+# 3. Authenticated private notification hints
+PASS  A joins its own private notification topic  (status ok {"postgres_changes":[]})
+PASS  C is refused at join time on A’s notification topic  (error {"reason":"Unauthorized: You do not have permissions to read from this Channel topic: geegle:notifications:868dd7af-bd57-47f8-90ec-1f3eefc4d52f"})
+PASS  A is refused on C’s notification topic (the topic name is not authorization)  (error {"reason":"Unauthorized: You do not have permissions to read from this Channel topic: geegle:notifications:60bf7e98-0457-499f-b537-49590a62f89e"})
+PASS  a real friend request is accepted by the server  (status 200)
+PASS  A receives one private notification hint  (1 hint(s))
+PASS  the hint carries timing only (no user, conversation, message or body)  ({"at":"2026-12-04T02:08:19.754422+00:00","id":"7c8eaf59-25e6-4d8b-a1f3-5f0946ff4dfb"})
+PASS  hint delivery latency is under three seconds  (14 ms)
+
+# 4. Authenticated private social hints
+PASS  A joins its own private social topic  (status ok)
+PASS  C is refused at join time on A’s social topic  (error {"reason":"Unauthorized: You do not have permissions to read from this Channel topic: geegle:social:868dd7af-bd57-47f8-90ec-1f3eefc4d52f"})
+PASS  A is refused on C’s social topic (the topic name is not authorization)  (error {"reason":"Unauthorized: You do not have permissions to read from this Channel topic: geegle:social:60bf7e98-0457-499f-b537-49590a62f89e"})
+PASS  a real friend request from a fourth account is accepted  (status 200)
+PASS  A receives one private social hint  (1 hint(s))
+PASS  the social hint names no account, request or message  ({"at":"2026-12-04T02:08:32.326356+00:00","id":"59935427-aa00-4f28-a468-837cb558966e"})
+PASS  social hint latency is under three seconds  (29 ms)
+
+# 5. Reconnect and invalid session
+PASS  A can rejoin its private topic after a disconnect  (ok)
+PASS  an invalid session cannot join the private topic  (error {"reason":"MalformedJWT: The token provided is not a valid JWT"})
+
+# 6. Direct table reads with C’s token
+PASS  C’s direct read of geegle_messages exposes no foreign private row  (status 403, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_message_reactions exposes no foreign private row  (status 403, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_message_receipts exposes no foreign private row  (status 200, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_typing exposes no foreign private row  (status 403, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_notifications exposes no foreign private row  (status 200, 1 row(s), 0 foreign)
+PASS  C’s direct read of geegle_friend_requests exposes no foreign private row  (status 200, 1 row(s), 0 foreign)
+PASS  C’s direct read of geegle_friendships exposes no foreign private row  (status 200, 0 row(s), 0 foreign)
+PASS  no Geegle table frame was observed by any probe socket  (0 table frame(s))
+PASS  the publication is still free of Geegle tables after the probe  (0 published)
+
+SECURE  42/42 checks passed

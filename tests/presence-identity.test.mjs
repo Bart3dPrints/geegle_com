@@ -24,7 +24,9 @@ const env = Object.fromEntries(
 );
 const URL_ = env.VITE_SUPABASE_URL;
 const KEY = env.VITE_SUPABASE_ANON_KEY;
-const sql = new SQL(process.env.GEEGLE_DB_URL ?? 'postgres://postgres:postgres@127.0.0.1:55432/postgres');
+const sql = new SQL(
+  env.GEEGLE_DB_URL ?? process.env.GEEGLE_DB_URL ?? 'postgres://postgres:postgres@127.0.0.1:55432/postgres'
+);
 
 const tag = () => `p${Date.now().toString(36).slice(-5)}${Math.floor(Math.random() * 1e3)}`;
 
@@ -36,6 +38,15 @@ async function account(label) {
     password: 'Presence-check-1',
   });
   if (error) throw error;
+  // GoTrue can answer the signup before its auth.users transaction is visible
+  // to another connection. Wait for the row, bounded, instead of failing the
+  // whole test on that commit race.
+  for (let attempt = 0; ; attempt += 1) {
+    const seen = await sql`select 1 from auth.users where id = ${data.user.id}`;
+    if (seen.length > 0) break;
+    if (attempt >= 60) throw new Error(`auth user ${data.user.id} never became visible`);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
   await sql`
     insert into public.geegle_profiles (id, username) values (${data.user.id}, ${username})
     on conflict (id) do update set username = excluded.username`;

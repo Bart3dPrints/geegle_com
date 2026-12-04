@@ -1,0 +1,4 @@
+NOTICE:  PASS  a normal edit leaves saved, pin, reaction and notification rows intact (notifications=1)
+NOTICE:  PASS  an author unsend destroys saved, pin, reaction and notification rows
+NOTICE:  PASS  a moderator removal destroys saved, pin, reaction and notification rows
+NOTICE:  PASS  probe rows cleaned up

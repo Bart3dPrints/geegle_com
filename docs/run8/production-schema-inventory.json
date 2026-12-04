@@ -1,0 +1,701 @@
+{
+  "observedAt": "2026-12-01",
+  "project": "oizdbkxnzwatytxcrvoo",
+  "method": "read-only PostgREST existence probe with the public publishable key shipped in the deployed bundle",
+  "tables": [
+    {
+      "name": "geegle_account_restrictions",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_blocks",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_chat_mutes",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_prefs",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_collection_games",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_collection_members",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_collections",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_conversation_members",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_conversation_pins",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_conversations",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_deleted_items",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_dm_backgrounds",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_entry_attempts",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_entry_config",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_favorites",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_friend_requests",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_friendships",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_game_nicknames",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_game_notes",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_game_queue",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_game_ratings",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_game_save_snapshots",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_game_saves",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_group_invitations",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_layouts",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_managers",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_message_hidden",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_message_pins",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_message_reactions",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_message_receipts",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_message_reports",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_messages",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_moderation_actions",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_moderators",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_notifications",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_presence",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_profiles",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_recently_played",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_reports",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_saved_messages",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_server_reports",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_social_rate",
+      "status": "EXISTS_NO_ANON_GRANT"
+    },
+    {
+      "name": "geegle_typing",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_user_settings",
+      "status": "EXISTS_NO_ANON_GRANT"
+    }
+  ],
+  "functions": [
+    {
+      "name": "geegle_active_sessions",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_add_collection_member",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_are_friends",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_block_user",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_can_edit_collection",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_can_read",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_can_view_collection",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_cancel_friend_request",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_change_username",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_acknowledge",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_background",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_create_group",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_edit",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_forward",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_hide",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_invite",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_leave_group",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_mark_read",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_mark_unread",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_members",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_messages",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_open_dm",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_overview",
+      "status": "EXISTS"
+    },
+    {
+      "name": "geegle_chat_pin_message",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_pinned_messages",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_prefs",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_react",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_rename_group",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_report",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_send",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_send_image",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_set_background",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_set_icon",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_set_muted",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_set_pinned",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_set_prefs",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_set_typing",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_transfer_ownership",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_typing",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_chat_unsend",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_clear_rating",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_confirm_synthetic_email",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_create_collection",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_delete_collection",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_deleted_items",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_enforce_recovery_window",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_game_rating_summary",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_group_invitation_respond",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_group_invitation_revoke",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_group_invitations",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_guard_forwarded_attachment",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_handle_new_user",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_is_blocked",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_is_conversation_member",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_is_manager",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_is_moderator",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_list_collections",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_list_social",
+      "status": "EXISTS"
+    },
+    {
+      "name": "geegle_manager_account_search",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_manager_clear_restriction",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_manager_delete_account",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_manager_remove_friendship",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_manager_reports",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_manager_resolve_server_report",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_manager_restrict",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_mod_history",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_mod_mute",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_mod_queue",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_mod_remove_message",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_mod_resolve_report",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_my_ratings",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_my_server_reports",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_notification_allowed",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_notification_mark",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_notifications",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_notifications_mark_all",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_notifications_mark_conversation",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_notifications_unread",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_notify_mentions",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_pair_lock",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_presence_online",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_presence_ping",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_presence_window",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_profile",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_profile_card",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_purge_chat_attachments",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_purge_deleted",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_purge_expired_deleted",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_purge_expired_game_save_snapshots",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_purge_expired_library",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_purge_expired_public",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_push_notification",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_rate_game",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_rate_limit",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_record_deletion",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_release_attachment",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_remove_collection_member",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_remove_friend",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_report_server",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_report_user",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_require_manager",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_require_moderator",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_require_uid",
+      "status": "EXISTS"
+    },
+    {
+      "name": "geegle_reset_game_save",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_respond_friend_request",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_restore_collection",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_restore_deleted",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_revision_game_save",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_save_message",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_saved_messages",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_search_users",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_send_friend_request",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_set_avatar",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_set_collection_games",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_snapshot_set_window",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_social_allowed",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_tg_friendship_requires_no_block",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_tg_notify_friend_request",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_tg_notify_login",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_tg_notify_message",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_tg_refresh_forwarded_from_hide",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_tg_refresh_forwarded_from_message",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_tg_request_requires_no_block",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_touch_updated_at",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_unblock_user",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_update_collection",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_update_profile",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_verify_entry_password",
+      "status": "MISSING"
+    },
+    {
+      "name": "geegle_visitor_count",
+      "status": "MISSING"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+PASS  alias and bio save to the account  (alias=Alias mx8bnreg bio=Bio written by account A at mx8bnreg.)
+PASS  the avatar uploads and renders in settings  (path=set loaded=true)
+PASS  alias, bio and avatar survive a reload  (alias=true bio=true avatar=1)
+PASS  a friend sees the alias, bio, username and avatar  (name=Alias mx8bnreg username=@pAmx8bnreg avatar=true)
+PASS  the profile card offers no private settings controls
+PASS  another account’s profile save changes only its own row
+PASS  a direct profile row update from another account cannot change A  (status=200)
+PASS  A’s alias is unchanged after both attempts
+PASS  the account lists its active sessions  (sessions=2)
+PASS  a notification preference is saved for account A  ({"dnd":true,"previews":true,"mutedCategories":[],"showBlockedGroup":false,"showBlockedPublic":false})
+PASS  the same preference is not applied to account B  ({"dnd":false,"previews":true,"mutedCategories":[],"showBlockedGroup":false,"showBlockedPublic":false})
+PASS  removing the avatar persists and shows the initial again  (path=none images=0)
+PASS  the username change is stored on the same account id  (username=renmx8bnreg)
+PASS  the username change keeps the account’s friends  (1->1)
+PASS  the new username signs in through the real dialog
+PASS  a new sign-in produces a login notification  (rows=3)
+PASS  the old sign-in address no longer resolves  (status=400)
+PASS  the new sign-in address resolves  (status=200)
+PASS  no unexpected page error during the account run
+
+PASS  19/19 checks passed

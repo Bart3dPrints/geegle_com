@@ -1,0 +1,31 @@
+# Realtime probe against http://127.0.0.1:58321 (realtime server 2.177.1)
+
+PASS  three disposable accounts authenticate
+# Scenario 1: account C subscribes to private chat tables it is not a member of
+PASS  C unfiltered geegle_messages does not receive the A→B direct message  (0 frame(s) received)
+PASS  C filtered on the conversation id does not receive the A→B direct message  (0 frame(s) received)
+PASS  C unfiltered geegle_conversations does not receive the A/B conversation row  (0 frame(s) received)
+PASS  C unfiltered geegle_conversation_members does not receive the A/B membership rows  (0 frame(s) received)
+PASS  C unfiltered geegle_message_reactions does not receive a private reaction  (1 frame(s) received raw=[{"table":"geegle_message_reactions","type":"INSERT","record":{},"columns":[],"errors":["Error 401: Unauthorized"],"schema":"public","commit_timestamp":null}])
+PASS  C unfiltered geegle_message_receipts does not receive B’s private receipt  (0 frame(s) received)
+PASS  C unfiltered geegle_typing does not receive A typing in a private conversation  (1 frame(s) received raw=[{"table":"geegle_typing","type":"INSERT","record":{},"columns":[],"errors":["Error 401: Unauthorized"],"schema":"public","commit_timestamp":null}])
+PASS  C unfiltered geegle_friend_requests does not receive the A→B request row  (0 frame(s) received)
+PASS  C unfiltered geegle_friendships does not receive the A/B friendship row  (0 frame(s) received)
+PASS  C unfiltered geegle_notifications does not receive B’s notification rows  (0 frame(s) received)
+
+# Scenario 2: the application’s own subscription shape also leaks nothing
+PASS  an authorized member (A) unfiltered on geegle_messages receives only readable rows  (1 frame(s) received raw=[{"table":"geegle_messages","type":"INSERT","record":{"id":"38c388a2-2d5e-416c-bcd0-94a0dbf6e5a9","body":"secret-mx87m9am-lknese-from-b","author_id":"037e8a74-dca2-47a7-8c10-a4f734d83f59","edited_at":null,"unsent_at":null,"created_at":"2026-12-03T23:53:03.130848+00:00","moderated_at":null,"moderated_by":null,"conversation_id":"417e999e-bb1a-40b1-985d-1c018add83d7","moderation_reason":null},"columns":[{"name":"id","type":"uuid"},{"name":"conversation_id","type":"uuid"},{"name":"author_id","type":"uuid"},{"name":"body","type":"text"},{"name":"created_at","type":"timestamptz"},{"name":"edited_at","type":"timestamptz"},{"name":"unsent_at","type":"timestamptz"},{"name":"moderated_at","type":"timestamptz"},{"name":"moderated_by","type":"uuid"},{"name":"moderation_reason","type":"text"}],"errors":null,"schema":"public","commit_timestamp":"2026-12-03T23:53:03.134Z"}])
+
+# Scenario 3: private channels (authenticated broadcast)
+PASS  C cannot join a private channel it was not authorized for  (subscription refused: error {"reason":"Unauthorized: You do not have permissions to read from this Channel topic: probe:mx87m9am:j6av5e"})
+
+# Scenario 4: direct table reads with C’s token
+PASS  C’s direct read of geegle_messages exposes no foreign private row  (status 403, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_message_reactions exposes no foreign private row  (status 403, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_message_receipts exposes no foreign private row  (status 200, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_typing exposes no foreign private row  (status 403, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_notifications exposes no foreign private row  (status 200, 1 row(s), 0 foreign)
+PASS  C’s direct read of geegle_friend_requests exposes no foreign private row  (status 200, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_friendships exposes no foreign private row  (status 200, 0 row(s), 0 foreign)
+
+SECURE  20/20 checks passed

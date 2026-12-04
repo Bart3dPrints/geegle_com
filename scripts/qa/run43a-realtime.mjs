@@ -106,7 +106,12 @@ async function login(page, username) {
   }
   await page.locator('#auth-username').fill(username);
   await page.locator('#auth-password').fill(password);
-  await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
+  // Two buttons carry this name while the dialog is open (the trigger behind
+  // it and the submit inside it); scope the submit to the dialog.
+  await page
+    .getByRole('dialog', { name: 'Sign in' })
+    .getByRole('button', { name: 'Sign in', exact: true })
+    .click();
   await page.waitForTimeout(2400);
   await dismiss(page);
 }
@@ -209,7 +214,10 @@ if (!(await pageA.locator('#auth-username').isVisible().catch(() => false))) {
 }
 await pageA.locator('#auth-username').fill(C.username);
 await pageA.locator('#auth-password').fill(password);
-await pageA.getByRole('button', { name: 'Sign in', exact: true }).last().click();
+await pageA
+  .getByRole('dialog', { name: 'Sign in' })
+  .getByRole('button', { name: 'Sign in', exact: true })
+  .click();
 await pageA.waitForTimeout(2600);
 await dismiss(pageA);
 const liveAfterSwitch = await pageA.locator('[data-presence-dot="live"]').first().waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false);

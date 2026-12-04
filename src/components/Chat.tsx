@@ -45,9 +45,12 @@ import {
 } from 'lucide-react';
 import {
   acknowledgeMessages,
+  amManager,
   amModerator,
   attachmentUrl,
   discardAttachment,
+  releaseAttachment,
+  retryPendingAttachmentReleases,
   prepareAttachment,
   sendImageMessage,
   uploadAttachment,
@@ -55,6 +58,7 @@ import {
   createGroup,
   clampChatSidebarWidth,
   editMessage,
+  managerUnsendMessage,
   forwardMessage,
   groupIconUrl,
   hideMessage,
@@ -67,6 +71,8 @@ import {
   loadModerationQueue,
   loadConversations,
   loadMessages,
+  compareMessages,
+  mergeMessageWindow,
   loadPinnedMessages,
   loadSavedMessages,
   loadTyping,
@@ -97,10 +103,10 @@ import {
   setPinned as setConversationPinned,
   sortConversations,
   transferOwnership,
+  removeGroupMember,
   unreadBadge,
   unsendMessage,
   uploadGroupIcon,
-  watchChat,
   type ChatBackground,
   type ChatConversation,
   type ChatMessage,
@@ -400,6 +406,8 @@ function MessageRow({
   onSaveEdit,
   onCancelEdit,
   onUnsend,
+  canModerate,
+  onModerate,
   onHide,
   onForward,
   onReport,
@@ -432,6 +440,8 @@ function MessageRow({
   onSaveEdit: () => void;
   onCancelEdit: () => void;
   onUnsend: () => void;
+  canModerate: boolean;
+  onModerate: () => void;
   onHide: () => void;
   onForward: () => void;
   onReport: () => void;
@@ -447,6 +457,24 @@ function MessageRow({
   onRespondInvitation: (invitationId: string, accept: boolean) => void;
 }) {
   const mine = message.mine;
+  // The menu is ~15rem tall. Near the bottom of the thread it must open
+  // upward, or the last messages' actions are clipped by the scroll surface
+  // and the composer. Measure at open time; the panel height is stable.
+  const menuAnchor = useRef<HTMLDivElement | null>(null);
+  const [menuUp, setMenuUp] = useState(false);
+  const toggleMenu = () => {
+    if (!menuOpen) {
+      const rect = menuAnchor.current?.getBoundingClientRect();
+      if (rect) {
+        const below = window.innerHeight - rect.bottom;
+        const above = rect.top;
+        // The menu is ~294 px tall. Open upward unless there is comfortably
+        // more room below; a 288 px threshold left the tallest menus clipped.
+        setMenuUp(below < 320 && above > below);
+      }
+    }
+    onToggleMenu();
+  };
   const canEdit = mine && !message.moderated && !message.forwarded && message.kind === 'text';
   const canUnsend = mine && !message.moderated;
   const canForward = !message.moderated && message.kind === 'text';
@@ -457,13 +485,13 @@ function MessageRow({
   const receiptText = receipt?.seenAt ? 'Seen' : receipt?.deliveredAt ? 'Delivered' : 'Sent';
 
   const menu = (
-    <div className="relative shrink-0 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 data-[open=true]:opacity-100" data-open={menuOpen ? 'true' : 'false'}>
+    <div ref={menuAnchor} className="relative shrink-0 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 data-[open=true]:opacity-100" data-open={menuOpen ? 'true' : 'false'}>
       <button
         className={`${iconButton} h-6 w-6 p-0.5`}
         aria-label={`Message options for ${message.authorName}`}
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        onClick={onToggleMenu}
+        onClick={toggleMenu}
         data-message-menu={message.id}
       >
         <MoreVertical size={14} />
@@ -472,10 +500,11 @@ function MessageRow({
         <>
           <div className="fixed inset-0 z-10" onClick={onCloseMenu} aria-hidden="true" />
           <div
-            className={`absolute top-full z-20 w-48 overflow-hidden rounded-md border border-neutral-200 bg-[var(--geegle-card)] p-1 shadow-xl dark:border-[var(--geegle-border)] ${
-              mine ? 'right-0' : 'left-0'
-            }`}
+            className={`absolute z-20 w-48 overflow-hidden rounded-md border border-neutral-200 bg-[var(--geegle-card)] p-1 shadow-xl dark:border-[var(--geegle-border)] ${
+              menuUp ? 'bottom-full mb-1' : 'top-full'
+            } ${mine ? 'right-0' : 'left-0'}`}
             role="menu"
+            data-menu-placement={menuUp ? 'up' : 'down'}
           >
             {message.kind === 'text' && (
               <button className={menuItem} role="menuitem" onClick={onReply}>
@@ -516,6 +545,16 @@ function MessageRow({
             {canUnsend && (
               <button className={menuItem} role="menuitem" onClick={onUnsend}>
                 <X size={12} /> Unsend
+              </button>
+            )}
+            {canModerate && (
+              <button
+                className={menuItem}
+                role="menuitem"
+                onClick={onModerate}
+                data-message-moderate={message.id}
+              >
+                <Shield size={12} /> Remove as moderator
               </button>
             )}
             <button className={menuItem} role="menuitem" onClick={onHide}>
@@ -799,8 +838,13 @@ export function Chat({
   const [members, setMembers] = useState<ChatMember[]>([]);
   const [membersBusy, setMembersBusy] = useState(false);
   const [memberQuery, setMemberQuery] = useState('');
+  const [removeConfirm, setRemoveConfirm] = useState<string | null>(null);
   const [titleDraft, setTitleDraft] = useState('');
   const [moderator, setModerator] = useState(false);
+  const [manager, setManager] = useState(false);
+  const [modTarget, setModTarget] = useState<ChatMessage | null>(null);
+  const [modReason, setModReason] = useState('');
+  const [modWorking, setModWorking] = useState(false);
   const [modOpen, setModOpen] = useState(false);
   const [modQueue, setModQueue] = useState<ModerationReport[]>([]);
   const [modHistory, setModHistory] = useState<ModerationAction[]>([]);
@@ -829,9 +873,16 @@ export function Chat({
   // current value without re-subscribing on every scroll event.
   const stickToBottom = useRef(true);
   const pendingAnchor = useRef<{ height: number; top: number } | null>(null);
-  const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom });
-  stateRef.current = { selectedId, hasMore, loadedId, atBottom };
+  const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom, picker, messages });
+  stateRef.current = { selectedId, hasMore, loadedId, atBottom, picker, messages };
+  // A message row changed even if the event did not carry every column.
+  // A message count alone cannot identify a change: hiding one row while a
+  // new one arrives leaves the length identical. The newest row's id does
+  // change in that case, so receipts are re-sent without polling on refocus.
+  const lastMessageId = messages.length ? messages[messages.length - 1]?.id ?? '' : '';
   const threadTicket = useRef(0);
+  const threadBeatInFlight = useRef(false);
+  const reconcileInFlight = useRef(false);
   const typingSentAt = useRef(0);
 
 
@@ -868,20 +919,86 @@ export function Chat({
     return result.data ?? [];
   }, [userId]);
 
+  // A block or a removed membership can leave a selection the server no
+  // longer allows. Drop it once instead of retrying an unreadable id on every
+  // reconciliation tick.
+  const dropUnreadableConversation = useCallback((error: string | null): boolean => {
+    if (!error || !/conversation_not_found|not_a_member|not_member/i.test(error)) return false;
+    setSelectedId(null);
+    setMessages([]);
+    setLoadedId(null);
+    setThreadError(null);
+    void refreshConversations();
+    return true;
+  }, [refreshConversations]);
+
   const loadThread = useCallback(async (id: string) => {
     const ticket = ++threadTicket.current;
     const result = await loadMessages(id, null, 30);
     if (ticket !== threadTicket.current) return;
     if (!result.ok) {
-      setThreadError(result.error ?? 'Messages could not be loaded.');
+      if (!dropUnreadableConversation(result.error ?? null)) {
+        setThreadError(result.error ?? 'Messages could not be loaded.');
+      }
       return;
     }
     const rows = result.data ?? [];
-    setMessages(rows);
+    // A reload of the same conversation must not discard earlier pages; a
+    // switch to another conversation must not merge the two threads.
+    const sameConversation = stateRef.current.loadedId === id;
+    setMessages((current) => (sameConversation ? mergeMessageWindow(current, rows) : rows));
     setHasMore(rows.length === 30);
     setThreadError(null);
     setLoadedId(id);
-  }, []);
+  }, [dropUnreadableConversation]);
+
+  // Re-reads the open thread without moving the reader: a removal must clear
+  // text even when somebody is reading older messages. The server response is
+  // authoritative; the scroll position is restored after the paint.
+  const reconcileThread = useCallback(async (id: string) => {
+    const element = threadRef.current;
+    const top = element?.scrollTop ?? 0;
+    const ticket = ++threadTicket.current;
+    const result = await loadMessages(id, null, 30);
+    // A reconcile that started for an older selection must not clear the
+    // conversation the reader has switched to since.
+    if (ticket !== threadTicket.current) return;
+    if (!result.ok) {
+      dropUnreadableConversation(result.error ?? null);
+      return;
+    }
+    let rows = result.data ?? [];
+    let completeHistory = rows.length < 30;
+    // If the reader has paged back, fetch the pages that cover what is loaded:
+    // a removal in older history must disappear too, and merging only the
+    // newest page would leave it. The bound derives from the loaded row count
+    // (plus two pages for rows removed since), so a deep removal is not hidden
+    // behind a fixed cap.
+    const oldestLoaded = stateRef.current.messages[0];
+    const pageLimit = Math.ceil(stateRef.current.messages.length / 30) + 2;
+    for (let page = 0; page < pageLimit && rows.length === 30 && oldestLoaded; page += 1) {
+      if (!rows[0] || compareMessages(rows[0], oldestLoaded) <= 0) break;
+      const older = await loadMessages(id, { createdAt: rows[0].createdAt, id: rows[0].id }, 30);
+      if (ticket !== threadTicket.current) return;
+      if (!older.ok) break;
+      if (!older.data?.length) {
+        completeHistory = true;
+        break;
+      }
+      rows = [...older.data, ...rows];
+      if (older.data.length < 30) {
+        completeHistory = true;
+        break;
+      }
+    }
+    if (ticket !== threadTicket.current) return;
+    setMessages((current) => mergeMessageWindow(current, rows, completeHistory));
+    setThreadError(null);
+    setLoadedId(id);
+    window.requestAnimationFrame(() => {
+      if (threadRef.current) threadRef.current.scrollTop = top;
+    });
+  }, [dropUnreadableConversation]);
 
   useEffect(() => {
     setConversations([]);
@@ -899,6 +1016,8 @@ export function Chat({
     setBackground(DEFAULT_BACKGROUND);
     setBackgroundUrl(null);
     setModerator(false);
+    setManager(false);
+    setModTarget(null);
     setModOpen(false);
     setModQueue([]);
     setTypingUsers([]);
@@ -911,29 +1030,75 @@ export function Chat({
     } else setLoading(false);
   }, [userId, refreshConversations, initialConversationId]);
 
+  // The only live transport for chat is visible reconciliation. Migration 0028
+  // keeps private rows off the Realtime publication entirely, so a new message,
+  // an edit, a reaction or a removal is observed by re-reading the same
+  // RLS-scoped RPC as first paint.
+  //
+  // Fast beat: one newest-page read merged into the loaded thread. This is what
+  // makes a recent message or a manager removal appear within about two
+  // seconds, and it never discards an older page the reader loaded.
   useEffect(() => {
     if (!userId) return;
-    let timer = 0;
-    return watchChat(userId, () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        const current = stateRef.current;
-        // Only the reader who is already at the bottom is moved. Someone
-        // reading earlier messages keeps their place and gets a badge instead.
-        if (current.selectedId && current.loadedId === current.selectedId && current.atBottom) {
-          void loadThread(current.selectedId);
-        }
-        void refreshConversations().then((rows) => {
-          if (!rows) return;
-          const now = stateRef.current;
-          if (!now.selectedId || now.atBottom) return;
-          const conversation = rows.find((entry) => entry.id === now.selectedId);
-          if (conversation && conversation.unread > 0) setNewBelow(true);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      const element = threadRef.current;
+      if (!element || element.getClientRects().length === 0) return;
+      const current = stateRef.current;
+      if (threadBeatInFlight.current) return;
+      if (current.selectedId && current.loadedId === current.selectedId) {
+        threadBeatInFlight.current = true;
+        void loadThread(current.selectedId).finally(() => {
+          threadBeatInFlight.current = false;
         });
-        if (current.selectedId) void loadTyping(current.selectedId).then(setTypingUsers);
-      }, 250);
-    });
-  }, [userId, refreshConversations, loadThread]);
+      }
+    }, 2_000);
+    return () => window.clearInterval(timer);
+  }, [userId, loadThread]);
+
+  // Slow beat: the whole loaded range (so a removal older than the newest page
+  // cannot survive behind the fast partial merge), open pickers, and the
+  // overview. These page or list, so they must not run every two seconds.
+  useEffect(() => {
+    if (!userId) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      const element = threadRef.current;
+      if (!element || element.getClientRects().length === 0) return;
+      const current = stateRef.current;
+      if (current.picker === 'saved') {
+        void loadSavedMessages().then((result) => {
+          if (result.ok) setSavedList(result.data ?? []);
+        });
+      }
+      if (current.picker === 'pinned' && current.selectedId) {
+        void loadPinnedMessages(current.selectedId).then(setPinnedList);
+      }
+      if (
+        reconcileInFlight.current === false &&
+        current.selectedId &&
+        current.loadedId === current.selectedId &&
+        current.messages.length > 30
+      ) {
+        reconcileInFlight.current = true;
+        void reconcileThread(current.selectedId).finally(() => {
+          reconcileInFlight.current = false;
+        });
+      }
+    }, 6_000);
+    return () => window.clearInterval(timer);
+  }, [userId, reconcileThread]);
+
+  // Conversation list and invitations. A hidden chat does not poll.
+  useEffect(() => {
+    if (!userId) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      void refreshConversations();
+      void loadGroupInvitations().then(setInvitations);
+    }, 10_000);
+    return () => window.clearInterval(timer);
+  }, [userId, refreshConversations]);
 
   useEffect(() => {
     setUnreadSummary(summarizeUnread(conversations));
@@ -945,6 +1110,15 @@ export function Chat({
     void amModerator().then((value) => {
       if (!cancelled) setModerator(value);
     });
+    // Manager status decides only whether the control is offered; the server
+    // re-checks it on the action itself.
+    void amManager().then((value) => {
+      if (!cancelled) setManager(value);
+    });
+    // Finish any attachment release a previous visit could not: a closed tab, a
+    // dropped connection or a failed delete leaves a pending record, and this
+    // pass is what stops it becoming a permanent orphan.
+    void retryPendingAttachmentReleases();
     return () => {
       cancelled = true;
     };
@@ -957,6 +1131,16 @@ export function Chat({
     const first = conversations.find((entry) => entry.kind === 'public') ?? conversations[0];
     setSelectedId(first.id);
   }, [conversations, selectedId, initialConversationId]);
+
+  useEffect(() => {
+    // The list is the authority on what this account can still open. A stale
+    // selection (blocked, removed from the group) must not fire a load.
+    if (!selectedId || loading || conversations.length === 0) return;
+    if (conversations.some((entry) => entry.id === selectedId)) return;
+    setSelectedId(null);
+    setMessages([]);
+    setLoadedId(null);
+  }, [conversations, selectedId, loading]);
 
   // A notification can open a specific conversation and message.
   useEffect(() => {
@@ -1009,11 +1193,13 @@ export function Chat({
     });
   }, [selectedId, loadedId, conversations, refreshConversations]);
 
-  // Delivery means the recipient's session actually received the thread.
+  // Delivery means the recipient's session actually received the thread. A
+  // message that arrives over the socket while the thread is already open is
+  // still unacknowledged, so this must run again when the thread grows.
   useEffect(() => {
     if (!selectedId || loadedId !== selectedId || selected?.kind !== 'dm') return;
     void acknowledgeMessages(selectedId, false);
-  }, [selectedId, loadedId, selected?.kind]);
+  }, [selectedId, loadedId, selected?.kind, lastMessageId]);
 
   // Realtime is the primary receipt transport. When the deployment has no
   // Realtime service (or the socket is down), refresh the open thread while a
@@ -1047,7 +1233,9 @@ export function Chat({
       document.removeEventListener('visibilitychange', ack);
       window.removeEventListener('focus', ack);
     };
-  }, [selectedId, loadedId, selected?.kind]);
+    // A live message in an already-open, visible thread is seen immediately;
+    // without this the sender kept "Delivered" until the reader refocused.
+  }, [selectedId, loadedId, selected?.kind, lastMessageId]);
 
   const backgroundConversationId =
     selected?.kind === 'dm' || selected?.kind === 'public' ? selected.id : null;
@@ -1103,13 +1291,13 @@ export function Chat({
     return () => window.clearTimeout(timer);
   }, [focusId, messages]);
 
-  // Realtime delivers typing rows; this slower pass is only a fallback for a
-  // socket that is down, and it expires indicators the server has dropped.
+  // Typing rows are read directly: two seconds keeps an indicator useful for
+  // its short server-side lifetime without a per-keystroke request.
   useEffect(() => {
     if (!selectedId) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState === 'visible') void loadTyping(selectedId).then(setTypingUsers);
-    }, 6000);
+    }, 2_000);
     return () => window.clearInterval(timer);
   }, [selectedId]);
 
@@ -1396,8 +1584,14 @@ export function Chat({
   const unsend = async (message: ChatMessage) => {
     setMenuFor(null);
     if (!selectedId) return;
+    const attachmentPath = message.attachment?.path ?? null;
     const ok = await run('unsend', () => unsendMessage(message.id));
     if (ok) {
+      // The message disappears first, then the stored picture is released by the
+      // server function (or, when it is not deployed, by the Storage API under
+      // the bucket policy). A direct SQL delete is refused by the storage guard,
+      // so skipping this step would leave a live signed link behind.
+      if (attachmentPath) await releaseAttachment(attachmentPath);
       setMessages((current) => current.filter((row) => row.id !== message.id));
       await refreshConversations();
     }
@@ -1550,6 +1744,7 @@ export function Chat({
   };
 
   const openMembers = async () => {
+    setRemoveConfirm(null);
     if (!selected) return;
     setPicker('members');
     setMemberQuery('');
@@ -1561,6 +1756,15 @@ export function Chat({
     } finally {
       setMembersBusy(false);
     }
+  };
+
+  const removeMember = async (member: ChatMember) => {
+    if (!selected || selected.kind !== 'group' || busy) return;
+    const ok = await run('remove-member', () => removeGroupMember(selected.id, member.userId));
+    if (!ok) return;
+    setRemoveConfirm(null);
+    setMembers((current) => current.filter((entry) => entry.userId !== member.userId));
+    void refreshConversations();
   };
 
   const makeOwner = async (member: ChatMember) => {
@@ -1651,6 +1855,38 @@ export function Chat({
   const insertMention = (username: string) => {
     setDraft((current) => current.replace(/@([a-zA-Z0-9_]{0,20})$/, `@${username} `));
     setMentionQuery(null);
+  };
+
+  const openManagerUnsend = (message: ChatMessage) => {
+    setMenuFor(null);
+    setModTarget(message);
+    setModReason('Removed by a moderator');
+  };
+
+  const confirmManagerUnsend = async () => {
+    if (!modTarget) return;
+    const reason = modReason.trim();
+    if (reason.length < 3) {
+      setError('Give a short reason (at least 3 characters) so the removal is auditable.');
+      return;
+    }
+    setModWorking(true);
+    try {
+      const result = await managerUnsendMessage(modTarget.id, reason);
+      // The server removed the message and queued its picture; releasing the
+      // bytes does not need the uploader to be online.
+      const path = result.attachmentPath ?? modTarget.attachment?.path ?? null;
+      if (path) await releaseAttachment(path);
+      setNotice('Message removed for everyone and its picture released.');
+      setModTarget(null);
+      setModReason('');
+      if (selectedId) await loadThread(selectedId);
+      await refreshConversations();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'That message could not be removed.');
+    } finally {
+      setModWorking(false);
+    }
   };
 
   const openModeration = async () => {
@@ -1754,7 +1990,7 @@ export function Chat({
         <button className={smallButton} onClick={() => void openSaved()} data-saved-messages>
           <Bookmark size={13} className="mr-1 inline" /> Saved
         </button>
-        {moderator && (
+        {(moderator || manager) && (
           <button className={smallButton} onClick={() => void openModeration()} data-moderation-open>
             <Shield size={13} className="mr-1 inline" /> Moderation
           </button>
@@ -2192,6 +2428,8 @@ export function Chat({
                                 setEditText('');
                               }}
                               onUnsend={() => void unsend(message)}
+                              canModerate={manager && !message.mine && !message.moderated}
+                              onModerate={() => openManagerUnsend(message)}
                               onHide={() => void hide(message)}
                               onForward={() => {
                                 setMenuFor(null);
@@ -2479,6 +2717,39 @@ export function Chat({
         </Modal>
       )}
 
+      {modTarget && (
+        <Modal title="Remove message for everyone" onClose={() => setModTarget(null)}>
+          <p className="mb-2 text-xs text-[var(--geegle-muted)]">
+            {modTarget.authorName}’s message is removed for every member. Its picture is
+            released by the server, so the uploader does not need to be online.
+          </p>
+          <label className="mb-1 block text-xs font-medium" htmlFor="moderation-reason">
+            Reason (kept in the moderation history)
+          </label>
+          <textarea
+            id="moderation-reason"
+            className="input mb-2 w-full text-sm"
+            rows={2}
+            maxLength={500}
+            value={modReason}
+            onChange={(event) => setModReason(event.target.value)}
+          />
+          <div className="flex justify-end gap-2">
+            <button className={smallButton} onClick={() => setModTarget(null)}>
+              Cancel
+            </button>
+            <button
+              className={smallButton}
+              disabled={modWorking}
+              onClick={() => void confirmManagerUnsend()}
+              data-confirm-moderation
+            >
+              {modWorking ? 'Removing…' : 'Remove for everyone'}
+            </button>
+          </div>
+        </Modal>
+      )}
+
       {modOpen && (
         <Modal title="Moderation" onClose={() => setModOpen(false)}>
           <p className="mb-2 text-xs text-[var(--geegle-muted)]">
@@ -2511,21 +2782,28 @@ export function Chat({
                       {report.alreadyRemoved ? 'Message already removed.' : 'Private message — content withheld.'}
                     </p>
                   )}
-                  <div className="mt-1.5 flex flex-wrap gap-1">
-                    {report.kind === 'public' && !report.alreadyRemoved && (
-                      <button className={smallButton} disabled={modBusy} onClick={() => void moderateRemove(report)}>
-                        Remove message
+                  {moderator ? (
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {report.kind === 'public' && !report.alreadyRemoved && (
+                        <button className={smallButton} disabled={modBusy} onClick={() => void moderateRemove(report)}>
+                          Remove message
+                        </button>
+                      )}
+                      {report.kind === 'public' && (
+                        <button className={smallButton} disabled={modBusy} onClick={() => void moderateMute(report)}>
+                          Pause author
+                        </button>
+                      )}
+                      <button className={smallButton} disabled={modBusy} onClick={() => void moderateDismiss(report)}>
+                        Dismiss
                       </button>
-                    )}
-                    {report.kind === 'public' && (
-                      <button className={smallButton} disabled={modBusy} onClick={() => void moderateMute(report)}>
-                        Pause author
-                      </button>
-                    )}
-                    <button className={smallButton} disabled={modBusy} onClick={() => void moderateDismiss(report)}>
-                      Dismiss
-                    </button>
-                  </div>
+                    </div>
+                  ) : (
+                    <p className="mt-1.5 text-[11px] text-[var(--geegle-muted)]">
+                      Reports are actioned by chat moderators. Your removals are recorded in
+                      the history below.
+                    </p>
+                  )}
                 </div>
               ))
             )}
@@ -2668,13 +2946,34 @@ export function Chat({
                     )}
                   </span>
                   {selected?.role === 'owner' && member.role !== 'owner' && (
-                    <button
-                      className={smallButton}
-                      disabled={Boolean(busy)}
-                      onClick={() => void makeOwner(member)}
-                    >
-                      Make owner
-                    </button>
+                    <span className="flex shrink-0 items-center gap-1">
+                      <button
+                        className={smallButton}
+                        disabled={Boolean(busy)}
+                        onClick={() => void makeOwner(member)}
+                      >
+                        Make owner
+                      </button>
+                      {removeConfirm === member.userId ? (
+                        <button
+                          className={smallButton}
+                          disabled={Boolean(busy)}
+                          onClick={() => void removeMember(member)}
+                          data-member-remove-confirm={member.userId}
+                        >
+                          Confirm remove
+                        </button>
+                      ) : (
+                        <button
+                          className={smallButton}
+                          disabled={Boolean(busy)}
+                          onClick={() => setRemoveConfirm(member.userId)}
+                          data-member-remove={member.userId}
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </span>
                   )}
                 </div>
               ))

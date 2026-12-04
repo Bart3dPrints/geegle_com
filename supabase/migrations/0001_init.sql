@@ -14,8 +14,10 @@ create table if not exists public.geegle_profiles (
   updated_at timestamptz not null default now()
 );
 alter table public.geegle_profiles enable row level security;
+drop policy if exists "geegle_profiles_select_own" on public.geegle_profiles;
 create policy "geegle_profiles_select_own" on public.geegle_profiles
   for select using (auth.uid() = id);
+drop policy if exists "geegle_profiles_update_own" on public.geegle_profiles;
 create policy "geegle_profiles_update_own" on public.geegle_profiles
   for update using (auth.uid() = id);
 
@@ -27,10 +29,13 @@ create table if not exists public.geegle_user_settings (
   updated_at timestamptz not null default now()
 );
 alter table public.geegle_user_settings enable row level security;
+drop policy if exists "geegle_settings_select_own" on public.geegle_user_settings;
 create policy "geegle_settings_select_own" on public.geegle_user_settings
   for select using (auth.uid() = id);
+drop policy if exists "geegle_settings_insert_own" on public.geegle_user_settings;
 create policy "geegle_settings_insert_own" on public.geegle_user_settings
   for insert with check (auth.uid() = id);
+drop policy if exists "geegle_settings_update_own" on public.geegle_user_settings;
 create policy "geegle_settings_update_own" on public.geegle_user_settings
   for update using (auth.uid() = id);
 
@@ -43,10 +48,13 @@ create table if not exists public.geegle_favorites (
   unique (user_id, game_id)
 );
 alter table public.geegle_favorites enable row level security;
+drop policy if exists "geegle_fav_select_own" on public.geegle_favorites;
 create policy "geegle_fav_select_own" on public.geegle_favorites
   for select using (auth.uid() = user_id);
+drop policy if exists "geegle_fav_insert_own" on public.geegle_favorites;
 create policy "geegle_fav_insert_own" on public.geegle_favorites
   for insert with check (auth.uid() = user_id);
+drop policy if exists "geegle_fav_delete_own" on public.geegle_favorites;
 create policy "geegle_fav_delete_own" on public.geegle_favorites
   for delete using (auth.uid() = user_id);
 
@@ -59,12 +67,16 @@ create table if not exists public.geegle_recently_played (
   unique (user_id, game_id)
 );
 alter table public.geegle_recently_played enable row level security;
+drop policy if exists "geegle_recent_select_own" on public.geegle_recently_played;
 create policy "geegle_recent_select_own" on public.geegle_recently_played
   for select using (auth.uid() = user_id);
+drop policy if exists "geegle_recent_insert_own" on public.geegle_recently_played;
 create policy "geegle_recent_insert_own" on public.geegle_recently_played
   for insert with check (auth.uid() = user_id);
+drop policy if exists "geegle_recent_update_own" on public.geegle_recently_played;
 create policy "geegle_recent_update_own" on public.geegle_recently_played
   for update using (auth.uid() = user_id);
+drop policy if exists "geegle_recent_delete_own" on public.geegle_recently_played;
 create policy "geegle_recent_delete_own" on public.geegle_recently_played
   for delete using (auth.uid() = user_id);
 
@@ -80,12 +92,16 @@ create table if not exists public.geegle_game_saves (
   unique (user_id, game_id, save_key)
 );
 alter table public.geegle_game_saves enable row level security;
+drop policy if exists "geegle_saves_select_own" on public.geegle_game_saves;
 create policy "geegle_saves_select_own" on public.geegle_game_saves
   for select using (auth.uid() = user_id);
+drop policy if exists "geegle_saves_insert_own" on public.geegle_game_saves;
 create policy "geegle_saves_insert_own" on public.geegle_game_saves
   for insert with check (auth.uid() = user_id);
+drop policy if exists "geegle_saves_update_own" on public.geegle_game_saves;
 create policy "geegle_saves_update_own" on public.geegle_game_saves
   for update using (auth.uid() = user_id);
+drop policy if exists "geegle_saves_delete_own" on public.geegle_game_saves;
 create policy "geegle_saves_delete_own" on public.geegle_game_saves
   for delete using (auth.uid() = user_id);
 

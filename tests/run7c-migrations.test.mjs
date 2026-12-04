@@ -111,5 +111,10 @@ test('the committed manifest describes every migration on disk, in order', () =>
   );
   assert.ok(migrations.every((migration) => existsSync(join(root, 'supabase/migrations', migration.file))));
   assert.equal(migrations.at(-1).version, onDisk.at(-1).slice(0, 4));
-  assert.equal(migrations.at(-1).owner, 'Run 7G');
+  // Every migration names its owner, and this run's migration stays registered
+  // after a later run appends its own. Do not pin the newest entry to Run 10B:
+  // that would force the next run to edit this assertion instead of adding a
+  // manifest row.
+  assert.ok(migrations.every((migration) => typeof migration.owner === 'string' && migration.owner.trim().length > 0));
+  assert.ok(migrations.some((migration) => migration.owner === 'Run 10B'));
 });

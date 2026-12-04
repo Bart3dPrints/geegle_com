@@ -35,12 +35,14 @@ export type SaveSupport =
  * was captured, the browser profile was destroyed, and the same account restored
  * it. Add an id only with recorded evidence in docs/CLOUD_SAVE_VERIFICATION.md.
  *
- * Empty on purpose: `cl2048` was listed here, but its shipped build loads every
- * script from a CDN and contains no storage manager at all, so its progress
- * never existed outside the page. The earlier evidence came from a key written
- * by the test itself, which proved the shim, not the game.
+ * `cl2048` is deliberately absent: its shipped build loads every script from a
+ * CDN and contains no storage manager, so its progress never existed outside the
+ * page. The earlier evidence came from a key written by the test itself, which
+ * proved the shim, not the game. Spacebar and Quantum were played with real
+ * input and restored their own displayed values in a brand-new browser context
+ * on 3 December 2026 (docs/CLOUD_SAVE_VERIFICATION.md).
  */
-export const VERIFIED_GAMES = new Set<string>(['clquantumclicker']);
+export const VERIFIED_GAMES = new Set<string>(['clquantumclicker', 'clspacebarclicker']);
 
 /**
  * Storage mechanisms whose capture-and-restore path is exercised by the save

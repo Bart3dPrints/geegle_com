@@ -1,0 +1,25 @@
+PASS  the isolated manager and chat moderator are explicitly granted  (manager=201 moderator=201)
+PASS  a friend request can be refused  (request=200 refuse=200)
+PASS  a sender can cancel a pending friend request  (cancel=200)
+PASS  the two accounts become friends for the remaining flows
+PASS  a recent message can still be edited  (send=200 edit=200)
+PASS  the server refuses an edit after one hour  (insert=201 edit=400 {"code":"P0001","details":null,"hint":null,"message":"edit_window_expired"})
+PASS  unblocking from the interface restores contact  (blocked=200 cleared=true request=200)
+PASS  a manager can read the report queue with its reason  (status=200)
+PASS  an ordinary account cannot read the moderation queue  (status=403)
+PASS  a chat moderator can read the moderation queue  (status=200)
+PASS  a chat moderator cannot use the manager report list  (status=400)
+PASS  manager access does not grant moderator-only mute  (status=403)
+PASS  the server enforces a chat moderator mute  (mute=200 send=400)
+PASS  a chat moderator cannot use manager removal  (status=404)
+PASS  a manager account restriction is enforced by the server  (restrict=200 request=400)
+PASS  a mention produces a mention notification  (0->1)
+PASS  a muted mention category produces no new mention notification  (saved=200 1->1)
+PASS  a message sent while the reader is offline appears after reconnect
+PASS  simultaneous sends reach both participants  (A=true B=true)
+PASS  the last selected conversation wins over a delayed thread response  (title=eDmx8cmx4z dm=1 publicLeak=0)
+PASS  an invited account can refuse and does not join the group  (invite=200 {"status":"invited","messageId":"7dce90e5-53b5-4970-98e3-c7630ccaf993","invitationId":"59346cc3-cb56-4e09-b58b-586734177 refuse=200 {"status":"declined"})
+PASS  group invitation cancellation is not offered by the current interface (documented limitation)
+PASS  no unexpected page error during the edge run
+
+PASS  23/23 checks passed; 0 section error(s)

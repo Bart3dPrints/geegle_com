@@ -46,6 +46,12 @@ test('2048 is not advertised as individually verified', () => {
   assert.notEqual(saveSupportFor(entry('cl2048')), 'verified');
 });
 
+test('the two fresh-context gameplay restorations are recorded as verified', () => {
+  assert.equal(saveSupportFor(entry('clspacebarclicker')), 'verified');
+  assert.equal(saveSupportFor(entry('clquantumclicker')), 'verified');
+  assert.match(supportLabel('verified'), /verified in this game/i);
+});
+
 test('an injectable game with a detected mechanism is engine-compatible, not verified', () => {
   const id = Object.keys(ENGINE_BY_GAME).find((gameId) => !VERIFIED_GAMES.has(gameId));
   assert.ok(id, 'expected at least one engine-detected game');

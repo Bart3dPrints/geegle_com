@@ -72,6 +72,7 @@ import {
   validateCollectionName,
   type CollectionMember,
 } from '../lib/collections';
+import { exportCloudSave, importCloudSave as writeCloudSave, restoreCloudSave, saveCloudNow } from '../lib/cloudSaves';
 import type { InfoMenuActions } from '../components/GameInfoMenu';
 import type { CardSize, CardView } from '../components/GameCard';
 
@@ -551,6 +552,88 @@ export function useLibraryCustomization({
   const randomFrom = (entries: GameEntry[]): GameEntry | null =>
     entries.length ? entries[Math.floor(Math.random() * entries.length)] : null;
 
+  // Save management used to live in the player toolbar. It now belongs to the
+  // library information menu, so the player keeps only exit and fullscreen.
+  const exportSaveFor = useCallback(async (game: GameEntry): Promise<string> => {
+    const result = await exportCloudSave(game.id, game.path, userId);
+    if (!result.ok || !result.json) return result.error ?? 'Nothing to export yet.';
+    const blob = new Blob([result.json], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `${game.id}-save.json`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    return 'Save file downloaded.';
+  }, [userId]);
+
+  const importSaveFor = useCallback(async (game: GameEntry, file: File): Promise<string> => {
+    // Import overwrites the cloud copy, which may be newer than the file. Say so
+    // before writing; the library refuses an unconfirmed import on its own.
+    if (!window.confirm('Import this save file? It replaces the cloud save for this game, and newer progress saved on another device will be lost.')) {
+      return 'Import cancelled.';
+    }
+    const result = await writeCloudSave(game.id, game.path, userId, await file.text(), { confirmed: true });
+    return result.ok
+      ? 'Save imported into your cloud account. Open the game and choose Restore from Cloud to load it.'
+      : result.error ?? 'Import failed.';
+  }, [userId]);
+
+  const saveNowFor = useCallback(async (game: GameEntry): Promise<string> => {
+    const result = await saveCloudNow(game.id, game.path, userId);
+    if (!result.ok) return result.error ?? 'Save failed.';
+    if (result.uploaded) return 'Progress saved to cloud.';
+    return result.reason === 'empty'
+      ? 'There is no progress on this device to save yet.'
+      : 'Already up to date with the cloud.';
+  }, [userId]);
+
+  const restoreSaveFor = useCallback(async (game: GameEntry): Promise<string> => {
+    if (!window.confirm('Replace the progress on this device with the saved cloud copy? The cloud copy is not changed.')) {
+      return 'Restore cancelled.';
+    }
+    const result = await restoreCloudSave(game.id, game.path, userId);
+    return result.ok ? 'Cloud save restored. Open the game to load it.' : result.error ?? 'Restore failed.';
+  }, [userId]);
+
+  const resetSaveFor = useCallback(async (game: GameEntry): Promise<string> => {
+    if (!userId) return 'Sign in to reset progress.';
+    if (!window.confirm('Reset all progress for this game? A recovery copy is kept for 30 days.')) {
+      return 'Reset cancelled.';
+    }
+    // Save classification and the reset transaction are only needed when the
+    // player actually resets, so they stay out of the entry chunk.
+    const [{ resetGameForAccount }, { resetCapabilityFor }] = await Promise.all([
+      import('../lib/gameReset'),
+      import('../lib/resetCapability'),
+    ]);
+    const capability = resetCapabilityFor(game);
+    if (!capability.canReset) return capability.reason ?? 'Reset is unavailable for this game.';
+    const result = await resetGameForAccount(game, userId);
+    if (!result.ok) return result.error ?? 'Reset failed.';
+    return result.snapshotId
+      ? 'Progress reset. A recovery copy is kept for 30 days.'
+      : 'Progress reset.';
+  }, [userId]);
+
+  // One stable resolver per game. The information menu re-runs its capability
+  // check whenever this identity changes and the action object is rebuilt on
+  // every library render, so a fresh closure here re-checked on each of those
+  // renders. Caching keeps the effect tied to the menu opening instead.
+  const resetResolvers = useRef(new Map<string, () => Promise<{ canReset: boolean; reason?: string }>>());
+  const resetResolverFor = (game: GameEntry) => {
+    const cached = resetResolvers.current.get(game.id);
+    if (cached) return cached;
+    const resolver = async () => {
+      const { resetCapabilityFor } = await import('../lib/resetCapability');
+      return resetCapabilityFor(game);
+    };
+    // Bounded: a long session that opens hundreds of cards must not keep every
+    // resolver alive. Dropping the cache only costs one re-created closure.
+    if (resetResolvers.current.size >= 64) resetResolvers.current.clear();
+    resetResolvers.current.set(game.id, resolver);
+    return resolver;
+  };
+
   const buildInfo = (game: GameEntry): InfoMenuActions => ({
     signedIn,
     isFavorite: favorites.includes(game.id),
@@ -563,7 +646,8 @@ export function useLibraryCustomization({
       .filter((entry) => !entry.collection.deletedAt)
       .map((entry) => ({ id: entry.collection.id, name: entry.collection.name, owner: entry.role === 'owner' })),
     canReset: false,
-    resetReason: 'Reset is unavailable until verified reset support is recorded for this game.',
+    resetReason: signedIn ? 'Checking reset support…' : 'Sign in to reset saved progress.',
+    onResolveReset: signedIn ? resetResolverFor(game) : undefined,
     onPlay: () => onLaunch(game),
     onToggleFavorite: () => onToggleFavorite(game.id),
     onRate: (stars) => submitRating(game, stars),
@@ -586,9 +670,11 @@ export function useLibraryCustomization({
         body: `geegle-game:${game.id}|${game.title.replace(/\|/g, ' ')}`,
       }),
     onReport: () => setReportGame(game),
-    onReset: () => {
-      /* Reset appears only when Run 5 reports verified support. */
-    },
+    onReset: () => resetSaveFor(game),
+    onSaveNow: signedIn ? () => saveNowFor(game) : undefined,
+    onRestoreSave: signedIn ? () => restoreSaveFor(game) : undefined,
+    onExportSave: signedIn ? () => exportSaveFor(game) : undefined,
+    onImportSave: signedIn ? (file) => importSaveFor(game, file) : undefined,
   });
 
   // The information menu's actions are rebuilt only when their inputs change,
@@ -605,6 +691,11 @@ export function useLibraryCustomization({
     collections,
     onLaunch,
     onToggleFavorite,
+    saveNowFor,
+    restoreSaveFor,
+    resetSaveFor,
+    exportSaveFor,
+    importSaveFor,
   ];
   const infoCache = useRef<{ signature: unknown[]; map: Map<string, InfoMenuActions> }>({
     signature: [],

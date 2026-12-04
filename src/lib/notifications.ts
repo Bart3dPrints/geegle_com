@@ -93,7 +93,7 @@ export function parseNotification(value: unknown): AppNotification | null {
   };
 }
 
-/** Newest first, one row per id, bounded to the page size the UI shows. */
+/** Newest first, one row per id, bounded to the page the panel shows. */
 export function mergeNotifications(
   current: AppNotification[],
   incoming: AppNotification[],
@@ -108,6 +108,8 @@ export function mergeNotifications(
 
 export async function loadNotifications(): Promise<OpResult<AppNotification[]>> {
   if (!isSupabaseConfigured) return unavailable();
+  // The badge comes from the server counter, not from this page, so the list
+  // only needs the page the panel renders.
   const { data, error } = await supabase.rpc('geegle_notifications', { p_limit: 50 });
   if (error) return { ok: false, error: 'Notifications could not be loaded.' };
   const rows = Array.isArray(data) ? data : [];
@@ -185,14 +187,27 @@ export async function markNotificationsForConversation(conversationId: string): 
   }
 }
 
-// --- live delivery --------------------------------------------------------
+// --- live counter reconciliation ------------------------------------------
 //
-// One channel per signed-in account for the whole app. Realtime applies the
-// own-row RLS policy from migration 0020, so the filter is a bandwidth hint,
-// not the security boundary.
+// The badge is a single server number, so it is reconciled by re-reading that
+// number rather than by streaming notification rows. Measured on the isolated
+// stack with three accounts (docs/run10/B/realtime-probe-after.log):
+//
+//   * no Geegle table is in the Realtime publication any more (migration 0028),
+//     so neither the application nor a malicious direct subscription can obtain
+//     a private row over `postgres_changes`;
+//   * the authenticated private broadcast at `geegle:notifications:<uid>` is
+//     authorized per topic, and its payload is `{at, id}` only. Another account
+//     is refused at join, and so is the same account naming someone else's id.
+//
+// The hint makes the common case immediate; the panel still reads every row
+// through the RLS-scoped RPC, and the 15-second interval is the backstop for a
+// dropped socket or a deployment without the hint trigger.
 
-let notificationChannel: RealtimeChannel | null = null;
-let notificationChannelUser: string | null = null;
+const SYNC_MS = 15_000;
+let syncTimer: number | null = null;
+let syncUser: string | null = null;
+let syncDetach: (() => void) | null = null;
 let notificationQueue: Promise<void> = Promise.resolve();
 const notificationListeners = new Set<() => void>();
 
@@ -200,36 +215,85 @@ function notifyNotificationListeners(): void {
   for (const listener of notificationListeners) listener();
 }
 
+/** The badge re-reads the counter now (a message or social event just landed). */
+export function refreshNotificationsNow(): void {
+  if (notificationListeners.size > 0) notifyNotificationListeners();
+}
+
+let hintChannel: RealtimeChannel | null = null;
+
+/** Stops the polling timer, the page listeners and the private hint channel. */
+function stopSync(): void {
+  if (syncTimer !== null) window.clearInterval(syncTimer);
+  syncTimer = null;
+  syncDetach?.();
+  syncDetach = null;
+  const channel = hintChannel;
+  hintChannel = null;
+  if (channel) void supabase.removeChannel(channel);
+}
+
+/**
+ * An authenticated private broadcast that carries timing only.
+ *
+ * Migration 0028 installs a trigger that sends `{at}` to
+ * `geegle:notifications:<account id>` and a `realtime.messages` policy that
+ * lets an account read only its own topic. The probe shows another account,
+ * and the same account naming someone else's id, are refused at join time. No
+ * notification body, sender, conversation or message id travels here; the
+ * panel still reads every row through the RLS-scoped RPC.
+ */
+function connectHintChannel(userId: string): void {
+  const previous = hintChannel;
+  hintChannel = null;
+  if (previous) void supabase.removeChannel(previous);
+  const channel = supabase.channel(`geegle:notifications:${userId}`, {
+    config: { private: true },
+  });
+  channel.on('broadcast', { event: 'geegle_notification' }, () => {
+    if (document.visibilityState === 'visible') notifyNotificationListeners();
+  });
+  channel.subscribe((status) => {
+    // Reconcile once the private join is authorized: a notification that landed
+    // between the first read and the join must not be missed.
+    if (status === 'SUBSCRIBED') notifyNotificationListeners();
+  });
+  hintChannel = channel;
+}
+
 function connectNotifications(userId: string): void {
   notificationQueue = notificationQueue.then(async () => {
-    if (notificationChannelUser === userId && notificationChannel) return;
-    const previous = notificationChannel;
-    notificationChannel = null;
-    notificationChannelUser = userId;
-    if (previous) await supabase.removeChannel(previous);
-    const channel = supabase
-      .channel(`geegle:notifications:${userId}`)
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'geegle_notifications', filter: `user_id=eq.${userId}` },
-        notifyNotificationListeners,
-      );
-    notificationChannel = channel;
-    channel.subscribe();
+    if (syncUser === userId && syncTimer !== null) return;
+    stopSync();
+    syncUser = userId;
+    connectHintChannel(userId);
+    const resync = () => {
+      if (document.visibilityState === 'visible') notifyNotificationListeners();
+    };
+    syncTimer = window.setInterval(resync, SYNC_MS);
+    document.addEventListener('visibilitychange', resync);
+    window.addEventListener('focus', resync);
+    window.addEventListener('online', resync);
+    syncDetach = () => {
+      document.removeEventListener('visibilitychange', resync);
+      window.removeEventListener('focus', resync);
+      window.removeEventListener('online', resync);
+    };
   });
 }
 
 export function disconnectNotifications(): void {
-  const previous = notificationChannel;
-  notificationChannel = null;
-  notificationChannelUser = null;
-  if (previous) void supabase.removeChannel(previous);
+  notificationQueue = notificationQueue.then(async () => {
+    stopSync();
+    syncUser = null;
+  });
 }
 
-/** Subscribes to this account's notification changes; returns an unsubscribe function. */
+/** Subscribes to this account's counter changes; returns an unsubscribe function. */
 export function watchNotifications(userId: string | null, onChange: () => void): () => void {
   notificationListeners.add(onChange);
   if (userId) connectNotifications(userId);
+  else stopSync();
   return () => {
     notificationListeners.delete(onChange);
   };

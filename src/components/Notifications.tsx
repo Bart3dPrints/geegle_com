@@ -1,6 +1,6 @@
 // Notification centre: live delivery, one unread counter, real destinations.
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Bell, Check, Loader2 } from 'lucide-react';
 import {
   getNotificationUnread,
@@ -8,9 +8,9 @@ import {
   loadNotifications,
   markAllNotifications,
   markNotification,
-  mergeNotifications,
   NOTIFICATION_CATEGORIES,
   setNotificationUnread,
+  watchNotificationUnread,
   watchNotifications,
   type AppNotification,
   type NotificationCategory,
@@ -45,45 +45,55 @@ export function Notifications({
   const [filter, setFilter] = useState<NotificationCategory | 'all'>('all');
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  // The header badge and the tab badge are the same number, owned by the
+  // shared store. Deriving it from `items` made a capped page disagree with
+  // the server count (the reported "3 unread, badge says 2").
+  const unreadTotal = useSyncExternalStore(
+    watchNotificationUnread,
+    getNotificationUnread,
+    getNotificationUnread,
+  );
+  // Only the newest request may write the list: an event refresh and the
+  // 15-second timer can overlap, and the slower old response must not replace
+  // a newer page.
+  const refreshTicket = useRef(0);
 
   const refresh = useCallback(async () => {
     if (!userId) return;
+    const ticket = ++refreshTicket.current;
     const result = await loadNotifications();
+    if (ticket !== refreshTicket.current) return;
     if (!result.ok) {
       setError(result.error ?? 'Notifications could not be loaded.');
       setLoading(false);
       return;
     }
     setError(null);
-    // Merge instead of replacing: a Realtime event can land between the request
-    // and its response, and replacing would drop that newer row.
-    setItems((current) => mergeNotifications(current, result.data ?? []));
+    // The server list is authoritative. A row that was removed on the server
+    // (unsent/moderated message, deleted notification) must disappear even if
+    // this panel loaded it earlier; a row that lands mid-request is picked up
+    // by the next event or the 15-second reconciliation. A union merge kept a
+    // purged preview on screen and left the badge disagreeing with the list.
+    setItems(result.data ?? []);
     setLoading(false);
-    setNotificationUnread(await loadNotificationUnread());
+    const unread = await loadNotificationUnread();
+    if (ticket === refreshTicket.current) setNotificationUnread(unread);
   }, [userId]);
 
   useEffect(() => {
+    // Invalidate a response for the previous account before clearing.
+    refreshTicket.current += 1;
     setItems([]);
     setLoading(Boolean(userId));
     setError(null);
     if (userId) void refresh();
   }, [userId, refresh]);
 
-  // One account-scoped channel, shared with the tab badge. No polling timer.
+  // One shared counter, one reconciliation timer in the notification store.
+  // This panel only subscribes; it does not add its own duplicate listeners.
   useEffect(() => {
     if (!userId) return;
-    const stop = watchNotifications(userId, () => void refresh());
-    const onResume = () => {
-      if (document.visibilityState === 'visible') void refresh();
-    };
-    const onOnline = () => void refresh();
-    document.addEventListener('visibilitychange', onResume);
-    window.addEventListener('online', onOnline);
-    return () => {
-      stop();
-      document.removeEventListener('visibilitychange', onResume);
-      window.removeEventListener('online', onOnline);
-    };
+    return watchNotifications(userId, () => void refresh());
   }, [userId, refresh]);
 
   const shown = useMemo(
@@ -118,7 +128,10 @@ export function Notifications({
         setItems((current) =>
           current.map((row) => (row.id === entry.id ? { ...row, read: true } : row)),
         );
-        setNotificationUnread(Math.max(0, getNotificationUnread() - 1));
+        // Re-read the server counter instead of decrementing the local one: a
+        // message that lands between the mark and this line is a new unread,
+        // and a decrement would swallow it (the reported "3 unread, badge 2").
+        setNotificationUnread(await loadNotificationUnread());
       } else {
         setError('That notification could not be marked as read.');
       }
@@ -155,7 +168,7 @@ export function Notifications({
     setNotificationUnread(await loadNotificationUnread());
   };
 
-  const unreadCount = items.filter((entry) => !entry.read).length;
+  const unreadCount = unreadTotal;
 
   return (
     <section aria-label="Notifications" data-tutorial="notifications" className="mx-auto w-full max-w-3xl">
@@ -192,7 +205,9 @@ export function Notifications({
             }
             setError(null);
             setItems((current) => current.map((row) => ({ ...row, read: true })));
-            setNotificationUnread(0);
+            // A notification can arrive while "mark all" is in flight; the
+            // authoritative count is the server's, not a forced zero.
+            setNotificationUnread(await loadNotificationUnread());
           }}
           disabled={unreadCount === 0 || busy === 'all'}
           data-mark-all-read

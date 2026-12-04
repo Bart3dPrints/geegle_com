@@ -1,7 +1,7 @@
 // Friends: a compact surface for account discovery, requests, friendships and
 // blocking. Guests see a single sign-in action; nothing private is requested
-// until an account exists. Changes arrive live over Realtime, so the lists do
-// not need a refresh.
+// until an account exists. A private content-free hint makes a change appear
+// immediately; the RLS-scoped snapshot is then re-read.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, Search, X } from 'lucide-react';
@@ -17,10 +17,12 @@ import {
   sendFriendRequest,
   unblockUser,
   watchSocial,
+  SOCIAL_POLL_MS,
   type SearchUser,
   type SocialSnapshot,
 } from '../lib/friends';
-import type { PresenceStatus } from '../hooks/useSocialPresence';
+import { refreshPresenceNow, type PresenceStatus } from '../hooks/useSocialPresence';
+import { refreshNotificationsNow } from '../lib/notifications';
 import { Avatar } from './Avatar';
 import { ProfileView } from './ProfileView';
 
@@ -132,9 +134,36 @@ export function Friends({
     void refresh();
   }, [refresh]);
 
-  // Live updates: one shared subscription, and RLS decides which rows this
-  // account may see.
-  useEffect(() => watchSocial(userId, () => void refresh()), [userId, refresh]);
+  // Relationship rows are not published to Realtime (migration 0028). A
+  // friendship or request change pings this account's private
+  // `geegle:social:<id>` topic; re-read the RLS-scoped snapshot on it. A
+  // relationship change also changes who may appear online, so refresh
+  // presence too. The interval is only a fallback for a dropped socket.
+  useEffect(() => {
+    if (!userId) return;
+    const tick = () => {
+      if (document.visibilityState !== 'visible') return;
+      void refresh();
+      refreshPresenceNow();
+      // Friend requests are notifications too; re-read the counter.
+      refreshNotificationsNow();
+    };
+    const stop = watchSocial(userId, tick);
+    const timer = window.setInterval(tick, SOCIAL_POLL_MS);
+    window.addEventListener('focus', tick);
+    window.addEventListener('online', tick);
+    return () => {
+      stop();
+      window.clearInterval(timer);
+      window.removeEventListener('focus', tick);
+      window.removeEventListener('online', tick);
+    };
+  }, [userId, refresh]);
+
+  useEffect(() => {
+    if (!userId) return;
+    refreshPresenceNow();
+  }, [userId]);
 
   // Debounced discovery.
   useEffect(() => {
