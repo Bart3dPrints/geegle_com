@@ -238,6 +238,15 @@ export function readStartupAnimationLocal(): boolean {
   return readJson(STARTUP_ANIMATION_KEY) !== false;
 }
 
+/**
+ * Commit an accepted value to the device mirror. Loading is a read: the caller
+ * decides whether the account's value still applies, so a request that lands
+ * after the visitor used the switch cannot overwrite it.
+ */
+export function rememberStartupAnimationLocal(enabled: boolean): void {
+  writeJson(STARTUP_ANIMATION_KEY, enabled);
+}
+
 export async function loadStartupAnimation(userId: string | null): Promise<OpResult<boolean>> {
   const local = readStartupAnimationLocal();
   if (!userId || !isSupabaseConfigured) return { ok: true, data: local };
@@ -249,11 +258,7 @@ export async function loadStartupAnimation(userId: string | null): Promise<OpRes
   // A failed read must not silently re-enable a switch the visitor turned off:
   // the local mirror is the fallback, with the error still reported upstream.
   if (error) return { ok: false, error: error.message, data: local };
-  const value = data?.value !== false;
-  // Refresh the mirror from the account so switching accounts does not leave
-  // the previous account's value seeded on this device.
-  writeJson(STARTUP_ANIMATION_KEY, value);
-  return { ok: true, data: value };
+  return { ok: true, data: data?.value !== false };
 }
 
 /** Library loading notice: dismissed permanently only when the user opted in. */

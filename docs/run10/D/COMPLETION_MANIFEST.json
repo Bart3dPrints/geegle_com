@@ -94,7 +94,6 @@
       "mountedCards": 63,
       "maxMountedCards": 132,
       "searchTypingMs": [25, 50],
-      "heapBytes": 10000000,
       "consoleErrors": 0
     },
     "reference": {

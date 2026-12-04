@@ -34,6 +34,7 @@ import {
   saveRecentVisible,
   loadStartupAnimation,
   readStartupAnimationLocal,
+  rememberStartupAnimationLocal,
   saveStartupAnimation,
   loadLibraryNoticeDismissed,
   saveLibraryNoticeDismissed,
@@ -441,6 +442,10 @@ export default function App() {
   const [releaseDismissed, setReleaseDismissed] = useState(false);
   const [startupStage, setStartupStage] = useState<'off' | 'wordmark' | 'reveal'>('off');
   const startupTimer = useRef<number | undefined>(undefined);
+  // A slow account read must not overwrite a switch the visitor just used.
+  // The ref resets only when the account changes, not on every settings retry.
+  const startupTouched = useRef(false);
+  const startupOwner = useRef<string | null | undefined>(undefined);
   // The catalog is mounted only after the startup overlay has had a painted
   // frame. Mounting 2,700 cards in the same commit as the wordmark is what used
   // to turn the unlock into a multi-second gray screen.
@@ -492,6 +497,11 @@ export default function App() {
     setNicknames(loadNicknames(userId));
     // Notifications belong to the account that was signed in.
     setUnreadSummary({ publicUnread: 0, privateUnread: 0 });
+    const startupAccount = userId ?? null;
+    if (startupOwner.current !== startupAccount) {
+      startupOwner.current = startupAccount;
+      startupTouched.current = false;
+    }
     if (auth.loading) return;
     let cancelled = false;
     void Promise.all([
@@ -514,7 +524,13 @@ export default function App() {
       const saved = savedAppearance.data ?? DEFAULT_APPEARANCE_SETTINGS;
       setAppearance(saved);
       if (savedShortcut.data) setShortcut(savedShortcut.data);
-      setStartupAnimation(startup.data !== false);
+      // If the visitor used the switch while this read was in flight, their
+      // choice wins; otherwise accept the account value and mirror it locally.
+      if (!startupTouched.current) {
+        const startupValue = startup.data !== false;
+        setStartupAnimation(startupValue);
+        if (startup.ok) rememberStartupAnimationLocal(startupValue);
+      }
       const t = saved.mode !== 'system' ? saved.mode : savedTheme.data;
       setTheme(t === 'dark' || t === 'light' ? t : 'system');
       setSettingsLoaded(true);
@@ -958,6 +974,7 @@ export default function App() {
   }, [showLanding, reduceMotion, startupAnimation]);
 
   const handleStartupAnimation = (enabled: boolean) => {
+    startupTouched.current = true;
     setStartupAnimation(enabled);
     void saveStartupAnimation(enabled, userId).then((res) => {
       if (ownerRef.current === userId && !res.ok && res.error) {

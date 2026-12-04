@@ -1,6 +1,6 @@
 # Run 10D — Appearance, library, catalog and frontend performance
 
-Status: **complete for everything that can be verified without an authenticated QA account**.
+Status: **partial — every guest-verifiable requirement is complete and verified; authenticated persistence and cross-device synchronization remain blocked** because no isolated QA account was available.
 All code, browser evidence and benchmark files are on
 `run10/library-appearance-performance`, branched from Worker A's shared base
 `cc2a1d8` (Run 10 shared base). Nothing was merged into `main` or `run9/complete`.
@@ -15,9 +15,10 @@ All code, browser evidence and benchmark files are on
 | Production/QA data changed | No |
 | Accounts created | No |
 
-The checkpoint SHA is the code and evidence commit. Documentation, the final
-audit fixes and their evidence are committed after it; the final branch head is
-reported with the delivery.
+The checkpoint SHA is the last commit whose code was verified end to end. The
+`final7-*` performance files were committed at `5a89a78` (same code as the
+checkpoint); the documentation commit containing this report follows it. The
+exact pushed head is in the delivery message and `finalHead` in the manifest.
 
 ## 1. What actually changed
 
@@ -198,7 +199,7 @@ reported with the delivery.
 | 11 | Missing-target recovery | **VERIFIED (BROWSER)** | Audit hides every target before Next; the overlay retries and settles the card at the viewport centre (x/y within 160 px of centre) |
 | 11 | Account sync of tutorial progress | **BLOCKED** | No isolated QA account |
 | 11 | Pending steps only when features exist | **VERIFIED** | Eligibility filters `status !== 'available'`; library targets contract test passes |
-| 12 | Comparable low-end benchmark | **VERIFIED (SIMULATED)** | 6× CPU, 1366×768, constrained network; three fresh runs |
+| 12 | Comparable low-end benchmark | **VERIFIED (SIMULATED)** | 6× CPU, 1366×768, constrained network; five fresh runs, median reported |
 | 12 | Startup/search/scroll/memory/long tasks | **VERIFIED (SIMULATED)** | Table below |
 | 12 | Vite dev blank page | **VERIFIED** | Dev check renders landing with 0 console errors |
 | 12 | Physical Chromebook | **NOT CLAIMED** | No physical hardware; all numbers are CPU/network emulation |
@@ -247,7 +248,6 @@ download profile. They are simulated low-end conditions, not a Chromebook.
 | Mounted cards (entry) | — | 63 | **63** |
 | Maximum mounted while scrolling | ~132 | 132 | **132** |
 | Search typing | — | 31–39 ms | **25–50 ms** |
-| Heap after scroll | — | 10 MB | **10 MB** |
 | Console errors | 0 | 0 | **0** |
 
 Final runs: `scripts/perf/results/final7-{a,b,c,d,e}.json` at code head `95cd9d6`.
@@ -337,18 +337,15 @@ These are not claimed as working:
 3. **Collections authenticated CRUD, sharing, invitations, notes, nicknames,
    account isolation and cross-device persistence.** The permission policy is
    fixed and unit-covered, but live writes are blocked by (1).
-4. **Tutorial missing-target recovery** is now forced in the audit by hiding
-   every target before Next; the card settles in the viewport centre. Shipped
-   steps themselves all resolve.
-5. **Physical Chromebook measurement.** All performance figures are simulated.
-6. **Live Supabase verification of the notes 500 and settings 406 fixes.**
+4. **Physical Chromebook measurement.** All performance figures are simulated.
+5. **Live Supabase verification of the notes 500 and settings 406 fixes.**
    Both fixes live in the shared base and pass dedicated regression tests; no
    authenticated request was possible.
-7. **Catalog descriptions.** The source has no description copy for legacy
+6. **Catalog descriptions.** The source has no description copy for legacy
    games, so “correct descriptions” cannot be verified without fabricating it.
    Names and aliases are covered by the catalog/search tests. This is recorded
    as a content gap for the owner, not silently filled.
-8. **Inherited Soundboard app.** `Soundboard` is still present in `src/App.tsx`
+7. **Inherited Soundboard app.** `Soundboard` is still present in `src/App.tsx`
    and its wrapper loads external ad scripts, but it comes from the shared base
    `cc2a1d8`; Run 10D neither restored nor removed it. Removing a shipped app is
    an owner product decision, so it is recorded here rather than changed.

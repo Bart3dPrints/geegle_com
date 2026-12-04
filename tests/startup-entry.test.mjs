@@ -15,9 +15,10 @@ const userData = await readFile(new URL('../src/lib/userData.ts', import.meta.ur
 
 /** Source of one `const name = ...` declaration, up to the next sibling const. */
 function declaration(source, name) {
-  const start = source.indexOf(`const ${name} = `);
+  const prefix = `const ${name} = `;
+  const start = source.indexOf(prefix);
   assert.notEqual(start, -1, `${name} is declared`);
-  const rest = source.slice(start + 10);
+  const rest = source.slice(start + prefix.length);
   const next = rest.indexOf('\n  const ');
   return next === -1 ? rest : rest.slice(0, next);
 }
@@ -67,10 +68,20 @@ test('the device mirror decides the first unlock and survives a failed read', ()
     /if \(error\) return \{ ok: false, error: error\.message, data: local \}/,
     'a failed account read falls back to the mirror',
   );
-  assert.match(
+  assert.doesNotMatch(
     userData,
     /writeJson\(STARTUP_ANIMATION_KEY, value\)/,
-    'a successful account read refreshes the mirror',
+    'loading stays a pure read; it must not write storage while a request is in flight',
+  );
+  assert.match(
+    app,
+    /if \(!startupTouched\.current\) \{[\s\S]*?rememberStartupAnimationLocal\(startupValue\)/,
+    'the account value is mirrored only when the visitor has not touched the switch',
+  );
+  assert.match(
+    app,
+    /startupTouched\.current = true/,
+    'using the switch claims the choice before the save starts',
   );
 });
 
