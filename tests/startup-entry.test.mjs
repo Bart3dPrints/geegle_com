@@ -11,6 +11,7 @@ import test from 'node:test';
 
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const animation = await readFile(new URL('../src/components/StartupAnimation.tsx', import.meta.url), 'utf8');
+const userData = await readFile(new URL('../src/lib/userData.ts', import.meta.url), 'utf8');
 
 /** Source of one `const name = ...` declaration, up to the next sibling const. */
 function declaration(source, name) {
@@ -48,6 +49,29 @@ test('only the library entry requests the sequence', () => {
     'reduced motion or the Startup Animation preference skips the sequence',
   );
   assert.match(start, /setStartupStage\('off'\)/, 'skipping leaves no startup overlay behind');
+});
+
+test('the device mirror decides the first unlock and survives a failed read', () => {
+  assert.match(
+    app,
+    /useState\(readStartupAnimationLocal\)/,
+    'the switch is seeded from the device before the first render',
+  );
+  assert.doesNotMatch(
+    app,
+    /if \(userId && !settingsLoaded\)/,
+    'a slow account load must not drop an enabled animation',
+  );
+  assert.match(
+    userData,
+    /if \(error\) return \{ ok: false, error: error\.message, data: local \}/,
+    'a failed account read falls back to the mirror',
+  );
+  assert.match(
+    userData,
+    /writeJson\(STARTUP_ANIMATION_KEY, value\)/,
+    'a successful account read refreshes the mirror',
+  );
 });
 
 test('the startup screen is theme independent: solid gray, pure white ink', () => {

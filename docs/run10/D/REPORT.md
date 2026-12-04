@@ -72,8 +72,10 @@ reported with the delivery.
   `geegle-startup-animation` immediately.
 - Disabled and reduced-motion reloads mount no startup node at all. The switch
   is seeded from the device mirror before the first render, a failed account
-  read falls back to that mirror, and an unlock before the account value arrives
-  skips the sequence rather than guessing.
+  read falls back to that mirror, and a successful account read refreshes it,
+  so the next unlock follows the account value. The immediate unlock uses the
+  mirror rather than dropping an enabled animation while a request is in
+  flight.
 - All 22 theme presets were selected through the real picker and applied live.
   Gray, white and black resolve to distinct surfaces.
 - Day/night automation, midnight/DST transitions and manual override continue to
@@ -295,11 +297,11 @@ for each benchmark frame; in the app it draws only when its settings change.
   would break existing references. The remaining nine differ in wrapper or
   source, including real distinct versions (e.g. Earthworm Jim Game Gear vs
   Genesis).
-- **Provenance debt:** 504 HTML files in `public/games` still begin with
-  Ultimate Game Stash `<Module>` markup before `<html>`. 474 of them are shipped
-  wrappers whose actual game loads through Ruffle and an external base. This was
-  not mass-rewritten in Run 10D; a bulk edit without per-file verification would
-  risk breaking working games.
+- **Provenance debt:** 506 of the 2,849 HTML files in `public/games` contain
+  Ultimate Game Stash `<Module>` markup before `<html>` (332 of them start with
+  it). 474 of them are shipped wrappers whose actual game loads through Ruffle
+  and an external base. This was not mass-rewritten in Run 10D; a bulk edit
+  without per-file verification would risk breaking working games.
 
 ## 6. Evidence and screenshots
 
