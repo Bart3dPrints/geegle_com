@@ -3,8 +3,8 @@
   "title": "Appearance, interactive backgrounds, library customization, catalog, tutorials and frontend performance",
   "branch": "run10/library-appearance-performance",
   "sharedBase": "cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059",
-  "verifiedCodeCheckpoint": "5bc71963a1bbf7dea2f4ea2202db851da01990b0",
-  "finalHead": "5bc71963a1bbf7dea2f4ea2202db851da01990b0",
+  "verifiedCodeCheckpoint": "17372c1e6f99541964c288476df38bc1fd287c85",
+  "finalHead": "17372c1e6f99541964c288476df38bc1fd287c85",
   "productionDataTouched": false,
   "productionConfigTouched": false,
   "dnsTouched": false,
@@ -60,11 +60,11 @@
     "docs/evidence/run10/audit.json",
     "docs/evidence/run10/backgrounds.json",
     "docs/evidence/run10/catalog.json",
-    "scripts/perf/results/final8-a.json",
-    "scripts/perf/results/final8-b.json",
-    "scripts/perf/results/final8-c.json",
-    "scripts/perf/results/final8-d.json",
-    "scripts/perf/results/final8-e.json",
+    "scripts/perf/results/final9-a.json",
+    "scripts/perf/results/final9-b.json",
+    "scripts/perf/results/final9-c.json",
+    "scripts/perf/results/final9-d.json",
+    "scripts/perf/results/final9-e.json",
     "docs/evidence/run10/surfaces.json",
     "scripts/perf/results/run10d.json",
     "scripts/perf/results/final-audit.json"
@@ -72,8 +72,8 @@
   "commands": [
     { "command": "npm run typecheck", "result": "exit 0" },
     { "command": "npm run lint", "result": "exit 0; 0 errors, 3 pre-existing warnings" },
-    { "command": "bun test tests", "result": "463 pass, 6 skip, 0 fail (469 tests, 67 files)" },
-    { "command": "npm run build", "result": "exit 0; entry gzip 314.23 kB" },
+    { "command": "bun test tests", "result": "471 pass, 6 skip, 0 fail (477 tests, 68 files)" },
+    { "command": "npm run build", "result": "exit 0; entry gzip 314.36 kB" },
     { "command": "BASE=http://127.0.0.1:41730/ node scripts/qa/run10d-audit.mjs", "result": "18 checks, 0 failures, 0 console errors, 15 screenshots" },
     { "command": "node scripts/qa/run10d-backgrounds.mjs", "result": "exit 0; 6 presets x light/dark, 6 in-app captures" },
     { "command": "BASE=http://127.0.0.1:41730/ node scripts/qa/run10d-surfaces.mjs", "result": "exit 0; 10 surface captures, 0 console errors" },
@@ -84,17 +84,17 @@
     { "command": "bun test tests/run7f-recovery-write.test.mjs tests/run7f-settings-write.test.mjs tests/cloud-saves.test.mjs", "result": "20 pass, 0 fail" }
   ],
   "performance": {
-    "conditions": "Chromium, 1366x768, 6x CPU throttle, 60 ms RTT, constrained network; simulated low-end, not physical Chromebook; final column is median of 5 due to host variance (overlay 103-129 ms)",
-    "runs": ["scripts/perf/results/final8-a.json", "scripts/perf/results/final8-b.json", "scripts/perf/results/final8-c.json", "scripts/perf/results/final8-d.json", "scripts/perf/results/final8-e.json"],
+    "conditions": "Chromium, 1366x768, 6x CPU throttle, 60 ms RTT, constrained network; simulated low-end, not physical Chromebook; final column is median of 5 due to host variance (overlay 98-114 ms)",
+    "runs": ["scripts/perf/results/final9-a.json", "scripts/perf/results/final9-b.json", "scripts/perf/results/final9-c.json", "scripts/perf/results/final9-d.json", "scripts/perf/results/final9-e.json"],
     "median": {
-      "entryTransferBytes": 314533,
-      "overlayPaintMs": 111,
-      "firstCardMs": 395,
-      "interactiveMs": 439,
-      "longestTaskMs": 66,
+      "entryTransferBytes": 314655,
+      "overlayPaintMs": 105,
+      "firstCardMs": 388,
+      "interactiveMs": 403,
+      "longestTaskMs": 61,
       "mountedCards": 63,
       "maxMountedCards": 132,
-      "searchTypingMs": [27, 52],
+      "searchTypingMs": [28, 42],
       "consoleErrors": 0
     },
     "reference": {
@@ -105,7 +105,7 @@
       "longestTaskMs": 88,
       "source": "scripts/perf/results/final-audit.json"
     },
-    "buildGzipKb": 314.23,
+    "buildGzipKb": 314.36,
     "run9GzipKb": 317
   },
   "catalog": {
@@ -181,7 +181,7 @@
     { "id": "11.tutorial-navigation", "status": "VERIFIED", "evidence": "run7f-tutorial 15/15 library, 45 total; audit keyboard/focus/mobile" },
     { "id": "11.tutorial-missing-target", "status": "VERIFIED", "evidence": "audit hides all targets before Next; card settles near viewport centre" },
     { "id": "11.account-sync", "status": "BLOCKED", "evidence": "no isolated QA credentials" },
-    { "id": "12.performance", "status": "VERIFIED (SIMULATED)", "evidence": "final8-*.json; 314,533 B; median of 5: 111/395/439/66 ms" },
+    { "id": "12.performance", "status": "VERIFIED (SIMULATED)", "evidence": "final9-*.json; 314,655 B; median of 5: 105/388/403/61 ms" },
     { "id": "12.dev-blank-page", "status": "VERIFIED", "evidence": "run10d-dev-check: landing rendered, 0 errors" },
     { "id": "12.physical-chromebook", "status": "NOT CLAIMED", "evidence": "no physical hardware" },
     { "id": "13.delivery", "status": "VERIFIED", "evidence": "branch pushed, docs/run10/D written; no merge" }

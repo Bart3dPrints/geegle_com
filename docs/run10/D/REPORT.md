@@ -9,14 +9,14 @@ All code, browser evidence and benchmark files are on
 | --- | --- |
 | Branch | `run10/library-appearance-performance` |
 | Shared base | `cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059` |
-| Verified code checkpoint | `5bc71963a1bbf7dea2f4ea2202db851da01990b0` |
+| Verified code checkpoint | `17372c1e6f99541964c288476df38bc1fd287c85` |
 | Production touched | No |
 | Migrations added | No |
 | Production/QA data changed | No |
 | Accounts created | No |
 
 The checkpoint SHA is the last commit whose code was verified end to end. The
-`final8-*` performance files and refreshed audit evidence are committed with
+`final9-*` performance files and refreshed audit evidence are committed with
 this report; the documentation commit follows the checkpoint. The exact pushed
 head is in the delivery message and `finalHead` in the manifest.
 
@@ -187,11 +187,11 @@ head is in the delivery message and `finalHead` in the manifest.
 | 8 | Duplicate builds / titles | **INVESTIGATED** | 12 title groups; 3 same-build duplicate imports preserved; no deletion |
 | 8 | Five missing launch files / three incorrect SWFs | **VERIFIED (DECLARED TARGETS)** | Exactly 5 unresolved launch files remain; 3 placeholder SWF embeds and 3 dead `$1` Ruffle loads repaired. All 474 wrappers declare a local or absolute-external target. External CDN reachability was not network-tested. |
 | 8 | Missing / placeholder artwork | **VERIFIED** | 0 broken indexed files; 25 games intentionally fall back to the neutral icon |
-| 8 | Categories and aliases | **VERIFIED (NO REGRESSION)** | 0 uncategorized shipped rows; aliases/search tests and the 469-test suite pass |
+| 8 | Categories and aliases | **VERIFIED (NO REGRESSION)** | 0 uncategorized shipped rows; aliases/search tests and the 477-test suite pass |
 | 8 | Descriptions | **GAP (HONESTLY IDENTIFIED)** | 0 of 2,680 legacy rows carry a description; only 3 curated apps do, and the info menu intentionally does not render them. No copy was fabricated. |
 | 9 | BTD5 ranks Bloons TD 5 first | **VERIFIED** | Real search shows `Bloons TD 5` first |
 | 9 | Query/filter preserved across grid/list and player exit | **VERIFIED** | Audit keeps `2048` and the Puzzle category after player exit; grid/list and sort checks |
-| 9 | Aliases, short queries, relevance | **VERIFIED (UNIT)** | Existing search-index tests in the 469-test suite |
+| 9 | Aliases, short queries, relevance | **VERIFIED (UNIT)** | Existing search-index tests in the 477-test suite |
 | 10 | Familiar navigation, no redesign | **VERIFIED (VISUAL)** | Dock, tabs, cards and headings unchanged; only renderer and targeted menu/settings work |
 | 10 | Typography, spacing, contrast, hierarchy | **VERIFIED (VISUAL)** | Theme, background and surface captures (chat, friends, notifications, collections, player in dark/light); contrast thresholds in Run 7F/Run 4 suites |
 | 11 | Tutorial start/skip/next/back/replay/section replay | **VERIFIED** | `run7f-tutorial.mjs`: 15/15 library steps, 45 total, no disabled replays |
@@ -214,8 +214,8 @@ Run from `.run10d` unless noted.
 ```text
 npm run typecheck                    -> exit 0
 npm run lint                         -> exit 0, 0 errors, 3 pre-existing warnings
-bun test tests                       -> 463 pass, 6 skip, 0 fail (469 tests, 67 files)
-npm run build                        -> exit 0; entry index-*.js 1,122.30 kB, gzip 314.23 kB
+bun test tests                       -> 471 pass, 6 skip, 0 fail (477 tests, 68 files)
+npm run build                        -> exit 0; entry index-*.js 1,122.50 kB, gzip 314.36 kB
 node scripts/qa/run10d-catalog.mjs   -> exit 0; report written
 node scripts/qa/run10d-backgrounds.mjs -> exit 0; 12 scene PNGs + 6 app PNGs
 BASE=http://127.0.0.1:41730/ node scripts/qa/run10d-surfaces.mjs
@@ -240,22 +240,22 @@ download profile. They are simulated low-end conditions, not a Chromebook.
 
 | Metric | Run 7A reference | Run 10D pre-optimisation | Run 10D final (median of 5) |
 | --- | ---: | ---: | ---: |
-| Entry JS transfer | 304,850 B | 321,278 B | **314,533 B** |
-| Overlay paint | 157 ms | 120 ms | **111 ms** |
-| First card | 392 ms | 412 ms | **395 ms** |
-| Interactive library | 488 ms | 435 ms | **439 ms** |
-| Longest main-thread task | 88 ms | 69 ms | **66 ms** |
+| Entry JS transfer | 304,850 B | 321,278 B | **314,655 B** |
+| Overlay paint | 157 ms | 120 ms | **105 ms** |
+| First card | 392 ms | 412 ms | **388 ms** |
+| Interactive library | 488 ms | 435 ms | **403 ms** |
+| Longest main-thread task | 88 ms | 69 ms | **61 ms** |
 | Mounted cards (entry) | — | 63 | **63** |
 | Maximum mounted while scrolling | ~132 | 132 | **132** |
-| Search typing | — | 31–39 ms | **27–52 ms** |
+| Search typing | — | 31–39 ms | **28–42 ms** |
 | Console errors | 0 | 0 | **0** |
 
-Final runs: `scripts/perf/results/final8-{a,b,c,d,e}.json` at code head `5bc7196`.
+Final runs: `scripts/perf/results/final9-{a,b,c,d,e}.json` at code head `17372c1`.
 Pre-optimisation checkpoint: `run10d.json`. Reference: `final-audit.json`.
-The final entry is 314,533 B (314.5 kB) as measured by the harness; Run 9 was
-~317 kB. It is 9.7 kB above the Run 7A reference and ~2.5 kB below Run 9.
+The final entry is 314,655 B (314.7 kB) as measured by the harness; Run 9 was
+~317 kB. It is 9.8 kB above the Run 7A reference and ~2.3 kB below Run 9.
 Five runs were taken because this host is noisy after a long session: overlay
-ranged 103–129 ms, first card 386–412 ms and interactive 413–448 ms. The table
+ranged 98–114 ms, first card 375–403 ms and interactive 384–409 ms. The table
 is the median of those five, not a best-of; earlier three-run sets measured
 faster (97/384/400 ms), so the comparison is directional, not precise.
 The regression against Run 7A is reported rather than hidden; the additional
@@ -320,7 +320,7 @@ for each benchmark frame; in the app it draws only when its settings change.
   mobile tutorial card.
 - `docs/evidence/run10/themes/` and `scripts/qa/shots-run7f/` — day/night,
   gray/white/black and automated appearance captures.
-- `scripts/perf/results/final8-*.json` — final low-end runs at `5bc7196`.
+- `scripts/perf/results/final9-*.json` — final low-end runs at `17372c1`.
 
 ## 7. Blocked and unverified
 
@@ -349,6 +349,10 @@ These are not claimed as working:
    and its wrapper loads external ad scripts, but it comes from the shared base
    `cc2a1d8`; Run 10D neither restored nor removed it. Removing a shipped app is
    an owner product decision, so it is recorded here rather than changed.
+8. **Cross-device startup changes** apply on the next load. A same-session
+   settings read never overrides a switch the visitor has used, so a change
+   made on another device is picked up on reload rather than pushed into the
+   open session. This is deliberate, not a sync claim.
 
 ## 8. Integration instructions for Worker A
 
