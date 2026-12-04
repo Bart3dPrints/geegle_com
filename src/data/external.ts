@@ -3,10 +3,12 @@
 // Run 10C.4: the three supplied launchers and the general GUST Browser are the
 // cards, not additional copies. Each is a full GUST Browser v4.0 build
 // (AGPL-3.0) that reaches its destination through a WISP relay and renders the
-// proxied page in a blob: frame. The three destination launchers are shipped
-// byte-for-byte as supplied; the general browser is the same hardened build
-// with the fixed-destination bootstrap removed. Every card has its own image:
-// gust.jpg, everythingle.webp, clkrillion.webp and clkrillion-backup.webp.
+// proxied page in a blob: frame. The three destination launchers are byte-
+// identical to each other and are the supplied launcher build with its
+// fixed-destination bootstrap substituted and the overlay/token bootstrap
+// removed; the general browser is that same hardened build without a fixed
+// destination. Every card has its own image: gust.jpg, everythingle.webp,
+// clkrillion.webp and clkrillion-backup.webp.
 //
 // Verified in Chromium on the Run 10C.4 branch:
 // - GUST Browser reached "Example Domain" via the default WISP.

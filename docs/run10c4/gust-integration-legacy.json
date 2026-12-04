@@ -1,0 +1,365 @@
+{
+  "run": "10C.3",
+  "base": "http://127.0.0.1:4174",
+  "date": "2026-12-04T02:10:20.575Z",
+  "secretProbe": "geegle-run10c3-secret",
+  "results": [
+    {
+      "id": "gust-browser",
+      "checks": {
+        "src": "/apps/gust/GUST.html",
+        "srcIsBundledApp": true,
+        "sandbox": "allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock",
+        "noSameOrigin": true,
+        "noTopNavigation": true,
+        "playerFillsViewport": true,
+        "gustShellRendered": true,
+        "omniboxValue": "gust://newtab",
+        "destinationFrame": "Example Domain",
+        "destinationUrl": "blob:null/d5e35384-31e9-4e94-8a46-311ea12db2ac",
+        "destinationRendered": true,
+        "noMainFrameErrors": false,
+        "stayedInGeegle": true
+      },
+      "consoleErrors": [
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag."
+      ],
+      "isolation": {
+        "origin": {
+          "ok": true,
+          "value": "http://127.0.0.1:4174"
+        },
+        "opaqueOrigin": {
+          "ok": true,
+          "value": "null"
+        },
+        "url": "http://127.0.0.1:4174/apps/gust/GUST.html",
+        "localStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "selfStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentDocument": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "cookie": {
+          "ok": false,
+          "error": "SecurityError"
+        }
+      },
+      "destination": {
+        "origin": {
+          "ok": true,
+          "value": "null"
+        },
+        "opaqueOrigin": {
+          "ok": true,
+          "value": "https://example.com"
+        },
+        "url": "blob:null/d5e35384-31e9-4e94-8a46-311ea12db2ac",
+        "localStorage": {
+          "ok": true,
+          "value": "null"
+        },
+        "selfStorage": {
+          "ok": true,
+          "value": "undefined"
+        },
+        "parentStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentDocument": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "cookie": {
+          "ok": true,
+          "value": ""
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "everythingle-gust",
+      "checks": {
+        "src": "/apps/gust/everythingle.html",
+        "srcIsBundledApp": true,
+        "sandbox": "allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock",
+        "noSameOrigin": true,
+        "noTopNavigation": true,
+        "playerFillsViewport": true,
+        "destinationFrame": "Everythingle – Unlimited Wordle, Globle, Worldle & More",
+        "destinationUrl": "blob:null/962ef619-a476-46f6-99e3-f84e91b209b1",
+        "destinationRendered": true,
+        "destinationText": "Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games\nDaily\nAdvent\n2\nKrillion Unlimited\nMerrillion\n",
+        "noMainFrameErrors": false,
+        "stayedInGeegle": true
+      },
+      "consoleErrors": [
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag."
+      ],
+      "isolation": {
+        "origin": {
+          "ok": true,
+          "value": "http://127.0.0.1:4174"
+        },
+        "opaqueOrigin": {
+          "ok": true,
+          "value": "null"
+        },
+        "url": "http://127.0.0.1:4174/apps/gust/everythingle.html",
+        "localStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "selfStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentDocument": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "cookie": {
+          "ok": false,
+          "error": "SecurityError"
+        }
+      },
+      "destination": {
+        "origin": {
+          "ok": true,
+          "value": "null"
+        },
+        "opaqueOrigin": {
+          "ok": true,
+          "value": "https://everythingle.com"
+        },
+        "url": "blob:null/962ef619-a476-46f6-99e3-f84e91b209b1",
+        "localStorage": {
+          "ok": true,
+          "value": "null"
+        },
+        "selfStorage": {
+          "ok": true,
+          "value": "undefined"
+        },
+        "parentStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentDocument": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "cookie": {
+          "ok": true,
+          "value": ""
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "krillion-gust",
+      "checks": {
+        "src": "/apps/gust/krillion.html",
+        "srcIsBundledApp": true,
+        "sandbox": "allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock",
+        "noSameOrigin": true,
+        "noTopNavigation": true,
+        "playerFillsViewport": true,
+        "destinationFrame": "Krillion – The Free Rare-Answer Trivia Game | Daily Dive",
+        "destinationUrl": "blob:null/d2331c93-25c8-4621-bda0-51c67fe735cd",
+        "destinationRendered": true,
+        "destinationText": "Krillion\nUnlimited\nArchive\nVariants\n⌄\nNoillirk\nEraly\nClueffy\nMore Games\n⌄\nKrillion: name what nobody else names\n\nThe fre",
+        "noMainFrameErrors": false,
+        "stayedInGeegle": true
+      },
+      "consoleErrors": [
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag."
+      ],
+      "isolation": {
+        "origin": {
+          "ok": true,
+          "value": "http://127.0.0.1:4174"
+        },
+        "opaqueOrigin": {
+          "ok": true,
+          "value": "null"
+        },
+        "url": "http://127.0.0.1:4174/apps/gust/krillion.html",
+        "localStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "selfStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentDocument": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "cookie": {
+          "ok": false,
+          "error": "SecurityError"
+        }
+      },
+      "destination": {
+        "origin": {
+          "ok": true,
+          "value": "null"
+        },
+        "opaqueOrigin": {
+          "ok": true,
+          "value": "https://krillion.cc"
+        },
+        "url": "blob:null/d2331c93-25c8-4621-bda0-51c67fe735cd",
+        "localStorage": {
+          "ok": true,
+          "value": "null"
+        },
+        "selfStorage": {
+          "ok": true,
+          "value": "undefined"
+        },
+        "parentStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentDocument": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "cookie": {
+          "ok": true,
+          "value": ""
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "id": "krillion-backup-gust",
+      "checks": {
+        "src": "/apps/gust/krillion-backup.html",
+        "srcIsBundledApp": true,
+        "sandbox": "allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock",
+        "noSameOrigin": true,
+        "noTopNavigation": true,
+        "playerFillsViewport": true,
+        "destinationFrame": "Krillion Unlimited: Free Unlimited Krillion Game, No Daily Limit",
+        "destinationUrl": "blob:null/017c89ad-6259-4834-aabd-f0702dc10104",
+        "destinationRendered": true,
+        "destinationText": "KRILLION UNLIMITED\nDAILY\nENDLESS\nCATEGORIES\nARCHIVE\nANSWERS\nLOGBOOK\nHOW TO PLAY\nSCORING\nFAQ\n🔊\n☀\n\nDAILY DIVE · #— · DEC ",
+        "noMainFrameErrors": false,
+        "stayedInGeegle": true
+      },
+      "consoleErrors": [
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.",
+        "Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag."
+      ],
+      "isolation": {
+        "origin": {
+          "ok": true,
+          "value": "http://127.0.0.1:4174"
+        },
+        "opaqueOrigin": {
+          "ok": true,
+          "value": "null"
+        },
+        "url": "http://127.0.0.1:4174/apps/gust/krillion-backup.html",
+        "localStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "selfStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentDocument": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "cookie": {
+          "ok": false,
+          "error": "SecurityError"
+        }
+      },
+      "destination": {
+        "origin": {
+          "ok": true,
+          "value": "null"
+        },
+        "opaqueOrigin": {
+          "ok": true,
+          "value": "https://krillionunlimited.org"
+        },
+        "url": "blob:null/017c89ad-6259-4834-aabd-f0702dc10104",
+        "localStorage": {
+          "ok": true,
+          "value": "null"
+        },
+        "selfStorage": {
+          "ok": true,
+          "value": "undefined"
+        },
+        "parentStorage": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "parentDocument": {
+          "ok": false,
+          "error": "SecurityError"
+        },
+        "cookie": {
+          "ok": true,
+          "value": ""
+        }
+      },
+      "status": "pass"
+    }
+  ]
+}

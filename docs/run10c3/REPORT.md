@@ -1,4 +1,10 @@
-# Run 10C.3 — Application integration only
+# Run 10C.3 — Application integration only (historical)
+
+> **Superseded by `docs/run10c4/REPORT.md`.** DeepAI's commit `d9708b9` replaced the
+> direct cards and disabled GUST proxy described below. The current branch now launches
+> Everythingle, Krillion and Krillion Backup through `/apps/gust/`, with GUST Browser as a
+> fourth card. This file is retained only as the pre-recovery record; do not use its launch
+> table as current state.
 
 Branch: `run10/player-cloud-saves` · Base commit: `a2523855` · Site under test: production build served from `127.0.0.1:4187`
 
