@@ -249,7 +249,11 @@ export async function loadStartupAnimation(userId: string | null): Promise<OpRes
   // A failed read must not silently re-enable a switch the visitor turned off:
   // the local mirror is the fallback, with the error still reported upstream.
   if (error) return { ok: false, error: error.message, data: local };
-  return { ok: true, data: data?.value !== false };
+  const value = data?.value !== false;
+  // Refresh the mirror from the account so switching accounts does not leave
+  // the previous account's value seeded on this device.
+  writeJson(STARTUP_ANIMATION_KEY, value);
+  return { ok: true, data: value };
 }
 
 /** Library loading notice: dismissed permanently only when the user opted in. */
