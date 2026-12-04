@@ -17,7 +17,8 @@ import { join } from 'node:path';
 
 const base = process.argv[2] ?? 'http://127.0.0.1:4174';
 const onlyEngine = process.argv[3];
-const outDir = join(process.cwd(), 'docs', 'run91', 'apps');
+// A later run records its own evidence without editing this harness.
+const outDir = process.env.APPS_OUT_DIR ?? join(process.cwd(), 'docs', 'run91', 'apps');
 mkdirSync(outDir, { recursive: true });
 
 const engines = { chromium, firefox, webkit };
@@ -488,6 +489,32 @@ async function runKrillion(page, deep) {
   return report;
 }
 
+/**
+ * The backup shows the day's published prompt, and only answers on that list
+ * count. A fixed guess silently failed whenever the prompt rotated, so read the
+ * site's own day file and answer the prompt it actually shows.
+ */
+async function backupAnswer(prompt) {
+  const now = new Date();
+  const epoch = new Date(2026, 8, 1);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const day = Math.max(1, Math.round((today - epoch) / 86400000) + 1);
+  const shown = prompt.toUpperCase();
+  for (const number of [day, day - 1, day + 1]) {
+    const response = await fetch(`https://krillionunlimited.org/data/d/${number}.json`).catch(() => null);
+    if (!response?.ok) continue;
+    const data = await response.json();
+    for (const entry of data.prompts ?? []) {
+      const text = String(entry.text ?? '').toUpperCase();
+      if (text && shown.includes(text)) {
+        const answer = entry.answers?.[0]?.answer;
+        if (answer) return answer;
+      }
+    }
+  }
+  return null;
+}
+
 async function runBackup(page, deep) {
   const report = { app: 'Krillion Backup', cardId: 'clkrillion-backup' };
   await openCard(page, 'krillion', 'clkrillion-backup');
@@ -502,7 +529,9 @@ async function runBackup(page, deep) {
     await frame.waitForSelector('#promptBox:not([hidden])', { timeout: 15000 });
     report.prompt = (await frame.locator('#promptBox').innerText()).replace(/\s+/g, ' ');
     await frame.locator('#answerInput').scrollIntoViewIfNeeded();
-    await frame.locator('#answerInput').fill('El Capitan');
+    const answer = (await backupAnswer(report.prompt)) ?? 'El Capitan';
+    report.answer = answer;
+    await frame.locator('#answerInput').fill(answer);
     // The site's own submit control; Enter alone does not dispatch the form in
     // every browser path, and the player sandbox is a different document.
     await frame.locator('#submitBtn').click();

@@ -9,16 +9,31 @@ const external = readFileSync('src/data/external.ts', 'utf8');
 const proxies = readFileSync('src/data/proxies.ts', 'utf8');
 const apps = readFileSync('src/App.tsx', 'utf8');
 
-test('exactly one Everythingle entry, pointing at everythingle.com', () => {
-  assert.equal((external.match(/id: 'everythingle'/g) ?? []).length, 1);
-  assert.ok((external.match(/https:\/\/everythingle\.com\//g) ?? []).length >= 1);
-  assert.ok(/title: 'Everythingle'/.test(external));
-  assert.ok(/kind: 'app'/.test(external.split('EVERYTHINGLE')[1] ?? ''));
+test('one card per application: Everythingle, Krillion and Krillion Backup', () => {
+  for (const [id, title, path] of [
+    ['everythingle', 'Everythingle', '/apps/gust/everythingle.html'],
+    ['clkrillion', 'Krillion', '/apps/gust/krillion.html'],
+    ['clkrillion-backup', 'Krillion Backup', '/apps/gust/krillion-backup.html'],
+  ]) {
+    assert.equal((external.match(new RegExp(`id: '${id}'`, 'g')) ?? []).length, 1, id);
+    assert.match(external, new RegExp(`title: '${title}'`), title);
+    assert.match(external, new RegExp(`path: '${path.replaceAll('/', '\\/')}'`), path);
+  }
+  assert.doesNotMatch(external, /title: 'Krillion \(Backup\)'/);
+  assert.doesNotMatch(external, /title: 'Everythingle via GUST'/);
 });
 
-test('Everythingle is added to the Apps grid exactly once', () => {
-  assert.equal((apps.match(/EVERYTHINGLE/g) ?? []).length, 2, 'one import, one list entry');
-  assert.ok(/^ {2}EVERYTHINGLE,$/m.test(apps));
+test('the former direct destinations no longer have cards', () => {
+  assert.doesNotMatch(external, /path: 'https:\/\/everythingle\.com\/'/);
+  assert.doesNotMatch(external, /path: 'https:\/\/krillionunlimited\.org\/'/);
+  assert.doesNotMatch(external, /path: '\/games\/krillion\.html'/);
+  assert.doesNotMatch(external, /DUAL_SECTION_ENTRIES/);
+});
+
+test('the four bundled apps are the whole Apps catalog addition', () => {
+  assert.equal((apps.match(/GUST_ENTRIES/g) ?? []).length, 2, 'one import, one spread');
+  assert.match(apps, /^ {2}\.\.\.GUST_ENTRIES,$/m);
+  assert.doesNotMatch(apps, /^ {2}(EVERYTHINGLE|KRILLION),$/m);
 });
 
 test('exactly one GUST proxy with one official endpoint', () => {
@@ -67,9 +82,15 @@ test('every visible service still labels its servers as Server N', () => {
   assert.ok(!/remote\('Server \d+',\s*'[^']*\/\/.*\/\//.test(proxies), 'no URL shown in a normal control label');
 });
 
-test('both cards have artwork on disk', () => {
-  assert.ok(existsSync('public/artwork/everythingle.jpg'));
-  assert.ok(existsSync('public/artwork/gust.jpg'));
-  const art = readFileSync('src/data/serviceArtwork.ts', 'utf8');
-  assert.ok(art.includes('/artwork/gust.jpg'));
+test('all four cards have distinct artwork on disk', () => {
+  for (const [id, thumb] of [
+    ['gust-browser', '/artwork/gust.jpg'],
+    ['everythingle', '/artwork/everythingle.webp'],
+    ['clkrillion', '/artwork/clkrillion.webp'],
+    ['clkrillion-backup', '/artwork/clkrillion-backup.webp'],
+  ]) {
+    assert.ok(existsSync(`public${thumb}`), thumb);
+    assert.match(external, new RegExp(`id: '${id}'[\\s\\S]*?thumb: '${thumb.replaceAll('/', '\\/')}'`), id);
+  }
+  assert.equal(new Set(['/artwork/gust.jpg', '/artwork/everythingle.webp', '/artwork/clkrillion.webp', '/artwork/clkrillion-backup.webp']).size, 4);
 });

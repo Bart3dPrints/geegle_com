@@ -1,75 +1,122 @@
-// External services catalog: official embeds and backup sites with stable IDs.
-// Each entry appears in multiple sections (Games + Apps) from ONE source of
-// truth, so favorites/history/settings cannot diverge between sections.
+// External services catalog: one stable card per application.
+//
+// Run 10C.4: the three supplied launchers and the general GUST Browser are the
+// cards, not additional copies. Each is a full GUST Browser v4.0 build
+// (AGPL-3.0) that reaches its destination through a WISP relay and renders the
+// proxied page in a blob: frame. The three destination launchers are byte-
+// identical to each other and are the supplied launcher build with its
+// fixed-destination bootstrap substituted and the overlay/token bootstrap
+// removed; the general browser is that same hardened build without a fixed
+// destination. Every card has its own image: gust.jpg, everythingle.webp,
+// clkrillion.webp and clkrillion-backup.webp.
+//
+// Verified in Chromium on the Run 10C.4 branch:
+// - GUST Browser reached "Example Domain" via the default WISP.
+// - Everythingle reached its own catalogue.
+// - Krillion reached the official rare-answer game.
+// - Krillion Backup reached the fan-made Krillion Unlimited site.
+// All four destinations rendered in an opaque-origin blob frame whose parent
+// storage and parent document probes throw SecurityError.
 
 import type { GameEntry } from '../types';
 
 /**
- * Providers with EVIDENCE-BASED support for launching a supplied destination.
- *
- * Cherry: verified by direct fetch of all 5 mirror wrappers (they forward
- * `location.hash` to the loader: `iframe.src = "index.svg" + location.hash`)
- * and the loader parses a URL from the hash with fetch/status checks. Using
- * the hash form `#<encoded destination>` is the provider's own mechanism.
- *
- * Providers NOT listed have no evidence of a destination interface and are
- * excluded rather than guessed:
- * - Arctic: hardcoded app loader chain (no URL input path).
- * - Soluos: React dashboard with no destination parameter.
- * - Helios: user-input search launcher.
- * - Achroma/Bull-33/Backup: static landing pages, no documented interface.
+ * General GUST Browser. This is not an embed: the page itself supplies the
+ * address bar, WISP relay choice and proxied destination rendering.
  */
-
-/** Official Krillion embed (documented at krillion.cc/embed-guide/). */
-export const KRILLION: GameEntry = {
-  // Stable catalog ID shared with the legacy row so Games, Apps, search,
-  // favorites and history all resolve to one card.
-  id: 'clkrillion',
-  title: 'Krillion',
-  path: '/games/krillion.html',
-  categories: ['puzzle', 'casual'],
-  kind: 'game',
-  aliases: ['one in a krillion', 'trivia', 'daily dive', 'rare answer'],
-  thumb: '/artwork/clkrillion.webp',
-  source: 'Official embed, https://krillion.cc/embed-guide/',
-  description: 'Official Krillion — Daily and Unlimited rare-answer trivia.',
-};
-
-/** Fan-made backup site. NOT presented as the official game. */
-export const KRILLION_BACKUP: GameEntry = {
-  id: 'clkrillion-backup',
-  title: 'Krillion (Backup)',
-  path: 'https://krillionunlimited.org/',
-  categories: ['puzzle', 'casual'],
-  kind: 'game',
-  aliases: ['krillion unlimited', 'krillion backup', 'trivia backup'],
-  thumb: '/artwork/clkrillion-backup.webp',
-  source: 'External fan-made site (krillionunlimited.org); not affiliated with krillion.cc',
+export const GUST_BROWSER: GameEntry = {
+  id: 'gust-browser',
+  title: 'GUST Browser',
+  path: '/apps/gust/GUST.html',
+  categories: [],
+  kind: 'app',
+  aliases: ['gust', 'browser', 'wisp browser', 'proxy browser'],
+  thumb: '/artwork/gust.jpg',
+  source:
+    'GUST Browser v4.0, AGPL-3.0 (github.com/nautilus-os/GUST); bundled with Geegle, Discord client removed',
   description:
-    'Independent fan-made Krillion-style trivia site. Not the official game.',
+    'A full browser-in-a-browser. Choose a WISP relay in Settings, then enter an address; it is not a direct embed.',
 };
 
 /**
- * Everythingle is a website, not a Geegle game: the entry opens the site's own
- * catalogue inside the player, and the site handles destination selection and
- * gameplay itself. It is a single entry on purpose — the catalogue is not
- * mirrored here. No browser chrome is involved: the player renders the site in
- * a plain iframe, so what the user sees is the destination as served.
+ * Everythingle. Its card uses the site logo and launches the bundled
+ * Everythingle GUST page; the direct iframe entry is intentionally gone.
  */
 export const EVERYTHINGLE: GameEntry = {
   id: 'everythingle',
   title: 'Everythingle',
-  path: 'https://everythingle.com/',
+  path: '/apps/gust/everythingle.html',
   categories: [],
   kind: 'app',
-  aliases: ['everything', 'everythingle games', 'retro games site'],
-  thumb: '/artwork/everythingle.jpg',
-  source: 'External site, https://everythingle.com/',
+  aliases: [
+    'everything',
+    'everythingle games',
+    'retro games site',
+    'everythingle via gust',
+    'everythingle.com',
+  ],
+  thumb: '/artwork/everythingle.webp',
+  source:
+    'GUST launcher for the Everythingle site (https://everythingle.com/); bundled under AGPL-3.0 and not a direct embed',
   description:
-    'Everythingle opens its own catalogue of browser games; pick a game inside the site.',
+    'Launches Everythingle through GUST’s WISP proxy. The site catalogue opens inside the opaque-origin player.',
 };
 
-/** Entries shown in BOTH Games and Apps sections. */
-export const DUAL_SECTION_ENTRIES: GameEntry[] = [
+/**
+ * Krillion. The official destination is reached through the bundled launcher;
+ * the direct /games/krillion.html card is intentionally gone.
+ */
+export const KRILLION: GameEntry = {
+  id: 'clkrillion',
+  title: 'Krillion',
+  path: '/apps/gust/krillion.html',
+  categories: ['puzzle', 'casual'],
+  kind: 'app',
+  aliases: [
+    'one in a krillion',
+    'trivia',
+    'daily dive',
+    'rare answer',
+    'krillion via gust',
+    'krillion.cc',
+  ],
+  thumb: '/artwork/clkrillion.webp',
+  source:
+    'GUST launcher for https://krillion.cc/; bundled under AGPL-3.0 and not a direct embed',
+  description:
+    'Launches the official Krillion rare-answer game through GUST’s WISP proxy.',
+};
+
+/**
+ * Krillion Backup. The fan-made site opens through the bundled launcher, with
+ * its own card image, and the direct "Krillion (Backup)" row is gone.
+ */
+export const KRILLION_BACKUP: GameEntry = {
+  id: 'clkrillion-backup',
+  title: 'Krillion Backup',
+  path: '/apps/gust/krillion-backup.html',
+  categories: ['puzzle', 'casual'],
+  kind: 'app',
+  aliases: [
+    'krillion unlimited',
+    'krillion backup',
+    'trivia backup',
+    'krillion backup via gust',
+  ],
+  thumb: '/artwork/clkrillion-backup.webp',
+  source:
+    'GUST launcher for https://krillionunlimited.org/; fan-made destination, not affiliated with krillion.cc',
+  description:
+    'Launches the fan-made Krillion Unlimited site through GUST’s WISP proxy. Not the official game.',
+};
+
+/**
+ * The complete set of bundled GUST cards. Each entry is an app; none is
+ * mirrored into the Games section, so the catalog shows one card per game.
+ */
+export const GUST_ENTRIES: GameEntry[] = [
+  GUST_BROWSER,
+  EVERYTHINGLE,
+  KRILLION,
   KRILLION_BACKUP,
 ];

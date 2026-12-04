@@ -5,7 +5,12 @@
   <head>
     <script src="//www.google.com/jsapi"></script>
     <script>
-      window.parent.maeExportApis_();
+      // This is a host hook, not part of the game: inside Geegle the host does
+      // not define it, and an unguarded call aborted the player before it was
+      // created.
+      if (window.parent && typeof window.parent.maeExportApis_ === 'function') {
+        window.parent.maeExportApis_();
+      }
     </script>
 
     <style>
@@ -79,8 +84,8 @@
         document.getElementById("game").style.display = "block";
         document.getElementById("startButton").style.display = "none";
         EJS_defaultOptions = { 'save-state-location': 'browser' };
-          EJS_player = "#game";
-        EJS_core = "gba";
+        EJS_player = "#game";
+        EJS_core = "gb";
         EJS_color = "#000000";
         EJS_startOnLoaded = true;
         EJS_pathtodata = "https://cdn.emulatorjs.org/4.2.3/data/";

@@ -44,6 +44,9 @@ const TITLE_FIXES: Record<string, string> = {
   clmegamanbasscftf: 'Mega Man & Bass: Challenger from the Future',
   clbloonspp3: 'Bloons Player Pack 3',
   clprecivilationbronzeage: 'Pre-Civilization Bronze Age',
+  // Run 10C.3: the card is named exactly "Krillion Backup" in the Apps grid;
+  // the Games grid reads this corrected title from the same catalog row.
+  'clkrillion-backup': 'Krillion Backup',
 };
 
 /** Extra search terms for well-known games and series. */
@@ -107,6 +110,15 @@ const EXCLUDED_IDS = new Set([
   // raw catalog rows stay for provenance; the files are removed from public/.
   'clsandstone',
   'clsandstone-1',
+  // Run 10C.3: /games/krillion.html is served by the curated `clkrillion`
+  // card (src/data/external.ts), which carries the artwork, aliases and
+  // provenance. The file-derived row pointed at the same wrapper and produced
+  // a second "Krillion" card, so it is superseded rather than duplicated.
+  'krillion.html',
+  // Run 10C.4: one card per game. The curated GUST cards own these stable
+  // IDs; keeping the legacy rows would show a second, direct card in Games.
+  'clkrillion',
+  'clkrillion-backup',
 ]);
 
 /** Derived secondary categories for accurate classification. */

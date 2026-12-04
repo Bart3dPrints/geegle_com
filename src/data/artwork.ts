@@ -21315,6 +21315,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the actual game this repository serves at /games/eb-client-v1-0-0r2-wasm.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "everythingle": {
+    "title": "Everythingle",
+    "url": "/artwork/everythingle.webp",
+    "source": "https://everythingle.com/og-image.png",
+    "type": "official-og",
+    "identityEvidence": "Open Graph image served by everythingle.com itself, the site this catalog embeds at https://everythingle.com/. Shows the Everythingle wordmark and its game catalogue, so the card uses the application's own logo rather than a generic icon.",
+    "reuseEvidence": "Artwork published by the service's own site for this application and used only as its thumbnail on this platform. Rights remain with the owner and it is removed on request."
+  },
   "friday-night-funkin": {
     "title": "Friday Night Funkin'",
     "url": "/artwork/friday-night-funkin.webp",
