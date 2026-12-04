@@ -266,3 +266,76 @@ revoke execute on function public.geegle_mod_queue() from public, anon;
 revoke execute on function public.geegle_mod_history() from public, anon;
 grant execute on function public.geegle_mod_queue() to authenticated;
 grant execute on function public.geegle_mod_history() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Run 10B.1: group membership removal.
+--
+-- The owner can remove another member. The removed account loses the
+-- membership row immediately, so its next read raises `not_a_member` and the
+-- open thread clears itself (the stale-selection guard). Leaving is still
+-- self-service through `geegle_chat_leave_group`; an owner cannot remove
+-- themselves this way, which keeps at least one owner in every group.
+--
+-- A removed member's message history stays readable to the remaining members
+-- (their membership row is what changes, not the messages). Pins are personal,
+-- so the removed account's pin is discarded with the membership.
+-- ---------------------------------------------------------------------------
+
+create or replace function public.geegle_chat_remove_member(p_conversation uuid, p_user uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := public.geegle_require_uid();
+  v_owner boolean;
+begin
+  if not exists (
+    select 1 from public.geegle_conversations
+    where id = p_conversation and kind = 'group'
+  ) then
+    raise exception 'not_a_group' using errcode = 'P0001';
+  end if;
+
+  select role = 'owner' into v_owner
+  from public.geegle_conversation_members
+  where conversation_id = p_conversation and user_id = v_uid;
+
+  if not coalesce(v_owner, false) then
+    raise exception 'owner_only' using errcode = 'P0001';
+  end if;
+
+  if p_user = v_uid then
+    raise exception 'invalid_target' using errcode = 'P0001';
+  end if;
+
+  if not exists (
+    select 1 from public.geegle_conversation_members
+    where conversation_id = p_conversation and user_id = p_user
+  ) then
+    raise exception 'not_a_member' using errcode = 'P0001';
+  end if;
+
+  delete from public.geegle_conversation_members
+  where conversation_id = p_conversation and user_id = p_user;
+
+  delete from public.geegle_conversation_pins
+  where conversation_id = p_conversation and user_id = p_user;
+
+  update public.geegle_conversations
+  set updated_at = now()
+  where id = p_conversation;
+
+  return jsonb_build_object('status', 'removed');
+end;
+$$;
+
+revoke execute on function public.geegle_chat_remove_member(uuid, uuid) from public, anon;
+grant execute on function public.geegle_chat_remove_member(uuid, uuid) to authenticated;
+
+-- 0026 revokes every geegle_% function from anon and re-grants only an
+-- explicit list. The public rating summary is aggregate, non-personal data the
+-- signed-out library reads, so leaving it revoked makes the first library load
+-- log a 401 before sign-in. Restore exactly that one public read.
+grant execute on function public.geegle_game_rating_summary() to anon, authenticated;

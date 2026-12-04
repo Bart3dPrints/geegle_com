@@ -240,7 +240,8 @@ console.log(`# Realtime transport probe against ${API} (Realtime 2.177.1, migrat
 const A = await account('pA');
 const B = await account('pB');
 const C = await account('pC');
-check('three disposable accounts authenticate', Boolean(A.token && B.token && C.token));
+const D = await account('pD');
+check('four disposable accounts authenticate', Boolean(A.token && B.token && C.token && D.token));
 
 await befriend(A, B);
 const opened = await rpc(A.token, 'geegle_chat_open_dm', { p_other: B.id });
@@ -394,7 +395,51 @@ check(
 const latency = hints[0] ? hints[0].at - requestedAt : null;
 check('hint delivery latency is under three seconds', latency !== null && latency < 3000, `${latency} ms`);
 
-console.log('\n# 4. Reconnect and invalid session');
+console.log('\n# 4. Authenticated private social hints');
+const ownSocial = `geegle:social:${A.id}`;
+const socialClient = connect(A.token);
+const socialReply = await socialClient.join(ownSocial, [], { privateChannel: true });
+check('A joins its own private social topic', socialReply.status === 'ok', `status ${socialReply.status}`);
+const bannedSocial = connect(C.token);
+const bannedSocialReply = await bannedSocial.join(ownSocial, [], { privateChannel: true });
+check(
+  'C is refused at join time on A’s social topic',
+  bannedSocialReply.status !== 'ok' && /unauthori[sz]ed/i.test(JSON.stringify(bannedSocialReply.response)),
+  `${bannedSocialReply.status} ${JSON.stringify(bannedSocialReply.response)}`,
+);
+bannedSocial.close();
+const reverseSocial = connect(A.token);
+const reverseSocialReply = await reverseSocial.join(`geegle:social:${C.id}`, [], { privateChannel: true });
+check(
+  'A is refused on C’s social topic (the topic name is not authorization)',
+  reverseSocialReply.status !== 'ok' && /unauthori[sz]ed/i.test(JSON.stringify(reverseSocialReply.response)),
+  `${reverseSocialReply.status} ${JSON.stringify(reverseSocialReply.response)}`,
+);
+reverseSocial.close();
+
+const socialAt = Date.now();
+const socialRequest = await rpc(D.token, 'geegle_send_friend_request', { p_recipient: A.id });
+check('a real friend request from a fourth account is accepted', socialRequest.ok, `status ${socialRequest.status}`);
+await sleep(2500);
+const socialHints = socialClient.frames.filter((frame) => frame.broadcast?.event === 'geegle_social');
+const socialPayload = socialHints[0]?.broadcast?.payload;
+check('A receives one private social hint', socialHints.length === 1, `${socialHints.length} hint(s)`);
+const socialRequestId = socialRequest.data?.requestId ?? socialRequest.data?.id ?? null;
+check(
+  'the social hint names no account, request or message',
+  Boolean(socialPayload) &&
+    Object.keys(socialPayload).every((key) => key === 'at' || key === 'id') &&
+    !JSON.stringify(socialPayload).includes(A.id) &&
+    !JSON.stringify(socialPayload).includes(D.id) &&
+    !JSON.stringify(socialPayload).includes(dm) &&
+    (!socialRequestId || !JSON.stringify(socialPayload).includes(socialRequestId)),
+  JSON.stringify(socialPayload ?? null),
+);
+const socialLatency = socialHints[0] ? socialHints[0].at - socialAt : null;
+check('social hint latency is under three seconds', socialLatency !== null && socialLatency < 3000, `${socialLatency} ms`);
+socialClient.close();
+
+console.log('\n# 5. Reconnect and invalid session');
 hintClient.close();
 await sleep(400);
 const reconnected = connect(A.token);
@@ -411,7 +456,7 @@ check(
 );
 invalid.close();
 
-console.log('\n# 5. Direct table reads with C’s token');
+console.log('\n# 6. Direct table reads with C’s token');
 for (const table of [
   'geegle_messages',
   'geegle_message_reactions',

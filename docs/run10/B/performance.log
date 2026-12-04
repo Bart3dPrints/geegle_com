@@ -1,0 +1,21 @@
+Seed: 201 (150 rows)
+
+# Visible thread, 20 seconds (30-row window, 150-row history)
+thread=10 overview=3 unread=1 other=19
+
+# Delivery latency for five ordinary messages (polling, not instant delivery)
+delivered=5/5 p50=1601ms p95=1630ms max=1630ms
+
+# Burst of ten messages in one second
+sent=10/10 requests={"thread":6,"overview":0,"unread":10}
+
+# Hidden tab for 20 seconds
+hidden requests={"thread":0,"overview":0,"unread":0}
+
+# Bounded loaded window: page back twice, then 12 seconds
+loadedRows=73 requests={"thread":10,"overview":2}
+
+# Summary
+Visible 20s: 39 thread reads + 11 list reads + 21 unread reads
+Polling latency p50 1601ms / p95 1630ms (not Realtime delivery)
+Hidden 20s: 0 thread reads, 0 list reads

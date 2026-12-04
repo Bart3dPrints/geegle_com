@@ -103,6 +103,7 @@ import {
   setPinned as setConversationPinned,
   sortConversations,
   transferOwnership,
+  removeGroupMember,
   unreadBadge,
   unsendMessage,
   uploadGroupIcon,
@@ -837,6 +838,7 @@ export function Chat({
   const [members, setMembers] = useState<ChatMember[]>([]);
   const [membersBusy, setMembersBusy] = useState(false);
   const [memberQuery, setMemberQuery] = useState('');
+  const [removeConfirm, setRemoveConfirm] = useState<string | null>(null);
   const [titleDraft, setTitleDraft] = useState('');
   const [moderator, setModerator] = useState(false);
   const [manager, setManager] = useState(false);
@@ -919,7 +921,7 @@ export function Chat({
   // longer allows. Drop it once instead of retrying an unreadable id on every
   // reconciliation tick.
   const dropUnreadableConversation = useCallback((error: string | null): boolean => {
-    if (!error || !/conversation_not_found|not_member/i.test(error)) return false;
+    if (!error || !/conversation_not_found|not_a_member|not_member/i.test(error)) return false;
     setSelectedId(null);
     setMessages([]);
     setLoadedId(null);
@@ -1728,6 +1730,7 @@ export function Chat({
   };
 
   const openMembers = async () => {
+    setRemoveConfirm(null);
     if (!selected) return;
     setPicker('members');
     setMemberQuery('');
@@ -1739,6 +1742,15 @@ export function Chat({
     } finally {
       setMembersBusy(false);
     }
+  };
+
+  const removeMember = async (member: ChatMember) => {
+    if (!selected || selected.kind !== 'group' || busy) return;
+    const ok = await run('remove-member', () => removeGroupMember(selected.id, member.userId));
+    if (!ok) return;
+    setRemoveConfirm(null);
+    setMembers((current) => current.filter((entry) => entry.userId !== member.userId));
+    void refreshConversations();
   };
 
   const makeOwner = async (member: ChatMember) => {
@@ -2920,13 +2932,34 @@ export function Chat({
                     )}
                   </span>
                   {selected?.role === 'owner' && member.role !== 'owner' && (
-                    <button
-                      className={smallButton}
-                      disabled={Boolean(busy)}
-                      onClick={() => void makeOwner(member)}
-                    >
-                      Make owner
-                    </button>
+                    <span className="flex shrink-0 items-center gap-1">
+                      <button
+                        className={smallButton}
+                        disabled={Boolean(busy)}
+                        onClick={() => void makeOwner(member)}
+                      >
+                        Make owner
+                      </button>
+                      {removeConfirm === member.userId ? (
+                        <button
+                          className={smallButton}
+                          disabled={Boolean(busy)}
+                          onClick={() => void removeMember(member)}
+                          data-member-remove-confirm={member.userId}
+                        >
+                          Confirm remove
+                        </button>
+                      ) : (
+                        <button
+                          className={smallButton}
+                          disabled={Boolean(busy)}
+                          onClick={() => setRemoveConfirm(member.userId)}
+                          data-member-remove={member.userId}
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </span>
                   )}
                 </div>
               ))

@@ -1,0 +1,23 @@
+PASS  the isolated manager account is explicitly granted  (status=201)
+PASS  four independent accounts sign in through the real dialog
+PASS  the author sends a public original
+PASS  B forwards the public original into the B–C direct message
+PASS  C sees the forwarded reference and its author before removal  (matches=1)
+PASS  the server returns an available reference before removal  (available=true)
+PASS  an unsent original loses the forwarded identity and link without a reload
+PASS  the server no longer returns the removed original’s identity or id  ({"available":false})
+PASS  the independently sent copy keeps its own text (documented forwarding semantics)  (copies=1)
+PASS  C sees the second forwarded reference
+PASS  a manager removal also clears the forwarded reference without a reload
+PASS  the invited member joins the group
+PASS  the member loads and writes in the group before removal
+PASS  the owner removal is confirmed and B leaves the member list  (rows=0)
+PASS  the removed member’s open group clears itself without a reload
+PASS  no navigation or remount was used to clear the selection  (loads=0)
+PASS  the stale selection stops instead of looping unauthorized requests  (burst=1 continued=0)
+PASS  the server refuses the removed member’s thread read  (status=400)
+PASS  the group is gone from the removed member’s authorized list
+PASS  the owner still sees the group and can use it
+PASS  no unexpected page error during the privacy run
+
+PASS  21/21 checks passed

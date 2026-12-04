@@ -1,0 +1,23 @@
+PASS  the isolated manager account is explicitly granted  (status=201)
+PASS  public chat offers no picture attachment control
+PASS  the recipient receives the private picture message without a reload
+PASS  the authorized recipient renders the private picture pixels
+PASS  the server returns the attachment reference only to a participant  (path=12ee9bad-5d59-4bb6-9ce6-e63cd40d458d/75b3378d-75db-45ea-8ec5-0e0cafb2b225.jpg)
+PASS  a participant can mint a short-lived signed URL  (status=200)
+PASS  an uninvolved account cannot mint a signed URL for the object  (status=400)
+PASS  an uninvolved account cannot read the conversation row  (status=400)
+PASS  cancelling a selected picture sends nothing  (rows=1->1)
+PASS  an oversized source is refused before upload and sends nothing  (message=true)
+PASS  the author’s unsend removes the picture from the recipient without a reload
+PASS  the server stops returning the attachment reference after unsend  (null)
+PASS  the second private picture reaches the recipient before manager removal
+PASS  a manager can remove a private picture and the object is queued for release  (status=200 path=queued)
+PASS  the manager does not gain read access to the private conversation  (status=400)
+PASS  manager removal destroys the private picture for both participants without a reload  (B=true A=true)
+PASS  the group invitation is created  (status=200)
+PASS  the invited friend joins the group  (status=200)
+PASS  a group member receives the uploaded picture  (matches=1)
+PASS  unsending a group picture removes it for the other member without a reload
+PASS  no unexpected page error during the attachment run
+
+PASS  21/21 checks passed

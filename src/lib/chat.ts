@@ -524,6 +524,13 @@ export const transferOwnership = (conversationId: string, userId: string) =>
     p_user: userId,
   });
 
+/** Owner-only: removes another account from a group. */
+export const removeGroupMember = (conversationId: string, userId: string) =>
+  call<{ status: string }>('geegle_chat_remove_member', {
+    p_conversation: conversationId,
+    p_user: userId,
+  });
+
 /**
  * A database that predates migration 0016 exposes `geegle_chat_send(uuid, text)`. PostgREST
  * cannot match the newer three-argument call, so it answers PGRST202 naming `p_reply_to`.

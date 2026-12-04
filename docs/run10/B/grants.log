@@ -1,0 +1,16 @@
+remove_member auth=true
+remove_member anon=false
+remove_member public=false
+messages auth select=false
+messages anon select=false
+reports auth select=true
+reports rls=true
+managers auth select=false
+moderators auth select=true
+geegle_require_manager auth=true
+geegle_require_manager anon=false
+published geegle tables=0
+notification policy=2
+social policy=1
+public execute functions=0
+rating summary anon=true

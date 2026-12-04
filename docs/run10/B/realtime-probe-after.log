@@ -1,0 +1,52 @@
+# Realtime transport probe against http://127.0.0.1:58321 (Realtime 2.177.1, migration 0028)
+
+PASS  four disposable accounts authenticate
+# 1. No Geegle table reaches account C (an uninvolved account)
+PASS  geegle_messages (unfiltered)  (0 frame(s))
+PASS  geegle_messages (filtered to the private conversation)  (0 frame(s))
+PASS  geegle_conversations  (0 frame(s))
+PASS  geegle_conversation_members  (0 frame(s))
+PASS  geegle_message_reactions  (0 frame(s))
+PASS  geegle_message_receipts  (0 frame(s))
+PASS  geegle_typing  (0 frame(s))
+PASS  geegle_friend_requests  (0 frame(s))
+PASS  geegle_friendships  (0 frame(s))
+PASS  geegle_notifications  (0 frame(s))
+
+# 2. The publication is silent even for an authorized member
+PASS  A (a conversation member) receives no table payload  (0 frame(s))
+PASS  an UPDATE (edit) produces no table payload  (0 frame(s))
+PASS  a DELETE (unsend) produces no table payload  (0 frame(s))
+
+# 3. Authenticated private notification hints
+PASS  A joins its own private notification topic  (status ok {"postgres_changes":[]})
+PASS  C is refused at join time on A’s notification topic  (error {"reason":"Unauthorized: You do not have permissions to read from this Channel topic: geegle:notifications:257afde2-0392-4a57-b91e-f872a598c43c"})
+PASS  A is refused on C’s notification topic (the topic name is not authorization)  (error {"reason":"Unauthorized: You do not have permissions to read from this Channel topic: geegle:notifications:953278d5-925b-4de2-9a1f-4296fce4ffca"})
+PASS  a real friend request is accepted by the server  (status 200)
+PASS  A receives one private notification hint  (1 hint(s))
+PASS  the hint carries timing only (no user, conversation, message or body)  ({"at":"2026-12-04T01:56:56.247639+00:00","id":"22c63d93-03e6-4b9e-86f5-bec223a9c121"})
+PASS  hint delivery latency is under three seconds  (32 ms)
+
+# 4. Authenticated private social hints
+PASS  A joins its own private social topic  (status ok)
+PASS  C is refused at join time on A’s social topic  (error {"reason":"Unauthorized: You do not have permissions to read from this Channel topic: geegle:social:257afde2-0392-4a57-b91e-f872a598c43c"})
+PASS  A is refused on C’s social topic (the topic name is not authorization)  (error {"reason":"Unauthorized: You do not have permissions to read from this Channel topic: geegle:social:953278d5-925b-4de2-9a1f-4296fce4ffca"})
+PASS  a real friend request from a fourth account is accepted  (status 200)
+PASS  A receives one private social hint  (1 hint(s))
+PASS  the social hint names no account, request or message  ({"at":"2026-12-04T01:57:08.821076+00:00","id":"ebf85bc4-c959-4b73-b326-24dd5e0f6679"})
+PASS  social hint latency is under three seconds  (30 ms)
+
+# 5. Reconnect and invalid session
+PASS  A can rejoin its private topic after a disconnect  (ok)
+PASS  an invalid session cannot join the private topic  (error {"reason":"MalformedJWT: The token provided is not a valid JWT"})
+
+# 6. Direct table reads with C’s token
+PASS  C’s direct read of geegle_messages exposes no foreign private row  (status 403, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_message_reactions exposes no foreign private row  (status 403, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_message_receipts exposes no foreign private row  (status 200, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_typing exposes no foreign private row  (status 403, 0 row(s), 0 foreign)
+PASS  C’s direct read of geegle_notifications exposes no foreign private row  (status 200, 1 row(s), 0 foreign)
+PASS  C’s direct read of geegle_friend_requests exposes no foreign private row  (status 200, 1 row(s), 0 foreign)
+PASS  C’s direct read of geegle_friendships exposes no foreign private row  (status 200, 0 row(s), 0 foreign)
+
+SECURE  37/37 checks passed
