@@ -1,0 +1,38 @@
+[
+  {
+    "run": 1,
+    "warm": false,
+    "playerShellMs": 70,
+    "appRequestMs": 70,
+    "appBodyMs": 1093,
+    "network": "fast-3g",
+    "cpuThrottle": 4
+  },
+  {
+    "run": 1,
+    "warm": true,
+    "playerShellMs": 46,
+    "appRequestMs": 46,
+    "appBodyMs": 658,
+    "network": "fast-3g",
+    "cpuThrottle": 4
+  },
+  {
+    "run": 2,
+    "warm": false,
+    "playerShellMs": 67,
+    "appRequestMs": 67,
+    "appBodyMs": 826,
+    "network": "fast-3g",
+    "cpuThrottle": 4
+  },
+  {
+    "run": 2,
+    "warm": true,
+    "playerShellMs": 44,
+    "appRequestMs": 44,
+    "appBodyMs": 659,
+    "network": "fast-3g",
+    "cpuThrottle": 4
+  }
+]

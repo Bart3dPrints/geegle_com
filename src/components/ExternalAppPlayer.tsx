@@ -93,6 +93,10 @@ export function ExternalAppPlayer({
     setLoaded(false);
     setSlow(false);
     setProbeFailed(false);
+    // Bundled GUST pages are hash-tested before they ship, so the iframe load
+    // event is the only useful signal. A HEAD probe here would fetch the 3.6 MB
+    // document a second time, uncached, before the frame even starts. Keep the
+    // probe for remote destinations, whose error pages still fire load.
     if (!policy?.remote) return;
 
     // A cross-origin frame fires load even for the browser's error page. Probe
@@ -100,7 +104,7 @@ export function ExternalAppPlayer({
     // produces an honest fallback instead of a silent browser error page.
     let cancelled = false;
     const controller = new AbortController();
-    const probeTimer = window.setTimeout(() => controller.abort(), 12000);
+    const probeTimer = window.setTimeout(() => controller.abort(), 4000);
     void fetch(policy.src, {
       method: 'HEAD',
       mode: 'no-cors',
@@ -172,7 +176,12 @@ export function ExternalAppPlayer({
           referrerPolicy="no-referrer"
           allow="autoplay; fullscreen; gamepad"
           allowFullScreen
-          onLoad={() => setLoaded(true)}
+          onLoad={() => {
+            setLoaded(true);
+            // A slow destination can trip the short probe while its frame is
+            // still on the way; a real load proves the failure was transient.
+            setProbeFailed(false);
+          }}
           onError={() => setSlow(true)}
         />
       </div>

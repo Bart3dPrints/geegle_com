@@ -1130,6 +1130,21 @@ export default function App() {
     };
   }, [showLanding, nicknames]);
 
+  // The player component is a tiny lazy chunk, not the application itself.
+  // Fetch it once the library has painted so the first card click does not pay
+  // for a script download before the player shell can appear.
+  useEffect(() => {
+    if (showLanding) return;
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      if (!cancelled) void import('./components/ExternalAppPlayer');
+    }, 350);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [showLanding]);
+
   const suggestions = useMemo(
     () => (searchOpen && searchInput.trim()
       ? searchIndex(gameSearchIndex(), searchInput, 6).map((result) => result.entry)
