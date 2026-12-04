@@ -669,6 +669,7 @@ export async function importCloudSave(
   launchPath: string,
   userId: string | null,
   json: string,
+  options: { confirmed?: boolean } = {},
 ): Promise<SaveResult> {
   if (!userId || !isSupabaseConfigured) return { ok: false, error: 'Sign in to manage cloud saves.' };
   const adapter = adapterFor(gameId, launchPath);
@@ -677,6 +678,17 @@ export async function importCloudSave(
     const snapshot = adapter.validate(JSON.parse(json), userId);
     const remote = saveRemote(userId, gameId);
     const row = await remote.read();
+    // Never let an imported file resurrect progress the player reset. Import is
+    // an explicit overwrite of the cloud row, but a tombstone is not a save.
+    if (row && isResetMarker(row.save_data)) {
+      return { ok: false, error: 'Cloud progress was reset. Open the game before importing a save.' };
+    }
+    // Import is the one menu action that overwrites a save the player cannot see.
+    // Refusing until the caller has actually asked makes silence impossible: no
+    // caller can replace real cloud progress by accident.
+    if (row && !options.confirmed) {
+      return { ok: false, error: 'Importing replaces the cloud save for this game. Confirm before importing.' };
+    }
     const next = await remote.write(snapshot, row?.revision ?? null, row?.epoch ?? null);
     if (!next) return { ok: false, error: 'Cloud progress changed on another device. Reload and try again.' };
     return { ok: true, uploaded: true };
@@ -687,9 +699,14 @@ export async function importCloudSave(
 
 /**
  * Uploads the progress currently on this device, without a player toolbar.
- * The information menu uses it for an explicit "Save now"; the revision check
- * is the same one the automatic sync uses, so a stale device gets a conflict
- * rather than overwriting newer cloud progress.
+ *
+ * This runs a real save session instead of writing straight to the row. The
+ * revision in the row only protects the read→write window (milliseconds); it
+ * cannot tell that *this device* is stale. Writing directly let device B, whose
+ * progress had not changed since it last synced, overwrite device A's newer
+ * progress with no conflict and no backup. The session compares the device
+ * against its checkpoint and the cloud before it uploads, which is the same
+ * rule the player follows — exactly one owner of that decision.
  */
 export async function saveCloudNow(
   gameId: string,
@@ -699,20 +716,43 @@ export async function saveCloudNow(
   if (!userId || !isSupabaseConfigured) return { ok: false, error: 'Sign in to manage cloud saves.' };
   const adapter = adapterFor(gameId, launchPath);
   if (!adapter) return { ok: false, error: 'This game does not keep a Geegle save.' };
+  const offline: SaveResult = {
+    ok: false,
+    error: 'Offline. Your device still has its progress; sync will retry when you reconnect.',
+  };
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return offline;
+  const remote = saveRemote(userId, gameId);
   try {
-    const snapshot = await adapter.capture(userId);
-    if (!snapshot) return { ok: false, error: 'No saved progress on this device yet.' };
-    const remote = saveRemote(userId, gameId);
+    // A reset tombstone is authoritative, and the session adopts one by clearing
+    // this device's progress. That is right when a game launches, but a button
+    // labelled "Save now" must never delete the progress it was asked to save,
+    // so the menu refuses and leaves the reset to the game's own launch flow.
     const row = await remote.read();
     if (row && isResetMarker(row.save_data)) {
-      // A reset tombstone must not be overwritten with this device's old copy.
-      return { ok: false, error: 'Cloud progress was reset. Open the game to start fresh before saving.' };
+      return {
+        ok: false,
+        error: 'Cloud progress was reset. Open the game to start from a clean save — this device’s progress has not been changed.',
+      };
     }
-    const next = await remote.write(snapshot, row?.revision ?? null, row?.epoch ?? null);
-    if (!next) return { ok: false, error: 'Cloud progress changed on another device. Reload and try again.' };
-    return { ok: true, uploaded: true };
   } catch (error) {
     return { ok: false, error: describe(error) };
+  }
+  const session = createSaveSession(gameId, userId, adapter, remote);
+  try {
+    await session.restored;
+    const result = await session.saveNow();
+    if (!result.ok && session.getStatus() === 'conflict') {
+      return {
+        ok: false,
+        error: 'Cloud progress changed on another device. Open the game to restore it or keep this device’s progress.',
+      };
+    }
+    if (!result.ok && session.getStatus() === 'offline') return offline;
+    return result;
+  } catch (error) {
+    return { ok: false, error: describe(error) };
+  } finally {
+    await session.dispose();
   }
 }
 

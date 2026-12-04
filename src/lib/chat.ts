@@ -7,7 +7,6 @@
 // messages: a deployment without the chat migration says so instead of showing
 // an empty room.
 
-import type { RealtimeChannel } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase, supabaseAnonKey, supabaseUrl } from './supabase';
 import { updateSettings } from './userData';
 import type { OpResult } from '../types';
@@ -437,10 +436,26 @@ export function sortConversations(conversations: ChatConversation[]): ChatConver
     .sort((a, b) => Number(b.kind === 'public') - Number(a.kind === 'public'));
 }
 
+// Several surfaces (the Chat tab and the app-wide unread badge) reconcile the
+// overview on their own timers. A focus/visibility change can start both at
+// once; coalescing only the in-flight call keeps that to one request. There is
+// deliberately no result cache: a refresh that starts after mark-read must not
+// receive the list that was read before it.
+let conversationsInFlight: Promise<OpResult<ChatConversation[]>> | null = null;
+
 export async function loadConversations(): Promise<OpResult<ChatConversation[]>> {
-  const result = await call<unknown>('geegle_chat_overview');
-  if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, data: sortConversations(parseConversations(result.data)) };
+  if (conversationsInFlight) return conversationsInFlight;
+  conversationsInFlight = (async () => {
+    const result = await call<unknown>('geegle_chat_overview');
+    return result.ok
+      ? { ok: true as const, data: sortConversations(parseConversations(result.data)) }
+      : { ok: false as const, error: result.error };
+  })();
+  try {
+    return await conversationsInFlight;
+  } finally {
+    conversationsInFlight = null;
+  }
 }
 
 export async function loadMessages(
@@ -747,70 +762,20 @@ export async function saveBackground(
 
 // --- live updates ---------------------------------------------------------
 //
-// One channel per account for the whole app, owned here rather than by a
-// component: React mounts effects twice in development, and two channels on
-// one topic fight each other. RLS decides which rows each account receives.
+// Chat no longer subscribes to `postgres_changes`. Migration 0028 removes every
+// Geegle table from the Realtime publication, so a private row cannot reach a
+// browser over the transport even through a direct subscription. The interface
+// reconciles the same RLS-scoped RPCs it already reads for first paint: the
+// open thread and its pickers every few seconds while visible, the overview on
+// a slower beat. Every tick pauses while the page is hidden.
 
-let chatChannel: RealtimeChannel | null = null;
-let chatChannelUser: string | null = null;
-let chatQueue: Promise<void> = Promise.resolve();
-const chatListeners = new Set<(change?: ChatChange) => void>();
-
-/** A refresh hint from the shared channel. Never used as trusted content. */
-export interface ChatChange {
-  table?: string;
-  eventType?: string;
-  row?: { id?: string; unsent_at?: string | null; moderated_at?: string | null } | null;
-}
-
-function hint(payload: { table?: string; eventType?: string; new?: unknown; old?: unknown }): ChatChange {
-  const row = (payload.new ?? payload.old) as ChatChange['row'];
-  return {
-    table: payload.table,
-    eventType: payload.eventType,
-    row: row && typeof row === 'object' ? row : null,
-  };
-}
-
-function notifyChat(change: ChatChange = {}) {
-  for (const listener of chatListeners) listener(change);
-}
-
-function connectChat(userId: string) {
-  chatQueue = chatQueue.then(async () => {
-    if (chatChannelUser === userId && chatChannel) return;
-    const previous = chatChannel;
-    chatChannel = null;
-    if (previous) await supabase.removeChannel(previous);
-    chatChannelUser = userId;
-    const channel = supabase
-      .channel(`geegle:chat:${userId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_messages' }, (payload) => notifyChat(hint(payload)))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_conversations' }, (payload) => notifyChat(hint(payload)))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_conversation_members' }, (payload) => notifyChat(hint(payload)))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_message_reactions' }, (payload) => notifyChat(hint(payload)))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_message_receipts' }, (payload) => notifyChat(hint(payload)))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'geegle_typing' }, (payload) => notifyChat(hint(payload)));
-    chatChannel = channel;
-    // Reconcile after (re)subscribe: a message that landed between the initial
-    // read and the live subscription was lost, and a reconnect has the same
-    // gap. Without this the open thread and the conversation list stay behind
-    // until the next unrelated event.
-    channel.subscribe((status) => {
-      if (status === 'SUBSCRIBED') notifyChat({ eventType: 'SUBSCRIBED' });
-    });
-  });
-  return chatQueue;
-}
-
-/** Subscribes to chat changes; returns an unsubscribe function. */
-export function watchChat(userId: string | null, onChange: (change?: ChatChange) => void): () => void {
-  chatListeners.add(onChange);
-  if (userId && isSupabaseConfigured) void connectChat(userId);
-  return () => {
-    chatListeners.delete(onChange);
-  };
-}
+// A cheap newest-page read every two seconds keeps an open thread responsive
+// (new messages, edits, reactions, a manager removal of a recent row) with one
+// request. The full loaded-history sweep is slower because it pages.
+export const THREAD_POLL_MS = 2_000;
+export const HISTORY_POLL_MS = 6_000;
+export const OVERVIEW_POLL_MS = 10_000;
+export const TYPING_POLL_MS = 2_000;
 
 // --- DM background images -------------------------------------------------
 

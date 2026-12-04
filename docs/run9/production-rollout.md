@@ -11,13 +11,13 @@ Status: **prepared and rehearsed; not executed**. No production write was made.
 
 ## 1. Read-only state (2 December 2026)
 
-| Object | Production | Repository after 0025 |
+| Object | Production | Repository after 0026 |
 |---|---|---|
 | Public tables | 40 (18 Geegle + 22 unrelated) | Geegle schema adds collections, notifications, snapshots, attachments, etc. |
 | Public functions | 45 (37 Geegle + 8 unrelated) | 134+ after the full chain |
-| Public policies | 68 (26 Geegle + 42 unrelated) | Modern Geegle policies added by 0009–0025 |
+| Public policies | 68 (26 Geegle + 42 unrelated) | Modern Geegle policies added by 0009–0026 |
 | Buckets | `geegle-chat-backgrounds`, `site-assets` | Attachments bucket is not provisioned |
-| Migration ledger | 6 legacy rows (`20261125…`, `20261126…`) | No matching `0001`–`0025` rows |
+| Migration ledger | 6 legacy rows (`20261125…`, `20261126…`) | No matching `0001`–`0026` rows |
 | Geegle accounts / other accounts | 30 / 5 | 35 total, shared project |
 | Messages / saves / profiles / conversations | 33 / 30 / 30 / 5 | preserved except 0009's documented forward purge |
 | Favourites / friendships | 6 / 3 | preserved |
@@ -29,7 +29,7 @@ columns; no managers, moderation or attachment-release tables.
 ### Function bodies
 
 - 37 Geegle signatures: 7 identical to 0001–0008, 30 differ.
-- 17 differing bodies are replaced by 0009–0025; intentionally superseded.
+- 17 bodies differ from the chain outcome: 15 are replaced by 0009–0025, one differs only by comments, and one is the documented entry-gate hotfix (see `docs/run10/database-reconciliation.md`).
 - 20 bodies are last defined in 0001–0008. All 20 were read against the
   repository definitions:
   - 19 are semantically identical (differences are whitespace, comments,
@@ -57,8 +57,8 @@ rollout and the unrelated app must remain untouched.
 isolated Docker stack (`supabase_db_geegle-run8-qa`):
 
 ```
-production-shaped chain: RESULT applied=25 failed_at=none
-fresh chain:             RESULT applied=25 failed_at=none
+production-shaped chain: RESULT applied=26 failed_at=none
+fresh chain:             RESULT applied=26 failed_at=none
 unrelated objects unchanged
 ```
 
@@ -146,7 +146,7 @@ select count(*) from public.client_sites;                    -- unchanged
 select count(*) from supabase_migrations.schema_migrations
  where version in ('0001','0002','0003','0004','0005','0006','0007','0008',
                    '0009','0010','0011','0012','0013','0014','0015','0016',
-                   '0017','0018','0019','0020','0021','0022','0023','0024','0025'); -- 25
+                   '0017','0018','0019','0020','0021','0022','0023','0024','0025','0026'); -- 26
 select to_regclass('public.geegle_managers'),
        to_regclass('public.geegle_attachment_releases'),
        to_regclass('public.geegle_moderation_actions');       -- all non-null
@@ -188,7 +188,7 @@ drop: they would destroy the unrelated app and its accounts.
 
 - 0009 deliberately purges copied forward text; production currently has one
   such row.
-- 0009–0025 add columns and RPC signatures; old clients should use the legacy
+- 0009–0026 add columns, RPC signatures and the function privilege model; old clients should use the legacy
   send fallback.
 - 0025 needs `storage.objects`; the attachments bucket can remain unprovisioned,
   but attachment features then stay unavailable while migrations still apply.
@@ -208,7 +208,7 @@ player/background markers. The old Render URL is history, not production.
 Deploying this branch is a separate owner action after the database gate:
 
 1. Authorize and take the Geegle-scoped backup in section 4.
-2. Apply migrations 0001–0025 in order and validate section 6.
+2. Apply migrations 0001–0026 in order and validate section 6. **0026 is the privilege migration; skipping it ships the anon/PUBLIC exposure.**
 3. Deploy the frontend build to the livops origin.
 4. Re-run guest and two-account acceptance on the deployed origin, including the
    cloud-save journeys and the Xylora-absence check.
@@ -216,3 +216,42 @@ Deploying this branch is a separate owner action after the database gate:
    production Supabase project is `oizdbkxnzwatytxcrvoo`.
 
 Until then, localhost evidence must not be described as production verification.
+
+## 8. Continuation status (3 December 2026)
+
+PR #43 is now **MERGEABLE**. It was CONFLICTING because a parallel PR #44 merged
+into `main`; `4777493` merges `main` (`6e175ef`) into this branch. `origin/main`
+is an ancestor of the candidate, so no conflict resolution remains outstanding.
+
+Deployment checks at `acf7b9f` and the final head `d5ceed4` (3 December 2026):
+
+| Check | Result | Reading |
+|---|---|---|
+| Vercel preview | **pass** | the application builds and deploys from this branch |
+| Cloudflare Pages | **fail** at `acf7b9f` and on `main` `b136537`; **in progress** at `d5ceed4` | the repository build is green without secrets and `wrangler deploy --dry-run` passes with the new `wrangler.jsonc`. The failure is only diagnosable in the Cloudflare dashboard |
+| Workers Builds: geeglecom | **fail** at `acf7b9f`, **success** on `main` `b136537`, **no run yet** at `d5ceed4` | a PR-branch build exists and fails while the production branch succeeds; read its log in the dashboard |
+| Workers Builds: manhasset-instructure | **fail** at `acf7b9f`, absent from the final head rollup | a different application in the same Cloudflare account; unrelated to this branch |
+
+`wrangler.jsonc` now exists (assets-only, `dist`, SPA fallback) and its dry-run
+passes, so the earlier statement that the repository had no Worker config is
+historical. That does **not** explain the Pages failure: `scripts/generate-changelog.mjs`
+cannot fail a build, and the same build command succeeds locally.
+
+Cloudflare Pages must be reported by its actual state, not "unverified": FAILED
+where it completed, IN_PROGRESS while the final head runs. It is pre-existing on
+`main`, so it does not block a database review, but it makes PR #43's merge
+state `UNSTABLE` and it is an owner action: open
+`Workers & Pages → geeglecom → builds` for the failing SHA and read the build log,
+or retire the stale Pages project. Do not delete or disable the check.
+
+Unchanged and still gated on explicit owner authorization:
+
+- migrations `0001`–`0026` against production `oizdbkxnzwatytxcrvoo` (shared with
+  an unrelated app; Geegle-scoped objects only);
+- the Geegle-scoped backup with owners, ACLs, policies, triggers, sequences,
+  constraints, realtime membership and storage objects;
+- deployment of this frontend to `https://bartisawesome.livops.app`;
+- origin isolation for bundled games, which needs a second origin.
+
+No production write, migration, function deployment or site deployment was
+performed in this continuation.

@@ -198,7 +198,6 @@ import {
   setUnreadSummary,
   summarizeUnread,
   unreadBadge,
-  watchChat,
   watchUnreadSummary,
   type ChatUnreadSummary,
 } from './lib/chat';
@@ -206,7 +205,6 @@ import {
   disconnectNotifications,
   getNotificationUnread,
   loadNotificationUnread,
-  refreshNotificationsNow,
   setNotificationUnread,
   watchNotificationUnread,
   watchNotifications,
@@ -717,7 +715,9 @@ export default function App() {
   }, [userId]);
 
   // Unread totals have to be right even while Chat is closed, so the badge is
-  // fed from here rather than only from the Chat tab being mounted.
+  // fed from here rather than only from the Chat tab being mounted. The overview
+  // is read on a visible beat (and immediately on focus/online); private chat
+  // rows are not published to Realtime, so there is no event to wait for.
   useEffect(() => {
     if (!userId) {
       setUnreadSummary({ publicUnread: 0, privateUnread: 0 });
@@ -725,21 +725,24 @@ export default function App() {
     }
     let cancelled = false;
     const refresh = async () => {
+      if (document.visibilityState !== 'visible') return;
       const result = await loadConversations();
       if (!cancelled && result.ok) setUnreadSummary(summarizeUnread(result.data ?? []));
     };
     void refresh();
-    const stop = watchChat(userId, (change) => {
-      void refresh();
-      // Only a message can create a notification. Typing and receipt events
-      // share the channel and must not cause counter reads on every keystroke.
-      if (!change?.table || change.table === 'geegle_messages') {
-        refreshNotificationsNow();
-      }
-    });
+    const timer = window.setInterval(refresh, 15_000);
+    const wake = () => {
+      if (document.visibilityState === 'visible') void refresh();
+    };
+    document.addEventListener('visibilitychange', wake);
+    window.addEventListener('focus', wake);
+    window.addEventListener('online', wake);
     return () => {
       cancelled = true;
-      stop();
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', wake);
+      window.removeEventListener('focus', wake);
+      window.removeEventListener('online', wake);
     };
   }, [userId]);
 

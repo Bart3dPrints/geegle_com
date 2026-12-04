@@ -75,3 +75,43 @@ Production was inspected read-only only. No production migration, function deplo
 | Cloud-save gameplay | VERIFIED for Spacebar/Quantum | Fresh-context restore 13→13 and 18→18; B starts at 0; auto/export/import/offline 37/37, 1 skip (2048) |
 | Player regression | VERIFIED | 15/15 player-history and background lifecycle checks |
 | Unit/build gates | VERIFIED | 450 pass, 0 fail; typecheck 0; lint 0 errors; build 317.29 kB gzip; offline 1.44 MB |
+
+## Run 9.2 continuation — 3 December 2026
+
+Branch `run9/complete`; PR #43 is **MERGEABLE**. The exact candidate SHA is the
+PR head at delivery (a commit cannot contain its own SHA).
+
+| Area | Status | Evidence |
+|---|---|---|
+| PR #43 conflict with main | RESOLVED | `4777493` merges `main` (`6e175ef`, PR #44); GitHub reports MERGEABLE; `origin/main` is an ancestor of HEAD |
+| Fork resolution (player/catalog/artwork/changelog) | VERIFIED | 16 conflicts resolved by taking main's shipped implementation; Run 9.2 work layered on top; typecheck/lint/tests/build green |
+| Dead fork modules removed | VERIFIED | `PlayerControls`, `lib/offline`, `hooks/usePlayerFullscreen` deleted; no references remain |
+| Information-menu save controls | IMPLEMENTED + UNIT VERIFIED | Save now / Restore from cloud / Reset; 13 behavioural tests in `tests/save-menu-actions.test.mjs` |
+| Reset tombstone from "Save now" | FIXED + RED-GREEN VERIFIED | a save from the menu no longer adopts a reset (which cleared the device); it refuses and leaves the device's progress, and import cannot resurrect a reset |
+| Import overwriting cloud progress | FIXED + RED-GREEN VERIFIED | refuses real cloud progress without `confirmed`; the menu asks first; a recovery copy needs a snapshot `reason` migration (0018 allows only `reset`) and is recorded as a limitation |
+| Branch scope | PRESERVED, OUT OF SCOPE | concurrent Run 10 commit `ddd3172` adds migration `0026` and `docs/run10/*`; freeze a commit and review it separately |
+| Capability-resolver re-render defect | FIXED | resolver memoized per game; effect no longer re-runs on every library render; signing out clears it |
+| `restoreCloudSave` result shape | FIXED | returns shared `RestoreResult` with `restored: false` on every refusal |
+| Offline build regression | FIXED + VERIFIED in browser | `.offline-build` outDir restored; single-file build declares `./public`; Chromium `file://` 7/7 checks |
+| `file://` path resolution | FIXED + UNIT VERIFIED | `__GEEGLE_PUBLIC_PREFIX__`; `tests/local-file-paths.test.mjs` pins both layouts |
+| App.tsx player props after merge | FIXED | favorite state/action now passed to the merged player |
+| `/js/main.js` missing resource | INVESTIGATED — documented | inert scaffold reference in 15 wrappers; no file exists; not edited |
+| Save-now data-loss defect (found by audit) | FIXED + RED-GREEN VERIFIED | menu save now runs the player's save session; stale-device and never-synced tests fail on the old code and pass on the fix |
+| Cloudflare Pages check | BLOCKED — hosting side | fails identically on `main` `6e175ef`; no repo-side Pages/wrangler config |
+| Workers Builds check | BLOCKED — unresolved, project-wide | fails on every PR branch head (`3bebd6f`, `f568314`, `d0bea7f`, `cc2a1d8`, `11c1655`) and succeeds on `main` `6e175ef`; no repo cause found; needs the Cloudflare build log |
+| Vercel preview | VERIFIED | check passes on the branch |
+| Two-account Realtime/messaging/presence/moderation/attachments/notifications | PREVIOUSLY VERIFIED, not re-run | passed earlier in Run 9.2; this session did not start the local Supabase stack |
+| Production deployment, migrations, origin isolation | BLOCKED — owner authorization | unchanged |
+
+## Run 9.2 continuation — resume point
+
+1. Read the `Workers Builds: geeglecom` log for the candidate SHA in the
+   Cloudflare dashboard and fix whatever step fails; it succeeds on `main`, so
+   the cause is branch-specific and must be understood before merging.
+2. Re-run the two-account suites against the isolated stack (`npm run dev` +
+   `scripts/qa/run43a-*.mjs`) to refresh the evidence for this SHA.
+3. Decide the Cloudflare Pages project with the owner (delete the stale Pages
+   project or point it at the same build as Workers Builds); it is not a code
+   defect.
+4. Obtain authorization for migrations `0001`–`0025`, the Geegle-scoped backup
+   and the frontend deployment.

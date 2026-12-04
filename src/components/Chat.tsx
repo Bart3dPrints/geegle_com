@@ -106,7 +106,6 @@ import {
   unreadBadge,
   unsendMessage,
   uploadGroupIcon,
-  watchChat,
   type ChatBackground,
   type ChatConversation,
   type ChatMessage,
@@ -875,7 +874,6 @@ export function Chat({
   const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom, picker, messages });
   stateRef.current = { selectedId, hasMore, loadedId, atBottom, picker, messages };
   // A message row changed even if the event did not carry every column.
-  const messageDirty = useRef(false);
   // A message count alone cannot identify a change: hiding one row while a
   // new one arrives leaves the length identical. The newest row's id does
   // change in that case, so receipts are re-sent without polling on refocus.
@@ -1024,94 +1022,38 @@ export function Chat({
     } else setLoading(false);
   }, [userId, refreshConversations, initialConversationId]);
 
-  useEffect(() => {
-    if (!userId) return;
-    let timer = 0;
-    return watchChat(userId, (change) => {
-      // A removal is privacy-critical and must not wait for the next thread
-      // load: patch every loaded surface immediately, even when the reader is
-      // scrolled up. The server list omits unsent rows; moderated rows stay as
-      // an empty placeholder.
-      if (change?.table === 'geegle_messages') {
-        messageDirty.current = true;
-        // Open pickers must not keep a row the server has purged, even when
-        // the event does not identify which message changed.
-        const pickerNow = stateRef.current;
-        if (pickerNow.picker === 'saved') {
-          void loadSavedMessages().then((result) => {
-            if (result.ok) setSavedList(result.data ?? []);
-          });
-        }
-        if (pickerNow.picker === 'pinned' && pickerNow.selectedId) {
-          void loadPinnedMessages(pickerNow.selectedId).then(setPinnedList);
-        }
-      }
-      if (change?.table === 'geegle_messages' && change.row?.id) {
-        const removedId = change.row.id;
-        const moderated = change.eventType !== 'DELETE' && Boolean(change.row.moderated_at);
-        if (change.eventType === 'DELETE' || change.row.unsent_at || moderated) {
-          setMessages((current) => current.flatMap((message) => {
-            if (message.id === removedId) {
-              return moderated ? [{ ...message, body: null, moderated: true }] : [];
-            }
-            const replyTo = message.replyTo?.messageId === removedId
-              ? { messageId: '', authorName: 'Unknown', body: '', createdAt: '', available: false }
-              : message.replyTo;
-            const forwarded = message.forwarded?.messageId === removedId
-              ? { messageId: '', conversationId: null, authorName: '', createdAt: '', available: false }
-              : message.forwarded;
-            return replyTo !== message.replyTo || forwarded !== message.forwarded
-              ? [{ ...message, replyTo, forwarded }]
-              : [message];
-          }));
-        }
-      }
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        const current = stateRef.current;
-        // Only the reader who is already at the bottom is moved. Someone
-        // reading earlier messages keeps their place and gets a badge instead;
-        // the patch above has already removed any revoked text for them.
-        if (current.selectedId && current.loadedId === current.selectedId) {
-          // Follow new messages at the bottom only while there is no loaded
-          // older history; otherwise reconcile the whole range so an older
-          // removal cannot survive behind a partial newest-page merge.
-          if (current.atBottom && current.messages.length <= 30) {
-            void loadThread(current.selectedId);
-          } else if (messageDirty.current) {
-            // The event may not carry enough to patch by id; re-read the open
-            // thread and keep the reader's scroll position.
-            void reconcileThread(current.selectedId);
-          }
-        }
-        messageDirty.current = false;
-        void refreshConversations().then((rows) => {
-          if (!rows) return;
-          const now = stateRef.current;
-          if (!now.selectedId || now.atBottom) return;
-          const conversation = rows.find((entry) => entry.id === now.selectedId);
-          if (conversation && conversation.unread > 0) setNewBelow(true);
-        });
-        if (current.selectedId) void loadTyping(current.selectedId).then(setTypingUsers);
-      }, 250);
-    });
-  }, [userId, refreshConversations, loadThread, reconcileThread]);
-
-  // Backstop for events the socket does not deliver: a row that becomes
-  // unsent can disappear from the subscriber's visible set, so the removal
-  // event never arrives. Re-read the open thread while it is visible; text
-  // must not outlive its message just because a socket policy hid the change.
+  // The only live transport for chat is visible reconciliation. Migration 0028
+  // keeps private rows off the Realtime publication entirely, so a new message,
+  // an edit, a reaction or a removal is observed by re-reading the same
+  // RLS-scoped RPC as first paint.
+  //
+  // Fast beat: one newest-page read merged into the loaded thread. This is what
+  // makes a recent message or a manager removal appear within about two
+  // seconds, and it never discards an older page the reader loaded.
   useEffect(() => {
     if (!userId) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState !== 'visible') return;
-      // A hidden tab keeps the component mounted in some layouts; hidden
-      // chat must not poll a conversation nobody can see.
       const element = threadRef.current;
       if (!element || element.getClientRects().length === 0) return;
       const current = stateRef.current;
-      // An open picker is as visible as the thread; keep it reconciled even
-      // when the removal event is not delivered.
+      if (current.selectedId && current.loadedId === current.selectedId) {
+        void loadThread(current.selectedId);
+      }
+    }, 2_000);
+    return () => window.clearInterval(timer);
+  }, [userId, loadThread]);
+
+  // Slow beat: the whole loaded range (so a removal older than the newest page
+  // cannot survive behind the fast partial merge), open pickers, and the
+  // overview. These page or list, so they must not run every two seconds.
+  useEffect(() => {
+    if (!userId) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      const element = threadRef.current;
+      if (!element || element.getClientRects().length === 0) return;
+      const current = stateRef.current;
       if (current.picker === 'saved') {
         void loadSavedMessages().then((result) => {
           if (result.ok) setSavedList(result.data ?? []);
@@ -1120,15 +1062,27 @@ export function Chat({
       if (current.picker === 'pinned' && current.selectedId) {
         void loadPinnedMessages(current.selectedId).then(setPinnedList);
       }
-      if (!current.selectedId || current.loadedId !== current.selectedId) return;
-      // Reconcile the whole loaded range when the reader holds older pages.
-      // Running the newest-page loader at the bottom would leave an older
-      // removal in place, which is exactly what this backstop must prevent.
-      if (current.messages.length > 30) void reconcileThread(current.selectedId);
-      else void loadThread(current.selectedId);
+      if (
+        current.selectedId &&
+        current.loadedId === current.selectedId &&
+        current.messages.length > 30
+      ) {
+        void reconcileThread(current.selectedId);
+      }
+    }, 6_000);
+    return () => window.clearInterval(timer);
+  }, [userId, reconcileThread]);
+
+  // Conversation list and invitations. A hidden chat does not poll.
+  useEffect(() => {
+    if (!userId) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      void refreshConversations();
+      void loadGroupInvitations().then(setInvitations);
     }, 10_000);
     return () => window.clearInterval(timer);
-  }, [userId, loadThread, reconcileThread]);
+  }, [userId, refreshConversations]);
 
   useEffect(() => {
     setUnreadSummary(summarizeUnread(conversations));
@@ -1321,13 +1275,13 @@ export function Chat({
     return () => window.clearTimeout(timer);
   }, [focusId, messages]);
 
-  // Realtime delivers typing rows; this slower pass is only a fallback for a
-  // socket that is down, and it expires indicators the server has dropped.
+  // Typing rows are read directly: two seconds keeps an indicator useful for
+  // its short server-side lifetime without a per-keystroke request.
   useEffect(() => {
     if (!selectedId) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState === 'visible') void loadTyping(selectedId).then(setTypingUsers);
-    }, 6000);
+    }, 2_000);
     return () => window.clearInterval(timer);
   }, [selectedId]);
 

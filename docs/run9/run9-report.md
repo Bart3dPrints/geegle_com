@@ -356,3 +356,124 @@ skipping: **6/6**.
   origin isolation, and physical Chromebook performance remain open.
 - Production migration and deployment are not authorized or performed. The new
   domain still serves the older bundle.
+
+## 12. Run 9.2 continuation (3 December 2026)
+
+### What changed
+
+PR #44 (a parallel Run 9.1) merged into `main` while this branch was in review,
+so PR #43 was CONFLICTING on sixteen files. `4777493` merges `main` (`6e175ef`)
+and resolves the fork by intent:
+
+| Files | Resolution |
+|---|---|
+| `GamePlayer`, `ExternalAppPlayer`, `GameArt`, `main.tsx` | main's shipped implementation (newer player work: corner tools target, destination info, precise history) |
+| `vite.config.ts`, `package.json` | main's `build:local` **plus** the branch's `build:offline` mode |
+| `proxies.ts`, `generated-catalog`, `serviceArtwork`, `saveCoverage`, changelog | no Xylora anywhere; PR #44 kept in the merged history |
+| Run 9.2 code and docs | preserved on top: presence/receipt/unread fixes, migrations `0023`–`0025`, release function, cloud-save harness, save controls |
+
+New work in this continuation: Save now / Restore from cloud / Reset in the card
+information menu, with the reset-capability table fetched only when the menu
+opens, so it stays out of the entry chunk (it is a separate 30.19 kB gzip chunk).
+Thirteen behavioural tests cover the menu's save paths.
+
+### Defects found and fixed while verifying
+
+1. **The offline build silently reported success on stale input.** After the
+   merge, `build:offline` lost its `.offline-build` outDir: it wrote into
+   `dist/`, then inlined `.offline-build/index.html` — a file from the previous
+   run — and printed a success line. The offline branch of the Vite config is
+   restored and the artifact is rebuilt from an emptied directory.
+2. **`file://` assets resolved one directory too high.** `resolvePublicPath`
+   assumed `public/` sits beside the document (true for `build:local`, which
+   copies it) and did not account for the single-file layout that keeps a
+   sibling `public/`. Worse, the first fix prepended its own dot, producing
+   `../public/…`; that appeared to work only because this worktree's parent
+   folder contains an unrelated `public/`. Both are fixed and pinned by tests.
+3. **The player lost its favorite control** after the merge because `App.tsx`
+   still called the older prop signature.
+4. **The capability resolver re-ran on every library render**, because the
+   action object is rebuilt each render and the effect keyed on its identity.
+
+### Verification actually run in this continuation
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | exit 0 |
+| `npm run lint` | exit 0, 0 errors, 3 pre-existing warnings |
+| `bun test tests` | **466 pass, 0 fail, 0 skip** in this worktree (its gitignored `.env.qa.local` enables the seven live suites); a clean checkout without that file is **459 pass / 7 skip / 0 fail** (466 tests, 66 files) |
+| `npm run build` | exit 0; 43 chunks; entry `index-*.js` **311.86 kB gzip** (Node zlib) |
+| `npm run build:local` | exit 0; script tag rewritten as a classic script |
+| `npm run build:offline` | exit 0; `Geegle-offline.html` **1.56 MB**, one inline module script, no external script tags |
+| Offline smoke, Chromium over `file://` | **7/7**: mounts, landing search → 63 cards, `1 (Classic)` launches from `./public/games/cl1.html`, that file is inside this checkout, exit control present, exit returns to the library, no page script threw |
+| Offline network | one failed request: `/js/main.js` (inert scaffold reference in 15 wrappers) |
+| PR #43 | **MERGEABLE**; Vercel preview passes; Cloudflare Pages fails identically on `main`; Workers Builds fails on every PR branch head and succeeds on `main` (unresolved — see below) |
+
+Entry size context: 310.71 kB gzip measured the same way before the merge and
+311.86 kB at the final candidate, so the whole merge plus the save-control work
+cost **+0.37%** while absorbing PR #44's player work. The Run 9 figure of
+317.22 kB gzip came from Vite's reporter on a different tree and is not directly
+comparable.
+
+### The save-menu data-loss defect (found by audit, fixed here)
+
+The first `saveCloudNow` wrote straight to the row using the revision it had just
+read. That only protects the milliseconds between read and write: it cannot see
+that *this device* is stale. Device B, holding progress it last synced before
+device A uploaded newer progress, would read the current revision and overwrite
+A with no conflict and no backup.
+
+`saveCloudNow` now runs the same save session the player uses, so the device
+checkpoint, reset epoch and conflict rules have exactly one owner. Two tests
+model the real scenario — a stale checkpoint, and a device with no sync history —
+and both fail against the old implementation (verified red-green) and pass now.
+The earlier test could not catch it because it forced every write to fail rather
+than modelling a stale device.
+
+### The other two destructive paths, found by the next audits
+
+**Save now adopted resets.** A reset tombstone is authoritative, so the session
+adopts one by clearing this device. That is right on launch and wrong from a
+button labelled "Save now", which would delete the progress it then reported as
+absent. The menu reads the row first and refuses a tombstone, leaving the reset
+to the game's own launch flow.
+
+**Import overwrote cloud progress silently.** It read the row and wrote with the
+revision it had just read — the same always-wins shape — so a stale file could
+replace newer progress from another device with no prompt. Import now refuses
+real cloud progress unless the caller passes `confirmed`, and the menu asks with
+a dialog that names what is lost. One thing it cannot do yet: keep a recovery
+copy of the replaced row. The snapshot table's `reason` column is constrained to
+`('reset')` (migration 0018), so an import snapshot needs a small schema
+migration; the limitation is recorded rather than worked around.
+
+### Branch scope after Run 10
+
+A concurrent session committed Run 10 work to this same branch (`ddd3172`):
+migration `0026_geegle_run10_function_privileges.sql`, `docs/run10/*`,
+`scripts/run10/*` and a migration-manifest update. It is preserved, not reverted,
+but it sits outside the Run 9 documents' scope: the chain described above is
+`0001`–`0025`, and the branch now carries 26 migration files. A production
+decision must be made against a frozen commit and should review `docs/run10/*`
+on its own terms.
+
+### What this continuation did not verify
+
+**Unresolved deployment check.** `Workers Builds: geeglecom` completes as
+**failure** on every pull-request branch head — `3bebd6f` (PR #44), `f568314`
+(PR #42), `d0bea7f` (PR #41), `cc2a1d8` and `11c1655` (this branch) — and
+**succeeds** on `main` `6e175ef`. That pattern points at the Cloudflare project's
+branch configuration (the production branch builds; other branches do not),
+not at this work. The repository has no `wrangler.toml`, `wrangler.jsonc`,
+`_headers` or `_redirects`, so the settings live in the Cloudflare dashboard and
+no repository change can fix it; the build log needs dashboard access. It is
+recorded as a project-wide owner item, not as a pass and not as a regression
+introduced here. The single-file offline document is also not fully
+self-contained: it still carries the Google Fonts `<link>` and two preconnects,
+which fall back harmlessly when absent.
+
+The two-account suites (Realtime, messaging, presence, moderation, attachments,
+notifications, cloud-save gameplay) were not re-run: this session did not start
+the isolated local Supabase stack. Their earlier Run 9.2 results stand as
+previously verified at an earlier SHA, not as evidence for `cc2a1d8`. Nothing was
+deployed, no migration was applied and production was not written to.

@@ -82,6 +82,15 @@ html = html
   .replace(/(src|href|content)=["']\/(?!\/)/gi, '$1="./public/')
   .replace(/url\(\s*\/(?!\/)/g, 'url(./public/');
 
+// Runtime paths (a game's `/games/…`, a card's `/artwork/…`) are data, not
+// markup, so they are resolved by the app. Declare this layout's prefix before
+// the application boots: `vite build` copies public/ next to index.html, but
+// this build keeps it as a sibling directory.
+html = html.replace(
+  '</head>',
+  "    <script>window.__GEEGLE_PUBLIC_PREFIX__ = './public';</script>\n  </head>",
+);
+
 if (/<script[^>]*\bsrc=/i.test(html)) {
   console.error('[offline] an external script reference survived; file:// would fail');
   process.exit(1);

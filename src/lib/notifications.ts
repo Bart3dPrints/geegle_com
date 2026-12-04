@@ -3,6 +3,7 @@
 // Every read is an RPC that scopes itself to the session's account. Nothing is
 // trusted from the browser: the server decides which notifications exist.
 
+import type { RealtimeChannel } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from './supabase';
 import type { OpResult } from '../types';
 
@@ -189,22 +190,19 @@ export async function markNotificationsForConversation(conversationId: string): 
 // --- live counter reconciliation ------------------------------------------
 //
 // The badge is a single server number, so it is reconciled by re-reading that
-// number rather than by streaming every notification row. Two measured facts
-// forced this design on the isolated stack:
+// number rather than by streaming notification rows. Measured on the isolated
+// stack with three accounts (docs/run10/B/realtime-probe-after.log):
 //
-//   * `postgres_changes` filters dropped 100% of events (A/B: 0 filtered vs 3
-//     unfiltered for identical inserts, on both a UUID and a text column), so
-//     the old filtered channel never delivered anything and the badge froze at
-//     whatever number the first load saw. That is the reported "3 unread,
-//     badge says 2".
-//   * Without a filter, the same Realtime build delivered another account's
-//     notification row to a subscriber, so it cannot be trusted with private
-//     bodies while RLS enforcement is unverified.
+//   * no Geegle table is in the Realtime publication any more (migration 0028),
+//     so neither the application nor a malicious direct subscription can obtain
+//     a private row over `postgres_changes`;
+//   * the authenticated private broadcast at `geegle:notifications:<uid>` is
+//     authorized per topic, and its payload is `{at, id}` only. Another account
+//     is refused at join, and so is the same account naming someone else's id.
 //
-// Polling the counter is exact (it is the same value the panel shows), leaks
-// nothing, and behaves identically on a hosted deployment. Message and social
-// events call refreshNotificationsNow() so the common cases are immediate; the
-// interval is the backstop for everything else.
+// The hint makes the common case immediate; the panel still reads every row
+// through the RLS-scoped RPC, and the 15-second interval is the backstop for a
+// dropped socket or a deployment without the hint trigger.
 
 const SYNC_MS = 15_000;
 let syncTimer: number | null = null;
@@ -222,11 +220,45 @@ export function refreshNotificationsNow(): void {
   if (notificationListeners.size > 0) notifyNotificationListeners();
 }
 
+let hintChannel: RealtimeChannel | null = null;
+
+/** Stops the polling timer, the page listeners and the private hint channel. */
 function stopSync(): void {
   if (syncTimer !== null) window.clearInterval(syncTimer);
   syncTimer = null;
   syncDetach?.();
   syncDetach = null;
+  const channel = hintChannel;
+  hintChannel = null;
+  if (channel) void supabase.removeChannel(channel);
+}
+
+/**
+ * An authenticated private broadcast that carries timing only.
+ *
+ * Migration 0028 installs a trigger that sends `{at}` to
+ * `geegle:notifications:<account id>` and a `realtime.messages` policy that
+ * lets an account read only its own topic. The probe shows another account,
+ * and the same account naming someone else's id, are refused at join time. No
+ * notification body, sender, conversation or message id travels here; the
+ * panel still reads every row through the RLS-scoped RPC.
+ */
+function connectHintChannel(userId: string): void {
+  const previous = hintChannel;
+  hintChannel = null;
+  if (previous) void supabase.removeChannel(previous);
+  const channel = supabase.channel(`geegle:notifications:${userId}`, {
+    config: { private: true },
+  });
+  channel.on('broadcast', { event: 'geegle_notification' }, () => {
+    if (document.visibilityState === 'visible') notifyNotificationListeners();
+  });
+  channel.subscribe((status) => {
+    // Reconcile once the private join is authorized: a notification that landed
+    // between the first read and the join must not be missed.
+    if (status === 'SUBSCRIBED') notifyNotificationListeners();
+  });
+  hintChannel = channel;
 }
 
 function connectNotifications(userId: string): void {
@@ -234,6 +266,7 @@ function connectNotifications(userId: string): void {
     if (syncUser === userId && syncTimer !== null) return;
     stopSync();
     syncUser = userId;
+    connectHintChannel(userId);
     const resync = () => {
       if (document.visibilityState === 'visible') notifyNotificationListeners();
     };

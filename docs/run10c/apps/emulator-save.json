@@ -1,0 +1,48 @@
+{
+  "game": "cl1942nes",
+  "base": "http://127.0.0.1:4174",
+  "checks": {
+    "booted": true,
+    "runtime": {
+      "emulator": "object",
+      "core": "nes",
+      "manager": "object",
+      "quickSave": "function",
+      "saveSaveFiles": "function",
+      "loadState": "function",
+      "getState": "function"
+    },
+    "databasesBefore": [
+      "/data/saves",
+      "EmulatorJS-core",
+      "EmulatorJS-roms"
+    ],
+    "quickSaveResult": "quickSave() called",
+    "databasesAfter": [
+      "/data/saves",
+      "EmulatorJS-core",
+      "EmulatorJS-roms"
+    ],
+    "stateCount": {
+      "/data/saves": {
+        "stores": [
+          "FILE_DATA"
+        ],
+        "sizes": {
+          "FILE_DATA": 0
+        }
+      }
+    },
+    "rebooted": true,
+    "stateCountAfterReopen": [
+      "/data/saves",
+      "EmulatorJS-core",
+      "EmulatorJS-roms"
+    ],
+    "loadStateResult": "loadState failed: Error: Unsupported data type",
+    "pageErrors": [
+      "NotAllowedError: Wake Lock permission request denied",
+      "NotAllowedError: Wake Lock permission request denied"
+    ]
+  }
+}

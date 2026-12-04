@@ -156,6 +156,12 @@ function scheduleHeartbeatRetry(myGeneration: number) {
 }
 
 async function heartbeat(myGeneration: number): Promise<boolean> {
+  // A timer or an in-flight retry can outlive the session that scheduled it
+  // (sign-out, account switch). Do not send an authenticated RPC that would
+  // fail 401 between the clear and the new sign-in; getSession is local.
+  if (generation !== myGeneration || !currentUserId) return true;
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session?.access_token) return true;
   const { data, error } = await supabase.rpc('geegle_presence_ping');
   if (generation !== myGeneration) return true;
   if (error || !data) {

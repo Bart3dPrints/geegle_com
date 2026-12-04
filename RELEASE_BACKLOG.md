@@ -3,6 +3,45 @@
 Last updated: 3 December 2026, Run 9.2
 (`run9/complete`, based on PR #41 and PR #40).
 
+## Run 10A status (3 December 2026)
+
+The integration branch contains a conflict-free merge of `origin/main` (PR #44,
+then PR #45/46 hosting), the owner's save-menu work, and the published
+`run10/player-cloud-saves` branch (`6be63a5`, 911 EmulatorJS wrappers set to
+`save-state-location: browser`). It was published as `run10/shared-base` at
+`cc2a1d8`. PR #43 is mergeable. The two other worker branches were never
+published.
+
+Run 10 added migration `0026`, which removes the implicit `PUBLIC`/`anon`
+`EXECUTE` the chain had left on 21 Geegle functions while **preserving each
+function's real authenticated privilege**. A first draft granted authenticated
+everywhere and was caught by audit: it would have re-opened the expiry purges to
+any signed-in account. The fixed migration is verified by a cross-account purge
+attempt that is now refused, and the audit is 15/15.
+
+The production reconciliation was re-verified read-only: 36 of 37 signatures
+match the chain, 15 bodies are intentionally replaced, one differs only by
+comments, one is the documented entry-gate hotfix, and the old two-argument
+`geegle_chat_send` is dropped by `0016`.
+
+Geegle-scoped backup, restore and rollback are implemented. The rehearsal passes
+**15/15** on 26 migrations, including rollback after a committed defect that
+writes its migration ledger row (the ledger is now restored). Storage bytes
+round-trip **8/8**. Attachment queue semantics pass **10/10** using the real
+unsend and manager-removal RPCs. Typecheck 0, lint 0 errors, **469 tests pass**,
+build 319.35 kB gzip.
+
+The frontend compatibility gate fails against today's production catalog (45
+names absent plus the three-argument `geegle_chat_send`, so 46 incompatible
+dependencies) and passes against the upgraded catalog, so the schema must be
+applied before the frontend is deployed. The gate checks names and literal
+argument counts, not columns. Cloudflare Pages is a pre-existing failing check
+on `main` and this branch; it is reported as FAILED with a dashboard owner
+action. No production migration or deployment was performed.
+
+See `docs/run10/run10-report.md`, `docs/run10/database-reconciliation.md` and
+`docs/run10/backup-restore.md`.
+
 ## Run 9 status (2 December 2026)
 
 Run 9 replaces the player chrome with a full-viewport surface and two icon
@@ -256,3 +295,86 @@ guarantees are proven.
 | G5 | Changelog contiguity | RESOLVED BY DESIGN | #28/#29 merged out of order, so PR numbers can never be contiguous again. The guard now requires the 1–23 series to be complete and no repeats. Recorded so this is not "fixed" later by deleting entries. |
 | G6 | Production migration rollout | NOT STARTED | See `docs/RUN61_CHAT_REPAIR.md` and `docs/MIGRATION_SEQUENCE.md`. Requires owner authorization, a verified backup and `SUPABASE_DB_URL`; the ordered 0009–0019 runner is `scripts/qa/apply-run61-migrations.sh`. |
 | G7 | Remaining integration and security review | IN PROGRESS | RLS, grant and auth review of `0015`–`0018` is pending a database. |
+
+---
+
+## Run 9.2 continuation (3 December 2026)
+
+PR #43 was CONFLICTING, not because of a defect, but because a parallel
+**PR #44 (Run 9.1)** merged into `main` while this branch was in review. #44
+shipped the same three headline items independently: minimal player, Xylora
+removal and a file:// build. The branch now merges `main` (`6e175ef`) and
+GitHub reports PR #43 **MERGEABLE**. Vercel's preview passes. Two checks from
+Cloudflare are not green: `Cloudflare Pages` fails identically on `main`, and
+`Workers Builds: geeglecom` fails on **every** pull-request branch head while
+succeeding on `main`, which points at the Cloudflare project's branch
+configuration rather than at this work. It is unresolved and needs the build
+log; no repository cause was found (see `docs/run9/production-rollout.md`).
+
+Fork resolution: the player, catalog, artwork, changelog, `vite.config.ts` and
+`main.tsx` take main's merged implementation, because it is the one that
+shipped and carries the newer player work. The Run 9.2 work is layered on top —
+presence/receipt/unread-badge fixes, migrations `0023`–`0025` with the release
+function, the cloud-save evidence harness, and information-menu save controls.
+Three parallel modules the fork left dead (`PlayerControls`, `lib/offline`,
+`hooks/usePlayerFullscreen`) are removed rather than left to rot.
+
+New in this continuation:
+
+- **Save management in the card information menu.** A signed-in player can now
+  Save now, Restore from cloud, Export, Import and Reset without opening the
+  game or restoring a player toolbar. Thirteen behavioural tests drive the new
+  paths through the real PostgREST call shape: account isolation, a reset
+  tombstone that must not be overwritten and must not clear this device, a
+  newer revision that must not be clobbered, an offline save that says so, and
+  refusals that leave the device's progress intact.
+- **The offline build actually works again.** The merge dropped the
+  `.offline-build` outDir, so `build:offline` wrote into `dist/` and then
+  assembled `Geegle-offline.html` from the *previous* run's HTML. It also left
+  asset paths at `./games/…`, which is wrong for a document that keeps its
+  assets in a sibling `public/`. Both are fixed, and a path test now pins the
+  two `file://` layouts. Chromium over a real `file://` URL: app mounts, landing
+  search opens 63 cards, `1 (Classic)` launches from `./public/games/cl1.html`,
+  exit returns to the library, no page script throws.
+- **`/js/main.js` investigated.** Fifteen wrappers request it; no file has ever
+  satisfied it under `file://` or http. Every game's real scripts load from its
+  own source, so the reference is inert scaffolding. It is documented rather
+  than edited out of fifteen third-party-derived files.
+
+Verified in this continuation: typecheck 0, lint 0 errors (3 pre-existing
+warnings), **466 tests — 466 pass / 0 skip / 0 fail in the QA worktree and 459
+pass / 7 skip / 0 fail in a clean checkout**, production build exit 0,
+`build:local` exit 0, offline build exit 0 at 1.56 MB, entry **311.86 kB gzip**
+(Node zlib; 310.71 before the merge, so +0.37% while absorbing #44).
+
+**A data-loss defect was found by audit and fixed.** `saveCloudNow` originally
+wrote straight to the row using the revision it had just read, which only
+protects the read→write window: a device holding stale progress would read the
+current revision and overwrite another device's newer progress with no conflict
+and no backup. It now runs the same save session the player uses, so the
+device checkpoint, reset epoch and conflict rules have one owner. Two tests
+model a stale checkpoint and a device with no sync history; both fail against
+the old code (red-green verified) and pass on the fix. A second audit then found
+that adopting a reset tombstone from a button labelled "Save now" would delete
+this device's progress silently, and that `importCloudSave` could resurrect
+reset progress; both are refused now, with tests that fail against the previous
+implementation. A third audit then showed that **Import** still replaced newer
+cloud progress with no prompt: it now refuses unless the caller has confirmed,
+and the menu asks first. It cannot yet keep a recovery copy of the replaced row,
+because migration 0018 constrains snapshot `reason` to `('reset')`; that needs a
+small schema migration and is recorded as a limitation, not worked around.
+
+The branch also carries Run 10 work committed by a concurrent session (`ddd3172`:
+migration `0026`, `docs/run10/*`, `scripts/run10/*`). It is preserved rather than
+reverted, so the branch has 26 migrations while the Run 9 documents describe the
+`0001`–`0025` chain. Freeze a commit and review `docs/run10/*` separately before
+any production decision.
+
+**Not re-run in this continuation:** the two-account Realtime, messaging,
+presence, moderation, attachment, notification and cloud-save browser suites.
+They passed earlier in Run 9.2 against the isolated local stack, but this
+session did not start that stack, so their status here is *previously verified,
+not re-verified*. EmulatorJS save-state reload, browser manager moderation, the
+ratings/collections 406/500 investigation, full theme/tutorial re-audit, origin
+isolation, physical Chromebook testing and any deployed Run 9 behaviour remain
+as they were: open.
