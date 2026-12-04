@@ -285,6 +285,19 @@ async function main() {
   await login(pageOrdinary, ordinary.username);
   for (const page of [pageAuthor, pageManager, pageOrdinary]) await openGroup(page);
 
+  // The author is looking at the latest message, so the moderation update must
+  // reach this already-open thread. Make that precondition explicit: a page
+  // scrolled up is allowed to keep its place and show a badge instead.
+  await pageAuthor.locator('[data-chat-thread]').evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+    element.dispatchEvent(new Event('scroll', { bubbles: true }));
+  });
+  await pageAuthor.waitForTimeout(200);
+  const authorTarget = pageAuthor.locator(`[data-message="${messageId}"]`);
+  assert((await authorTarget.count()) === 1, 'the author cannot see the target message before removal');
+  assert((await authorTarget.locator('[data-image-message]').count()) === 1, 'the target is not the author’s picture');
+  assert((await pageAuthor.locator('[data-jump-latest]').count()) === 0, 'the author is not at the latest message');
+
   // The ordinary member sees the picture and its menu, but no moderation action.
   await pageOrdinary.locator(`[data-message-menu="${messageId}"]`).click({ force: true });
   await pageOrdinary.waitForTimeout(300);
@@ -355,19 +368,20 @@ async function main() {
   check('the unrelated picture’s bytes remain', await objectExists(keepPath));
 
   // The author's already-open session updates without navigating/reloading.
-  const authorUpdated = await pageAuthor
-    .locator('[data-message-moderate]')
-    .first()
-    .waitFor({ state: 'hidden', timeout: 1000 })
-    .then(() => true)
-    .catch(() => false);
-  const authorSawRemoval = await pageAuthor
-    .locator('[data-moderated="true"]')
-    .first()
+  // Match the marker to this message, not to any previously moderated message.
+  const authorMarker = pageAuthor.locator(
+    `[data-message="${messageId}"] [data-moderated="true"]`,
+  );
+  const authorSawRemoval = await authorMarker
     .waitFor({ state: 'visible', timeout: 20000 })
     .then(() => true)
     .catch(() => false);
-  check('the author’s open session receives the moderation update without a reload', authorSawRemoval, `menu-hidden=${authorUpdated}`);
+  const staleImage = await authorTarget.locator('[data-image-message]').count();
+  check(
+    'the author’s open session receives the moderation update without a reload',
+    authorSawRemoval && staleImage === 0,
+    `marker=${authorSawRemoval} stale-image=${staleImage}`,
+  );
 
   // Client-triggered release; poll real storage and queue state.
   let released = false;

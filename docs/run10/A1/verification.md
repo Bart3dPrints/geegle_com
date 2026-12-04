@@ -1,9 +1,13 @@
 # Run 10A.1 verification record
 
-Date: **3 December 2026**. Environment: the owner's macOS host, isolated QA
+Date: **3–4 December 2026**. Environment: the owner's macOS host, isolated QA
 Supabase `wkdlsaydqyymynoipmhl` in Docker (`supabase_db_geegle-run8-qa`, API
 `http://127.0.0.1:58321`), app `http://127.0.0.1:5176`, disposable accounts.
 Production `oizdbkxnzwatytxcrvoo` was **not** written to, migrated or redeployed.
+Verified product/code head: `6e60494daaf40baf3a96d4740535f5dda0d60722`. The
+final delivery commit adds only the hardened manager harness, the QA-only
+publication helper and these records; it does not change application or
+migration code.
 
 Status vocabulary: **VERIFIED**, **IMPLEMENTED BUT UNVERIFIED**, **FAILED**,
 **BLOCKED**. A count below is from the command output saved in the named log;
@@ -16,16 +20,17 @@ nothing is inferred from a previous run.
 | Typecheck | `bun run typecheck` | **0 errors**, exit 0 |
 | Lint | `bun run lint` | **0 errors, 3 pre-existing warnings**, exit 0 |
 | Unit/integration tests | `bun test tests` | **481 pass, 0 fail**, 69 files, 8,106 assertions |
-| Production build | `bun run build` | exit 0; entry `index-vTAxa7k8.js`, **319.42 kB gzip** |
+| Production build | `bun run build` | exit 0; entry `index-CuNLPYew.js`, **319.61 kB gzip** |
 | Local build | `bun run build:local` | exit 0; classic-script rewrite applied |
 | Offline build | `bun run build:offline` | exit 0; `Geegle-offline.html` written |
 | EmulatorJS wrappers | `node scripts/apply-emulator-save-location.mjs --check` | **911 wrappers, 0 changed** |
 
-These were re-run after merging the verified Run 10C.1 handoff at `dceaacc`.
-Logs: `/tmp/run10a1-final-typecheck.log`, `/tmp/run10a1-final-lint.log`,
-`/tmp/run10a1-final-tests.log`, `/tmp/run10a1-final-build.log`,
-`/tmp/run10a1-final-build-local.log`, `/tmp/run10a1-final-build-offline.log`,
-`/tmp/run10a1-final-wrappers.log`.
+Re-run on the final head; the product tree is `6e60494`, and the last commit
+contains only the manager harness and documentation. Logs:
+`/tmp/run10a1-final/typecheck.log`, `/tmp/run10a1-final/lint.log`,
+`/tmp/run10a1-final/tests.log`, `/tmp/run10a1-final/build.log`,
+`/tmp/run10a1-final/build-local.log`, `/tmp/run10a1-final/build-offline.log`,
+`/tmp/run10a1-final/wrappers.log`.
 
 ## Presence and realtime browser checks
 
@@ -40,7 +45,7 @@ candidate with two disposable accounts, not the Run 9.2 result. The six required
 presence behaviours are all covered:
 
 - live socket reported (`presence reports a live socket`);
-- visitor counter is a real number (`9`);
+- visitor counter is a real number (`8`);
 - accepted friend shown online;
 - presence recovers after the network returns;
 - the first tab writes its own presence row before a second opens (`1`);
@@ -60,7 +65,7 @@ when another test process runs concurrently. The harness now requires the URL
 from `.env.qa.local`, polls (bounded by the 40-second heartbeat) for the first
 tab's row, and still asserts exactly one row with two tabs. The failing
 sequence is in `/tmp/run10a1-presence-final*.log`; the pass is
-`/tmp/run10a1-final-presence.log`.
+`/tmp/run10a1-final/presence.log`.
 
 ## Attachment concurrency
 
@@ -103,7 +108,8 @@ re-uploaded at the retired path`), and the failure updates ignored database
 errors. The edge function now returns `{released: true, already: true}` before
 any Storage call for a released row, and returns `500 record_update_failed` if a
 queue update fails. Red: `/tmp/run10a1-released-guard-red.log` (40 PASS, 2 FAIL);
-green: `/tmp/run10a1-released-guard-green.log` (42/42).
+green: `/tmp/run10a1-final/races.log` (42/42; the earlier 42/42 is
+`/tmp/run10a1-released-guard-green.log`).
 
 ## Genuine Storage-listing failure
 
@@ -126,8 +132,8 @@ exit 0. The script stops the real `supabase_storage_geegle-run8-qa` container
 - After Storage restarts (HTTP 200), the worker releases the row; the object
   bytes are actually gone and the backlog says `released`.
 
-Log: `/tmp/run10a1-final-storage-failure3.log` at the final code head (an earlier
-run at `dceaacc` is `/tmp/run10a1-final-storage-failure2.log`; the very first
+Log: `/tmp/run10a1-final/outage.log` at the final code head (earlier runs are
+`/tmp/run10a1-final-storage-failure3.log` and `-failure2.log`; the very first
 attempt omitted `RELEASE_URL` and called the older Kong bundle, which answered
 401, so it was not a product failure). The prepared row is an author unsend;
 the manager-removal path is covered by the race suite and dialog, not by this
@@ -168,7 +174,8 @@ Storage and RPC calls:
   victim, while the service backend still succeeds;
 - a switched account's token cannot read the previous account's saves.
 
-Log: `/tmp/run10a1-final-isolation.log`.
+Log: `/tmp/run10a1-final/isolation.log` (the earlier 59-check log was pre-0028;
+the 63-check log is authoritative).
 
 ## Manager removal dialog
 
@@ -190,19 +197,36 @@ Result: **25 PASS, 0 FAIL**, exit 0, Chromium at 1440×900.
 - With a real reason, only the target message is moderated; text is cleared,
   moderator and reason are stored, attachment path is cleared, and one
   `geegle_moderation_actions` row is recorded.
-- The author's already-open session shows `data-moderated="true"` without a
-  reload.
+- The author is at the latest message and sees this exact target before removal;
+  after removal, that target (not any moderated message) shows
+  `data-moderated="true"` and no longer contains the image, without a reload.
 - The target object is released and gone; a second picture and a control text
   message remain untouched.
 - The ordinary account is refused by the manager RPC and cannot delete the
   surviving picture.
 - `no page errors were raised`.
 
+**Root cause of the first final-head failure:** the isolated QA stack's
+`supabase_realtime` publication existed but listed no Geegle tables, so chat
+`postgres_changes` never fired. The database row, audit row, release queue and
+Storage were already correct; the author's page simply never learned about the
+update. The publication was restored to the migrations' intended membership
+(messages with the 0014 column list, conversations, members, pins, reactions,
+receipts, typing, notifications, invitations) with the QA-only, idempotent
+`scripts/run10-a1/ensure-realtime-publication.sql`. The harness also had a false
+positive: it counted *any* moderated element and used a menu-only signal. It now
+asserts the author is at the latest message, sees this target first, and gets
+this target's marker with the image gone. Pre-repair failure:
+`/tmp/run10a1-manager-debug2.log`; post-repair green:
+`/tmp/run10a1-final/manager.log` (25/25).
+
+A reader deliberately scrolled up is allowed to keep their place and get a badge
+instead of an in-place reload. The acceptance check covers the reader viewing the
+latest message; this limitation is not hidden as a pass.
+
 The success path is browser-exercised. The pending/failure copy is covered by a
 unit test (`managerRemovalNotice(true, 'pending')` never says “released”); a
 browser click-through with Storage stopped was **not** run.
-
-Log: `/tmp/run10a1-final-manager.log`.
 
 ## Database, migration and security gates
 
@@ -213,15 +237,30 @@ Log: `/tmp/run10a1-final-manager.log`.
 | Migration rehearsal | `bash scripts/run10/rehearsal.sh` | **15/15 PASS**, 28 migrations, exit 0 |
 | Storage round-trip | `bash scripts/run10/storage-rehearsal.sh` | **8/8 PASS**, exit 0 |
 | Schema gate, production | `check-schema-compat.mjs --catalog production-catalog.json` | **FAIL as expected:** 45 missing functions + 1 signature mismatch |
-| Schema gate, upgraded | `--catalog upgraded-catalog.json` | **PASS**, exit 0 |
+| Schema gate, upgraded | `--catalog upgraded-catalog.json` | **PASS**, exit 0; 48 functions/45 tables available |
 | 0027 ACL probes | `psql -f 0027...` | claim executable only by `service_role`; anon/authenticated refused |
 | 0028 red/green | audit before/after `psql -f 0028...` | red: 5 open trigger functions and empty reason accepted; green: 12 PASS/0 FAIL, reason `400` |
 
-Logs: `/tmp/run10a1-0028-audit-green.log`, `/tmp/run10a1-final-attdb.log`,
-`/tmp/run10a1-0028-rehearsal.log`, `/tmp/run10a1-final-storage-rehearsal.log`,
-`/tmp/run10a1-0028-audit-red.log`, `/tmp/run10a1-0028-manager-red.log`,
-`/tmp/run10a1-0028-manager-green2.log` (the pre-0028 audit/migrator logs are
+Logs: `/tmp/run10a1-final/security.log`, `/tmp/run10a1-final/attdb.log`,
+`/tmp/run10a1-final/rehearsal.log`, `/tmp/run10a1-final/storage-rehearsal.log`,
+`/tmp/run10a1-final/schema-production.log`,
+`/tmp/run10a1-final/schema-upgraded.log`, `/tmp/run10a1-0028-audit-red.log`,
+`/tmp/run10a1-0028-manager-red.log`, `/tmp/run10a1-0028-manager-green2.log`
+and `/tmp/run10a1-0028-audit-green.log` (the pre-0028 audit/migrator logs are
 `/tmp/run10a1-0027-apply6.log` and `/tmp/run10a1-final-security.log`).
+
+**Shared-QA contention:** worker B was active on the same isolated QA stack
+(`.run10b`, port 4319) during this pass. At one point B's renumbered migrations
+appeared in the shared QA ledger, re-granted
+`geegle_require_moderation_reader()` to `authenticated`, and removed
+`geegle_messages` from the Realtime publication. B's process ended; this
+candidate's `0027`/`0028` were re-applied to the shared QA database (not to B's
+branch) and the publication was restored with
+`scripts/run10-a1/ensure-realtime-publication.sql` (idempotent, run twice). The
+final manager **25/25**, security **12 PASS + 4 RLS notices**, and isolation
+**63/63** runs above are against that restored state. B remains unintegrated;
+its ledger names in the shared QA database are not this candidate's migration
+record. The clean rehearsal is the authoritative 28-migration chain.
 
 The 0026 review found no ownership, definer or search-path defect: 135 Geegle
 functions are `SECURITY DEFINER`, **0** lack a pinned `search_path`, **0** are
@@ -255,6 +294,14 @@ make a drifted upgrade safe.
   fault-injected; the genuine listing failure and the post-remove verification
   failure are. The outage preparation uses an author unsend, not a manager
   removal.
+- The isolated QA publication was repaired by hand to match the migrations; the
+  migrations only add tables when the platform-created publication already
+  exists. The owner should confirm production's `supabase_realtime` still lists
+  the five Geegle chat/social tables before rollout; no production query was run
+  in this pass.
+- A reader who has deliberately scrolled up does not reload the moderated
+  message in place; the app preserves their position and offers a badge. This is
+  a UI limitation, not covered by the manager acceptance check.
 - The app's local edge endpoint still serves the earlier function bundle; the
   candidate edge source was verified separately on `127.0.0.1:58330`, as noted
   in `unattended-release.md`.

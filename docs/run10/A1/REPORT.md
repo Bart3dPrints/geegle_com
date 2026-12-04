@@ -6,24 +6,27 @@ Production: `https://bartisawesome.livops.app` · Production Supabase:
 `oizdbkxnzwatytxcrvoo` (read-only, untouched)
 Isolated QA: `wkdlsaydqyymynoipmhl`
 
-Date: **3 December 2026**. Verified code head:
-`dceaacccc519556fef0a84e4329f17f429d8c31e` (the Run 10C.1 handoff merge on top
-of the A1 fixes); this documentation commit is the final PR head. No production
-schema, data, DNS, deployment or schedule was changed. No PR was merged or
-closed.
+Date: **3–4 December 2026**. Verified code head:
+`6e60494daaf40baf3a96d4740535f5dda0d60722` (the Run 10C.1 handoff merge plus
+the 0028 hardening and the released-row fix). The final PR head adds only the
+hardened manager harness, the QA-only realtime publication helper and this
+delivery record; the product code is unchanged from that SHA. No production schema, data, DNS, deployment or schedule
+was changed. No PR was merged or closed.
 
 ## 1. Scope and preservation
 
 Continued Run 10A only. Fetched `origin` and inspected the latest worker state;
 preserved the existing database, security, backup, rollback and integration work.
-Worker B (`run10/social-completion`, head `6b83196`) and worker D
-(`run10/library-appearance-performance`, head `62364ce`) were published after
-the earlier A1 pass. They were deliberately **not** merged here: B adds a
-competing migration `0026` and a grant that conflicts with `0027`/`0028`; D is
-frontend-only. Their handoff and the exact collision are in §12 and
-`remaining-gates.md`. Worker C's verified handoff was integrated at `dceaacc`
-(branch head `2630fdf`, including `e332eb5` and `2307924`); worker E was not
-otherwise active in this pass. The previous candidate
+Worker B (`run10/social-completion`, moved to `1c64368` from `6b83196`) and
+worker D (`run10/library-appearance-performance`, observed at `66e8926`, still
+active) were published after the earlier A1 pass. They were deliberately **not**
+merged here: B adds a competing migration `0026` and a grant that conflicts with
+`0027`/`0028`; D is frontend-only. Their handoff and the exact collision are in
+§12 and `remaining-gates.md`. Worker C's verified handoff was integrated at
+`dceaacc` (then head `2630fdf`, including `e332eb5` and `2307924`); C has since
+advanced to `a252385` with documentation/evidence-only commits after that
+handoff, so there is no new code to integrate. Worker E was not otherwise active
+in this pass. The previous candidate
 `65ce54e2e7469e8af3040d2ef72ed9730acc47c8` remains in history.
 
 The completed migrations `0023`–`0025`, the corrected per-function ACL model,
@@ -142,7 +145,8 @@ Legitimate authorized access is preserved in every case.
 
 ## 7. Manager dialog — VERIFIED (Chromium)
 
-`bun scripts/run10-a1/manager-dialog.mjs` → **25 PASS, 0 FAIL**, 1440×900.
+`bun scripts/run10-a1/manager-dialog.mjs` → **25 PASS, 0 FAIL**, 1440×900,
+re-run at `6e60494` after a real root-cause investigation.
 
 The real message menu and dialog show: ordinary member has no moderation action;
 manager action visible on another account's picture; empty reason blocks removal
@@ -154,9 +158,26 @@ account is refused by the manager RPC.
 
 The dialog also proves the server invariant: a whitespace-only or null reason is
 refused by the RPC (`400 reason_required`) and leaves the message unmoderated.
-The only browser-test fixture defect was the synthetic email local part; it was
-corrected in the harness (the app derives email from username). No frontend
-defect in the dialog was found.
+
+**The first final-head runs failed 24/25, and the failure was real.** The QA
+stack's `supabase_realtime` publication existed but contained **no Geegle
+tables**, so `postgres_changes` never delivered the moderation update to the
+author's open page even though the database, audit row and Storage release were
+correct. The harness also counted *any* `[data-moderated]` element and treated
+the absence of a menu-only button as proof, so an earlier run could pass without
+proving this update. The QA publication was repaired to the migrations' intended
+membership (messages with 0014's privacy column list, conversations, members,
+pins, reactions, receipts, typing, notifications, invitations), and the harness
+now asserts the author is at the latest message, sees this specific target before
+removal, and gets this target's marker with the image gone. Green log:
+`/tmp/run10a1-final/manager.log`; the root-cause diagnostics are
+`/tmp/run10a1-manager-debug3.log` and the pre-repair failure
+`/tmp/run10a1-manager-debug2.log`.
+
+No application frontend defect was found. A reader deliberately scrolled up is
+still allowed to keep their place and receive a badge instead of an in-place
+reload; that is a UI design limitation recorded in `verification.md`, not
+something this backend pass changed.
 
 ## 8. Migration 0026 review — VERIFIED, with repairs in 0027 and 0028
 
@@ -253,43 +274,58 @@ wrapper check (911 wrappers, 0 changed). One stale changelog assertion from C's
 older base was corrected to accept the real hosting merges #45/#46; those
 entries are now committed.
 
-B was **not** integrated. Its four commits (`5151db7`, `5e1ec3d`, `d34ff0a`,
-`6b83196`) add social/chat fixes and migration
-`0026_geegle_run10_social_integrity.sql`. That version collides with this
-candidate's `0026_geegle_run10_function_privileges.sql`; worse, B grants
+B was **not** integrated. It has advanced to `1c64368` (new commits `7553da2`,
+`1c64368` since the reviewed `6b83196`) and still adds social/chat fixes plus
+migration `0026_geegle_run10_social_integrity.sql`. That version collides with
+this candidate's `0026_geegle_run10_function_privileges.sql`; worse, B grants
 `geegle_require_moderation_reader()` to `authenticated`, which `0027` now closes.
 Merging it as-is would skip its schema on an upgraded ledger and reopen the
-helper. D's commits through `62364ce` (`b06b02f`, `b8fbe3a`, `89be5b3`, `62364ce`)
-are frontend appearance/library/tutorial work with no migration. Both branches
-are for a separate integration pass; no B/D change is claimed here.
+helper. D moved from `62364ce` to `66e8926` and remains active; its commits are
+frontend appearance/library/tutorial work with no migration. C advanced from
+`2630fdf` to `a252385` with docs/evidence only. All three branches are for a
+separate integration pass; no B/D change and no post-handoff C code is claimed
+here.
 
 ## 13. Independent audits
 
-Three focused independent reviews were run, each alone, against a frozen SHA:
+Three focused independent reviews were run this pass, each alone, against a
+frozen SHA, in addition to the earlier Run 10A reviews:
 
-1. **Database/authorization** at `2af705a`: confirmed that an ordinary account
-   could call `geegle_push_notification` and forge a notification, and that the
-   manager dialog always claimed a release. Both fixed in `9884ab6`; the
-   authenticated surface was reconciled and the forged call now fails.
-2. **Attachment concurrency/retry** at `9884ab6`: confirmed the released-path
-   orphan leak. Fixed in `eb9a983` with the red-green regression above.
-3. **Migration/backup/integration** at `eb9a983`: no current code defect; it
-   caught the stale PR/B-D handoff, which this documentation pass corrects.
+1. **Database/authorization** at `f028ace`: confirmed four trigger-only
+   functions remained executable by `authenticated` and that the manager RPC
+   accepted an empty reason. Fixed in `0028` (`d2e5998`) with a catalog-derived
+   audit check and a direct RPC regression; red/green logs
+   `/tmp/run10a1-0028-audit-red.log` and `-audit-green.log`.
+2. **Attachment concurrency/retry** at `d2e5998`: confirmed that a queue row
+   already marked `released` could be processed again and delete bytes
+   re-uploaded at the retired path, and that queue-update failures were ignored.
+   Fixed in `6e60494` with the idempotent released-row guard and
+   `record_update_failed`; red/green logs
+   `/tmp/run10a1-released-guard-red.log` (40 PASS, 2 FAIL) and
+   `-green.log` (42/42).
+3. **Migration/backup/integration** at `6e60494`: no migration, backup,
+   restore, rollback, manifest or ledger defect; 28-migration rehearsal 15/15
+   independently reproduced. It found the real manager update failure and the
+   harness false positive (fixed above), stale log citations (corrected in
+   `verification.md`) and stale worker heads (corrected here).
 
-All confirmed code findings were fixed and rechecked. Remaining owner/integration
-gates are in `remaining-gates.md`, not silently accepted.
+All confirmed code and evidence findings were fixed and rechecked. Remaining
+owner/integration gates are in `remaining-gates.md`, not silently accepted.
 
 ## 14. Final verification
 
 See `verification.md` for every command and count. Summary on this head:
 typecheck 0, lint 0 errors/3 warnings, **481 tests pass** (69 files, 8,106
-assertions), build `assets/index-vTAxa7k8.js`, **319.42 kB gzip**, presence
+assertions), build `assets/index-CuNLPYew.js`, **319.61 kB gzip**, presence
 **16/16**, races **42/42**, outage **20/20**, isolation **63/63**, manager dialog
 **25/25**, security audit **12 PASS + 4 RLS notices, 0 FAIL** (16 checks),
 attachment DB **10/10**, rehearsal **15/15** with **28/28** migrations, storage
-**8/8**, schema gate fails
-on today's production as expected and passes on the upgraded catalog. Cloudflare, Firebase,
-production deployment and the production schedule are not verified.
+**8/8**, schema gate fails on today's production as expected and passes on the
+upgraded catalog. The manager author-update check is now target-specific and green
+at `6e60494`; the earlier `menu-hidden` signal was a harness false positive.
+Cloudflare, Firebase, production deployment and the production schedule are not
+verified. Every count is from `/tmp/run10a1-final/*.log`; the QA publication
+repair is an isolated-environment fix, not a production change.
 
 ## 15. Delivery
 

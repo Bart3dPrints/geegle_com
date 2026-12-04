@@ -16,7 +16,7 @@ deployment, merge to main or production write was performed.
 |---|---|
 | Release branch | `run9/complete` (PR #43) |
 | Initial shared base | `cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059` (`run10/shared-base`) |
-| Worker branch integrated | `run10/player-cloud-saves` `2630fdf` (merge `dceaacc`; earlier `e332eb5`/`2307924`) |
+| Worker branch integrated | `run10/player-cloud-saves` `2630fdf` (merge `dceaacc`; branch later advanced to `a252385` with docs only) |
 | Main merged | `b136537` (PR #45 Firebase, PR #46 Cloudflare) on top of `6e175ef` (PR #44) |
 | Integration merges | `d47ce40` (cloud saves) and `81db929` (main hosting, PR #45/#46) |
 
@@ -35,7 +35,7 @@ are deliberately unintegrated and need a separate pass. See §7.
 | Typecheck | `bun run typecheck` | **0 errors** |
 | Lint | `bun run lint` | **0 errors**, 3 pre-existing fast-refresh warnings |
 | Unit tests | `bun test tests` | **481 pass, 0 fail**, 69 files, 8,106 assertions |
-| Build | `bun run build` | exit 0; entry **319.42 kB gzip** (`index-vTAxa7k8.js`) |
+| Build | `bun run build` | exit 0; entry **319.61 kB gzip** (`index-CuNLPYew.js`) |
 | Offline build | `bun run build:offline` | exit 0 |
 | Local build | `bun run build:local` | exit 0; classic-script rewrite applied |
 | EmulatorJS wrappers | `node scripts/apply-emulator-save-location.mjs --check` | **911 set, 0 to change**, 2,849 scanned |
@@ -108,9 +108,11 @@ The 10 database checks call the **real** author unsend RPC
 
 Run 10A.1 later verified the two-session race (42 checks), the genuine
 storage-listing failure (20 checks), unattended cleanup and the manager dialog
-(22 browser checks); see `docs/run10/A1/verification.md`. The candidate edge
-function was exercised from source on an isolated container; it was not
-deployed.
+(25 browser checks); see `docs/run10/A1/verification.md`. The isolated QA
+`supabase_realtime` publication had to be repaired to its intended table list
+before chat `postgres_changes` would deliver the manager update; that is a test
+environment repair, not a production change. The candidate edge function was
+exercised from source on an isolated container; it was not deployed.
 
 ## 5. Production compatibility and hosting
 
@@ -167,8 +169,8 @@ deployed.
   for the applications and the two-account save round trip. Its handoff states
   what remains **not verified**: a game-written battery save, a representative
   IndexedDB save, and the full save-management UI against two accounts.
-- `run10/social-completion` (head `6b83196`) and
-  `run10/library-appearance-performance` (head `62364ce`) exist on origin but are
+- `run10/social-completion` (head `1c64368`) and
+  `run10/library-appearance-performance` (observed at `66e8926`, still active) exist on origin but are
   deliberately not merged. B's migration `0026_geegle_run10_social_integrity`
   collides with this candidate's `0026` and reopens
   `geegle_require_moderation_reader` to `authenticated`; D is frontend-only.
@@ -198,7 +200,7 @@ deployed.
 |---|---|
 | Shared base, conflict resolution, typecheck/build, publish | **VERIFIED** (`cc2a1d8`; later merges on the same branch) |
 | Preserve PR #44 / Run 9 / Run 8 / owner save work | **VERIFIED** by merge content, tests and migrations |
-| Worker integration | **VERIFIED** for `run10/player-cloud-saves` through `2630fdf` (merge `dceaacc`); B `6b83196` and D `62364ce` exist but are deliberately unintegrated (B's migration `0026` collides) |
+| Worker integration | **VERIFIED** for `run10/player-cloud-saves` through `2630fdf` (merge `dceaacc`; later `a252385` is docs only); B `1c64368` and D `66e8926` exist but are deliberately unintegrated (B's migration `0026` collides) |
 | Authenticated QA with disposable accounts | **VERIFIED**; A1 ran presence, API isolation, attachment races and the manager dialog |
 | Production reconciliation of 37 functions | **VERIFIED** read-only |
 | Production-specific hotfix preserved | **VERIFIED** (`geegle_verify_entry_password`) |
