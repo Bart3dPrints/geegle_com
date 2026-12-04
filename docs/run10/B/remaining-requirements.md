@@ -17,8 +17,8 @@ Production Supabase `oizdbkxnzwatytxcrvoo` was not touched.
 | Root cause of the old filtered/unfiltered behaviour investigated | VERIFIED | Realtime 2.177.1 enforces RLS per row; filtered `postgres_changes` still delivered nothing while an unfiltered channel delivered a foreign notification row. Documented in the README and `realtime-probe-before.log`. |
 | No `geegle_%` table remains in `supabase_realtime` | VERIFIED | `0028` applied; probe asserts `pg_publication_tables` has zero `geegle_%` rows; `grants.log` `published geegle tables=0`. |
 | Client no longer subscribes to `postgres_changes` | VERIFIED | `src/lib/chat.ts` and `src/lib/friends.ts` contain no `postgres_changes`; only private hint channels. |
-| Three independent accounts; C is not a participant | VERIFIED | Probe A/B/C accounts, C refused/denied on every private surface. |
-| Message creation, edit, unsend, moderation, membership, reactions, typing, receipts | VERIFIED | 37/37 raw-frame checks; zero table frames; zero foreign rows. |
+| Three independent accounts; C is not a participant | VERIFIED | Probe A/B/C/D accounts, C refused/denied on every private surface. |
+| Message creation, edit, unsend, moderation, membership, reactions, typing, receipts | VERIFIED | 42/42 raw-frame checks; zero Geegle table frames; zero foreign rows; a published control table produces a real table frame first. |
 | Friend requests, friendships, notifications | VERIFIED | Topic joins/refusals and direct reads covered; C received no relationship metadata. |
 | Account switching / reconnect / expired session | VERIFIED | Probe reconnects with a fresh session, repeats refusals; expired token cannot join. |
 | Malicious direct subscriptions, forged topic naming another user | VERIFIED | Join refused; a unique topic name is not authorization. |
@@ -90,7 +90,7 @@ Production Supabase `oizdbkxnzwatytxcrvoo` was not touched.
 | Mention notifications | VERIFIED | `0 -> 1` mention category row after an actual send. |
 | Delivery and read-receipt transitions | VERIFIED | 66 suite: Seen receipt, concurrent acknowledgements, mark-read. |
 | Offline/reconnect recovery | VERIFIED | Offline recipient receives the message after reconnect. |
-| Messages arriving during subscription setup | VERIFIED | Reconnect/offline test; polling reconciles on return. |
+| Messages arriving during subscription setup | IMPLEMENTED BUT UNVERIFIED | The reconnect test covers a message sent while offline, not an insert between the initial read and the hint join. |
 | Simultaneous sends | VERIFIED | Both participants see both messages. |
 | Switching conversations during pending requests | VERIFIED | Delayed-response test; last selection wins. |
 
@@ -127,7 +127,7 @@ Production Supabase `oizdbkxnzwatytxcrvoo` was not touched.
 | Requirement | Status | Evidence |
 | --- | --- | --- |
 | Long history does not grow request loops | VERIFIED | 150-row history: 2 s beat reads one newest page; 6 s beat reconciles the loaded window only. |
-| Several conversations | VERIFIED | List/overview 10 s beat independent of thread size. |
+| Several conversations | IMPLEMENTED BUT UNVERIFIED | The list/overview beat is measured with the public room and one DM open, but no second thread was opened in the measurement. |
 | Multiple sessions | VERIFIED | Per-session cost bounded; hidden sessions issue zero requests. |
 | Rapid activity | VERIFIED | 10 sends → 6 thread reads/8 s, 10 unread reads, no storm. |
 | Hidden tab / background | VERIFIED | 0 thread/list/unread reads in 20 s hidden. |

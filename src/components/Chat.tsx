@@ -881,6 +881,8 @@ export function Chat({
   // change in that case, so receipts are re-sent without polling on refocus.
   const lastMessageId = messages.length ? messages[messages.length - 1]?.id ?? '' : '';
   const threadTicket = useRef(0);
+  const threadBeatInFlight = useRef(false);
+  const reconcileInFlight = useRef(false);
   const typingSentAt = useRef(0);
 
 
@@ -958,6 +960,9 @@ export function Chat({
     const top = element?.scrollTop ?? 0;
     const ticket = ++threadTicket.current;
     const result = await loadMessages(id, null, 30);
+    // A reconcile that started for an older selection must not clear the
+    // conversation the reader has switched to since.
+    if (ticket !== threadTicket.current) return;
     if (!result.ok) {
       dropUnreadableConversation(result.error ?? null);
       return;
@@ -974,6 +979,7 @@ export function Chat({
     for (let page = 0; page < pageLimit && rows.length === 30 && oldestLoaded; page += 1) {
       if (!rows[0] || compareMessages(rows[0], oldestLoaded) <= 0) break;
       const older = await loadMessages(id, { createdAt: rows[0].createdAt, id: rows[0].id }, 30);
+      if (ticket !== threadTicket.current) return;
       if (!older.ok) break;
       if (!older.data?.length) {
         completeHistory = true;
@@ -1039,8 +1045,12 @@ export function Chat({
       const element = threadRef.current;
       if (!element || element.getClientRects().length === 0) return;
       const current = stateRef.current;
+      if (threadBeatInFlight.current) return;
       if (current.selectedId && current.loadedId === current.selectedId) {
-        void loadThread(current.selectedId);
+        threadBeatInFlight.current = true;
+        void loadThread(current.selectedId).finally(() => {
+          threadBeatInFlight.current = false;
+        });
       }
     }, 2_000);
     return () => window.clearInterval(timer);
@@ -1065,11 +1075,15 @@ export function Chat({
         void loadPinnedMessages(current.selectedId).then(setPinnedList);
       }
       if (
+        reconcileInFlight.current === false &&
         current.selectedId &&
         current.loadedId === current.selectedId &&
         current.messages.length > 30
       ) {
-        void reconcileThread(current.selectedId);
+        reconcileInFlight.current = true;
+        void reconcileThread(current.selectedId).finally(() => {
+          reconcileInFlight.current = false;
+        });
       }
     }, 6_000);
     return () => window.clearInterval(timer);

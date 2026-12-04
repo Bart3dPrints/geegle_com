@@ -517,7 +517,6 @@ try {
     });
     await openChat(b.page);
     const publicRow = b.page.locator('[data-conversation-kind="public"]').first();
-    const dmRow = b.page.locator(`[data-conversation="${dmD}"]`).first();
     await publicRow.click({ force: true });
     await b.page.waitForTimeout(300);
     await b.page.locator(`[data-conversation="${dmD}"]`).first().click({ force: true });

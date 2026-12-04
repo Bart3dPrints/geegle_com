@@ -18,6 +18,7 @@
 // Exits non-zero when an unauthorized payload is observed.
 
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { WebSocket } from 'ws';
 
 const env = {};
@@ -39,6 +40,7 @@ if (/oizdbkxnzwatytxcrvoo/.test(API)) {
 }
 
 const results = [];
+const observedTableFrames = [];
 let leaks = 0;
 function check(name, ok, detail = '') {
   results.push({ name, ok, detail });
@@ -70,6 +72,20 @@ async function api(path, { method = 'GET', token = ANON, key = ANON, body } = {}
 }
 
 const rpc = (token, fn, args = {}) => api(`/rest/v1/rpc/${fn}`, { method: 'POST', token, body: args });
+
+const DB_CONTAINER = process.env.QA_DB_CONTAINER || 'supabase_db_geegle-run8-qa';
+function sql(query) {
+  return execFileSync(
+    'docker',
+    ['exec', '-i', DB_CONTAINER, 'psql', '-U', 'postgres', '-d', 'postgres', '-qAt', '-c', query],
+    { encoding: 'utf8' },
+  ).trim();
+}
+function publishedGeegleTables() {
+  return Number(
+    sql("select count(*) from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename like 'geegle\\_%'"),
+  );
+}
 
 const stamp = Date.now().toString(36);
 const password = `Run10b1-${stamp}-Auth1`;
@@ -103,6 +119,18 @@ async function account(label) {
 
 // --- raw Realtime ---------------------------------------------------------
 
+// A `postgres_changes` delivery, as opposed to a `system` error frame that says
+// the table is not in the publication (which is the expected negative result).
+function isTablePayload(frame) {
+  const payload = frame.payload ?? {};
+  return (
+    frame.event === 'postgres_changes' ||
+    Boolean(payload.table) ||
+    Boolean(payload.record) ||
+    ['INSERT', 'UPDATE', 'DELETE'].includes(payload.type)
+  );
+}
+
 function connect(token) {
   const url = `${API.replace(/^http/, 'ws')}/realtime/v1/websocket?apikey=${encodeURIComponent(ANON)}&vsn=1.0.0`;
   const socket = new WebSocket(url);
@@ -130,8 +158,12 @@ function connect(token) {
       }
       return;
     }
-    if (frame.event === 'broadcast') {
-      frames.push({ broadcast: frame.payload, at: Date.now() });
+    // Record every non-reply frame. A `postgres_changes` payload is not a
+    // broadcast, so the old handler silently discarded exactly the frame this
+    // probe exists to catch.
+    frames.push({ event: frame.event, payload: frame.payload, at: Date.now() });
+    if (isTablePayload(frame) && JSON.stringify(frame.payload ?? {}).includes('geegle_')) {
+      observedTableFrames.push({ event: frame.event, payload: frame.payload, at: Date.now() });
     }
   });
 
@@ -205,10 +237,16 @@ async function noTablePayload({ name, token, table, filter, perform }) {
     if (perform) await perform();
     await sleep(2500);
     const frames = client.frames.slice();
+    const leaks = frames.filter(isTablePayload);
+    const absence = frames.filter((frame) =>
+      JSON.stringify(frame.payload ?? {}).includes('Unable to subscribe'),
+    );
     check(
       name,
-      frames.length === 0,
-      `${frames.length} frame(s)${frames.length ? `: ${JSON.stringify(frames).slice(0, 600)}` : ''}`,
+      leaks.length === 0,
+      leaks.length
+        ? `${leaks.length} table payload(s): ${JSON.stringify(leaks).slice(0, 600)}`
+        : `${absence.length} explicit not-published frame(s), 0 table payload(s)`,
     );
   } finally {
     client.close();
@@ -254,6 +292,44 @@ if (!sent.ok) throw new Error(`send failed: ${JSON.stringify(sent.data)}`);
 const messageId = sent.data?.messageId;
 
 const send = (token, body) => rpc(token, 'geegle_chat_send', { p_conversation: dm, p_body: body, p_reply_to: null });
+
+// The negative checks below only mean something if this listener can observe a
+// published table at all. Publish one disposable, non-Geegle table with no
+// private data, insert into it, require a frame naming it, then drop it.
+console.log('# 0. Positive control: the listener can observe a published table');
+const controlTable = 'probe_realtime_control';
+const controlClient = connect(C.token);
+try {
+  sql(`drop table if exists public.${controlTable}`);
+  sql(`create table public.${controlTable} (id integer primary key, note text)`);
+  sql(`grant select on public.${controlTable} to authenticated`);
+  sql(`alter publication supabase_realtime add table public.${controlTable}`);
+  // Realtime caches publication membership; give it a beat to notice the new
+  // table before joining, otherwise the control would fail for the wrong reason.
+  await sleep(12000);
+  const joined = await controlClient.join(
+    `probe:${stamp}:control`,
+    [{ event: '*', schema: 'public', table: controlTable }],
+  );
+  check('a published control table accepts a postgres_changes subscription', joined.status === 'ok', joined.status);
+  await api(`/rest/v1/${controlTable}`, {
+    method: 'POST',
+    token: SERVICE,
+    key: SERVICE,
+    body: { id: 1, note: `control-${stamp}` },
+  });
+  let seen = null;
+  for (let attempt = 0; attempt < 40 && !seen; attempt += 1) {
+    await sleep(250);
+    seen = controlClient.frames.find((frame) => isTablePayload(frame)) ?? null;
+  }
+  check('the control insert arrives as an observable table frame', Boolean(seen),
+    seen ? JSON.stringify(seen.payload).slice(0, 180) : 'no frame');
+} finally {
+  controlClient.close();
+  sql(`drop table if exists public.${controlTable}`);
+}
+check('no Geegle table is in the Realtime publication', publishedGeegleTables() === 0, `${publishedGeegleTables()} published`);
 
 console.log('# 1. No Geegle table reaches account C (an uninvolved account)');
 await noTablePayload({
@@ -379,8 +455,8 @@ const requestedAt = Date.now();
 const request = await rpc(C.token, 'geegle_send_friend_request', { p_recipient: A.id });
 check('a real friend request is accepted by the server', request.ok, `status ${request.status}`);
 await sleep(2500);
-const hints = hintClient.frames.filter((frame) => frame.broadcast?.event === 'geegle_notification');
-const payload = hints[0]?.broadcast?.payload;
+const hints = hintClient.frames.filter((frame) => frame.payload?.event === 'geegle_notification');
+const payload = hints[0]?.payload?.payload;
 check('A receives one private notification hint', hints.length === 1, `${hints.length} hint(s)`);
 check(
   'the hint carries timing only (no user, conversation, message or body)',
@@ -421,8 +497,8 @@ const socialAt = Date.now();
 const socialRequest = await rpc(D.token, 'geegle_send_friend_request', { p_recipient: A.id });
 check('a real friend request from a fourth account is accepted', socialRequest.ok, `status ${socialRequest.status}`);
 await sleep(2500);
-const socialHints = socialClient.frames.filter((frame) => frame.broadcast?.event === 'geegle_social');
-const socialPayload = socialHints[0]?.broadcast?.payload;
+const socialHints = socialClient.frames.filter((frame) => frame.payload?.event === 'geegle_social');
+const socialPayload = socialHints[0]?.payload?.payload;
 check('A receives one private social hint', socialHints.length === 1, `${socialHints.length} hint(s)`);
 const socialRequestId = socialRequest.data?.requestId ?? socialRequest.data?.id ?? null;
 check(
@@ -486,6 +562,11 @@ for (const table of [
     `status ${read.status}, ${rows.length} row(s), ${foreign.length} foreign`,
   );
 }
+
+check('no Geegle table frame was observed by any probe socket', observedTableFrames.length === 0,
+  `${observedTableFrames.length} table frame(s)`);
+check('the publication is still free of Geegle tables after the probe', publishedGeegleTables() === 0,
+  `${publishedGeegleTables()} published`);
 
 console.log(`\n${leaks === 0 ? 'SECURE' : 'LEAK'}  ${results.length - leaks}/${results.length} checks passed`);
 process.exit(leaks === 0 ? 0 : 1);

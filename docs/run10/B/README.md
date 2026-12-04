@@ -2,7 +2,8 @@
 
 Branch: `run10/social-completion` (worktree `.run10b`).
 Base: `65ce54e2e7469e8af3040d2ef72ed9730acc47c8` (`origin/run9/complete`, PR #43).
-Final head: the SHA in the delivery message and `git log -1` on this branch.
+Final head: `0403e6f` (the checkpoint in this file); later audit fixes are on the
+same branch and the delivery message names the final SHA.
 
 Status vocabulary: **VERIFIED**, **IMPLEMENTED BUT UNVERIFIED**, **FAILED**,
 **BLOCKED**. Production Supabase (`oizdbkxnzwatytxcrvoo`) was not modified,
@@ -12,7 +13,7 @@ deployed to or re-verified. PR #43 was not merged.
 
 | Check | Result |
 | --- | --- |
-| Raw WebSocket privacy probe (`scripts/qa/run10b1-realtime-probe.mjs`) | **37/37 SECURE, exit 0** |
+| Raw WebSocket privacy probe (`scripts/qa/run10b1-realtime-probe.mjs`) | **42/42 SECURE, exit 0** (positive control sees a real table frame) |
 | Forward removal + stale selection (`run10b1-privacy.mjs`) | **21/21 PASS, exit 0** |
 | Private attachments (`run10b1-attachments.mjs`) | **21/21 PASS, exit 0** |
 | Account and profile (`run10b1-accounts.mjs`) | **19/19 PASS, exit 0** |
@@ -23,7 +24,7 @@ deployed to or re-verified. PR #43 was not merged.
 | Unit suite (`bun test tests`) | **473 pass, 1 skip, 0 fail** |
 | TypeScript (`tsc --noEmit -p tsconfig.app.json`) | exit 0 |
 | ESLint (every touched source file and new harness) | exit 0 |
-| Production build (`vite build`, isolated env) | exit 0, 319.60 kB gzip entry |
+| Production build (`vite build`, isolated env) | exit 0, 319.84 kB gzip entry |
 | Migration manifest probes (all migrations) | **63/63 true** |
 | Migration ledger | 28 rows, 28 distinct, max `0028` |
 
@@ -56,14 +57,17 @@ Every displayed message, member, receipt or relationship is re-read through the
 same RLS-scoped RPC as first paint. RLS was not weakened. If a deployment has no
 Realtime service, the polling backstops below still reconcile.
 
-`scripts/qa/run10b1-realtime-probe.mjs` creates three disposable accounts, opens
+`scripts/qa/run10b1-realtime-probe.mjs` creates four disposable accounts, opens
 the actual WebSocket, and inspects raw frames — not the rendered UI. It covers a
 private DM between A and B with C outside it: message creation, edit, unsend,
 moderation, membership removal, reactions, typing, receipts, friend requests,
 friendships and notifications. It also opens malicious direct subscriptions to
-the same topics and to a forged topic naming another account. Result: **37/37
-SECURE, zero table frames, zero foreign rows**, 27–28 ms hint latency, and every
-direct table read by C denied or empty.
+the same topics and to a forged topic naming another account. Result: **42/42 SECURE, zero Geegle table frames, zero foreign rows**, 27–28 ms
+hint latency, and every direct table read by C denied or empty. The probe first
+publishes one disposable non-Geegle control table, requires a real
+`postgres_changes` frame naming it, then drops it — so the listener is proven
+capable of seeing a table payload before the negative checks run. It also reads
+`pg_publication_tables` directly and fails if any `geegle_%` row is published.
 
 ## What else changed
 

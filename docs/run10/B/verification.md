@@ -12,7 +12,7 @@ Final branch SHA: the SHA in the delivery message and `git rev-parse HEAD` on
 
 | Command | Outcome |
 | --- | --- |
-| `node scripts/qa/run10b1-realtime-probe.mjs` | **37/37 SECURE, exit 0**; zero table frames; direct reads denied/empty |
+| `node scripts/qa/run10b1-realtime-probe.mjs` | **42/42 SECURE, exit 0**; positive control observed a real table frame; zero Geegle table frames; direct reads denied/empty |
 | `node scripts/qa/run10b1-privacy.mjs http://127.0.0.1:4319` | **21/21 PASS, exit 0** |
 | `node scripts/qa/run10b1-attachments.mjs http://127.0.0.1:4319` | **21/21 PASS, exit 0** |
 | `node scripts/qa/run10b1-accounts.mjs http://127.0.0.1:4319` | **19/19 PASS, exit 0** |
@@ -22,7 +22,7 @@ Final branch SHA: the SHA in the delivery message and `git rev-parse HEAD` on
 | `bun test tests/presence-identity.test.mjs` | **6/6 PASS, exit 0** |
 | `npx tsc --noEmit -p tsconfig.app.json` | exit 0 |
 | `npx eslint <touched sources and all new harnesses>` | exit 0 |
-| `vite build --outDir dist-qa --emptyOutDir` (isolated env) | exit 0; `index-CI43XNwO.js` 1,143.84 kB / **319.83 kB gzip** |
+| `vite build --outDir dist-qa --emptyOutDir` (isolated env) | exit 0; `index-XGC7qEAL.js` 1,143.84 kB / **319.84 kB gzip** |
 | `docker exec … psql < scripts/qa/run10b-purge-probe.sql` | 3 PASS + cleanup, exit 0 |
 | Migration manifest, all 63 probes | **63/63 true** (`migration-manifest.log`) |
 | Migration ledger | 28 rows, 28 distinct, max `0028` |
@@ -48,7 +48,7 @@ post-check ok: private social hint triggers installed
 ```
 
 Publication membership was audited after the final `0028` application and again
-after the 37-check probe: **0** `geegle_%` tables in `supabase_realtime`.
+after the 42-check probe: **0** `geegle_%` tables in `supabase_realtime`.
 
 One earlier check found 11 Geegle tables back in the publication (a pre-existing
 local fixture from outside this branch's migration list had re-added them). The
@@ -59,7 +59,10 @@ is recorded because it shows the check is not vacuous.
 
 `realtime-probe-after.log` — A and B share a private DM, C is not a participant.
 Both the application's ordinary subscriptions and malicious direct subscriptions
-were opened, and raw WebSocket frames were inspected (not rendered UI):
+were opened, and raw WebSocket frames were inspected (not rendered UI). A
+disposable non-Geegle control table is published, inserted into, and must arrive
+as a real `postgres_changes` frame before the negative checks, so a listener that
+cannot see table frames fails instead of reporting SECURE:
 
 - zero `postgres_changes` table frames for messages, conversations, members,
   reactions, receipts, typing, notifications, friend requests or friendships;
@@ -88,6 +91,11 @@ Hidden 20s: 0 thread, 0 list, 0 unread
   NOT SUPPORTED in `remaining-requirements.md` and not counted as a pass.
 - Hosted/production Realtime isolation is **BLOCKED**: only the isolated stack
   was tested. Production was not deployed to or migrated.
+- The audit found that a failing `reconcileThread` could clear a newly selected
+  conversation; the ticket guard is now checked after every await in that path,
+  and the 2 s fast beat no longer stacks overlapping reads. This specific
+  reconcile-failure race is **IMPLEMENTED BUT UNVERIFIED** by a browser test; the
+  existing delayed-response test covers the `loadThread` path.
 - The one-hour edit limit was exercised by an aged row inserted as the service
   role, because the schema forbids backdating `created_at`; the authenticated
   edit RPC is the code under test and returned `edit_window_expired`.

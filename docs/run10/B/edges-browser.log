@@ -17,8 +17,8 @@ PASS  a mention produces a mention notification  (0->1)
 PASS  a muted mention category produces no new mention notification  (saved=200 1->1)
 PASS  a message sent while the reader is offline appears after reconnect
 PASS  simultaneous sends reach both participants  (A=true B=true)
-PASS  the last selected conversation wins over a delayed thread response  (title=eDmx8brx7v dm=1 publicLeak=0)
-PASS  an invited account can refuse and does not join the group  (invite=200 {"status":"invited","messageId":"a9f7d2e6-a003-45bb-81dd-520f3f825820","invitationId":"bad12658-c24f-4598-a616-1601b977a refuse=200 {"status":"declined"})
+PASS  the last selected conversation wins over a delayed thread response  (title=eDmx8cmx4z dm=1 publicLeak=0)
+PASS  an invited account can refuse and does not join the group  (invite=200 {"status":"invited","messageId":"7dce90e5-53b5-4970-98e3-c7630ccaf993","invitationId":"59346cc3-cb56-4e09-b58b-586734177 refuse=200 {"status":"declined"})
 PASS  group invitation cancellation is not offered by the current interface (documented limitation)
 PASS  no unexpected page error during the edge run
 
