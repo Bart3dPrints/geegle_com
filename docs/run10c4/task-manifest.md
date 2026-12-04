@@ -24,8 +24,9 @@ Status as of the GUST integration commit `e93b7ea` plus this documentation commi
 | 18 | Local static build browser test | **not done** | Build passes; browser check not rerun. |
 | 19 | Separate game origin isolation | **partial** | Opaque sandbox blocks parent storage/top navigation; not a separate origin. |
 | 20 | Full final regression suite | done | 477 pass, 6 skip, 0 fail; typecheck 0; lint 0 errors; build 0. |
-| 21 | Independent audit | pending | Run after this commit; fix confirmed defects. |
-| 22 | Push branch and prepare PR #43 | pending | Push only after audit fixes; never merge PR #43. |
+| 21 | GUST launch performance | done | Player shell 44–70 ms, request 44–70 ms, warm shell 658–659 ms on 4× CPU / Fast 3G; `PERFORMANCE.md`. |
+| 22 | Independent audit | pending | Run after this commit; fix confirmed defects. |
+| 23 | Push branch and prepare PR #43 | pending | Push only after audit fixes; never merge PR #43. |
 
 ## External dependencies
 

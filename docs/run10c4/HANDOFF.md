@@ -5,6 +5,7 @@
 * Branch: `run10/player-cloud-saves`
 * Starting remote commit: `d9708b96ca057db45a0376388154e458034335cb`
 * GUST integration commit: `e93b7ea7b9c7820c483dd55925e77eb69cfa6bf4`
+* GUST launch performance commit: `2003db96d8196dcc9c15ddcbb5c1acc22b458a4b`
 * Final documentation head: see `git log -1` after this commit.
 * PR #43 integration branch: `run9/complete`, last verified head
   `65ce54e2e7469e8af3040d2ef72ed9730acc47c8` — **not merged by this session**.
@@ -19,6 +20,9 @@
   4/4 destinations rendered, opaque origin, no parent storage or top navigation.
 * Checks: typecheck 0, lint 0 errors, full suite 477 pass / 6 skip / 0 fail,
   production build 0, focused Node GUST test 7 pass.
+* Launch timing on 4× CPU / Fast 3G: player shell 44–70 ms (was 329 ms), application
+  request 44–70 ms (was 251 ms), GUST shell body 658–659 ms warm. See
+  `PERFORMANCE.md` and `load-timing.json`; WISP and destination latency remain external.
 
 ## What is not ready
 
@@ -45,6 +49,7 @@ bun test tests
 bun run build
 git checkout -- src/data/changelog.json
 node scripts/qa/run10c3-gust-integration.mjs
+GEEGLE_QA_USER=... GEEGLE_QA_PASSWORD=... GEEGLE_PERF_RUNS=2 node scripts/qa/run10c4-load-timing.mjs
 ```
 
 The browser harness needs the isolated QA Supabase credentials in the local, untracked

@@ -78,7 +78,25 @@ The build reports the existing warning that the main Vite chunk is larger than 5
 new failing build, type or lint error was introduced. `src/data/changelog.json` is regenerated
 by the build and was reverted, not committed, because it is an unrelated generated artifact.
 
-## 4. Preserved prior work
+## 4. Launch performance checkpoint
+
+After the GUST integration, the owner reported slow card launches. The measured change is in
+`docs/run10c4/PERFORMANCE.md` and the raw four runs are in `docs/run10c4/load-timing.json`.
+
+On Chromium with 4× CPU throttling and Fast 3G:
+
+* player shell: **329 ms cold before → 44–70 ms after**;
+* application request: **251 ms → 44–70 ms**;
+* GUST shell body: **1,050 ms cold before → 826–1,093 ms cold**, **658–659 ms warm**.
+
+Root causes were the lazy player chunk being fetched only after the click and an extra
+uncached `HEAD` of the whole 3.6 MB bundled document on every launch. The probe now runs
+only for remote destinations (bounded to 4 seconds), and only the small player chunk is
+prefetched after the library paints. The sandbox, card IDs, artwork, WISP relay selection and
+licences are unchanged. WISP and the destination's own JavaScript remain external
+bottlenecks, so the shell target is measured separately from in-game destination latency.
+
+## 5. Preserved prior work
 
 This change is limited to the application launch path, the catalogue and the matching tests.
 It does not alter the save adapter, Supabase schema or migrations, chat, notifications,
@@ -95,7 +113,7 @@ place:
 * Krillion Daily/Unlimited scoring and round progression;
 * minimal player fullscreen, exit, reopen and Back controls.
 
-## 5. Remaining Run 10C work — not claimed as done
+## 6. Remaining Run 10C work — not claimed as done
 
 These are **not** completed by this session and must not be counted as passes:
 
@@ -125,7 +143,7 @@ These are **not** completed by this session and must not be counted as passes:
 
 Production was not modified, deployed or merged. PR #43 was not merged.
 
-## 6. Handoff to worker A
+## 7. Handoff to worker A
 
 The branch is ready for the final PR once the documentation commit is pushed. Worker A should:
 
