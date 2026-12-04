@@ -106,7 +106,7 @@ The 10 database checks call the **real** author unsend RPC
 8. the backlog is manager-only; ordinary accounts cannot requeue;
 9. a manager requeue makes the row due again.
 
-Run 10A.1 later verified the two-session race (40 checks), the genuine
+Run 10A.1 later verified the two-session race (42 checks), the genuine
 storage-listing failure (20 checks), unattended cleanup and the manager dialog
 (22 browser checks); see `docs/run10/A1/verification.md`. The candidate edge
 function was exercised from source on an isolated container; it was not
@@ -206,7 +206,7 @@ deployed.
 | Backup/restore/rollback tooling | **VERIFIED** in isolation (15/15 + 8/8) |
 | Controlled failure + committed-defect rollback with ledger | **VERIFIED** in isolation |
 | Migration matrix (clean, prod-shaped, data, legacy, failure, rollback) | **VERIFIED** (28/28, 15/15) |
-| Attachment completion/backoff/requeue/real RPC paths | **VERIFIED** at database level (10/10); A1 adds 40 race checks, 20 outage checks and 25 manager-dialog checks |
+| Attachment completion/backoff/requeue/real RPC paths | **VERIFIED** at database level (10/10); A1 adds 42 race checks, 20 outage checks and 25 manager-dialog checks |
 | Frontend/schema compatibility guard | **VERIFIED** for names, tables and literal argument counts (fails on production with 46 incompatibilities, passes on upgrade); columns/dynamic params not covered |
 | Security: grants, RLS, definer paths, storage-policy catalog, save-read/manager/anon behavior | **VERIFIED** (16/16); A1 adds 63 real-API/Storage isolation checks including expired sessions |
 | Firebase deployment | **IMPLEMENTED BUT UNVERIFIED** (config inspected, install dry-run; the workflow now runs the production-env gate, but secrets/hosted deploy were not exercised) |

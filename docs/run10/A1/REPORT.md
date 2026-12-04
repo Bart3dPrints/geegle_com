@@ -51,9 +51,9 @@ the QA database on 58322, and the unit suite's global presence cleanup could
 remove the row mid-run. The harness now requires the QA URL and waits, bounded,
 for the tab's own heartbeat. No product presence code was changed.
 
-## 3. Attachment race safety — VERIFIED, with two fixed defects
+## 3. Attachment race safety — VERIFIED, with three fixed defects
 
-`bun scripts/run10-a1/attachment-races.mjs` → **40 PASS, 0 FAIL** after both
+`bun scripts/run10-a1/attachment-races.mjs` → **42 PASS, 0 FAIL** after all three
 fixes. Independent author/manager/friend/outsider sessions and real RPC/Storage
 calls.
 
@@ -76,11 +76,23 @@ refuses **any** path with a release record, pending or historical; the name is
 retained for migration stability. Logs: `/tmp/run10a1-races-red2.log` (HTTP 200)
 and `/tmp/run10a1-races-green2.log` (40/40).
 
+**Defect 3, released-row reprocessing (red, then green):** a queue row already
+marked `released` was not terminal. Releasing it again listed and deleted bytes
+that had been re-uploaded at the retired path, contradicting the queue policy,
+and the failure-record updates ignored their own database errors. The edge
+function now returns an idempotent `already: true` success for a released row
+before touching Storage, and fails closed with `record_update_failed` if a queue
+update cannot be recorded. Logs: `/tmp/run10a1-released-guard-red.log` (40 PASS,
+2 FAIL) and `/tmp/run10a1-released-guard-green.log` (42/42).
+
 ## 4. Storage-listing failure — VERIFIED (genuine outage)
 
 `bash scripts/run10-a1/storage-failure.sh` → **20 checks across prepare/failure/
-recover, 0 failed**, exit 0. The script stops the real QA Storage container
-(HTTP 503); it does not change a database flag.
+recover, 0 failed**, exit 0, re-run at the final code head. The script stops the
+real QA Storage container (HTTP 503); it does not change a database flag. The
+prepared row is an author unsend; the manager-removal path is proven separately
+by the race suite and the dialog, but the outage preparation itself was not
+re-run through a manager removal.
 
 It proves: fail-closed listing, no false `released`, retained path/message/
 conversation/recovery fields, bounded retry time, attempt increment, accurate
@@ -272,7 +284,7 @@ gates are in `remaining-gates.md`, not silently accepted.
 See `verification.md` for every command and count. Summary on this head:
 typecheck 0, lint 0 errors/3 warnings, **481 tests pass** (69 files, 8,106
 assertions), build `assets/index-vTAxa7k8.js`, **319.42 kB gzip**, presence
-**16/16**, races **40/40**, outage **20/20**, isolation **63/63**, manager dialog
+**16/16**, races **42/42**, outage **20/20**, isolation **63/63**, manager dialog
 **25/25**, security audit **12 PASS + 4 RLS notices, 0 FAIL** (16 checks),
 attachment DB **10/10**, rehearsal **15/15** with **28/28** migrations, storage
 **8/8**, schema gate fails

@@ -357,6 +357,17 @@ async function main() {
   check('a path with a released record cannot back a new message', !releasedReuse.ok, `status ${releasedReuse.status} ${String(releasedReuse.data?.message ?? '')}`);
   check('the refused reuse leaves the re-uploaded bytes for the uploader', await objectExists(simultaneous.path));
   check('the refused reuse does not reopen the released row', (await releaseRows(simultaneous.path))[0]?.status === 'released');
+
+  // 3c. A released row is terminal. Releasing it again must not sweep Storage
+  // for a retired path; the re-uploaded probe bytes must survive.
+  const retiredRelease = await release(ctx.author.token, { path: simultaneous.path });
+  check(
+    'a released queue row is idempotent and reports already-released',
+    retiredRelease.status === 200 && retiredRelease.body?.released === true && retiredRelease.body?.already === true,
+    `${retiredRelease.status} ${JSON.stringify(retiredRelease.body)}`,
+  );
+  check('a released queue row does not delete bytes re-uploaded at the retired path', await objectExists(simultaneous.path));
+
   await api(`/storage/v1/object/${BUCKET}/${simultaneous.path}`, {
     method: 'DELETE',
     token: ctx.author.token,

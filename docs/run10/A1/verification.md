@@ -70,7 +70,7 @@ Command:
 RELEASE_URL=http://127.0.0.1:58330 bun scripts/run10-a1/attachment-races.mjs
 ```
 
-Result: **40 PASS, 0 FAIL**, exit 0. Independent author, manager, friend and
+Result: **42 PASS, 0 FAIL**, exit 0. Independent author, manager, friend and
 outsider sessions; real uploads, real `geegle_chat_unsend`,
 `geegle_manager_unsend_message`, `geegle_chat_send_image`, Storage HEAD and
 service queue reads.
@@ -96,6 +96,15 @@ The trigger now refuses any path with a release record, not only a pending one.
 Logs: `/tmp/run10a1-races-red2.log` (red), `/tmp/run10a1-races-green2.log`
 (40/40).
 
+**Defect 3 reproduced and fixed:** a `released` queue row was not treated as
+terminal. A second user-mode release listed and deleted bytes re-uploaded at the
+retired path (the probe failed `a released queue row does not delete bytes
+re-uploaded at the retired path`), and the failure updates ignored database
+errors. The edge function now returns `{released: true, already: true}` before
+any Storage call for a released row, and returns `500 record_update_failed` if a
+queue update fails. Red: `/tmp/run10a1-released-guard-red.log` (40 PASS, 2 FAIL);
+green: `/tmp/run10a1-released-guard-green.log` (42/42).
+
 ## Genuine Storage-listing failure
 
 Command:
@@ -117,9 +126,12 @@ exit 0. The script stops the real `supabase_storage_geegle-run8-qa` container
 - After Storage restarts (HTTP 200), the worker releases the row; the object
   bytes are actually gone and the backlog says `released`.
 
-Log: `/tmp/run10a1-final-storage-failure2.log` (the first attempt in this pass
-omitted `RELEASE_URL` and therefore called the older Kong bundle, which answered
-401; the candidate edge on 58330 was not at fault).
+Log: `/tmp/run10a1-final-storage-failure3.log` at the final code head (an earlier
+run at `dceaacc` is `/tmp/run10a1-final-storage-failure2.log`; the very first
+attempt omitted `RELEASE_URL` and called the older Kong bundle, which answered
+401, so it was not a product failure). The prepared row is an author unsend;
+the manager-removal path is covered by the race suite and dialog, not by this
+outage preparation.
 
 ## API and Storage isolation
 
@@ -239,6 +251,10 @@ make a drifted upgrade safe.
   with this candidate. See `remaining-gates.md`.
 - Full matrix at 1366×768 and 390×844 for the manager dialog: not run; the
   dialog was exercised at 1440×900 only.
+- The Storage **remove**-failure branch (listing succeeds, delete fails) is not
+  fault-injected; the genuine listing failure and the post-remove verification
+  failure are. The outage preparation uses an author unsend, not a manager
+  removal.
 - The app's local edge endpoint still serves the earlier function bundle; the
   candidate edge source was verified separately on `127.0.0.1:58330`, as noted
   in `unattended-release.md`.

@@ -103,14 +103,25 @@ async function releasePath(
   callerId: string | null,
   isManager: boolean,
 ): Promise<ReleaseResult> {
-  if (!validPath(path)) {
-    await admin
+  // A queue update that silently fails would report a retry state that was
+  // never recorded. Surface it instead of returning a misleading 200.
+  const recordFailure = async (values: Record<string, unknown>): Promise<boolean> => {
+    const { error } = await admin
       .from('geegle_attachment_releases')
-      .update({
-        last_error: 'invalid_path',
-        last_attempt_at: new Date().toISOString(),
-      })
+      .update(values)
       .eq('path', path);
+    if (error) {
+      console.error('release record update failed:', error.message);
+      return false;
+    }
+    return true;
+  };
+
+  if (!validPath(path)) {
+    await recordFailure({
+      last_error: 'invalid_path',
+      last_attempt_at: new Date().toISOString(),
+    });
     return { status: 400, body: { error: 'invalid_path', path } };
   }
 
@@ -174,6 +185,13 @@ async function releasePath(
     }
   }
 
+  // A released row is terminal. The queue already removed the original bytes,
+  // and a later upload at this retired path is not a release target. Returning
+  // idempotent success avoids sweeping Storage again for an old path.
+  if (release.status === 'released') {
+    return { status: 200, body: { released: true, already: true, path, status: 'released' } };
+  }
+
   const directory = path.slice(0, path.lastIndexOf('/'));
   const name = path.slice(path.lastIndexOf('/') + 1);
 
@@ -193,16 +211,16 @@ async function releasePath(
   if (present === null) {
     console.error('storage listing failed; treating the release as unverified', { path });
     const attempts = (release.attempts ?? 0) + 1;
-    await admin
-      .from('geegle_attachment_releases')
-      .update({
-        status: 'pending',
-        attempts,
-        last_error: 'verification_unavailable',
-        last_attempt_at: new Date().toISOString(),
-        next_attempt_at: retryAt(attempts),
-      })
-      .eq('path', path);
+    const recorded = await recordFailure({
+      status: 'pending',
+      attempts,
+      last_error: 'verification_unavailable',
+      last_attempt_at: new Date().toISOString(),
+      next_attempt_at: retryAt(attempts),
+    });
+    if (!recorded) {
+      return { status: 500, body: { error: 'release_failed', detail: 'record_update_failed', path } };
+    }
     return {
       status: 200,
       body: { released: false, pending: true, path, retryAfter: retryAt(attempts) },
@@ -233,15 +251,15 @@ async function releasePath(
     if (!notFound) {
       console.error('storage remove failed:', removeError.message);
       const attempts = (release.attempts ?? 0) + 1;
-      await admin
-        .from('geegle_attachment_releases')
-        .update({
-          attempts,
-          last_error: (removeError.message ?? 'remove_failed').slice(0, 500),
-          last_attempt_at: new Date().toISOString(),
-          next_attempt_at: retryAt(attempts),
-        })
-        .eq('path', path);
+      const recorded = await recordFailure({
+        attempts,
+        last_error: (removeError.message ?? 'remove_failed').slice(0, 500),
+        last_attempt_at: new Date().toISOString(),
+        next_attempt_at: retryAt(attempts),
+      });
+      if (!recorded) {
+        return { status: 500, body: { error: 'release_failed', detail: 'record_update_failed', path } };
+      }
       return { status: 500, body: { error: 'release_failed', detail: 'storage_remove_failed', path } };
     }
   }
@@ -260,15 +278,15 @@ async function releasePath(
     if (after === null || after) {
       console.error('object unverified after remove', { path, after });
       const attempts = (release.attempts ?? 0) + 1;
-      await admin
-        .from('geegle_attachment_releases')
-        .update({
-          attempts,
-          last_error: after === null ? 'verification_unavailable' : 'object_still_present',
-          last_attempt_at: new Date().toISOString(),
-          next_attempt_at: retryAt(attempts),
-        })
-        .eq('path', path);
+      const recorded = await recordFailure({
+        attempts,
+        last_error: after === null ? 'verification_unavailable' : 'object_still_present',
+        last_attempt_at: new Date().toISOString(),
+        next_attempt_at: retryAt(attempts),
+      });
+      if (!recorded) {
+        return { status: 500, body: { error: 'release_failed', detail: 'record_update_failed', path } };
+      }
       return {
         status: 200,
         body: { released: false, pending: true, path, retryAfter: retryAt(attempts) },
