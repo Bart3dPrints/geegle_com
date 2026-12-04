@@ -30,6 +30,11 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
+      # The same production bundle gate the Render Procfile runs. It inspects
+      # dist/assets after the build, so a missing or wrong VITE_SUPABASE_* secret
+      # stops the deploy instead of publishing an app pointed at no backend.
+      - run: GEEGLE_EXPECT_PRODUCTION=1 node scripts/qa/check-production-env.mjs
+
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_CLAINK_A736F }}

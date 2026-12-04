@@ -26,6 +26,11 @@ import {
   parsePerformanceSettings,
   type PerformanceSettings,
 } from './performanceSettings';
+import {
+  DEFAULT_INTERACTIVE_BACKGROUND,
+  parseInteractiveBackground,
+  type InteractiveBackgroundSettings,
+} from './interactiveBackground';
 import { DEFAULT_DOCK, parseDock, type DockShortcut } from './dock';
 import { parseRatingSort, type RatingSort } from './gameMeta';
 import type { CardSize, LibraryView } from './layouts';
@@ -268,6 +273,8 @@ export interface AppearanceSettings extends Personalization {
   advanced: AdvancedAppearance;
   /** Rendering preferences; kept with appearance so they sync together. */
   performance: PerformanceSettings;
+  /** Optional animated background layer behind the library. */
+  interactive: InteractiveBackgroundSettings;
   /** Individual overrides on top of the preset. */
   background: string | null;
   card: string | null;
@@ -286,6 +293,7 @@ export const DEFAULT_APPEARANCE_SETTINGS: AppearanceSettings = {
   ambient: true,
   advanced: DEFAULT_ADVANCED_APPEARANCE,
   performance: DEFAULT_PERFORMANCE_SETTINGS,
+  interactive: DEFAULT_INTERACTIVE_BACKGROUND,
   background: null,
   card: null,
   header: null,
@@ -311,6 +319,7 @@ export function parseAppearanceSettings(value: unknown): AppearanceSettings {
     ambient: record.ambient !== false,
     advanced: parseAdvancedAppearance(record.advanced),
     performance: parsePerformanceSettings(record.performance),
+    interactive: parseInteractiveBackground(record.interactive),
     background: color(record.background),
     card: color(record.card),
     header: color(record.header),

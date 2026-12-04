@@ -105,10 +105,13 @@ test('the committed changelog holds the real merged history', () => {
     assert.ok(byPr.has(pr), `PR ${pr} is in the merged history`);
   }
   // Run 6 family: integration (#24, #26, #30) and the 6.1 repairs (#31, #32).
-  // Run 7 merged after Run 6 (#33 and #39 landed together), so the newest
-  // release may be either family. What matters is that it carries a written
-  // note, which the loop below checks for every entry.
-  assert.ok([42, 41, 39, 33, 32, 31, 30, 26, 24].includes(entries[0].pr), `the newest merge is a real release (got ${entries[0].pr})`);
+  // Run 7 merged after Run 6 (#33 and #39 landed together) and Run 9.1 (#44)
+  // after Run 9 (#42, #41), so the newest release may be any of those
+  // families. What matters is that it carries a written note, which the loop
+  // below checks for every entry.
+  // The hosting merges (#45, #46) are part of this branch's real merged
+  // history; worker C's older base predates them, so keep them accepted here.
+  assert.ok([46, 45, 44, 42, 41, 39, 33, 32, 31, 30, 26, 24].includes(entries[0].pr), `the newest merge is a real release (got ${entries[0].pr})`);
   const latest = byPr.get(29);
   assert.deepEqual(formatEastern(latest.mergedAt), { date: 'November 29, 2026', time: '8:03 PM EST' });
   assert.ok(!/^Run \d/i.test(latest.summary), 'no raw development PR title is shown');

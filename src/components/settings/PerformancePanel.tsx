@@ -181,6 +181,15 @@ export function PerformancePanel({
           <li>Low-end device mode: {perf.lowEndMode ? 'on' : 'off'}</li>
           <li>Ambient lighting: {ambientActive ? 'drawing' : 'not drawn'}</li>
           <li>Custom wallpaper: {wallpaperActive ? `drawing (${Math.round(wallpaperBytes / 1024)} KB)` : 'not drawn'}</li>
+          <li>
+            Interactive background: {draft.interactive.enabled
+              ? perf.simplified
+                ? 'stored, not drawn'
+                : perf.lowEndMode
+                  ? `${draft.interactive.preset} · still frame`
+                  : `${draft.interactive.preset} · running`
+              : 'off'}
+          </li>
           <li>Blur: {perf.reduceBlur || perf.simplified || perf.lowEndMode ? 'reduced' : 'on'}</li>
           <li>Artwork: {perf.prioritizeVisibleArtwork ? 'loaded when visible' : 'loaded immediately'}</li>
           <li>Offscreen sections: {perf.deferOffscreenSections ? 'paint deferred' : 'always painted'}</li>

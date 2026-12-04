@@ -45,9 +45,12 @@ import {
 } from 'lucide-react';
 import {
   acknowledgeMessages,
+  amManager,
   amModerator,
   attachmentUrl,
   discardAttachment,
+  releaseAttachment,
+  retryPendingAttachmentReleases,
   prepareAttachment,
   sendImageMessage,
   uploadAttachment,
@@ -55,6 +58,8 @@ import {
   createGroup,
   clampChatSidebarWidth,
   editMessage,
+  managerUnsendMessage,
+  managerRemovalNotice,
   forwardMessage,
   groupIconUrl,
   hideMessage,
@@ -400,6 +405,8 @@ function MessageRow({
   onSaveEdit,
   onCancelEdit,
   onUnsend,
+  canModerate,
+  onModerate,
   onHide,
   onForward,
   onReport,
@@ -432,6 +439,8 @@ function MessageRow({
   onSaveEdit: () => void;
   onCancelEdit: () => void;
   onUnsend: () => void;
+  canModerate: boolean;
+  onModerate: () => void;
   onHide: () => void;
   onForward: () => void;
   onReport: () => void;
@@ -516,6 +525,16 @@ function MessageRow({
             {canUnsend && (
               <button className={menuItem} role="menuitem" onClick={onUnsend}>
                 <X size={12} /> Unsend
+              </button>
+            )}
+            {canModerate && (
+              <button
+                className={menuItem}
+                role="menuitem"
+                onClick={onModerate}
+                data-message-moderate={message.id}
+              >
+                <Shield size={12} /> Remove as moderator
               </button>
             )}
             <button className={menuItem} role="menuitem" onClick={onHide}>
@@ -801,6 +820,10 @@ export function Chat({
   const [memberQuery, setMemberQuery] = useState('');
   const [titleDraft, setTitleDraft] = useState('');
   const [moderator, setModerator] = useState(false);
+  const [manager, setManager] = useState(false);
+  const [modTarget, setModTarget] = useState<ChatMessage | null>(null);
+  const [modReason, setModReason] = useState('');
+  const [modWorking, setModWorking] = useState(false);
   const [modOpen, setModOpen] = useState(false);
   const [modQueue, setModQueue] = useState<ModerationReport[]>([]);
   const [modHistory, setModHistory] = useState<ModerationAction[]>([]);
@@ -831,6 +854,10 @@ export function Chat({
   const pendingAnchor = useRef<{ height: number; top: number } | null>(null);
   const stateRef = useRef({ selectedId, hasMore, loadedId, atBottom });
   stateRef.current = { selectedId, hasMore, loadedId, atBottom };
+  // A message count alone cannot identify a change: hiding one row while a
+  // new one arrives leaves the length identical. The newest row's id does
+  // change in that case, so receipts are re-sent without polling on refocus.
+  const lastMessageId = messages.length ? messages[messages.length - 1]?.id ?? '' : '';
   const threadTicket = useRef(0);
   const typingSentAt = useRef(0);
 
@@ -899,6 +926,8 @@ export function Chat({
     setBackground(DEFAULT_BACKGROUND);
     setBackgroundUrl(null);
     setModerator(false);
+    setManager(false);
+    setModTarget(null);
     setModOpen(false);
     setModQueue([]);
     setTypingUsers([]);
@@ -945,6 +974,15 @@ export function Chat({
     void amModerator().then((value) => {
       if (!cancelled) setModerator(value);
     });
+    // Manager status decides only whether the control is offered; the server
+    // re-checks it on the action itself.
+    void amManager().then((value) => {
+      if (!cancelled) setManager(value);
+    });
+    // Finish any attachment release a previous visit could not: a closed tab, a
+    // dropped connection or a failed delete leaves a pending record, and this
+    // pass is what stops it becoming a permanent orphan.
+    void retryPendingAttachmentReleases();
     return () => {
       cancelled = true;
     };
@@ -1009,11 +1047,13 @@ export function Chat({
     });
   }, [selectedId, loadedId, conversations, refreshConversations]);
 
-  // Delivery means the recipient's session actually received the thread.
+  // Delivery means the recipient's session actually received the thread. A
+  // message that arrives over the socket while the thread is already open is
+  // still unacknowledged, so this must run again when the thread grows.
   useEffect(() => {
     if (!selectedId || loadedId !== selectedId || selected?.kind !== 'dm') return;
     void acknowledgeMessages(selectedId, false);
-  }, [selectedId, loadedId, selected?.kind]);
+  }, [selectedId, loadedId, selected?.kind, lastMessageId]);
 
   // Realtime is the primary receipt transport. When the deployment has no
   // Realtime service (or the socket is down), refresh the open thread while a
@@ -1047,7 +1087,9 @@ export function Chat({
       document.removeEventListener('visibilitychange', ack);
       window.removeEventListener('focus', ack);
     };
-  }, [selectedId, loadedId, selected?.kind]);
+    // A live message in an already-open, visible thread is seen immediately;
+    // without this the sender kept "Delivered" until the reader refocused.
+  }, [selectedId, loadedId, selected?.kind, lastMessageId]);
 
   const backgroundConversationId =
     selected?.kind === 'dm' || selected?.kind === 'public' ? selected.id : null;
@@ -1396,8 +1438,14 @@ export function Chat({
   const unsend = async (message: ChatMessage) => {
     setMenuFor(null);
     if (!selectedId) return;
+    const attachmentPath = message.attachment?.path ?? null;
     const ok = await run('unsend', () => unsendMessage(message.id));
     if (ok) {
+      // The message disappears first, then the stored picture is released by the
+      // server function (or, when it is not deployed, by the Storage API under
+      // the bucket policy). A direct SQL delete is refused by the storage guard,
+      // so skipping this step would leave a live signed link behind.
+      if (attachmentPath) await releaseAttachment(attachmentPath);
       setMessages((current) => current.filter((row) => row.id !== message.id));
       await refreshConversations();
     }
@@ -1651,6 +1699,38 @@ export function Chat({
   const insertMention = (username: string) => {
     setDraft((current) => current.replace(/@([a-zA-Z0-9_]{0,20})$/, `@${username} `));
     setMentionQuery(null);
+  };
+
+  const openManagerUnsend = (message: ChatMessage) => {
+    setMenuFor(null);
+    setModTarget(message);
+    setModReason('Removed by a moderator');
+  };
+
+  const confirmManagerUnsend = async () => {
+    if (!modTarget) return;
+    const reason = modReason.trim();
+    if (reason.length < 3) {
+      setError('Give a short reason (at least 3 characters) so the removal is auditable.');
+      return;
+    }
+    setModWorking(true);
+    try {
+      const result = await managerUnsendMessage(modTarget.id, reason);
+      // The server removed the message and queued its picture; releasing the
+      // bytes does not need the uploader to be online.
+      const path = result.attachmentPath ?? modTarget.attachment?.path ?? null;
+      const released = path ? await releaseAttachment(path) : null;
+      setNotice(managerRemovalNotice(Boolean(path), released));
+      setModTarget(null);
+      setModReason('');
+      if (selectedId) await loadThread(selectedId);
+      await refreshConversations();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'That message could not be removed.');
+    } finally {
+      setModWorking(false);
+    }
   };
 
   const openModeration = async () => {
@@ -2192,6 +2272,8 @@ export function Chat({
                                 setEditText('');
                               }}
                               onUnsend={() => void unsend(message)}
+                              canModerate={manager && !message.mine && !message.moderated}
+                              onModerate={() => openManagerUnsend(message)}
                               onHide={() => void hide(message)}
                               onForward={() => {
                                 setMenuFor(null);
@@ -2476,6 +2558,39 @@ export function Chat({
               });
             }}
           />
+        </Modal>
+      )}
+
+      {modTarget && (
+        <Modal title="Remove message for everyone" onClose={() => setModTarget(null)}>
+          <p className="mb-2 text-xs text-[var(--geegle-muted)]">
+            {modTarget.authorName}’s message is removed for every member. Its picture is
+            released by the server, so the uploader does not need to be online.
+          </p>
+          <label className="mb-1 block text-xs font-medium" htmlFor="moderation-reason">
+            Reason (kept in the moderation history)
+          </label>
+          <textarea
+            id="moderation-reason"
+            className="input mb-2 w-full text-sm"
+            rows={2}
+            maxLength={500}
+            value={modReason}
+            onChange={(event) => setModReason(event.target.value)}
+          />
+          <div className="flex justify-end gap-2">
+            <button className={smallButton} onClick={() => setModTarget(null)}>
+              Cancel
+            </button>
+            <button
+              className={smallButton}
+              disabled={modWorking}
+              onClick={() => void confirmManagerUnsend()}
+              data-confirm-moderation
+            >
+              {modWorking ? 'Removing…' : 'Remove for everyone'}
+            </button>
+          </div>
         </Modal>
       )}
 

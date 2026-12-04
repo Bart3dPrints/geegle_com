@@ -1,0 +1,114 @@
+{
+  "base": "http://127.0.0.1:4174",
+  "project": "wkdlsaydqyymynoipmhl",
+  "accounts": [
+    "qauser1",
+    "qauser2"
+  ],
+  "runAt": "2026-12-03T22:25:01.491Z",
+  "results": [
+    {
+      "game": "clspacebarclicker",
+      "name": "real input advanced the game's own progress (0 → 12)",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":12}"
+    },
+    {
+      "game": "clspacebarclicker",
+      "name": "the game wrote its own save into this account's namespace",
+      "ok": true,
+      "detail": "379 bytes"
+    },
+    {
+      "game": "clspacebarclicker",
+      "name": "the played progress reached the cloud row as this account",
+      "ok": true,
+      "detail": "revision d61e345f-8763-4a79-ad7a-eb0dec15f632, value 12"
+    },
+    {
+      "game": "clspacebarclicker",
+      "name": "the stored value is the progress the game created",
+      "ok": true,
+      "detail": "{\"stored\":12,\"onScreen\":12}"
+    },
+    {
+      "game": "clspacebarclicker",
+      "name": "a new browser shows the restored progress before any play",
+      "ok": true,
+      "detail": "{\"restored\":12,\"expected\":12}"
+    },
+    {
+      "game": "clspacebarclicker",
+      "name": "a different account does not receive account A's progress",
+      "ok": true,
+      "detail": "{\"seenByB\":0,\"aProgress\":12}"
+    },
+    {
+      "game": "clspacebarclicker",
+      "name": "the second account has no row written by account A",
+      "ok": true,
+      "detail": "no row"
+    },
+    {
+      "game": "clspacebarclicker",
+      "name": "playing the game raised no uncaught script error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "game": "clquantumclicker",
+      "name": "real input advanced the game's own progress (0 → 12)",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":12}"
+    },
+    {
+      "game": "clquantumclicker",
+      "name": "the game wrote its own save into this account's namespace",
+      "ok": true,
+      "detail": "740 bytes"
+    },
+    {
+      "game": "clquantumclicker",
+      "name": "the played progress reached the cloud row as this account",
+      "ok": true,
+      "detail": "revision 72f601ed-b01b-40c1-b446-14515970f153, value 12"
+    },
+    {
+      "game": "clquantumclicker",
+      "name": "the stored value is the progress the game created",
+      "ok": true,
+      "detail": "{\"stored\":12,\"onScreen\":12}"
+    },
+    {
+      "game": "clquantumclicker",
+      "name": "a new browser shows the restored progress before any play",
+      "ok": true,
+      "detail": "{\"restored\":12,\"expected\":12}"
+    },
+    {
+      "game": "clquantumclicker",
+      "name": "a different account does not receive account A's progress",
+      "ok": true,
+      "detail": "{\"seenByB\":0,\"aProgress\":12}"
+    },
+    {
+      "game": "clquantumclicker",
+      "name": "the second account has no row written by account A",
+      "ok": true,
+      "detail": "no row"
+    },
+    {
+      "game": "clquantumclicker",
+      "name": "playing the game raised no uncaught script error",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "game": "clspacebarclicker",
+      "name": "the game soundtrack interrupted its own play() promise",
+      "detail": "10 time(s); sound only, saving unaffected"
+    }
+  ]
+}

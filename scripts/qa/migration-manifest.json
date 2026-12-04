@@ -1,5 +1,5 @@
 {
-  "generatedFor": "Run 7C database reconciliation, extended by Run 7G (0021, 0022)",
+  "generatedFor": "Run 10 (3 December 2026)",
   "notes": [
     "Probes must be monotonic: true once the migration is applied and never true before it.",
     "requires is documentation plus a hard check when the earlier file is still pending.",
@@ -273,6 +273,91 @@
       "probes": [
         "select has_function_privilege('authenticated', 'public.geegle_are_friends(uuid,uuid)', 'execute')",
         "select not has_function_privilege('anon', 'public.geegle_are_friends(uuid,uuid)', 'execute')"
+      ]
+    },
+    {
+      "version": "0023",
+      "file": "0023_geegle_run8_attachment_release.sql",
+      "owner": "Run 8",
+      "requires": [
+        "0021"
+      ],
+      "probes": [
+        "select exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'geegle_attachment_releases')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_release_attachment')",
+        "select relrowsecurity from pg_class where oid = 'public.geegle_attachment_releases'::regclass"
+      ]
+    },
+    {
+      "version": "0024",
+      "file": "0024_geegle_run81_attachment_release_worker.sql",
+      "owner": "Run 8",
+      "requires": [
+        "0023"
+      ],
+      "probes": [
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_queue_attachment_release')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_pending_attachment_releases')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_complete_attachment_release')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_manager_unsend_message')",
+        "select exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'geegle_attachment_releases' and column_name = 'status')"
+      ]
+    },
+    {
+      "version": "0025",
+      "file": "0025_geegle_run82_attachment_hardening.sql",
+      "owner": "Run 8",
+      "requires": [
+        "0024"
+      ],
+      "probes": [
+        "select exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'geegle_attachment_releases' and column_name = 'next_attempt_at')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_requeue_attachment_release')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_attachment_release_backlog')"
+      ]
+    },
+    {
+      "version": "0026",
+      "file": "0026_geegle_run10_function_privileges.sql",
+      "owner": "Run 10",
+      "requires": [
+        "0025"
+      ],
+      "probes": [
+        "select not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace cross join lateral aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) acl where n.nspname = 'public' and p.proname like 'geegle\\_%' and acl.grantee = 0 and acl.privilege_type = 'EXECUTE')",
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace cross join lateral aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) acl where n.nspname = 'public' and p.proname = 'geegle_verify_entry_password' and acl.grantee = 'anon'::regrole and acl.privilege_type = 'EXECUTE')",
+        "select not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'geegle\\_%' and p.proname not in ('geegle_verify_entry_password', 'geegle_visitor_count', 'geegle_confirm_synthetic_email') and has_function_privilege('anon', p.oid, 'EXECUTE'))"
+      ]
+    },
+    {
+      "version": "0027",
+      "file": "0027_geegle_attachment_release_claim.sql",
+      "owner": "Run 10",
+      "requires": [
+        "0026"
+      ],
+      "probes": [
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_claim_attachment_releases')",
+        "select not has_function_privilege('authenticated', 'public.geegle_claim_attachment_releases(integer)', 'EXECUTE')",
+        "select not has_function_privilege('anon', 'public.geegle_claim_attachment_releases(integer)', 'EXECUTE')",
+        "select has_function_privilege('service_role', 'public.geegle_claim_attachment_releases(integer)', 'EXECUTE')",
+        "select exists (select 1 from pg_trigger where tgname = 'geegle_messages_no_pending_attachment_reuse' and not tgisinternal)"
+      ]
+    },
+    {
+      "version": "0028",
+      "file": "0028_geegle_run10a1_hardening.sql",
+      "owner": "Run 10",
+      "requires": [
+        "0027"
+      ],
+      "probes": [
+        "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_manager_unsend_message' and p.prosrc like '%reason_required%')",
+        "select not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'geegle\\_%' and p.prorettype = 'trigger'::regtype and p.proname <> 'geegle_confirm_synthetic_email' and (has_function_privilege('anon', p.oid, 'EXECUTE') or has_function_privilege('authenticated', p.oid, 'EXECUTE')))",
+        "select not has_function_privilege('authenticated', 'public.geegle_revision_game_save()', 'EXECUTE')",
+        "select not has_function_privilege('authenticated', 'public.geegle_guard_forwarded_attachment()', 'EXECUTE')",
+        "select not has_function_privilege('authenticated', 'public.geegle_tg_friendship_requires_no_block()', 'EXECUTE')",
+        "select not has_function_privilege('authenticated', 'public.geegle_tg_request_requires_no_block()', 'EXECUTE')"
       ]
     }
   ]

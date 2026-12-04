@@ -19,11 +19,13 @@ Run against the live deployment (`https://geegle-com-av2k.onrender.com`) and
 against the production build of this branch, in Chromium 159, Firefox and
 WebKit 27.2. Screenshots are in `docs/evidence/run9/<engine>/`.
 
-Deployment note: `https://bartisawesome.onrender.com` — the address named in
-`docs/PRODUCTION_AUTH_HANDOFF.md` — returns **HTTP 503 "This service has been
-suspended by its owner"** (Render reports the service `suspended`, suspenders
-`["user"]`). Anything tested against that address looks broken. The live
-service for this repository is `geegle-com-av2k`.
+Deployment note: the current production website is
+**`https://bartisawesome.livops.app`** (HTTP 200, `server: cloudflare`). The
+older `https://bartisawesome.onrender.com` address — named in the original\xa0Run 9
+notes — returns **HTTP 503 "This service has been suspended by its owner"**, and
+`geegle-com-av2k.onrender.com` is a historical Render deployment. Results in
+this document were captured before the domain move and are labelled with the
+address actually used.
 
 Correction added in Run 9.1 (2026-12-02): the current production website is
 `https://bartisawesome.livops.app`. Both Render services named in this historical
@@ -46,10 +48,12 @@ below, the harness records **0 console errors from Geegle's own document**.
 All four are the same thing: the **GUST browser-in-a-browser** — one static
 HTML file with acorn 8.14.0 + acorn-walk 8.3.4 vendored inline (MIT) for an AST
 location rewriter, and `libcurl.js` 0.7.4 (LGPL v3) compiled from Emscripten as
-its HTTP engine over the WISP WebSocket protocol. `GUST.html` is 9,311 lines;
-the other three are 8,027 lines each and differ from one another by **two
-lines only** — the `<title>` ("Everythingle", "Krillion", "Krillion
-Unlimited") and the libcurl glue line — plus the trailing newline. Dependencies
+its HTTP engine over the WISP WebSocket protocol. `GUST.html` is 9,311 lines in
+the supplied 1,000,000-character extract; the other three are 8,027 lines each
+and differ from one another by **two lines only** — the `<title>`
+("Everythingle", "Krillion", "Krillion Unlimited") and the libcurl glue line —
+plus the trailing newline. All four extracts are capped, so none is a complete
+document. Dependencies
 at runtime: `cdn.jsdelivr.net/npm/iso-639-1@2.1.11`, Font Awesome 6.7.2,
 Google Fonts, and a WISP relay (`wss://wisp.mercurywork.shop/`,
 `wss://anura.pro/`, `wss://wisp.terbiumon.top/wisp/`).
@@ -105,7 +109,9 @@ kept, and Run 9 adds no GUST artifact, bundle or vendored copy — asserted by
 
 - `bun run typecheck` — exit 0
 - `bun run build` — exit 0
-- `bun test tests` — 439 pass, 6 skip, 0 fail (446 tests, 64 files)
+- `bun test tests` — **450 pass, 0 skip, 0 fail (450 tests, 64 files)** on the
+  Run 9.2 candidate. The earlier 439/441-pass counts were PR #42/Run 9 baselines
+  with six presence tests skipped; the isolated QA stack now runs them.
 - `scripts/qa/run9-apps-verify.mjs` — Chromium/Firefox/WebKit: 3 PASS, 1 BLOCKED
 - New assertions in `tests/run7b-external.test.mjs` cover both fixes;
   `tests/changelog.test.mjs` now records the merged #41 release.

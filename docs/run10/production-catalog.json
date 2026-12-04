@@ -1,0 +1,184 @@
+{
+  "project": "oizdbkxnzwatytxcrvoo (read-only, 3 December 2026)",
+  "capturedAt": "2026-12-03T20:35:00Z",
+  "functions": [
+    "geegle_block_user",
+    "geegle_can_read",
+    "geegle_cancel_friend_request",
+    "geegle_chat_background",
+    "geegle_chat_create_group",
+    "geegle_chat_edit",
+    "geegle_chat_forward",
+    "geegle_chat_hide",
+    "geegle_chat_invite",
+    "geegle_chat_leave_group",
+    "geegle_chat_mark_read",
+    "geegle_chat_members",
+    "geegle_chat_messages",
+    "geegle_chat_open_dm",
+    "geegle_chat_overview",
+    "geegle_chat_rename_group",
+    "geegle_chat_report",
+    "geegle_chat_send",
+    "geegle_chat_set_background",
+    "geegle_chat_transfer_ownership",
+    "geegle_chat_unsend",
+    "geegle_confirm_synthetic_email",
+    "geegle_handle_new_user",
+    "geegle_is_blocked",
+    "geegle_is_conversation_member",
+    "geegle_list_social",
+    "geegle_rate_limit",
+    "geegle_remove_friend",
+    "geegle_report_user",
+    "geegle_require_uid",
+    "geegle_respond_friend_request",
+    "geegle_revision_game_save",
+    "geegle_search_users",
+    "geegle_send_friend_request",
+    "geegle_touch_updated_at",
+    "geegle_unblock_user",
+    "geegle_verify_entry_password"
+  ],
+  "tables": [
+    "geegle_blocks",
+    "geegle_conversation_members",
+    "geegle_conversations",
+    "geegle_dm_backgrounds",
+    "geegle_entry_attempts",
+    "geegle_entry_config",
+    "geegle_favorites",
+    "geegle_friend_requests",
+    "geegle_friendships",
+    "geegle_game_saves",
+    "geegle_message_hidden",
+    "geegle_message_reports",
+    "geegle_messages",
+    "geegle_profiles",
+    "geegle_recently_played",
+    "geegle_reports",
+    "geegle_social_rate",
+    "geegle_user_settings"
+  ],
+  "buckets": [
+    "geegle-chat-backgrounds"
+  ],
+  "signatures": {
+    "geegle_block_user": [
+      1
+    ],
+    "geegle_can_read": [
+      1
+    ],
+    "geegle_cancel_friend_request": [
+      1
+    ],
+    "geegle_chat_background": [
+      1
+    ],
+    "geegle_chat_create_group": [
+      1
+    ],
+    "geegle_chat_edit": [
+      2
+    ],
+    "geegle_chat_forward": [
+      2
+    ],
+    "geegle_chat_hide": [
+      1
+    ],
+    "geegle_chat_invite": [
+      2
+    ],
+    "geegle_chat_leave_group": [
+      1
+    ],
+    "geegle_chat_mark_read": [
+      1
+    ],
+    "geegle_chat_members": [
+      1
+    ],
+    "geegle_chat_messages": [
+      4
+    ],
+    "geegle_chat_open_dm": [
+      1
+    ],
+    "geegle_chat_overview": [
+      0
+    ],
+    "geegle_chat_rename_group": [
+      2
+    ],
+    "geegle_chat_report": [
+      2
+    ],
+    "geegle_chat_send": [
+      2
+    ],
+    "geegle_chat_set_background": [
+      5
+    ],
+    "geegle_chat_transfer_ownership": [
+      2
+    ],
+    "geegle_chat_unsend": [
+      1
+    ],
+    "geegle_confirm_synthetic_email": [
+      0
+    ],
+    "geegle_handle_new_user": [
+      0
+    ],
+    "geegle_is_blocked": [
+      2
+    ],
+    "geegle_is_conversation_member": [
+      1
+    ],
+    "geegle_list_social": [
+      0
+    ],
+    "geegle_rate_limit": [
+      3
+    ],
+    "geegle_remove_friend": [
+      1
+    ],
+    "geegle_report_user": [
+      2
+    ],
+    "geegle_require_uid": [
+      0
+    ],
+    "geegle_respond_friend_request": [
+      2
+    ],
+    "geegle_revision_game_save": [
+      0
+    ],
+    "geegle_search_users": [
+      1
+    ],
+    "geegle_send_friend_request": [
+      1
+    ],
+    "geegle_touch_updated_at": [
+      0
+    ],
+    "geegle_unblock_user": [
+      1
+    ],
+    "geegle_verify_entry_password": [
+      2
+    ]
+  },
+  "fallbackSignatures": {
+    "geegle_chat_send": [
+      2
+    ]
+  }
+}

@@ -126,9 +126,18 @@ try {
   await befriend(e, f);
   const group = await rpc(e.client, 'geegle_chat_create_group', { p_title: `grp ${tag()}` });
   await rpc(e.client, 'geegle_chat_invite', { p_conversation: group.conversationId, p_user: f.id });
+  const invites = await rpc(f.client, 'geegle_group_invitations', {});
+  const inviteList = Array.isArray(invites) ? invites : (invites?.invitations ?? []);
+  const invite = inviteList.find((entry) => entry.conversationId === group.conversationId);
+  if (!invite) throw new Error('group invitation was not delivered');
+  await rpc(f.client, 'geegle_group_invitation_respond', {
+    p_invitation: invite.invitationId,
+    p_accept: true,
+  });
   const groupDm = await rpc(f.client, 'geegle_chat_open_dm', { p_other: e.id });
   const groupMsg = await rpc(e.client, 'geegle_chat_send', { p_conversation: group.conversationId, p_body: `group ${tag()}` });
-  // f is a member of the group, so forwarding group -> DM is allowed for e (recipient f is a member).
+  // f accepted the invitation and is a member, so forwarding group -> DM is
+  // allowed for e (the recipient can read the source).
   await rpc(e.client, 'geegle_chat_forward', { p_message: groupMsg.messageId, p_conversation: groupDm.conversationId });
 
   {

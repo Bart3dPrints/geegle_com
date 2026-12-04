@@ -26,7 +26,11 @@ const KEY = env.VITE_SUPABASE_ANON_KEY;
 const APP = process.env.GEEGLE_BASE ?? 'http://127.0.0.1:5176';
 const OUT = 'docs/evidence/run43a';
 mkdirSync(OUT, { recursive: true });
-const sql = new SQL(process.env.GEEGLE_DB_URL ?? 'postgres://postgres:postgres@127.0.0.1:55432/postgres');
+// The database must be the one this QA stack actually writes to. Falling back
+// to a stale tunnel silently reads another database and reports false zeros.
+const dbUrl = process.env.GEEGLE_DB_URL ?? env.GEEGLE_DB_URL;
+if (!dbUrl) throw new Error('GEEGLE_DB_URL is required (set it in .env.qa.local)');
+const sql = new SQL(dbUrl);
 
 let failures = 0;
 const check = (label, ok, detail = '') => {
@@ -106,7 +110,12 @@ async function login(page, username) {
   }
   await page.locator('#auth-username').fill(username);
   await page.locator('#auth-password').fill(password);
-  await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
+  // Two buttons carry this name while the dialog is open (the trigger behind
+  // it and the submit inside it); scope the submit to the dialog.
+  await page
+    .getByRole('dialog', { name: 'Sign in' })
+    .getByRole('button', { name: 'Sign in', exact: true })
+    .click();
   await page.waitForTimeout(2400);
   await dismiss(page);
 }
@@ -128,6 +137,11 @@ await login(pageB, B.username);
 // ---- Presence and the visitor counter ------------------------------------
 const live = await pageA.locator('[data-presence-dot="live"]').first().waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false);
 check('presence reports a live socket', live);
+if (process.env.DEBUG_PRESENCE) {
+  const own = await sql`select user_id, last_seen, now() - last_seen as age from public.geegle_presence where user_id = ${A.id}`;
+  const named = await sql`select p.id, p.username, pr.last_seen from public.geegle_profiles p left join public.geegle_presence pr on pr.user_id = p.id where p.username = ${A.username}`;
+  console.log('DEBUG after live', JSON.stringify({ authId: A.id, own, named }));
+}
 const visitors = await pageA.locator('[data-visitors]').first().getAttribute('data-visitors').catch(() => null);
 check('the visitor counter is a real number, not unavailable', Boolean(visitors && /^\d+$/.test(visitors) && Number(visitors) >= 2), visitors ?? 'missing');
 await pageA.screenshot({ path: `${OUT}/realtime-presence-1440.png` });
@@ -189,10 +203,35 @@ await pageA.locator('button[aria-label="Send message"]').click();
 check('messages resume over the reconnected socket', await textInThread(pageB, after, 20000));
 
 // ---- One presence row per account across two tabs -----------------------
+// Wait for the first tab's own heartbeat, bounded by the 40-second client
+// interval. A concurrent suite that truncates geegle_presence (the unit suite
+// clears it) can remove the row; the tab's next heartbeat recreates it. Failing
+// fast here reports a false product defect.
+let beforeSecondTab = [{ n: 0 }];
+for (let i = 0; i < 45; i += 1) {
+  beforeSecondTab = await sql`select count(*)::int as n from public.geegle_presence where user_id = ${A.id}`;
+  if (beforeSecondTab[0]?.n === 1) break;
+  await pageA.waitForTimeout(1000);
+}
+check('the first tab has a presence row before opening a second', beforeSecondTab[0]?.n === 1, String(beforeSecondTab[0]?.n));
 const pageA2 = await contextA.newPage();
+pageA2.on('pageerror', (error) => errors.push(String(error)));
 await pageA2.goto(`${APP}/#games`, { waitUntil: 'domcontentloaded' });
-await pageA2.waitForTimeout(6000);
-const rows = await sql`select count(*)::int as n from public.geegle_presence where user_id = ${A.id}`;
+// The heartbeat is interval-driven and the second tab may spend several seconds
+// hydrating, so poll instead of assuming one fixed delay is enough.
+let rows = [{ n: 0 }];
+for (let i = 0; i < 15; i += 1) {
+  await pageA2.waitForTimeout(1000);
+  rows = await sql`select count(*)::int as n from public.geegle_presence where user_id = ${A.id}`;
+  if (rows[0]?.n === 1) break;
+}
+if (rows[0]?.n !== 1) {
+  console.log('DEBUG second tab', JSON.stringify({
+    url: pageA2.url(),
+    authVisible: await pageA2.locator('#auth-username').isVisible().catch(() => false),
+    body: (await pageA2.locator('body').innerText().catch(() => '')).slice(0, 300),
+  }));
+}
 check('two tabs of one account collapse into one presence row', rows[0]?.n === 1, String(rows[0]?.n));
 await pageA2.close();
 
@@ -209,7 +248,10 @@ if (!(await pageA.locator('#auth-username').isVisible().catch(() => false))) {
 }
 await pageA.locator('#auth-username').fill(C.username);
 await pageA.locator('#auth-password').fill(password);
-await pageA.getByRole('button', { name: 'Sign in', exact: true }).last().click();
+await pageA
+  .getByRole('dialog', { name: 'Sign in' })
+  .getByRole('button', { name: 'Sign in', exact: true })
+  .click();
 await pageA.waitForTimeout(2600);
 await dismiss(pageA);
 const liveAfterSwitch = await pageA.locator('[data-presence-dot="live"]').first().waitFor({ state: 'visible', timeout: 20000 }).then(() => true).catch(() => false);
