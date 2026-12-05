@@ -60,8 +60,13 @@ export function ExternalAppPlayer({
   const rawUrl = resolveGustAppUrl(entry?.path ?? proxy?.url ?? '');
   const title = entry?.title ?? proxy?.title ?? 'External app';
   const policy = externalFramePolicy(rawUrl);
-  /** A bundled GUST page still on Geegle's own origin cannot boot. */
+  /**
+   * A bundled GUST page still on Geegle's own origin cannot boot. The notice
+   * keeps a way through: the page is mounted when the visitor asks for it, so
+   * the default build does not remove an interface main still offered.
+   */
   const needsOwnOrigin = Boolean(policy && !policy.canBoot);
+  const [tryAnyway, setTryAnyway] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
@@ -91,6 +96,10 @@ export function ExternalAppPlayer({
       window.removeEventListener('blur', blur);
     };
   }, [toolsOpen]);
+
+  useEffect(() => {
+    setTryAnyway(false);
+  }, [policy?.src]);
 
   useEffect(() => {
     setLoaded(false);
@@ -133,7 +142,7 @@ export function ExternalAppPlayer({
     return () => window.clearTimeout(timer);
   }, [policy?.src, nonce, loaded]);
 
-  if (!policy || needsOwnOrigin) {
+  if (!policy || (needsOwnOrigin && !tryAnyway)) {
     return (
       <motion.div
         className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-neutral-950 p-6 text-center"
@@ -145,12 +154,12 @@ export function ExternalAppPlayer({
       >
         <p className="max-w-md text-sm text-neutral-300">
           {policy
-            ? `${title} needs its own web origin to run. Its proxy engine reads browser storage while it boots, which Geegle cannot give a page it hosts itself without exposing your account data. This deployment does not configure that second origin yet.`
+            ? `${title} normally runs from its own web origin. Its proxy engine reads browser storage while it boots, and Geegle will not give a page it hosts itself that access without exposing your account data. This deployment does not configure that second origin, so the application can only start if your browser lets its player keep its own storage.`
             : `${title} has an address Geegle cannot open safely.`}
         </p>
         {policy && (
-          <button className="btn-secondary" onClick={() => window.location.reload()}>
-            Retry
+          <button className="btn-secondary" onClick={() => setTryAnyway(true)}>
+            Try anyway
           </button>
         )}
         <button className="btn-secondary" onClick={onExit}>

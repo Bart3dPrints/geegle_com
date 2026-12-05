@@ -40,10 +40,17 @@ dist --listen 5003` as the second origin. See
 - Create one static origin that serves `dist/` (any static host works), and set
   `VITE_GUST_APP_ORIGIN` to it in the build environment. A second Render
   static site from the same repository, or a second Firebase Hosting site, is
-  enough; nothing in Geegle's own configuration has to change.
-- Without that second origin the bundled GUST pages keep an opaque origin, and
-  the player now says so immediately instead of spinning forever. It does not
-  pretend the application works.
+  enough; nothing in Geegle's own configuration has to change. Smallest path
+  on Render: **New → Static Site**, same repository and branch, publish
+  directory `dist`, build command `npm ci && npm run build`; then set
+  `VITE_GUST_APP_ORIGIN` on the **main** site to that new site's URL and
+  redeploy the main site.
+- Without that second origin the player explains why at once and still offers
+  **Try anyway**, which mounts the bundled page exactly as before (measured:
+  notice at 27 ms with no iframe; after Try anyway the bundled frame mounts
+  with its opaque sandbox and the page says "Initializing…"). It does not
+  pretend the application works, and it no longer removes the interface the
+  previous build showed.
 
 ## Not done here
 

@@ -158,3 +158,14 @@ test('the frame policy alone says whether a bundled GUST page can boot', async (
   assert.equal(policy.externalFramePolicy('/games/krillion.html').canBoot, true);
   assert.equal(policy.externalFramePolicy('https://everythingle.com/').canBoot, true);
 });
+
+test('the bundled GUST notice still offers a way into the page', () => {
+  // Main mounted the page and let it try; the notice must not remove that
+  // option, only say why the page may not get storage.
+  const player = readFileSync('src/components/ExternalAppPlayer.tsx', 'utf8');
+  assert.match(player, /tryAnyway/);
+  assert.match(player, /Try anyway/);
+  assert.match(player, /needsOwnOrigin && !tryAnyway/);
+  assert.match(player, /sandbox=\{policy\.sandbox\}/);
+  assert.doesNotMatch(player, /allow-same-origin/);
+});
