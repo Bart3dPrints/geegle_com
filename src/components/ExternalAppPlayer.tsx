@@ -37,6 +37,7 @@ import {
   asGustRequest,
   destinationOrigin,
   isGustFrameMessage,
+  resolveAssetOrigin,
 } from '../lib/gustBridge';
 import {
   playerControl,
@@ -89,8 +90,7 @@ export function ExternalAppPlayer({
    * a direct fetch from here cannot read it.
    */
   const destination = destinationOrigin(policy?.src ?? '');
-  const gustAssetOrigin =
-    import.meta.env.VITE_GUST_ASSET_ORIGIN || (import.meta.env.DEV ? '/gust-assets' : '');
+  const gustAssetOrigin = resolveAssetOrigin();
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {

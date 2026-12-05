@@ -120,6 +120,7 @@ test('the player answers the bridge, replies to the sender and has no cache', ()
   assert.match(player, /destinationOrigin/);
   assert.match(player, /event\.source as Window/);
   assert.match(player, /source\?\.postMessage\(reply/);
-  assert.match(player, /VITE_GUST_ASSET_ORIGIN/);
+  assert.match(player, /resolveAssetOrigin/);
   assert.doesNotMatch(player, /bridgeCache/);
+  assert.match(bridge.resolveAssetOrigin.toString(), /VITE_GUST_ASSET_ORIGIN/);
 });

@@ -176,6 +176,17 @@ export function isGustFrameMessage(
   return Boolean(destinationOrigin && event.origin === destinationOrigin);
 }
 
+/**
+ * The asset path a deployment serves for this application's own host, or
+ * empty when it serves none (the request then goes direct, which the host's
+ * missing CORS headers do not allow). Development uses its Vite proxy.
+ */
+export function resolveAssetOrigin(): string {
+  const configured = (import.meta as ImportMeta & { env?: { VITE_GUST_ASSET_ORIGIN?: string; DEV?: boolean } }).env ?? {};
+  if (configured.VITE_GUST_ASSET_ORIGIN) return configured.VITE_GUST_ASSET_ORIGIN;
+  return configured.DEV ? '/gust-assets' : '';
+}
+
 /** The origin of the destination this player mounted, or '' when unknown. */
 export function destinationOrigin(src: string): string {
   try {
