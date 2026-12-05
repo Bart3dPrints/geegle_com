@@ -13,11 +13,17 @@ code. Evidence paths are under `/tmp/geegle-run12/` and were produced on
 
 ## Remaining
 
-- The player answers it (`src/lib/gustBridge.ts`). Measured in the built
-  player, the sender is the application’s own blob document, not the top
-  frame, so acceptance is the destination’s own origin and the reply goes
-  back to the exact window that asked; only `everythingle.com` is ever
-  fetched, so the bridge cannot proxy anything else. **213 requests, 213
-  answered with real bytes**, no 45 s timeout, 342 controls. The page still
-  says "Loading.." and its 22 tiles paint no artwork (only the logo), so the
-  remaining failure is inside the vendored `blob:` rendering.
+- Everythingle’s grid **renders**. The earlier "22 tiles, nothing painted"
+  reading was a false negative: it measured the outer shell frame
+  (`/apps/gust/everythingle.html`), which keeps its own "Loading.." overlay and
+  one image. The document that draws the grid is the application’s own `blob:`
+  document. Measured there in the built player (two plain static origins, no
+  isolation headers, `/gust-assets/*` proxied): **71 images, 70 painted, 128
+  tiles** at 1440×900 and 390×844, with **142 bridge requests, 142 answered**
+  and no timeout. Screenshot: `/tmp/g121/everythingle-1440x900.png`.
+
+- Opening a game from that grid **does not work**: a real mouse click on the
+  "Krillion Unlimited" tile leaves the page at four frames and creates no
+  destination (measured at both viewports). The page asks its parent to open a
+  tab and the player does not answer that part of the protocol yet. This is
+  FAILED, not claimed.
