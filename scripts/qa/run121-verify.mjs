@@ -6,8 +6,20 @@ import https from 'node:https';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 
+// Self-sufficient: builds exactly what it serves (no changelog regeneration,
+// which `npm run build` would also do). Pass --keep to leave the output.
 const root = path.resolve('dist-bridge');
+if (!existsSync(root)) {
+  console.log('building dist-bridge');
+  const built = spawnSync('npx', ['vite', 'build', '--outDir', 'dist-bridge'], {
+    stdio: 'inherit',
+    env: { ...process.env, VITE_GUST_APP_ORIGIN: 'http://127.0.0.1:5005', VITE_GUST_ASSET_ORIGIN: '/gust-assets' },
+  });
+  if (built.status !== 0) { console.error('the build failed'); process.exit(1); }
+}
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webp': 'image/webp', '.mp4': 'video/mp4', '.avif': 'image/avif' };
 let proxyHits = 0;
 let proxyOk = 0;
@@ -90,3 +102,8 @@ for (const [width, height] of [[1440, 900], [1024, 600], [390, 844]]) {
 console.log('RESULTS', JSON.stringify(results));
 console.log('PROXY_HITS', proxyHits, 'PROXY_OK', proxyOk);
 await browser.close(); shell.close(); gust.close();
+if (!process.argv.includes('--keep')) {
+  const { rmSync } = await import('node:fs');
+  rmSync(root, { recursive: true, force: true });
+  console.log('removed dist-bridge (pass --keep to keep it)');
+}

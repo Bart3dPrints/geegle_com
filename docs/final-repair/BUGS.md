@@ -13,29 +13,11 @@ code. Evidence paths are under `/tmp/geegle-run12/` and were produced on
 
 ## Remaining
 
-- Production (`https://bartisawesome.livops.app`) serves a build from
-  **2026-12-04 03:05** without any of the isolation headers; the second
-  origin does not exist yet. Until it is deployed, production still shows the
-  old behaviour.
-- GUST Browser detection gap in the probe: its start page is
-  `about:srcdoc`, not `blob:`; the probe counted it unusable while the
-  screenshot showed "Welcome to GUST" (71 controls). The probe now counts
-  both frames.
-- The vendored launcher overlay prints `Starting GUST's proxy engine&` (a
-  trailing `&`); the vendored 3.75 MB builds are checksummed and are not
-  edited.
-- Everythingle's grid tiles still do not paint. **The missing integration
-  is now implemented and measured.** The vendored pages fetch nothing
-  themselves: each request is posted to the embedding page as
-  `parent.postMessage({ t: 'q', i, url, opts })` and rejected after 45 s. The
-  player now answers that bridge (`src/lib/gustBridge.ts`); a Node stand-in
-  bridge received **72 real requests** for Everythingle's artwork
-  (`https://everythingle.com/games/…/icon.svg`, each 200 in 0.15 s directly)
-  and returned their bytes. Even with every request answered, the page keeps
-  reporting "Loading.." and every tile `<img>` stays `naturalWidth: 0` with
-  `performance.getEntriesByType('resource')` empty, so the remaining failure
-  is inside the vendored application's own `blob:` rendering, not the
-  transport Geegle provides. Its host answers without CORS, so the asset path
-  (`/gust-assets/*`) is what makes its artwork readable from Geegle's origin.
-  The vendored build is checksummed and is not edited.
-  Krillion is unaffected: its UI is drawn, and its screenshot renders fully.
+- The player answers it (`src/lib/gustBridge.ts`). Measured in the built
+  player, the sender is the application’s own blob document, not the top
+  frame, so acceptance is the destination’s own origin and the reply goes
+  back to the exact window that asked; only `everythingle.com` is ever
+  fetched, so the bridge cannot proxy anything else. **213 requests, 213
+  answered with real bytes**, no 45 s timeout, 342 controls. The page still
+  says "Loading.." and its 22 tiles paint no artwork (only the logo), so the
+  remaining failure is inside the vendored `blob:` rendering.

@@ -91,14 +91,16 @@ requests, which the reverted isolation headers used to break.
 
 ## Everythingle's tiles: the missing bridge, measured
 
-The vendored pages post every request to the embedding page
-(`parent.postMessage({ t: 'q', i, url, opts })`) and reject after 45 s when
-nobody answers. Geegle's player now answers it (`src/lib/gustBridge.ts`).
-With a Node stand-in bridge, **72** of the application's own artwork
-requests (`https://everythingle.com/games/…/icon.svg`) were answered with
-their real bytes; the host answers each one in 0.15 s when fetched
-directly, and sends no CORS header, which is why the artwork is served
-from Geegle's `/gust-assets/*` path instead.
+In the **built player** on two plain static origins with no isolation headers
+and the shell proxy serving `/gust-assets/*`: **213 bridge requests, 213
+answered with real bytes** from the application’s own host, none timing out.
+The page then carries 342 controls (the earlier 119 was a different, older
+tree).
+
+Even with every request answered, the page still shows "Loading.." and its 22
+tiles paint no artwork — one `<img>`, the logo, is the only painted image.
+The remaining failure is inside the vendored application’s own `blob:`
+rendering; it is **not** fixed and **not** claimed fixed.
 
 Even with every request answered, the page still shows "Loading.." and
 every tile `<img>` ends `complete` with `naturalWidth: 0` while

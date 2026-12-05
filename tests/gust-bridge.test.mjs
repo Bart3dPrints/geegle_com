@@ -124,3 +124,14 @@ test('the player answers the bridge, replies to the sender and has no cache', ()
   assert.doesNotMatch(player, /bridgeCache/);
   assert.match(bridge.resolveAssetOrigin.toString(), /VITE_GUST_ASSET_ORIGIN/);
 });
+
+test('the deployment config is a real artifact, not only prose', () => {
+  const caddy = readFileSync('deploy/Caddyfile', 'utf8');
+  // One shell origin, one application origin, and the asset path proxy.
+  assert.match(caddy, /^bartisawesome\.livops\.app \{/m);
+  assert.match(caddy, /^gust\.bartisawesome\.livops\.app \{/m);
+  assert.match(caddy, /handle_path \/gust-assets\/\*/);
+  assert.match(caddy, /reverse_proxy https:\/\/everythingle\.com/);
+  // The isolation headers that broke every remote destination are absent.
+  assert.doesNotMatch(caddy, /Cross-Origin-Opener-Policy|Cross-Origin-Embedder-Policy|Cross-Origin-Resource-Policy/);
+});

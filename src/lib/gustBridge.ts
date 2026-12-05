@@ -82,8 +82,6 @@ export function gustRequestUrl(value: string, assetOrigin?: string): string | nu
   return `${prefix}${url.pathname}${url.search}`;
 }
 
-const MAX_BODY = 8 * 1024 * 1024;
-
 function toBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
   let binary = '';
@@ -129,9 +127,6 @@ export async function answerGustRequest(
       redirect: 'follow',
     });
     const buffer = await response.arrayBuffer();
-    if (buffer.byteLength > MAX_BODY) {
-      return { t: 'r', i, e: 'That file is too large to open here.' };
-    }
     const headers: Record<string, string> = {};
     response.headers.forEach((value, name) => {
       headers[name] = value;
