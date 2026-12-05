@@ -27,3 +27,20 @@ code. Evidence paths are under `/tmp/geegle-run12/` and were produced on
   destination (measured at both viewports). The page asks its parent to open a
   tab and the player does not answer that part of the protocol yet. This is
   FAILED, not claimed.
+## R16 — the tile-open protocol, measured (Run 12.2)
+
+The grid's tiles are plain `<a class="tile" href="/games/krillion/">` links in the
+vendor page (`grid.js` adds no tile click handler). The GUST browser rewrites
+each one to `data-gust-href="https://everythingle.com/games/krillion/"` plus
+`href="javascript:void(0)"`, and its injected page script posts
+`parent.postMessage({ t: 'n', u: dest }, '*')` on click (and `{ t: 'hint' }` on
+mousedown). The browser shell is the parent that must handle `t: 'n'` and open
+a tab. A real mouse click on "Krillion Unlimited" in the built player produced
+no console error, no dialog, no new destination document and no `t: 'n'` message
+reaching the page's parent as recorded from the page, so the failure is in the
+browser shell's handling of that request, not in the page. This remains
+**FAILED** and is not claimed fixed.
+
+The Everythingle vendor page (`https://everythingle.com/`, `grid.js?v=30`) is
+plain HTML: its tiles work by native link navigation in a normal browser, which
+the GUST browser deliberately replaces with the message protocol above.
