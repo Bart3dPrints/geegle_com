@@ -8,30 +8,6 @@ import react from '@vitejs/plugin-react';
 // code-splitting, because a file:// page cannot load ES modules or
 // root-absolute paths. The offline build inlines its assets into one document,
 // so it skips copying the large asset tree.
-/**
- * Cross-origin isolation for the whole document.
- *
- * The bundled GUST applications (public/apps/gust/*.html) initialise
- * libcurl (curl.wasm), which needs SharedArrayBuffer. SharedArrayBuffer is
- * only exposed to a cross-origin isolated document, and a document is isolated
- * only when it sends `Cross-Origin-Embedder-Policy` and its parent is isolated
- * too — so the top-level shell must send both headers. Without them the GUST
- * player stopped at "Initializing…" and never reached its destination.
- *
- * `credentialless` is deliberate: public cross-origin subresources (the web
- * fonts) keep loading without credentials, while every credentialed call
- * (accounts, cloud saves) still uses ordinary CORS and keeps its cookies.
- */
-export const CROSS_ORIGIN_ISOLATION = {
-  'Cross-Origin-Opener-Policy': 'same-origin',
-  'Cross-Origin-Embedder-Policy': 'credentialless',
-  // A cross-origin frame is a subresource like any other: once the shell is
-  // isolated with COEP, the browser refuses to render a cross-origin document
-  // that does not offer CORP (`ERR_BLOCKED_BY_RESPONSE`). This only says
-  // other origins may embed these files; it grants nothing else.
-  'Cross-Origin-Resource-Policy': 'cross-origin',
-};
-
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const offline = mode === 'offline';
@@ -80,16 +56,7 @@ export default defineConfig(({ mode }) => {
             },
           }
         : undefined,
-    preview: { headers: CROSS_ORIGIN_ISOLATION },
     server: {
-      // The bundled GUST applications initialise libcurl (curl.wasm), which
-      // needs SharedArrayBuffer, and SharedArrayBuffer only exists in a
-      // cross-origin isolated document. Isolation is inherited from the
-      // top-level document, so the shell has to send these headers; without
-      // them GUST stayed at "Initializing…" forever. `credentialless` keeps
-      // public cross-origin subresources (fonts) loading without credentials
-      // instead of failing the whole interface under `require-corp`.
-      headers: CROSS_ORIGIN_ISOLATION,
       proxy: {
         '/api': {
           target: 'http://localhost:3000',

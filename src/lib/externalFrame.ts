@@ -75,23 +75,20 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
 /**
  * Optional second origin that hosts the four bundled GUST builds.
  *
- * GUST initialises libcurl (curl.wasm), which needs SharedArrayBuffer, and
- * reads IndexedDB while it boots. Both only exist in a cross-origin isolated,
- * storage-capable document — and a sandboxed frame on Geegle's own origin can
- * have neither without `allow-same-origin`, which would hand third-party code
- * Geegle's storage and session tokens. Serving the same four files from a
- * second origin (another static site, same build output) gives them their own
- * storage and their own isolation, so `allow-same-origin` there exposes
+ * GUST reads `localStorage` and IndexedDB while it boots. The player mounts
+ * bundled pages in a sandboxed frame without `allow-same-origin`, so the
+ * document has an opaque origin — measured: `SecurityError` on `localStorage`,
+ * `IDBFactory.open` denied — and its boot stopped at "Initializing…" forever.
+ * `allow-same-origin` on Geegle's own origin would hand third-party code
+ * Geegle's storage and session, so that is not an option. Serving the same
+ * four files from a second origin (another static site on the same build
+ * output) gives them their own storage, and `allow-same-origin` there exposes
  * nothing of Geegle's.
  *
- * Measured on the bundled copy (Chromium, 1440×900): the player frame reported
- * `crossOriginIsolated: false`, `SharedArrayBuffer: undefined`, and GUST's own
- * boot failed with `SecurityError` on `localStorage` and on `IDBFactory.open`,
- * leaving "Initializing…" on screen indefinitely. With the same document
- * served from a second origin it boots normally.
- *
- * Unset (the default) keeps the bundled path and the honest notice in the
- * player; set VITE_GUST_APP_ORIGIN at build time to enable the applications.
+ * Measured with the same document on a second origin: GUST boots and mounts
+ * its destination in 0.8–1.6 s. Unset (the default) keeps the bundled path
+ * and the honest notice in the player; set VITE_GUST_APP_ORIGIN at build time
+ * to enable the applications.
  */
 export const GUST_APP_ORIGIN = String(
   (import.meta as unknown as { env?: Record<string, string | undefined> }).env

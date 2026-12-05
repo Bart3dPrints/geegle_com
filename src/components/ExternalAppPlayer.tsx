@@ -62,14 +62,14 @@ export function ExternalAppPlayer({
   const title = entry?.title ?? proxy?.title ?? 'External app';
   const policy = externalFramePolicy(rawUrl);
   /**
-   * A bundled GUST page on Geegle's own origin cannot boot: its proxy engine
-   * (libcurl) needs SharedArrayBuffer and it opens IndexedDB, and a sandboxed
-   * frame on this origin has neither — it reported
-   * `crossOriginIsolated: false`, `SharedArrayBuffer: undefined` and threw
-   * SecurityError on localStorage and IDBFactory.open, leaving
-   * "Initializing…" on screen forever. `allow-same-origin` would fix it only
-   * by handing third-party code Geegle's storage and session, so the player
-   * says so immediately instead of waiting behind a spinner.
+   * A bundled GUST page on Geegle's own origin cannot boot. Its proxy engine
+   * reads localStorage and IndexedDB while it initialises, and a sandboxed
+   * frame on this origin has no browser storage: measured, `localStorage`
+   * threw SecurityError and `IDBFactory.open` was denied, so GUST stayed at
+   * "Initializing…" forever. `allow-same-origin` would only move that storage
+   * access to Geegle's origin — third-party code reading the session — so the
+   * player says what is missing immediately instead of waiting behind a
+   * spinner.
    */
   const needsOwnOrigin = Boolean(policy && !policy.remote && isGustAppPath(policy.src));
   const containerRef = useRef<HTMLDivElement>(null);
@@ -155,7 +155,7 @@ export function ExternalAppPlayer({
       >
         <p className="max-w-md text-sm text-neutral-300">
           {policy
-            ? `${title} needs its own web origin to run. Its proxy engine requires cross-origin isolation and browser storage, which Geegle cannot give a page it is hosting itself without exposing your account data. This deployment does not configure that second origin yet.`
+            ? `${title} needs its own web origin to run. Its proxy engine reads browser storage while it boots, which Geegle cannot give a page it hosts itself without exposing your account data. This deployment does not configure that second origin yet.`
             : `${title} has an address Geegle cannot open safely.`}
         </p>
         {policy && (

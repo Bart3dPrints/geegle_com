@@ -15,36 +15,24 @@
 
 ## What this branch gives the deployment
 
-1. `public/serve.json` is copied into `dist/` by the build. The `Procfile`
-   already runs `npx serve dist`, and `serve` applies `serve.json` from the
-   directory it serves, so production starts sending:
+The four GUST builds need a **second origin** that serves the same
+`dist/apps/gust/*.html` files. Set `VITE_GUST_APP_ORIGIN` to that origin's URL
+at build time; the player then loads the applications from it in a frame that
+may carry `allow-same-origin` without exposing any Geegle storage, because that
+origin holds none.
 
-   ```
-   Cross-Origin-Opener-Policy: same-origin
-   Cross-Origin-Embedder-Policy: credentialless
-   Cross-Origin-Resource-Policy: cross-origin
-   ```
+No response headers are required. Measured: with the shell and the GUST origin
+both sending no `Cross-Origin-*` header at all, GUST still boots and mounts its
+destination — the requirement is browser storage, not cross-origin isolation.
+Adding isolation headers was tried and reverted: they made the shell refuse
+every remote destination (`ERR_BLOCKED_BY_RESPONSE`), because a third-party
+site does not send `Cross-Origin-Resource-Policy`. With the headers gone, an
+`https://helios-browser.vercel.app/` frame loads again.
 
-   `cleanUrls: false` keeps production's current paths (`/apps/gust/x.html`
-   stays 200 instead of redirecting to `/apps/gust/x`).
-
-   Verified locally with the same command (`npx serve dist --listen 5001`):
-   every response carries the three headers, `/` and
-   `/apps/gust/everythingle.html` both return 200, and the shell reports
-   `crossOriginIsolated: true`.
-
-2. `firebase.json` sends the same three headers for a Firebase Hosting deploy.
-
-3. The four GUST builds need a **second origin** that serves the same
-   `dist/apps/gust/*.html` files. Set `VITE_GUST_APP_ORIGIN` to that origin's
-   URL at build time; the player then loads the applications from it in a frame
-   that can have `allow-same-origin` without exposing any Geegle storage,
-   because that origin holds none.
-
-   Verified with a production-shaped build: `npx serve dist-gust --listen 5002`
-   (built with `VITE_GUST_APP_ORIGIN=http://127.0.0.1:5003`) and
-   `npx serve dist --listen 5003` as the second origin. See
-   `docs/final-repair/APPLICATION-PERFORMANCE.md`.
+Verified with production-shaped static servers: `npx serve dist-gust --listen
+5002` (built with `VITE_GUST_APP_ORIGIN=http://127.0.0.1:5003`) and `npx serve
+dist --listen 5003` as the second origin. See
+`docs/final-repair/APPLICATION-PERFORMANCE.md`.
 
 ## What the owner still has to do (infrastructure, not code)
 

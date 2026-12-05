@@ -32,7 +32,14 @@ Environment: Chromium via Playwright (headless), this Mac, no throttling.
   `docs/final-repair/APPLICATION-PERFORMANCE.md`; exit and "Back to library"
   verified on every launch.
 - `curl` against the production-shaped servers: `/`, `/apps/gust/*.html` and
-  the three isolation headers on 5001/5002/5003.
+  the three isolation headers on 5001/5002/5003, then the same checks after the
+  headers were removed: no `Cross-Origin-*` response, `/` and
+  `/apps/gust/*.html` still 200.
+- `scripts/qa/run12-remote.mjs`: an injected `https://helios-browser.vercel.app/`
+  frame loads from the shell (`loaded: true`, no failed request). With the
+  isolation headers in place it failed with `net::ERR_BLOCKED_BY_RESPONSE` —
+  that regression is what a first independent audit found and this branch
+  reverted.
 
 ## Not verified in this pass
 
