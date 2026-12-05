@@ -291,10 +291,17 @@ export function GamePlayer({
         showNotice('This account’s game storage could not be isolated. Close other tabs of this game and reload.', 'error', 0);
         return;
       }
-      if (!await sourceExists()) {
-        if (!cancelled) setMissingSource(true);
+      // A file the audited manifest already lists as missing is known before
+      // any request; everything else is probed WHILE the frame starts, not
+      // before it. The old order held the game back for one full round trip
+      // (HEAD, no-store) on every launch, on top of the restore work.
+      if (entry && MISSING_GAME_FILES.has(entry.id)) {
+        setMissingSource(true);
         return;
       }
+      void sourceExists().then((exists) => {
+        if (!cancelled && !exists) setMissingSource(true);
+      });
       if (sync.supported) await waitForStorageWorker();
       if (cancelled) return;
       setRestoreReady(true);

@@ -72,6 +72,55 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
   return { src, remote: true, host, sandbox: REMOTE_SANDBOX };
 }
 
+/**
+ * Optional second origin that hosts the four bundled GUST builds.
+ *
+ * GUST initialises libcurl (curl.wasm), which needs SharedArrayBuffer, and
+ * reads IndexedDB while it boots. Both only exist in a cross-origin isolated,
+ * storage-capable document — and a sandboxed frame on Geegle's own origin can
+ * have neither without `allow-same-origin`, which would hand third-party code
+ * Geegle's storage and session tokens. Serving the same four files from a
+ * second origin (another static site, same build output) gives them their own
+ * storage and their own isolation, so `allow-same-origin` there exposes
+ * nothing of Geegle's.
+ *
+ * Measured on the bundled copy (Chromium, 1440×900): the player frame reported
+ * `crossOriginIsolated: false`, `SharedArrayBuffer: undefined`, and GUST's own
+ * boot failed with `SecurityError` on `localStorage` and on `IDBFactory.open`,
+ * leaving "Initializing…" on screen indefinitely. With the same document
+ * served from a second origin it boots normally.
+ *
+ * Unset (the default) keeps the bundled path and the honest notice in the
+ * player; set VITE_GUST_APP_ORIGIN at build time to enable the applications.
+ */
+export const GUST_APP_ORIGIN = String(
+  (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+    ?.VITE_GUST_APP_ORIGIN ?? '',
+).replace(/\/+$/, '');
+
+/** True for a path served by this application, under /apps/gust/. */
+export function isGustAppPath(input: string): boolean {
+  const src = normalizeExternalUrl(input);
+  return Boolean(src && BUNDLED_APP_PAGE.test(src) && src.startsWith('/apps/gust/'));
+}
+
+/**
+ * Where the GUST player should point. A configured second origin gets the
+ * same relative path on that origin; everything else is returned unchanged,
+ * so no destination is ever silently rewritten.
+ */
+export function resolveGustAppUrl(input: string): string {
+  if (!GUST_APP_ORIGIN || !isGustAppPath(input)) return input;
+  try {
+    const origin = new URL(GUST_APP_ORIGIN);
+    // Only an http(s) origin is usable; a malformed value changes nothing.
+    if (origin.protocol !== 'https:' && origin.protocol !== 'http:') return input;
+    return `${origin.origin}${input}`;
+  } catch {
+    return input;
+  }
+}
+
 /** True when a catalog path is an external site, not a page we serve. */
 export function isRemoteExternal(input: string): boolean {
   const src = normalizeExternalUrl(input);

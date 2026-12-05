@@ -28,7 +28,9 @@ import {
 import type { GameEntry } from '../types';
 import {
   externalFramePolicy,
+  isGustAppPath,
   openExternalDestination,
+  resolveGustAppUrl,
 } from '../lib/externalFrame';
 import { resolvePublicPath } from '../lib/localFile';
 import {
@@ -56,9 +58,20 @@ export function ExternalAppPlayer({
   onToggleFavorite?: () => void;
   isFavorite?: boolean;
 }) {
-  const rawUrl = entry?.path ?? proxy?.url ?? '';
+  const rawUrl = resolveGustAppUrl(entry?.path ?? proxy?.url ?? '');
   const title = entry?.title ?? proxy?.title ?? 'External app';
   const policy = externalFramePolicy(rawUrl);
+  /**
+   * A bundled GUST page on Geegle's own origin cannot boot: its proxy engine
+   * (libcurl) needs SharedArrayBuffer and it opens IndexedDB, and a sandboxed
+   * frame on this origin has neither — it reported
+   * `crossOriginIsolated: false`, `SharedArrayBuffer: undefined` and threw
+   * SecurityError on localStorage and IDBFactory.open, leaving
+   * "Initializing…" on screen forever. `allow-same-origin` would fix it only
+   * by handing third-party code Geegle's storage and session, so the player
+   * says so immediately instead of waiting behind a spinner.
+   */
+  const needsOwnOrigin = Boolean(policy && !policy.remote && isGustAppPath(policy.src));
   const containerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
@@ -130,17 +143,26 @@ export function ExternalAppPlayer({
     return () => window.clearTimeout(timer);
   }, [policy?.src, nonce, loaded]);
 
-  if (!policy) {
+  if (!policy || needsOwnOrigin) {
     return (
       <motion.div
         className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-neutral-950 p-6 text-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.15 }}
+        data-external-player
+        data-frame-kind={policy && needsOwnOrigin ? 'needs-own-origin' : 'invalid-address'}
       >
         <p className="max-w-md text-sm text-neutral-300">
-          {title} has an address Geegle cannot open safely.
+          {policy
+            ? `${title} needs its own web origin to run. Its proxy engine requires cross-origin isolation and browser storage, which Geegle cannot give a page it is hosting itself without exposing your account data. This deployment does not configure that second origin yet.`
+            : `${title} has an address Geegle cannot open safely.`}
         </p>
+        {policy && (
+          <button className="btn-secondary" onClick={() => window.location.reload()}>
+            Retry
+          </button>
+        )}
         <button className="btn-secondary" onClick={onExit}>
           Back to library
         </button>
