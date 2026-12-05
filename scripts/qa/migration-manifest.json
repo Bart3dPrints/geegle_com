@@ -356,7 +356,7 @@
       ]
     },
     {
-      "version": "0027",
+      "version": "0029",
       "file": "0029_geegle_attachment_release_claim.sql",
       "owner": "Run 10",
       "requires": [
@@ -371,11 +371,11 @@
       ]
     },
     {
-      "version": "0028",
+      "version": "0030",
       "file": "0030_geegle_run10a1_hardening.sql",
       "owner": "Run 10",
       "requires": [
-        "0027"
+        "0029"
       ],
       "probes": [
         "select exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'geegle_manager_unsend_message' and p.prosrc like '%reason_required%')",
