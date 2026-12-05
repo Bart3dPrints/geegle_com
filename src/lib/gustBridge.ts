@@ -27,6 +27,25 @@ export type GustReply = {
   e?: string;
 };
 
+/**
+ * The application's own host. The pages fetch only this host (their artwork,
+ * categories and marquee); everything else in their request stream is an ad
+ * badge from another host, which their own browser answered with an empty
+ * response. Keeping the bridge to this host also means a message from a
+ * different window can never turn Geegle into an open fetch proxy.
+ */
+export function isApplicationAssetHost(hostname: string, extra?: string): boolean {
+  const name = hostname.toLowerCase();
+  if (extra) {
+    try {
+      if (new URL(extra).hostname.toLowerCase() === name) return true;
+    } catch {
+      /* not a host */
+    }
+  }
+  return /^(?:\w+\.)*everythingle\.com$/.test(name);
+}
+
 /** A request the player should answer, or null for anything else. */
 export function asGustRequest(data: unknown): GustRequest | null {
   if (!data || typeof data !== 'object') return null;
@@ -55,11 +74,11 @@ export function gustRequestUrl(value: string, assetOrigin?: string): string | nu
   }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
   if (url.username || url.password) return null;
+  if (!isApplicationAssetHost(url.hostname)) return null;
   const prefix = (assetOrigin ?? '').replace(/\/+$/, '');
   if (!prefix) return url.href;
-  // The app's asset host is replaced by Geegle's own path; everything else
-  // (a site the visitor navigates to) stays direct.
-  if (!/^(?:\w+\.)*everythingle\.com$/i.test(url.hostname)) return url.href;
+  // The app's own host is replaced by Geegle's path; it sends no CORS header,
+  // so a direct fetch from Geegle's origin cannot read its bytes.
   return `${prefix}${url.pathname}${url.search}`;
 }
 
@@ -83,14 +102,22 @@ export type GustFetch = (input: string, init: RequestInit) => Promise<Response>;
  */
 export async function answerGustRequest(
   request: GustRequest,
-  options: { assetOrigin?: string; fetch?: GustFetch; cache?: Map<string, GustReply> } = {},
+  options: { assetOrigin?: string; fetch?: GustFetch } = {},
 ): Promise<GustReply> {
   const { i } = request;
+  let requested: URL | null = null;
+  try {
+    requested = new URL(request.url);
+  } catch {
+    requested = null;
+  }
+  // Anything that is not this application's own host is answered the way its
+  // own browser answered an ad request: an empty, successful response.
+  if (!requested || !isApplicationAssetHost(requested.hostname)) {
+    return { t: 'r', i, s: 200, h: {}, m: 'text/plain', d: '' };
+  }
   const url = gustRequestUrl(request.url, options.assetOrigin);
   if (!url) return { t: 'r', i, e: 'Geegle cannot open that address.' };
-  const key = request.opts?.method ? `${request.opts.method} ${url}` : url;
-  const cached = options.cache?.get(key);
-  if (cached) return { ...cached, i };
   const fetchImpl = options.fetch ?? ((input, init) => fetch(input, init));
   try {
     const response = await fetchImpl(url, {
@@ -109,7 +136,7 @@ export async function answerGustRequest(
     response.headers.forEach((value, name) => {
       headers[name] = value;
     });
-    const reply: GustReply = {
+    return {
       t: 'r',
       i,
       s: response.status,
@@ -117,8 +144,6 @@ export async function answerGustRequest(
       m: response.headers.get('content-type') ?? 'application/octet-stream',
       d: toBase64(buffer),
     };
-    options.cache?.set(key, { ...reply, i: 0 });
-    return reply;
   } catch (error) {
     return {
       t: 'r',
@@ -128,7 +153,34 @@ export async function answerGustRequest(
   }
 }
 
-/** True when the message came from this frame, so nothing else is answered. */
-export function isGustFrameMessage(event: { source: unknown }, frame: HTMLIFrameElement | null): boolean {
-  return Boolean(frame && event.source === frame.contentWindow);
+/**
+ * True when the bridge is answered for this player.
+ *
+ * The page that asks is not always the frame's top document: measured in the
+ * built player, all 24 requests came from a nested window inside the app, so
+ * identity against the top frame rejected every one of them and nothing was
+ * answered. The decision is therefore: the direct frame, or a window sending
+ * from the destination's own origin (a sandboxed frame is the opaque origin
+ * `'null'`). Whichever sends, the reply goes back to that exact window, and
+ * the host allowlist in `answerGustRequest` keeps the bridge from becoming
+ * a general-purpose fetch proxy.
+ */
+export function isGustFrameMessage(
+  event: { source: unknown; origin?: string },
+  frame: HTMLIFrameElement | null,
+  destinationOrigin?: string,
+): boolean {
+  if (!frame) return false;
+  if (event.source === frame.contentWindow) return true;
+  if (event.origin === 'null') return true;
+  return Boolean(destinationOrigin && event.origin === destinationOrigin);
+}
+
+/** The origin of the destination this player mounted, or '' when unknown. */
+export function destinationOrigin(src: string): string {
+  try {
+    return new URL(src, window.location.href).origin;
+  } catch {
+    return '';
+  }
 }

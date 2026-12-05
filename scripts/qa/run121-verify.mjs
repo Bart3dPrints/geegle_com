@@ -1,6 +1,6 @@
-// Production-shaped check: the shell and the GUST second origin are served
-// from static files, and /gust-assets/* is proxied to the application's host
-// exactly like the documented Caddy block. No isolation headers anywhere.
+// Acceptance: the shell and the GUST second origin are plain static servers
+// (no isolation headers), and the shell serves /gust-assets/* by proxying the
+// application's own host, exactly like the documented Caddy block.
 import http from 'node:http';
 import https from 'node:https';
 import { readFile } from 'node:fs/promises';
@@ -8,16 +8,32 @@ import path from 'node:path';
 import { chromium } from '@playwright/test';
 
 const root = path.resolve('dist-bridge');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webp': 'image/webp', '.mp4': 'video/mp4' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webp': 'image/webp', '.mp4': 'video/mp4', '.avif': 'image/avif' };
+let proxyHits = 0;
+let proxyOk = 0;
 
-function staticReply(req, res, coi) {
+function proxy(req, res) {
+  proxyHits += 1;
+  const pathname = (req.url ?? '/').replace(/^\/gust-assets/, '');
+  const upstream = https.request({ host: 'everythingle.com', path: pathname, method: req.method ?? 'GET', headers: { 'user-agent': 'geegle-acceptance', accept: req.headers.accept ?? '*/*' } }, (answer) => {
+    const headers = { ...answer.headers };
+    delete headers['content-encoding'];
+    delete headers['transfer-encoding'];
+    res.writeHead(answer.statusCode ?? 502, headers);
+    answer.pipe(res);
+    if ((answer.statusCode ?? 0) < 400) proxyOk += 1;
+  });
+  upstream.on('error', () => { res.writeHead(502); res.end('proxy failed'); });
+  req.pipe(upstream);
+}
+
+function staticReply(req, res) {
   const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
-  const files = [path.join(root, url), path.join(root, url, 'index.html'), path.join(root, `${url}.html`)];
+  if (url.startsWith('/gust-assets/')) return proxy(req, res);
   (async () => {
-    for (const file of files) {
+    for (const file of [path.join(root, url), path.join(root, url, 'index.html'), path.join(root, `${url}.html`)]) {
       try {
         const body = await readFile(file);
-        if (coi) { res.setHeader('Cross-Origin-Opener-Policy', 'same-origin'); res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp'); }
         res.setHeader('Content-Type', types[path.extname(file)] ?? 'application/octet-stream');
         res.writeHead(200); res.end(body); return;
       } catch { /* next */ }
@@ -26,21 +42,8 @@ function staticReply(req, res, coi) {
   })();
 }
 
-const shell = http.createServer((req, res) => staticReply(req, res, false)).listen(5004);
-const gust = http.createServer((req, res) => staticReply(req, res, false)).listen(5005);
-
-const proxy = http.createServer((req, res) => {
-  const url = (req.url ?? '/').replace(/^\/gust-assets/, '');
-  const upstream = https.request({ host: 'everythingle.com', path: url, method: req.method ?? 'GET', headers: { 'user-agent': 'geegle-e2e', accept: req.headers.accept ?? '*/*' } }, (answer) => {
-    const headers = { ...answer.headers };
-    delete headers['content-encoding'];
-    delete headers['transfer-encoding'];
-    res.writeHead(answer.statusCode ?? 502, headers);
-    answer.pipe(res);
-  });
-  upstream.on('error', () => { res.writeHead(502); res.end('proxy failed'); });
-  req.pipe(upstream);
-}).listen(5006);
+const shell = http.createServer(staticReply).listen(5004);
+const gust = http.createServer(staticReply).listen(5005);
 
 const browser = await chromium.launch({ headless: true });
 const results = [];
@@ -64,7 +67,7 @@ for (const [width, height] of [[1440, 900], [1024, 600], [390, 844]]) {
     await page.waitForTimeout(500);
     for (const f of page.frames()) if (/apps\/gust\//.test(f.url())) frame = f;
   }
-  const deadline = Date.now() + 20000;
+  const deadline = Date.now() + 18000;
   let state = null;
   while (frame && Date.now() < deadline) {
     await page.waitForTimeout(1000);
@@ -72,17 +75,18 @@ for (const [width, height] of [[1440, 900], [1024, 600], [390, 844]]) {
       const imgs = [...document.querySelectorAll('img')];
       return {
         controls: [...document.querySelectorAll('button,a,input')].length,
-        loaded: imgs.filter((i) => i.complete && i.naturalWidth > 0).length,
-        empty: imgs.filter((i) => i.complete && i.naturalWidth === 0).length,
-        overlay: document.getElementById('overlayText')?.textContent ?? null,
         tiles: document.querySelectorAll('[class*=tile]').length,
+        images: imgs.length,
+        painted: imgs.filter((i) => i.complete && i.naturalWidth > 0).length,
+        overlay: document.getElementById('overlayText')?.textContent ?? null,
       };
     }).catch((error) => ({ error: String(error).slice(0, 120) }));
-    if (state && state.loaded > 6) break;
+    if (state && state.painted > 4) break;
   }
   results.push({ viewport: `${width}x${height}`, ms: Date.now() - started, ...state });
   await page.screenshot({ path: `/tmp/g121/everythingle-${width}x${height}.png` });
   await context.close();
 }
 console.log('RESULTS', JSON.stringify(results));
-await browser.close(); shell.close(); gust.close(); proxy.close();
+console.log('PROXY_HITS', proxyHits, 'PROXY_OK', proxyOk);
+await browser.close(); shell.close(); gust.close();

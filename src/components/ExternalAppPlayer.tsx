@@ -35,8 +35,8 @@ import { resolvePublicPath } from '../lib/localFile';
 import {
   answerGustRequest,
   asGustRequest,
+  destinationOrigin,
   isGustFrameMessage,
-  type GustReply,
 } from '../lib/gustBridge';
 import {
   playerControl,
@@ -81,27 +81,30 @@ export function ExternalAppPlayer({
    * The bundled pages fetch nothing themselves: each request is posted to the
    * parent as `{ t: 'q' }` and waits, measured at 45 s, for a reply. Answer
    * it, so the page gets real bytes (Everythingle's tiles are delivered this
-   * way). The asset path keeps the app's own host on Geegle's origin: the
-   * host does not answer CORS, so a direct fetch from here cannot read it.
+   * way). Measured in the built player, the sender is a nested window inside
+   * the application, not the top frame, so the reply goes back to that exact
+   * window and acceptance is the destination's own origin — the host
+   * allowlist keeps this from becoming a fetch proxy. The asset path keeps
+   * the app's own host on Geegle's origin: the host does not answer CORS, so
+   * a direct fetch from here cannot read it.
    */
-  const bridgeCache = useRef(new Map<string, GustReply>());
+  const destination = destinationOrigin(policy?.src ?? '');
   const gustAssetOrigin =
     import.meta.env.VITE_GUST_ASSET_ORIGIN || (import.meta.env.DEV ? '/gust-assets' : '');
 
   useEffect(() => {
-    const cache = bridgeCache.current;
     const onMessage = (event: MessageEvent) => {
-      if (!isGustFrameMessage(event, frameRef.current)) return;
+      if (!isGustFrameMessage(event, frameRef.current, destination)) return;
       const request = asGustRequest(event.data);
       if (!request) return;
+      const source = event.source as Window | null;
       void answerGustRequest(request, {
         assetOrigin: gustAssetOrigin || undefined,
-        cache,
-      }).then((reply) => frameRef.current?.contentWindow?.postMessage(reply, '*'));
+      }).then((reply) => source?.postMessage(reply, '*'));
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [gustAssetOrigin]);
+  }, [gustAssetOrigin, destination]);
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
   const [probeFailed, setProbeFailed] = useState(false);

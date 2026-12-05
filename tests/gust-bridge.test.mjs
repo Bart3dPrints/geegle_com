@@ -1,10 +1,11 @@
 // The bundled GUST pages post { t: 'q' } to their parent and wait for a reply.
 // These tests pin what Geegle answers: only that message, only http(s), never
-// credentials, the app's own host through Geegle's asset path, and an honest
-// error instead of a silent timeout.
+// credentials, only the application's own host through Geegle's asset path,
+// and a sender from the destination's own window.
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
 const { outputFiles: [{ text }] } = await build({
@@ -26,7 +27,7 @@ test('only the page request message is answered', () => {
   }
 });
 
-test('the asset host moves to the first-party path, everything else stays direct', () => {
+test('the asset host moves to the first-party path, everything else is empty', () => {
   assert.equal(
     bridge.gustRequestUrl('https://everythingle.com/games/krillion/icon.svg?v=5', '/gust-assets'),
     '/gust-assets/games/krillion/icon.svg?v=5',
@@ -35,10 +36,13 @@ test('the asset host moves to the first-party path, everything else stays direct
     bridge.gustRequestUrl('https://everythingle.com/games/krillion/icon.svg?v=5'),
     'https://everythingle.com/games/krillion/icon.svg?v=5',
   );
-  assert.equal(
-    bridge.gustRequestUrl('https://example.com/page', '/gust-assets'),
-    'https://example.com/page',
-  );
+  // The application's own browser answered ad badges with an empty response,
+  // and the bridge stays to its own host so it cannot proxy anything else.
+  assert.equal(bridge.gustRequestUrl('https://www.playwire.com/badge.png', '/gust-assets'), null);
+  assert.equal(bridge.gustRequestUrl('https://example.com/page', '/gust-assets'), null);
+  assert.equal(bridge.isApplicationAssetHost('everythingle.com'), true);
+  assert.equal(bridge.isApplicationAssetHost('cdn.everythingle.com'), true);
+  assert.equal(bridge.isApplicationAssetHost('everythingle.com.evil.example'), false);
 });
 
 test('the bridge never forwards credentials or other protocols', () => {
@@ -71,6 +75,18 @@ test('an answered request carries the bytes the page expects', async () => {
   assert.equal(reply.e, undefined);
 });
 
+test('a request for another host is answered without fetching it', async () => {
+  let called = 0;
+  const reply = await bridge.answerGustRequest(
+    { t: 'q', i: 2, url: 'https://www.playwire.com/badge.png' },
+    { assetOrigin: '/gust-assets', fetch: async () => { called += 1; return new Response('x'); } },
+  );
+  assert.equal(called, 0, 'the bridge must not fetch a third-party host');
+  assert.equal(reply.t, 'r');
+  assert.equal(reply.s, 200);
+  assert.equal(reply.d, '');
+});
+
 test('a failed request is reported, never left waiting', async () => {
   const reply = await bridge.answerGustRequest(
     { t: 'q', i: 9, url: 'https://everythingle.com/games/krillion/icon.svg' },
@@ -86,18 +102,24 @@ test('a failed request is reported, never left waiting', async () => {
   assert.equal(reply.d, undefined);
 });
 
-test('an answer is only sent back to this player’s frame', () => {
+test('the app’s own nested sender is accepted, nothing else is', () => {
   const contentWindow = {};
   const frame = { contentWindow };
-  assert.equal(bridge.isGustFrameMessage({ source: contentWindow }, frame), true);
-  assert.equal(bridge.isGustFrameMessage({ source: {} }, frame), false);
-  assert.equal(bridge.isGustFrameMessage({ source: contentWindow }, null), false);
+  // The built player measured every request from a nested window.
+  assert.equal(bridge.isGustFrameMessage({ source: contentWindow, origin: 'null' }, frame, 'http://127.0.0.1:5005'), true);
+  assert.equal(bridge.isGustFrameMessage({ source: {}, origin: 'null' }, frame, 'http://127.0.0.1:5005'), true);
+  assert.equal(bridge.isGustFrameMessage({ source: {}, origin: 'http://127.0.0.1:5005' }, frame, 'http://127.0.0.1:5005'), true);
+  assert.equal(bridge.isGustFrameMessage({ source: {}, origin: 'https://example.com' }, frame, 'http://127.0.0.1:5005'), false);
+  assert.equal(bridge.isGustFrameMessage({ source: contentWindow }, null, 'http://127.0.0.1:5005'), false);
 });
 
-test('the player answers the bridge and the asset path is configured', async () => {
-  const player = (await import('node:fs')).readFileSync('src/components/ExternalAppPlayer.tsx', 'utf8');
+test('the player answers the bridge, replies to the sender and has no cache', () => {
+  const player = readFileSync('src/components/ExternalAppPlayer.tsx', 'utf8');
   assert.match(player, /answerGustRequest/);
   assert.match(player, /isGustFrameMessage/);
+  assert.match(player, /destinationOrigin/);
+  assert.match(player, /event\.source as Window/);
+  assert.match(player, /source\?\.postMessage\(reply/);
   assert.match(player, /VITE_GUST_ASSET_ORIGIN/);
-  assert.match(player, /postMessage\(reply, '\*'\)/);
+  assert.doesNotMatch(player, /bridgeCache/);
 });
