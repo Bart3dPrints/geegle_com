@@ -92,18 +92,17 @@ requests, which the reverted isolation headers used to break.
 ## Everythingle's tiles: the missing bridge, measured
 
 In the **built player** on two plain static origins with no isolation headers
-and the shell proxy serving `/gust-assets/*`: **213 bridge requests, 213
-answered with real bytes** from the application’s own host, none timing out.
-The page then carries 342 controls (the earlier 119 was a different, older
-tree).
+and the shell proxy serving `/gust-assets/*`: **142 bridge requests, 142
+answered with real bytes** from the application’s own host, none timing out,
+and the document that draws the grid — the application’s own `blob:`
+document — paints **70 of 71 images across 128 tiles** at 1440×900 and
+390×844.
 
-Even with every request answered, the page still shows "Loading.." and its 22
-tiles paint no artwork — one `<img>`, the logo, is the only painted image.
-The remaining failure is inside the vendored application’s own `blob:`
-rendering; it is **not** fixed and **not** claimed fixed.
+The outer shell frame (`/apps/gust/everythingle.html`) still shows its
+"Loading.." overlay and one image, and that is where the earlier "22 tiles,
+nothing painted" reading came from: it measured the wrong document. The grid
+itself renders. What still fails is opening a game from it: a real mouse click
+on the "Krillion Unlimited" tile leaves four frames and creates no
+destination, so the page’s tab-open request is not answered by the player
+(REQUIREMENTS R16).
 
-Even with every request answered, the page still shows "Loading.." and
-every tile `<img>` ends `complete` with `naturalWidth: 0` while
-`performance.getEntriesByType('resource')` stays empty. The remaining
-failure is inside the vendored application's own `blob:` rendering; it is
-**not** fixed and **not** claimed fixed.
