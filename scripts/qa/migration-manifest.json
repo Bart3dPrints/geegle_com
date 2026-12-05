@@ -357,7 +357,7 @@
     },
     {
       "version": "0027",
-      "file": "0027_geegle_attachment_release_claim.sql",
+      "file": "0029_geegle_attachment_release_claim.sql",
       "owner": "Run 10",
       "requires": [
         "0026"
@@ -372,7 +372,7 @@
     },
     {
       "version": "0028",
-      "file": "0028_geegle_run10a1_hardening.sql",
+      "file": "0030_geegle_run10a1_hardening.sql",
       "owner": "Run 10",
       "requires": [
         "0027"

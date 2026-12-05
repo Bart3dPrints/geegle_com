@@ -72,12 +72,12 @@ regressions. The six presence requirements were re-run as browser checks in Run
   gate, visitor count, signup confirmation), and the service-only set is closed
   to authenticated. The migration verifies all four invariants inside its own
   transaction.
-- **`0027_geegle_attachment_release_claim.sql`** adds the service-only atomic
+- **`0029_geegle_attachment_release_claim.sql`** adds the service-only atomic
   claim used by the unattended release worker, refuses reuse of a path whose
   release is pending, and explicitly repairs stale service-only grants from a
   previously hand-patched database. It is covered by the 16/16 security audit
   and the 28-migration rehearsal.
-- **`0028_geegle_run10a1_hardening.sql`** closes four trigger-only functions
+- **`0030_geegle_run10a1_hardening.sql`** closes four trigger-only functions
   still executable by `authenticated`, requires a non-empty moderation reason
   in `geegle_manager_unsend_message`, and adds a catalog-derived trigger check
   to the security audit. Red/green evidence is in

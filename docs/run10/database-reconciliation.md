@@ -95,7 +95,7 @@ privilege. The audit's cross-account purge attempt now returns
 
 ### Run 10A.1: migration 0027
 
-`0027_geegle_attachment_release_claim.sql` adds the service-only
+`0029_geegle_attachment_release_claim.sql` adds the service-only
 `geegle_claim_attachment_releases(integer)` RPC used by the unattended worker.
 It leases due rows with `FOR UPDATE SKIP LOCKED`, so concurrent workers cannot
 process the same path, and a crashed worker's five-minute lease expires back
@@ -116,7 +116,7 @@ safe.
 
 ### Run 10A.1: migration 0028
 
-`0028_geegle_run10a1_hardening.sql` is the audit follow-up. It closes the four
+`0030_geegle_run10a1_hardening.sql` is the audit follow-up. It closes the four
 trigger-only functions that 0027's fixed list missed
 (`geegle_revision_game_save`, `geegle_guard_forwarded_attachment`,
 `geegle_tg_friendship_requires_no_block`,
