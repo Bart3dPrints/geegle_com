@@ -143,3 +143,18 @@ test('the YouTube player normalizes once and stays on YouTube hosts', () => {
   assert.match(source, /youtube-nocookie\.com/);
   assert.match(source, /includes\(host\)/);
 });
+
+test('the frame policy alone says whether a bundled GUST page can boot', async () => {
+  // One owner for the decision: the player must not re-derive it from the URL.
+  const frame = await (await build({
+    stdin: { resolveDir: process.cwd(), contents: "export * from './src/lib/externalFrame.ts';" },
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'esm',
+  })).outputFiles[0].text;
+  const policy = await import(`data:text/javascript;base64,${Buffer.from(frame).toString('base64')}`);
+  assert.equal(policy.externalFramePolicy('/apps/gust/everythingle.html').canBoot, false);
+  assert.equal(policy.externalFramePolicy('/games/krillion.html').canBoot, true);
+  assert.equal(policy.externalFramePolicy('https://everythingle.com/').canBoot, true);
+});

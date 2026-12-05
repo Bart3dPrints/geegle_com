@@ -28,7 +28,6 @@ import {
 import type { GameEntry } from '../types';
 import {
   externalFramePolicy,
-  isGustAppPath,
   openExternalDestination,
   resolveGustAppUrl,
 } from '../lib/externalFrame';
@@ -61,17 +60,8 @@ export function ExternalAppPlayer({
   const rawUrl = resolveGustAppUrl(entry?.path ?? proxy?.url ?? '');
   const title = entry?.title ?? proxy?.title ?? 'External app';
   const policy = externalFramePolicy(rawUrl);
-  /**
-   * A bundled GUST page on Geegle's own origin cannot boot. Its proxy engine
-   * reads localStorage and IndexedDB while it initialises, and a sandboxed
-   * frame on this origin has no browser storage: measured, `localStorage`
-   * threw SecurityError and `IDBFactory.open` was denied, so GUST stayed at
-   * "Initializing…" forever. `allow-same-origin` would only move that storage
-   * access to Geegle's origin — third-party code reading the session — so the
-   * player says what is missing immediately instead of waiting behind a
-   * spinner.
-   */
-  const needsOwnOrigin = Boolean(policy && !policy.remote && isGustAppPath(policy.src));
+  /** A bundled GUST page still on Geegle's own origin cannot boot. */
+  const needsOwnOrigin = Boolean(policy && !policy.canBoot);
   const containerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);

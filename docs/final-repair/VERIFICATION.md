@@ -15,7 +15,9 @@ Branch `run12/complete-repair`, based on `origin/main` @
 
 The new tests are in `tests/external-url.test.mjs`: a loopback origin keeps
 its http scheme, the GUST builds move to the configured second origin only,
-and without a second origin the bundled path is untouched.
+without a second origin the bundled path is untouched, and the frame policy
+alone says whether a bundled GUST page can boot (`canBoot`) — the player no
+longer re-derives that decision from the URL.
 
 ## Browser checks
 

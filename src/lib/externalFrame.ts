@@ -21,6 +21,12 @@ export interface ExternalFramePolicy {
   host: string;
   /** Value for the iframe sandbox attribute. */
   sandbox: string;
+  /**
+   * False for a bundled GUST page still on Geegle's own origin: its proxy
+   * engine reads browser storage while it boots, and a sandboxed frame here
+   * has none. Serving the same file from a second origin makes this true.
+   */
+  canBoot: boolean;
 }
 
 const REMOTE_SANDBOX = [
@@ -60,7 +66,14 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
     const bundled =
       (src.startsWith('/games/') && !src.includes('..')) || BUNDLED_APP_PAGE.test(src);
     if (!bundled) return null;
-    return { src, remote: false, host: 'Bundled app', sandbox: BUNDLED_SANDBOX };
+    const gust = BUNDLED_APP_PAGE.test(src) && src.startsWith('/apps/gust/');
+    return {
+      src,
+      remote: false,
+      host: 'Bundled app',
+      sandbox: BUNDLED_SANDBOX,
+      canBoot: !gust,
+    };
   }
 
   let host: string;
@@ -69,7 +82,7 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
   } catch {
     return null;
   }
-  return { src, remote: true, host, sandbox: REMOTE_SANDBOX };
+  return { src, remote: true, host, sandbox: REMOTE_SANDBOX, canBoot: true };
 }
 
 /**
