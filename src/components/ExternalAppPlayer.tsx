@@ -33,6 +33,12 @@ import {
 } from '../lib/externalFrame';
 import { resolvePublicPath } from '../lib/localFile';
 import {
+  answerGustRequest,
+  asGustRequest,
+  isGustFrameMessage,
+  type GustReply,
+} from '../lib/gustBridge';
+import {
   playerControl,
   playerSecondary,
   playerSecondaryOpen,
@@ -71,6 +77,31 @@ export function ExternalAppPlayer({
   const frameRef = useRef<HTMLIFrameElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
   const [nonce, setNonce] = useState(0);
+  /**
+   * The bundled pages fetch nothing themselves: each request is posted to the
+   * parent as `{ t: 'q' }` and waits, measured at 45 s, for a reply. Answer
+   * it, so the page gets real bytes (Everythingle's tiles are delivered this
+   * way). The asset path keeps the app's own host on Geegle's origin: the
+   * host does not answer CORS, so a direct fetch from here cannot read it.
+   */
+  const bridgeCache = useRef(new Map<string, GustReply>());
+  const gustAssetOrigin =
+    import.meta.env.VITE_GUST_ASSET_ORIGIN || (import.meta.env.DEV ? '/gust-assets' : '');
+
+  useEffect(() => {
+    const cache = bridgeCache.current;
+    const onMessage = (event: MessageEvent) => {
+      if (!isGustFrameMessage(event, frameRef.current)) return;
+      const request = asGustRequest(event.data);
+      if (!request) return;
+      void answerGustRequest(request, {
+        assetOrigin: gustAssetOrigin || undefined,
+        cache,
+      }).then((reply) => frameRef.current?.contentWindow?.postMessage(reply, '*'));
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [gustAssetOrigin]);
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
   const [probeFailed, setProbeFailed] = useState(false);

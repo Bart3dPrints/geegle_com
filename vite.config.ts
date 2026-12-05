@@ -63,6 +63,15 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),
         },
+        // The bundled application pages fetch their artwork from the host they
+        // were built for, which answers without CORS. The dev server stands in
+        // for the deployment's path proxy (`/gust-assets/*` in Caddy), so the
+        // pages' request bridge can be answered with real bytes.
+        '/gust-assets': {
+          target: 'https://everythingle.com',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/gust-assets/, ''),
+        },
       },
     },
   };
