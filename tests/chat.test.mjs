@@ -20,6 +20,17 @@ async function load(entry) {
 const chat = await load("export * from './src/lib/chat.ts';");
 const friends = await load("export * from './src/lib/friends.ts';");
 
+test('manager removal copy never claims a pending attachment was released', () => {
+  assert.equal(chat.managerRemovalNotice(false, null), 'Message removed for everyone.');
+  assert.equal(
+    chat.managerRemovalNotice(true, 'released'),
+    'Message removed for everyone and its picture released.',
+  );
+  const pending = chat.managerRemovalNotice(true, 'pending');
+  assert.match(pending, /still pending release/);
+  assert.doesNotMatch(pending, /picture released\./);
+});
+
 test('a conversation keeps only permitted fields', () => {
   const [row] = chat.parseConversations([
     {

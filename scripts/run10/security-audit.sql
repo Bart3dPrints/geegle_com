@@ -44,6 +44,26 @@ where not exists (
     and has_function_privilege('anon', p.oid, 'EXECUTE')
     and p.proname not in ('geegle_verify_entry_password', 'geegle_visitor_count', 'geegle_confirm_synthetic_email'));
 
+-- Catalog-derived trigger coverage. The fixed name list above can drift (it
+-- missed four trigger functions until 0028); no trigger-only function may be
+-- callable by a client, whatever its name.
+select 'FAIL|trigger_functions_closed|' || p.oid::regprocedure::text
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public' and p.proname like 'geegle\_%'
+  and p.prorettype = 'trigger'::regtype
+  -- The signup confirmation hook is one of the three documented anon entries.
+  and p.proname <> 'geegle_confirm_synthetic_email'
+  and (has_function_privilege('anon', p.oid, 'EXECUTE')
+       or has_function_privilege('authenticated', p.oid, 'EXECUTE'));
+select 'PASS|trigger_functions_closed|no trigger-only function is executable by anon or authenticated'
+where not exists (
+  select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'public' and p.proname like 'geegle\_%'
+    and p.prorettype = 'trigger'::regtype
+    and p.proname <> 'geegle_confirm_synthetic_email'
+    and (has_function_privilege('anon', p.oid, 'EXECUTE')
+         or has_function_privilege('authenticated', p.oid, 'EXECUTE')));
+
 -- Every authenticated client RPC the frontend calls must be executable.
 select 'FAIL|client_rpc_grant|' || name
 from unnest(array[
@@ -98,7 +118,12 @@ where n.nspname = 'public' and p.proname like 'geegle\_%'
     'geegle_tg_refresh_forwarded_from_message','geegle_tg_refresh_forwarded_from_hide',
     'geegle_enforce_recovery_window','geegle_purge_expired_library',
     'geegle_purge_expired_deleted','geegle_purge_expired_game_save_snapshots',
-    'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment')
+    'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment',
+    'geegle_claim_attachment_releases','geegle_refuse_pending_attachment_reuse',
+    'geegle_handle_new_user','geegle_is_blocked','geegle_notification_allowed',
+    'geegle_notify_mentions','geegle_purge_expired_public','geegle_push_notification',
+    'geegle_require_moderation_reader','geegle_tg_notify_friend_request',
+    'geegle_tg_notify_login','geegle_tg_notify_message')
   and has_function_privilege('authenticated', p.oid, 'EXECUTE');
 select 'PASS|service_only_execute|maintenance and trigger functions stay closed to authenticated'
 where not exists (
@@ -109,7 +134,12 @@ where not exists (
       'geegle_tg_refresh_forwarded_from_message','geegle_tg_refresh_forwarded_from_hide',
       'geegle_enforce_recovery_window','geegle_purge_expired_library',
       'geegle_purge_expired_deleted','geegle_purge_expired_game_save_snapshots',
-      'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment')
+      'geegle_purge_chat_attachments','geegle_snapshot_set_window','geegle_release_attachment',
+      'geegle_claim_attachment_releases','geegle_refuse_pending_attachment_reuse',
+      'geegle_handle_new_user','geegle_is_blocked','geegle_notification_allowed',
+      'geegle_notify_mentions','geegle_purge_expired_public','geegle_push_notification',
+      'geegle_require_moderation_reader','geegle_tg_notify_friend_request',
+      'geegle_tg_notify_login','geegle_tg_notify_message')
     and has_function_privilege('authenticated', p.oid, 'EXECUTE'));
 
 --------------------------------------------------------------------------------

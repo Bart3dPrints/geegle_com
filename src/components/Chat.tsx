@@ -59,6 +59,7 @@ import {
   clampChatSidebarWidth,
   editMessage,
   managerUnsendMessage,
+  managerRemovalNotice,
   forwardMessage,
   groupIconUrl,
   hideMessage,
@@ -1876,8 +1877,8 @@ export function Chat({
       // The server removed the message and queued its picture; releasing the
       // bytes does not need the uploader to be online.
       const path = result.attachmentPath ?? modTarget.attachment?.path ?? null;
-      if (path) await releaseAttachment(path);
-      setNotice('Message removed for everyone and its picture released.');
+      const released = path ? await releaseAttachment(path) : null;
+      setNotice(managerRemovalNotice(Boolean(path), released));
       setModTarget(null);
       setModReason('');
       if (selectedId) await loadThread(selectedId);

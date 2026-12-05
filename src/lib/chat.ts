@@ -1270,6 +1270,17 @@ export async function releaseAttachment(path: string): Promise<'released' | 'pen
   }
 }
 
+/** Honest copy for a manager removal: never claim a release that is pending. */
+export function managerRemovalNotice(
+  hasAttachment: boolean,
+  release: 'released' | 'pending' | null,
+): string {
+  if (!hasAttachment) return 'Message removed for everyone.';
+  return release === 'released'
+    ? 'Message removed for everyone and its picture released.'
+    : 'Message removed for everyone. Its picture is still pending release and will be retried.';
+}
+
 /**
  * Resumes every release this account still owes. Called after sign-in and when
  * the chat opens, so an interrupted unsend (closed tab, dropped connection,

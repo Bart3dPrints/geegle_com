@@ -146,7 +146,8 @@ select count(*) from public.client_sites;                    -- unchanged
 select count(*) from supabase_migrations.schema_migrations
  where version in ('0001','0002','0003','0004','0005','0006','0007','0008',
                    '0009','0010','0011','0012','0013','0014','0015','0016',
-                   '0017','0018','0019','0020','0021','0022','0023','0024','0025','0026'); -- 26
+                   '0017','0018','0019','0020','0021','0022','0023','0024','0025','0026',
+                   '0027','0028'); -- 28
 select to_regclass('public.geegle_managers'),
        to_regclass('public.geegle_attachment_releases'),
        to_regclass('public.geegle_moderation_actions');       -- all non-null
@@ -188,7 +189,7 @@ drop: they would destroy the unrelated app and its accounts.
 
 - 0009 deliberately purges copied forward text; production currently has one
   such row.
-- 0009–0026 add columns, RPC signatures and the function privilege model; old clients should use the legacy
+- 0009–0028 add columns, RPC signatures and the function privilege model; old clients should use the legacy
   send fallback.
 - 0025 needs `storage.objects`; the attachments bucket can remain unprovisioned,
   but attachment features then stay unavailable while migrations still apply.
@@ -208,7 +209,7 @@ player/background markers. The old Render URL is history, not production.
 Deploying this branch is a separate owner action after the database gate:
 
 1. Authorize and take the Geegle-scoped backup in section 4.
-2. Apply migrations 0001–0026 in order and validate section 6. **0026 is the privilege migration; skipping it ships the anon/PUBLIC exposure.**
+2. Apply migrations 0001–0028 in order and validate section 6. **0026 is the privilege migration; skipping it ships the anon/PUBLIC exposure. 0027 adds the service-only unattended attachment claim and closes stale service-only grants. 0028 closes the four remaining trigger grants and requires a moderation reason.**
 3. Deploy the frontend build to the livops origin.
 4. Re-run guest and two-account acceptance on the deployed origin, including the
    cloud-save journeys and the Xylora-absence check.
@@ -246,7 +247,7 @@ or retire the stale Pages project. Do not delete or disable the check.
 
 Unchanged and still gated on explicit owner authorization:
 
-- migrations `0001`–`0026` against production `oizdbkxnzwatytxcrvoo` (shared with
+- migrations `0001`–`0028` against production `oizdbkxnzwatytxcrvoo` (shared with
   an unrelated app; Geegle-scoped objects only);
 - the Geegle-scoped backup with owners, ACLs, policies, triggers, sequences,
   constraints, realtime membership and storage objects;
