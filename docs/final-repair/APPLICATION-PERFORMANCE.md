@@ -71,3 +71,37 @@ Notes:
   captures.
 - Real form submission, a full Krillion round and cloud-save gameplay are not
   re-verified in this pass (see VERIFICATION.md).
+
+## Production-shaped re-measurement, no isolation headers (2026-12-05)
+
+Two plain static servers from the same build, nothing between them: the shell
+on one origin and the four GUST builds on a second (`VITE_GUST_APP_ORIGIN`).
+No COOP/COEP/CORP anywhere. Cold context per viewport, Chromium.
+
+| App | 1440×900 | 1366×768 | 1024×600 | 390×844 | Controls |
+|---|---|---|---|---|---|
+| Everythingle | 1.07 s | 1.04 s | 1.08 s | 1.33 s | 119 |
+| Krillion | 0.84 s | 1.03 s | 0.91 s | 1.02 s | 126 |
+| Krillion Backup | 1.07 s | — | — | — | 70 |
+| GUST Browser | renders "Welcome to GUST" (tour) | — | — | — | 71 |
+
+Exit and Back to library returned true on every launch. The remote frame
+probe (`https://helios-browser.vercel.app/`) still loads with no failed
+requests, which the reverted isolation headers used to break.
+
+## Everythingle's tiles: the missing bridge, measured
+
+The vendored pages post every request to the embedding page
+(`parent.postMessage({ t: 'q', i, url, opts })`) and reject after 45 s when
+nobody answers. Geegle's player now answers it (`src/lib/gustBridge.ts`).
+With a Node stand-in bridge, **72** of the application's own artwork
+requests (`https://everythingle.com/games/…/icon.svg`) were answered with
+their real bytes; the host answers each one in 0.15 s when fetched
+directly, and sends no CORS header, which is why the artwork is served
+from Geegle's `/gust-assets/*` path instead.
+
+Even with every request answered, the page still shows "Loading.." and
+every tile `<img>` ends `complete` with `naturalWidth: 0` while
+`performance.getEntriesByType('resource')` stays empty. The remaining
+failure is inside the vendored application's own `blob:` rendering; it is
+**not** fixed and **not** claimed fixed.
