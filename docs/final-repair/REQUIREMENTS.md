@@ -61,3 +61,20 @@ holds the Run 1–6 reports, `docs/run7/` to `docs/run10/` the later ones.
 - The GUST Patcher proxy entry stays disabled.
 - Automatic inactivity deletion stays removed.
 - Soundboard, Xylora, the Bull-33 shells and the layout editor stay canceled.
+
+## Release verification recorded 2026-12-05 (Run 12.2)
+
+- `deploy/Caddyfile` **validates**: Caddy 2.10.2,
+  `caddy validate --config deploy/Caddyfile` → `Valid configuration`. It is
+  still not deployed: the application origin needs a real hostname and DNS.
+- **Migrations rehearsed in an isolated database** (`aud122_rehearsal`,
+  discarded afterwards): all **30 migrations applied cleanly** — **43 RLS
+  policies, 45 public tables, 180 functions, zero public tables without RLS**;
+  `geegle_claim_attachment_releases` is `service_role`-only;
+  `geegle_realtime_notifications_read` and `geegle_realtime_social_read`
+  exist on `realtime.messages`. Nothing was applied to production and no
+  grant or RLS policy was weakened.
+- **Not verified, no substitute claimed:** gameplay, cloud-save cold/warm
+  launch, account switching, chat/notifications, private attachments,
+  nickname persistence, collections and appearance sync (no credentials), and
+  **R16 — opening a game from Everythingle's grid remains FAILED**.
