@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06T03:18:14.300Z",
-  "prompt": "SCORE 0 PROMPT 1 OF 7 Name a Looney Tunes character ▼ rarer",
+  "generatedAt": "2026-12-06T03:34:08.716Z",
+  "prompt": "SCORE 0 PROMPT 1 OF 7 Name a landform ▼ rarer answers sink d",
   "results": [
     {
       "id": "A09",
       "game": "Krillion",
       "action": "answer a real prompt in a dive",
       "expected": "score or next prompt",
-      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 descending · the clock starts in 1 NOTHING LANDED “Swimming” +0 PTS never made it onto the reef. the one in a krillion answer: Bu",
+      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 descending · the clock starts in 1 NOTHING LANDED “Swimming” +0 PTS never made it onto the reef. the one in a krillion answer: In",
       "pass": true,
       "shot": "krillion-scored.png"
     },

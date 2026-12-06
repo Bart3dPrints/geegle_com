@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T03:20:49.764Z",
+  "generatedAt": "2026-12-06T03:32:25.042Z",
   "originalTiles": {
     "tiles": 58,
     "painted": 58,
@@ -56,7 +56,7 @@
       "game": "Everythingle",
       "action": "player and catalogue visible",
       "expected": "measured milestones",
-      "actual": "player 797 ms, catalogue 4798 ms",
+      "actual": "player 778 ms, catalogue 4779 ms",
       "pass": true,
       "shot": "everythingle-grid.png"
     },

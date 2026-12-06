@@ -10,7 +10,7 @@ const steps = [
   ['run124-reopen.mjs', 'Exit and repeated launches'],
   ['run124-perf.mjs', 'loading milestones'],
   ['run124-krillion-play.mjs', 'a real Krillion dive'],
-  ['run124-visual-play.mjs', 'visual parity and a real answer'],
+  ['run124-visual-play.mjs', 'visual parity'],
 ];
 const env = { ...process.env, SHOT_DIR: process.env.SHOT_DIR || 'docs/final-repair/evidence/run124/shots' };
 let failures = 0;

@@ -2,7 +2,7 @@
 // open Everythingle again, and check the catalogue still paints.
 import http from 'node:http';
 import https from 'node:https';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 
@@ -96,6 +96,7 @@ await exitPlayer();
 const again = await open('Everythingle', '/apps/gust/everythingle.html');
 check('A18c', 'open Everythingle again after Exit', '58 tiles', `${again.tiles} tiles, player ${again.playerMs} ms, ready ${again.readyMs} ms`, again.ready, 'reopen-second.png');
 await page.screenshot({ path: path.join(shots, 'reopen-second.png') });
+await writeFile(path.join(shots, 'results-reopen.json'), JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2));
 console.log('REOPEN', JSON.stringify(results.map((r) => [r.id, r.pass ? 'PASS' : 'FAIL', r.actual])));
 console.log('SUMMARY', `${results.length} checks, ${results.filter((r) => r.pass).length} PASS, ${results.filter((r) => !r.pass).length} FAIL`);
 await browser.close(); shell.close(); gust.close();
