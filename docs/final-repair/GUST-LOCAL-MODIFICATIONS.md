@@ -57,3 +57,19 @@ bytes upstream). Local changes: the block above, no other edits.
 - `SHA256SUMS.txt` lists the four shipped files as repo-relative lines
   (portable), and `tests/run10c3-gust-integration.test.mjs` takes the
   digests from that one manifest instead of a second copy.
+
+## Fourth revision (Run 12.5 verification)
+
+- `everythingle.html` now forwards **same-origin** link clicks, not only
+  `/games/` cards. The proxy rewrites every anchor to
+  `javascript:void(0)`, so category tiles (`/categories/…`), the Everythingle
+  home link and search results had no navigation left; a real click on
+  “Quick Play” stayed on the catalogue. The handler resolves the destination
+  against the page being shown and forwards it only when its origin matches
+  that page, so external links keep the page's own handling.
+- No sandbox flag, isolation header, allowlist or access rule changed.
+  `SHA256SUMS.txt` regenerated; `tests/run125-gust-wiring.test.mjs` asserts the
+  same-origin rule and that the `/games/` restriction is gone from this page.
+- The live category page was verified through the player: title
+  “Quick Games to Play Online, Free & Unlimited | Everythingle”, 30 cards and
+  its intro, equal to the original at the same moment.

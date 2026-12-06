@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-06T19:17:25.938Z",
+  "playerMs": 691,
+  "readyMs": 691,
+  "runtime": {
+    "hydrated": false,
+    "remoteChunks": 11
+  },
+  "consoleErrors": [
+    "Loading the font 'https://krillion.cc/_next/static/media/591c50bbc7585aef-s.p.2tcyrya9o07vu.woff2' violates the following Content Security Policy directive: \"font-src 'self' data: blob: https://fonts.gstatic.com https://",
+    "Loading the image 'https://krillion.cc/icon.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+    "Loading the script 'https://krillion.cc/_next/static/chunks/3r_wi5swqt_uq.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:\". Note that 'script-src",
+    "Loading the script 'https://www.googletagmanager.com/gtag/js?id=G-9HW1TWE85T' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:\". Note that 'script-src",
+    "Loading the script 'https://analytics.faceless-reels.io/js/pa-QP4QQCH1DTPjjIebiLl4n.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:\". Note that '",
+    "Loading the image 'https://krillion.cc/icon.svg?icon.3c_abco16_frk.svg' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked.",
+    "Loading the image 'https://krillion.cc/apple-icon.png?apple-icon.1f1ptarfnkzfr.png' violates the following Content Security Policy directive: \"img-src 'self' data: blob:\". The action has been blocked."
+  ],
+  "results": [
+    {
+      "id": "K01",
+      "action": "open official Krillion from the Apps card",
+      "expected": "krillion.cc interface with BEGIN DESCENT",
+      "actual": "https://krillion.cc/ | Krillion – The Free Rare-Answer Trivia Game | Daily Dive | 8 controls | player 691 ms, ready 691 ms",
+      "pass": true,
+      "blocked": false
+    },
+    {
+      "id": "K02",
+      "action": "start an unlimited dive",
+      "expected": "prompt 1 of 7 with a score",
+      "actual": "no prompt after BEGIN DESCENT; hydrated=false; remote Next chunks=11",
+      "pass": false,
+      "blocked": true
+    },
+    {
+      "id": "K03",
+      "action": "type an answer and submit it",
+      "expected": "a real answer is accepted and the score advances",
+      "actual": "not attempted: no answer field exists because the page never hydrates",
+      "pass": false,
+      "blocked": true
+    }
+  ],
+  "blocker": "Next.js chunks stay as https://krillion.cc script URLs; the launcher CSP blocks them before hydration. Direct iframe refused by frame-ancestors. Relaxing script-src fails on CORS and weakens the player, so it was reverted."
+}

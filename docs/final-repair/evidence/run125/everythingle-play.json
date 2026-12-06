@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-06T19:19:23.344Z",
+  "results": [
+    {
+      "id": "A14",
+      "app": "Everythingle",
+      "action": "open Wordle from the catalogue and play a real guess",
+      "expected": "the game page with its own keyboard",
+      "actual": "https://everythingle.com/games/wordle/ | Wordle Unlimited – Free Wordle With No Daily Limit | Everyth | WORDLE UNLIMITED\neverythingle.com/wordle\nEverythingle home\n↻ Refresh word\nQ\nW\nE\nR\nT\nY\nU\nI\nO\nP\nA\nS\nD\n",
+      "pass": true,
+      "shot": "wordle-before.png"
+    },
+    {
+      "id": "A15",
+      "app": "Everythingle",
+      "action": "type CRANE and submit it with the keyboard",
+      "expected": "the game scores a real five-letter guess",
+      "actual": "typed row \"crane\" | after row \"crane\" | tiles [x, x, x, x, y, empty, empty, empty, empty, empty] | message \"\"",
+      "pass": true,
+      "shot": "wordle-after.png"
+    }
+  ],
+  "before": {
+    "url": "https://everythingle.com/games/wordle/",
+    "title": "Wordle Unlimited – Free Wordle With No Daily Limit | Everythingle",
+    "text": "WORDLE UNLIMITED\neverythingle.com/wordle\nEverythingle home\n↻ Refresh word\nQ\nW\nE\nR\nT\nY\nU\nI\nO\nP\nA\nS\nD\nF\nG\nH\nJ\nK\nL\nENTER\nZ\nX\nC\nV\nB\nN\nM\n⌫\n✕\n\nGuess the hidden word in 6 tries.\n\nEach guess must be a valid 5 letter word, you cannot enter random letters. Hit the enter button to submit the guess.\n\nAfter your submission, the color of the tiles will change as in the examples below.\n\nExamples\nG\nA\nM\nE\nS\n\nThe l",
+    "firstRow": "",
+    "tiles": [
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty"
+    ],
+    "message": ""
+  },
+  "typedState": {
+    "url": "https://everythingle.com/games/wordle/",
+    "title": "Wordle Unlimited – Free Wordle With No Daily Limit | Everythingle",
+    "text": "WORDLE UNLIMITED\neverythingle.com/wordle\nC\nR\nA\nN\nE\nEverythingle home\n↻ Refresh word\nQ\nW\nE\nR\nT\nY\nU\nI\nO\nP\nA\nS\nD\nF\nG\nH\nJ\nK\nL\nENTER\nZ\nX\nC\nV\nB\nN\nM\n⌫\n\nWordle Unlimited is a free word game where you guess a hidden five letter word in six tries, then play another right away. Green, yellow and gray tiles show which letters are right, which are in the wrong spot and which are not in the word. There is no da",
+    "firstRow": "crane",
+    "tiles": [
+      "f",
+      "f",
+      "f",
+      "f",
+      "f",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty"
+    ],
+    "message": ""
+  },
+  "after": {
+    "url": "https://everythingle.com/games/wordle/",
+    "title": "Wordle Unlimited – Free Wordle With No Daily Limit | Everythingle",
+    "text": "WORDLE UNLIMITED\neverythingle.com/wordle\nC\nR\nA\nN\nE\nEverythingle home\n↻ Refresh word\nQ\nW\nE\nR\nT\nY\nU\nI\nO\nP\nA\nS\nD\nF\nG\nH\nJ\nK\nL\nENTER\nZ\nX\nC\nV\nB\nN\nM\n⌫\n\nWordle Unlimited is a free word game where you guess a hidden five letter word in six tries, then play another right away. Green, yellow and gray tiles show which letters are right, which are in the wrong spot and which are not in the word. There is no da",
+    "firstRow": "crane",
+    "tiles": [
+      "x",
+      "x",
+      "x",
+      "x",
+      "y",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty"
+    ],
+    "message": ""
+  }
+}

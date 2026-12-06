@@ -85,7 +85,11 @@ const typed = await shellFrame.evaluate(() => {
   input.focus();
   return { found: true };
 });
-const candidates = ['new york', 'chicago', 'boston', 'seattle', 'denver', 'atlanta', 'houston', 'phoenix', 'miami', 'dallas', 'swimming', 'basketball'];
+// The daily prompt changes; answer this prompt's own question with common
+// answers first, then fall back to broadly shared answers.
+const candidates = /blow/i.test(promptText)
+  ? ['bubble', 'balloon', 'nose', 'kiss', 'candle', 'smoke', 'trumpet', 'glass', 'mind', 'bubble gum', 'fire']
+  : ['swimming', 'basketball', 'pizza', 'coffee', 'new york', 'chicago', 'boston', 'seattle', 'denver', 'atlanta', 'houston', 'miami'];
 let accepted = false;
 for (const candidate of candidates) {
   await shellFrame.evaluate(() => {

@@ -1,0 +1,222 @@
+{
+  "generatedAt": "2026-12-06T19:18:39.642Z",
+  "results": [
+    {
+      "id": "A01",
+      "game": "Everythingle",
+      "action": "open from Geegle Apps",
+      "expected": "catalogue renders",
+      "actual": "60 tiles",
+      "pass": true,
+      "shot": "everythingle-grid.png"
+    },
+    {
+      "id": "P1",
+      "game": "Everythingle",
+      "action": "catalogue ready after player shown",
+      "expected": "measured catalogue usability",
+      "actual": "8373 ms from navigation start (library 7407 ms, app card 7707 ms; catalogue 666 ms after the card click)",
+      "pass": true,
+      "shot": ""
+    },
+    {
+      "id": "A04",
+      "game": "Krillion Unlimited",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/krillion/",
+      "actual": "Krillion Unlimited – Endless Krillion Trivia With No Daily Limit | https://everythingle.com/games/krillion/ | 200 chars | 6 controls | 726 ms | new document true",
+      "pass": true,
+      "shot": "game-krillion-unlimited.png"
+    },
+    {
+      "id": "A05",
+      "game": "Krillion Unlimited",
+      "action": "type and submit a real answer",
+      "expected": "the game answers the input",
+      "actual": "“krillion”: not in our answer bank, try another",
+      "pass": true,
+      "shot": "krillion-after-answer.png"
+    },
+    {
+      "id": "A10",
+      "game": "Krillion Unlimited",
+      "action": "render the prompt and progress",
+      "expected": "readable prompt with progress",
+      "actual": "DEPTH 0m PROMPT 1 OF 7 SCORE 0 PROMPT 1 OF 7 Name a celebrity chef ▼ rarer answers sink deeper ▼ 24 everythingle.com/krillion “krillion”: not in our answer bank",
+      "pass": true,
+      "shot": "krillion-after-answer.png"
+    },
+    {
+      "id": "A06",
+      "game": "Krillion Unlimited",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-krillion-unlimited.png"
+    },
+    {
+      "id": "A04",
+      "game": "Perceptle Unlimited",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/perceptle/",
+      "actual": "Perceptle Unlimited – Daily Perception Test Game, No Ads | https://everythingle.com/games/perceptle/ | 200 chars | 2 controls | 553 ms | new document true",
+      "pass": true,
+      "shot": "game-perceptle-unlimited.png"
+    },
+    {
+      "id": "A06",
+      "game": "Perceptle Unlimited",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-perceptle-unlimited.png"
+    },
+    {
+      "id": "A04",
+      "game": "Merrillion",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/merrillion/",
+      "actual": "Merrillion – Christmas Krillion Game, Daily, Unlimited, Xmas | https://everythingle.com/games/merrillion/ | 200 chars | 8 controls | 683 ms | new document true",
+      "pass": true,
+      "shot": "game-merrillion.png"
+    },
+    {
+      "id": "A06",
+      "game": "Merrillion",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-merrillion.png"
+    },
+    {
+      "id": "A04",
+      "game": "Krillion City",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/krillion-city/",
+      "actual": "Krillion City – The Krillion Race Game | https://everythingle.com/games/krillion-city/ | 200 chars | 8 controls | 518 ms | new document true",
+      "pass": true,
+      "shot": "game-krillion-city.png"
+    },
+    {
+      "id": "A06",
+      "game": "Krillion City",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-krillion-city.png"
+    },
+    {
+      "id": "A04",
+      "game": "Extraplot Unlimited",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/extraplot/",
+      "actual": "Extraplot – Draw Where the Chart Goes Next | Everythingle | https://everythingle.com/games/extraplot/ | 200 chars | 2 controls | 509 ms | new document true",
+      "pass": true,
+      "shot": "game-extraplot-unlimited.png"
+    },
+    {
+      "id": "A06",
+      "game": "Extraplot Unlimited",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-extraplot-unlimited.png"
+    },
+    {
+      "id": "A04",
+      "game": "Perceptle Extreme",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/perceptle-extreme/",
+      "actual": "Perceptle Extreme – Hard Mode With Moving Dots | Everythingle | https://everythingle.com/games/perceptle-extreme/ | 200 chars | 2 controls | 453 ms | new document true",
+      "pass": true,
+      "shot": "game-perceptle-extreme.png"
+    },
+    {
+      "id": "A06",
+      "game": "Perceptle Extreme",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-perceptle-extreme.png"
+    },
+    {
+      "id": "A04",
+      "game": "Noillirk",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/noillirk/",
+      "actual": "Noillirk – Reverse Krillion, Guess the Most Common Answer | https://everythingle.com/games/noillirk/ | 200 chars | 7 controls | 648 ms | new document true",
+      "pass": true,
+      "shot": "game-noillirk.png"
+    },
+    {
+      "id": "A06",
+      "game": "Noillirk",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-noillirk.png"
+    },
+    {
+      "id": "A04",
+      "game": "Wordle",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/wordle/",
+      "actual": "Wordle Unlimited – Free Wordle With No Daily Limit | Everythingle | https://everythingle.com/games/wordle/ | 200 chars | 34 controls | 529 ms | new document true",
+      "pass": true,
+      "shot": "game-wordle.png"
+    },
+    {
+      "id": "A06",
+      "game": "Wordle",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-wordle.png"
+    },
+    {
+      "id": "A04",
+      "game": "Unwordle",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/unwordle/",
+      "actual": "Unwordle Unlimited – Reverse Wordle Puzzle | Everythingle | https://everythingle.com/games/unwordle/ | 200 chars | 33 controls | 475 ms | new document true",
+      "pass": true,
+      "shot": "game-unwordle.png"
+    },
+    {
+      "id": "A06",
+      "game": "Unwordle",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-unwordle.png"
+    },
+    {
+      "id": "A04",
+      "game": "Fermi",
+      "action": "click catalogue card",
+      "expected": "interactive game page for https://everythingle.com/games/fermi/",
+      "actual": "Fermi Questions Game – Unlimited Estimation | Everythingle | https://everythingle.com/games/fermi/ | 200 chars | 3 controls | 581 ms | new document true",
+      "pass": true,
+      "shot": "game-fermi.png"
+    },
+    {
+      "id": "A06",
+      "game": "Fermi",
+      "action": "return to the catalogue",
+      "expected": "Everythingle catalogue visible",
+      "actual": "https://everythingle.com/ | 60 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 5 Krillion Unlimited Merrillion ",
+      "pass": true,
+      "shot": "back-fermi.png"
+    }
+  ],
+  "shots": "/tmp/g124/shots"
+}

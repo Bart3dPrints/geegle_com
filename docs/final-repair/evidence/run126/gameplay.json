@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-06T18:47:56.865Z",
+  "results": [
+    {
+      "game": "Krillion Unlimited",
+      "pass": true,
+      "action": "BEGIN DESCENT, type “krillion”, Enter",
+      "beganPrompt": true,
+      "input": {
+        "typed": true,
+        "value": "krillion"
+      },
+      "response": "“krillion”: not in our answer bank, try another",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    },
+    {
+      "game": "Perceptle Unlimited",
+      "pass": true,
+      "action": "Play, watch the dots, Ready, count 3, Submit",
+      "asked": true,
+      "response": "53 you said 3",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    },
+    {
+      "game": "Merrillion",
+      "pass": true,
+      "action": "start the daily, type “christmas”, Submit",
+      "beforeText": "Merrillion SLEIGH RUN #16 · STREAK 0 Your daily seven. 7 Christmas prompts · 25 seconds each Name th",
+      "asked": true,
+      "response": "Next →",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    },
+    {
+      "game": "Krillion City",
+      "pass": true,
+      "action": "Unlimited race, type “krillion”, Enter",
+      "menuText": "KRILLION CITY Unlimited, the Krillion race game, also called Krillocity DAILY RA",
+      "startedText": "METERS 0m PROMPT 1 OF 7 THE RACE IS ON ITS MARKS READY 30 SWIM QUIT everythingle.com/krillioncity Krillion City Unlimite",
+      "response": "METERS 0m PROMPT 1 OF 7 EASY Name something you can recycle Rarer answers swim further TIME STARTS IN 2 30 SWIM QUIT everythingle.com/krillioncity Krillion City Unlimited, the Krillion race game Krillion City Unlimited, ",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    },
+    {
+      "game": "Extraplot Unlimited",
+      "pass": true,
+      "action": "arm the line with the arrow keys, then “Draw to …”",
+      "drew": true,
+      "response": "894 pts Average miss 3.4 percentage points",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    },
+    {
+      "game": "Perceptle Extreme",
+      "pass": true,
+      "action": "Play, watch, Ready, count 4, Submit",
+      "asked": true,
+      "response": "64 you said 4",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    },
+    {
+      "game": "Noillirk",
+      "pass": true,
+      "action": "FLY, type “krillion”, Enter",
+      "beganText": "ALTITUDE +0m PROMPT 1 OF 7 SCORE 0 PROMPT 1 OF 7 Name a writing system or alphabet ▲ common answers ",
+      "asked": true,
+      "input": {
+        "typed": true,
+        "value": "krillion"
+      },
+      "response": "“krillion”: no lift, try again",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    },
+    {
+      "game": "Wordle",
+      "pass": true,
+      "action": "type CRANE and Enter",
+      "response": "crane [t x|t x|t y|t x|t x]",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    },
+    {
+      "game": "Unwordle",
+      "pass": true,
+      "action": "type CRANE and Enter",
+      "typedText": "UNWORDLE UNLIMITED everythingle.com/unwordle C R A N E J O U S T 00:01 Show Errors Q W E R T Y U I O",
+      "response": "UNWORDLE UNLIMITED everythingle.com/unwordle C R A N E J O U S T 00:02 Show Errors Q W E R T Y U I O P A S D F G H J K L 🤔 Z X C V B N M Give up Everythingle home Unwordle, the reverse Wordle game you can play unlimited",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    },
+    {
+      "game": "Fermi",
+      "pass": true,
+      "action": "Play, guess 100, Lock it in",
+      "beganText": "everythingle.com/fermi Fermi Q1 Q2 Q3 Fermi Unlimited How far does Earth travel around the Sun durin",
+      "response": "everythingle.com/fermi Fermi Q1 Q2 Q3 Fermi Unlimited YOU GUESSED 100 ANSWER 214,000 Km Baseline estimate · see napkin math YOU LANDED 2,140× Too Low Off by an order of magnitude or more. WHERE YOU LANDED ‹ You 21,400 21",
+      "back": {
+        "tiles": 60,
+        "url": "https://everythingle.com/"
+      }
+    }
+  ]
+}

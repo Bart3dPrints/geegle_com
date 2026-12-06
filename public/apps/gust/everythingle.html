@@ -9945,11 +9945,17 @@ function __geegleWireCatalogueClicks() {
       let dest = null;
       try { dest = anchor.getAttribute('data-gust-href') || anchor.getAttribute('href'); } catch (e) { return; }
       if (!dest || /^(javascript:|#|data:|blob:|mailto:|tel:)/i.test(dest)) return;
-      // Only catalogue cards (game destinations); the page keeps its own anchors.
-      if (!/\/games\//.test(dest)) return;
-      try { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); } catch (e) {}
+      // The proxy defuses every anchor to javascript:void(0), so same-site
+      // links the page does not handle itself (category tiles, the home
+      // logo, search results) have no native navigation left. Forward every
+      // same-origin destination; external links keep the page's handling.
       let resolved = dest;
-      try { const base = (typeof pageUrl === 'string' && /^https?:/i.test(pageUrl)) ? pageUrl : __geegleCatalogueBase; resolved = new URL(dest, base).href; } catch (e) {}
+      try {
+        const base = (typeof pageUrl === 'string' && /^https?:/i.test(pageUrl)) ? pageUrl : __geegleCatalogueBase;
+        resolved = new URL(dest, base).href;
+        if (new URL(resolved).origin !== new URL(base).origin) return;
+      } catch (e) { return; }
+      try { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); } catch (e) {}
       window.dispatchEvent(new MessageEvent('message', { data: { t: 'n', u: resolved }, source: frame.contentWindow }));
     };
     try { if (win) win.addEventListener('click', onCardClick, true); } catch (e) {}

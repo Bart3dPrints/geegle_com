@@ -68,41 +68,99 @@ for (let i = 0; i < 240; i++) {
 }
 await page.screenshot({ path: path.join(shots, 'everythingle-grid.png') });
 check('A01', 'Everythingle', 'open from Geegle Apps', 'catalogue renders', `${catalogue.tiles} tiles`, catalogue.tiles > 50, 'everythingle-grid.png');
-check('P1', 'Everythingle', 'catalogue ready after player shown', 'measured catalogue usability', `${catalogueMs} ms from navigation start, library ${libraryMs} ms, app ${appMs} ms`, catalogue.tiles > 50, '');
+check('P1', 'Everythingle', 'catalogue ready after player shown', 'measured catalogue usability', `${catalogueMs} ms from navigation start (library ${libraryMs} ms, app card ${appMs} ms; catalogue ${catalogueMs - appMs} ms after the card click)`, catalogue.tiles > 50, '');
 const getFrameState = () => shellFrame.evaluate(() => {
   const frame = document.querySelector('#frame');
-  const doc = frame.contentDocument;
-  return { url: document.querySelector('#url')?.value ?? '', title: doc?.title ?? '', text: (doc?.body?.innerText ?? '').replace(/\s+/g, ' ').slice(0, 200), href: doc?.location?.href ?? '' };
+  const doc = frame?.contentDocument ?? null;
+  const view = doc?.defaultView ?? null;
+  const body = doc?.body ?? null;
+  const visible = (el) => {
+    if (!el || !view) return false;
+    const style = view.getComputedStyle(el);
+    const rect = el.getBoundingClientRect();
+    return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0' && rect.width > 0 && rect.height > 0;
+  };
+  return {
+    url: document.querySelector('#url')?.value ?? '',
+    src: (() => { try { return frame?.src ?? ''; } catch { return ''; } })(),
+    title: doc?.title ?? '',
+    readyState: doc?.readyState ?? '',
+    text: (body?.innerText ?? '').replace(/\s+/g, ' ').trim().slice(0, 200),
+    controls: body ? [...body.querySelectorAll('button, input, textarea, select, canvas, video, [role="button"], [role="listbox"]')].filter(visible).length : 0,
+    href: doc?.location?.href ?? '',
+  };
 });
+// Cards below the fold must be scrolled to before their click coordinates are
+// read; the catalogue uses smooth scrolling, so the position is captured only
+// after the scroll settles. Without this, the last card's click landed outside
+// the viewport and the launch was recorded as a failure (Run 12.4's Fermi).
 const clickCard = async (title) => {
-  const target = await shellFrame.evaluate((wanted) => {
+  const found = await shellFrame.evaluate((wanted) => {
     const doc = document.querySelector('#frame').contentDocument;
+    const match = [...doc.querySelectorAll('a.tile')].find((a) => (a.textContent || '').toLowerCase().includes(wanted.toLowerCase()));
+    if (!match) return false;
+    match.scrollIntoView({ block: 'center', behavior: 'instant' });
+    return true;
+  }, title);
+  if (!found) return null;
+  await page.waitForTimeout(300);
+  const target = await shellFrame.evaluate((wanted) => {
+    const frame = document.querySelector('#frame');
+    const doc = frame.contentDocument;
     const anchors = [...doc.querySelectorAll('a.tile')];
     const match = anchors.find((a) => (a.textContent || '').toLowerCase().includes(wanted.toLowerCase()));
     if (!match) return null;
-    const frameRect = document.querySelector('#frame').getBoundingClientRect();
+    const frameRect = frame.getBoundingClientRect();
     const rect = match.getBoundingClientRect();
-    return { x: frameRect.left + rect.left + rect.width / 2, y: frameRect.top + rect.top + rect.height / 2, dest: match.getAttribute('data-gust-href') };
+    return { x: frameRect.left + rect.left + rect.width / 2, y: frameRect.top + rect.top + rect.height / 2, dest: match.getAttribute('data-gust-href'), beforeSrc: frame.src };
   }, title);
   if (!target) return null;
   await page.mouse.click(target.x, target.y);
   return target;
 };
 const games = ['Krillion Unlimited', 'Perceptle Unlimited', 'Merrillion', 'Krillion City', 'Extraplot Unlimited', 'Perceptle Extreme', 'Noillirk', 'Wordle', 'Unwordle', 'Fermi'];
+// Each game's own title. Run 12.4 compared "title does not contain
+// Everythingle", which five game pages never satisfied and which any other
+// page could also satisfy; Run 12.5 accepted "some title, some text", which a
+// still-mounted previous page also satisfies. Both measured the harness, not
+// the game.
+const titles = {
+  'Krillion Unlimited': /krillion unlimited/i,
+  'Perceptle Unlimited': /perceptle unlimited/i,
+  Merrillion: /merrillion/i,
+  'Krillion City': /krillion city/i,
+  'Extraplot Unlimited': /extraplot/i,
+  'Perceptle Extreme': /perceptle extreme/i,
+  Noillirk: /noillirk/i,
+  Wordle: /wordle unlimited/i,
+  Unwordle: /unwordle/i,
+  Fermi: /fermi/i,
+};
 for (const game of games) {
   const started = ms();
   const target = await clickCard(game);
   if (!target) { check('A04', game, 'click catalogue card', 'game opens', 'card not found', false, ''); continue; }
+  // Readiness is the destination's own new document: the frame's blob source
+  // must have changed, the title must name this game, readyState complete, and
+  // the page must expose visible controls. The previous document shares the
+  // launcher's address bar and would otherwise pass while the new page loads.
   let state = null;
-  for (let i = 0; i < 24; i++) {
-    await page.waitForTimeout(500);
+  let ready = false;
+  for (let i = 0; i < 200; i++) {
     state = await getFrameState();
-    if (state.url.includes(target.dest.replace('https://everythingle.com', '')) && !state.title.includes('Everythingle')) break;
+    const newDoc = Boolean(target.beforeSrc) && state.src !== target.beforeSrc;
+    ready = Boolean(newDoc && state.url === target.dest && titles[game]?.test(state.title) && state.readyState === 'complete' && state.text.length > 30 && state.controls > 0);
+    if (ready) break;
+    await page.waitForTimeout(50);
   }
   const shot = `game-${game.toLowerCase().replace(/\W+/g, '-')}.png`;
+  await page.mouse.move(5, 5);
   await page.screenshot({ path: path.join(shots, shot) });
-  const launched = Boolean(state && target.dest && state.url === target.dest);
-  check('A04', game, 'click catalogue card', `actual game page for ${target.dest}`, `${state?.title || '?'} | ${state?.url || '?'} | ${ms() - started} ms`, Boolean(launched), shot);
+  const launched = ready;
+  const controls = state?.controls ?? 0;
+  const textLength = state?.text?.length ?? 0;
+  const newDoc = Boolean(target.beforeSrc) && state?.src !== target.beforeSrc;
+  check('A04', game, 'click catalogue card', `interactive game page for ${target.dest}`, `${state?.title || '?'} | ${state?.url || '?'} | ${textLength} chars | ${controls} controls | ${ms() - started} ms | new document ${newDoc}`, launched, shot);
   if (game === 'Krillion Unlimited' && launched) {
     const play = await shellFrame.evaluate(() => {
       const doc = document.querySelector('#frame').contentDocument;
@@ -164,14 +222,14 @@ for (const game of games) {
   const backState = await getFrameState();
   let backTiles = 0;
   let backText = '';
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 200; i++) {
     const probe = await shellFrame.evaluate(() => {
       const doc = document.querySelector('#frame')?.contentDocument;
       return { tiles: doc?.querySelectorAll('a.tile').length ?? 0, text: (doc?.body?.innerText ?? '').replace(/\s+/g, ' ').slice(0, 120) };
     });
     backTiles = probe.tiles;
     backText = probe.text;
-    if (backTiles > 50) break;
+    if (backTiles > 50 && /Everythingle/i.test(backText)) break;
     await page.waitForTimeout(100);
   }
   await page.screenshot({ path: path.join(shots, `back-${game.toLowerCase().replace(/\W+/g, '-')}.png`) });
