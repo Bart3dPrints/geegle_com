@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-06T18:33:35.453Z",
+  "catalogueMs": 672,
+  "wiredMs": 688,
+  "early": {
+    "catalogueMs": 672,
+    "before": {
+      "wired": true,
+      "src": "blob:http://127.0.0.1:5027/20cd5a9e-3c9c-4cee-a492-b4ca2080f64d"
+    },
+    "point": {
+      "x": 555,
+      "y": 173,
+      "dest": "https://everythingle.com/games/krillion/"
+    },
+    "clickedAt": 678,
+    "result": {
+      "url": "https://everythingle.com/games/krillion/",
+      "wired": true,
+      "loads": 1,
+      "src": "about:blank",
+      "ms": 10
+    },
+    "opened": true
+  },
+  "late": {
+    "opened": true,
+    "result": {
+      "url": "https://everythingle.com/games/krillion/",
+      "title": "",
+      "ms": 24
+    }
+  }
+}

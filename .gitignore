@@ -39,3 +39,6 @@ Geegle-offline.html
 
 # Isolated QA build output
 dist-qa/
+
+# Run 12.5 bridge build output
+dist-bridge/

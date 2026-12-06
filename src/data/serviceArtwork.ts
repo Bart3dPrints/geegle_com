@@ -16,5 +16,5 @@ export const SERVICE_ARTWORK: Record<string, ServiceArtwork> = {
   cherry: { url: '/artwork/services/cherry.webp', alt: 'Cherry Proxy home screen with its search bar' },
   soluos: { url: '/artwork/services/soluos.webp', alt: 'Soluos Proxy home screen with its clock and shortcuts' },
   achroma: { url: '/artwork/services/achroma.webp', alt: 'Achroma Proxy home screen with its search bar' },
-  gust: { url: '/artwork/gust.jpg', alt: 'GUST Patcher screen, the build tool now served at this address' },
+  gust: { url: '/artwork/gust.jpg', alt: 'GUST Browser' },
 };

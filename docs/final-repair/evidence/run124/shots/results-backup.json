@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-06T03:20:59.793Z",
+  "results": [
+    {
+      "id": "A11",
+      "game": "Krillion Backup",
+      "action": "open from Geegle Apps",
+      "expected": "the backup website krillionunlimited.org",
+      "actual": "https://krillionunlimited.org/ | Krillion Unlimited: Free Unlimited Krillion Game, No Daily Limit",
+      "pass": true,
+      "shot": "krillion-backup.png"
+    },
+    {
+      "id": "A12",
+      "game": "Krillion Backup",
+      "action": "render the backup interface",
+      "expected": "its own daily/endless labels",
+      "actual": "DAILY, ENDLESS, CATEGORIES, ARCHIVE, ANSWERS, LOGBOOK, HOW TO PLAY, SCORING, FAQ | player 774 ms, ready 2333 ms",
+      "pass": true,
+      "shot": "krillion-backup.png"
+    }
+  ]
+}

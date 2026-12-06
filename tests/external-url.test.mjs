@@ -31,6 +31,61 @@ test('http is upgraded to https exactly once', () => {
   assert.equal(url.normalizeExternalUrl('http://example.com/a'), 'https://example.com/a');
 });
 
+test('a loopback origin keeps its http scheme', () => {
+  // It is another process on this computer, not a network hop — upgrading it to
+  // https would point at a server that is not there.
+  assert.equal(
+    url.normalizeExternalUrl('http://127.0.0.1:5174/apps/gust/everythingle.html'),
+    'http://127.0.0.1:5174/apps/gust/everythingle.html',
+  );
+  assert.equal(url.normalizeExternalUrl('http://localhost:5174/'), 'http://localhost:5174/');
+  assert.equal(url.normalizeExternalUrl('http://127.0.0.2.example.com/'), 'https://127.0.0.2.example.com/');
+});
+
+test('the GUST builds move to the configured second origin only', async () => {
+  const frame = await (await build({
+    stdin: { resolveDir: process.cwd(), contents: "export * from './src/lib/externalFrame.ts';" },
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'esm',
+    define: { 'import.meta.env': JSON.stringify({ VITE_GUST_APP_ORIGIN: 'https://gust.example/' }) },
+  })).outputFiles[0].text;
+  const moved = await import(`data:text/javascript;base64,${Buffer.from(frame).toString('base64')}`);
+  assert.equal(moved.GUST_APP_ORIGIN, 'https://gust.example');
+  assert.equal(moved.isGustAppPath('/apps/gust/krillion.html'), true);
+  assert.equal(moved.isGustAppPath('/games/krillion.html'), false);
+  assert.equal(moved.isGustAppPath('https://everythingle.com/'), false);
+  assert.equal(
+    moved.resolveGustAppUrl('/apps/gust/krillion.html'),
+    'https://gust.example/apps/gust/krillion.html',
+  );
+  assert.equal(
+    moved.resolveGustAppUrl('/games/krillion.html'),
+    '/games/krillion.html',
+  );
+  const policy = moved.externalFramePolicy(moved.resolveGustAppUrl('/apps/gust/GUST.html'));
+  assert.equal(policy.remote, true);
+  assert.match(policy.sandbox, /allow-same-origin/);
+});
+
+test('without a second origin the bundled path is untouched', async () => {
+  const frame = await (await build({
+    stdin: { resolveDir: process.cwd(), contents: "export * from './src/lib/externalFrame.ts';" },
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'esm',
+  })).outputFiles[0].text;
+  const bundled = await import(`data:text/javascript;base64,${Buffer.from(frame).toString('base64')}`);
+  assert.equal(bundled.GUST_APP_ORIGIN, '');
+  assert.equal(
+    bundled.resolveGustAppUrl('/apps/gust/everythingle.html'),
+    '/apps/gust/everythingle.html',
+  );
+  assert.equal(bundled.externalFramePolicy('/apps/gust/everythingle.html').remote, false);
+});
+
 test('doubled schemes are rejected instead of rewritten', () => {
   assert.equal(url.normalizeExternalUrl('https://https://example.com'), null);
   assert.equal(url.normalizeExternalUrl('https://example.com/https://other.test'), null);
@@ -87,4 +142,30 @@ test('the YouTube player normalizes once and stays on YouTube hosts', () => {
   assert.ok(!/startsWith\('http'\) \? trimmed : `https:\/\/\$\{trimmed\}`/.test(source), 'no blind prefix');
   assert.match(source, /youtube-nocookie\.com/);
   assert.match(source, /includes\(host\)/);
+});
+
+test('the frame policy alone says whether a bundled GUST page can boot', async () => {
+  // One owner for the decision: the player must not re-derive it from the URL.
+  const frame = await (await build({
+    stdin: { resolveDir: process.cwd(), contents: "export * from './src/lib/externalFrame.ts';" },
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'esm',
+  })).outputFiles[0].text;
+  const policy = await import(`data:text/javascript;base64,${Buffer.from(frame).toString('base64')}`);
+  assert.equal(policy.externalFramePolicy('/apps/gust/everythingle.html').canBoot, false);
+  assert.equal(policy.externalFramePolicy('/games/krillion.html').canBoot, true);
+  assert.equal(policy.externalFramePolicy('https://everythingle.com/').canBoot, true);
+});
+
+test('the bundled GUST notice still offers a way into the page', () => {
+  // Main mounted the page and let it try; the notice must not remove that
+  // option, only say why the page may not get storage.
+  const player = readFileSync('src/components/ExternalAppPlayer.tsx', 'utf8');
+  assert.match(player, /tryAnyway/);
+  assert.match(player, /Try anyway/);
+  assert.match(player, /needsOwnOrigin && !tryAnyway/);
+  assert.match(player, /sandbox=\{policy\.sandbox\}/);
+  assert.doesNotMatch(player, /allow-same-origin/);
 });

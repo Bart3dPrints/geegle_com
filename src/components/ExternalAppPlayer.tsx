@@ -29,8 +29,16 @@ import type { GameEntry } from '../types';
 import {
   externalFramePolicy,
   openExternalDestination,
+  resolveGustAppUrl,
 } from '../lib/externalFrame';
 import { resolvePublicPath } from '../lib/localFile';
+import {
+  answerGustRequest,
+  asGustRequest,
+  destinationOrigin,
+  isGustFrameMessage,
+  resolveAssetOrigin,
+} from '../lib/gustBridge';
 import {
   playerControl,
   playerSecondary,
@@ -56,13 +64,47 @@ export function ExternalAppPlayer({
   onToggleFavorite?: () => void;
   isFavorite?: boolean;
 }) {
-  const rawUrl = entry?.path ?? proxy?.url ?? '';
+  const rawUrl = resolveGustAppUrl(entry?.path ?? proxy?.url ?? '');
   const title = entry?.title ?? proxy?.title ?? 'External app';
   const policy = externalFramePolicy(rawUrl);
+  /**
+   * A bundled GUST page still on Geegle's own origin cannot boot. The notice
+   * keeps a way through: the page is mounted when the visitor asks for it, so
+   * the default build does not remove an interface main still offered.
+   */
+  const needsOwnOrigin = Boolean(policy && !policy.canBoot);
+  const [tryAnyway, setTryAnyway] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
   const [nonce, setNonce] = useState(0);
+  /**
+   * The bundled pages fetch nothing themselves: each request is posted to the
+   * parent as `{ t: 'q' }` and waits, measured at 45 s, for a reply. Answer
+   * it, so the page gets real bytes (Everythingle's tiles are delivered this
+   * way). Measured in the built player, the sender is a nested window inside
+   * the application, not the top frame, so the reply goes back to that exact
+   * window and acceptance is the destination's own origin — the host
+   * allowlist keeps this from becoming a fetch proxy. The asset path keeps
+   * the app's own host on Geegle's origin: the host does not answer CORS, so
+   * a direct fetch from here cannot read it.
+   */
+  const destination = destinationOrigin(policy?.src ?? '');
+  const gustAssetOrigin = resolveAssetOrigin();
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (!isGustFrameMessage(event, frameRef.current, destination)) return;
+      const request = asGustRequest(event.data);
+      if (!request) return;
+      const source = event.source as Window | null;
+      void answerGustRequest(request, {
+        assetOrigin: gustAssetOrigin || undefined,
+      }).then((reply) => source?.postMessage(reply, '*'));
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [gustAssetOrigin, destination]);
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
   const [probeFailed, setProbeFailed] = useState(false);
@@ -88,6 +130,10 @@ export function ExternalAppPlayer({
       window.removeEventListener('blur', blur);
     };
   }, [toolsOpen]);
+
+  useEffect(() => {
+    setTryAnyway(false);
+  }, [policy?.src]);
 
   useEffect(() => {
     setLoaded(false);
@@ -130,17 +176,26 @@ export function ExternalAppPlayer({
     return () => window.clearTimeout(timer);
   }, [policy?.src, nonce, loaded]);
 
-  if (!policy) {
+  if (!policy || (needsOwnOrigin && !tryAnyway)) {
     return (
       <motion.div
         className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-neutral-950 p-6 text-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.15 }}
+        data-external-player
+        data-frame-kind={policy && needsOwnOrigin ? 'needs-own-origin' : 'invalid-address'}
       >
         <p className="max-w-md text-sm text-neutral-300">
-          {title} has an address Geegle cannot open safely.
+          {policy
+            ? `${title} normally runs from its own web origin. Its proxy engine reads browser storage while it boots, and Geegle will not give a page it hosts itself that access without exposing your account data. This deployment does not configure that second origin, so the application can only start if your browser lets its player keep its own storage.`
+            : `${title} has an address Geegle cannot open safely.`}
         </p>
+        {policy && (
+          <button className="btn-secondary" onClick={() => setTryAnyway(true)}>
+            Try anyway
+          </button>
+        )}
         <button className="btn-secondary" onClick={onExit}>
           Back to library
         </button>

@@ -12,7 +12,7 @@ const apps = readFileSync('src/App.tsx', 'utf8');
 test('one card per application: Everythingle, Krillion and Krillion Backup', () => {
   for (const [id, title, path] of [
     ['everythingle', 'Everythingle', '/apps/gust/everythingle.html'],
-    ['clkrillion', 'Krillion', '/apps/gust/krillion.html'],
+    ['clkrillion', 'Krillion', 'https://krillion.cc/embed/'],
     ['clkrillion-backup', 'Krillion Backup', '/apps/gust/krillion-backup.html'],
   ]) {
     assert.equal((external.match(new RegExp(`id: '${id}'`, 'g')) ?? []).length, 1, id);
@@ -36,10 +36,11 @@ test('the four bundled apps are the whole Apps catalog addition', () => {
   assert.doesNotMatch(apps, /^ {2}(EVERYTHINGLE|KRILLION),$/m);
 });
 
-test('exactly one GUST proxy with one official endpoint', () => {
+test('exactly one GUST Browser proxy, pointing at the bundled build', () => {
   assert.equal((proxies.match(/id: 'gust'/g) ?? []).length, 1);
-  assert.equal((proxies.match(/https:\/\/gust-browser\.vercel\.app\//g) ?? []).length, 1);
-  assert.ok(/name: 'GUST'/.test(proxies));
+  assert.equal((proxies.match(/remote\('Server 1', '\/apps\/gust\/GUST\.html'\)/g) ?? []).length, 1);
+  assert.doesNotMatch(proxies, /gust-browser\.vercel\.app/);
+  assert.match(proxies, /name: 'GUST Browser'/);
 });
 
 test('existing proxies are untouched', () => {
@@ -83,8 +84,10 @@ test('every visible service still labels its servers as Server N', () => {
 });
 
 test('all four cards have distinct artwork on disk', () => {
+  // GUST Browser is a proxy card now; its artwork is keyed in
+  // illustrative SERCICE_ARTWORK and checked by run10c3.
+  assert.ok(existsSync('public/artwork/gust.jpg'), 'GUST Browser artwork');
   for (const [id, thumb] of [
-    ['gust-browser', '/artwork/gust.jpg'],
     ['everythingle', '/artwork/everythingle.webp'],
     ['clkrillion', '/artwork/clkrillion.webp'],
     ['clkrillion-backup', '/artwork/clkrillion-backup.webp'],

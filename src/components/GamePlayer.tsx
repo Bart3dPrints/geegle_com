@@ -37,6 +37,7 @@ import {
   playerToolsTrigger,
 } from '../lib/playerChrome';
 import { usePlayerFullscreen } from '../lib/usePlayerFullscreen';
+import { waitForStorageWorker } from '../lib/storageWorker';
 import { tutorialStep } from '../lib/tutorialSteps';
 import { usePlayerHistory } from '../lib/usePlayerHistory';
 import {
@@ -53,30 +54,6 @@ interface Notice { id: number; text: string; tone: NoticeTone; ttl: number }
 /** Same-origin EmulatorJS exposes the live core so the player can flush its
  *  battery save before the cloud adapter reads IndexedDB. Cross-origin frames
  *  simply fail the property read and fall back to ordinary capture. */
-/** The service worker injects the per-account storage shim at response
- *  time. Wait (briefly) for it to control this page before mounting a game,
- *  otherwise the first launch after a deploy can write unscoped keys that
- *  cloud capture cannot see. */
-async function waitForStorageWorker(): Promise<void> {
-  if (!('serviceWorker' in navigator)) return;
-  try {
-    await Promise.race([
-      navigator.serviceWorker.ready,
-      new Promise((resolve) => setTimeout(resolve, 1500)),
-    ]);
-    if (navigator.serviceWorker.controller) return;
-    await new Promise<void>((resolve) => {
-      let timer = 0;
-      const done = () => {
-        window.clearTimeout(timer);
-        resolve();
-      };
-      timer = window.setTimeout(done, 700);
-      navigator.serviceWorker.addEventListener('controllerchange', done, { once: true });
-    });
-  } catch { /* storage falls back to the local-only path */ }
-}
-
 type EmulatorWindow = Window & {
   EJS_emulator?: {
     gameManager?: {
@@ -291,10 +268,17 @@ export function GamePlayer({
         showNotice('This account’s game storage could not be isolated. Close other tabs of this game and reload.', 'error', 0);
         return;
       }
-      if (!await sourceExists()) {
-        if (!cancelled) setMissingSource(true);
+      // A file the audited manifest already lists as missing is known before
+      // any request; everything else is probed WHILE the frame starts, not
+      // before it. The old order held the game back for one full round trip
+      // (HEAD, no-store) on every launch, on top of the restore work.
+      if (entry && MISSING_GAME_FILES.has(entry.id)) {
+        setMissingSource(true);
         return;
       }
+      void sourceExists().then((exists) => {
+        if (!cancelled && !exists) setMissingSource(true);
+      });
       if (sync.supported) await waitForStorageWorker();
       if (cancelled) return;
       setRestoreReady(true);

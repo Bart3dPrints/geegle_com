@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-06T20:21:31.849Z",
+  "openedMs": 141,
+  "readyMs": 171,
+  "url": "https://krillion.cc/embed/",
+  "results": [
+    {
+      "id": "K01",
+      "action": "open official Krillion from the Apps card",
+      "expected": "the real krillion.cc embed in the player",
+      "actual": "https://krillion.cc/embed/",
+      "pass": true
+    },
+    {
+      "id": "K02",
+      "action": "the official interface renders its home screen",
+      "expected": "Krillion home with BEGIN DESCENT",
+      "actual": "141 ms to frame, 171 ms to interface; KRILLIONTHE DAILY DIVE7 prompts · 25 seconds each · rarer answers sink deeper▸ HOW TO PLAYDAILY · #97UNLIMITED ∞ ↗▼ BEGIN DESCENT ▼▸ PLAY WITH FRIENDS▸ MORE MODES & THEMES ON KRILL",
+      "pass": true
+    },
+    {
+      "id": "K03",
+      "action": "BEGIN DESCENT starts a real dive",
+      "expected": "prompt 1 of 7, depth and clock visible",
+      "actual": "m6100m6200m6300m6400m6500m6600m6700m6800m6900m7000m0mDEPTH0mPROMPT 1 OF 7QUITTHE SUNLIT SHALLOWSwarm water. everything can see you.CULTUREName a religious title or role▼ rarer answers sink deep",
+      "pass": true
+    },
+    {
+      "id": "K04",
+      "action": "type “pizza” and submit it",
+      "expected": "the official game returns its own verdict",
+      "actual": "input enabled | typed “pizza” | itle or role▼ rarer answers sink deeper ▼25PASSDIVE“pizza”: no echo. try again ",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "integration": "Official https://krillion.cc/embed/ framed directly; frame-ancestors * on that route; sandbox keeps its own origin but forbids top navigation.",
+  "notes": "Modern geegle console may report blocked third-party analytics from the embed; the game itself runs on its own origin."
+}

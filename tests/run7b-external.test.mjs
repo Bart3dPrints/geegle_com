@@ -88,14 +88,13 @@ test('the Krillion wrapper keeps its embed sandboxed without top navigation', ()
   assert.match(krillion, /referrerpolicy="no-referrer"/);
 });
 
-test('the old external Patcher endpoint is disabled, not relabelled as a browser', () => {
-  const block = proxies.split("id: 'gust'")[1] ?? '';
-  assert.match(block, /available: false/);
-  assert.match(block, /GUST Patcher/);
-  assert.match(block, /not a browser/);
-  assert.match(block, /AGPL-3\.0/);
-  assert.match(block, /bundled as an app/);
-  assert.ok(!/available: true/.test(block.slice(0, 900)));
+test('the GUST proxy uses the bundled browser, not the old Patcher address', () => {
+  const block = proxies.split("id: 'gust'")[1]?.split("id: '")[0] ?? '';
+  assert.match(block, /\/apps\/gust\/GUST\.html/);
+  assert.doesNotMatch(block, /gust-browser\.vercel\.app/);
+  // A browser, not a builder: the obsolete Patcher endpoint is not offered.
+  assert.doesNotMatch(block, /unavailableReason/);
+  assert.match(block, /name: 'GUST Browser'/);
 });
 
 test('no GUST build ships a Discord token client', () => {
@@ -116,10 +115,10 @@ test('no GUST build ships a Discord token client', () => {
   assert.doesNotMatch(krillion, /dtoken|GUST_DISCORD_SEED/);
 });
 
-test('the three application cards launch their bundled GUST pages', () => {
+test('Everythingle and Backup launch GUST; Krillion uses the official embed route', () => {
   assert.match(external, /id: 'everythingle'[\s\S]*path: '\/apps\/gust\/everythingle\.html'/);
   assert.match(external, /id: 'clkrillion-backup'[\s\S]*path: '\/apps\/gust\/krillion-backup\.html'/);
-  assert.match(external, /id: 'clkrillion'[\s\S]*path: '\/apps\/gust\/krillion\.html'/);
+  assert.match(external, /id: 'clkrillion'[\s\S]*path: 'https:\/\/krillion\.cc\/embed\/'/);
   assert.match(krillion, /https:\/\/krillion\.cc\//);
 });
 
@@ -138,7 +137,10 @@ test('every unusable proxy endpoint explains why and cannot launch', () => {
   const unusable = data.PROXY_SERVICES.flatMap((service) =>
     service.endpoints.filter((endpoint) => endpoint.available === false).map((endpoint) => ({ service, endpoint })),
   );
-  assert.ok(unusable.length >= 7, `only ${unusable.length} disabled endpoints`);
+  // Six genuinely disabled endpoints remain, each from a real check. The GUST
+  // Patcher endpoint is no longer offered at all (GUST Browser is now a proxy
+  // using the bundled build), so it is correctly absent from this list.
+  assert.ok(unusable.length >= 6, `only ${unusable.length} disabled endpoints`);
   for (const { service, endpoint } of unusable) {
     assert.ok(endpoint.unavailableReason && endpoint.unavailableReason.length > 20, `${service.id} ${endpoint.label} has no reason`);
   }
@@ -153,14 +155,14 @@ test('proxy ids and Server labels stay unique and stable', () => {
   }
 });
 
-test('the three application cards are GUST apps and the old GUST proxy stays disabled', () => {
+test('three application cards stay apps and GUST Browser is a proxy', () => {
   assert.equal(data.EVERYTHINGLE.kind, 'app');
   assert.equal(data.EVERYTHINGLE.path, '/apps/gust/everythingle.html');
   assert.equal(data.KRILLION_BACKUP.path, '/apps/gust/krillion-backup.html');
-  assert.equal(data.KRILLION.path, '/apps/gust/krillion.html');
+  assert.equal(data.KRILLION.path, 'https://krillion.cc/embed/');
   const gust = data.PROXY_SERVICES.find((service) => service.id === 'gust');
-  assert.equal(gust.endpoints[0].available, false);
-  assert.match(gust.endpoints[0].unavailableReason, /Patcher/);
+  assert.equal(gust.name, 'GUST Browser');
+  assert.deepEqual(gust.endpoints, [{ label: 'Server 1', url: '/apps/gust/GUST.html', verified: false }]);
 });
 
 test('frames do not request the invalid pointer-lock permissions feature', () => {

@@ -3,22 +3,30 @@
 Date: **3 December 2026**. Production was inspected **read-only**; no migration,
 deployment, merge to main or production write was performed.
 
+> **Run 10A.1 update (3 December 2026).** The current evidence is
+> `docs/run10/A1/REPORT.md` and `docs/run10/A1/verification.md`. Presence,
+> attachment concurrency, real Storage failure, unattended release, API-level
+> isolation and the manager dialog were subsequently run on this branch; the
+> chain is now `0001`–`0028`. Where this report's §9 matrix says “not re-run”
+> or “IMPLEMENTED BUT UNVERIFIED”, the A1 documents supersede it.
+
 ## 1. Branch and integration state
 
 | Item | Value |
 |---|---|
 | Release branch | `run9/complete` (PR #43) |
 | Initial shared base | `cc2a1d8ad19f8a37e4b8b4347899d0a5e4b59059` (`run10/shared-base`) |
-| Worker branch integrated | `run10/player-cloud-saves` `6be63a588448369c292a1a6825abbe6669af753a` |
+| Worker branch integrated | `run10/player-cloud-saves` `2630fdf` (merge `dceaacc`; branch later advanced to `a252385` with docs only) |
 | Main merged | `b136537` (PR #45 Firebase, PR #46 Cloudflare) on top of `6e175ef` (PR #44) |
 | Integration merges | `d47ce40` (cloud saves) and `81db929` (main hosting, PR #45/#46) |
 
 The branch preserves the PR #44 player/history work, the minimal player,
 interactive backgrounds, startup preference, Xylora removal, browser history
 fixes, the local HTML build, external-application repairs, the Run 8 migrations
-`0023`–`0025`, and the owner's later save-menu commits. `run10/social-completion`
-and `run10/library-appearance-performance` still do not exist on `origin`; only
-the cloud-save branch could be integrated. See §7.
+`0023`–`0025`, and the owner's later save-menu commits. Worker B
+(`run10/social-completion`) and worker D
+(`run10/library-appearance-performance`) were published after this candidate; they
+are deliberately unintegrated and need a separate pass. See §7.
 
 ## 2. Verification performed on the merged candidate
 
@@ -26,8 +34,8 @@ the cloud-save branch could be integrated. See §7.
 |---|---|---|
 | Typecheck | `bun run typecheck` | **0 errors** |
 | Lint | `bun run lint` | **0 errors**, 3 pre-existing fast-refresh warnings |
-| Unit tests | `bun test tests` | **469 pass, 0 fail**, 67 files |
-| Build | `bun run build` | exit 0; entry **319.35 kB gzip** (`index-9qEgDMSS.js`) |
+| Unit tests | `bun test tests` | **481 pass, 0 fail**, 69 files, 8,106 assertions |
+| Build | `bun run build` | exit 0; entry **319.61 kB gzip** (`index-CuNLPYew.js`) |
 | Offline build | `bun run build:offline` | exit 0 |
 | Local build | `bun run build:local` | exit 0; classic-script rewrite applied |
 | EmulatorJS wrappers | `node scripts/apply-emulator-save-location.mjs --check` | **911 set, 0 to change**, 2,849 scanned |
@@ -39,15 +47,15 @@ the cloud-save branch could be integrated. See §7.
 | Compatibility gate, upgraded schema | same, `docs/run10/upgraded-catalog.json` | **PASS** (48/48 functions) |
 | Firebase workflow install | `npm ci --ignore-scripts --dry-run` | exit 0; lockfile in sync |
 
-The 469 tests include the merged Run 10C suite. Six presence suites that need a
-live project were already verified in Run 9.2 and were **not re-run as browser
-tests in this run**; they are not counted as fresh evidence here.
+The 481 tests include the merged Run 10C suite and C.1's ten game-wrapper
+regressions. The six presence requirements were re-run as browser checks in Run
+10A.1 (16/16 realtime checks); see `docs/run10/A1/verification.md`.
 
 ## 3. Database and security work
 
 - Production was re-read read-only; counts still match (18 Geegle tables,
   37 Geegle functions, 68 policies, 6 legacy ledger rows, one Geegle bucket).
-- All 37 production function identities were compared with the `0001`–`0026`
+- All 37 production function identities were compared with the `0001`–`0028`
   outcome: 36 signatures match, 19 bodies identical after normalization, 1
   comment-only difference, 15 replaced by later migrations, 1 documented
   entry-gate hotfix, 1 superseded signature (`geegle_chat_send`, old forms
@@ -64,6 +72,16 @@ tests in this run**; they are not counted as fresh evidence here.
   gate, visitor count, signup confirmation), and the service-only set is closed
   to authenticated. The migration verifies all four invariants inside its own
   transaction.
+- **`0029_geegle_attachment_release_claim.sql`** adds the service-only atomic
+  claim used by the unattended release worker, refuses reuse of a path whose
+  release is pending, and explicitly repairs stale service-only grants from a
+  previously hand-patched database. It is covered by the 16/16 security audit
+  and the 28-migration rehearsal.
+- **`0030_geegle_run10a1_hardening.sql`** closes four trigger-only functions
+  still executable by `authenticated`, requires a non-empty moderation reason
+  in `geegle_manager_unsend_message`, and adds a catalog-derived trigger check
+  to the security audit. Red/green evidence is in
+  `/tmp/run10a1-0028-audit-red.log` and `/tmp/run10a1-0028-audit-green.log`.
 - Backup/restore/rollback are rehearsed end to end: clean install,
   production-shaped upgrade with 30 users/33 messages, six legacy ledger rows,
   fingerprint-identical restore, a controlled failing migration that changes
@@ -88,11 +106,13 @@ The 10 database checks call the **real** author unsend RPC
 8. the backlog is manager-only; ordinary accounts cannot requeue;
 9. a manager requeue makes the row due again.
 
-Not verified: a true two-session race between unsend and moderation (the two
-paths are exercised sequentially), the edge function's storage-listing failure
-branch (needs an injected storage fault), unattended cleanup with no user
-online, and a browser click-through of the manager dialog. `release-attachment`
-was not deployed.
+Run 10A.1 later verified the two-session race (42 checks), the genuine
+storage-listing failure (20 checks), unattended cleanup and the manager dialog
+(25 browser checks); see `docs/run10/A1/verification.md`. The isolated QA
+`supabase_realtime` publication had to be repaired to its intended table list
+before chat `postgres_changes` would deliver the manager update; that is a test
+environment repair, not a production change. The candidate edge function was
+exercised from source on an isolated container; it was not deployed.
 
 ## 5. Production compatibility and hosting
 
@@ -136,30 +156,37 @@ was not deployed.
 - The security audit's live block proves account A reads its own save and not
   account B's, a non-manager is refused by the manager RPC, and `anon` cannot
   read Geegle tables.
-- The six presence browser tests were verified in Run 9.2 (6/6) and were not
-  re-run this run. No production account was used.
+- Run 10A.1 re-ran the six presence behaviours against this candidate: **16
+  PASS, 0 FAIL** (two disposable accounts, real browser, not the Run 9.2
+  result). No production account was used.
 
 ## 7. Integration
 
-- `run10/player-cloud-saves` is merged. It adds the `save-state-location:
-  browser` fix to **911 EmulatorJS wrappers** (2,849 scanned, 0 left to change),
-  a regression test for the CDN pin/mirror, and captured Chromium evidence for
-  the applications, GUST assessment and emulator save-state round trip. Its
-  `docs/run10c/REPORT.md` also states what it did **not** verify: the full
-  signed-in adapter capture/restore and a battery save from a game.
-- `run10/social-completion` and `run10/library-appearance-performance` were never
-  published; nothing was fabricated in their place.
+- `run10/player-cloud-saves` is merged through `2630fdf` (merge `dceaacc`). It
+  adds the `save-state-location: browser` fix to **911 EmulatorJS wrappers**
+  (0 left to change), the auth-scoped storage shim, two authenticated
+  gameplay-save fixes with ten red-green tests, and captured Chromium evidence
+  for the applications and the two-account save round trip. Its handoff states
+  what remains **not verified**: a game-written battery save, a representative
+  IndexedDB save, and the full save-management UI against two accounts.
+- `run10/social-completion` (head `1c64368`) and
+  `run10/library-appearance-performance` (observed at `66e8926`, still active) exist on origin but are
+  deliberately not merged. B's migration `0026_geegle_run10_social_integrity`
+  collides with this candidate's `0026` and reopens
+  `geegle_require_moderation_reader` to `authenticated`; D is frontend-only.
+  Their handoff is documented in `docs/run10/A1/remaining-gates.md`.
 - PR #40 remains a **draft** and `DIRTY`; its Run 8 work is already represented
   through the Run 8 migrations and merged history.
-- PR #25 (Run 4.3A) and #27 (Run 4.3B) remain open and `DIRTY`. Their feature
-  areas are present in this branch, but their unique commits were **not**
-  reviewed line by line; do not close them without that review.
+- PR #25 (Run 4.3A) and #27 (Run 4.3B) remain open and `DIRTY`. Run 10A.1
+  reviewed their unique commits against this candidate; no missing Run 10A
+  backend, migration or security change was found. Their UI deltas belong to
+  worker D. Do not merge them, and do not close them without the owner.
 
 ## 8. Deployment order (owner-authorized)
 
 1. Approve the schema change and a maintenance window.
 2. Geegle-scoped backup + isolated restore proof (`backup-restore.md`).
-3. Apply `0001`–`0026`, one file per transaction with ledger rows.
+3. Apply `0001`–`0028`, one file per transaction with ledger rows.
 4. Provision `geegle-chat-attachments`, then deploy `release-attachment`.
 5. Run `security-audit.sql` and the compatibility gate against the upgraded
    catalog.
@@ -173,17 +200,17 @@ was not deployed.
 |---|---|
 | Shared base, conflict resolution, typecheck/build, publish | **VERIFIED** (`cc2a1d8`; later merges on the same branch) |
 | Preserve PR #44 / Run 9 / Run 8 / owner save work | **VERIFIED** by merge content, tests and migrations |
-| Worker integration | **VERIFIED** for `run10/player-cloud-saves`; **BLOCKED** for the two branches that do not exist |
-| Authenticated QA with disposable accounts | **VERIFIED** for RPC/DB isolation; presence browser tests **IMPLEMENTED BUT UNVERIFIED this run** |
+| Worker integration | **VERIFIED** for `run10/player-cloud-saves` through `2630fdf` (merge `dceaacc`; later `a252385` is docs only); B `1c64368` and D `66e8926` exist but are deliberately unintegrated (B's migration `0026` collides) |
+| Authenticated QA with disposable accounts | **VERIFIED**; A1 ran presence, API isolation, attachment races and the manager dialog |
 | Production reconciliation of 37 functions | **VERIFIED** read-only |
 | Production-specific hotfix preserved | **VERIFIED** (`geegle_verify_entry_password`) |
 | Function privilege model | **VERIFIED** (15/15 audit; purge exploit refused) |
 | Backup/restore/rollback tooling | **VERIFIED** in isolation (15/15 + 8/8) |
 | Controlled failure + committed-defect rollback with ledger | **VERIFIED** in isolation |
-| Migration matrix (clean, prod-shaped, data, legacy, failure, rollback) | **VERIFIED** (26/26, 15/15) |
-| Attachment completion/backoff/requeue/real RPC paths | **VERIFIED** at database level (10/10); true race, listing fault and browser dialog **IMPLEMENTED BUT UNVERIFIED** |
+| Migration matrix (clean, prod-shaped, data, legacy, failure, rollback) | **VERIFIED** (28/28, 15/15) |
+| Attachment completion/backoff/requeue/real RPC paths | **VERIFIED** at database level (10/10); A1 adds 42 race checks, 20 outage checks and 25 manager-dialog checks |
 | Frontend/schema compatibility guard | **VERIFIED** for names, tables and literal argument counts (fails on production with 46 incompatibilities, passes on upgrade); columns/dynamic params not covered |
-| Security: grants, RLS, definer paths, storage-policy catalog, save-read/manager/anon behavior | **VERIFIED** (15/15); cross-account writes, storage-object access and session boundaries **NOT TESTED** |
+| Security: grants, RLS, definer paths, storage-policy catalog, save-read/manager/anon behavior | **VERIFIED** (16/16); A1 adds 63 real-API/Storage isolation checks including expired sessions |
 | Firebase deployment | **IMPLEMENTED BUT UNVERIFIED** (config inspected, install dry-run; the workflow now runs the production-env gate, but secrets/hosted deploy were not exercised) |
 | Cloudflare Pages / Workers Builds | **FAILED** at `acf7b9f` and Pages on `main`; **IN_PROGRESS** at final `d5ceed4` when recorded. Workers `geeglecom` succeeded on main, failed at `acf7b9f`, no run yet at `d5ceed4`. Dashboard owner action |
 | Production migration / deployment | **BLOCKED** — owner authorization required; intentionally not executed |
@@ -191,8 +218,10 @@ was not deployed.
 ## 10. Final verdict
 
 The branch is a coherent, tested release candidate for the database, security,
-player and cloud-save scope of Run 10. It is **not** a complete Run 10 delivery:
-two worker branches were never published, the presence and attachment browser
-paths were not re-run this run, and no production change is authorized. Merge
-readiness of PR #43 depends on the owner accepting migrations `0001`–`0026` and
-the remaining browser-level acceptance.
+player and cloud-save scope of Run 10. Run 10A.1 completed the outstanding
+presence, attachment-race, storage-outage, unattended-release, isolation and
+manager-dialog verification and integrated C's verified handoff. It is still not
+a complete Run 10 delivery: B and D exist on origin but are deliberately
+unintegrated, and no production change is authorized. Merge readiness of PR #43
+depends on the owner accepting migrations `0001`–`0028` and the remaining
+hosting/merge gates. See `docs/run10/A1/remaining-gates.md`.

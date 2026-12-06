@@ -46,8 +46,10 @@ test('the service worker injects the storage shim into every game document', asy
   assert.match(worker, /request\.mode !== 'navigate'/, 'only navigations are rewritten');
   assert.match(worker, /self\.location\.origin/, 'the tag uses an absolute origin');
   const main = await readFile(new URL('../src/main.tsx', import.meta.url), 'utf8');
-  assert.match(main, /serviceWorker\.register\('\/geegle-sw\.js'\)/, 'the app registers the worker');
-  assert.match(main, /location\.protocol !== 'file:'/, 'file:// builds are left alone');
+  const registration = await readFile(new URL('../src/lib/storageWorker.ts', import.meta.url), 'utf8');
+  assert.match(main, /registerStorageWorker\(\)/, 'the app starts the shared registration');
+  assert.match(registration, /serviceWorker\.register\('\/geegle-sw\.js'\)/, 'the app registers the worker');
+  assert.match(registration, /location\.protocol === 'file:'/, 'file:// builds are left alone');
 });
 
 test('the captured emulator databases are the runtime persistence databases', async () => {

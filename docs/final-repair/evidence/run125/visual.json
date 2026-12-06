@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-06T20:26:30.199Z",
+  "results": [
+    {
+      "id": "A07",
+      "app": "Everythingle",
+      "action": "every catalogue card matches the original",
+      "expected": "60 cards, names, icons, fonts, colours, backgrounds, sizes and corners",
+      "actual": "count 60/60, names 0 mismatch, geometry 0 mismatch, images 0 mismatch, fonts 0 mismatch, painted 60/60",
+      "pass": true,
+      "shot": "integrated-top.png"
+    },
+    {
+      "id": "A03",
+      "app": "Everythingle",
+      "action": "first three named cards keep the original text and styles",
+      "expected": "same names, fonts, colours and sizes",
+      "actual": "Krillion Unlimited / Merrillion / Krillion City (matched)",
+      "pass": true,
+      "shot": "integrated-top.png"
+    },
+    {
+      "id": "A08",
+      "app": "Everythingle",
+      "action": "categories keep their labels and geometry",
+      "expected": "all 12 category tiles match",
+      "actual": "12/12 tiles, 0 mismatch",
+      "pass": true,
+      "shot": "integrated-top.png"
+    },
+    {
+      "id": "A08",
+      "app": "Everythingle",
+      "action": "search answers like the original",
+      "expected": "21 results for \"word\"",
+      "actual": "21 results (Wordle Unlimited, Word500 Unlimited, Word Hunt Unlimited, Poople Unlimited)",
+      "pass": true,
+      "shot": "integrated-search.png"
+    },
+    {
+      "id": "A09",
+      "app": "Everythingle",
+      "action": "scroll through the catalogue to the last card",
+      "expected": "all cards present and painted after scrolling; catalogue, categories and about keep the original heights (ad blocks are deliberately not part of the comparison)",
+      "actual": "60 cards, 60/60 painted; sections 1304/204/2295 (reference 1304/204/2295); page 4330px (reference 4940px, ads account for the difference)",
+      "pass": true,
+      "shot": "integrated-bottom.png"
+    },
+    {
+      "id": "A11",
+      "app": "Everythingle",
+      "action": "hover a catalogue card like the original",
+      "expected": "same hover styles",
+      "actual": "hover styles match",
+      "pass": true,
+      "shot": "integrated-hover.png"
+    },
+    {
+      "id": "A08",
+      "app": "Everythingle",
+      "action": "the category page keeps the original title and cards",
+      "expected": "Quick Games to Play Online, Free & Unlimited | Everythingle | 30 cards",
+      "actual": "Quick Games to Play Online, Free & Unlimited | Everythingle | 30 cards | blob:http://127.0.0.1:5007/4a68b329-07ac-4260-9651-b51625e85db9",
+      "pass": true,
+      "shot": "integrated-category.png"
+    }
+  ],
+  "original": {
+    "tiles": 60,
+    "cats": 12,
+    "search": 21
+  },
+  "integrated": {
+    "tiles": 60,
+    "cats": 12,
+    "search": 21
+  }
+}
