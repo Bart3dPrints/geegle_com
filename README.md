@@ -57,11 +57,14 @@ RPC without updating and testing the client and schema together.
 
 ## Deployment
 
-- Production website: `https://bartisawesome.livops.app` (the Render services
-  named in older notes are suspended and are not production).
-- Build command: `npm ci && npm run build`
+- Production website: `https://g8gkdg9rh3509290f2ljdfhvu4g5fuikwlf34590.onrender.com/`
+  (Render Static Site `srv-dc8ttmgm7kps73e9i3c0`, branch `main`).
+- Build command: `npm install && npm run build` (the Render service's command)
 - Publish directory: `dist`
 - Environment: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+- `VITE_GUST_APP_ORIGIN` is optional. Without it, Everythingle opens the
+  official site directly; the bundled GUST Browser and Krillion Backup still
+  need a second static origin. See `docs/final-repair/RUN128.md`.
 - Confirm the required Geegle migrations are applied before publishing a build
   that uses cloud-save revisions. Production migration and rollout require approval.
 

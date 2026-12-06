@@ -99,14 +99,30 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
  * nothing of Geegle's.
  *
  * Measured with the same document on a second origin: GUST boots and mounts
- * its destination in 0.8–1.6 s. Unset (the default) keeps the bundled path
- * and the honest notice in the player; set VITE_GUST_APP_ORIGIN at build time
- * to enable the applications.
+ * its destination in 0.8–1.6 s. Unset (the default) leaves the other bundled
+ * GUST paths on their honest notice and sends Everythingle to its official
+ * site (Run 12.8); set VITE_GUST_APP_ORIGIN at build time to enable all of the
+ * bundled applications.
  */
 export const GUST_APP_ORIGIN = String(
   (import.meta as unknown as { env?: Record<string, string | undefined> }).env
     ?.VITE_GUST_APP_ORIGIN ?? '',
 ).replace(/\/+$/, '');
+
+/**
+ * The Everythingle card stays on the bundled GUST launch when a second origin
+ * is configured. A single-origin deployment (the current production static
+ * site) cannot boot that bundled page, so use the original official external
+ * destination there instead of showing a notice that can never finish. The
+ * URL is fixed and validated by `externalFramePolicy`; this is not a general
+ * path rewrite.
+ */
+export function resolveProductionExternalPath(input: string): string {
+  if (!GUST_APP_ORIGIN && input === '/apps/gust/everythingle.html') {
+    return 'https://everythingle.com/';
+  }
+  return input;
+}
 
 /** True for a path served by this application, under /apps/gust/. */
 export function isGustAppPath(input: string): boolean {

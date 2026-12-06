@@ -67,9 +67,14 @@ test('the GUST builds move to the configured second origin only', async () => {
   const policy = moved.externalFramePolicy(moved.resolveGustAppUrl('/apps/gust/GUST.html'));
   assert.equal(policy.remote, true);
   assert.match(policy.sandbox, /allow-same-origin/);
+  assert.equal(
+    moved.resolveProductionExternalPath('/apps/gust/everythingle.html'),
+    '/apps/gust/everythingle.html',
+    'a configured second origin keeps the bundled Everythingle launcher',
+  );
 });
 
-test('without a second origin the bundled path is untouched', async () => {
+test('without a second origin only Everythingle moves to its official site', async () => {
   const frame = await (await build({
     stdin: { resolveDir: process.cwd(), contents: "export * from './src/lib/externalFrame.ts';" },
     bundle: true,
@@ -82,6 +87,21 @@ test('without a second origin the bundled path is untouched', async () => {
   assert.equal(
     bundled.resolveGustAppUrl('/apps/gust/everythingle.html'),
     '/apps/gust/everythingle.html',
+  );
+  assert.equal(
+    bundled.resolveProductionExternalPath('/apps/gust/everythingle.html'),
+    'https://everythingle.com/',
+    'a single-origin deployment uses the original official Everythingle destination',
+  );
+  assert.equal(
+    bundled.resolveProductionExternalPath('/apps/gust/krillion.html'),
+    '/apps/gust/krillion.html',
+    'the fallback is restricted to Everythingle',
+  );
+  assert.equal(
+    bundled.resolveProductionExternalPath('/apps/gust/GUST.html'),
+    '/apps/gust/GUST.html',
+    'the general GUST browser keeps its own notice on a single-origin deployment',
   );
   assert.equal(bundled.externalFramePolicy('/apps/gust/everythingle.html').remote, false);
 });

@@ -1,25 +1,31 @@
 # Deployment
 
-## What production is today (measured 2026-12-05)
+## What production is today (measured 2026-12-06, Run 12.8)
 
-- `https://bartisawesome.livops.app` answers 200 behind Caddy (`via: 1.1
-  Caddy`). Its `index.html` (2,343 B) loads `assets/index-BKhAMtQy.js`; this
-  branch's build produces `assets/index-BO5mBQiA.js`. Production therefore does
-  **not** contain this repair.
-- Production sends **no** `Cross-Origin-Opener-Policy`, `Cross-Origin-Embedder-Policy`
-  or `Cross-Origin-Resource-Policy` on `/` or on `/apps/gust/everythingle.html`.
-- `https://geegle-com-av2k.onrender.com` and `https://bartisawesome.onrender.com`
-  both answer 503, so the Render default hostname is not a second origin today.
-- `www.bartisawesome.livops.app` and `geegle.bartisawesome.livops.app` do not
-  resolve.
+- `https://g8gkdg9rh3509290f2ljdfhvu4g5fuikwlf34590.onrender.com/` is a Render
+  **Static Site** (`srv-dc8ttmgm7kps73e9i3c0`) on `main`, built with
+  `npm install && npm run build`, publishing `dist`. Its live commit is
+  `7660769` (PR #43); it does **not** contain the Run 12.8 repair.
+- It has no second origin, no `/gust-assets` route and only the two Supabase
+  build variables. The old Livops host and the older Render services are not
+  production.
+- Its static host sends no COOP, COEP, CORP, CSP or framing header. HTML is
+  cached for 0 s at the browser and 300 s at the edge; hashed assets keep the
+  normal immutable Vite cache.
+- Everythingle's bundled GUST launch cannot boot on this single origin. Run
+  12.8 makes the unconfigured build open `https://everythingle.com/` directly;
+  see `RUN128.md`. The second origin is now only needed for the bundled GUST
+  Browser, Krillion Backup and the old GUST paths.
 
 ## What this branch gives the deployment
 
-The four GUST builds need a **second origin** that serves the same
-`dist/apps/gust/*.html` files. Set `VITE_GUST_APP_ORIGIN` to that origin's URL
-at build time; the player then loads the applications from it in a frame that
-may carry `allow-same-origin` without exposing any Geegle storage, because that
-origin holds none.
+The bundled **GUST Browser** and **Krillion Backup** (and the old bundled GUST
+paths) need a **second origin** that serves the same `dist/apps/gust/*.html`
+files. Set `VITE_GUST_APP_ORIGIN` to that origin's URL at build time; the player
+then loads those applications from it in a frame that may carry
+`allow-same-origin` without exposing any Geegle storage, because that origin
+holds none. Everythingle no longer depends on this origin: an unconfigured
+build opens its official site directly.
 
 No response headers are required. Measured: with the shell and the GUST origin
 both sending no `Cross-Origin-*` header at all, GUST still boots and mounts its
@@ -36,21 +42,19 @@ dist --listen 5003` as the second origin. See
 
 ## What the owner still has to do (infrastructure, not code)
 
-- Merge PR #43 and deploy it. Until then production is unchanged.
-- Create one static origin that serves `dist/` (any static host works), and set
-  `VITE_GUST_APP_ORIGIN` to it in the build environment. A second Render
-  static site from the same repository, or a second Firebase Hosting site, is
-  enough; nothing in Geegle's own configuration has to change. Smallest path
-  on Render: **New → Static Site**, same repository and branch, publish
-  directory `dist`, build command `npm ci && npm run build`; then set
-  `VITE_GUST_APP_ORIGIN` on the **main** site to that new site's URL and
-  redeploy the main site.
-- Without that second origin the player explains why at once and still offers
-  **Try anyway**, which mounts the bundled page exactly as before (measured:
-  notice at 27 ms with no iframe; after Try anyway the bundled frame mounts
-  with its opaque sandbox and the page says "Initializing…"). It does not
-  pretend the application works, and it no longer removes the interface the
-  previous build showed.
+- Merge the one Run 12.8 PR. Render auto-deploys the Static Site from `main`.
+- Everythingle no longer needs a second origin. To enable **GUST Browser** and
+  **Krillion Backup** in production, create one static origin that serves
+  `dist/` and set `VITE_GUST_APP_ORIGIN` to it in the main site's build
+  environment, then redeploy. A second Render Static Site from the same
+  repository is enough; publishing directory `dist`, build command
+  `npm install && npm run build`. Never point it at the main site's own URL.
+- Apply the missing Supabase migrations with a backup and owner approval. The
+  production project currently has only 3 of the 48 frontend RPCs and is
+  missing the `0020`–`0030` features plus earlier objects; this is separate
+  from the Static Site configuration. See `RUN128.md`.
+- Without the optional second origin, GUST Browser and Krillion Backup keep
+  their honest notice and **Try anyway**; they do not pretend to work.
 
 ## Not done here
 
