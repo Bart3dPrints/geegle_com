@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T19:18:39.642Z",
+  "generatedAt": "2026-12-06T20:28:39.237Z",
   "results": [
     {
       "id": "A01",
@@ -15,7 +15,7 @@
       "game": "Everythingle",
       "action": "catalogue ready after player shown",
       "expected": "measured catalogue usability",
-      "actual": "8373 ms from navigation start (library 7407 ms, app card 7707 ms; catalogue 666 ms after the card click)",
+      "actual": "6797 ms from navigation start (library 4624 ms, app card 6154 ms; catalogue 643 ms after the card click)",
       "pass": true,
       "shot": ""
     },
@@ -24,7 +24,7 @@
       "game": "Krillion Unlimited",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/krillion/",
-      "actual": "Krillion Unlimited – Endless Krillion Trivia With No Daily Limit | https://everythingle.com/games/krillion/ | 200 chars | 6 controls | 726 ms | new document true",
+      "actual": "Krillion Unlimited – Endless Krillion Trivia With No Daily Limit | https://everythingle.com/games/krillion/ | 200 chars | 6 controls | 682 ms | new document true",
       "pass": true,
       "shot": "game-krillion-unlimited.png"
     },
@@ -42,7 +42,7 @@
       "game": "Krillion Unlimited",
       "action": "render the prompt and progress",
       "expected": "readable prompt with progress",
-      "actual": "DEPTH 0m PROMPT 1 OF 7 SCORE 0 PROMPT 1 OF 7 Name a celebrity chef ▼ rarer answers sink deeper ▼ 24 everythingle.com/krillion “krillion”: not in our answer bank",
+      "actual": "DEPTH 0m PROMPT 1 OF 7 SCORE 0 PROMPT 1 OF 7 Name a job at an airport ▼ rarer answers sink deeper ▼ 24 everythingle.com/krillion “krillion”: not in our answer b",
       "pass": true,
       "shot": "krillion-after-answer.png"
     },
@@ -60,7 +60,7 @@
       "game": "Perceptle Unlimited",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/perceptle/",
-      "actual": "Perceptle Unlimited – Daily Perception Test Game, No Ads | https://everythingle.com/games/perceptle/ | 200 chars | 2 controls | 553 ms | new document true",
+      "actual": "Perceptle Unlimited – Daily Perception Test Game, No Ads | https://everythingle.com/games/perceptle/ | 200 chars | 2 controls | 555 ms | new document true",
       "pass": true,
       "shot": "game-perceptle-unlimited.png"
     },
@@ -78,7 +78,7 @@
       "game": "Merrillion",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/merrillion/",
-      "actual": "Merrillion – Christmas Krillion Game, Daily, Unlimited, Xmas | https://everythingle.com/games/merrillion/ | 200 chars | 8 controls | 683 ms | new document true",
+      "actual": "Merrillion – Christmas Krillion Game, Daily, Unlimited, Xmas | https://everythingle.com/games/merrillion/ | 200 chars | 8 controls | 668 ms | new document true",
       "pass": true,
       "shot": "game-merrillion.png"
     },
@@ -96,7 +96,7 @@
       "game": "Krillion City",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/krillion-city/",
-      "actual": "Krillion City – The Krillion Race Game | https://everythingle.com/games/krillion-city/ | 200 chars | 8 controls | 518 ms | new document true",
+      "actual": "Krillion City – The Krillion Race Game | https://everythingle.com/games/krillion-city/ | 200 chars | 8 controls | 597 ms | new document true",
       "pass": true,
       "shot": "game-krillion-city.png"
     },
@@ -114,7 +114,7 @@
       "game": "Extraplot Unlimited",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/extraplot/",
-      "actual": "Extraplot – Draw Where the Chart Goes Next | Everythingle | https://everythingle.com/games/extraplot/ | 200 chars | 2 controls | 509 ms | new document true",
+      "actual": "Extraplot – Draw Where the Chart Goes Next | Everythingle | https://everythingle.com/games/extraplot/ | 200 chars | 2 controls | 585 ms | new document true",
       "pass": true,
       "shot": "game-extraplot-unlimited.png"
     },
@@ -132,7 +132,7 @@
       "game": "Perceptle Extreme",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/perceptle-extreme/",
-      "actual": "Perceptle Extreme – Hard Mode With Moving Dots | Everythingle | https://everythingle.com/games/perceptle-extreme/ | 200 chars | 2 controls | 453 ms | new document true",
+      "actual": "Perceptle Extreme – Hard Mode With Moving Dots | Everythingle | https://everythingle.com/games/perceptle-extreme/ | 200 chars | 2 controls | 452 ms | new document true",
       "pass": true,
       "shot": "game-perceptle-extreme.png"
     },
@@ -150,7 +150,7 @@
       "game": "Noillirk",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/noillirk/",
-      "actual": "Noillirk – Reverse Krillion, Guess the Most Common Answer | https://everythingle.com/games/noillirk/ | 200 chars | 7 controls | 648 ms | new document true",
+      "actual": "Noillirk – Reverse Krillion, Guess the Most Common Answer | https://everythingle.com/games/noillirk/ | 200 chars | 7 controls | 592 ms | new document true",
       "pass": true,
       "shot": "game-noillirk.png"
     },
@@ -168,7 +168,7 @@
       "game": "Wordle",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/wordle/",
-      "actual": "Wordle Unlimited – Free Wordle With No Daily Limit | Everythingle | https://everythingle.com/games/wordle/ | 200 chars | 34 controls | 529 ms | new document true",
+      "actual": "Wordle Unlimited – Free Wordle With No Daily Limit | Everythingle | https://everythingle.com/games/wordle/ | 200 chars | 34 controls | 474 ms | new document true",
       "pass": true,
       "shot": "game-wordle.png"
     },
@@ -186,7 +186,7 @@
       "game": "Unwordle",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/unwordle/",
-      "actual": "Unwordle Unlimited – Reverse Wordle Puzzle | Everythingle | https://everythingle.com/games/unwordle/ | 200 chars | 33 controls | 475 ms | new document true",
+      "actual": "Unwordle Unlimited – Reverse Wordle Puzzle | Everythingle | https://everythingle.com/games/unwordle/ | 200 chars | 33 controls | 460 ms | new document true",
       "pass": true,
       "shot": "game-unwordle.png"
     },
@@ -204,7 +204,7 @@
       "game": "Fermi",
       "action": "click catalogue card",
       "expected": "interactive game page for https://everythingle.com/games/fermi/",
-      "actual": "Fermi Questions Game – Unlimited Estimation | Everythingle | https://everythingle.com/games/fermi/ | 200 chars | 3 controls | 581 ms | new document true",
+      "actual": "Fermi Questions Game – Unlimited Estimation | Everythingle | https://everythingle.com/games/fermi/ | 200 chars | 3 controls | 585 ms | new document true",
       "pass": true,
       "shot": "game-fermi.png"
     },

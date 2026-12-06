@@ -32,20 +32,50 @@ const shell = http.createServer(staticReply).listen(5006);
 const gust = http.createServer(staticReply).listen(5007);
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-await context.addInitScript(() => { try { localStorage.setItem('geegle-entry-ok', '1'); localStorage.setItem('geegle-library-notice-dismissed', '1'); localStorage.setItem('geegle-announcement-dismissed:guest', '1'); } catch {} });
+await context.addInitScript(() => { try { localStorage.setItem('geegle-entry-ok', '1'); localStorage.setItem('geegle-library-notice-dismissed', '1'); localStorage.setItem('geegle-announcement-dismissed:guest', '1'); localStorage.setItem('geegle-account-reminder-off', '1'); sessionStorage.setItem('geegle-account-reminder-dismissed', '1'); } catch {} });
 const page = await context.newPage();
 const results = [];
 const check = (id, game, action, expected, actual, pass, shot) => results.push({ id, game, action, expected, actual, pass, shot });
 const ms = () => Date.now();
+async function dismissDialogs() {
+  for (let i = 0, quiet = 0; i < 30 && quiet < 8; i++) {
+    const dialog = page.locator('[role="dialog"]').first();
+    if (await dialog.isVisible().catch(() => false)) {
+      const guest = dialog.getByRole('button', { name: /continue as guest/i }).first();
+      if (await guest.isVisible().catch(() => false)) await guest.click({ timeout: 2000 }).catch(() => {});
+      else await page.keyboard.press('Escape');
+      quiet = 0;
+      await page.waitForTimeout(200);
+    } else {
+      quiet += 1;
+      await page.waitForTimeout(100);
+    }
+  }
+}
 const t0 = ms();
-await page.goto('http://127.0.0.1:5006/', { waitUntil: 'networkidle' });
+await page.goto('http://127.0.0.1:5006/', { waitUntil: 'domcontentloaded' });
 const box = page.getByRole('combobox').first();
 if (await box.count()) { await box.fill('games'); await box.press('Enter'); }
-await page.waitForTimeout(6000);
-await page.getByRole('button', { name: /^got it$/i }).first().click({ timeout: 4000 }).catch(() => {});
-await page.locator('[data-tab="apps"]').first().click({ timeout: 10000 });
-await page.waitForTimeout(400);
+const appsTab = page.locator('[data-tab="apps"]').first();
+await appsTab.waitFor({ state: 'visible', timeout: 15000 });
+// Dismiss the informational notice when it is actually there instead of
+// sleeping six seconds. The old fixed wait was not app latency; it inflated
+// the recorded library entry to 7.4 s (see RUN127.md).
+for (let i = 0, quiet = 0; i < 20 && quiet < 6; i++) {
+  const dialog = page.locator('[role="dialog"]').first();
+  if (await dialog.isVisible().catch(() => false)) {
+    await page.keyboard.press('Escape');
+    quiet = 0;
+    await page.waitForTimeout(200);
+  } else {
+    quiet += 1;
+    await page.waitForTimeout(100);
+  }
+}
 const libraryMs = ms() - t0;
+await appsTab.click({ timeout: 10000 });
+await page.waitForTimeout(400);
+await dismissDialogs();
 await page.locator('[data-card-id]').filter({ hasText: 'Everythingle' }).first().click();
 const guest = page.getByRole('button', { name: /continue as guest/i }).first();
 if (await guest.count()) await guest.click({ timeout: 4000 }).catch(() => {});

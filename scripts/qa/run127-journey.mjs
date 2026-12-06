@@ -20,6 +20,16 @@ async function dismissNotices(page) {
   }
 }
 
+
+/** Rendered text without script/style payloads (textContent alone can match hidden code). */
+function visibleText(frame) {
+  return frame.locator('body').evaluate((el) => {
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll('script, style, noscript').forEach((node) => node.remove());
+    return copy.textContent ?? '';
+  });
+}
+
 const root = path.resolve('dist-bridge');
 const evidence = path.join('docs/final-repair/evidence/run127');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.webp': 'image/webp', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.avif': 'image/avif' };
@@ -77,7 +87,7 @@ async function run(label, startupAnimation) {
   const openedMs = Date.now() - t0;
   let text = '';
   for (let i = 0; i < 400; i++) {
-    text = game ? await game.locator('body').evaluate((el) => el.textContent ?? '').catch(() => '') : '';
+    text = game ? await visibleText(game).catch(() => '') : '';
     if (/BEGIN DESCENT/i.test(text)) break;
     await page.waitForTimeout(25);
   }
@@ -86,7 +96,7 @@ async function run(label, startupAnimation) {
   // React is listening, so retry until the official game starts its dive.
   for (let i = 0; i < 40 && game; i++) {
     await game.locator('button', { hasText: /BEGIN DESCENT/i }).first().click({ timeout: 1000 }).catch(() => {});
-    text = await game.locator('body').evaluate((el) => el.textContent ?? '').catch(() => '');
+    text = await visibleText(game).catch(() => '');
     if (/PROMPT\s+1 OF 7/i.test(text)) break;
     await page.waitForTimeout(150);
   }
@@ -105,7 +115,7 @@ async function run(label, startupAnimation) {
     value = await input.inputValue();
     await input.press('Enter');
     for (let i = 0; i < 100; i++) {
-      verdict = await game.locator('body').evaluate((el) => el.textContent ?? '').catch(() => '');
+      verdict = await visibleText(game).catch(() => '');
       if (/no echo|try again|\+\d+\s*PTS|PROMPT\s+2 OF 7|NOTHING LANDED/i.test(verdict)) break;
       await page.waitForTimeout(50);
     }

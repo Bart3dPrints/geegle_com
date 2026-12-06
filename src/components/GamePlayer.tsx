@@ -37,6 +37,7 @@ import {
   playerToolsTrigger,
 } from '../lib/playerChrome';
 import { usePlayerFullscreen } from '../lib/usePlayerFullscreen';
+import { waitForStorageWorker } from '../lib/storageWorker';
 import { tutorialStep } from '../lib/tutorialSteps';
 import { usePlayerHistory } from '../lib/usePlayerHistory';
 import {
@@ -53,36 +54,6 @@ interface Notice { id: number; text: string; tone: NoticeTone; ttl: number }
 /** Same-origin EmulatorJS exposes the live core so the player can flush its
  *  battery save before the cloud adapter reads IndexedDB. Cross-origin frames
  *  simply fail the property read and fall back to ordinary capture. */
-/** The service worker injects the per-account storage shim at response
- *  time. Wait (briefly) for it to control this page before mounting a game,
- *  otherwise the first launch after a deploy can write unscoped keys that
- *  cloud capture cannot see. */
-async function waitForStorageWorker(): Promise<void> {
-  if (!('serviceWorker' in navigator)) return;
-  try {
-    // No registration means this origin never installs the shim (vite dev or
-    // a QA static server). `ready` would never settle, so the old code always
-    // burned its full 1.5 s + 0.7 s budget before every launch. Check first.
-    const registration = await navigator.serviceWorker.getRegistration();
-    if (!registration) return;
-    if (navigator.serviceWorker.controller) return;
-    await Promise.race([
-      navigator.serviceWorker.ready,
-      new Promise((resolve) => setTimeout(resolve, 1500)),
-    ]);
-    if (navigator.serviceWorker.controller) return;
-    await new Promise<void>((resolve) => {
-      let timer = 0;
-      const done = () => {
-        window.clearTimeout(timer);
-        resolve();
-      };
-      timer = window.setTimeout(done, 700);
-      navigator.serviceWorker.addEventListener('controllerchange', done, { once: true });
-    });
-  } catch { /* storage falls back to the local-only path */ }
-}
-
 type EmulatorWindow = Window & {
   EJS_emulator?: {
     gameManager?: {

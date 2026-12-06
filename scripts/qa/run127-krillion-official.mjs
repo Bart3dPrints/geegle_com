@@ -10,6 +10,23 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 
+
+/** Rendered text without script/style payloads (textContent alone can match hidden code). */
+function excerpt(text, pattern) {
+  const flat = text.replace(/\s+/g, ' ');
+  const match = flat.match(pattern);
+  if (!match || match.index === undefined) return flat.slice(0, 240);
+  return flat.slice(Math.max(0, match.index - 60), match.index + match[0].length + 120);
+}
+
+function visibleText(frame) {
+  return frame.locator('body').evaluate((el) => {
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll('script, style, noscript').forEach((node) => node.remove());
+    return copy.textContent ?? '';
+  });
+}
+
 const root = path.resolve('dist-bridge');
 const evidence = path.join('docs/final-repair/evidence/run127');
 const shots = path.join(evidence, 'shots');
@@ -76,12 +93,12 @@ if (!game) {
 
 let text = '';
 for (let i = 0; i < 150; i++) {
-  text = await game.locator('body').evaluate((el) => el.textContent ?? '').catch(() => '');
+  text = await visibleText(game).catch(() => '');
   if (/BEGIN DESCENT/i.test(text)) break;
   await page.waitForTimeout(100);
 }
 const readyMs = Date.now() - started;
-check('K02', 'the official interface becomes interactive', 'Krillion home with BEGIN DESCENT', `${openedMs} ms to frame, ${readyMs} ms to interface; ${text.replace(/\s+/g, ' ').slice(0, 180)}`, /BEGIN DESCENT/i.test(text));
+check('K02', 'the official interface renders its home screen', 'Krillion home with BEGIN DESCENT', `${openedMs} ms to frame, ${readyMs} ms to interface; ${text.replace(/\s+/g, ' ').slice(0, 180)}`, /BEGIN DESCENT/i.test(text));
 // The SSR text is visible before React hydrates; give the official page its
 // own startup (measured ~1 s) before pressing its control and capture the
 // settled home screen, not the player's loading overlay.
@@ -90,11 +107,11 @@ await page.screenshot({ path: path.join(shots, 'krillion-home.png') });
 await game.locator('button', { hasText: /BEGIN DESCENT/i }).first().click({ timeout: 10000 });
 let prompt = '';
 for (let i = 0; i < 120; i++) {
-  prompt = await game.locator('body').evaluate((el) => el.textContent ?? '').catch(() => '');
+  prompt = await visibleText(game).catch(() => '');
   if (/PROMPT\s+1 OF 7/i.test(prompt) && /CLOCK STARTING|DEPTH/i.test(prompt)) break;
   await page.waitForTimeout(100);
 }
-check('K03', 'BEGIN DESCENT starts a real dive', 'prompt 1 of 7, depth and clock visible', prompt.replace(/\s+/g, ' ').slice(0, 220), /PROMPT\s+1 OF 7/i.test(prompt));
+check('K03', 'BEGIN DESCENT starts a real dive', 'prompt 1 of 7, depth and clock visible', excerpt(prompt, /PROMPT\s+1 OF 7/i), /PROMPT\s+1 OF 7/i.test(prompt));
 
 const input = game.locator('input').first();
 let enabled = false;
@@ -110,13 +127,13 @@ if (enabled) {
   value = await input.inputValue();
   await input.press('Enter');
   for (let i = 0; i < 100; i++) {
-    verdict = await game.locator('body').evaluate((el) => el.textContent ?? '').catch(() => '');
+    verdict = await visibleText(game).catch(() => '');
     if (/no echo|try again|\+\d+\s*PTS|PROMPT\s+2 OF 7|NOTHING LANDED/i.test(verdict)) break;
     await page.waitForTimeout(100);
   }
 }
 await page.screenshot({ path: path.join(shots, 'krillion-answered.png') });
-check('K04', 'type “pizza” and submit it', 'the official game returns its own verdict', `${enabled ? 'input enabled' : 'no input'} | typed “${value}” | ${verdict.replace(/\s+/g, ' ').slice(0, 240)}`, enabled && value === 'pizza' && /no echo|try again|\+\d+\s*PTS|PROMPT\s+2 OF 7|NOTHING LANDED/i.test(verdict));
+check('K04', 'type “pizza” and submit it', 'the official game returns its own verdict', `${enabled ? 'input enabled' : 'no input'} | typed “${value}” | ${excerpt(verdict, /no echo|try again|\+\d+\s*PTS|PROMPT\s+2 OF 7|NOTHING LANDED/i)}`, enabled && value === 'pizza' && /no echo|try again|\+\d+\s*PTS|PROMPT\s+2 OF 7|NOTHING LANDED/i.test(verdict));
 
 await writeFile(path.join(evidence, 'krillion-official.json'), JSON.stringify({
   generatedAt: new Date().toISOString(), openedMs, readyMs, url: game.url(), results, errors,

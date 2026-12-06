@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06T19:20:11.114Z",
-  "prompt": "SCORE 0 PROMPT 1 OF 7 Name a Steven Spielberg film ▼ rarer a",
+  "generatedAt": "2026-12-06T20:27:38.700Z",
+  "prompt": "SCORE 0 PROMPT 1 OF 7 Name a luxury brand ▼ rarer answers si",
   "results": [
     {
       "id": "A09",
       "game": "Krillion",
       "action": "answer a real prompt in a dive",
       "expected": "score or next prompt",
-      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 descending · the clock starts in 1 NOTHING LANDED “Houston” +0 PTS never made it onto the reef. the one in a krillion answer: Som",
+      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 descending · the clock starts in 1 NOTHING LANDED “Houston” +0 PTS never made it onto the reef. the one in a krillion answer: F.p",
       "pass": true,
       "shot": "krillion-scored.png"
     },
