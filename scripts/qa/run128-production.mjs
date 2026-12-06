@@ -117,6 +117,10 @@ async function waitForFrame(pattern, timeoutMs = 10_000) {
 }
 
 const report = { url, expectation, everythingle: null, krillion: null, pageErrors, failedRequests };
+const KNOWN_DATABASE_GAPS = [
+  /\/rpc\/geegle_game_rating_summary$/,
+  /\/rpc\/geegle_visitor_count$/,
+];
 
 try {
   const shellStarted = Date.now();
@@ -194,6 +198,16 @@ try {
   }
 
   const failures = [];
+  const knownDatabaseGaps = failedRequests.filter((request) =>
+    KNOWN_DATABASE_GAPS.some((pattern) => pattern.test(request)),
+  );
+  const unexpectedFailedRequests = failedRequests.filter((request) => !knownDatabaseGaps.includes(request));
+  report.knownDatabaseGaps = knownDatabaseGaps;
+  report.unexpectedFailedRequests = unexpectedFailedRequests;
+  if (pageErrors.length) failures.push(`${pageErrors.length} page error(s)`);
+  if (unexpectedFailedRequests.length) {
+    failures.push(`${unexpectedFailedRequests.length} unexpected failed request(s)`);
+  }
   if (report.everythingleCards !== 1) failures.push('Everythingle card missing');
   if (report.krillionCards !== 1) failures.push('Krillion card missing');
   if (report.krillion?.mode !== 'official-embed') failures.push('official Krillion did not open');
