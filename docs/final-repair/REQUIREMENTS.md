@@ -78,3 +78,13 @@ holds the Run 1–6 reports, `docs/run7/` to `docs/run10/` the later ones.
   launch, account switching, chat/notifications, private attachments,
   nickname persistence, collections and appearance sync (no credentials), and
   **R16 — opening a game from Everythingle's grid remains FAILED**.
+
+
+## Run 12.3 — catalog and application status
+
+| ID | Requirement | Status | Evidence |
+| R17 | GUST Browser is a Proxies card, not an application | **VERIFIED** | Applications grid: 0 GUST Browser cards (Everythingle, Krillion, Krillion Backup remain). Proxies grid: exactly 1 GUST Browser card with painted `/artwork/gust.jpg` and one `Server 1` endpoint `/apps/gust/GUST.html`; Open shows the external-destination notice. The obsolete Patcher address appears nowhere. Screenshots `/tmp/g123/apps.png`, `proxies.png`, `gust-open.png`. |
+| R18 | Bundled GUST artwork renders in the player | **VERIFIED (built player) — production build still old** | 70 of 71 images and 128 tiles paint in the application's own document (Run 12.2 measurement, `scripts/qa/run121-verify.mjs`). Production `bartisawesome.livops.app` still serves the older build; the owner must deploy it. |
+| R16 | Opening a game from Everythingle's grid | **FAILED** | The tile's click never reaches the application document's listeners: a capture-phase listener and a patched `window.parent.postMessage` both recorded nothing on a real click, while the page carries the injected click router, the `data-gust-href` destination and a permissive sandbox. No game launched. |
+
+Tests at this commit: 525 total, 519 pass, 6 skip, 0 fail; typecheck 0; build 0.

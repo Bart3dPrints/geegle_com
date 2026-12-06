@@ -21,8 +21,9 @@
 import type { GameEntry } from '../types';
 
 /**
- * General GUST Browser. This is not an embed: the page itself supplies the
- * address bar, WISP relay choice and proxied destination rendering.
+ * General GUST Browser. It is a browser, so the catalog lists it in Proxies
+ * (data/proxies.ts, id 'gust'), not in Applications; this entry keeps its
+ * stable id, title and artwork and points at the bundled GUST.html build.
  */
 export const GUST_BROWSER: GameEntry = {
   id: 'gust-browser',
@@ -111,11 +112,10 @@ export const KRILLION_BACKUP: GameEntry = {
 };
 
 /**
- * The complete set of bundled GUST cards. Each entry is an app; none is
- * mirrored into the Games section, so the catalog shows one card per game.
+ * The bundled GUST application cards. GUST Browser is a proxy (data/proxies.ts),
+ * so it is not repeated here: the catalog shows it exactly once, in Proxies.
  */
 export const GUST_ENTRIES: GameEntry[] = [
-  GUST_BROWSER,
   EVERYTHINGLE,
   KRILLION,
   KRILLION_BACKUP,

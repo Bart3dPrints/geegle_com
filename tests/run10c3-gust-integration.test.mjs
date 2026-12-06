@@ -78,9 +78,22 @@ test('the catalog keeps one GUST card per application', () => {
   }
   assert.doesNotMatch(external, /everythingle-gust|krillion-gust|krillion-backup-gust/);
   assert.match(external, /export const GUST_ENTRIES: GameEntry\[\] = \[/);
-  assert.match(external, /GUST_BROWSER,\n  EVERYTHINGLE,\n  KRILLION,\n  KRILLION_BACKUP,/);
+  assert.match(external, /GUST_ENTRIES: GameEntry\[\] = \[\n  EVERYTHINGLE,\n  KRILLION,\n  KRILLION_BACKUP,\n\];/);
+  assert.doesNotMatch(external, /^ {2}GUST_BROWSER,$/m);
   assert.match(app, /\.\.\.GUST_ENTRIES,/);
   assert.match(app, /isBundledExternalApp\(active\.path\)/);
+});
+
+test('GUST Browser is a proxy exactly once and not an application card', () => {
+  const proxies = readFileSync('src/data/proxies.ts', 'utf8');
+  assert.equal((proxies.match(/id: 'gust'/g) ?? []).length, 1);
+  assert.match(proxies, /name: 'GUST Browser'/);
+  assert.match(proxies, /remote\('Server 1', '\/apps\/gust\/GUST\.html'\)/);
+  // The applications list keeps its one card with an authentic image and does
+  // not repeat the browser.
+  assert.equal((external.match(/id: 'gust-browser'/g) ?? []).length, 1);
+  assert.match(external, /id: 'gust-browser'[\s\S]*?thumb: '\/artwork\/gust\.jpg'/);
+  assert.ok(!/export const GUST_ENTRIES[\s\S]*?GUST_BROWSER/.test(external));
 });
 
 test('every GUST card has its own image and the Everythingle logo is used', () => {

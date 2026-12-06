@@ -36,10 +36,11 @@ test('the four bundled apps are the whole Apps catalog addition', () => {
   assert.doesNotMatch(apps, /^ {2}(EVERYTHINGLE|KRILLION),$/m);
 });
 
-test('exactly one GUST proxy with one official endpoint', () => {
+test('exactly one GUST Browser proxy, pointing at the bundled build', () => {
   assert.equal((proxies.match(/id: 'gust'/g) ?? []).length, 1);
-  assert.equal((proxies.match(/https:\/\/gust-browser\.vercel\.app\//g) ?? []).length, 1);
-  assert.ok(/name: 'GUST'/.test(proxies));
+  assert.equal((proxies.match(/remote\('Server 1', '\/apps\/gust\/GUST\.html'\)/g) ?? []).length, 1);
+  assert.doesNotMatch(proxies, /gust-browser\.vercel\.app/);
+  assert.match(proxies, /name: 'GUST Browser'/);
 });
 
 test('existing proxies are untouched', () => {

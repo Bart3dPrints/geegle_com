@@ -63,3 +63,100 @@ the GUST browser deliberately replaces with the message protocol above.
   (it may be gated on the page's own `gust://` internal URL or replaced by
   the vendor page's own handler), then make a tile emit `{t:'n'}` with the
   destination and verify a game renders, plays and returns to the grid.
+
+## GUST Browser reclassified to Proxies (Run 12.3, verified in the built app)
+
+Measured at 1440×900 on a static build of the branch:
+
+- Applications tab: **0 GUST Browser cards**; Everythingle, Krillion and Krillion
+  Backup remain (8 cards in that grid).
+- Proxies tab: **exactly 1 GUST Browser card**, artwork `/artwork/gust.jpg`
+  painted (`naturalWidth > 0`), one `Server 1` endpoint
+  `/apps/gust/GUST.html`. Proxies now list Helios, Arctic, Cherry, Soluos,
+  Achroma, Backup Proxies and GUST Browser.
+- Open shows the external-destination notice naming `/apps/gust/GUST.html`
+  before anything mounts, so the bundled third-party page gets no Geegle
+  storage, session or account data.
+- The obsolete `gust-browser.vercel.app` address (the GUST Patcher, a build
+  tool) is not referenced anywhere in the source any more.
+
+Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
+`/tmp/g123/gust-open.png`. Tests: `tests/run42-catalog.test.mjs`,
+`tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
+(525 tests, 519 pass, 6 skip, 0 fail).
+
+## R16 instrumented again (Run 12.3): the click never reaches the page's listeners
+
+In the built player (two plain static origins, no isolation headers,
+`/gust-assets/*` proxied), the application document after opening
+Everythingle has:
+
+- two injected `data-gust-injected` scripts, including the 1,760-byte click
+  router that posts `parent.postMessage({t:'n',u:dest},'*')`;
+- an `a.tile` with `href="javascript:void(0)"` and
+  `data-gust-href="https://everythingle.com/games/krillion/"`;
+- `frameElement.sandbox="allow-same-origin allow-scripts allow-forms
+  allow-popups allow-modals allow-pointer-lock allow-downloads"`, so this is not
+  a sandbox or cross-origin rejection.
+
+A capture-phase click listener registered in the page immediately before a real
+mouse click on the tile recorded **no event at all**, and a patched
+`window.parent.postMessage` recorded **zero calls**. The click therefore does
+not reach the application document's listeners, so the 1,760-byte click router
+never runs. The vendor page is 38,732 bytes of plain HTML whose tiles are real
+links (`grid.js?v=30` has no tile click handler), and the vendor browser's
+injected click router is what turns those links into the parent message.
+
+R16 remains **FAILED**: no representative game launched, no input, no return to
+the catalog. The next step is inside the vendor page's own event dispatch (or a
+supported integration seam that does not depend on it); Geegle's proxy, asset
+path and allowlist are not the blocker for this step.
+
+
+## GUST Browser reclassified to Proxies (Run 12.3, verified in the built app)
+
+Measured at 1440x900 on a static build of the branch:
+
+- Applications tab: **0 GUST Browser cards**; Everythingle, Krillion and Krillion
+  Backup remain (8 cards in that grid).
+- Proxies tab: **exactly 1 GUST Browser card**, artwork `/artwork/gust.jpg`
+  painted (`naturalWidth > 0`), one `Server 1` endpoint
+  `/apps/gust/GUST.html`. Proxies list Helios, Arctic, Cherry, Soluos, Achroma,
+  Backup Proxies and GUST Browser.
+- Open shows the external-destination notice naming `/apps/gust/GUST.html`
+  before anything mounts, so the bundled third-party page gets no Geegle
+  storage, session or account data.
+- The obsolete `gust-browser.vercel.app` address (the GUST Patcher, a build
+  tool) appears nowhere in the source any more.
+
+Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
+`/tmp/g123/gust-open.png`. Tests: `tests/run42-catalog.test.mjs`,
+`tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
+(525 tests, 519 pass, 6 skip, 0 fail).
+
+## R16 instrumented again (Run 12.3): the click never reaches the page listeners
+
+In the built player (two plain static origins, no isolation headers,
+`/gust-assets/*` proxied), the application document after opening
+Everythingle has:
+
+- two injected `data-gust-injected` scripts, including the 1,760-byte click
+  router that posts `parent.postMessage({t:'n',u:dest},'*')`;
+- an `a.tile` with `href="javascript:void(0)"` and
+  `data-gust-href="https://everythingle.com/games/krillion/"`;
+- `frameElement.sandbox="allow-same-origin allow-scripts allow-forms
+  allow-popups allow-modals allow-pointer-lock allow-downloads"`, so this is not
+  a sandbox or cross-origin rejection.
+
+A capture-phase click listener registered in the page immediately before a real
+mouse click on the tile recorded **no event at all**, and a patched
+`window.parent.postMessage` recorded **zero calls**. The click therefore does
+not reach the application document's listeners, so the 1,760-byte click router
+never runs. The vendor page is 38,732 bytes of plain HTML whose tiles are real
+links (`grid.js?v=30` has no tile click handler), and the vendor browser's
+injected click router is what turns those links into the parent message.
+
+R16 remains **FAILED**: no representative game launched, no input, no return to
+the catalog. The next step is inside the vendor page's own event dispatch (or a
+supported integration seam that does not depend on it); Geegle's proxy, asset
+path and allowlist are not the blocker for this step.
