@@ -45,13 +45,16 @@ export const EVERYTHINGLE: GameEntry = {
 };
 
 /**
- * Krillion. The official destination is reached through the bundled launcher;
- * the direct /games/krillion.html card is intentionally gone.
+ * Krillion. The official site publishes an embed route whose frame-ancestors
+ * policy explicitly permits any parent (https://krillion.cc/embed/), so the
+ * card frames that route directly instead of proxying the page. It is a real
+ * cross-origin destination with its own origin, storage and cookies; Geegle
+ * never sees or proxies its code.
  */
 export const KRILLION: GameEntry = {
   id: 'clkrillion',
   title: 'Krillion',
-  path: '/apps/gust/krillion.html',
+  path: 'https://krillion.cc/embed/',
   categories: ['puzzle', 'casual'],
   kind: 'app',
   aliases: [
@@ -59,14 +62,14 @@ export const KRILLION: GameEntry = {
     'trivia',
     'daily dive',
     'rare answer',
-    'krillion via gust',
+    'krillion embed',
     'krillion.cc',
   ],
   thumb: '/artwork/clkrillion.webp',
   source:
-    'GUST launcher for https://krillion.cc/; bundled under AGPL-3.0 and not a direct embed',
+    'Official krillion.cc embed route (https://krillion.cc/embed/, frame-ancestors *); loaded directly, not proxied',
   description:
-    'Launches the official Krillion rare-answer game through GUST’s WISP proxy.',
+    'Opens the official Krillion rare-answer game through its published embed route, with its own origin, storage and cookies.',
 };
 
 /**

@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-06T20:09:00.489Z",
+  "openedMs": 242,
+  "readyMs": 265,
+  "url": "https://krillion.cc/embed/",
+  "results": [
+    {
+      "id": "K01",
+      "action": "open official Krillion from the Apps card",
+      "expected": "the real krillion.cc embed in the player",
+      "actual": "https://krillion.cc/embed/",
+      "pass": true
+    },
+    {
+      "id": "K02",
+      "action": "the official interface becomes interactive",
+      "expected": "Krillion home with BEGIN DESCENT",
+      "actual": "242 ms to frame, 265 ms to interface; KRILLIONTHE DAILY DIVE7 prompts · 25 seconds each · rarer answers sink deeper▸ HOW TO PLAYDAILY · #97UNLIMITED ∞ ↗CHRISTMAS ★▼ BEGIN DESCENT ▼▸ PLAY WITH FRIENDS▸ MORE MODES & THEM",
+      "pass": true
+    },
+    {
+      "id": "K03",
+      "action": "BEGIN DESCENT starts a real dive",
+      "expected": "prompt 1 of 7, depth and clock visible",
+      "actual": "the shelf beginsmost sunlight stops heredeepest scuba dive on recordpressure: 100x the surfaceanglers hunt below herethe Titanic lies herethe hadal zone beginsthe trench floor0m100m200m300m400m500m600m700m800m900m1000m11",
+      "pass": true
+    },
+    {
+      "id": "K04",
+      "action": "type “pizza” and submit it",
+      "expected": "the official game returns its own verdict",
+      "actual": "input enabled | typed “pizza” | the shelf beginsmost sunlight stops heredeepest scuba dive on recordpressure: 100x the surfaceanglers hunt below herethe Titanic lies herethe hadal zone beginsthe trench floor0m100m200m300m400m500m600m700m800m900m1000m1100m1200m1300m1400m15",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "integration": "Official https://krillion.cc/embed/ framed directly; frame-ancestors * on that route; sandbox keeps its own origin but forbids top navigation.",
+  "notes": "Modern geegle console may report blocked third-party analytics from the embed; the game itself runs on its own origin."
+}

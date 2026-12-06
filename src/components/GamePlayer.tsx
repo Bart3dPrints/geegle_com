@@ -60,6 +60,12 @@ interface Notice { id: number; text: string; tone: NoticeTone; ttl: number }
 async function waitForStorageWorker(): Promise<void> {
   if (!('serviceWorker' in navigator)) return;
   try {
+    // No registration means this origin never installs the shim (vite dev or
+    // a QA static server). `ready` would never settle, so the old code always
+    // burned its full 1.5 s + 0.7 s budget before every launch. Check first.
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration) return;
+    if (navigator.serviceWorker.controller) return;
     await Promise.race([
       navigator.serviceWorker.ready,
       new Promise((resolve) => setTimeout(resolve, 1500)),

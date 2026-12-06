@@ -12,7 +12,7 @@ const apps = readFileSync('src/App.tsx', 'utf8');
 test('one card per application: Everythingle, Krillion and Krillion Backup', () => {
   for (const [id, title, path] of [
     ['everythingle', 'Everythingle', '/apps/gust/everythingle.html'],
-    ['clkrillion', 'Krillion', '/apps/gust/krillion.html'],
+    ['clkrillion', 'Krillion', 'https://krillion.cc/embed/'],
     ['clkrillion-backup', 'Krillion Backup', '/apps/gust/krillion-backup.html'],
   ]) {
     assert.equal((external.match(new RegExp(`id: '${id}'`, 'g')) ?? []).length, 1, id);

@@ -72,10 +72,10 @@ test('/apps/gust pages use the opaque-origin player and accept only bundled path
   assert.equal(frame.isBundledExternalApp('/apps/../src/App.tsx'), false);
 });
 
-test('the catalog keeps one GUST card per application', () => {
+test('the catalog keeps one card per application and Krillion is not proxied', () => {
   for (const [id, title, path] of [
     ['everythingle', 'Everythingle', '/apps/gust/everythingle.html'],
-    ['clkrillion', 'Krillion', '/apps/gust/krillion.html'],
+    ['clkrillion', 'Krillion', 'https://krillion.cc/embed/'],
     ['clkrillion-backup', 'Krillion Backup', '/apps/gust/krillion-backup.html'],
   ]) {
     assert.equal((external.match(new RegExp(`id: '${id}'`, 'g')) ?? []).length, 1, id);

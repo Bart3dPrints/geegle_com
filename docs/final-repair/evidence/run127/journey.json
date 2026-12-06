@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-06T20:06:03.052Z",
+  "results": [
+    {
+      "label": "animation-on",
+      "startupAnimation": true,
+      "marks": {
+        "domcontentloaded": 110,
+        "landing-ready": 135,
+        "library-interactive": 4017,
+        "apps-card-visible": 4095,
+        "krillion-interface": 4249,
+        "prompt-1": 4504,
+        "verdict": 7648
+      },
+      "openedMs": 4232,
+      "playing": true,
+      "answered": true,
+      "verdict": "no echo",
+      "nav": {
+        "response": 3,
+        "dcl": 108,
+        "load": 109,
+        "paint": [
+          [
+            "first-paint",
+            112
+          ],
+          [
+            "first-contentful-paint",
+            136
+          ]
+        ]
+      }
+    },
+    {
+      "label": "animation-off",
+      "startupAnimation": false,
+      "marks": {
+        "domcontentloaded": 100,
+        "landing-ready": 127,
+        "library-interactive": 431,
+        "apps-card-visible": 511,
+        "krillion-interface": 666,
+        "prompt-1": 1904,
+        "verdict": 4178
+      },
+      "openedMs": 650,
+      "playing": true,
+      "answered": true,
+      "verdict": "no echo",
+      "nav": {
+        "response": 1,
+        "dcl": 99,
+        "load": 100,
+        "paint": [
+          [
+            "first-paint",
+            104
+          ],
+          [
+            "first-contentful-paint",
+            124
+          ]
+        ]
+      }
+    }
+  ]
+}

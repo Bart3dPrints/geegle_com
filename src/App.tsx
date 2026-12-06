@@ -936,15 +936,18 @@ export default function App() {
     // A password unlock queued by the entry gate is this same visit; consume it
     // so the sequence cannot play a second time.
     consumeStartupPending();
+    // Fetch (never mount) the catalog chunk during entry in every mode. The
+    // wordmark used to be the only path that warmed it; with the preference off
+    // (or reduced motion) the Apps tab then paid the whole chunk download
+    // after the click. The animation stays a preference, not a requirement for
+    // a fast library.
+    void import('./components/Library');
     if (reduceMotion || !startupAnimation) {
       setStartupStage('off');
       setContentReady(true);
       return;
     }
     beginStartupStage();
-    // Fetch (never mount) the catalog chunk while the ink is being drawn, so
-    // the library is ready the moment the wordmark hands over.
-    void import('./components/Library');
   }, [reduceMotion, startupAnimation, beginStartupStage]);
 
   // Two frames: the first commits the overlay, the second lands after it has

@@ -115,10 +115,10 @@ test('no GUST build ships a Discord token client', () => {
   assert.doesNotMatch(krillion, /dtoken|GUST_DISCORD_SEED/);
 });
 
-test('the three application cards launch their bundled GUST pages', () => {
+test('Everythingle and Backup launch GUST; Krillion uses the official embed route', () => {
   assert.match(external, /id: 'everythingle'[\s\S]*path: '\/apps\/gust\/everythingle\.html'/);
   assert.match(external, /id: 'clkrillion-backup'[\s\S]*path: '\/apps\/gust\/krillion-backup\.html'/);
-  assert.match(external, /id: 'clkrillion'[\s\S]*path: '\/apps\/gust\/krillion\.html'/);
+  assert.match(external, /id: 'clkrillion'[\s\S]*path: 'https:\/\/krillion\.cc\/embed\/'/);
   assert.match(krillion, /https:\/\/krillion\.cc\//);
 });
 
@@ -159,7 +159,7 @@ test('three application cards stay apps and GUST Browser is a proxy', () => {
   assert.equal(data.EVERYTHINGLE.kind, 'app');
   assert.equal(data.EVERYTHINGLE.path, '/apps/gust/everythingle.html');
   assert.equal(data.KRILLION_BACKUP.path, '/apps/gust/krillion-backup.html');
-  assert.equal(data.KRILLION.path, '/apps/gust/krillion.html');
+  assert.equal(data.KRILLION.path, 'https://krillion.cc/embed/');
   const gust = data.PROXY_SERVICES.find((service) => service.id === 'gust');
   assert.equal(gust.name, 'GUST Browser');
   assert.deepEqual(gust.endpoints, [{ label: 'Server 1', url: '/apps/gust/GUST.html', verified: false }]);
