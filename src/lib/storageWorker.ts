@@ -24,10 +24,14 @@ export async function waitForStorageWorker(): Promise<void> {
   if (!('serviceWorker' in navigator) || !registration) return;
   if (navigator.serviceWorker.controller) return;
 
-  await Promise.race([
+  const registered = await Promise.race([
     registration,
-    new Promise((resolve) => setTimeout(resolve, 1500)),
+    new Promise<undefined>((resolve) => setTimeout(resolve, 1500)),
   ]);
+  // A failed or blocked registration resolves null; there is no worker to
+  // wait for, so mounting must not pay the remaining bounded waits. undefined
+  // means the race timed out and the registration may still be starting.
+  if (registered === null) return;
   if (navigator.serviceWorker.controller) return;
 
   await Promise.race([
