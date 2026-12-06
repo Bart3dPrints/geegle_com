@@ -44,3 +44,22 @@ browser shell's handling of that request, not in the page. This remains
 The Everythingle vendor page (`https://everythingle.com/`, `grid.js?v=30`) is
 plain HTML: its tiles work by native link navigation in a normal browser, which
 the GUST browser deliberately replaces with the message protocol above.
+
+### R16 refined (Run 12.2, live probe of the built player)
+
+- The shell **does** handle the request: its message listener has
+  `if (d.t === "n") { … go(d.u, …) }`, and `createTab()` exists.
+- The grid page carries the injected proxy scripts (`data-gust-injected`, one
+  of 143 KB), its tile is `<a class="tile" href="javascript:void(0)"
+  data-gust-href="https://everythingle.com/games/krillion/">`.
+- A real mouse click on that tile, with `window.parent.postMessage` patched
+  in the grid document to record calls, recorded **zero calls**, produced no
+  console message, page error, failed request, new tab or changed `#frame`
+  source. So the page's click never posts the `{t:'n'}` request to the shell.
+- The page and the shell are `blob:http://127.0.0.1:5005/…` and
+  `http://127.0.0.1:5005/apps/gust/everythingle.html` (same origin), and the
+  patch installed (`patched: true`), so this is not a cross-origin rejection.
+- Next worker: find why the injected click handler does not run for this page
+  (it may be gated on the page's own `gust://` internal URL or replaced by
+  the vendor page's own handler), then make a tile emit `{t:'n'}` with the
+  destination and verify a game renders, plays and returns to the grid.
