@@ -76,6 +76,17 @@ const exitPlayer = async () => {
 };
 const first = await open('Everythingle', '/apps/gust/everythingle.html');
 check('A18a', 'open Everythingle (first launch)', '58 tiles', `${first.tiles} tiles, player ${first.playerMs} ms, ready ${first.readyMs} ms`, first.ready, '');
+let entered = false;
+let left = false;
+const fs = page.getByRole('button', { name: 'Fullscreen', exact: true }).first();
+if (await fs.count()) {
+  await fs.click({ timeout: 3000 }).catch(() => {});
+  for (let i = 0; i < 20; i++) { entered = await page.evaluate(() => Boolean(document.fullscreenElement)); if (entered) break; await page.waitForTimeout(100); }
+  const fsExit = page.getByRole('button', { name: 'Exit fullscreen', exact: true }).first();
+  if (await fsExit.count()) await fsExit.click({ timeout: 3000 }).catch(() => {});
+  for (let i = 0; i < 20; i++) { left = await page.evaluate(() => !document.fullscreenElement); if (left) break; await page.waitForTimeout(100); }
+}
+check('A18d', 'Fullscreen control on the player', 'enters and leaves fullscreen', `entered ${entered}, left ${left}`, entered && left, '');
 await page.screenshot({ path: path.join(shots, 'reopen-first.png') });
 await exitPlayer();
 const krillion = await open('Krillion Backup', '/apps/gust/krillion-backup.html');

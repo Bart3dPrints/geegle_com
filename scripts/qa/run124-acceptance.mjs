@@ -88,7 +88,7 @@ const clickCard = async (title) => {
   await page.mouse.click(target.x, target.y);
   return target;
 };
-const games = ['Krillion Unlimited', 'Perceptle Unlimited', 'Merrillion', 'Krillion City', 'Extraplot Unlimited'];
+const games = ['Krillion Unlimited', 'Perceptle Unlimited', 'Merrillion', 'Krillion City', 'Extraplot Unlimited', 'Perceptle Extreme', 'Noillirk', 'Wordle', 'Unwordle', 'Fermi'];
 for (const game of games) {
   const started = ms();
   const target = await clickCard(game);
@@ -138,7 +138,7 @@ for (const game of games) {
           return { hint: (doc?.querySelector('.hint')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120), text: (doc?.body?.innerText || '').replace(/\s+/g, ' ').slice(0, 200) };
         });
         verdict = probe.hint;
-        advanced = !/PROMPT 1 OF 7 SCORE 0/i.test(probe.text) || /PROMPT 2 OF 7|SCORE\s+[1-9]\d*/i.test(probe.text);
+        advanced = /PROMPT 2 OF 7/.test(probe.text) || /SCORE\s+[1-9]\d*/.test(probe.text);
         if (verdict || advanced) break;
         await page.waitForTimeout(100);
       }

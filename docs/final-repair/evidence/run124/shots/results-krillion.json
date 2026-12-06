@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06T03:05:27.043Z",
-  "prompt": "SCORE 0 PROMPT 1 OF 7 Name a country in the Middle East ▼ ra",
+  "generatedAt": "2026-12-06T03:18:14.300Z",
+  "prompt": "SCORE 0 PROMPT 1 OF 7 Name a Looney Tunes character ▼ rarer",
   "results": [
     {
       "id": "A09",
       "game": "Krillion",
       "action": "answer a real prompt in a dive",
       "expected": "score or next prompt",
-      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 descending · the clock starts in 1 NOTHING LANDED “Swimming” +0 PTS never made it onto the reef. the one in a krillion answer: Ba",
+      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 descending · the clock starts in 1 NOTHING LANDED “Swimming” +0 PTS never made it onto the reef. the one in a krillion answer: Bu",
       "pass": true,
       "shot": "krillion-scored.png"
     },

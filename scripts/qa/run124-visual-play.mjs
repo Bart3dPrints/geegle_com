@@ -99,6 +99,10 @@ check('P3', 'Everythingle', 'player and catalogue visible', 'measured milestones
 const sameTiles = integTiles.tiles === (originalTiles.tiles || 0);
 const sameShape = sameTiles && integTiles.size === (originalTiles.size || '');
 check('A02', 'Everythingle', 'catalogue artwork and styles match the original', `${originalTiles.tiles} tiles, ${originalTiles.painted} painted, ${originalTiles.size}`, `${integTiles.tiles} tiles, ${integTiles.painted} painted, ${integTiles.size}, same shape ${sameShape}`, sameShape && integTiles.painted >= (originalTiles.painted || 0) && integTiles.painted > 0, gridShot);
+const styleOf = (tile) => (tile ? `${tile.radius}|${tile.bg}` : '');
+const styleMatches = ['0', '1', '2'].every((i) => styleOf(integTiles.first[Number(i)]) === styleOf(originalTiles.first[Number(i)]));
+const textMatches = ['0', '1', '2'].every((i) => (integTiles.first[Number(i)]?.text || '') === (originalTiles.first[Number(i)]?.text || ''));
+check('A03', 'Everythingle', 'first three cards keep the original text and computed styles', `styles match ${styleMatches}, text match ${textMatches}`, `integrated ${integTiles.first.map((f) => f.text || '-').join(' / ')}`, styleMatches && textMatches, gridShot);
 // Krillion gameplay: read the prompt, answer it, and the next prompt.
 const kr = await shellFrame.evaluate(() => {
   const doc = document.querySelector('#frame').contentDocument;

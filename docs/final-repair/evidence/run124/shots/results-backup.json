@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:51:11.771Z",
+  "generatedAt": "2026-12-06T03:20:59.793Z",
   "results": [
     {
       "id": "A11",
@@ -14,8 +14,8 @@
       "id": "A12",
       "game": "Krillion Backup",
       "action": "render the backup interface",
-      "expected": "rendered backup page",
-      "actual": "KRILLION UNLIMITED DAILY ENDLESS CATEGORIES ARCHIVE ANSWERS LOGBOOK HOW TO PLAY SCORING FAQ 🔊 ☀ DAILY DIVE · #— · DEC 5 | player 787 ms, ready 2373 ms",
+      "expected": "its own daily/endless labels",
+      "actual": "DAILY, ENDLESS, CATEGORIES, ARCHIVE, ANSWERS, LOGBOOK, HOW TO PLAY, SCORING, FAQ | player 774 ms, ready 2333 ms",
       "pass": true,
       "shot": "krillion-backup.png"
     }
