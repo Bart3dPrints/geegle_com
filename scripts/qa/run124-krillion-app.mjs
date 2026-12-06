@@ -67,25 +67,34 @@ const openApp = async (name, marker) => {
   }
   return { state, playerMs, readyMs, started };
 };
-const k = await openApp('Krillion', '/apps/gust/krillion.html');
-await page.screenshot({ path: path.join(shots, 'krillion-app.png') });
-const kOk = Boolean(k.state && k.state.url.includes('krillion.cc'));
-check('A07', 'Krillion (krillion.cc)', 'open from Geegle Apps', 'the official Krillion application', `${k.state?.url || '?'} | ${k.state?.title || '?'}`, kOk, 'krillion-app.png');
-check('P4', 'Krillion (krillion.cc)', 'player visible / first content', 'usable interface', `player ${k.playerMs} ms, destination ${k.readyMs ?? '?'} ms`, kOk && typeof k.readyMs === 'number', 'krillion-app.png');
-await page.locator('[data-tab="apps"]').first().click({ timeout: 10000 }).catch(() => {});
-await page.waitForTimeout(300);
+const exitPlayer = async () => {
+  const exit = page.getByRole('button', { name: 'Back to library' }).first();
+  if (await exit.count()) await exit.click({ timeout: 3000 }).catch(() => {});
+  for (let i = 0; i < 40; i++) { if (!(await page.locator('[data-external-player]').count())) break; await page.waitForTimeout(100); }
+  await page.waitForTimeout(500);
+};
 const e = await openApp('Everythingle', '/apps/gust/everythingle.html');
 let tiles = 0;
 let tilesMs = null;
-for (let i = 0; i < 80; i++) {
+for (let i = 0; i < 200; i++) {
   const frame = page.frames().find((f) => f.url().includes('/apps/gust/everythingle.html'));
   if (frame) {
     const state = await frame.evaluate(() => ({ tiles: document.querySelector('#frame').contentDocument?.querySelectorAll('a.tile').length ?? 0 })).catch(() => null);
     if (state && state.tiles > 50) { tiles = state.tiles; tilesMs = ms() - e.started; break; }
   }
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(50);
 }
 check('P5', 'Everythingle', 'player visible / catalogue painted', 'usable catalogue', `player ${e.playerMs} ms, ${tiles} tiles at ${tilesMs ?? '?'} ms`, tiles > 50 && typeof tilesMs === 'number', '');
+await exitPlayer();
+const k = await openApp('Krillion', '/apps/gust/krillion.html');
+await page.screenshot({ path: path.join(shots, 'krillion-app.png') });
+const kOk = Boolean(k.state && k.state.url.includes('krillion.cc'));
+check('A07', 'Krillion (krillion.cc)', 'open from Geegle Apps', 'the official Krillion application', `${k.state?.url || '?'} | ${k.state?.title || '?'}`, kOk, 'krillion-app.png');
+check('P4', 'Krillion (krillion.cc)', 'player visible / first content', 'usable interface', `player ${k.playerMs} ms, destination ${k.readyMs ?? '?'} ms`, kOk && typeof k.readyMs === 'number', 'krillion-app.png');
+await exitPlayer();
+const b = await openApp('Krillion Backup', '/apps/gust/krillion-backup.html');
+const bOk = Boolean(b.state && b.state.url.includes('krillionunlimited.org'));
+check('P2', 'Krillion Backup', 'player visible / first content', 'rendered backup interface', `player ${b.playerMs} ms, destination ${b.readyMs ?? '?'} ms`, bOk && typeof b.readyMs === 'number', '');
 await writeFile(path.join(shots, 'results-krillion-app.json'), JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2));
 console.log('APP', JSON.stringify(results.map((r) => [r.id, r.pass ? 'PASS' : 'FAIL', r.actual.slice(0, 130)])));
 console.log('SUMMARY', `${results.length} checks, ${results.filter((r) => r.pass).length} PASS, ${results.filter((r) => !r.pass).length} FAIL`);

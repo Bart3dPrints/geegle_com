@@ -32,7 +32,7 @@ const gust = http.createServer(staticReply).listen(5007);
 const browser = await chromium.launch({ headless: true });
 const ms = () => Date.now();
 const results = [];
-const measure = async (name, marker, expectUrl, expectTiles) => {
+const measure = async (name, marker, expectUrl, expectTiles, expectText) => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await context.addInitScript(() => { try { localStorage.setItem('geegle-entry-ok', '1'); localStorage.setItem('geegle-library-notice-dismissed', '1'); localStorage.setItem('geegle-announcement-dismissed:guest', '1'); } catch {} });
   const page = await context.newPage();
@@ -60,9 +60,9 @@ const measure = async (name, marker, expectUrl, expectTiles) => {
       shape = await frame.evaluate(() => {
         const f = document.querySelector('#frame');
         const doc = f.contentDocument;
-        return { url: document.querySelector('#url')?.value ?? '', tiles: doc ? doc.querySelectorAll('a.tile').length : 0 };
+        return { url: document.querySelector('#url')?.value ?? '', tiles: doc ? doc.querySelectorAll('a.tile').length : 0, text: (doc?.body?.innerText ?? '').replace(/\s+/g, ' ').slice(0, 200) };
       }).catch(() => null);
-      const ready = shape && shape.url.includes(expectUrl) && (expectTiles === 0 || shape.tiles >= expectTiles);
+      const ready = shape && shape.url.includes(expectUrl) && (expectTiles === 0 || shape.tiles >= expectTiles) && (!expectText || shape.text.includes(expectText));
       if (ready) { usableMs = ms() - started; break; }
       await page.waitForTimeout(50);
     }
@@ -72,9 +72,9 @@ const measure = async (name, marker, expectUrl, expectTiles) => {
   results.push({ app: name, libraryMs, playerMs, usableMs, shape, state });
   await context.close();
 };
-for (let run = 0; run < 2; run++) await measure('Everythingle', '/apps/gust/everythingle.html', 'https://everythingle.com/', 40);
-for (let run = 0; run < 2; run++) await measure('Krillion', '/apps/gust/krillion.html', 'https://krillion.cc/', 0);
-await measure('Krillion Backup', '/apps/gust/krillion-backup.html', 'https://krillionunlimited.org/', 0);
+for (let run = 0; run < 2; run++) await measure('Everythingle', '/apps/gust/everythingle.html', 'https://everythingle.com/', 40, 'Krillion');
+for (let run = 0; run < 2; run++) await measure('Krillion', '/apps/gust/krillion.html', 'https://krillion.cc/', 0, 'Krillion');
+await measure('Krillion Backup', '/apps/gust/krillion-backup.html', 'https://krillionunlimited.org/', 0, 'KRILLION');
 await writeFile(path.join(shots, 'results-perf.json'), JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2));
 console.log('PERF', JSON.stringify(results));
 await browser.close(); shell.close(); gust.close();

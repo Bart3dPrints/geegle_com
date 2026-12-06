@@ -14,16 +14,17 @@ preserve the upstream attribution rather than replacing it.
 
 | File | Bytes | SHA-256 | Source |
 | --- | ---: | --- | --- |
-| `GUST.html` | 3,745,812 | `386ebf86b90ee8dad6fb6ce23547992eecc597fb19d13850f61066e3016c417b` | Derived (see below) |
-| `everythingle.html` | 3,751,041 | `0488d24c2816c4c6a978b1b264235117a1225aa2bdb3713046122292b9075138` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
-| `krillion.html` | 3,751,015 | `d643a08b44e4e882911f09a7d1f0ce705340380593623bbd515a6fa508e9b4bf` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
-| `krillion-backup.html` | 3,751,075 | `36d42d8f169eda53ad612b86e0a0f3676179f68df52337bee451fa6215544b8a` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `GUST.html` | 3,747,678 | `5a1ab4177324f75380c8bd58111aebaf1556a1e4b7e34f57cc269f1435975140` | Derived (see below) |
+| `everythingle.html` | 3,752,909 | `55ed404de8da72560bbe4583b11831611d9318ec6f3da9132cffe6df674df737` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `krillion.html` | 3,752,878 | `91e9a0d18c16970374012a8635c666576b20d160ba37e27a7d4eeb1c7b5df9a9` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `krillion-backup.html` | 3,752,948 | `7713b6e588835266df5fa31e8ae3ef09ccbe6a7b640c480a40f4681b87742896` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+
 
 `SHA256SUMS.txt` records these hashes and the supplied originals.
 
 ## Modifications
 
-- The three launchers are copied byte-for-byte. They already differ from the
+- The three launchers started as the owner's supplied copies; Run 12.4 modified each one with the documented block. They already differ from the
   supplied general `GUST.html` by adding a CSP, removing the embedded Discord
   Anywhere client, and adding the fixed-destination bootstrap.
 - `GUST.html` here is the same hardened build as `krillion.html`, with the
@@ -31,7 +32,7 @@ preserve the upstream attribution rather than replacing it.
   inserted `go(GUST_LAUNCH_URL)` call, and the tail auto-launch bootstrap
   removed. Its title is `GUST Browser`. This keeps the general browser without
   shipping the upstream Discord user-token client.
-- No other code was changed. The documents are complete single-file builds, so
+- The only local change is the documented block. The documents are complete single-file builds, so
   the HTML file itself is the corresponding source (AGPL-3.0 section 13).
 
 ## Licences

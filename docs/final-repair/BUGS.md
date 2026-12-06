@@ -93,8 +93,8 @@ document listener the proxied page registers — and forwards the card's
 `source: frame.contentWindow`, which the handler requires. The sandbox,
 the allowlist and the network restrictions are unchanged.
 
-Evidence: `scripts/qa/run124-acceptance.mjs` (10/10 checks, three games),
-`scripts/qa/run124-game.mjs` (one real click, game opens),
+Evidence: `npm run acceptance:124` (14/14 real assertions, five games),
+`scripts/qa/run124-krillion-app.mjs` (krillion.cc + milestones),
 `scripts/qa/run124-krillion-play.mjs` (a real dive: prompt 1→2, real
 answer feedback), screenshots `/tmp/g124/shots/`.
 

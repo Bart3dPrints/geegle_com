@@ -90,10 +90,16 @@ if (start && start.found) {
     const frameRect = document.querySelector('#frame').getBoundingClientRect();
     return { x: frameRect.left + rect.left + rect.width / 2, y: frameRect.top + rect.top + rect.height / 2, label: (button.textContent || button.getAttribute('title') || '').slice(0, 20) };
   });
-  // Reload the proxied document itself (same origin), then wait for it.
-  await frame.evaluate(() => { try { location.reload(); } catch (e) {} }).catch(() => {});
-  console.log('BACKUP_RELOAD', 'document');
-  await page.waitForTimeout(9000);
+  // Re-select the DAILY DIVE card, then press DIVE IN again.
+  const card2 = await frame.evaluate(() => {
+    const doc = document.querySelector('#frame').contentDocument;
+    const button = [...doc.querySelectorAll('button, a, [role="button"]')].find((el) => /^☀?\s*daily dive/i.test((el.textContent || '').trim()));
+    if (!button) return null;
+    const rect = button.getBoundingClientRect();
+    const frameRect = document.querySelector('#frame').getBoundingClientRect();
+    return { x: frameRect.left + rect.left + rect.width / 2, y: frameRect.top + rect.top + rect.height / 2, label: (button.textContent || '').trim().slice(0, 30) };
+  }).catch(() => null);
+  if (card2) { await page.mouse.click(card2.x, card2.y); console.log('BACKUP_CARD', JSON.stringify(card2.label)); await page.waitForTimeout(2500); }
   const start2 = await frame.evaluate(() => {
     const doc = document.querySelector('#frame').contentDocument;
     const button = [...doc.querySelectorAll('button')].find((el) => /dive in/i.test((el.textContent || '').trim()));

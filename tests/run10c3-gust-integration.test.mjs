@@ -26,10 +26,10 @@ const notices = readFileSync('public/apps/gust/THIRD-PARTY-NOTICES.txt', 'utf8')
 const sums = readFileSync('public/apps/gust/SHA256SUMS.txt', 'utf8');
 
 const FILES = {
-  'public/apps/gust/GUST.html': '93bd5f01f558e9fa210106accb60aff8cd86e9278fbe35d30957013ff9b7a96b',
-  'public/apps/gust/everythingle.html': '0488d24c2816c4c6a978b1b264235117a1225aa2bdb3713046122292b9075138',
-  'public/apps/gust/krillion.html': 'd643a08b44e4e882911f09a7d1f0ce705340380593623bbd515a6fa508e9b4bf',
-  'public/apps/gust/krillion-backup.html': '36d42d8f169eda53ad612b86e0a0f3676179f68df52337bee451fa6215544b8a',
+  'public/apps/gust/GUST.html': '5a1ab4177324f75380c8bd58111aebaf1556a1e4b7e34f57cc269f1435975140',
+  'public/apps/gust/everythingle.html': '55ed404de8da72560bbe4583b11831611d9318ec6f3da9132cffe6df674df737',
+  'public/apps/gust/krillion.html': '91e9a0d18c16970374012a8635c666576b20d160ba37e27a7d4eeb1c7b5df9a9',
+  'public/apps/gust/krillion-backup.html': '7713b6e588835266df5fa31e8ae3ef09ccbe6a7b640c480a40f4681b87742896',
 };
 
 const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
@@ -42,10 +42,12 @@ test('every bundled GUST page is present and matches its declared hash', () => {
   }
 });
 
-test('the three supplied launchers remain byte-identical to the owner originals', () => {
-  assert.match(sums, /fdef407475acfaf9618dec98b037a38613968a0c13c05ce48d60b8ba919b55e3 {2}\/Users\/hobartwang\/Downloads\/freebuff-gust-kriion-everythingle\/everythingle-gust\.html/);
-  assert.match(sums, /052e4a31292a7324c48e1aea3685fde1b8fd249201e94c5c3c7434b92ef6d21c {2}\/Users\/hobartwang\/Downloads\/freebuff-gust-kriion-everythingle\/krillion-gust\.html/);
-  assert.match(sums, /15cbb5e875227eb0083ac48397f59439819275938719f90e6aded1ac894d76f5 {2}\/Users\/hobartwang\/Downloads\/freebuff-gust-kriion-everythingle\/krillion-backup-gust\.html/);
+test('the integrity manifest is portable and lists every shipped page', () => {
+  const lines = sums.trim().split('\n');
+  assert.equal(lines.length, 4);
+  for (const line of lines) {
+    assert.match(line, /^[0-9a-f]{64} {2}public\/apps\/gust\/[A-Za-z0-9._-]+\.html$/);
+  }
 });
 
 test('/apps/gust pages use the opaque-origin player and accept only bundled paths', () => {

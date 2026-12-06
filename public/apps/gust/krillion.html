@@ -9947,7 +9947,7 @@ function __geegleWireCatalogueClicks() {
       if (!dest || /^(javascript:|#|data:|blob:|mailto:|tel:)/i.test(dest)) return;
       try { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); } catch (e) {}
       let resolved = dest;
-      try { resolved = new URL(dest, __geegleCatalogueBase).href; } catch (e) {}
+      try { const base = (typeof pageUrl === 'string' && /^https?:/i.test(pageUrl)) ? pageUrl : __geegleCatalogueBase; resolved = new URL(dest, base).href; } catch (e) {}
       window.dispatchEvent(new MessageEvent('message', { data: { t: 'n', u: resolved }, source: frame.contentWindow }));
     };
     try { if (win) win.addEventListener('click', onCardClick, true); } catch (e) {}

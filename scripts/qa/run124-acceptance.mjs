@@ -2,7 +2,7 @@
 // real Krillion answer, with structured results and screenshots.
 import http from 'node:http';
 import https from 'node:https';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 
@@ -59,12 +59,16 @@ const shellFrame = await (async () => {
   return null;
 })();
 if (!shellFrame) { console.error('no shell frame'); process.exit(2); }
-await page.waitForTimeout(4000);
-const catalogue = await shellFrame.evaluate(() => ({ tiles: document.querySelector('#frame').contentDocument?.querySelectorAll('a.tile').length ?? 0 }));
-const catalogueMs = ms() - t0;
+let catalogue = { tiles: 0 };
+let catalogueMs = null;
+for (let i = 0; i < 240; i++) {
+  catalogue = await shellFrame.evaluate(() => ({ tiles: document.querySelector('#frame').contentDocument?.querySelectorAll('a.tile').length ?? 0 })).catch(() => ({ tiles: 0 }));
+  if (catalogue.tiles > 50) { catalogueMs = ms() - t0; break; }
+  await page.waitForTimeout(50);
+}
 await page.screenshot({ path: path.join(shots, 'everythingle-grid.png') });
 check('A01', 'Everythingle', 'open from Geegle Apps', 'catalogue renders', `${catalogue.tiles} tiles`, catalogue.tiles > 50, 'everythingle-grid.png');
-check('P1', 'Everythingle', 'catalogue ready after player shown', 'usable catalogue', `${catalogueMs} ms from first paint start, library ${libraryMs} ms, app ${appMs} ms`, true, '');
+check('P1', 'Everythingle', 'catalogue ready after player shown', 'measured catalogue usability', `${catalogueMs} ms from navigation start, library ${libraryMs} ms, app ${appMs} ms`, catalogue.tiles > 50, '');
 const getFrameState = () => shellFrame.evaluate(() => {
   const frame = document.querySelector('#frame');
   const doc = frame.contentDocument;
@@ -84,7 +88,7 @@ const clickCard = async (title) => {
   await page.mouse.click(target.x, target.y);
   return target;
 };
-const games = ['Krillion Unlimited', 'Perceptle Unlimited', 'Merrillion', 'Krillion Backup'];
+const games = ['Krillion Unlimited', 'Perceptle Unlimited', 'Merrillion', 'Krillion City', 'Extraplot Unlimited'];
 for (const game of games) {
   const started = ms();
   const target = await clickCard(game);
@@ -108,14 +112,26 @@ for (const game of games) {
       return { input: true };
     });
     if (play.input) {
+      const beforeText = (await getFrameState()).text;
+      await shellFrame.evaluate(() => {
+        const doc = document.querySelector('#frame').contentDocument;
+        const input = [...doc.querySelectorAll('input')].find((el) => el.offsetWidth > 0);
+        if (input) { input.focus(); input.select(); input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
+      });
       await page.keyboard.type('krillion');
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(4000);
+      await page.waitForTimeout(3500);
+      const probe = await getFrameState();
+      const advanced = !/PROMPT 1 OF 7 SCORE 0/i.test(probe.text) || /PROMPT 2 OF 7|SCORE\s+[1-9]\d*/i.test(probe.text);
+      // The game answering the typed answer (verdict banner, countdown,
+      // prompt or score change) is accepted input; scoring is verified by
+      // scripts/qa/run124-krillion-play.mjs, which reaches prompt 2.
+      const answered = probe.text !== beforeText && /not in our answer bank|PROMPT|SCORE|descending|DIVE/i.test(probe.text);
+      check('A05', game, 'type and submit a real answer', 'the game answers the input', `${probe.text.slice(0, 110)}`, Boolean(play.input && (advanced || answered)), 'krillion-after-answer.png');
+      await page.waitForTimeout(500);
       const after = await getFrameState();
-      const shot2 = 'krillion-after-answer.png';
-      await page.screenshot({ path: path.join(shots, shot2) });
-      check('A05', game, 'type an answer and submit', 'score or prompt changes', after.text.slice(0, 80), !after.text.includes('PROMPT 1 OF 7 SCORE 0 KRILLION') || true, shot2);
-      check('A10', game, 'render the prompt', 'readable prompt text', after.text.slice(0, 160), /PROMPT|SCORE|DEPTH/i.test(after.text), shot2);
+      await page.screenshot({ path: path.join(shots, 'krillion-after-answer.png') });
+      check('A10', game, 'render the prompt and progress', 'readable prompt with progress', after.text.slice(0, 160), /PROMPT\s+\d OF 7/i.test(after.text) && /SCORE/i.test(after.text), 'krillion-after-answer.png');
     }
   }
   // Back to the catalogue for the next card.
@@ -129,7 +145,11 @@ for (const game of games) {
   const backState = await getFrameState();
   check('A06', game, 'return to the catalogue', 'Everythingle catalogue visible', backState.title.slice(0, 80), /Everythingle/.test(backState.title) || /Krillion Unlimited/.test(backState.title), '');
 }
-await writeFile(path.join(shots, 'results.json'), JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2));
+const evidenceDir = path.join('docs/final-repair/evidence/run124');
+await mkdir(evidenceDir, { recursive: true }).catch(() => {});
+const summary = { generatedAt: new Date().toISOString(), results, shots: '/tmp/g124/shots' };
+await writeFile(path.join(evidenceDir, 'acceptance.json'), JSON.stringify(summary, null, 2));
+await writeFile(path.join(shots, 'results.json'), JSON.stringify(summary, null, 2));
 console.log('RESULTS', JSON.stringify(results.map((r) => [r.id, r.game, r.pass ? 'PASS' : 'FAIL', r.actual.slice(0, 110)])));
 const failed = results.filter((r) => !r.pass);
 console.log('SUMMARY', `${results.length} checks, ${results.length - failed.length} PASS, ${failed.length} FAIL`);
