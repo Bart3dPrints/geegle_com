@@ -112,7 +112,6 @@ for (const game of games) {
       return { input: true };
     });
     if (play.input) {
-      const beforeText = (await getFrameState()).text;
       await shellFrame.evaluate(() => {
         const doc = document.querySelector('#frame').contentDocument;
         const input = [...doc.querySelectorAll('input')].find((el) => el.offsetWidth > 0);
@@ -120,14 +119,23 @@ for (const game of games) {
       });
       await page.keyboard.type('krillion');
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(3500);
-      const probe = await getFrameState();
-      const advanced = !/PROMPT 1 OF 7 SCORE 0/i.test(probe.text) || /PROMPT 2 OF 7|SCORE\s+[1-9]\d*/i.test(probe.text);
-      // The game answering the typed answer (verdict banner, countdown,
-      // prompt or score change) is accepted input; scoring is verified by
-      // scripts/qa/run124-krillion-play.mjs, which reaches prompt 2.
-      const answered = probe.text !== beforeText && /not in our answer bank|PROMPT|SCORE|descending|DIVE/i.test(probe.text);
-      check('A05', game, 'type and submit a real answer', 'the game answers the input', `${probe.text.slice(0, 110)}`, Boolean(play.input && (advanced || answered)), 'krillion-after-answer.png');
+      let verdict = '';
+      let advanced = false;
+      for (let i = 0; i < 40; i++) {
+        const probe = await page.evaluate(() => {
+          const doc = document.querySelector('#frame')?.contentDocument;
+          return { hint: (doc?.querySelector('.hint')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120), text: (doc?.body?.innerText || '').replace(/\s+/g, ' ').slice(0, 200) };
+        });
+        verdict = probe.hint;
+        advanced = !/PROMPT 1 OF 7 SCORE 0/i.test(probe.text) || /PROMPT 2 OF 7|SCORE\s+[1-9]\d*/i.test(probe.text);
+        if (verdict || advanced) break;
+        await page.waitForTimeout(100);
+      }
+      // The game's own verdict on the typed answer ("…": not in our answer
+      // bank / accepted answer) or a prompt/score advance proves the input
+      // reached gameplay; scoring is verified separately by
+      // scripts/qa/run124-krillion-play.mjs.
+      check('A05', game, 'type and submit a real answer', 'the game answers the input', verdict || (advanced ? 'prompt 2 or score changed' : 'no answer'), Boolean(play.input && (verdict || advanced)), 'krillion-after-answer.png');
       await page.waitForTimeout(500);
       const after = await getFrameState();
       await page.screenshot({ path: path.join(shots, 'krillion-after-answer.png') });
@@ -143,7 +151,20 @@ for (const game of games) {
   if (!back) await page.keyboard.press('Alt+ArrowLeft');
   await page.waitForTimeout(2500);
   const backState = await getFrameState();
-  check('A06', game, 'return to the catalogue', 'Everythingle catalogue visible', backState.title.slice(0, 80), /Everythingle/.test(backState.title) || /Krillion Unlimited/.test(backState.title), '');
+  let backTiles = 0;
+  let backText = '';
+  for (let i = 0; i < 100; i++) {
+    const probe = await shellFrame.evaluate(() => {
+      const doc = document.querySelector('#frame')?.contentDocument;
+      return { tiles: doc?.querySelectorAll('a.tile').length ?? 0, text: (doc?.body?.innerText ?? '').replace(/\s+/g, ' ').slice(0, 120) };
+    });
+    backTiles = probe.tiles;
+    backText = probe.text;
+    if (backTiles > 50) break;
+    await page.waitForTimeout(100);
+  }
+  await page.screenshot({ path: path.join(shots, `back-${game.toLowerCase().replace(/\W+/g, '-')}.png`) });
+  check('A06', game, 'return to the catalogue', 'Everythingle catalogue visible', `${backState.url} | ${backTiles} tiles | ${backText}`, backTiles > 50, `back-${game.toLowerCase().replace(/\W+/g, '-')}.png`);
 }
 const evidenceDir = path.join('docs/final-repair/evidence/run124');
 await mkdir(evidenceDir, { recursive: true }).catch(() => {});

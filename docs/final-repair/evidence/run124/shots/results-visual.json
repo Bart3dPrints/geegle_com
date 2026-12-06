@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-06T02:48:13.752Z",
+  "originalTiles": {
+    "tiles": 58,
+    "painted": 58,
+    "size": "314x314",
+    "first": [
+      {
+        "text": "Krillion Unlimited",
+        "href": "games/krillion/",
+        "bg": "none",
+        "radius": "18px"
+      },
+      {
+        "text": "",
+        "href": "games/krillion-ranked/",
+        "bg": "none",
+        "radius": "12px"
+      },
+      {
+        "text": "Merrillion",
+        "href": "games/merrillion/",
+        "bg": "none",
+        "radius": "14px"
+      }
+    ]
+  },
+  "integTiles": {
+    "tiles": 58,
+    "painted": 58,
+    "size": "314x314",
+    "first": [
+      {
+        "text": "Krillion Unlimited",
+        "href": "javascript:void(0)",
+        "bg": "none",
+        "radius": "18px"
+      },
+      {
+        "text": "",
+        "href": "javascript:void(0)",
+        "bg": "none",
+        "radius": "12px"
+      },
+      {
+        "text": "Merrillion",
+        "href": "javascript:void(0)",
+        "bg": "none",
+        "radius": "14px"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "P3",
+      "game": "Everythingle",
+      "action": "player and catalogue visible",
+      "expected": "measured milestones",
+      "actual": "player 800 ms, catalogue 4801 ms",
+      "pass": true,
+      "shot": "everythingle-grid.png"
+    },
+    {
+      "id": "A02",
+      "game": "Everythingle",
+      "action": "catalogue artwork and styles match the original",
+      "expected": "58 tiles, 58 painted, 314x314",
+      "actual": "58 tiles, 58 painted, 314x314, same shape true",
+      "pass": true,
+      "shot": "everythingle-grid.png"
+    },
+    {
+      "id": "A07",
+      "game": "Krillion",
+      "action": "open from Everythingle",
+      "expected": "the Krillion application",
+      "actual": "Krillion Unlimited – Endless Krillion Trivia With No Daily Limit | https://everythingle.com/games/krillion/",
+      "pass": true,
+      "shot": "krillion-prompt.png"
+    },
+    {
+      "id": "A08",
+      "game": "Krillion",
+      "action": "render the fresh prompt and score",
+      "expected": "visible prompt, score and input",
+      "actual": "DEPTH 0m PROMPT 1 OF 7 SCORE 0 KRILLION Unlimited UNLIMITED DIVE 7 prompts · 25 seconds each · rarer answers sink deeper (5 visible inputs)",
+      "pass": true,
+      "shot": "krillion-prompt.png"
+    }
+  ]
+}

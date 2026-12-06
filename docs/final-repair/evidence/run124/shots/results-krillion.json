@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-06T02:46:23.316Z",
+  "prompt": "SCORE 0 PROMPT 1 OF 7 Name something that stretches ▼ rarer",
+  "results": [
+    {
+      "id": "A09",
+      "game": "Krillion",
+      "action": "answer a real prompt in a dive",
+      "expected": "score or next prompt",
+      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 PROMPT 2 OF 7 Name a famous company ▼ rarer answers sink deeper ▼ 25 everythingle.com/krillion “swimming”: not in our answer bank",
+      "pass": true,
+      "shot": "krillion-scored.png"
+    },
+    {
+      "id": "A10",
+      "game": "Krillion",
+      "action": "show the dive score and progress",
+      "expected": "score/progress text",
+      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 PROMPT 2 OF 7 Name a famous company ▼ rarer answers sink deeper ▼ 25 everythingle.com/kri",
+      "pass": true,
+      "shot": "krillion-scored.png"
+    }
+  ]
+}

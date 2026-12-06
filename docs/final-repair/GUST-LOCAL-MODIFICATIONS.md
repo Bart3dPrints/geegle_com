@@ -46,3 +46,14 @@ satisfies AGPL-3.0 source availability for the deployed version.
 verifies with `shasum -a 256 -c`. `THIRD-PARTY-NOTICES.txt` records the
 modification. Upstream version: GUST Browser v4.0 (`GUST.html`, 3,745,812
 bytes upstream). Local changes: the block above, no other edits.
+
+## Third revision (Run 12.4, honesty pass)
+
+- The block only forwards catalogue destinations (`/games/` in the card's
+  `data-gust-href`); every other anchor is left to the page, so the generic
+  GUST Browser no longer swallows in-page links.
+- The fallback base for a frame without an http(s) page URL is the
+  Everythingle catalogue, not DuckDuckGo.
+- `SHA256SUMS.txt` lists the four shipped files as repo-relative lines
+  (portable), and `tests/run10c3-gust-integration.test.mjs` takes the
+  digests from that one manifest instead of a second copy.

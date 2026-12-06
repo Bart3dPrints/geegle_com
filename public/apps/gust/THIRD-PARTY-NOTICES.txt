@@ -14,13 +14,13 @@ preserve the upstream attribution rather than replacing it.
 
 | File | Bytes | SHA-256 | Source |
 | --- | ---: | --- | --- |
-| `GUST.html` | 3,747,678 | `5a1ab4177324f75380c8bd58111aebaf1556a1e4b7e34f57cc269f1435975140` | Derived (see below) |
+| `GUST.html` | 3,747,806 | `3dd7bc1fc022ab328a980c4ddf2f21057cd96ec482ea8dcbf3e6557fe4aec391` | Derived (see below) |
 | `everythingle.html` | 3,752,909 | `55ed404de8da72560bbe4583b11831611d9318ec6f3da9132cffe6df674df737` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 | `krillion.html` | 3,752,878 | `91e9a0d18c16970374012a8635c666576b20d160ba37e27a7d4eeb1c7b5df9a9` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 | `krillion-backup.html` | 3,752,948 | `7713b6e588835266df5fa31e8ae3ef09ccbe6a7b640c480a40f4681b87742896` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 
 
-`SHA256SUMS.txt` records these hashes and the supplied originals.
+`SHA256SUMS.txt` records the four shipped files' hashes as repo-relative lines; the owner's original copies are not in this repository.
 
 ## Modifications
 

@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-06T02:41:52.708Z",
+  "results": [
+    {
+      "app": "Everythingle",
+      "libraryMs": 6683,
+      "playerMs": 355,
+      "usableMs": 921,
+      "shape": {
+        "url": "https://everythingle.com/",
+        "tiles": 58,
+        "text": "Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 4 Krillion Unlimited Merrillion Krillion City Perceptle Unlimited Perceptle Extreme Extraplot Unlimited Noillirk"
+      },
+      "state": {
+        "url": "https://everythingle.com/",
+        "text": "Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 4 Krillion U"
+      }
+    },
+    {
+      "app": "Everythingle",
+      "libraryMs": 6664,
+      "playerMs": 311,
+      "usableMs": 873,
+      "shape": {
+        "url": "https://everythingle.com/",
+        "tiles": 58,
+        "text": "Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 4 Krillion Unlimited Merrillion Krillion City Perceptle Unlimited Perceptle Extreme Extraplot Unlimited Noillirk"
+      },
+      "state": {
+        "url": "https://everythingle.com/",
+        "text": "Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 4 Krillion U"
+      }
+    },
+    {
+      "app": "Krillion",
+      "libraryMs": 6643,
+      "playerMs": 326,
+      "usableMs": 902,
+      "shape": {
+        "url": "https://krillion.cc/",
+        "tiles": 0,
+        "text": "🎄 A Christmas tree your friends decorate with secret messages. Free, no app Make my tree → Krillion Unlimited Archive Variants ⌄ Noillirk Eraly Clueffy More Games ⌄ Krillion: name what nobody else na"
+      },
+      "state": {
+        "url": "https://krillion.cc/",
+        "text": "🎄 A Christmas tree your friends decorate with secret messages. Free, no app Make my tree → Krillion"
+      }
+    },
+    {
+      "app": "Krillion",
+      "libraryMs": 6667,
+      "playerMs": 318,
+      "usableMs": 1353,
+      "shape": {
+        "url": "https://krillion.cc/",
+        "tiles": 0,
+        "text": "🎄 A Christmas tree your friends decorate with secret messages. Free, no app Make my tree → Krillion Unlimited Archive Variants ⌄ Noillirk Eraly Clueffy More Games ⌄ Krillion: name what nobody else na"
+      },
+      "state": {
+        "url": "https://krillion.cc/",
+        "text": "🎄 A Christmas tree your friends decorate with secret messages. Free, no app Make my tree → Krillion"
+      }
+    },
+    {
+      "app": "Krillion Backup",
+      "libraryMs": 6646,
+      "playerMs": 335,
+      "usableMs": 843,
+      "shape": {
+        "url": "https://krillionunlimited.org/",
+        "tiles": 0,
+        "text": "KRILLION UNLIMITED DAILY ENDLESS CATEGORIES ARCHIVE ANSWERS LOGBOOK HOW TO PLAY SCORING FAQ 🔊 ☀ DAILY DIVE · #— · DEC 5 Krillion Unlimited: the rare-answer trivia dive Seven prompts, 25 seconds each."
+      },
+      "state": {
+        "url": "https://krillionunlimited.org/",
+        "text": "KRILLION UNLIMITED DAILY ENDLESS CATEGORIES ARCHIVE ANSWERS LOGBOOK HOW TO PLAY SCORING FAQ 🔊 ☀ DAI"
+      }
+    }
+  ]
+}

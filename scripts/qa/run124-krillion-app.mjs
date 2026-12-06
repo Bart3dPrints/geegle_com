@@ -45,7 +45,9 @@ await page.locator('[data-tab="apps"]').first().click({ timeout: 10000 });
 await page.waitForTimeout(400);
 const openApp = async (name, marker) => {
   const started = ms();
-  const card = await page.locator('[data-card-id]').filter({ hasText: name }).first().boundingBox();
+  const cardLocator = page.locator('[data-card-id]').filter({ hasText: name }).first();
+  await cardLocator.scrollIntoViewIfNeeded().catch(() => {});
+  const card = await cardLocator.boundingBox();
   await page.mouse.click(card.x + card.width / 2, card.y + card.height / 2);
   const guest = page.getByRole('button', { name: /continue as guest/i }).first();
   if (await guest.count()) await guest.click({ timeout: 4000 }).catch(() => {});
@@ -61,7 +63,7 @@ const openApp = async (name, marker) => {
         const doc = f.contentDocument;
         return { url: document.querySelector('#url')?.value ?? '', title: doc?.title ?? '', text: (doc?.body?.innerText ?? '').replace(/\s+/g, ' ').slice(0, 160) };
       }).catch(() => null);
-      if (state && state.url && !state.url.includes(marker)) { readyMs = ms() - started; break; }
+      if (state && /^https?:\/\//.test(state.url) && !state.url.includes(marker)) { readyMs = ms() - started; break; }
       await page.waitForTimeout(100);
     }
   }

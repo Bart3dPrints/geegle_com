@@ -43,7 +43,14 @@ await original.waitForTimeout(2500);
 await original.screenshot({ path: path.join(shots, 'original-grid.png') });
 const originalTiles = await original.evaluate(() => {
   const anchors = [...document.querySelectorAll('a.tile')];
-  return { tiles: anchors.length, first: anchors.slice(0, 3).map((a) => ({ text: (a.textContent || '').trim().slice(0, 30), href: a.getAttribute('href'), bg: getComputedStyle(a).backgroundImage.slice(0, 60), radius: getComputedStyle(a).borderRadius })) };
+  const painted = anchors.filter((a) => {
+    const bg = getComputedStyle(a).backgroundImage;
+    if (bg && bg !== 'none') return true;
+    return Boolean(a.querySelector('img, video, canvas, svg'));
+  });
+  const first = anchors[0];
+  const rect = first?.getBoundingClientRect();
+  return { tiles: anchors.length, painted: painted.length, size: rect ? `${Math.round(rect.width)}x${Math.round(rect.height)}` : '', first: anchors.slice(0, 3).map((a) => ({ text: (a.textContent || '').trim().slice(0, 30), href: a.getAttribute('href'), bg: getComputedStyle(a).backgroundImage.slice(0, 60), radius: getComputedStyle(a).borderRadius })) };
 }).catch((error) => ({ failed: String(error).slice(0, 120) }));
 console.log('ORIGINAL', JSON.stringify(originalTiles));
 await original.close();
@@ -78,15 +85,20 @@ await page.screenshot({ path: path.join(shots, gridShot) });
 const integTiles = await shellFrame.evaluate(() => {
   const doc = document.querySelector('#frame').contentDocument;
   const anchors = [...doc.querySelectorAll('a.tile')];
-  const media = [...document.querySelectorAll('a.tile img, a.tile video, a.tile canvas')];
-  const painted = media.filter((el) => (el.tagName === 'IMG' ? el.naturalWidth > 0 : el.offsetWidth > 0 && el.offsetHeight > 0));
-  return { tiles: anchors.length, media: media.length, painted: painted.length, first: anchors.slice(0, 3).map((a) => ({ text: (a.textContent || '').trim().slice(0, 30), href: a.getAttribute('href') || a.getAttribute('data-gust-href'), bg: getComputedStyle(a).backgroundImage.slice(0, 60), radius: getComputedStyle(a).borderRadius })) };
+  const painted = anchors.filter((a) => {
+    const bg = getComputedStyle(a).backgroundImage;
+    if (bg && bg !== 'none') return true;
+    return Boolean(a.querySelector('img, video, canvas, svg'));
+  });
+  const first = anchors[0];
+  const rect = first?.getBoundingClientRect();
+  return { tiles: anchors.length, painted: painted.length, size: rect ? `${Math.round(rect.width)}x${Math.round(rect.height)}` : '', first: anchors.slice(0, 3).map((a) => ({ text: (a.textContent || '').trim().slice(0, 30), href: a.getAttribute('href') || a.getAttribute('data-gust-href'), bg: getComputedStyle(a).backgroundImage.slice(0, 60), radius: getComputedStyle(a).borderRadius })) };
 });
 console.log('INTEGRATED', JSON.stringify(integTiles));
-check('P3', 'Everythingle', 'player and catalogue visible', 'measured milestones', `player ${playerMs} ms, catalogue ${catalogueMs} ms`, true, gridShot);
+check('P3', 'Everythingle', 'player and catalogue visible', 'measured milestones', `player ${playerMs} ms, catalogue ${catalogueMs} ms`, playerMs > 0 && catalogueMs > 0 && integTiles.tiles > 50, gridShot);
 const sameTiles = integTiles.tiles === (originalTiles.tiles || 0);
-const sameShape = integTiles.tiles === (originalTiles.tiles || 0) && integTiles.media === (originalTiles.media || 0);
-check('A02', 'Everythingle', 'catalogue artwork and styles match the original', `${originalTiles.tiles} tiles / ${originalTiles.media} media / ${originalTiles.painted} painted`, `${integTiles.tiles} tiles / ${integTiles.media} media / ${integTiles.painted} painted, same shape ${sameShape}`, sameShape && integTiles.painted >= (originalTiles.painted || 0), gridShot);
+const sameShape = sameTiles && integTiles.size === (originalTiles.size || '');
+check('A02', 'Everythingle', 'catalogue artwork and styles match the original', `${originalTiles.tiles} tiles, ${originalTiles.painted} painted, ${originalTiles.size}`, `${integTiles.tiles} tiles, ${integTiles.painted} painted, ${integTiles.size}, same shape ${sameShape}`, sameShape && integTiles.painted >= (originalTiles.painted || 0) && integTiles.painted > 0, gridShot);
 // Krillion gameplay: read the prompt, answer it, and the next prompt.
 const kr = await shellFrame.evaluate(() => {
   const doc = document.querySelector('#frame').contentDocument;
@@ -115,27 +127,9 @@ await page.screenshot({ path: path.join(shots, 'krillion-prompt.png') });
 console.log('KRILLION_BEFORE', JSON.stringify(before));
 check('A07', 'Krillion', 'open from Everythingle', 'the Krillion application', `${game?.title || '?'} | ${game?.url || '?'}`, Boolean(game?.url.includes('/games/krillion/')), 'krillion-prompt.png');
 check('A08', 'Krillion', 'render the fresh prompt and score', 'visible prompt, score and input', `${before.text.slice(0, 120)} (${before.visible} visible inputs)`, /PROMPT/i.test(before.text) && before.visible > 0, 'krillion-prompt.png');
-const typed = await shellFrame.evaluate(() => {
-  const doc = document.querySelector('#frame').contentDocument;
-  const input = [...doc.querySelectorAll('input')].find((el) => el.offsetWidth > 0);
-  if (!input) return { found: false };
-  input.focus(); input.value = 'krillion'; input.dispatchEvent(new Event('input', { bubbles: true }));
-  const form = input.closest('form');
-  if (form) { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); return { found: true, submitted: 'form' }; }
-  input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
-  input.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
-  return { found: true, submitted: 'key' };
-});
-await page.waitForTimeout(3500);
-const after = await shellFrame.evaluate(() => {
-  const doc = document.querySelector('#frame').contentDocument;
-  return { text: (doc?.body?.innerText ?? '').replace(/\s+/g, ' ').slice(0, 320) };
-});
-await page.screenshot({ path: path.join(shots, 'krillion-after-answer.png') });
-console.log('KRILLION_TYPED', JSON.stringify(typed));
-console.log('KRILLION_AFTER', JSON.stringify(after.text.slice(0, 200)));
-const changed = before.text !== after.text;
-check('A09', 'Krillion', 'submit a real answer', 'gameplay state changes (score/prompt)', changed ? 'prompt or score changed' : 'no visible change', changed, 'krillion-after-answer.png');
+// Gameplay (a real answer and the next prompt) is asserted by
+// scripts/qa/run124-krillion-play.mjs, which clicks BEGIN DESCENT and
+// reaches prompt 2; this script stays about visual parity.
 await writeFile(path.join(shots, 'results-visual.json'), JSON.stringify({ generatedAt: new Date().toISOString(), originalTiles, integTiles, results }, null, 2));
 console.log('SUMMARY', `${results.length} checks, ${results.filter((r) => r.pass).length} PASS, ${results.filter((r) => !r.pass).length} FAIL`);
 await browser.close(); shell.close(); gust.close();

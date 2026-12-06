@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:48:24.289Z",
+  "generatedAt": "2026-12-06T02:30:42.228Z",
   "results": [
     {
       "id": "A01",
@@ -15,7 +15,7 @@
       "game": "Everythingle",
       "action": "catalogue ready after player shown",
       "expected": "measured catalogue usability",
-      "actual": "8310 ms from navigation start, library 7321 ms, app 7629 ms",
+      "actual": "8295 ms from navigation start, library 7392 ms, app 7689 ms",
       "pass": true,
       "shot": ""
     },
@@ -24,7 +24,7 @@
       "game": "Krillion Unlimited",
       "action": "click catalogue card",
       "expected": "actual game page for https://everythingle.com/games/krillion/",
-      "actual": "Krillion Unlimited – Endless Krillion Trivia With No Daily Limit | https://everythingle.com/games/krillion/ | 595 ms",
+      "actual": "Krillion Unlimited – Endless Krillion Trivia With No Daily Limit | https://everythingle.com/games/krillion/ | 597 ms",
       "pass": true,
       "shot": "game-krillion-unlimited.png"
     },
@@ -33,7 +33,7 @@
       "game": "Krillion Unlimited",
       "action": "type and submit a real answer",
       "expected": "the game answers the input",
-      "actual": "DEPTH 0m PROMPT 1 OF 7 SCORE 0 PROMPT 1 OF 7 Name something associated with Japan ▼ rarer answers sink deeper ",
+      "actual": "prompt 2 or score changed",
       "pass": true,
       "shot": "krillion-after-answer.png"
     },
@@ -42,7 +42,7 @@
       "game": "Krillion Unlimited",
       "action": "render the prompt and progress",
       "expected": "readable prompt with progress",
-      "actual": "DEPTH 0m PROMPT 1 OF 7 SCORE 0 PROMPT 1 OF 7 Name something associated with Japan ▼ rarer answers sink deeper ▼ 25 everythingle.com/krillion DIVE descending · t",
+      "actual": "DEPTH 0m PROMPT 1 OF 7 SCORE 0 descending · the clock starts in 3",
       "pass": true,
       "shot": "krillion-after-answer.png"
     },
@@ -51,16 +51,16 @@
       "game": "Krillion Unlimited",
       "action": "return to the catalogue",
       "expected": "Everythingle catalogue visible",
-      "actual": "Everythingle – Unlimited Wordle, Globle, Worldle & More",
+      "actual": "https://everythingle.com/ | 58 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 4 Krillion Unlimited Merrillion ",
       "pass": true,
-      "shot": ""
+      "shot": "back-krillion-unlimited.png"
     },
     {
       "id": "A04",
       "game": "Perceptle Unlimited",
       "action": "click catalogue card",
       "expected": "actual game page for https://everythingle.com/games/perceptle/",
-      "actual": "Perceptle Unlimited – Daily Perception Test Game, No Ads | https://everythingle.com/games/perceptle/ | 529 ms",
+      "actual": "Perceptle Unlimited – Daily Perception Test Game, No Ads | https://everythingle.com/games/perceptle/ | 539 ms",
       "pass": true,
       "shot": "game-perceptle-unlimited.png"
     },
@@ -69,16 +69,16 @@
       "game": "Perceptle Unlimited",
       "action": "return to the catalogue",
       "expected": "Everythingle catalogue visible",
-      "actual": "Everythingle – Unlimited Wordle, Globle, Worldle & More",
+      "actual": "https://everythingle.com/ | 58 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 4 Krillion Unlimited Merrillion ",
       "pass": true,
-      "shot": ""
+      "shot": "back-perceptle-unlimited.png"
     },
     {
       "id": "A04",
       "game": "Merrillion",
       "action": "click catalogue card",
       "expected": "actual game page for https://everythingle.com/games/merrillion/",
-      "actual": "Merrillion – Christmas Krillion Game, Daily, Unlimited, Xmas | https://everythingle.com/games/merrillion/ | 571 ms",
+      "actual": "Merrillion – Christmas Krillion Game, Daily, Unlimited, Xmas | https://everythingle.com/games/merrillion/ | 570 ms",
       "pass": true,
       "shot": "game-merrillion.png"
     },
@@ -87,16 +87,16 @@
       "game": "Merrillion",
       "action": "return to the catalogue",
       "expected": "Everythingle catalogue visible",
-      "actual": "Everythingle – Unlimited Wordle, Globle, Worldle & More",
+      "actual": "https://everythingle.com/ | 58 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 4 Krillion Unlimited Merrillion ",
       "pass": true,
-      "shot": ""
+      "shot": "back-merrillion.png"
     },
     {
       "id": "A04",
       "game": "Krillion City",
       "action": "click catalogue card",
       "expected": "actual game page for https://everythingle.com/games/krillion-city/",
-      "actual": "Krillion City – The Krillion Race Game | https://everythingle.com/games/krillion-city/ | 554 ms",
+      "actual": "Krillion City – The Krillion Race Game | https://everythingle.com/games/krillion-city/ | 562 ms",
       "pass": true,
       "shot": "game-krillion-city.png"
     },
@@ -105,9 +105,9 @@
       "game": "Krillion City",
       "action": "return to the catalogue",
       "expected": "Everythingle catalogue visible",
-      "actual": "Everythingle – Unlimited Wordle, Globle, Worldle & More",
+      "actual": "https://everythingle.com/ | 58 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 4 Krillion Unlimited Merrillion ",
       "pass": true,
-      "shot": ""
+      "shot": "back-krillion-city.png"
     },
     {
       "id": "A04",
@@ -123,9 +123,9 @@
       "game": "Extraplot Unlimited",
       "action": "return to the catalogue",
       "expected": "Everythingle catalogue visible",
-      "actual": "Everythingle – Unlimited Wordle, Globle, Worldle & More",
+      "actual": "https://everythingle.com/ | 58 tiles | Everythingle: free unlimited Wordle, Globle, Worldle and more puzzle games Daily Advent 4 Krillion Unlimited Merrillion ",
       "pass": true,
-      "shot": ""
+      "shot": "back-extraplot-unlimited.png"
     }
   ],
   "shots": "/tmp/g124/shots"

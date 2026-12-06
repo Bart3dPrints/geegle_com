@@ -76,9 +76,11 @@ origins, no isolation headers, `/gust-assets/*` proxied, 1440x900):
 
 | Card | Result | Latency |
 | --- | --- | --- |
-| Krillion Unlimited | opens `https://everythingle.com/games/krillion/` | 541 ms |
-| Perceptle Unlimited | opens `https://everythingle.com/games/perceptle/` | 536 ms |
-| Merrillion | opens `https://everythingle.com/games/merrillion/` | 58 ms |
+| Krillion Unlimited | opens `https://everythingle.com/games/krillion/` | 597 ms |
+| Perceptle Unlimited | opens `https://everythingle.com/games/perceptle/` | 539 ms |
+| Merrillion | opens `https://everythingle.com/games/merrillion/` | 570 ms |
+| Krillion City | opens `https://everythingle.com/games/krillion-city/` | 562 ms |
+| Extraplot Unlimited | opens `https://everythingle.com/games/extraplot/` | 12,146 ms (slow) |
 
 Cause (measured): the card click reaches the page, but the launcher's
 `message` handler starts with `if (ev.source == null) return;` and the
@@ -139,41 +141,3 @@ Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
 `/tmp/g123/gust-open.png`. Tests: `tests/run42-catalog.test.mjs`,
 `tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
 (525 tests, 519 pass, 6 skip, 0 fail).
-
-## R16 — opening a game from Everythingle's grid (measured 2026-12-05)
-
-The grid's tiles are plain `<a class="tile" href="/games/krillion/">` links
-in the vendor page (`https://everythingle.com/`, `grid.js?v=30` registers no
-tile click handler; in a normal browser the link navigates natively). The GUST
-browser rewrites each one to
-`data-gust-href="https://everythingle.com/games/krillion/"` and
-`href="javascript:void(0)"`, and injects two scripts into the fetched page:
-the 143,074-byte proxy script and the 1,760-byte click router. Both register
-capture-phase click handlers that should post `{ t: 'n', u: <destination> }` to
-`parent` (the proxy script's handler uses
-`a._gustHref || data-gust-href || href`); the shell is the parent that handles
-`{t:'n'}` and opens a tab.
-
-Measured with instrumentation installed before any page script, at both
-1440x900 and 390x844, on two plain static origins with no isolation headers
-and `/gust-assets/*` proxied:
-
-- A real Playwright click **does reach the application document**: trusted
-  `pointerdown`, `mousedown`, `mouseup` and `click` events arrive, the
-  target's closest anchor resolves to
-  `https://everythingle.com/games/krillion/`, and `defaultPrevented` is false.
-- The reply never happens: `parent.postMessage` records **zero calls**, no
-  console error, no page error, no failed request, no new frame or tab, no
-  changed `#frame` source.
-- Re-running the injected 1,760-byte router and clicking again also posts
-  nothing; CSP is not the blocker (the app page is only
-  `frame-src blob: data: about:`; the shell allows inline/eval/blob), and the
-  destination, the timeout and the sandbox are otherwise correct.
-
-So the failure is inside the injected click handling, not in click delivery,
-the proxy, the asset path or the allowlist. R16 remains **FAILED**: no
-representative game launched, no input, no return to the catalog. The next step
-is to name the first of the three handlers registered by the 143 KB script and
-what it does with the destination; if it discards the click, the only honest
-options are an owner-authorized patch to the bundled vendor file (with its
-`SHA256SUMS.txt` entry) or accepting R16 as an external blocker.

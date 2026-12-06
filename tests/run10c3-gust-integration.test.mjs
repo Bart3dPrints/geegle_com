@@ -25,20 +25,25 @@ const app = readFileSync('src/App.tsx', 'utf8');
 const notices = readFileSync('public/apps/gust/THIRD-PARTY-NOTICES.txt', 'utf8');
 const sums = readFileSync('public/apps/gust/SHA256SUMS.txt', 'utf8');
 
-const FILES = {
-  'public/apps/gust/GUST.html': '5a1ab4177324f75380c8bd58111aebaf1556a1e4b7e34f57cc269f1435975140',
-  'public/apps/gust/everythingle.html': '55ed404de8da72560bbe4583b11831611d9318ec6f3da9132cffe6df674df737',
-  'public/apps/gust/krillion.html': '91e9a0d18c16970374012a8635c666576b20d160ba37e27a7d4eeb1c7b5df9a9',
-  'public/apps/gust/krillion-backup.html': '7713b6e588835266df5fa31e8ae3ef09ccbe6a7b640c480a40f4681b87742896',
-};
+// One source of truth: the shipped files and their digests come from the
+// portable manifest, so a vendor change cannot drift from a second copy.
+const FILES = Object.fromEntries(
+  sums.trim().split('\n').map((line) => {
+    const match = /^([0-9a-f]{64}) {2}(public\/apps\/gust\/[A-Za-z0-9._-]+\.html)$/.exec(line);
+    assert.ok(match, line);
+    return [match[2], match[1]];
+  }),
+);
 
 const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
+
 
 test('every bundled GUST page is present and matches its declared hash', () => {
   for (const [file, expected] of Object.entries(FILES)) {
     assert.ok(existsSync(file), file);
     assert.equal(sha(file), expected, file);
-    assert.ok(sums.includes(expected), `${file} is listed in SHA256SUMS.txt`);
+    assert.equal(Object.keys(FILES).length, 4);
+    assert.ok(notices.includes(expected), `${file}'s digest is listed in THIRD-PARTY-NOTICES.txt`);
   }
 });
 
