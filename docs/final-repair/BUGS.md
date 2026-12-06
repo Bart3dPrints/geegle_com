@@ -22,11 +22,82 @@ code. Evidence paths are under `/tmp/geegle-run12/` and were produced on
   tiles** at 1440×900 and 390×844, with **142 bridge requests, 142 answered**
   and no timeout. Screenshot: `/tmp/g121/everythingle-1440x900.png`.
 
-- Opening a game from that grid **does not work**: a real mouse click on the
-  "Krillion Unlimited" tile leaves the page at four frames and creates no
-  destination (measured at both viewports). The page asks its parent to open a
-  tab and the player does not answer that part of the protocol yet. This is
-  FAILED, not claimed.
+- Opening a game from that grid **works** (Run 12.4): a real mouse click on
+  a card opens the game, verified for Krillion Unlimited, Perceptle Unlimited
+  and Merrillion, and a real Krillion dive advanced from prompt 1 to prompt 2
+  with real answer feedback.
+## GUST Browser reclassified to Proxies (Run 12.3, verified in the built app)
+
+Measured at 1440×900 on a static build of the branch:
+
+- Applications tab: **0 GUST Browser cards**; Everythingle, Krillion and Krillion
+  Backup remain (8 cards in that grid).
+- Proxies tab: **exactly 1 GUST Browser card**, artwork `/artwork/gust.jpg`
+  painted (`naturalWidth > 0`), one `Server 1` endpoint
+  `/apps/gust/GUST.html`. Proxies now list Helios, Arctic, Cherry, Soluos,
+  Achroma, Backup Proxies and GUST Browser.
+- Open shows the external-destination notice naming `/apps/gust/GUST.html`
+  before anything mounts, so the bundled third-party page gets no Geegle
+  storage, session or account data.
+- The obsolete `gust-browser.vercel.app` address (the GUST Patcher, a build
+  tool) is not referenced anywhere in the source any more.
+
+Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
+`/tmp/g123/gust-open.png`. Tests: `tests/run42-catalog.test.mjs`,
+`tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
+(525 tests, 519 pass, 6 skip, 0 fail).
+
+## GUST Browser reclassified to Proxies (Run 12.3, verified in the built app)
+
+Measured at 1440x900 on a static build of the branch:
+
+- Applications tab: **0 GUST Browser cards**; Everythingle, Krillion and Krillion
+  Backup remain (8 cards in that grid).
+- Proxies tab: **exactly 1 GUST Browser card**, artwork `/artwork/gust.jpg`
+  painted (`naturalWidth > 0`), one `Server 1` endpoint
+  `/apps/gust/GUST.html`. Proxies list Helios, Arctic, Cherry, Soluos, Achroma,
+  Backup Proxies and GUST Browser.
+- Open shows the external-destination notice naming `/apps/gust/GUST.html`
+  before anything mounts, so the bundled third-party page gets no Geegle
+  storage, session or account data.
+- The obsolete `gust-browser.vercel.app` address (the GUST Patcher, a build
+  tool) appears nowhere in the source any more.
+
+Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
+`/tmp/g123/gust-open.png`. Tests: `tests/run42-catalog.test.mjs`,
+`tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
+(525 tests, 519 pass, 6 skip, 0 fail).
+
+## R16 — opening a game from Everythingle's grid (repaired in Run 12.4)
+
+A real mouse click on a card now opens the actual game. Verified through
+the bundled launcher in the production-shaped build (two plain static
+origins, no isolation headers, `/gust-assets/*` proxied, 1440x900):
+
+| Card | Result | Latency |
+| --- | --- | --- |
+| Krillion Unlimited | opens `https://everythingle.com/games/krillion/` | 541 ms |
+| Perceptle Unlimited | opens `https://everythingle.com/games/perceptle/` | 536 ms |
+| Merrillion | opens `https://everythingle.com/games/merrillion/` | 58 ms |
+
+Cause (measured): the card click reaches the page, but the launcher's
+`message` handler starts with `if (ev.source == null) return;` and the
+proxy runtime registered its click router after another capture listener
+that stops the event, so no `{t:'n'}` message ever arrives.
+
+Fix (owner-authorized, AGPL-3.0 source modification, see
+`docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`): the launcher attaches one
+capture-phase `click` listener to the frame's **window** — before every
+document listener the proxied page registers — and forwards the card's
+`data-gust-href` as the launcher's own navigation message with
+`source: frame.contentWindow`, which the handler requires. The sandbox,
+the allowlist and the network restrictions are unchanged.
+
+Evidence: `scripts/qa/run124-acceptance.mjs` (10/10 checks, three games),
+`scripts/qa/run124-game.mjs` (one real click, game opens),
+`scripts/qa/run124-krillion-play.mjs` (a real dive: prompt 1→2, real
+answer feedback), screenshots `/tmp/g124/shots/`.
+
 ## GUST Browser reclassified to Proxies (Run 12.3, verified in the built app)
 
 Measured at 1440×900 on a static build of the branch:

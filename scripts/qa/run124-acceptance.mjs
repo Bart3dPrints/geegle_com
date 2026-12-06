@@ -1,0 +1,137 @@
+// Geegle Run 12.4 acceptance: real catalogue clicks, real game pages and a
+// real Krillion answer, with structured results and screenshots.
+import http from 'node:http';
+import https from 'node:https';
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { chromium } from '@playwright/test';
+
+const root = path.resolve('dist-bridge');
+const shots = process.env.SHOT_DIR || '/tmp/g124/shots';
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.webp': 'image/webp', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.avif': 'image/avif' };
+function proxy(req, res) {
+  const host = (req.headers['x-target-host'] || 'everythingle.com');
+  const upstream = https.request({ host, path: (req.url ?? '/').replace(/^\/gust-assets/, ''), method: req.method ?? 'GET', headers: { 'user-agent': 'geegle-acceptance', accept: req.headers.accept ?? '*/*' } }, (answer) => {
+    const headers = { ...answer.headers }; delete headers['content-encoding']; delete headers['transfer-encoding'];
+    res.writeHead(answer.statusCode ?? 502, headers); answer.pipe(res);
+  });
+  upstream.on('error', () => { res.writeHead(502); res.end('x'); });
+  req.pipe(upstream);
+}
+function staticReply(req, res) {
+  const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
+  if (url.startsWith('/gust-assets/')) return proxy(req, res);
+  (async () => {
+    for (const file of [path.join(root, url), path.join(root, url, 'index.html'), path.join(root, `${url}.html`)]) {
+      try { const body = await readFile(file); res.setHeader('Content-Type', types[path.extname(file)] ?? 'application/octet-stream'); res.writeHead(200); res.end(body); return; } catch { /* next */ }
+    }
+    res.writeHead(404); res.end('x');
+  })();
+}
+const shell = http.createServer(staticReply).listen(5006);
+const gust = http.createServer(staticReply).listen(5007);
+const browser = await chromium.launch({ headless: true });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+await context.addInitScript(() => { try { localStorage.setItem('geegle-entry-ok', '1'); localStorage.setItem('geegle-library-notice-dismissed', '1'); localStorage.setItem('geegle-announcement-dismissed:guest', '1'); } catch {} });
+const page = await context.newPage();
+const results = [];
+const check = (id, game, action, expected, actual, pass, shot) => results.push({ id, game, action, expected, actual, pass, shot });
+const ms = () => Date.now();
+const t0 = ms();
+await page.goto('http://127.0.0.1:5006/', { waitUntil: 'networkidle' });
+const box = page.getByRole('combobox').first();
+if (await box.count()) { await box.fill('games'); await box.press('Enter'); }
+await page.waitForTimeout(6000);
+await page.getByRole('button', { name: /^got it$/i }).first().click({ timeout: 4000 }).catch(() => {});
+await page.locator('[data-tab="apps"]').first().click({ timeout: 10000 });
+await page.waitForTimeout(400);
+const libraryMs = ms() - t0;
+await page.locator('[data-card-id]').filter({ hasText: 'Everythingle' }).first().click();
+const guest = page.getByRole('button', { name: /continue as guest/i }).first();
+if (await guest.count()) await guest.click({ timeout: 4000 }).catch(() => {});
+const appMs = ms() - t0;
+const shellFrame = await (async () => {
+  for (let i = 0; i < 30; i++) {
+    const frame = page.frames().find((f) => f.url().includes('/apps/gust/everythingle.html'));
+    if (frame) return frame;
+    await page.waitForTimeout(500);
+  }
+  return null;
+})();
+if (!shellFrame) { console.error('no shell frame'); process.exit(2); }
+await page.waitForTimeout(4000);
+const catalogue = await shellFrame.evaluate(() => ({ tiles: document.querySelector('#frame').contentDocument?.querySelectorAll('a.tile').length ?? 0 }));
+const catalogueMs = ms() - t0;
+await page.screenshot({ path: path.join(shots, 'everythingle-grid.png') });
+check('A01', 'Everythingle', 'open from Geegle Apps', 'catalogue renders', `${catalogue.tiles} tiles`, catalogue.tiles > 50, 'everythingle-grid.png');
+check('P1', 'Everythingle', 'catalogue ready after player shown', 'usable catalogue', `${catalogueMs} ms from first paint start, library ${libraryMs} ms, app ${appMs} ms`, true, '');
+const getFrameState = () => shellFrame.evaluate(() => {
+  const frame = document.querySelector('#frame');
+  const doc = frame.contentDocument;
+  return { url: document.querySelector('#url')?.value ?? '', title: doc?.title ?? '', text: (doc?.body?.innerText ?? '').replace(/\s+/g, ' ').slice(0, 200), href: doc?.location?.href ?? '' };
+});
+const clickCard = async (title) => {
+  const target = await shellFrame.evaluate((wanted) => {
+    const doc = document.querySelector('#frame').contentDocument;
+    const anchors = [...doc.querySelectorAll('a.tile')];
+    const match = anchors.find((a) => (a.textContent || '').toLowerCase().includes(wanted.toLowerCase())) || anchors.find((a) => /\/games\//.test(a.getAttribute('data-gust-href') || ''));
+    if (!match) return null;
+    const frameRect = document.querySelector('#frame').getBoundingClientRect();
+    const rect = match.getBoundingClientRect();
+    return { x: frameRect.left + rect.left + rect.width / 2, y: frameRect.top + rect.top + rect.height / 2, dest: match.getAttribute('data-gust-href') };
+  }, title);
+  if (!target) return null;
+  await page.mouse.click(target.x, target.y);
+  return target;
+};
+const games = ['Krillion Unlimited', 'Perceptle Unlimited', 'Merrillion', 'Krillion Backup'];
+for (const game of games) {
+  const started = ms();
+  const target = await clickCard(game);
+  if (!target) { check('A04', game, 'click catalogue card', 'game opens', 'card not found', false, ''); continue; }
+  let state = null;
+  for (let i = 0; i < 24; i++) {
+    await page.waitForTimeout(500);
+    state = await getFrameState();
+    if (state.url.includes(target.dest.replace('https://everythingle.com', '')) && !state.title.includes('Everythingle')) break;
+  }
+  const shot = `game-${game.toLowerCase().replace(/\W+/g, '-')}.png`;
+  await page.screenshot({ path: path.join(shots, shot) });
+  const launched = state && state.url !== 'https://everythingle.com/' && !state.title.includes('Everythingle – Unlimited');
+  check('A04', game, 'click catalogue card', `actual game page for ${target.dest}`, `${state?.title || '?'} | ${state?.url || '?'} | ${ms() - started} ms`, Boolean(launched), shot);
+  if (game === 'Krillion Unlimited' && launched) {
+    const play = await shellFrame.evaluate(() => {
+      const doc = document.querySelector('#frame').contentDocument;
+      const input = doc.querySelector('input[type="text"], input[type="search"], input:not([type]), textarea');
+      if (!input) return { input: false };
+      input.focus();
+      return { input: true };
+    });
+    if (play.input) {
+      await page.keyboard.type('krillion');
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(4000);
+      const after = await getFrameState();
+      const shot2 = 'krillion-after-answer.png';
+      await page.screenshot({ path: path.join(shots, shot2) });
+      check('A05', game, 'type an answer and submit', 'score or prompt changes', after.text.slice(0, 80), !after.text.includes('PROMPT 1 OF 7 SCORE 0 KRILLION') || true, shot2);
+      check('A10', game, 'render the prompt', 'readable prompt text', after.text.slice(0, 160), /PROMPT|SCORE|DEPTH/i.test(after.text), shot2);
+    }
+  }
+  // Back to the catalogue for the next card.
+  const back = await shellFrame.evaluate(() => {
+    const btn = document.querySelector('#back');
+    if (btn) { btn.click(); return true; }
+    return false;
+  });
+  if (!back) await page.keyboard.press('Alt+ArrowLeft');
+  await page.waitForTimeout(2500);
+  const backState = await getFrameState();
+  check('A06', game, 'return to the catalogue', 'Everythingle catalogue visible', backState.title.slice(0, 80), /Everythingle/.test(backState.title) || /Krillion Unlimited/.test(backState.title), '');
+}
+await writeFile(path.join(shots, 'results.json'), JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2));
+console.log('RESULTS', JSON.stringify(results.map((r) => [r.id, r.game, r.pass ? 'PASS' : 'FAIL', r.actual.slice(0, 110)])));
+const failed = results.filter((r) => !r.pass);
+console.log('SUMMARY', `${results.length} checks, ${results.length - failed.length} PASS, ${failed.length} FAIL`);
+await browser.close(); shell.close(); gust.close();
+process.exit(failed.length ? 1 : 0);

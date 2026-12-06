@@ -14,10 +14,10 @@ preserve the upstream attribution rather than replacing it.
 
 | File | Bytes | SHA-256 | Source |
 | --- | ---: | --- | --- |
-| `GUST.html` | 3,745,812 | `3ba865cc621e78411fe90348379351396f6e46c0f1d2675afb2c8b672ccfe358` | Derived (see below) |
-| `everythingle.html` | 3,751,041 | `fdef407475acfaf9618dec98b037a38613968a0c13c05ce48d60b8ba919b55e3` | Supplied launcher, byte-identical |
-| `krillion.html` | 3,751,015 | `052e4a31292a7324c48e1aea3685fde1b8fd249201e94c5c3c7434b92ef6d21c` | Supplied launcher, byte-identical |
-| `krillion-backup.html` | 3,751,075 | `15cbb5e875227eb0083ac48397f59439819275938719f90e6aded1ac894d76f5` | Supplied launcher, byte-identical |
+| `GUST.html` | 3,745,812 | `386ebf86b90ee8dad6fb6ce23547992eecc597fb19d13850f61066e3016c417b` | Derived (see below) |
+| `everythingle.html` | 3,751,041 | `0488d24c2816c4c6a978b1b264235117a1225aa2bdb3713046122292b9075138` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `krillion.html` | 3,751,015 | `d643a08b44e4e882911f09a7d1f0ce705340380593623bbd515a6fa508e9b4bf` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `krillion-backup.html` | 3,751,075 | `36d42d8f169eda53ad612b86e0a0f3676179f68df52337bee451fa6215544b8a` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 
 `SHA256SUMS.txt` records these hashes and the supplied originals.
 

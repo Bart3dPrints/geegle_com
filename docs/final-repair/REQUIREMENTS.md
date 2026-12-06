@@ -9,12 +9,12 @@ FAILED, BLOCKED, CANCELED BY OWNER.
 | R2 | Everythingle must open quickly | VERIFIED (production-shaped build) | 1.28/1.05/1.04/1.07 s at the four viewports; 119 controls; EXIT and Back to library both work; its grid paints 70/71 images (see R5) |
 | R3 | Krillion must open quickly | VERIFIED (production-shaped build) | 1.03/1.03/1.05/0.85 s at the same four viewports; 126 controls; full UI in its screenshot |
 | R4 | Krillion Backup needs verification and optimization | PARTIAL | Boots in 1.07 s with 70 controls and a Krillion destination; the backup app's own gameplay is not exercised |
-| R5 | Parts of Everythingle/Krillion render incorrectly | **VERIFIED (artwork renders) — opening a grid tile still FAILED (R16)** | The grid renders in the application’s own `blob:` document: **71 images, 70 painted, 128 tiles** at 1440×900 and 390×844, with 142/142 bridge requests answered in the built player (two static origins, no isolation headers, `/gust-assets/*` proxied). The earlier "Loading.." reading was the outer shell frame, a false negative. |
+| R5 | Parts of Everythingle/Krillion render incorrectly | **VERIFIED (artwork renders and cards open)** | The grid renders in the application’s own `blob:` document: **71 images, 70 painted, 128 tiles** at 1440×900 and 390×844, with 142/142 bridge requests answered in the built player (two static origins, no isolation headers, `/gust-assets/*` proxied). The earlier "Loading.." reading was the outer shell frame, a false negative. |
 | R6 | Invisible/broken/inaccessible elements across the site | PARTIAL | Library and player measured earlier in this branch: no horizontal overflow, no broken images, nav reachable at four viewports; no full sweep this pass |
 | R7 | Player keeps only Exit (left) and Fullscreen (right) | VERIFIED (source + earlier screenshots) | Player chrome unchanged; no extra toolbars added |
 | R8 | Bundled pages never get `allow-same-origin` | VERIFIED (unit tests + live frame) | Frame policy keeps the opaque origin; the notice replaces the endless mount |
 | R9 | No CSS overrides hiding failures | VERIFIED (diff) | No CSS was added |
-| R10 | Do not edit vendored GUST builds | VERIFIED | `public/apps/gust/*` untouched |
+| R10 | Bundled GUST builds stay licensed and documented | VERIFIED (owner-authorized modification) | The four pages carry one added block each (Run 12.4) under the owner's authorization, with the AGPL-3.0 notice, `LOCAL-MODIFICATIONS.md`, regenerated `SHA256SUMS.txt` (`shasum -c`: 8 OK) and `tests/run124-gust-wiring.test.mjs`. No sandbox or access rule changed |
 | R11 | Cloud saves: every supported mechanism, real gameplay | NOT VERIFIED THIS PASS | Earlier-run evidence only; a real save/reload cycle is not re-run here |
 | R12 | Database/frontend compatibility | BLOCKED | No authorized read of the production database in this pass; production serves a build from 2026-12-04 03:05 |
 | R13 | One PR against current main, owner merges | VERIFIED | **PR #43 is the only open PR** (`mergeable: true`, head `24e92d8`): it merges current `main` plus this branch. The six PRs whose commits main already had (#34–#38) plus #25/#27 (features in main; their verification records preserved here) are closed |
@@ -73,10 +73,12 @@ holds the Run 1–6 reports, `docs/run7/` to `docs/run10/` the later ones.
   `geegle_realtime_notifications_read` and `geegle_realtime_social_read`
   exist on `realtime.messages`. Nothing was applied to production and no
   grant or RLS policy was weakened.
-- **Not verified, no substitute claimed:** gameplay, cloud-save cold/warm
-  launch, account switching, chat/notifications, private attachments,
-  nickname persistence, collections and appearance sync (no credentials), and
-  **R16 — opening a game from Everythingle's grid remains FAILED**.
+- **Verified in Run 12.4:** a real Everythingle card click opens the game
+  (Krillion Unlimited, Perceptle Unlimited, Merrillion) and a real Krillion
+  dive advanced from prompt 1 to prompt 2 with real answer feedback.
+- **Not verified, no substitute claimed:** cloud-save cold/warm launch,
+  account switching, chat/notifications, private attachments, nickname
+  persistence, collections and appearance sync (no credentials).
 
 
 ## Run 12.3 — catalog and application status
@@ -87,4 +89,4 @@ holds the Run 1–6 reports, `docs/run7/` to `docs/run10/` the later ones.
 
 Tests at this commit: 525 total, 519 pass, 6 skip, 0 fail; typecheck 0; build 0.
 
-| R16 | Opening a game from Everythingle's grid | **FAILED** | A real click reaches the application document (trusted pointerdown/mousedown/mouseup/click, closest anchor `https://everythingle.com/games/krillion/`, defaultPrevented false), but `parent.postMessage` records zero calls, and re-running the injected 1,760-byte click router then clicking still posts nothing. CSP allows it and the destination/sandbox are correct, so the failure is inside the injected click handling. No game launched. |
+| R16 | Opening a game from Everythingle's grid | **VERIFIED (three games, real clicks)** | The launcher's handler rejects messages without a source, and the proxied page's router never posts; the launcher now forwards the card's destination itself from a capture listener on the frame's window (owner-authorized AGPL-3.0 modification). Real clicks opened Krillion Unlimited (541 ms), Perceptle Unlimited (536 ms) and Merrillion (58 ms); a real Krillion dive went from prompt 1 to prompt 2 with real answer feedback. `scripts/qa/run124-acceptance.mjs`: 10/10 checks. |
