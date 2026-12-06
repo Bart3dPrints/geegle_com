@@ -138,7 +138,7 @@ if (start && start.found) {
   }
   const after = await read();
   await page.screenshot({ path: path.join(shots, 'backup-after.png') });
-  check('A13', 'open a real daily round and answer it', 'state changes', after.text.slice(0, 140), accepted || after.text !== before.text, 'backup-after.png');
+  check('A13', 'open a real daily round and answer it', 'the round starts with a prompt and input', after.text.slice(0, 140), accepted, 'backup-after.png');
 }
 await writeFile(path.join(shots, 'results-backup-play.json'), JSON.stringify({ generatedAt: new Date().toISOString(), results }, null, 2));
 console.log('BACKUP_RESULT', JSON.stringify(results.map((r) => [r.id, r.pass ? 'PASS' : 'FAIL', r.actual.slice(0, 120)])));

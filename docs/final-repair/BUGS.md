@@ -47,27 +47,6 @@ Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
 `tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
 (525 tests, 519 pass, 6 skip, 0 fail).
 
-## GUST Browser reclassified to Proxies (Run 12.3, verified in the built app)
-
-Measured at 1440x900 on a static build of the branch:
-
-- Applications tab: **0 GUST Browser cards**; Everythingle, Krillion and Krillion
-  Backup remain (8 cards in that grid).
-- Proxies tab: **exactly 1 GUST Browser card**, artwork `/artwork/gust.jpg`
-  painted (`naturalWidth > 0`), one `Server 1` endpoint
-  `/apps/gust/GUST.html`. Proxies list Helios, Arctic, Cherry, Soluos, Achroma,
-  Backup Proxies and GUST Browser.
-- Open shows the external-destination notice naming `/apps/gust/GUST.html`
-  before anything mounts, so the bundled third-party page gets no Geegle
-  storage, session or account data.
-- The obsolete `gust-browser.vercel.app` address (the GUST Patcher, a build
-  tool) appears nowhere in the source any more.
-
-Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
-`/tmp/g123/gust-open.png`. Tests: `tests/run42-catalog.test.mjs`,
-`tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
-(525 tests, 519 pass, 6 skip, 0 fail).
-
 ## R16 — opening a game from Everythingle's grid (repaired in Run 12.4)
 
 A real mouse click on a card now opens the actual game. Verified through
@@ -76,11 +55,11 @@ origins, no isolation headers, `/gust-assets/*` proxied, 1440x900):
 
 | Card | Result | Latency |
 | --- | --- | --- |
-| Krillion Unlimited | opens `https://everythingle.com/games/krillion/` | 597 ms |
-| Perceptle Unlimited | opens `https://everythingle.com/games/perceptle/` | 539 ms |
-| Merrillion | opens `https://everythingle.com/games/merrillion/` | 570 ms |
-| Krillion City | opens `https://everythingle.com/games/krillion-city/` | 562 ms |
-| Extraplot Unlimited | opens `https://everythingle.com/games/extraplot/` | 12,146 ms (slow) |
+| Krillion Unlimited | opens `https://everythingle.com/games/krillion/` | 592 ms |
+| Perceptle Unlimited | opens `https://everythingle.com/games/perceptle/` | 547 ms |
+| Merrillion | opens `https://everythingle.com/games/merrillion/` | 583 ms |
+| Krillion City | opens `https://everythingle.com/games/krillion-city/` | 546 ms |
+| Extraplot Unlimited | opens `https://everythingle.com/games/extraplot/` | 12,114 ms (slow) |
 
 Cause (measured): the card click reaches the page, but the launcher's
 `message` handler starts with `if (ev.source == null) return;` and the
@@ -100,44 +79,3 @@ Evidence: `npm run acceptance:124` (14/14 real assertions, five games),
 `scripts/qa/run124-krillion-play.mjs` (a real dive: prompt 1→2, real
 answer feedback), screenshots `/tmp/g124/shots/`.
 
-## GUST Browser reclassified to Proxies (Run 12.3, verified in the built app)
-
-Measured at 1440×900 on a static build of the branch:
-
-- Applications tab: **0 GUST Browser cards**; Everythingle, Krillion and Krillion
-  Backup remain (8 cards in that grid).
-- Proxies tab: **exactly 1 GUST Browser card**, artwork `/artwork/gust.jpg`
-  painted (`naturalWidth > 0`), one `Server 1` endpoint
-  `/apps/gust/GUST.html`. Proxies now list Helios, Arctic, Cherry, Soluos,
-  Achroma, Backup Proxies and GUST Browser.
-- Open shows the external-destination notice naming `/apps/gust/GUST.html`
-  before anything mounts, so the bundled third-party page gets no Geegle
-  storage, session or account data.
-- The obsolete `gust-browser.vercel.app` address (the GUST Patcher, a build
-  tool) is not referenced anywhere in the source any more.
-
-Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
-`/tmp/g123/gust-open.png`. Tests: `tests/run42-catalog.test.mjs`,
-`tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
-(525 tests, 519 pass, 6 skip, 0 fail).
-
-## GUST Browser reclassified to Proxies (Run 12.3, verified in the built app)
-
-Measured at 1440x900 on a static build of the branch:
-
-- Applications tab: **0 GUST Browser cards**; Everythingle, Krillion and Krillion
-  Backup remain (8 cards in that grid).
-- Proxies tab: **exactly 1 GUST Browser card**, artwork `/artwork/gust.jpg`
-  painted (`naturalWidth > 0`), one `Server 1` endpoint
-  `/apps/gust/GUST.html`. Proxies list Helios, Arctic, Cherry, Soluos, Achroma,
-  Backup Proxies and GUST Browser.
-- Open shows the external-destination notice naming `/apps/gust/GUST.html`
-  before anything mounts, so the bundled third-party page gets no Geegle
-  storage, session or account data.
-- The obsolete `gust-browser.vercel.app` address (the GUST Patcher, a build
-  tool) appears nowhere in the source any more.
-
-Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
-`/tmp/g123/gust-open.png`. Tests: `tests/run42-catalog.test.mjs`,
-`tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
-(525 tests, 519 pass, 6 skip, 0 fail).

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06T02:46:23.316Z",
-  "prompt": "SCORE 0 PROMPT 1 OF 7 Name something that stretches ▼ rarer",
+  "generatedAt": "2026-12-06T03:05:27.043Z",
+  "prompt": "SCORE 0 PROMPT 1 OF 7 Name a country in the Middle East ▼ ra",
   "results": [
     {
       "id": "A09",
       "game": "Krillion",
       "action": "answer a real prompt in a dive",
       "expected": "score or next prompt",
-      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 PROMPT 2 OF 7 Name a famous company ▼ rarer answers sink deeper ▼ 25 everythingle.com/krillion “swimming”: not in our answer bank",
+      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 descending · the clock starts in 1 NOTHING LANDED “Swimming” +0 PTS never made it onto the reef. the one in a krillion answer: Ba",
       "pass": true,
       "shot": "krillion-scored.png"
     },
@@ -16,7 +16,7 @@
       "game": "Krillion",
       "action": "show the dive score and progress",
       "expected": "score/progress text",
-      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 PROMPT 2 OF 7 Name a famous company ▼ rarer answers sink deeper ▼ 25 everythingle.com/kri",
+      "actual": "DEPTH 0m PROMPT 2 OF 7 SCORE 0 descending · the clock starts in 1 NOTHING LANDED “Swimming” +0 PTS never made it onto th",
       "pass": true,
       "shot": "krillion-scored.png"
     }

@@ -78,7 +78,7 @@ const clickCard = async (title) => {
   const target = await shellFrame.evaluate((wanted) => {
     const doc = document.querySelector('#frame').contentDocument;
     const anchors = [...doc.querySelectorAll('a.tile')];
-    const match = anchors.find((a) => (a.textContent || '').toLowerCase().includes(wanted.toLowerCase())) || anchors.find((a) => /\/games\//.test(a.getAttribute('data-gust-href') || ''));
+    const match = anchors.find((a) => (a.textContent || '').toLowerCase().includes(wanted.toLowerCase()));
     if (!match) return null;
     const frameRect = document.querySelector('#frame').getBoundingClientRect();
     const rect = match.getBoundingClientRect();
@@ -101,7 +101,7 @@ for (const game of games) {
   }
   const shot = `game-${game.toLowerCase().replace(/\W+/g, '-')}.png`;
   await page.screenshot({ path: path.join(shots, shot) });
-  const launched = state && state.url !== 'https://everythingle.com/' && !state.title.includes('Everythingle – Unlimited');
+  const launched = Boolean(state && target.dest && state.url === target.dest);
   check('A04', game, 'click catalogue card', `actual game page for ${target.dest}`, `${state?.title || '?'} | ${state?.url || '?'} | ${ms() - started} ms`, Boolean(launched), shot);
   if (game === 'Krillion Unlimited' && launched) {
     const play = await shellFrame.evaluate(() => {
@@ -112,6 +112,17 @@ for (const game of games) {
       return { input: true };
     });
     if (play.input) {
+      // The game's answer field only runs inside a round: start the descent
+      // with a real click on the page's own button, as a player would.
+      const begin = await shellFrame.evaluate(() => {
+        const doc = document.querySelector('#frame').contentDocument;
+        const button = [...doc.querySelectorAll('button, [role="button"], a')].find((el) => /begin descent/i.test(el.textContent || ''));
+        if (!button) return null;
+        const rect = button.getBoundingClientRect();
+        const frameRect = document.querySelector('#frame').getBoundingClientRect();
+        return { x: frameRect.left + rect.left + rect.width / 2, y: frameRect.top + rect.top + rect.height / 2 };
+      });
+      if (begin) { await page.mouse.click(begin.x, begin.y); await page.waitForTimeout(4500); }
       await shellFrame.evaluate(() => {
         const doc = document.querySelector('#frame').contentDocument;
         const input = [...doc.querySelectorAll('input')].find((el) => el.offsetWidth > 0);
@@ -122,7 +133,7 @@ for (const game of games) {
       let verdict = '';
       let advanced = false;
       for (let i = 0; i < 40; i++) {
-        const probe = await page.evaluate(() => {
+        const probe = await shellFrame.evaluate(() => {
           const doc = document.querySelector('#frame')?.contentDocument;
           return { hint: (doc?.querySelector('.hint')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120), text: (doc?.body?.innerText || '').replace(/\s+/g, ' ').slice(0, 200) };
         });
