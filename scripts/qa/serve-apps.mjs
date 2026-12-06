@@ -90,6 +90,7 @@ const started = () => {
   Stop:            Ctrl+C (stops both servers)
 
 First visit: dismiss the one-time library notice (optional: tick "Don't remind me again").
+Opening an app may also ask you to sign in: choose "Continue as guest" to test it.
 Startup animation: Settings → Startup animation plays the wordmark when it is on.
 `);
 };

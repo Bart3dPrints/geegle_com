@@ -24,7 +24,9 @@ Builds the bridge bundle and serves the shell at **http://127.0.0.1:5006/** with
 the isolated GUST origin at `http://127.0.0.1:5007/`. Open Apps → Everythingle or
 Apps → Krillion. This local server unlocks the entry gate for testing (start it
 with `npm run qa:apps -- --no-unlock` to test the real gate); accounts need the
-Supabase variables below in `.env.local`. Stop both servers with Ctrl+C.
+Supabase variables below in `.env.local`. Dismiss the one-time library notice,
+and choose **Continue as guest** if an app shows the sign-in reminder. Stop both
+servers with Ctrl+C.
 See `docs/final-repair/RUN127.md` for details.
 
 The entry gate and account features require these environment variables
