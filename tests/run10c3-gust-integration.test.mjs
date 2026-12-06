@@ -67,7 +67,6 @@ test('/apps/gust pages use the opaque-origin player and accept only bundled path
 
 test('the catalog keeps one GUST card per application', () => {
   for (const [id, title, path] of [
-    ['gust-browser', 'GUST Browser', '/apps/gust/GUST.html'],
     ['everythingle', 'Everythingle', '/apps/gust/everythingle.html'],
     ['clkrillion', 'Krillion', '/apps/gust/krillion.html'],
     ['clkrillion-backup', 'Krillion Backup', '/apps/gust/krillion-backup.html'],
@@ -76,6 +75,8 @@ test('the catalog keeps one GUST card per application', () => {
     assert.equal((external.match(new RegExp(`title: '${title}'`, 'g')) ?? []).length, 1, title);
     assert.match(external, new RegExp(`path: '${path.replaceAll('/', '\\/')}'`), path);
   }
+  // GUST Browser is a proxy, not an application: one card, in Proxies.
+  assert.doesNotMatch(external, /GUST_BROWSER|id: 'gust-browser'/);
   assert.doesNotMatch(external, /everythingle-gust|krillion-gust|krillion-backup-gust/);
   assert.match(external, /export const GUST_ENTRIES: GameEntry\[\] = \[/);
   assert.match(external, /GUST_ENTRIES: GameEntry\[\] = \[\n  EVERYTHINGLE,\n  KRILLION,\n  KRILLION_BACKUP,\n\];/);
@@ -89,16 +90,17 @@ test('GUST Browser is a proxy exactly once and not an application card', () => {
   assert.equal((proxies.match(/id: 'gust'/g) ?? []).length, 1);
   assert.match(proxies, /name: 'GUST Browser'/);
   assert.match(proxies, /remote\('Server 1', '\/apps\/gust\/GUST\.html'\)/);
-  // The applications list keeps its one card with an authentic image and does
-  // not repeat the browser.
-  assert.equal((external.match(/id: 'gust-browser'/g) ?? []).length, 1);
-  assert.match(external, /id: 'gust-browser'[\s\S]*?thumb: '\/artwork\/gust\.jpg'/);
-  assert.ok(!/export const GUST_ENTRIES[\s\S]*?GUST_BROWSER/.test(external));
+  // No dead application entry and no duplicated card: the browser is proxied.
+  assert.equal((external.match(/id: 'gust-browser'/g) ?? []).length, 0);
+  assert.doesNotMatch(external, /GUST_BROWSER/);
+  // Its authentic artwork stays, keyed by the same stable id.
+  const artwork = readFileSync('src/data/serviceArtwork.ts', 'utf8');
+  assert.match(artwork, /gust: \{ url: '\/artwork\/gust\.jpg'/);
+  assert.equal(existsSync('public/artwork/gust.jpg'), true);
 });
 
 test('every GUST card has its own image and the Everythingle logo is used', () => {
   for (const [id, thumb] of [
-    ['gust-browser', '/artwork/gust.jpg'],
     ['everythingle', '/artwork/everythingle.webp'],
     ['clkrillion', '/artwork/clkrillion.webp'],
     ['clkrillion-backup', '/artwork/clkrillion-backup.webp'],

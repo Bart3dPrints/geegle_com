@@ -85,7 +85,7 @@ Screenshots: `/tmp/g123/apps.png`, `/tmp/g123/proxies.png`,
 `tests/run7b-external.test.mjs`, `tests/run10c3-gust-integration.test.mjs`
 (525 tests, 519 pass, 6 skip, 0 fail).
 
-## R16 instrumented again (Run 12.3): the click never reaches the page's listeners
+## R16 instrumented (Run 12.3): the click arrives, the handlers never reply
 
 In the built player (two plain static origins, no isolation headers,
 `/gust-assets/*` proxied), the application document after opening
@@ -99,13 +99,21 @@ Everythingle has:
   allow-popups allow-modals allow-pointer-lock allow-downloads"`, so this is not
   a sandbox or cross-origin rejection.
 
-A capture-phase click listener registered in the page immediately before a real
-mouse click on the tile recorded **no event at all**, and a patched
-`window.parent.postMessage` recorded **zero calls**. The click therefore does
-not reach the application document's listeners, so the 1,760-byte click router
-never runs. The vendor page is 38,732 bytes of plain HTML whose tiles are real
-links (`grid.js?v=30` has no tile click handler), and the vendor browser's
-injected click router is what turns those links into the parent message.
+With instrumentation installed before any page script, a real Playwright click
+on the tile **does reach the application document**: trusted `pointerdown`,
+`mousedown`, `mouseup` and `click` events arrive, the target's closest anchor
+resolves to `https://everythingle.com/games/krillion/`, and
+`defaultPrevented` is false. What never happens is the response:
+`window.parent.postMessage` records **zero calls**, and re-running the injected
+1,760-byte click router (`new Function(script)()`) and clicking again still
+posts **zero**. CSP is not blocking it (the app page is only
+`frame-src blob: data: about:`; the shell allows inline/eval/blob and
+`new Function` runs), and the click delivery, the `data-gust-href` destination
+and the sandbox are all fine. The failure is inside the injected click handling
+(the 143 KB proxy script also registers a click handler, earlier) — not in click
+delivery, not in the proxy, and not in the allowlist. An earlier version of this
+entry said the click never reached the listeners; that was wrong and is corrected
+here.
 
 R16 remains **FAILED**: no representative game launched, no input, no return to
 the catalog. The next step is inside the vendor page's own event dispatch (or a

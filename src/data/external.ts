@@ -21,25 +21,6 @@
 import type { GameEntry } from '../types';
 
 /**
- * General GUST Browser. It is a browser, so the catalog lists it in Proxies
- * (data/proxies.ts, id 'gust'), not in Applications; this entry keeps its
- * stable id, title and artwork and points at the bundled GUST.html build.
- */
-export const GUST_BROWSER: GameEntry = {
-  id: 'gust-browser',
-  title: 'GUST Browser',
-  path: '/apps/gust/GUST.html',
-  categories: [],
-  kind: 'app',
-  aliases: ['gust', 'browser', 'wisp browser', 'proxy browser'],
-  thumb: '/artwork/gust.jpg',
-  source:
-    'GUST Browser v4.0, AGPL-3.0 (github.com/nautilus-os/GUST); bundled with Geegle, Discord client removed',
-  description:
-    'A full browser-in-a-browser. Choose a WISP relay in Settings, then enter an address; it is not a direct embed.',
-};
-
-/**
  * Everythingle. Its card uses the site logo and launches the bundled
  * Everythingle GUST page; the direct iframe entry is intentionally gone.
  */

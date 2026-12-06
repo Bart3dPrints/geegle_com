@@ -84,8 +84,10 @@ test('every visible service still labels its servers as Server N', () => {
 });
 
 test('all four cards have distinct artwork on disk', () => {
+  // GUST Browser is a proxy card now; its artwork is keyed in
+  // illustrative SERCICE_ARTWORK and checked by run10c3.
+  assert.ok(existsSync('public/artwork/gust.jpg'), 'GUST Browser artwork');
   for (const [id, thumb] of [
-    ['gust-browser', '/artwork/gust.jpg'],
     ['everythingle', '/artwork/everythingle.webp'],
     ['clkrillion', '/artwork/clkrillion.webp'],
     ['clkrillion-backup', '/artwork/clkrillion-backup.webp'],
