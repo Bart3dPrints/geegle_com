@@ -203,8 +203,22 @@ try {
   if (expectation === 'fallback' && report.everythingle?.mode !== 'direct') {
     failures.push('expected the direct Everythingle fallback, got a notice');
   }
+  if (expectation === 'fallback') {
+    if (!/Everythingle/.test(report.everythingle?.title ?? '')) {
+      failures.push('direct Everythingle frame has no Everythingle title');
+    }
+    if ((report.everythingle?.images ?? 0) < 20) {
+      failures.push('direct Everythingle frame has too few catalogue images');
+    }
+    if (!/PROMPT 1 OF 7/i.test(report.everythingle?.game?.body ?? '')) {
+      failures.push('Everythingle catalogue did not reach a playable game');
+    }
+  }
   if (expectation === 'notice' && report.everythingle?.mode !== 'notice') {
     failures.push('expected the missing-second-origin notice, got a direct frame');
+  }
+  if (expectation === 'notice' && !/does not configure that second origin/i.test(report.everythingle?.body ?? '')) {
+    failures.push('notice does not explain the missing second origin');
   }
   report.failures = failures;
   console.log(JSON.stringify(report, null, 2));
