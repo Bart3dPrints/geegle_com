@@ -9,7 +9,7 @@ listed executable evidence.
 | T02 Measure all ten games | **DONE** | **453–726 ms**, all with `new document true`, per game in `evidence/run124/acceptance.json`; the 96–327 ms figure was withdrawn as a stale-document false positive |
 | T03 Full catalogue visual parity | **DONE** | `run125-visual.mjs` 7/7; **60/60** cards, 0 mismatches, 60 painted; 12 categories, 21 search results, category page 30 cards; screenshots inspected |
 | T04 Everythingle actual gameplay | **DONE** | `run126-gameplay.mjs` 10/10: nine games returned a verdict (Wordle scored, Fermi answered, Extraplot scored, Perceptle counted, Krillion accepted); Unwordle verified tile input (`CRANE` on its board), no solve claimed |
-| T05 Krillion gameplay | **SPLIT** | Everythingle’s official Krillion game: playable, 2/2 + 10-game probe. krillion.cc app: renders (K01) but controls are inert under GUST; K02/K03 fail and document the blocker |
+| T05 Krillion gameplay | **SPLIT** | The Krillion game on Everythingle: playable, 2/2 + 10-game probe. The official krillion.cc app: renders (K01) but controls are inert under GUST; K02/K03 are recorded blocked |
 | T06 Krillion Backup | **OUT OF SCOPE** | implementation left intact; not tested or changed in this run |
 | T07 Correct Run 12.4 claims | **DONE** | `RUN124.md` / `RUN124-TASKS.md` point here; 12.1 s and 96–327 ms both explained |
 | T08 Category navigation | **DONE** | same-origin link forwarding in `everythingle.html`; category page opens `/categories/quick` with 30 cards |
