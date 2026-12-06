@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06T19:17:25.938Z",
-  "playerMs": 691,
-  "readyMs": 691,
+  "generatedAt": "2026-12-06T19:33:11.767Z",
+  "playerMs": 824,
+  "readyMs": 824,
   "runtime": {
     "hydrated": false,
     "remoteChunks": 11
@@ -20,7 +20,7 @@
       "id": "K01",
       "action": "open official Krillion from the Apps card",
       "expected": "krillion.cc interface with BEGIN DESCENT",
-      "actual": "https://krillion.cc/ | Krillion – The Free Rare-Answer Trivia Game | Daily Dive | 8 controls | player 691 ms, ready 691 ms",
+      "actual": "https://krillion.cc/ | Krillion – The Free Rare-Answer Trivia Game | Daily Dive | 8 controls | player 824 ms, ready 824 ms",
       "pass": true,
       "blocked": false
     },

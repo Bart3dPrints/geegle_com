@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T18:47:56.865Z",
+  "generatedAt": "2026-12-06T19:31:40.278Z",
   "results": [
     {
       "game": "Krillion Unlimited",
@@ -21,7 +21,7 @@
       "pass": true,
       "action": "Play, watch the dots, Ready, count 3, Submit",
       "asked": true,
-      "response": "53 you said 3",
+      "response": "24 you said 3",
       "back": {
         "tiles": 60,
         "url": "https://everythingle.com/"
@@ -45,7 +45,7 @@
       "action": "Unlimited race, type “krillion”, Enter",
       "menuText": "KRILLION CITY Unlimited, the Krillion race game, also called Krillocity DAILY RA",
       "startedText": "METERS 0m PROMPT 1 OF 7 THE RACE IS ON ITS MARKS READY 30 SWIM QUIT everythingle.com/krillioncity Krillion City Unlimite",
-      "response": "METERS 0m PROMPT 1 OF 7 EASY Name something you can recycle Rarer answers swim further TIME STARTS IN 2 30 SWIM QUIT everythingle.com/krillioncity Krillion City Unlimited, the Krillion race game Krillion City Unlimited, ",
+      "response": "METERS 0m PROMPT 1 OF 7 VERY EASY Name a famous athlete Rarer answers swim further TIME STARTS IN 2 30 SWIM QUIT everythingle.com/krillioncity Krillion City Unlimited, the Krillion race game Krillion City Unlimited, also",
       "back": {
         "tiles": 60,
         "url": "https://everythingle.com/"
@@ -56,7 +56,7 @@
       "pass": true,
       "action": "arm the line with the arrow keys, then “Draw to …”",
       "drew": true,
-      "response": "894 pts Average miss 3.4 percentage points",
+      "response": "165 pts Average miss 0.39 million visits a month",
       "back": {
         "tiles": 60,
         "url": "https://everythingle.com/"
@@ -67,7 +67,7 @@
       "pass": true,
       "action": "Play, watch, Ready, count 4, Submit",
       "asked": true,
-      "response": "64 you said 4",
+      "response": "57 you said 4",
       "back": {
         "tiles": 60,
         "url": "https://everythingle.com/"
@@ -77,7 +77,7 @@
       "game": "Noillirk",
       "pass": true,
       "action": "FLY, type “krillion”, Enter",
-      "beganText": "ALTITUDE +0m PROMPT 1 OF 7 SCORE 0 PROMPT 1 OF 7 Name a writing system or alphabet ▲ common answers ",
+      "beganText": "ALTITUDE +0m PROMPT 1 OF 7 SCORE 0 PROMPT 1 OF 7 Name a color ▲ common answers float higher ▲ 25 eve",
       "asked": true,
       "input": {
         "typed": true,
@@ -102,9 +102,38 @@
     {
       "game": "Unwordle",
       "pass": true,
-      "action": "type CRANE and Enter",
-      "typedText": "UNWORDLE UNLIMITED everythingle.com/unwordle C R A N E J O U S T 00:01 Show Errors Q W E R T Y U I O",
-      "response": "UNWORDLE UNLIMITED everythingle.com/unwordle C R A N E J O U S T 00:02 Show Errors Q W E R T Y U I O P A S D F G H J K L 🤔 Z X C V B N M Give up Everythingle home Unwordle, the reverse Wordle game you can play unlimited",
+      "action": "type CRANE into the board",
+      "before": {
+        "bar": "00:00",
+        "grid": "P A Y E R",
+        "msg": "",
+        "emsg": "",
+        "errs": "Errors, the timer and other solutions",
+        "res": "",
+        "rows": 0,
+        "active": "BODY"
+      },
+      "typed": {
+        "bar": "00:01 Show Errors",
+        "grid": "C R A N E P A Y E R",
+        "msg": "",
+        "emsg": "",
+        "errs": "Errors, the timer and other solutions",
+        "res": "",
+        "rows": 0,
+        "active": "BODY"
+      },
+      "after": {
+        "bar": "00:02 Show Errors",
+        "grid": "C R A N E P A Y E R",
+        "msg": "",
+        "emsg": "",
+        "errs": "Errors, the timer and other solutions",
+        "res": "",
+        "rows": 0,
+        "active": "BODY"
+      },
+      "response": "board after typing: C R A N E P A Y E R",
       "back": {
         "tiles": 60,
         "url": "https://everythingle.com/"
@@ -114,8 +143,8 @@
       "game": "Fermi",
       "pass": true,
       "action": "Play, guess 100, Lock it in",
-      "beganText": "everythingle.com/fermi Fermi Q1 Q2 Q3 Fermi Unlimited How far does Earth travel around the Sun durin",
-      "response": "everythingle.com/fermi Fermi Q1 Q2 Q3 Fermi Unlimited YOU GUESSED 100 ANSWER 214,000 Km Baseline estimate · see napkin math YOU LANDED 2,140× Too Low Off by an order of magnitude or more. WHERE YOU LANDED ‹ You 21,400 21",
+      "beganText": "everythingle.com/fermi Fermi Q1 Q2 Q3 Fermi Unlimited How many posts are made on X (Twitter) per day",
+      "response": "everythingle.com/fermi Fermi Q1 Q2 Q3 Fermi Unlimited YOU GUESSED 100 ANSWER 500,000,000 Posts Baseline estimate · see napkin math YOU LANDED 5M× Too Low Off by an order of magnitude or more. WHERE YOU LANDED ‹ You 50,00",
       "back": {
         "tiles": 60,
         "url": "https://everythingle.com/"

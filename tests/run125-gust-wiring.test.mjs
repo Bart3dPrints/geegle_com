@@ -79,7 +79,13 @@ describe('Run 12.5 Everythingle/Krillion harness', () => {
   test('the Run 12.5 docs record the corrected, new-document measurement', () => {
     const report = read('docs/final-repair/RUN125.md');
     expect(report).toContain('new document');
-    expect(report).toContain('453–726 ms');
+    // The report must quote the range the acceptance evidence actually shows.
+    const times = JSON.parse(read('docs/final-repair/evidence/run124/acceptance.json')).results
+      .filter((r) => r.id === 'A04')
+      .map((r) => Number((r.actual.match(/\| (\d+) ms \| new document true/) || [])[1]))
+      .filter(Boolean);
+    expect(times.length).toBe(10);
+    expect(report).toContain(`${Math.min(...times)}–${Math.max(...times)} ms`);
     // The earlier 96–327 ms figure is named and withdrawn, not silently kept.
     expect(report).toContain('96–327 ms');
     expect(report).toContain('false positive');

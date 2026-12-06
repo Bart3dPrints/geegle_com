@@ -309,16 +309,24 @@ const games = [
   {
     name: 'Unwordle', slug: 'unwordle', path: '/games/unwordle/', title: /unwordle/i,
     play: async () => {
-      const before = await docState();
+      const dump = () => page.evaluate(() => {
+        const d = document.querySelector('#frame')?.contentDocument;
+        const g = (s) => (d?.querySelector(s)?.innerText || '').replace(/\s+/g, ' ').trim();
+        return { bar: g('#bar'), grid: g('#grid'), msg: g('#msg'), emsg: g('#emsg'), errs: g('#errors'), res: g('#res'), rows: d?.querySelectorAll('#grid .row').length ?? -1, active: d?.activeElement?.id || d?.activeElement?.tagName || '' };
+      });
+      const before = await dump();
       await page.mouse.click(720, 400);
       await page.keyboard.type('crane', { delay: 90 });
-      await page.waitForTimeout(200);
-      const typed = await docState();
+      await page.waitForTimeout(250);
+      const typed = await dump();
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(900);
-      const after = await docState();
-      const changed = after.text !== before.text;
-      return { action: 'type CRANE and Enter', typedText: typed.text.slice(0, 100), response: after.text.slice(0, 220), pass: changed && /crane|lose|oops|not|word/i.test(after.text) };
+      await page.waitForTimeout(1200);
+      const after = await dump();
+      // Unwordle has no single-row submit: it asks for three valid rows at
+      // once. What this check can honestly prove is that the game's own tile
+      // input accepted all five letters (the before/after board changed).
+      const entered = /C R A N E/.test(typed.grid) && typed.grid !== before.grid;
+      return { action: 'type CRANE into the board', before, typed, after, response: `board after typing: ${typed.grid}`, pass: entered };
     },
   },
   {

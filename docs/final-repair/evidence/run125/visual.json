@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T19:19:02.683Z",
+  "generatedAt": "2026-12-06T19:32:08.944Z",
   "results": [
     {
       "id": "A07",
@@ -41,8 +41,8 @@
       "id": "A09",
       "app": "Everythingle",
       "action": "scroll through the catalogue to the last card",
-      "expected": "all 58 cards present and painted after scrolling; catalogue, categories and about keep the original heights (ad blocks are deliberately not part of the comparison)",
-      "actual": "60 cards, 60/60 painted; sections 1304/204/2295 (reference 1304/204/2295); page 4330px (reference 4940px, ads account for the difference)",
+      "expected": "all cards present and painted after scrolling; catalogue, categories and about keep the original heights (ad blocks are deliberately not part of the comparison)",
+      "actual": "60 cards, 60/60 painted; sections 1304/204/2295 (reference 1304/204/2295); page 4330px (reference 4972px, ads account for the difference)",
       "pass": true,
       "shot": "integrated-bottom.png"
     },
@@ -60,7 +60,7 @@
       "app": "Everythingle",
       "action": "the category page keeps the original title and cards",
       "expected": "Quick Games to Play Online, Free & Unlimited | Everythingle | 30 cards",
-      "actual": "Quick Games to Play Online, Free & Unlimited | Everythingle | 30 cards | blob:http://127.0.0.1:5007/3915a7a9-8282-435c-8e65-319902044b49",
+      "actual": "Quick Games to Play Online, Free & Unlimited | Everythingle | 30 cards | blob:http://127.0.0.1:5007/36adb3e6-5d6d-4549-83a6-69df43f5e84c",
       "pass": true,
       "shot": "integrated-category.png"
     }

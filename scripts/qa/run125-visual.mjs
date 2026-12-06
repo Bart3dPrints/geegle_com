@@ -1,5 +1,5 @@
 // Run 12.5: full Everythingle catalogue parity against the original website --
-// all 58 cards (names, icons, fonts, colours, backgrounds, sizes, corners),
+// every live card (names, icons, fonts, colours, backgrounds, sizes, corners),
 // all 12 category tiles, scrolling/lazy images, hover and search.
 import http from 'node:http';
 import https from 'node:https';
@@ -188,7 +188,7 @@ for (let i = 0; i < 240; i++) {
 }
 for (let i = 0; i < 60; i++) {
   const loaded = await shellFrame.evaluate(() => { const doc = document.querySelector('#frame').contentDocument; return [...doc.querySelectorAll('.home-grid a.tile img')].filter((img) => img.complete && img.naturalWidth > 0).length; }).catch(() => 0);
-  if (loaded === 58) break;
+  if (loaded >= catalogue && catalogue > 0) break;
   await page.waitForTimeout(50);
 }
 // Park the pointer outside the catalogue: the launcher click leaves it over a
@@ -246,7 +246,7 @@ const integBottom = await shellFrame.evaluate((source) => (0, eval)(source), `($
 await page.screenshot({ path: path.join(shots, 'integrated-bottom.png') });
 const bottomTiles = integBottom.tiles;
 const bottomPainted = bottomTiles.filter((t) => t.imgLoaded !== null ? t.imgLoaded : t.bgImage).length;
-check('A09', 'Everythingle', 'scroll through the catalogue to the last card', 'all 58 cards present and painted after scrolling; catalogue, categories and about keep the original heights (ad blocks are deliberately not part of the comparison)', `${bottomTiles.length} cards, ${bottomPainted}/${bottomTiles.length} painted; sections ${integBottom.sections.join('/')} (reference ${origBottom.sections.join('/')}); page ${integBottom.scrollHeight}px (reference ${origBottom.scrollHeight}px, ads account for the difference)`, bottomTiles.length === orig.tiles.length && bottomPainted === orig.tiles.length && bottomPainted === origBottom.painted && integBottom.sections.join('/') === origBottom.sections.join('/'), 'integrated-bottom.png');
+check('A09', 'Everythingle', 'scroll through the catalogue to the last card', 'all cards present and painted after scrolling; catalogue, categories and about keep the original heights (ad blocks are deliberately not part of the comparison)', `${bottomTiles.length} cards, ${bottomPainted}/${bottomTiles.length} painted; sections ${integBottom.sections.join('/')} (reference ${origBottom.sections.join('/')}); page ${integBottom.scrollHeight}px (reference ${origBottom.scrollHeight}px, ads account for the difference)`, bottomTiles.length === orig.tiles.length && bottomPainted === orig.tiles.length && bottomPainted === origBottom.painted && integBottom.sections.join('/') === origBottom.sections.join('/'), 'integrated-bottom.png');
 
 // Hover parity.
 const integPoint = await shellFrame.evaluate((name) => {

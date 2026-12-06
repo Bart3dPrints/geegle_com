@@ -52,7 +52,7 @@ const games = [
   { name: 'Perceptle Extreme', slug: 'perceptle-extreme', path: '/games/perceptle-extreme/', title: /perceptle extreme/i, marker: '#app' },
   { name: 'Noillirk', slug: 'noillirk', path: '/games/noillirk/', title: /noillirk/i, marker: '#begin' },
   { name: 'Wordle', slug: 'wordle', path: '/games/wordle/', title: /wordle unlimited/i, marker: '#board' },
-  { name: 'Unwordle', slug: 'unwordle', path: '/games/unwordle/', title: /unwordle/i, marker: '#bar' },
+  { name: 'Unwordle', slug: 'unwordle', path: '/games/unwordle/', title: /unwordle/i, marker: '#grid' },
   { name: 'Fermi', slug: 'fermi', path: '/games/fermi/', title: /fermi/i, marker: '#card' },
 ];
 

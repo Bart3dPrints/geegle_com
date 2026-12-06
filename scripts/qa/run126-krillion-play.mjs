@@ -73,6 +73,7 @@ const read = () => launcher.evaluate(() => {
     title: doc?.title ?? '',
     text: (body?.innerText ?? '').replace(/\s+/g, ' ').trim().slice(0, 1200),
     controls: visible.length,
+    overlayHidden: document.querySelector('#overlay')?.classList.contains('hidden') ?? false,
     hasBegin: visible.some((el) => /BEGIN DESCENT/i.test(el.textContent || '')),
     hasInput: visible.some((el) => el.tagName === 'INPUT' && !el.readOnly),
     buttons: visible.map((el) => (el.textContent || el.placeholder || '').replace(/\s+/g, ' ').trim().slice(0, 30)).filter(Boolean).slice(0, 12),
@@ -82,7 +83,7 @@ let state = null;
 let readyMs = null;
 for (let i = 0; i < 300; i++) {
   state = await read().catch(() => null);
-  if (state && state.url.includes('krillion.cc') && state.hasBegin && state.controls > 0) { readyMs = Date.now() - appStarted; break; }
+  if (state && state.url.includes('krillion.cc') && state.hasBegin && state.controls > 0 && state.overlayHidden) { readyMs = Date.now() - appStarted; break; }
   await page.waitForTimeout(50);
 }
 const playerMs = Date.now() - appStarted;
@@ -92,7 +93,10 @@ const runtime = await launcher.evaluate(() => {
   const chunks = [...(doc?.querySelectorAll('script[data-original-src]') ?? [])].map((s) => s.getAttribute('src') || '');
   return { hydrated: typeof w?.next !== 'undefined' || Boolean(w?.__NEXT_DATA__), remoteChunks: chunks.filter((s) => /^https?:/i.test(s)).length };
 });
-check('K01', 'open official Krillion from the Apps card', 'krillion.cc interface with BEGIN DESCENT', `${state?.url || '?'} | ${state?.title || '?'} | ${state?.controls ?? 0} controls | player ${playerMs} ms, ready ${readyMs ?? '?'} ms`, Boolean(state && state.url.includes('krillion.cc') && state.hasBegin));
+check('K01', 'open official Krillion from the Apps card', 'krillion.cc interface with BEGIN DESCENT', `${state?.url || '?'} | ${state?.title || '?'} | ${state?.controls ?? 0} controls | player ${playerMs} ms, ready ${readyMs ?? '?'} ms`, Boolean(state && state.url.includes('krillion.cc') && state.hasBegin && state.overlayHidden));
+// The launcher fades its overlay out; capture after the fade so the evidence
+// shows the page, not the loading splash.
+await page.waitForTimeout(700);
 await page.screenshot({ path: path.join(shots, 'krillion-home.png') });
 
 const point = await launcher.evaluate(() => {
