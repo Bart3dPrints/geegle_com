@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-06T03:32:55.000Z",
+  "results": [
+    {
+      "id": "A18a",
+      "action": "open Everythingle (first launch)",
+      "expected": "58 tiles",
+      "actual": "58 tiles, player 308 ms, ready 1628 ms",
+      "pass": true,
+      "shot": ""
+    },
+    {
+      "id": "A18d",
+      "action": "Fullscreen control on the player",
+      "expected": "enters and leaves fullscreen",
+      "actual": "entered true, left true",
+      "pass": true,
+      "shot": ""
+    },
+    {
+      "id": "A18b",
+      "action": "open Krillion Backup after Everythingle",
+      "expected": "krillionunlimited.org",
+      "actual": "https://krillionunlimited.org/, player 70 ms",
+      "pass": true,
+      "shot": ""
+    },
+    {
+      "id": "A18c",
+      "action": "open Everythingle again after Exit",
+      "expected": "58 tiles",
+      "actual": "58 tiles, player 68 ms, ready 345 ms",
+      "pass": true,
+      "shot": "reopen-second.png"
+    }
+  ]
+}

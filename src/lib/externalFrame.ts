@@ -21,6 +21,12 @@ export interface ExternalFramePolicy {
   host: string;
   /** Value for the iframe sandbox attribute. */
   sandbox: string;
+  /**
+   * False for a bundled GUST page still on Geegle's own origin: its proxy
+   * engine reads browser storage while it boots, and a sandboxed frame here
+   * has none. Serving the same file from a second origin makes this true.
+   */
+  canBoot: boolean;
 }
 
 const REMOTE_SANDBOX = [
@@ -60,7 +66,14 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
     const bundled =
       (src.startsWith('/games/') && !src.includes('..')) || BUNDLED_APP_PAGE.test(src);
     if (!bundled) return null;
-    return { src, remote: false, host: 'Bundled app', sandbox: BUNDLED_SANDBOX };
+    const gust = BUNDLED_APP_PAGE.test(src) && src.startsWith('/apps/gust/');
+    return {
+      src,
+      remote: false,
+      host: 'Bundled app',
+      sandbox: BUNDLED_SANDBOX,
+      canBoot: !gust,
+    };
   }
 
   let host: string;
@@ -69,7 +82,53 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
   } catch {
     return null;
   }
-  return { src, remote: true, host, sandbox: REMOTE_SANDBOX };
+  return { src, remote: true, host, sandbox: REMOTE_SANDBOX, canBoot: true };
+}
+
+/**
+ * Optional second origin that hosts the four bundled GUST builds.
+ *
+ * GUST reads `localStorage` and IndexedDB while it boots. The player mounts
+ * bundled pages in a sandboxed frame without `allow-same-origin`, so the
+ * document has an opaque origin — measured: `SecurityError` on `localStorage`,
+ * `IDBFactory.open` denied — and its boot stopped at "Initializing…" forever.
+ * `allow-same-origin` on Geegle's own origin would hand third-party code
+ * Geegle's storage and session, so that is not an option. Serving the same
+ * four files from a second origin (another static site on the same build
+ * output) gives them their own storage, and `allow-same-origin` there exposes
+ * nothing of Geegle's.
+ *
+ * Measured with the same document on a second origin: GUST boots and mounts
+ * its destination in 0.8–1.6 s. Unset (the default) keeps the bundled path
+ * and the honest notice in the player; set VITE_GUST_APP_ORIGIN at build time
+ * to enable the applications.
+ */
+export const GUST_APP_ORIGIN = String(
+  (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+    ?.VITE_GUST_APP_ORIGIN ?? '',
+).replace(/\/+$/, '');
+
+/** True for a path served by this application, under /apps/gust/. */
+export function isGustAppPath(input: string): boolean {
+  const src = normalizeExternalUrl(input);
+  return Boolean(src && BUNDLED_APP_PAGE.test(src) && src.startsWith('/apps/gust/'));
+}
+
+/**
+ * Where the GUST player should point. A configured second origin gets the
+ * same relative path on that origin; everything else is returned unchanged,
+ * so no destination is ever silently rewritten.
+ */
+export function resolveGustAppUrl(input: string): string {
+  if (!GUST_APP_ORIGIN || !isGustAppPath(input)) return input;
+  try {
+    const origin = new URL(GUST_APP_ORIGIN);
+    // Only an http(s) origin is usable; a malformed value changes nothing.
+    if (origin.protocol !== 'https:' && origin.protocol !== 'http:') return input;
+    return `${origin.origin}${input}`;
+  } catch {
+    return input;
+  }
 }
 
 /** True when a catalog path is an external site, not a page we serve. */

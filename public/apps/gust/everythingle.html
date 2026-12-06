@@ -9925,6 +9925,39 @@ window._libcurlReady = true;
             }
             const $ = s => document.getElementById(s);
             const frame = $('frame');
+// Geegle modification (AGPL-3.0-or-later, see NOTICE): the catalog cards must
+// open their game even when the proxied page cannot deliver its navigation
+// message. The frame is a same-origin blob, so the launcher can read its DOM
+// and forward the card destination itself, exactly as the page would.
+const __geegleCatalogueBase = 'https://everythingle.com/';
+function __geegleWireCatalogueClicks() {
+  try {
+    const doc = frame.contentDocument;
+    const win = frame.contentWindow;
+    if (!doc || doc.__geegleClickWired) return;
+    doc.__geegleClickWired = true;
+    // Capture on the frame's window runs before every document listener the
+    // proxied page registers, so the page cannot swallow the card first.
+    const onCardClick = (event) => {
+      let anchor = null;
+      try { anchor = event.target && event.target.closest ? event.target.closest('a, area') : null; } catch (e) { return; }
+      if (!anchor) return;
+      let dest = null;
+      try { dest = anchor.getAttribute('data-gust-href') || anchor.getAttribute('href'); } catch (e) { return; }
+      if (!dest || /^(javascript:|#|data:|blob:|mailto:|tel:)/i.test(dest)) return;
+      // Only catalogue cards (game destinations); the page keeps its own anchors.
+      if (!/\/games\//.test(dest)) return;
+      try { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); } catch (e) {}
+      let resolved = dest;
+      try { const base = (typeof pageUrl === 'string' && /^https?:/i.test(pageUrl)) ? pageUrl : __geegleCatalogueBase; resolved = new URL(dest, base).href; } catch (e) {}
+      window.dispatchEvent(new MessageEvent('message', { data: { t: 'n', u: resolved }, source: frame.contentWindow }));
+    };
+    try { if (win) win.addEventListener('click', onCardClick, true); } catch (e) {}
+    doc.addEventListener('click', onCardClick, true);
+  } catch (e) { /* not loaded yet or cross-origin */ }
+}
+try { frame.addEventListener('load', __geegleWireCatalogueClicks); } catch (e) {}
+
             let _pendingNavHint = null;
             // Set to true right before we assign a blob URL to frame.src.
             // Cleared at the start of the load event so we can distinguish

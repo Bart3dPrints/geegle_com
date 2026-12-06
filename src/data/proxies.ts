@@ -135,22 +135,14 @@ export const PROXY_SERVICES: ProxyService[] = [
   },
   {
     id: 'gust',
-    // The hosted address stopped serving the GUST browser: it now serves the
-    // GUST Patcher, a build tool. Do not label a builder as a browser. The card
-    // and stable id stay so the change is explicit instead of silently
-    // replacing the destination with an unrelated mirror.
-    //
-    // The GUST Browser itself is bundled as an app (see data/external.ts) and
-    // runs only in the opaque-origin player; this old external endpoint stays
-    // disabled. Upstream is AGPL-3.0, and the bundled builds exclude the
-    // upstream Discord user-token client. See docs/run10c3/REPORT.md.
-    name: 'GUST',
-    endpoints: [{
-      ...remote('Server 1', 'https://gust-browser.vercel.app/'),
-      available: false,
-      unavailableReason:
-        'This address serves the GUST Patcher, a build tool, not a browser. The GUST Browser is bundled as an app (AGPL-3.0); this external endpoint stays disabled. See docs/run10c3/REPORT.md.',
-    }],
+    // Run 12.3: GUST Browser is a proxy, not an application. The old hosted
+    // address now serves the GUST Patcher, a build tool, so it is not offered
+    // at all; the bundled GUST.html is the only endpoint. It runs in the
+    // player's own frame like every other proxy, so it holds no Geegle storage,
+    // session or account data. Upstream is AGPL-3.0 and the bundled build
+    // excludes the upstream Discord user-token client.
+    name: 'GUST Browser',
+    endpoints: [remote('Server 1', '/apps/gust/GUST.html')],
   },
 ];
 

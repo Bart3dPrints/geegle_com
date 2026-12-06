@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-06T03:32:05.524Z",
+  "results": [
+    {
+      "id": "P5",
+      "game": "Everythingle",
+      "action": "player visible / catalogue painted",
+      "expected": "usable catalogue",
+      "actual": "player 377 ms, 58 tiles at 1035 ms",
+      "pass": true,
+      "shot": ""
+    },
+    {
+      "id": "A07",
+      "game": "Krillion (krillion.cc)",
+      "action": "open from Geegle Apps",
+      "expected": "the official Krillion application",
+      "actual": "https://krillion.cc/ | ?",
+      "pass": true,
+      "shot": "krillion-app.png"
+    },
+    {
+      "id": "P4",
+      "game": "Krillion (krillion.cc)",
+      "action": "player visible / first content",
+      "expected": "usable interface",
+      "actual": "player 140 ms, destination 141 ms",
+      "pass": true,
+      "shot": "krillion-app.png"
+    },
+    {
+      "id": "P2",
+      "game": "Krillion Backup",
+      "action": "player visible / first content",
+      "expected": "rendered backup interface",
+      "actual": "player 127 ms, destination 128 ms",
+      "pass": true,
+      "shot": ""
+    }
+  ]
+}

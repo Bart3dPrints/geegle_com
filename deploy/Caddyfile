@@ -1,0 +1,32 @@
+# Geegle hosting: one shell origin and one application origin.
+#
+# The shell is served on the owner's host. The four bundled GUST builds are
+# served from a second origin, so their sandbox can have `allow-same-origin`
+# there without exposing anything of Geegle's: that origin holds no cookies,
+# no Geegle localStorage, no IndexedDB and no Supabase session.
+#
+# Build (the only step that differs from a normal build):
+#   VITE_GUST_APP_ORIGIN=https://gust.bartisawesome.livops.app \
+#   VITE_GUST_ASSET_ORIGIN=/gust-assets npm run build
+#
+# No Cross-Origin-* isolation headers here: measured unnecessary for GUST to
+# boot, and `require-corp` made every remote destination fail with
+# ERR_BLOCKED_BY_RESPONSE. The application origin below is the fix.
+
+bartisawesome.livops.app {
+	root * /srv/geegle/dist
+	file_server
+	# The bundled pages read their own artwork from this path. Their host
+	# answers without CORS, so the browser cannot read it directly; this
+	# proxy is the first-party delivery the bridge uses.
+	handle_path /gust-assets/* {
+		reverse_proxy https://everythingle.com {
+			header_up Host everythingle.com
+		}
+	}
+}
+
+gust.bartisawesome.livops.app {
+	root * /srv/geegle/dist
+	file_server
+}

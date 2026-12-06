@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-06T03:05:50.780Z",
+  "results": [
+    {
+      "id": "A13",
+      "action": "open a real daily round and answer it",
+      "expected": "the round starts with a prompt and input",
+      "actual": "KRILLION UNLIMITED DAILY ENDLESS CATEGORIES ARCHIVE ANSWERS LOGBOOK HOW TO PLAY SCORING FAQ 🔊 ☀ DAILY DIVE · #— · DEC 5 Krillion Unlimited:",
+      "pass": false,
+      "shot": "backup-after.png"
+    }
+  ]
+}

@@ -21,24 +21,6 @@
 import type { GameEntry } from '../types';
 
 /**
- * General GUST Browser. This is not an embed: the page itself supplies the
- * address bar, WISP relay choice and proxied destination rendering.
- */
-export const GUST_BROWSER: GameEntry = {
-  id: 'gust-browser',
-  title: 'GUST Browser',
-  path: '/apps/gust/GUST.html',
-  categories: [],
-  kind: 'app',
-  aliases: ['gust', 'browser', 'wisp browser', 'proxy browser'],
-  thumb: '/artwork/gust.jpg',
-  source:
-    'GUST Browser v4.0, AGPL-3.0 (github.com/nautilus-os/GUST); bundled with Geegle, Discord client removed',
-  description:
-    'A full browser-in-a-browser. Choose a WISP relay in Settings, then enter an address; it is not a direct embed.',
-};
-
-/**
  * Everythingle. Its card uses the site logo and launches the bundled
  * Everythingle GUST page; the direct iframe entry is intentionally gone.
  */
@@ -111,11 +93,10 @@ export const KRILLION_BACKUP: GameEntry = {
 };
 
 /**
- * The complete set of bundled GUST cards. Each entry is an app; none is
- * mirrored into the Games section, so the catalog shows one card per game.
+ * The bundled GUST application cards. GUST Browser is a proxy (data/proxies.ts),
+ * so it is not repeated here: the catalog shows it exactly once, in Proxies.
  */
 export const GUST_ENTRIES: GameEntry[] = [
-  GUST_BROWSER,
   EVERYTHINGLE,
   KRILLION,
   KRILLION_BACKUP,

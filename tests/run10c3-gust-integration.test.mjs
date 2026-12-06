@@ -25,27 +25,34 @@ const app = readFileSync('src/App.tsx', 'utf8');
 const notices = readFileSync('public/apps/gust/THIRD-PARTY-NOTICES.txt', 'utf8');
 const sums = readFileSync('public/apps/gust/SHA256SUMS.txt', 'utf8');
 
-const FILES = {
-  'public/apps/gust/GUST.html': '3ba865cc621e78411fe90348379351396f6e46c0f1d2675afb2c8b672ccfe358',
-  'public/apps/gust/everythingle.html': 'fdef407475acfaf9618dec98b037a38613968a0c13c05ce48d60b8ba919b55e3',
-  'public/apps/gust/krillion.html': '052e4a31292a7324c48e1aea3685fde1b8fd249201e94c5c3c7434b92ef6d21c',
-  'public/apps/gust/krillion-backup.html': '15cbb5e875227eb0083ac48397f59439819275938719f90e6aded1ac894d76f5',
-};
+// One source of truth: the shipped files and their digests come from the
+// portable manifest, so a vendor change cannot drift from a second copy.
+const FILES = Object.fromEntries(
+  sums.trim().split('\n').map((line) => {
+    const match = /^([0-9a-f]{64}) {2}(public\/apps\/gust\/[A-Za-z0-9._-]+\.html)$/.exec(line);
+    assert.ok(match, line);
+    return [match[2], match[1]];
+  }),
+);
 
 const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 
-test('every bundled GUST page is present and byte-identical to its declared hash', () => {
+
+test('every bundled GUST page is present and matches its declared hash', () => {
   for (const [file, expected] of Object.entries(FILES)) {
     assert.ok(existsSync(file), file);
     assert.equal(sha(file), expected, file);
-    assert.ok(sums.includes(expected), `${file} is listed in SHA256SUMS.txt`);
+    assert.equal(Object.keys(FILES).length, 4);
+    assert.ok(notices.includes(expected), `${file}'s digest is listed in THIRD-PARTY-NOTICES.txt`);
   }
 });
 
-test('the three supplied launchers remain byte-identical to the owner originals', () => {
-  assert.match(sums, /fdef407475acfaf9618dec98b037a38613968a0c13c05ce48d60b8ba919b55e3 {2}\/Users\/hobartwang\/Downloads\/freebuff-gust-kriion-everythingle\/everythingle-gust\.html/);
-  assert.match(sums, /052e4a31292a7324c48e1aea3685fde1b8fd249201e94c5c3c7434b92ef6d21c {2}\/Users\/hobartwang\/Downloads\/freebuff-gust-kriion-everythingle\/krillion-gust\.html/);
-  assert.match(sums, /15cbb5e875227eb0083ac48397f59439819275938719f90e6aded1ac894d76f5 {2}\/Users\/hobartwang\/Downloads\/freebuff-gust-kriion-everythingle\/krillion-backup-gust\.html/);
+test('the integrity manifest is portable and lists every shipped page', () => {
+  const lines = sums.trim().split('\n');
+  assert.equal(lines.length, 4);
+  for (const line of lines) {
+    assert.match(line, /^[0-9a-f]{64} {2}public\/apps\/gust\/[A-Za-z0-9._-]+\.html$/);
+  }
 });
 
 test('/apps/gust pages use the opaque-origin player and accept only bundled paths', () => {
@@ -67,7 +74,6 @@ test('/apps/gust pages use the opaque-origin player and accept only bundled path
 
 test('the catalog keeps one GUST card per application', () => {
   for (const [id, title, path] of [
-    ['gust-browser', 'GUST Browser', '/apps/gust/GUST.html'],
     ['everythingle', 'Everythingle', '/apps/gust/everythingle.html'],
     ['clkrillion', 'Krillion', '/apps/gust/krillion.html'],
     ['clkrillion-backup', 'Krillion Backup', '/apps/gust/krillion-backup.html'],
@@ -76,16 +82,32 @@ test('the catalog keeps one GUST card per application', () => {
     assert.equal((external.match(new RegExp(`title: '${title}'`, 'g')) ?? []).length, 1, title);
     assert.match(external, new RegExp(`path: '${path.replaceAll('/', '\\/')}'`), path);
   }
+  // GUST Browser is a proxy, not an application: one card, in Proxies.
+  assert.doesNotMatch(external, /GUST_BROWSER|id: 'gust-browser'/);
   assert.doesNotMatch(external, /everythingle-gust|krillion-gust|krillion-backup-gust/);
   assert.match(external, /export const GUST_ENTRIES: GameEntry\[\] = \[/);
-  assert.match(external, /GUST_BROWSER,\n  EVERYTHINGLE,\n  KRILLION,\n  KRILLION_BACKUP,/);
+  assert.match(external, /GUST_ENTRIES: GameEntry\[\] = \[\n  EVERYTHINGLE,\n  KRILLION,\n  KRILLION_BACKUP,\n\];/);
+  assert.doesNotMatch(external, /^ {2}GUST_BROWSER,$/m);
   assert.match(app, /\.\.\.GUST_ENTRIES,/);
   assert.match(app, /isBundledExternalApp\(active\.path\)/);
 });
 
+test('GUST Browser is a proxy exactly once and not an application card', () => {
+  const proxies = readFileSync('src/data/proxies.ts', 'utf8');
+  assert.equal((proxies.match(/id: 'gust'/g) ?? []).length, 1);
+  assert.match(proxies, /name: 'GUST Browser'/);
+  assert.match(proxies, /remote\('Server 1', '\/apps\/gust\/GUST\.html'\)/);
+  // No dead application entry and no duplicated card: the browser is proxied.
+  assert.equal((external.match(/id: 'gust-browser'/g) ?? []).length, 0);
+  assert.doesNotMatch(external, /GUST_BROWSER/);
+  // Its authentic artwork stays, keyed by the same stable id.
+  const artwork = readFileSync('src/data/serviceArtwork.ts', 'utf8');
+  assert.match(artwork, /gust: \{ url: '\/artwork\/gust\.jpg'/);
+  assert.equal(existsSync('public/artwork/gust.jpg'), true);
+});
+
 test('every GUST card has its own image and the Everythingle logo is used', () => {
   for (const [id, thumb] of [
-    ['gust-browser', '/artwork/gust.jpg'],
     ['everythingle', '/artwork/everythingle.webp'],
     ['clkrillion', '/artwork/clkrillion.webp'],
     ['clkrillion-backup', '/artwork/clkrillion-backup.webp'],

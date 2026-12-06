@@ -2,6 +2,16 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 46,
+      "mergedAt": "2026-12-03T21:04:23Z",
+      "summary": "Configure Cloudflare static hosting"
+    },
+    {
+      "pr": 45,
+      "mergedAt": "2026-12-03T21:00:03Z",
+      "summary": "Configure Firebase Hosting automatic deployment"
+    },
+    {
       "pr": 44,
       "mergedAt": "2026-12-03T02:59:20Z",
       "summary": "Run 9.1: external apps verified, minimal player, Xylora removed, file:// build"

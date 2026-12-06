@@ -5,6 +5,11 @@
 // that already carries a scheme is never prefixed again. Relative paths served
 // by this application (for example /games/wrapper.html) stay relative, and
 // unsupported protocols are rejected instead of rewritten.
+//
+// The one exception is a loopback origin: http://127.0.0.1:5174 is another
+// process on this computer, not a hop over the network, so it cannot be
+// stripped or upgraded. It is the second origin that runs the bundled GUST
+// builds during development.
 
 const SCHEME = /^[a-z][a-z0-9+.-]*:/i;
 const HTTPS_SCHEMES = /^(?:https?:\/\/)/i;
@@ -48,7 +53,9 @@ export function normalizeExternalUrl(input: string): string | null {
   if (!url.hostname || url.hostname.includes(' ')) return null;
   if (url.username || url.password) return null;
 
-  url.protocol = 'https:';
+  // Loopback stays on its own (http) scheme; every real destination is https.
+  const loopback = url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.hostname === '::1' || url.hostname === '[::1]';
+  if (!loopback) url.protocol = 'https:';
   return url.href;
 }
 
