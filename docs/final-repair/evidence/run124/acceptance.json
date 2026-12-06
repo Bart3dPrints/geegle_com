@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:30:42.228Z",
+  "generatedAt": "2026-12-06T02:50:45.589Z",
   "results": [
     {
       "id": "A01",
@@ -15,7 +15,7 @@
       "game": "Everythingle",
       "action": "catalogue ready after player shown",
       "expected": "measured catalogue usability",
-      "actual": "8295 ms from navigation start, library 7392 ms, app 7689 ms",
+      "actual": "8164 ms from navigation start, library 7348 ms, app 7656 ms",
       "pass": true,
       "shot": ""
     },
@@ -24,7 +24,7 @@
       "game": "Krillion Unlimited",
       "action": "click catalogue card",
       "expected": "actual game page for https://everythingle.com/games/krillion/",
-      "actual": "Krillion Unlimited – Endless Krillion Trivia With No Daily Limit | https://everythingle.com/games/krillion/ | 597 ms",
+      "actual": "Krillion Unlimited – Endless Krillion Trivia With No Daily Limit | https://everythingle.com/games/krillion/ | 594 ms",
       "pass": true,
       "shot": "game-krillion-unlimited.png"
     },
@@ -60,7 +60,7 @@
       "game": "Perceptle Unlimited",
       "action": "click catalogue card",
       "expected": "actual game page for https://everythingle.com/games/perceptle/",
-      "actual": "Perceptle Unlimited – Daily Perception Test Game, No Ads | https://everythingle.com/games/perceptle/ | 539 ms",
+      "actual": "Perceptle Unlimited – Daily Perception Test Game, No Ads | https://everythingle.com/games/perceptle/ | 536 ms",
       "pass": true,
       "shot": "game-perceptle-unlimited.png"
     },
@@ -78,7 +78,7 @@
       "game": "Merrillion",
       "action": "click catalogue card",
       "expected": "actual game page for https://everythingle.com/games/merrillion/",
-      "actual": "Merrillion – Christmas Krillion Game, Daily, Unlimited, Xmas | https://everythingle.com/games/merrillion/ | 570 ms",
+      "actual": "Merrillion – Christmas Krillion Game, Daily, Unlimited, Xmas | https://everythingle.com/games/merrillion/ | 573 ms",
       "pass": true,
       "shot": "game-merrillion.png"
     },
@@ -96,7 +96,7 @@
       "game": "Krillion City",
       "action": "click catalogue card",
       "expected": "actual game page for https://everythingle.com/games/krillion-city/",
-      "actual": "Krillion City – The Krillion Race Game | https://everythingle.com/games/krillion-city/ | 562 ms",
+      "actual": "Krillion City – The Krillion Race Game | https://everythingle.com/games/krillion-city/ | 547 ms",
       "pass": true,
       "shot": "game-krillion-city.png"
     },
@@ -114,7 +114,7 @@
       "game": "Extraplot Unlimited",
       "action": "click catalogue card",
       "expected": "actual game page for https://everythingle.com/games/extraplot/",
-      "actual": "Extraplot – Draw Where the Chart Goes Next | Everythingle | https://everythingle.com/games/extraplot/ | 12146 ms",
+      "actual": "Extraplot – Draw Where the Chart Goes Next | Everythingle | https://everythingle.com/games/extraplot/ | 12135 ms",
       "pass": true,
       "shot": "game-extraplot-unlimited.png"
     },
