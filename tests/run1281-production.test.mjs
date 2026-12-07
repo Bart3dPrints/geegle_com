@@ -10,7 +10,8 @@ import { build } from 'esbuild';
 
 const everythingle = readFileSync('public/apps/gust/everythingle.html', 'utf8');
 const server = readFileSync('scripts/serve-production.mjs', 'utf8');
-const render = readFileSync('render.yaml', 'utf8');
+const headers = readFileSync('public/_headers', 'utf8');
+const gustManifest = JSON.parse(readFileSync('scripts/gust-assets.json', 'utf8'));
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 
 const { outputFiles: [{ text }] } = await build({
@@ -75,12 +76,14 @@ test('production start script proxies only Everythingle assets', () => {
   assert.match(server, /text\/html/);
   assert.match(server, /content-security-policy/);
   assert.match(server, /Only inert assets are proxied/);
-  assert.match(pkg.scripts.start, /serve-production\.mjs/);
+  assert.equal(pkg.scripts.start, undefined);
+  assert.match(pkg.scripts['sync:gust-assets'], /sync-gust-assets\.mjs/);
 });
 
-test('Render blueprint is a Web Service that runs the proxy server', () => {
-  assert.match(render, /type:\s*web/);
-  assert.match(render, /runtime:\s*node/);
-  assert.match(render, /startCommand:\s*npm start/);
-  assert.match(render, /buildCommand:.*npm run build/);
+test('the static build carries only inert mirrorable assets', () => {
+  assert.ok(gustManifest.length > 200);
+  for (const [, type] of gustManifest) assert.match(type, /^(image|font|audio|video)\//i);
+  assert.match(headers, /\/gust-assets\//);
+  assert.match(headers, /Content-Security-Policy: default-src 'none'/);
+  assert.match(headers, /sandbox/);
 });
