@@ -42,11 +42,32 @@ test('Everythingle remains the bootable bundled page in an opaque sandbox', () =
   assert.doesNotMatch(policy.sandbox, /allow-same-origin/);
 });
 
+test('nested games load through srcdoc, not an opaque-origin blob URL', () => {
+  assert.match(everythingle, /ifr\.removeAttribute\('src'\)/);
+  assert.match(everythingle, /ifr\.setAttribute\('srcdoc'/);
+  assert.doesNotMatch(everythingle, /ifr\.setAttribute\('src', iBlob\)/);
+});
+
+test('nested parser resources are inlined before the document is serialised', () => {
+  const block = everythingle.slice(everythingle.indexOf("querySelectorAll('script[src]')"));
+  assert.match(block, /PRIORITY\.script/);
+  assert.match(block, /link\[rel~="stylesheet"\]/);
+  assert.match(block, /jsBufToDataUrl/);
+});
+
+test('the nested-game fix does not widen the shell CSP or allow destination frames', () => {
+  assert.match(everythingle, /script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:/);
+  assert.doesNotMatch(everythingle, /frame-src[^;]*https:\/\/everythingle\.com/);
+  assert.doesNotMatch(everythingle, /script-src[^;]*https:\/\/everythingle\.com/);
+});
+
 test('production start script proxies only Everythingle assets', () => {
   assert.match(server, /upstreamHost\s*=\s*'everythingle\.com'/);
   assert.match(server, /\/gust-assets/);
   assert.doesNotMatch(server, /allow-same-origin/);
   assert.doesNotMatch(server, /Access-Control-Allow-Origin/i);
+  assert.match(server, /createGzip/);
+  assert.match(server, /compressible/);
   assert.match(pkg.scripts.start, /serve-production\.mjs/);
 });
 

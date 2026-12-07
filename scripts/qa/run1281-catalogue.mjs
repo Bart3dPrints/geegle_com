@@ -281,7 +281,7 @@ async function play(game) {
     } else {
       const start = buttons
         .filter({ hasText: /begin|start|play|new game|daily|continue|descend|dive|lock it in|lock in|submit|check|guess|reveal|confirm/i })
-        .filter({ hasNotText: /how to play/i })
+        .filter({ hasNotText: /restart|how to play/i })
         .first();
       const help = buttons.filter({ hasText: /how to play/i }).first();
       if (!(await start.count()) && (await help.count())) {
@@ -296,7 +296,8 @@ async function play(game) {
         // scroll-into-view). Fall back to the locator and then a DOM click.
         const box = await stage('start box', () => start.boundingBox(), 3000);
         let clicked = null;
-        if (box && box.width > 0) {
+        const viewport = page.viewportSize();
+        if (box && box.width > 0 && box.y >= 0 && box.y + box.height <= (viewport?.height ?? 900)) {
           await stage('start mouse', () => page.mouse.click(box.x + box.width / 2, box.y + box.height / 2), 3000);
           clicked = true;
         }
@@ -305,6 +306,7 @@ async function play(game) {
         inputMethod = 'button';
         await sleep(1200);
         const lateInput = frame.locator('input:visible, textarea:visible, [contenteditable="true"]:visible').first();
+        for (let i = 0; i < 20 && !(await lateInput.count().catch(() => 0)); i += 1) await sleep(250);
         if (await stage('late input count', () => lateInput.count(), 3000)) {
           await stage('late input fill', () => lateInput.fill('test'), 3000);
           await stage('late input enter', () => lateInput.press('Enter'), 3000);

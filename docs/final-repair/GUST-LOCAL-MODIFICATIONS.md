@@ -80,6 +80,26 @@ cookies or session. Measured: the real catalogue boots with 60 cards and 72
 painted images and a card launches a playable game. This is a compatibility
 shim, not a relaxation of the sandbox; no flag or access rule changed.
 
+## Seventh revision (Run 12.8.2, nested game frames)
+
+`everythingle.html`'s nested-iframe pass no longer assigns a `blob:` URL to a
+child frame. The player's frame is sandboxed **without** `allow-same-origin`, so
+the shell has an opaque origin; Chrome refuses to navigate a nested frame to a
+blob URL minted by that origin (`Not allowed to load local resource:
+blob:null/…`). Doomscrillion's `play.html` therefore stayed blank.
+
+The child HTML already fetched through WISP is now loaded with `srcdoc`. Before
+serialising it, the pass fetches each parser-inserted `<script src>` and
+stylesheet through the same `queueFetch` path and inlines the bytes (scripts as
+`data:` URLs, CSS as `<style>`), so the shell's CSP — which deliberately does
+not allow `everythingle.com` — is not bypassed and no direct fetch is made.
+The nested document still carries GUST's injected runtime and its `<base>` URL,
+so its own dynamic resources route through WISP exactly as before.
+
+Verified: Doomscrillion reached `PROMPT 1 OF 7`, accepted a typed answer and
+advanced; Scale of Things accepted **Lock it in** and scored a round. The
+sandbox, frame policy, isolation headers, allowlist and CSP are unchanged.
+
 ## Corresponding source
 
 The pages themselves are the complete corresponding source of these builds
@@ -93,8 +113,8 @@ satisfies AGPL-3.0 source availability for the deployed version.
 verifies with `shasum -a 256 -c`. `THIRD-PARTY-NOTICES.txt` records the
 modifications. Upstream version: GUST Browser v4.0 (`GUST.html`, 3,745,812
 bytes upstream). Everythingle's local changes: the Run 12.4 click block, the
-Run 12.8.1 in-document forwarder and the Run 12.8.1 opaque-storage shell shim,
-no other edits.
+Run 12.8.1 in-document forwarder, the Run 12.8.1 opaque-storage shell shim and
+the Run 12.8.2 nested-frame `srcdoc`/inlining pass, no other edits.
 
 ## Third revision (Run 12.4, honesty pass)
 

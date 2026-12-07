@@ -15,7 +15,7 @@ preserve the upstream attribution rather than replacing it.
 | File | Bytes | SHA-256 | Source |
 | --- | ---: | --- | --- |
 | `GUST.html` | 3,747,806 | `3dd7bc1fc022ab328a980c4ddf2f21057cd96ec482ea8dcbf3e6557fe4aec391` | Derived (see below) |
-| `everythingle.html` | 3,757,995 | `122f5dd32938c2295374bcb047a904d067498b3b5215145730f9b3dd8686001b` | Supplied launcher, **locally modified in Run 12.4, 12.8.1** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `everythingle.html` | 3,761,243 | `3a34ab5dfbe63fd8816d197ffb4db9c841addd9cc3cd696415f31da9387b18a3` | Supplied launcher, **locally modified in Run 12.4, 12.8.1, 12.8.2** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 | `krillion.html` | 3,753,005 | `4125b917dc584170ce328a530ede8efbd8c786e3e3cc40d308bbeacea164a20f` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 | `krillion-backup.html` | 3,753,075 | `9d725030b0f5b21006b162852716709b8859b04f929bcb451cca234f767e2909` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 

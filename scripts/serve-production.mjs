@@ -17,6 +17,7 @@ import http from 'node:http';
 import https from 'node:https';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
+import { createGzip } from 'node:zlib';
 
 const root = resolve(process.cwd(), 'dist');
 const port = Number(process.env.PORT ?? 10000);
@@ -128,19 +129,31 @@ function cacheFor(file) {
 
 function sendFile(req, res, file) {
   const stats = statSync(file);
+  const mime = types[extname(file).toLowerCase()] ?? 'application/octet-stream';
+  const compressible = /^(text\/|application\/(javascript|json|manifest\+json|xml)|image\/svg)/.test(mime);
+  const gzip = req.method === 'GET' && compressible && /\bgzip\b/i.test(req.headers['accept-encoding'] ?? '');
   const headers = {
-    'content-type': types[extname(file).toLowerCase()] ?? 'application/octet-stream',
-    'content-length': stats.size,
+    'content-type': mime,
     'cache-control': cacheFor(file),
     'x-content-type-options': 'nosniff',
     'referrer-policy': 'strict-origin-when-cross-origin',
   };
+  if (gzip) {
+    // The bundled Everythingle shell is 3.7 MB of inline HTML. Compression is
+    // transport work only; it does not change the bytes the player executes.
+    headers['content-encoding'] = 'gzip';
+    headers.vary = 'accept-encoding';
+  } else {
+    headers['content-length'] = stats.size;
+  }
   res.writeHead(200, headers);
   if (req.method === 'HEAD') {
     res.end();
     return;
   }
-  createReadStream(file).pipe(res);
+  const stream = createReadStream(file);
+  if (gzip) stream.pipe(createGzip()).pipe(res);
+  else stream.pipe(res);
 }
 
 const server = http.createServer((req, res) => {

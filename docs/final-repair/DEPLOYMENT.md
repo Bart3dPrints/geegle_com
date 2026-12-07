@@ -1,6 +1,6 @@
 # Deployment
 
-Measured 2026-12-07, Run 12.8.1. No deployment, merge or production change was
+Measured 2026-12-07, Run 12.8.2. No deployment, merge or production change was
 performed from this branch.
 
 ## What production is today
@@ -36,7 +36,9 @@ The candidate is a **Node Web Service**, not a static site:
    The upstream host is a constant; it is not a general fetch proxy and it
    forwards no cookies or authorization.
 3. Sends `x-content-type-options: nosniff`, a referrer policy and cache headers.
-   It sends **no** COOP, COEP, CORP or CSP; those were measured to break remote
+   Text, JavaScript, JSON, SVG and the 3.7 MB Everythingle shell are gzipped
+   when the client accepts it (the shell is 1.23 MB compressed). It sends
+   **no** COOP, COEP, CORP or CSP; those were measured to break remote
    destinations and are not needed for the opaque sandbox.
 
 The bundled Everythingle page is served from Geegle's own origin and mounted in
@@ -52,7 +54,9 @@ access. They show their honest notice and are out of scope here. Setting
 ## Owner actions (infrastructure authorization required)
 
 1. In Render, create a **Web Service** from `Bart3dPrints/geegle_com` (or apply
-   `render.yaml` as a Blueprint). Use the build/start settings above.
+   `render.yaml` as a Blueprint). Use the build/start settings above. The
+   blueprint requests the `starter` plan so the service does not spin down;
+   a free instance adds a cold-start delay outside these measurements.
 2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to that service. Keep
    the existing values; do not put secrets in the repository.
 3. Deploy the branch/PR, then test the **service's own URL**:

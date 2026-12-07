@@ -65,7 +65,8 @@ RPC without updating and testing the client and schema together.
   - Start: `npm start` (`node scripts/serve-production.mjs`)
   - Environment: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
   - `render.yaml` contains the same settings as a Render Blueprint.
-- `/gust-assets/*` is proxied only to the fixed upstream `everythingle.com`;
+- Static text and JS are gzipped (`everythingle.html`: 3.76 MB raw → 1.23 MB
+  compressed). `/gust-assets/*` is proxied only to the fixed upstream `everythingle.com`;
   Everythingle's GUST build boots in the opaque player without a second origin.
   GUST Browser and Krillion Backup still need one and remain behind their
   notice. See `docs/final-repair/DEPLOYMENT.md`.

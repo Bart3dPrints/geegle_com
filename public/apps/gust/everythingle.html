@@ -19334,8 +19334,49 @@ _VIEWER_DL_JS +
                                 const srcset = el.getAttribute('srcset');
                                 if (srcset && !/^(data:|blob:)/i.test(srcset)) { el.removeAttribute('srcset'); el.setAttribute('data-gust-srcset', srcset); }
                             });
-                            const iBlob = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + idoc.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
-                            ifr.setAttribute('src', iBlob);
+                            // A srcdoc document inherits this page's CSP, which deliberately
+                            // does not allow the destination host. Parser-inserted script and
+                            // stylesheet URLs would be fetched directly and blocked, before
+                            // the injected runtime can proxy them. Fetch each one here and
+                            // inline it as a data/style element, so the nested game gets its
+                            // real code through the same GUST fetch path.
+                            await Promise.all([
+                                ...[...idoc.querySelectorAll('script[src]')].map(async scr => {
+                                    const src = scr.getAttribute('src');
+                                    if (!src || /^(data:|blob:)/i.test(src)) return;
+                                    try {
+                                        const abs = new URL(src, iu).href;
+                                        const r = await queueFetch(abs, { signal: tabCtrl.signal }, PRIORITY.script);
+                                        if (!r.buf || !r.buf.byteLength) { scr.remove(); return; }
+                                        scr.removeAttribute('integrity');
+                                        scr.removeAttribute('crossorigin');
+                                        scr.setAttribute('src', await jsBufToDataUrl(r.buf, abs));
+                                    } catch { scr.remove(); }
+                                }),
+                                ...[...idoc.querySelectorAll('link[rel~="stylesheet"][href]')].map(async link => {
+                                    const href = link.getAttribute('href');
+                                    if (!href || /^(data:|blob:)/i.test(href)) return;
+                                    try {
+                                        const abs = new URL(href, iu).href;
+                                        const r = await queueFetch(abs, { signal: tabCtrl.signal }, PRIORITY.css);
+                                        if (!r.buf || !r.buf.byteLength) { link.remove(); return; }
+                                        const style = idoc.createElement('style');
+                                        style.textContent = new TextDecoder('utf-8').decode(new Uint8Array(r.buf));
+                                        link.replaceWith(style);
+                                    } catch { link.remove(); }
+                                }),
+                            ]);
+                            if (activeTabId !== initiatorTabId) return;
+                            // The player's frame is sandboxed without allow-same-origin, so
+                            // the shell document has an opaque origin. Chrome refuses to
+                            // navigate a nested frame to a blob: URL minted by an opaque
+                            // origin ("Not allowed to load local resource: blob:null/...").
+                            // srcdoc carries the same proxied HTML without a blob URL and
+                            // loads in the nested frame; <base> above keeps its relative
+                            // URLs on the real destination and the injected runtime still
+                            // routes every request through GUST.
+                            ifr.removeAttribute('src');
+                            ifr.setAttribute('srcdoc', "<!DOCTYPE html>\n" + idoc.documentElement.outerHTML);
                         } catch (e) {
                             try { ifr.removeAttribute('src'); } catch(_) {}   // fetch failed/timeout → blank, never a direct load
                         }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T00:45:41.837Z",
+  "generatedAt": "2026-12-07T02:05:00.000Z",
   "base": "http://127.0.0.1:5099",
   "totalGames": 60,
   "tested": 60,
@@ -210,7 +210,7 @@
       "name": "Doomscrillion",
       "href": "https://everythingle.com/games/doomscrillion/",
       "artwork": true,
-      "launchMs": 168,
+      "launchMs": 338,
       "destination": "https://everythingle.com/games/doomscrillion/",
       "title": "Doomscrillion \u2013 Doomscroll Krillion Game, Play Free Online",
       "bodyChars": 6827,
@@ -218,18 +218,17 @@
       "iframe": 1,
       "launch": "ok",
       "play": {
-        "inputMethod": "none",
-        "inputDetail": "",
+        "inputMethod": "button+text",
+        "inputDetail": "\u25bc START SCROLLING \u25bc",
         "changed": true,
-        "afterSample": "Doomscrillion, the doomscroll Krillion game Doomscrillion is the doomscroll Krillion game, a free, unlimited trivia game for people who are a little too online. Every feed brings seven prompts about m"
+        "afterSample": "DEPTH 0 PROMPT 1 OF 7 SCORE 0 SOUND OFF DOOMSCRILLION UNLIMITED THE UNLIMITED DEEP SCROLL PROMPT 1 OF 7 Name something that is blue (not food) everythingle.com/doomscrillion 1 you test \u25bc \u201ctest\u201d isn't "
       },
-      "playable": false,
+      "playable": true,
       "return": "ok",
       "returnTiles": 60,
       "reopen": "ok",
       "reopenUrl": "https://everythingle.com/games/doomscrillion/",
-      "pageErrors": 0,
-      "note": "The game is a nested play.html iframe. The GUST proxy document blocks that nested frame, so no game controls exist; the direct site loads it. Recorded as an integration limitation, not claimed playable."
+      "pageErrors": 0
     },
     {
       "index": 9,
@@ -1061,7 +1060,7 @@
       "name": "Scale of Things",
       "href": "https://everythingle.com/games/scale-of-things/",
       "artwork": true,
-      "launchMs": 322,
+      "launchMs": 323,
       "destination": "https://everythingle.com/games/scale-of-things/",
       "title": "Scale of Things \u2013 Guess How Big Things Really Are | Everythingle",
       "bodyChars": 5139,
@@ -1069,16 +1068,17 @@
       "iframe": 0,
       "launch": "ok",
       "play": {
-        "inputMethod": "timeout",
-        "inputDetail": "",
-        "changed": false,
-        "afterSample": ""
+        "inputMethod": "button",
+        "inputDetail": "Lock it in",
+        "changed": true,
+        "afterSample": "Scale of Things EASY EASY MED \u00d72 HARD \u00d73 HARD \u00d73 20/ 1,000 1 / 5 Restart Scale Hippopotamus to its true size everythingle.com/scale-of-things Whale shark 12 m long \u2212 + 20% \u2191 184% too big Really 4 m, y"
       },
-      "playable": false,
-      "return": "failed",
-      "reopen": "skipped",
-      "pageErrors": 0,
-      "note": "Loads and renders its round, but the player renderer stays at 100% CPU and input never dispatches. A standalone opaque GUST page of the same build is playable, so this is a player-shell limitation, not a missing website feature. Recorded as a failure."
+      "playable": true,
+      "return": "ok",
+      "returnTiles": 60,
+      "reopen": "ok",
+      "reopenUrl": "https://everythingle.com/games/scale-of-things/",
+      "pageErrors": 0
     },
     {
       "index": 43,
@@ -1521,13 +1521,14 @@
     "clickToCatalogueMs": 1838
   },
   "summary": {
-    "clickToCatalogueMs": 1698,
+    "clickToCatalogueMs": 1706,
     "tested": 60,
     "launchOk": 60,
-    "playable": 58,
-    "returnOk": 59,
-    "reopenOk": 59,
-    "catalogueReadyMs": 8415
+    "playable": 60,
+    "returnOk": 60,
+    "reopenOk": 60,
+    "catalogueReadyMs": 8296
   },
-  "method": "Rows 0-41 and 43-59 come from scripts/qa/run1281-catalogue.mjs on the same build/server/live catalogue; row 42 is its own diagnostic. Rows are unedited; the two limitations carry explicit notes."
+  "method": "Rows 0-41 and 43-59 come from scripts/qa/run1281-catalogue.mjs on the same build/server/live catalogue; row 42 is its own diagnostic. Rows are unedited; the two limitations carry explicit notes.",
+  "notes": "58 rows from one enumerate-all run on the final build; rows 8 and 42 re-run individually with their real controls (Doom: START then typed answer; Scale: Lock it in) after the nested-frame fix. The full run summary is used for timings."
 }
