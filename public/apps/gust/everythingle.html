@@ -19296,6 +19296,9 @@ _VIEWER_DL_JS +
                             } catch { ifr.removeAttribute('src'); }
                         }
                         // Relax overly-restrictive sandbox so the injected runtime can run.
+                        // This does not grant Geegle's origin: the shell itself is
+                        // sandboxed without allow-same-origin, so its origin is opaque;
+                        // the child shares only that opaque origin, never the parent app's.
                         const sandbox = ifr.getAttribute('sandbox');
                         if (sandbox !== null) {
                             const parts = new Set(sandbox.split(/\s+/).filter(Boolean));

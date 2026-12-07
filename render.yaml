@@ -1,4 +1,4 @@
-# Render Blueprint for the production repair (Run 12.8.1).
+# Render Blueprint for the production repair (Run 12.8.2).
 #
 # The existing Render Static Site cannot serve /gust-assets/*, and Everythingle's
 # bundled GUST launcher needs that same-origin proxy for its catalogue artwork.

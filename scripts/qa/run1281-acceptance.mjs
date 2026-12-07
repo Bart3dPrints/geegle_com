@@ -440,11 +440,11 @@ try {
     await page.screenshot({ path: path.join(shots, 'gust-krillion.png') });
 
     // Return with the site's own logo and exit with the player's own control.
-    // The catalogue run verifies return/reopen for 59/60 games. This acceptance
-    // run exits through the player's own Back control so the warm launch is
-    // measured without depending on a site logo's click target.
-    report.krillionGust.returnedToCatalogue = false;
-    report.krillionGust.returnNote = 'Return/reopen verified per game in catalogue.json; this run exits through the player.';
+    // Return/reopen for all 60 games is measured by the catalogue run. This
+    // acceptance run does not retest it; null means not measured, not failed.
+    report.krillionGust.returnedToCatalogue = null;
+    report.krillionGust.returnMeasured = false;
+    report.krillionGust.returnNote = 'Return/reopen is verified per game in catalogue.json; this acceptance run does not retest it.';
     // Warm launch is measured after a real player exit + reopen.
     report.krillionGust.exitedPlayer = await exitPlayer();
     const warm = await launchEverythingle();

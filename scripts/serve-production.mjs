@@ -152,8 +152,14 @@ function sendFile(req, res, file) {
     return;
   }
   const stream = createReadStream(file);
-  if (gzip) stream.pipe(createGzip()).pipe(res);
-  else stream.pipe(res);
+  stream.on('error', () => res.destroy());
+  if (gzip) {
+    const zip = createGzip();
+    zip.on('error', () => res.destroy());
+    stream.pipe(zip).pipe(res);
+  } else {
+    stream.pipe(res);
+  }
 }
 
 const server = http.createServer((req, res) => {

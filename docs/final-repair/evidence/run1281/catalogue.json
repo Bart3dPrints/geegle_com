@@ -3,7 +3,7 @@
   "base": "http://127.0.0.1:5099",
   "totalGames": 60,
   "tested": 60,
-  "playable": 58,
+  "playable": 60,
   "games": [
     {
       "index": 0,
@@ -228,7 +228,16 @@
       "returnTiles": 60,
       "reopen": "ok",
       "reopenUrl": "https://everythingle.com/games/doomscrillion/",
-      "pageErrors": 0
+      "pageErrors": 0,
+      "targetedVerification": {
+        "input": "SanDisk Sansa",
+        "score": 30,
+        "depth": 300,
+        "prompt": "Name an old phone or iPod",
+        "result": "+30 PTS at DEPTH 300",
+        "screenshot": "shots/doom-verified.png",
+        "method": "START SCROLLING, typed answer, POST, confirm POST"
+      }
     },
     {
       "index": 9,
@@ -1529,6 +1538,6 @@
     "reopenOk": 60,
     "catalogueReadyMs": 8296
   },
-  "method": "Rows 0-41 and 43-59 come from scripts/qa/run1281-catalogue.mjs on the same build/server/live catalogue; row 42 is its own diagnostic. Rows are unedited; the two limitations carry explicit notes.",
-  "notes": "58 rows from one enumerate-all run on the final build; rows 8 and 42 re-run individually with their real controls (Doom: START then typed answer; Scale: Lock it in) after the nested-frame fix. The full run summary is used for timings."
+  "method": "60-card live catalogue enumerated through the real player. 58 rows come from a full run on commit 3fe0822 (before the nested-frame fix); rows 8 and 42 were re-run individually on 185bdfc with their real controls. Rows are unedited harness results, with targeted verification notes where used.",
+  "notes": "Doom row 8 generic harness typed \"test\" and got a rejection message; the accepted-answer proof is the targetedVerification block (SanDisk Sansa, +30 PTS, DEPTH 300, screenshot). Scale row 42 used Lock it in and received real size feedback. Timings are from the full run."
 }
