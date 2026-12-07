@@ -19343,26 +19343,36 @@ _VIEWER_DL_JS +
                             // the injected runtime can proxy them. Fetch each one here and
                             // inline it as a data/style element, so the nested game gets its
                             // real code through the same GUST fetch path.
+                            const inlineFetch = (abs, priority) => Promise.race([
+                                queueFetch(abs, { signal: tabCtrl.signal }, priority),
+                                new Promise((_, reject) => setTimeout(() => reject(new Error('nested resource timeout')), 10_000)),
+                            ]);
+                            // Same block policy as the top-level page, plus a hard cap:
+                            // a nested document cannot turn this compatibility pass into
+                            // an unbounded fetch/inline loop.
+                            const inlineAllowed = (abs) => !(blockEnabled && shouldSkip(abs));
                             await Promise.all([
-                                ...[...idoc.querySelectorAll('script[src]')].map(async scr => {
+                                ...[...idoc.querySelectorAll('script[src]')].slice(0, 24).map(async scr => {
                                     const src = scr.getAttribute('src');
                                     if (!src || /^(data:|blob:)/i.test(src)) return;
                                     try {
                                         const abs = new URL(src, iu).href;
-                                        const r = await queueFetch(abs, { signal: tabCtrl.signal }, PRIORITY.script);
-                                        if (!r.buf || !r.buf.byteLength) { scr.remove(); return; }
+                                        if (!inlineAllowed(abs)) { scr.remove(); return; }
+                                        const r = await inlineFetch(abs, PRIORITY.script);
+                                        if (!r.buf || !r.buf.byteLength || r.buf.byteLength > 4_000_000) { scr.remove(); return; }
                                         scr.removeAttribute('integrity');
                                         scr.removeAttribute('crossorigin');
                                         scr.setAttribute('src', await jsBufToDataUrl(r.buf, abs));
                                     } catch { scr.remove(); }
                                 }),
-                                ...[...idoc.querySelectorAll('link[rel~="stylesheet"][href]')].map(async link => {
+                                ...[...idoc.querySelectorAll('link[rel~="stylesheet"][href]')].slice(0, 12).map(async link => {
                                     const href = link.getAttribute('href');
                                     if (!href || /^(data:|blob:)/i.test(href)) return;
                                     try {
                                         const abs = new URL(href, iu).href;
-                                        const r = await queueFetch(abs, { signal: tabCtrl.signal }, PRIORITY.css);
-                                        if (!r.buf || !r.buf.byteLength) { link.remove(); return; }
+                                        if (!inlineAllowed(abs)) { link.remove(); return; }
+                                        const r = await inlineFetch(abs, PRIORITY.css);
+                                        if (!r.buf || !r.buf.byteLength || r.buf.byteLength > 4_000_000) { link.remove(); return; }
                                         const style = idoc.createElement('style');
                                         style.textContent = new TextDecoder('utf-8').decode(new Uint8Array(r.buf));
                                         link.replaceWith(style);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Run 12.8.1 acceptance: the production-shaped player, the whole Everythingle
+// Run 12.8.2 acceptance: the production-shaped player, the whole Everythingle
 // catalogue's visual surface, a real GUST Krillion round and the official
 // Krillion embed, with cold/warm timings.
 //
@@ -275,26 +275,6 @@ async function clickTile(catalogue, index, shell) {
       }
     }
     await sleep(150);
-  }
-  return null;
-}
-
-async function returnToCatalogue(shell, gameFrame) {
-  if (gameFrame) {
-    await gameFrame.page().keyboard.press('Escape').catch(() => {});
-    const candidates = ['a:has(img)', 'a[aria-label*="everythingle" i]', 'a[aria-label*="home" i]', 'a:has(video)', 'header a'];
-    const links = [];
-    for (const selector of candidates) links.push(gameFrame.locator(selector).first());
-    links.push(gameFrame.locator('a').first());
-    for (const link of links) {
-      if (!(await link.count().catch(() => 0))) continue;
-      await link.click({ force: true, timeout: 3000 }).catch(() => {});
-      for (let i = 0; i < 16; i += 1) {
-        const catalogue = await findCatalogue();
-        if (catalogue) return catalogue;
-        await sleep(250);
-      }
-    }
   }
   return null;
 }

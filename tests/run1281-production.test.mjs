@@ -49,10 +49,14 @@ test('nested games load through srcdoc, not an opaque-origin blob URL', () => {
 });
 
 test('nested parser resources are inlined before the document is serialised', () => {
-  const block = everythingle.slice(everythingle.indexOf("querySelectorAll('script[src]')"));
+  const block = everythingle.slice(everythingle.indexOf('const inlineFetch'));
   assert.match(block, /PRIORITY\.script/);
   assert.match(block, /link\[rel~="stylesheet"\]/);
   assert.match(block, /jsBufToDataUrl/);
+  assert.match(block, /inlineAllowed/);
+  assert.match(block, /shouldSkip\(abs\)/);
+  assert.match(block, /nested resource timeout/);
+  assert.match(block, /4_000_000/);
 });
 
 test('the nested-game fix does not widen the shell CSP or allow destination frames', () => {

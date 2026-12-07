@@ -1087,7 +1087,15 @@
       "returnTiles": 60,
       "reopen": "ok",
       "reopenUrl": "https://everythingle.com/games/scale-of-things/",
-      "pageErrors": 0
+      "pageErrors": 0,
+      "targetedVerification": {
+        "input": "Lock it in",
+        "score": 41,
+        "feedback": "51% too small; Really 2.5 m",
+        "round": "Prompt advanced with Next control",
+        "screenshot": "shots/scale-verified.png",
+        "method": "started round, pressed Lock it in, read result, Next"
+      }
     },
     {
       "index": 43,

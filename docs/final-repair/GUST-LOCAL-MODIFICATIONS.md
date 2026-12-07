@@ -94,7 +94,9 @@ stylesheet through the same `queueFetch` path and inlines the bytes (scripts as
 `data:` URLs, CSS as `<style>`), so the shell's CSP — which deliberately does
 not allow `everythingle.com` — is not bypassed and no direct fetch is made.
 The nested document still carries GUST's injected runtime and its `<base>` URL,
-so its own dynamic resources route through WISP exactly as before.
+so its own dynamic resources route through WISP exactly as before. The inline
+pass uses the same `shouldSkip`/adblock decision, caps at 24 scripts, 12
+stylesheets and 4 MB per resource, and applies a 10 s per-resource timeout.
 
 Verified: Doomscrillion reached `PROMPT 1 OF 7`, accepted a typed answer and
 advanced; Scale of Things accepted **Lock it in** and scored a round. The
