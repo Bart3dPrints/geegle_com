@@ -57,6 +57,7 @@ async function worker() {
   while (queue.length) {
     const [assetPath, declaredType] = queue.shift();
     try {
+      if (!allowed.test(declaredType)) continue;
       const clean = normalize(assetPath).replace(/^([/\\])+/, '');
       if (!clean || clean.startsWith('..')) continue;
       const target = join(root, clean);

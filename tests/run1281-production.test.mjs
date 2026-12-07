@@ -5,7 +5,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
 const everythingle = readFileSync('public/apps/gust/everythingle.html', 'utf8');
@@ -82,7 +82,10 @@ test('production start script proxies only Everythingle assets', () => {
 
 test('the static build carries only inert mirrorable assets', () => {
   assert.ok(gustManifest.length > 200);
-  for (const [, type] of gustManifest) assert.match(type, /^(image|font|audio|video)\//i);
+  for (const [assetPath, type] of gustManifest) {
+    assert.match(type, /^(image|font|audio|video)\//i);
+    assert.ok(existsSync(`public/gust-assets/${assetPath.replace(/^\//, '')}`), `missing mirror: ${assetPath}`);
+  }
   assert.match(headers, /\/gust-assets\//);
   assert.match(headers, /Content-Security-Policy: default-src 'none'/);
   assert.match(headers, /sandbox/);

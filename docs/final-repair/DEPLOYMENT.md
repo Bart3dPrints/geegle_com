@@ -57,13 +57,18 @@ production Supabase migration remains outstanding owner-approved work.
 
 ## Verification performed
 
-The actual static build was served with `vite preview` (no proxy, no Node start
-script) at `http://127.0.0.1:5093`:
+The actual static build was served with `python3 -m http.server --directory
+dist` at `http://127.0.0.1:5094` — no Vite proxy, no Node server:
 
 - catalogue: 60 tiles, 72/73 images painted;
-- Doomscrillion: launched, typed answer, returned, reopened;
-- Scale of Things: launched, **Lock it in**, returned, reopened;
-- official Krillion: unchanged and previously verified.
+- Doomscrillion: launched, **1.89 s** to usable, returned, reopened;
+- Scale of Things: launched, **1.56 s** to usable, **Lock it in**, returned, reopened;
+- missing `/gust-assets/*` returns a real 404, not the app shell;
+- official Krillion is unchanged and previously verified.
+
+This is a targeted static smoke, not a full 60-game static enumeration. The
+mirror itself was captured from the full 60-game real-player run; the full
+catalogue artifact remains proxy-backed and is not presented as static.
 
 `scripts/serve-production.mjs` remains only an optional local QA proxy; it is
 not part of production and `npm start` was removed. The old Web Service
