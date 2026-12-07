@@ -141,7 +141,7 @@ const Settings = deferred(
 );
 import { SearchLanding } from './components/SearchLanding';
 import { PROXY_SERVICES, proxyUrl } from './data/proxies';
-import { isBundledExternalApp, isRemoteExternal, resolveProductionExternalPath } from './lib/externalFrame';
+import { isBundledExternalApp, isRemoteExternal } from './lib/externalFrame';
 import { DEFAULT_APPEARANCE, readCachedAppearance, type LandingAppearance } from './landing/appearance';
 import type { CloudSaveHandle } from './lib/cloudSaves';
 import { searchIndex } from './lib/search';
@@ -2114,7 +2114,7 @@ export default function App() {
         (active && (isRemoteExternal(active.path) || isBundledExternalApp(active.path))) ? (
         <ExternalAppPlayer
           key={JSON.stringify(['external', userId, active?.id, activeProxy?.url])}
-          entry={activeProxy ? null : active ? { ...active, path: resolveProductionExternalPath(active.path) } : null}
+          entry={activeProxy ? null : active}
           proxy={activeProxy}
           onExit={() => {
             setActive(null);

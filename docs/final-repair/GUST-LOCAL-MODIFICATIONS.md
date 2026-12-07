@@ -33,6 +33,53 @@ same-origin `blob:` document, so the launcher can read the card and forward
 the destination itself, with the source the handler requires. No sandbox
 flag, isolation header or access rule is changed.
 
+## Fifth revision (Run 12.8.1, opaque-sandbox navigation)
+
+`everythingle.html` gained one more block, immediately before the final page is
+serialised into its blob (`const finalHtml = ...`):
+
+```js
+const __geegleForward = doc.createElement('script');
+__geegleForward.setAttribute('data-geegle-click-forward', '1');
+__geegleForward.textContent = '(function(){ ... window.addEventListener("click", go, true) ... })()';
+doc.documentElement.appendChild(__geegleForward);
+```
+
+Why: the player mounts bundled pages with an opaque origin and deliberately
+without `allow-same-origin`, so the launcher cannot read the proxied blob
+document (`frame.contentDocument` is null) and the Run 12.4 click block cannot
+run. The injected script runs *inside* that document, resolves each same-origin
+anchor against the page's own URL, and posts the launcher's own navigation
+message (`{t:'n',u}`) with the blob window as its source. The launcher's message
+handler performs the navigation; no sandbox flag, isolation header, allowlist or
+access rule changed. Measured: the real catalogue opened
+`https://everythingle.com/games/krillion/` and reached `PROMPT 1 OF 7` with the
+opaque sandbox and no second origin.
+
+## Sixth revision (Run 12.8.1, opaque-storage boot)
+
+`everythingle.html` gained a `<script data-geegle-opaque-storage>` block in its
+shell, before the launcher boots. It is not part of the proxied page and never
+touches Geegle's storage:
+
+```js
+for (const name of ['localStorage', 'sessionStorage']) {
+  try { void window[name].getItem('__geegle_storage_probe__'); }
+  catch (e) { define(name, memoryStore()); }
+}
+if (window.indexedDB) { /* a fake open() that resolves an empty database */ }
+```
+
+Why: in the player's opaque sandbox (no `allow-same-origin`) the GUST shell
+reads `localStorage` and calls `indexedDB.open()` while booting, **before** the
+proxied document's own blob shim exists. The read throws a `SecurityError` and
+`indexedDB.open` throws synchronously, so boot stops at “Initializing…”. The
+fallback installs only when native access throws; a top-level GUST page keeps
+its real storage, and the sandbox still cannot read the parent's storage,
+cookies or session. Measured: the real catalogue boots with 60 cards and 72
+painted images and a card launches a playable game. This is a compatibility
+shim, not a relaxation of the sandbox; no flag or access rule changed.
+
 ## Corresponding source
 
 The pages themselves are the complete corresponding source of these builds
@@ -44,8 +91,10 @@ satisfies AGPL-3.0 source availability for the deployed version.
 
 `SHA256SUMS.txt` is regenerated with the modified files' digests and still
 verifies with `shasum -a 256 -c`. `THIRD-PARTY-NOTICES.txt` records the
-modification. Upstream version: GUST Browser v4.0 (`GUST.html`, 3,745,812
-bytes upstream). Local changes: the block above, no other edits.
+modifications. Upstream version: GUST Browser v4.0 (`GUST.html`, 3,745,812
+bytes upstream). Everythingle's local changes: the Run 12.4 click block, the
+Run 12.8.1 in-document forwarder and the Run 12.8.1 opaque-storage shell shim,
+no other edits.
 
 ## Third revision (Run 12.4, honesty pass)
 

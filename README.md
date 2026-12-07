@@ -58,13 +58,17 @@ RPC without updating and testing the client and schema together.
 ## Deployment
 
 - Production website: `https://g8gkdg9rh3509290f2ljdfhvu4g5fuikwlf34590.onrender.com/`
-  (Render Static Site `srv-dc8ttmgm7kps73e9i3c0`, branch `main`).
-- Build command: `npm install && npm run build` (the Render service's command)
-- Publish directory: `dist`
-- Environment: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
-- `VITE_GUST_APP_ORIGIN` is optional. Without it, Everythingle opens the
-  official site directly; the bundled GUST Browser and Krillion Backup still
-  need a second static origin. See `docs/final-repair/RUN128.md`.
+  (existing Render Static Site `srv-dc8ttmgm7kps73e9i3c0`, branch `main`).
+  It predates the repair and cannot serve `/gust-assets`.
+- The Repair candidate needs a **Node Web Service**, not a static site:
+  - Build: `npm ci && npm run build`
+  - Start: `npm start` (`node scripts/serve-production.mjs`)
+  - Environment: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+  - `render.yaml` contains the same settings as a Render Blueprint.
+- `/gust-assets/*` is proxied only to the fixed upstream `everythingle.com`;
+  Everythingle's GUST build boots in the opaque player without a second origin.
+  GUST Browser and Krillion Backup still need one and remain behind their
+  notice. See `docs/final-repair/DEPLOYMENT.md`.
 - Confirm the required Geegle migrations are applied before publishing a build
   that uses cloud-save revisions. Production migration and rollout require approval.
 

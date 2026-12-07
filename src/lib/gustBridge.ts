@@ -172,14 +172,17 @@ export function isGustFrameMessage(
 }
 
 /**
- * The asset path a deployment serves for this application's own host, or
- * empty when it serves none (the request then goes direct, which the host's
- * missing CORS headers do not allow). Development uses its Vite proxy.
+ * The first-party path that serves the application's own asset host.
+ *
+ * Everythingle's catalogue artwork arrives through this bridge. Its host does
+ * not answer CORS, so a direct fetch cannot read the bytes. `/gust-assets` is
+ * the path both the Vite dev server and `scripts/serve-production.mjs` proxy;
+ * a deployment on a different host must provide the same path (or set
+ * VITE_GUST_ASSET_ORIGIN to an absolute equivalent).
  */
 export function resolveAssetOrigin(): string {
-  const configured = (import.meta as ImportMeta & { env?: { VITE_GUST_ASSET_ORIGIN?: string; DEV?: boolean } }).env ?? {};
-  if (configured.VITE_GUST_ASSET_ORIGIN) return configured.VITE_GUST_ASSET_ORIGIN;
-  return configured.DEV ? '/gust-assets' : '';
+  const configured = (import.meta as ImportMeta & { env?: { VITE_GUST_ASSET_ORIGIN?: string } }).env ?? {};
+  return configured.VITE_GUST_ASSET_ORIGIN || '/gust-assets';
 }
 
 /** The origin of the destination this player mounted, or '' when unknown. */

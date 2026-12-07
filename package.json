@@ -9,6 +9,7 @@
     "build:offline": "node scripts/generate-changelog.mjs && node scripts/build-offline.mjs",
     "build:local": "GEEGLE_LOCAL_BUILD=1 vite build --outDir dist-local --emptyOutDir && node scripts/build-local.mjs dist-local",
     "preview": "vite preview",
+    "start": "node scripts/serve-production.mjs",
     "lint": "eslint .",
     "test": "bun test tests",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",

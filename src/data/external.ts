@@ -1,12 +1,10 @@
 // External services catalog: one stable card per application.
 //
 // Run 10C.4: the supplied launchers and the general GUST Browser are the cards,
-// not additional copies. Each is a full GUST Browser v4.0 build (AGPL-3.0); the
-// Everythingle card uses the bundled launcher when a second origin is
-// configured, and falls back to the official Everythingle site on a
-// single-origin deployment (the production static site). Every card has its own
-// image: gust.jpg, everythingle.webp, clkrillion.webp and
-// clkrillion-backup.webp.
+// not additional copies. Each is a full GUST Browser v4.0 build (AGPL-3.0).
+// Everythingle always launches its bundled GUST build (Run 12.8.1); it never
+// substitutes the official site. Every card has its own image: gust.jpg,
+// everythingle.webp, clkrillion.webp and clkrillion-backup.webp.
 //
 // Verified in Chromium on the Run 10C.4 branch:
 // - GUST Browser reached "Example Domain" via the default WISP.
@@ -19,10 +17,10 @@
 import type { GameEntry } from '../types';
 
 /**
- * Everythingle. Its card uses the site logo. With VITE_GUST_APP_ORIGIN set it
- * launches the bundled GUST page; without that second origin App resolves the
- * card to the official Everythingle site, because a single-origin bundled page
- * cannot boot inside the opaque player (production regression, Run 12.8).
+ * Everythingle. Its card uses the site logo and always launches the bundled
+ * GUST page. The build carries the compatibility it needs for Geegle's opaque
+ * player sandbox: in-memory storage, an in-document click forwarder, and the
+ * `/gust-assets` bridge for its catalogue artwork.
  */
 export const EVERYTHINGLE: GameEntry = {
   id: 'everythingle',
@@ -39,9 +37,9 @@ export const EVERYTHINGLE: GameEntry = {
   ],
   thumb: '/artwork/everythingle.webp',
   source:
-    'Official Everythingle site (https://everythingle.com/); direct cross-origin player, or the bundled GUST launcher when a second origin is configured',
+    'Official Everythingle site (https://everythingle.com/) through the bundled GUST launcher; the page runs in an opaque sandbox and its catalogue artwork is served through /gust-assets',
   description:
-    'Opens the Everythingle catalogue and its games in the external player.',
+    'Launches the Everythingle catalogue and its games through GUST’s proxy engine.',
 };
 
 /**
