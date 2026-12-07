@@ -92,6 +92,18 @@ function proxyAsset(req, res) {
       delete headers.connection;
       headers['x-content-type-options'] = 'nosniff';
       headers['cache-control'] = answer.headers['cache-control'] ?? 'public, max-age=3600';
+      // This bridge exists for artwork, fonts and media. Never let an upstream
+      // HTML or script document execute on Geegle's origin: a navigated page
+      // there would share Geegle's localStorage and session. The CSP is a
+      // second layer for SVG, which can carry script when opened directly.
+      headers['content-security-policy'] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+      const upstreamType = String(headers['content-type'] ?? '').toLowerCase();
+      if (/^(text\/html|application\/xhtml\+xml|text\/javascript|application\/javascript|application\/ecmascript)/.test(upstreamType)) {
+        answer.resume();
+        res.writeHead(415, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+        res.end('Only inert assets are proxied');
+        return;
+      }
       res.writeHead(answer.statusCode ?? 502, headers);
       answer.pipe(res);
     },

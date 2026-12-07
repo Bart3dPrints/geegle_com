@@ -34,7 +34,11 @@ The candidate is a **Node Web Service**, not a static site:
 1. Serves `dist/` with SPA fallback for extensionless client routes.
 2. Proxies **only** `/gust-assets/*` to the fixed upstream `everythingle.com`.
    The upstream host is a constant; it is not a general fetch proxy and it
-   forwards no cookies or authorization.
+   forwards no cookies or authorization. HTML/XHTML/JavaScript responses are
+   rejected with **415**, so remote pages cannot execute on Geegle's origin and
+   read its session; every proxied response also carries
+   `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`
+   as a second layer for SVG.
 3. Sends `x-content-type-options: nosniff`, a referrer policy and cache headers.
    Text, JavaScript, JSON, SVG and the 3.7 MB Everythingle shell are gzipped
    when the client accepts it (the shell is 1.23 MB compressed). It sends

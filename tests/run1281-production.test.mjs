@@ -72,6 +72,9 @@ test('production start script proxies only Everythingle assets', () => {
   assert.doesNotMatch(server, /Access-Control-Allow-Origin/i);
   assert.match(server, /createGzip/);
   assert.match(server, /compressible/);
+  assert.match(server, /text\/html/);
+  assert.match(server, /content-security-policy/);
+  assert.match(server, /Only inert assets are proxied/);
   assert.match(pkg.scripts.start, /serve-production\.mjs/);
 });
 
