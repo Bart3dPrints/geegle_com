@@ -123,6 +123,9 @@ test('the player answers the bridge, replies to the sender and has no cache', ()
   assert.match(player, /resolveAssetOrigin/);
   assert.doesNotMatch(player, /bridgeCache/);
   assert.match(bridge.resolveAssetOrigin.toString(), /VITE_GUST_ASSET_ORIGIN/);
+  // Production and development both serve the fixed first-party path; an
+  // absolute override is available for a different host.
+  assert.equal(bridge.resolveAssetOrigin(), '/gust-assets');
 });
 
 test('the deployment config is a real artifact, not only prose', () => {

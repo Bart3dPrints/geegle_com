@@ -67,9 +67,14 @@ test('the GUST builds move to the configured second origin only', async () => {
   const policy = moved.externalFramePolicy(moved.resolveGustAppUrl('/apps/gust/GUST.html'));
   assert.equal(policy.remote, true);
   assert.match(policy.sandbox, /allow-same-origin/);
+  assert.equal(
+    moved.EVERYTHINGLE_PATH,
+    '/apps/gust/everythingle.html',
+    'the bundled Everythingle launcher keeps its stable path',
+  );
 });
 
-test('without a second origin the bundled path is untouched', async () => {
+test('without a second origin Everythingle still uses the bundled GUST launcher', async () => {
   const frame = await (await build({
     stdin: { resolveDir: process.cwd(), contents: "export * from './src/lib/externalFrame.ts';" },
     bundle: true,
@@ -79,11 +84,25 @@ test('without a second origin the bundled path is untouched', async () => {
   })).outputFiles[0].text;
   const bundled = await import(`data:text/javascript;base64,${Buffer.from(frame).toString('base64')}`);
   assert.equal(bundled.GUST_APP_ORIGIN, '');
+  assert.equal(bundled.resolveProductionExternalPath, undefined, 'no silent direct-embed fallback');
   assert.equal(
     bundled.resolveGustAppUrl('/apps/gust/everythingle.html'),
     '/apps/gust/everythingle.html',
   );
-  assert.equal(bundled.externalFramePolicy('/apps/gust/everythingle.html').remote, false);
+  const policy = bundled.externalFramePolicy('/apps/gust/everythingle.html');
+  assert.equal(policy.remote, false);
+  assert.equal(policy.canBoot, true, 'the bundled build shims storage and forwards clicks');
+  assert.doesNotMatch(policy.sandbox, /allow-same-origin/, 'the player origin is never exposed');
+  assert.doesNotMatch(policy.sandbox, /allow-top-navigation/);
+  assert.equal(bundled.externalFramePolicy('/apps/gust/GUST.html').canBoot, false);
+  assert.equal(bundled.externalFramePolicy('/apps/gust/krillion.html').canBoot, false);
+
+  const app = readFileSync('src/App.tsx', 'utf8');
+  assert.doesNotMatch(app, /resolveProductionExternalPath/);
+  assert.doesNotMatch(app, /everythingle\.com/);
+  const data = readFileSync('src/data/external.ts', 'utf8');
+  assert.match(data, /path: '\/apps\/gust\/everythingle\.html'/);
+  assert.doesNotMatch(data, /direct cross-origin player|falls back to the official/i);
 });
 
 test('doubled schemes are rejected instead of rewritten', () => {
@@ -154,9 +173,18 @@ test('the frame policy alone says whether a bundled GUST page can boot', async (
     format: 'esm',
   })).outputFiles[0].text;
   const policy = await import(`data:text/javascript;base64,${Buffer.from(frame).toString('base64')}`);
-  assert.equal(policy.externalFramePolicy('/apps/gust/everythingle.html').canBoot, false);
+  assert.equal(policy.externalFramePolicy('/apps/gust/everythingle.html').canBoot, true);
+  assert.equal(policy.externalFramePolicy('/apps/gust/GUST.html').canBoot, false);
   assert.equal(policy.externalFramePolicy('/games/krillion.html').canBoot, true);
   assert.equal(policy.externalFramePolicy('https://everythingle.com/').canBoot, true);
+});
+
+test('Everythingle forwards catalogue clicks from inside its opaque document', () => {
+  const html = readFileSync('public/apps/gust/everythingle.html', 'utf8');
+  assert.match(html, /data-geegle-click-forward/);
+  assert.match(html, /parent\.postMessage\(\{t:"n",u:resolved\}/);
+  assert.match(html, /new URL\(resolved\)\.origin!==new URL\(BASE\)\.origin/);
+  assert.match(html, /window\.addEventListener\("click",go,true\)/);
 });
 
 test('the bundled GUST notice still offers a way into the page', () => {

@@ -22,9 +22,11 @@ export interface ExternalFramePolicy {
   /** Value for the iframe sandbox attribute. */
   sandbox: string;
   /**
-   * False for a bundled GUST page still on Geegle's own origin: its proxy
-   * engine reads browser storage while it boots, and a sandboxed frame here
-   * has none. Serving the same file from a second origin makes this true.
+   * False for a bundled GUST page that cannot boot in an opaque frame. The
+   * Everythingle build is the exception: it carries an in-memory storage shim
+   * and an in-document click forwarder, so its catalogue works there. The other
+   * builds still expect a same-origin blob document; a second origin makes them
+   * boot, and its absence is reported honestly instead of spinning.
    */
   canBoot: boolean;
 }
@@ -72,7 +74,10 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
       remote: false,
       host: 'Bundled app',
       sandbox: BUNDLED_SANDBOX,
-      canBoot: !gust,
+      // Everythingle boots in the opaque sandbox: its build shims the storage
+      // APIs it probes and forwards catalogue clicks from inside the proxied
+      // document. The other GUST builds still need their own origin.
+      canBoot: !gust || src === EVERYTHINGLE_PATH,
     };
   }
 
@@ -85,23 +90,25 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
   return { src, remote: true, host, sandbox: REMOTE_SANDBOX, canBoot: true };
 }
 
+/** The one bundled page that boots without a second origin (Run 12.8.1). */
+export const EVERYTHINGLE_PATH = '/apps/gust/everythingle.html';
+
 /**
  * Optional second origin that hosts the four bundled GUST builds.
  *
- * GUST reads `localStorage` and IndexedDB while it boots. The player mounts
- * bundled pages in a sandboxed frame without `allow-same-origin`, so the
- * document has an opaque origin — measured: `SecurityError` on `localStorage`,
- * `IDBFactory.open` denied — and its boot stopped at "Initializing…" forever.
- * `allow-same-origin` on Geegle's own origin would hand third-party code
- * Geegle's storage and session, so that is not an option. Serving the same
- * four files from a second origin (another static site on the same build
- * output) gives them their own storage, and `allow-same-origin` there exposes
- * nothing of Geegle's.
+ * The other GUST pages read a same-origin blob document and use browser
+ * storage while they boot. The player mounts bundled pages in a sandboxed
+ * frame without `allow-same-origin`, so those documents have an opaque origin
+ * and the pages never finish booting. `allow-same-origin` on Geegle's own
+ * origin would hand third-party code Geegle's storage and session, so that is
+ * not an option. Serving the same four files from a second origin (another
+ * static site on the same build output) gives them their own storage, and
+ * `allow-same-origin` there exposes nothing of Geegle's.
  *
- * Measured with the same document on a second origin: GUST boots and mounts
- * its destination in 0.8–1.6 s. Unset (the default) keeps the bundled path
- * and the honest notice in the player; set VITE_GUST_APP_ORIGIN at build time
- * to enable the applications.
+ * Everythingle no longer needs it: its build shims storage and forwards
+ * clicks inside the proxied document. Set VITE_GUST_APP_ORIGIN at build time
+ * to enable the other three bundled applications; leave it unset and they show
+ * an honest notice instead of an endless spinner.
  */
 export const GUST_APP_ORIGIN = String(
   (import.meta as unknown as { env?: Record<string, string | undefined> }).env

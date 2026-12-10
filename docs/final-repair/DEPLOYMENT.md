@@ -1,59 +1,82 @@
 # Deployment
 
-## What production is today (measured 2026-12-05)
+Measured 2026-12-07, Run 12.8.3. No deployment, merge or production change was
+performed from this branch.
 
-- `https://bartisawesome.livops.app` answers 200 behind Caddy (`via: 1.1
-  Caddy`). Its `index.html` (2,343 B) loads `assets/index-BKhAMtQy.js`; this
-  branch's build produces `assets/index-BO5mBQiA.js`. Production therefore does
-  **not** contain this repair.
-- Production sends **no** `Cross-Origin-Opener-Policy`, `Cross-Origin-Embedder-Policy`
-  or `Cross-Origin-Resource-Policy` on `/` or on `/apps/gust/everythingle.html`.
-- `https://geegle-com-av2k.onrender.com` and `https://bartisawesome.onrender.com`
-  both answer 503, so the Render default hostname is not a second origin today.
-- `www.bartisawesome.livops.app` and `geegle.bartisawesome.livops.app` do not
-  resolve.
+## Production stays on the existing Static Site
 
-## What this branch gives the deployment
+`https://g8gkdg9rh3509290f2ljdfhvu4g5fuikwlf34590.onrender.com/` is the Render
+**Static Site** `srv-dc8ttmgm7kps73e9i3c0` on `main`, publishing `dist`. It
+predates the repair, so its live Everythingle is still broken. Deploying this
+branch to the existing service fixes it in place; no new service, URL, Node
+process or hosting cost is required.
 
-The four GUST builds need a **second origin** that serves the same
-`dist/apps/gust/*.html` files. Set `VITE_GUST_APP_ORIGIN` to that origin's URL
-at build time; the player then loads the applications from it in a frame that
-may carry `allow-same-origin` without exposing any Geegle storage, because that
-origin holds none.
+Static settings, unchanged:
 
-No response headers are required. Measured: with the shell and the GUST origin
-both sending no `Cross-Origin-*` header at all, GUST still boots and mounts its
-destination — the requirement is browser storage, not cross-origin isolation.
-Adding isolation headers was tried and reverted: they made the shell refuse
-every remote destination (`ERR_BLOCKED_BY_RESPONSE`), because a third-party
-site does not send `Cross-Origin-Resource-Policy`. With the headers gone, an
-`https://helios-browser.vercel.app/` frame loads again.
+| Setting | Value |
+| --- | --- |
+| Build | `npm install && npm run build` |
+| Publish directory | `dist` |
+| Runtime | static; no start command |
+| Environment | existing `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 
-Verified with production-shaped static servers: `npx serve dist-gust --listen
-5002` (built with `VITE_GUST_APP_ORIGIN=http://127.0.0.1:5003`) and `npx serve
-dist --listen 5003` as the second origin. See
-`docs/final-repair/APPLICATION-PERFORMANCE.md`.
+## Why a static host can work now
 
-## What the owner still has to do (infrastructure, not code)
+A static host cannot proxy `/gust-assets/*` at request time. Run 12.8.3 makes
+that path static:
 
-- Merge PR #43 and deploy it. Until then production is unchanged.
-- Create one static origin that serves `dist/` (any static host works), and set
-  `VITE_GUST_APP_ORIGIN` to it in the build environment. A second Render
-  static site from the same repository, or a second Firebase Hosting site, is
-  enough; nothing in Geegle's own configuration has to change. Smallest path
-  on Render: **New → Static Site**, same repository and branch, publish
-  directory `dist`, build command `npm ci && npm run build`; then set
-  `VITE_GUST_APP_ORIGIN` on the **main** site to that new site's URL and
-  redeploy the main site.
-- Without that second origin the player explains why at once and still offers
-  **Try anyway**, which mounts the bundled page exactly as before (measured:
-  notice at 27 ms with no iframe; after Try anyway the bundled frame mounts
-  with its opaque sandbox and the page says "Initializing…"). It does not
-  pretend the application works, and it no longer removes the interface the
-  previous build showed.
+- The real player run captured every inert asset it requested through
+  `/gust-assets`: **234 files, 5.4 MB** (SVG/PNG/WebP/GIF/MP4). They are
+  committed under `public/gust-assets` and copied to `dist` by Vite.
+- `scripts/gust-assets.json` is the captured manifest; `npm run
+  sync:gust-assets` refreshes the mirror if Everythingle adds artwork.
+- Only `image/*`, `font/*`, `audio/*` and `video/*` are mirrored. HTML and
+  JavaScript are not: a same-origin document there could read Geegle's session.
+- `public/_headers` applies to `/gust-assets/*` on Render:
+  `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`,
+  plus `nosniff` and a referrer policy.
+
+The bundled Everythingle page is still served from Geegle's origin in the
+opaque sandbox. Its storage shim, in-document click forwarder, `/gust-assets`
+paths and nested-frame compatibility are unchanged. Official Krillion remains
+the publisher's `https://krillion.cc/embed/` iframe.
+
+## Owner action
+
+Merge/deploy this branch to the existing Render Static Site. Its current build
+and publish settings do not change. Then verify:
+
+1. `/` loads the library.
+2. Everythingle shows its real 60-card catalogue and artwork.
+3. Doomscrillion and Scale of Things accept input.
+4. Official Krillion begins a round.
+5. A card returns to the catalogue and reopens.
+
+The live site is **not** fixed until that deployment happens. The separate
+production Supabase migration remains outstanding owner-approved work.
+
+## Verification performed
+
+The actual static build was served with `python3 -m http.server --directory
+dist` at `http://127.0.0.1:5094` — no Vite proxy, no Node server:
+
+- catalogue: 60 tiles, 72/73 images painted;
+- Doomscrillion: launched, **1.89 s** to usable, returned, reopened;
+- Scale of Things: launched, **1.56 s** to usable, **Lock it in**, returned, reopened;
+- missing `/gust-assets/*` returns a real 404, not the app shell;
+- official Krillion is unchanged and previously verified.
+
+This is a targeted static smoke, not a full 60-game static enumeration. The
+mirror itself was captured from the full 60-game real-player run; the full
+catalogue artifact remains proxy-backed and is not presented as static.
+
+`scripts/serve-production.mjs` remains only an optional local QA proxy; it is
+not part of production and `npm start` was removed. The old Web Service
+blueprint was deleted.
 
 ## Not done here
 
 - Nothing was deployed, merged or published from this branch.
-- No production Supabase migration was applied.
-- No hosting configuration was changed on Livops, Render, Firebase or Cloudflare.
+- No Render service, domain, DNS record or production Supabase object was
+  changed.
+- GUST Browser and Krillion Backup remain `canBoot: false` and out of scope.

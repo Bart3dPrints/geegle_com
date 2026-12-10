@@ -1,14 +1,10 @@
 // External services catalog: one stable card per application.
 //
-// Run 10C.4: the three supplied launchers and the general GUST Browser are the
-// cards, not additional copies. Each is a full GUST Browser v4.0 build
-// (AGPL-3.0) that reaches its destination through a WISP relay and renders the
-// proxied page in a blob: frame. The three destination launchers are byte-
-// identical to each other and are the supplied launcher build with its
-// fixed-destination bootstrap substituted and the overlay/token bootstrap
-// removed; the general browser is that same hardened build without a fixed
-// destination. Every card has its own image: gust.jpg, everythingle.webp,
-// clkrillion.webp and clkrillion-backup.webp.
+// Run 10C.4: the supplied launchers and the general GUST Browser are the cards,
+// not additional copies. Each is a full GUST Browser v4.0 build (AGPL-3.0).
+// Everythingle always launches its bundled GUST build (Run 12.8.1); it never
+// substitutes the official site. Every card has its own image: gust.jpg,
+// everythingle.webp, clkrillion.webp and clkrillion-backup.webp.
 //
 // Verified in Chromium on the Run 10C.4 branch:
 // - GUST Browser reached "Example Domain" via the default WISP.
@@ -21,8 +17,10 @@
 import type { GameEntry } from '../types';
 
 /**
- * Everythingle. Its card uses the site logo and launches the bundled
- * Everythingle GUST page; the direct iframe entry is intentionally gone.
+ * Everythingle. Its card uses the site logo and always launches the bundled
+ * GUST page. The build carries the compatibility it needs for Geegle's opaque
+ * player sandbox: in-memory storage, an in-document click forwarder, and the
+ * `/gust-assets` bridge for its catalogue artwork.
  */
 export const EVERYTHINGLE: GameEntry = {
   id: 'everythingle',
@@ -39,9 +37,9 @@ export const EVERYTHINGLE: GameEntry = {
   ],
   thumb: '/artwork/everythingle.webp',
   source:
-    'GUST launcher for the Everythingle site (https://everythingle.com/); bundled under AGPL-3.0 and not a direct embed',
+    'Official Everythingle site (https://everythingle.com/) through the bundled GUST launcher; the page runs in an opaque sandbox and its catalogue artwork is served through /gust-assets',
   description:
-    'Launches Everythingle through GUST’s WISP proxy. The site catalogue opens inside the opaque-origin player.',
+    'Launches the Everythingle catalogue and its games through GUST’s proxy engine.',
 };
 
 /**

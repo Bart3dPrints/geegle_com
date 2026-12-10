@@ -15,7 +15,8 @@
     "check:prod-build": "node scripts/qa/check-production-env.mjs",
     "acceptance:124": "node scripts/qa/run124-suite.mjs",
     "acceptance:125": "node scripts/qa/run125-suite.mjs",
-    "qa:apps": "node scripts/qa/serve-apps.mjs"
+    "qa:apps": "node scripts/qa/serve-apps.mjs",
+    "sync:gust-assets": "node scripts/sync-gust-assets.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",

@@ -26,6 +26,65 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:; style-src 'self' 'unsafe-inline' blob: data: https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: blob: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self' wss: ws: data: blob:; frame-src 'self' blob: data: about:; child-src 'self' blob: data:; worker-src 'self' blob: data:; media-src 'self' blob: data:;">
     <meta name="description" content="GUST: A service worker -less web browser-in-a-browser" />
     <title>Everythingle</title>
+    <script data-geegle-opaque-storage>
+    /* Geegle Run 12.8.1 compatibility shim (AGPL-3.0-or-later, see NOTICE).
+       The player mounts this page with an opaque origin and deliberately without
+       allow-same-origin. This shell reads localStorage while it boots and calls
+       indexedDB.open() before the proxied document (which already carries its
+       own shims) exists. In an opaque origin the first throws a SecurityError
+       and the second throws synchronously, so boot stops at "Initializing...".
+       Fall back to in-memory stores only when the native access throws; a real
+       top-level GUST page keeps its real storage. Nothing is shared with Geegle:
+       the page remains unable to read the parent's storage, cookies or session. */
+    (function () {
+      function memoryStore() {
+        var map = new Map();
+        return {
+          getItem: function (key) { key = String(key); return map.has(key) ? map.get(key) : null; },
+          setItem: function (key, value) { map.set(String(key), String(value)); },
+          removeItem: function (key) { map.delete(String(key)); },
+          clear: function () { map.clear(); },
+          key: function (index) { return Array.from(map.keys())[index] ?? null; },
+          get length() { return map.size; }
+        };
+      }
+      function define(name, value) {
+        try { Object.defineProperty(window, name, { value: value, configurable: true }); } catch (e) {}
+      }
+      for (const name of ['localStorage', 'sessionStorage']) {
+        try { void window[name].getItem('__geegle_storage_probe__'); }
+        catch (e) { define(name, memoryStore()); }
+      }
+      if (window.indexedDB) {
+        var fakeRequest = function () {
+          var request = { result: null, error: null, onsuccess: null, onerror: null, onupgradeneeded: null };
+          request.result = {
+            objectStoreNames: { contains: function () { return true; } },
+            createObjectStore: function () {},
+            transaction: function () { throw new Error('Storage is unavailable in this sandbox.'); },
+            close: function () {}
+          };
+          setTimeout(function () { try { if (request.onsuccess) request.onsuccess({ target: request }); } catch (e) {} }, 0);
+          return request;
+        };
+        var originalOpen = window.indexedDB.open && window.indexedDB.open.bind(window.indexedDB);
+        var originalDelete = window.indexedDB.deleteDatabase && window.indexedDB.deleteDatabase.bind(window.indexedDB);
+        try {
+          window.indexedDB.open = function (name, version) {
+            try { return originalOpen ? originalOpen(name, version) : fakeRequest(); }
+            catch (e) { return fakeRequest(); }
+          };
+          window.indexedDB.deleteDatabase = function (name) {
+            try { return originalDelete ? originalDelete(name) : fakeRequest(); }
+            catch (e) { return fakeRequest(); }
+          };
+          if (typeof window.indexedDB.databases === 'function') {
+            window.indexedDB.databases = function () { return Promise.resolve([]); };
+          }
+        } catch (e) {}
+      }
+    })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%239de5ff' d='M288 32c0 17.7 14.3 32 32 32h32c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H352c53 0 96-43 96-96s-43-96-96-96H320c-17.7 0-32 14.3-32 32zm64 352c0 17.7 14.3 32 32 32h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H384c-17.7 0-32 14.3-32 32zM128 512h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H160c17.7 0 32 14.3 32 32s-14.3 32-32 32H128c-17.7 0-32 14.3-32 32s14.3 32 32 32z'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19237,6 +19296,9 @@ _VIEWER_DL_JS +
                             } catch { ifr.removeAttribute('src'); }
                         }
                         // Relax overly-restrictive sandbox so the injected runtime can run.
+                        // This does not grant Geegle's origin: the shell itself is
+                        // sandboxed without allow-same-origin, so its origin is opaque;
+                        // the child shares only that opaque origin, never the parent app's.
                         const sandbox = ifr.getAttribute('sandbox');
                         if (sandbox !== null) {
                             const parts = new Set(sandbox.split(/\s+/).filter(Boolean));
@@ -19275,8 +19337,59 @@ _VIEWER_DL_JS +
                                 const srcset = el.getAttribute('srcset');
                                 if (srcset && !/^(data:|blob:)/i.test(srcset)) { el.removeAttribute('srcset'); el.setAttribute('data-gust-srcset', srcset); }
                             });
-                            const iBlob = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + idoc.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
-                            ifr.setAttribute('src', iBlob);
+                            // A srcdoc document inherits this page's CSP, which deliberately
+                            // does not allow the destination host. Parser-inserted script and
+                            // stylesheet URLs would be fetched directly and blocked, before
+                            // the injected runtime can proxy them. Fetch each one here and
+                            // inline it as a data/style element, so the nested game gets its
+                            // real code through the same GUST fetch path.
+                            const inlineFetch = (abs, priority) => Promise.race([
+                                queueFetch(abs, { signal: tabCtrl.signal }, priority),
+                                new Promise((_, reject) => setTimeout(() => reject(new Error('nested resource timeout')), 10_000)),
+                            ]);
+                            // Same block policy as the top-level page, plus a hard cap:
+                            // a nested document cannot turn this compatibility pass into
+                            // an unbounded fetch/inline loop.
+                            const inlineAllowed = (abs) => !(blockEnabled && shouldSkip(abs));
+                            await Promise.all([
+                                ...[...idoc.querySelectorAll('script[src]')].slice(0, 24).map(async scr => {
+                                    const src = scr.getAttribute('src');
+                                    if (!src || /^(data:|blob:)/i.test(src)) return;
+                                    try {
+                                        const abs = new URL(src, iu).href;
+                                        if (!inlineAllowed(abs)) { scr.remove(); return; }
+                                        const r = await inlineFetch(abs, PRIORITY.script);
+                                        if (!r.buf || !r.buf.byteLength || r.buf.byteLength > 4_000_000) { scr.remove(); return; }
+                                        scr.removeAttribute('integrity');
+                                        scr.removeAttribute('crossorigin');
+                                        scr.setAttribute('src', await jsBufToDataUrl(r.buf, abs));
+                                    } catch { scr.remove(); }
+                                }),
+                                ...[...idoc.querySelectorAll('link[rel~="stylesheet"][href]')].slice(0, 12).map(async link => {
+                                    const href = link.getAttribute('href');
+                                    if (!href || /^(data:|blob:)/i.test(href)) return;
+                                    try {
+                                        const abs = new URL(href, iu).href;
+                                        if (!inlineAllowed(abs)) { link.remove(); return; }
+                                        const r = await inlineFetch(abs, PRIORITY.css);
+                                        if (!r.buf || !r.buf.byteLength || r.buf.byteLength > 4_000_000) { link.remove(); return; }
+                                        const style = idoc.createElement('style');
+                                        style.textContent = new TextDecoder('utf-8').decode(new Uint8Array(r.buf));
+                                        link.replaceWith(style);
+                                    } catch { link.remove(); }
+                                }),
+                            ]);
+                            if (activeTabId !== initiatorTabId) return;
+                            // The player's frame is sandboxed without allow-same-origin, so
+                            // the shell document has an opaque origin. Chrome refuses to
+                            // navigate a nested frame to a blob: URL minted by an opaque
+                            // origin ("Not allowed to load local resource: blob:null/...").
+                            // srcdoc carries the same proxied HTML without a blob URL and
+                            // loads in the nested frame; <base> above keeps its relative
+                            // URLs on the real destination and the injected runtime still
+                            // routes every request through GUST.
+                            ifr.removeAttribute('src');
+                            ifr.setAttribute('srcdoc', "<!DOCTYPE html>\n" + idoc.documentElement.outerHTML);
                         } catch (e) {
                             try { ifr.removeAttribute('src'); } catch(_) {}   // fetch failed/timeout → blank, never a direct load
                         }
@@ -19367,6 +19480,19 @@ _VIEWER_DL_JS +
 
                     if (!tabs.find(t => t.id === initiatorTabId)) return;
 
+                    // Geegle modification (AGPL-3.0-or-later, see
+                    // docs/final-repair/GUST-LOCAL-MODIFICATIONS.md): when this
+                    // launcher is mounted in a sandboxed frame without
+                    // allow-same-origin, the blob document has an opaque origin the
+                    // launcher cannot read. Forward catalogue clicks from INSIDE the
+                    // document; the launcher's own message handler still performs the
+                    // navigation, and only same-origin destinations are forwarded.
+                    try {
+                        const __geegleForward = doc.createElement('script');
+                        __geegleForward.setAttribute('data-geegle-click-forward', '1');
+                        __geegleForward.textContent = '(function(){var BASE=' + JSON.stringify(url) + ';function go(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[data-gust-href],a[href]"):null;if(!a)return;var dest=a.getAttribute("data-gust-href")||a.getAttribute("href");if(!dest||/^(javascript:|#|mailto:|tel:)/i.test(dest))return;var resolved;try{resolved=new URL(dest,BASE).href;if(new URL(resolved).origin!==new URL(BASE).origin)return;}catch(e){return;}try{ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();}catch(e){}try{parent.postMessage({t:"n",u:resolved},"*");}catch(e){}}window.addEventListener("click",go,true);})();';
+                        doc.documentElement.appendChild(__geegleForward);
+                    } catch (e) {}
                     const finalHtml = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
                     const prevBlobUrl = frame.src;
                     const _newBlob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });

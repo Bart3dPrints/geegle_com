@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-07T02:10:29.105Z",
+  "base": "http://127.0.0.1:5092 (production-shaped local server)",
+  "integration": "official https://krillion.cc/embed/ iframe",
+  "firstOpen": true,
+  "firstBeginVisible": true,
+  "libraryCardAfterBack": true,
+  "reopened": true,
+  "reopenedBeginVisible": true,
+  "screenshot": "shots/official-krillion-reopen.png"
+}
