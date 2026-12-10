@@ -15,7 +15,7 @@ Pull request: **#52**, https://github.com/Bart3dPrints/geegle_com/pull/52
 | Typecheck | 0 errors | `npm run typecheck` |
 | Lint | 0 errors | `npm run lint` |
 | Unit tests | **569 pass, 0 skip, 0 fail** | `docs/evidence/run14/tests.log`, 79 files |
-| Production build | pass, entry **1,107.15 kB / 318,007 B gzip** | `docs/evidence/run14/build.log` |
+| Production build | pass, entry **1,133.72 kB / 318.01 kB gzip** | `docs/evidence/run14/build.log` |
 | `npm start` smoke | HTTP 200 on `127.0.0.1:5091` | live server |
 | Announcement + backgrounds | **28/28** browser checks | `docs/evidence/run14/acceptance.json` |
 | Two-account social | **66/66** checks | `docs/evidence/run14/social-final.log` |
