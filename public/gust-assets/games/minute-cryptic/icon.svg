@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Minute Cryptic Unlimited"><title>Minute Cryptic Unlimited</title>
+<defs>
+<radialGradient id="bg" cx="50%" cy="32%" r="80%"><stop offset="0" stop-color="#dff0fd"/><stop offset=".5" stop-color="#86c0ee"/><stop offset="1" stop-color="#3f78c2"/></radialGradient>
+<radialGradient id="vig" cx="50%" cy="50%" r="50%"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#ffffff"/><stop offset="1" stop-color="#e6f1fb"/></linearGradient>
+<linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd9f0"/><stop offset="1" stop-color="#f2a9dc"/></linearGradient>
+<linearGradient id="yl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset="1" stop-color="#ffdd5e"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4e9fc"/><stop offset="1" stop-color="#94c4ef"/></linearGradient>
+<linearGradient id="pen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#ffe17a"/><stop offset="1" stop-color="#f2c230"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="k"><rect x="-176" y="-160" width="352" height="320" rx="46"/></clipPath>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/><rect width="512" height="512" fill="url(#vig)"/>
+<g fill="#fff" opacity=".2"><circle cx="472" cy="38" r="80"/><circle cx="30" cy="490" r="64"/></g>
+<g fill="#fff" opacity=".9"><path d="M70 84l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M450 120l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M62 400l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g>
+<!-- card -->
+<g transform="translate(250 246) rotate(-6)">
+<rect x="-176" y="-160" width="352" height="320" rx="46" fill="#0f1a3a" opacity=".35" filter="url(#soft)" transform="translate(4 18)"/>
+<rect x="-176" y="-160" width="352" height="320" rx="46" fill="#1b2340" transform="translate(11 13)"/>
+<rect x="-176" y="-160" width="352" height="320" rx="46" fill="url(#card)" stroke="#1b2340" stroke-width="8"/>
+<g clip-path="url(#k)"><rect x="-176" y="-160" width="352" height="70" fill="url(#gloss)" opacity=".5"/></g>
+<!-- clue line 1: indicator marked pink -->
+<path d="M-26 -108h104l-3 26h-104z" fill="url(#pk)"/>
+<g fill="#1b2340"><rect x="-140" y="-112" width="96" height="16" rx="8"/><rect x="-18" y="-112" width="88" height="16" rx="8"/><rect x="92" y="-112" width="50" height="16" rx="8"/></g>
+<!-- clue line 2: fodder yellow, definition blue -->
+<path d="M-148 -60h112l-3 26h-112z" fill="url(#yl)"/>
+<path d="M30 -60h118l-3 26h-118z" fill="url(#bl)"/>
+<g fill="#1b2340"><rect x="-140" y="-64" width="98" height="16" rx="8"/><rect x="-20" y="-64" width="34" height="16" rx="8"/><rect x="38" y="-64" width="102" height="16" rx="8"/></g>
+<!-- answer grid -->
+<g stroke="#1b2340" stroke-width="7" stroke-linejoin="round">
+<path d="M-140 -6h56v62h-56q-12 0-12-12v-38q0-12 12-12z" fill="#fff"/>
+<rect x="-84" y="-6" width="56" height="62" fill="#fff"/>
+<rect x="-28" y="-6" width="56" height="62" fill="#fff"/>
+<rect x="28" y="-6" width="56" height="62" fill="url(#pk)"/>
+<path d="M84 -6h56q12 0 12 12v38q0 12-12 12h-56z" fill="#fff"/>
+</g>
+<!-- letters M E L -->
+<g fill="none" stroke="#1b2340" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-131 40v-30l13 18 13-18v30"/>
+<path d="M-46 10h-18v30h18M-64 25h14"/>
+<path d="M-8 10v30h18"/>
+</g>
+<rect x="42" y="40" width="28" height="5" rx="2.5" fill="#1b2340" opacity=".8"/>
+<!-- par dots -->
+<g transform="translate(0 102)">
+<circle cx="-75" r="11" fill="#1b2340"/><circle cx="-45" r="11" fill="#1b2340"/><circle cx="-15" r="9" fill="none" stroke="#1b2340" stroke-width="4"/><circle cx="15" r="11" fill="#cfe3f6"/><circle cx="45" r="11" fill="#cfe3f6"/><circle cx="75" r="11" fill="#cfe3f6"/>
+</g>
+</g>
+<!-- highlighter pen -->
+<g transform="translate(392 392) rotate(-40)">
+<rect x="-26" y="-92" width="52" height="150" rx="14" fill="#0f1a3a" opacity=".3" filter="url(#soft)" transform="translate(6 12)"/>
+<path d="M-14 58h28l-6 26h-16z" fill="#f7c6e8" stroke="#1b2340" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-8 84h16l-3 12h-10z" fill="#ec8fcf" stroke="#1b2340" stroke-width="5" stroke-linejoin="round"/>
+<rect x="-26" y="-92" width="52" height="150" rx="14" fill="url(#pen)" stroke="#1b2340" stroke-width="7"/>
+<rect x="-26" y="-92" width="52" height="46" rx="14" fill="#f7c6e8" stroke="#1b2340" stroke-width="7"/>
+<rect x="-14" y="-82" width="8" height="128" rx="4" fill="#fff" opacity=".6"/>
+</g>
+</svg>

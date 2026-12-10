@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="140" viewBox="0 0 400 140">
+<!-- Santa's sleigh and two reindeer; header.css flies it across the winter strip under the home games. -->
+<defs>
+  <linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0444d"/><stop offset=".6" stop-color="#c81f2c"/><stop offset="1" stop-color="#8f1420"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d99a16"/></linearGradient>
+  <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b46"/><stop offset="1" stop-color="#a81824"/></linearGradient>
+  <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e6f2"/></linearGradient>
+  <linearGradient id="deer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b47a45"/><stop offset="1" stop-color="#7d4c26"/></linearGradient>
+  <linearGradient id="deerFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c5a31"/><stop offset="1" stop-color="#5e3819"/></linearGradient>
+  <linearGradient id="sack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c79a62"/><stop offset="1" stop-color="#8a6236"/></linearGradient>
+  <radialGradient id="nose"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".5" stop-color="#ff2b3a" stop-opacity=".55"/><stop offset="1" stop-color="#ff2b3a" stop-opacity="0"/></radialGradient>
+  <g id="reindeer">
+    <!-- far legs, swinging opposite the near ones -->
+    <g><path d="M58,42 L65,52 L74,55" stroke="url(#deerFar)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="74" cy="55" r="2.6" fill="#3a2414"/>
+      <animateTransform attributeName="transform" type="rotate" values="14 58 42;-12 58 42;14 58 42" dur=".7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g>
+    <g><path d="M28,44 L20,54 L11,57" stroke="url(#deerFar)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="11" cy="57" r="2.6" fill="#3a2414"/>
+      <animateTransform attributeName="transform" type="rotate" values="-14 28 44;10 28 44;-14 28 44" dur=".7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g>
+    <!-- tail -->
+    <path d="M19,29 C12,25 12,20 16,19 C18,22 20,25 22,27 Z" fill="#f3e2c7"/>
+    <!-- body, neck and head -->
+    <path d="M18,34 C18,24 30,20 46,21 C56,21 61,22 64,24 C66,18 69,12 73,8 L81,12 C79,18 75,25 72,33 C72,40 69,44 63,46 C53,49 34,49 25,46 C20,44 18,39 18,34 Z" fill="url(#deer)"/>
+    <path d="M24,42 C34,47 52,47 62,43 C60,46 52,48 42,48 C34,48 27,46 24,42 Z" fill="#e6c79c"/>
+    <path d="M71,4 C75,0 83,1 87,5 L95,10 C97,12 96,15 93,15 L85,15 C82,17 77,16 74,13 C71,11 69,7 71,4 Z" fill="url(#deer)"/>
+    <ellipse cx="91" cy="12" rx="5" ry="3.4" fill="#e6c79c"/>
+    <path d="M74,4 C70,0 66,1 66,4 C68,6 71,6 74,6 Z" fill="#8c5a31"/>
+    <circle cx="80" cy="7" r="1.6" fill="#2a1a10"/><circle cx="80.5" cy="6.4" r=".5" fill="#fff"/>
+    <!-- antlers -->
+    <path d="M77,2 C77,-6 74,-12 68,-16 M74,-7 L69,-11 M71,-12 L68,-17 M81,2 C83,-6 87,-11 93,-14 M84,-6 L88,-11 M88,-10 L93,-11" stroke="#d6b27a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <!-- near legs -->
+    <g><path d="M62,42 L71,50 L81,49" stroke="url(#deer)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="81" cy="49" r="2.8" fill="#3a2414"/>
+      <animateTransform attributeName="transform" type="rotate" values="-12 62 42;16 62 42;-12 62 42" dur=".7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g>
+    <g><path d="M25,43 L15,50 L5,50" stroke="url(#deer)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="5" cy="50" r="2.8" fill="#3a2414"/>
+      <animateTransform attributeName="transform" type="rotate" values="12 25 43;-14 25 43;12 25 43" dur=".7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g>
+    <!-- harness with bells -->
+    <path d="M64,24 C68,31 68,39 64,45" stroke="#c81f2c" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M30,22 C29,30 29,40 31,47" stroke="#c81f2c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M31,30 L64,31" stroke="#c81f2c" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="67" cy="31" r="2.6" fill="url(#gold)"/><circle cx="67.5" cy="37.5" r="2.6" fill="url(#gold)"/><circle cx="66.5" cy="43" r="2.4" fill="url(#gold)"/>
+  </g>
+</defs>
+
+<!-- sparkle trail behind the sleigh -->
+<g fill="#ffe8a3"><animate attributeName="opacity" values="1;.35;1" dur="1s" repeatCount="indefinite"/>
+  <path d="M30,108 l1.6,4 4,1.6 -4,1.6 -1.6,4 -1.6,-4 -4,-1.6 4,-1.6 Z"/>
+  <path d="M12,96 l1.1,2.8 2.8,1.1 -2.8,1.1 -1.1,2.8 -1.1,-2.8 -2.8,-1.1 2.8,-1.1 Z" opacity=".7"/>
+  <circle cx="22" cy="118" r="1.6" fill="#fff"/><circle cx="6" cy="110" r="1.2" fill="#fff" opacity=".7"/><circle cx="42" cy="118" r="1.3" fill="#fff"/>
+</g>
+
+<!-- reins: Santa's glove to the back reindeer's harness, and traces on to the lead reindeer -->
+<g stroke="#6b4426" stroke-width="1.5" fill="none" stroke-linecap="round">
+  <path d="M142,58 C168,72 196,82 227,82"/>
+  <path d="M142,60 C168,76 198,86 228,86" opacity=".7"/>
+  <path d="M263,82 C285,80 302,74 321,68"/>
+  <path d="M263,86 C286,84 304,78 322,72" opacity=".7"/>
+</g>
+
+<!-- reindeer: back one, then the leader with the glowing red nose -->
+<g transform="translate(196 52)"><g><use href="#reindeer"/><animateTransform attributeName="transform" type="translate" values="0 1;0 -2.5;0 1" dur=".7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g></g>
+<g transform="translate(290 38)"><g>
+  <use href="#reindeer"/>
+  <circle cx="96" cy="11" r="7" fill="url(#nose)"><animate attributeName="r" values="6;9;6" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="96" cy="11" r="2.8" fill="#ff2b3a"/><circle cx="95.2" cy="10.2" r=".9" fill="#fff"/>
+  <animateTransform attributeName="transform" type="translate" values="0 -2;0 1.5;0 -2" dur=".7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+</g></g>
+
+<!-- sleigh with Santa -->
+<g transform="translate(36 26)"><g>
+  <animateTransform attributeName="transform" type="rotate" values="-1.5 70 80;1.5 70 80;-1.5 70 80" dur="1.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+  <!-- sack of presents behind Santa -->
+  <path d="M18,52 C10,34 18,16 34,16 C46,16 50,30 46,52 Z" fill="url(#sack)"/>
+  <rect x="22" y="8" width="16" height="13" rx="1.5" fill="#2fa36b" transform="rotate(-12 30 14)"/>
+  <rect x="28.5" y="8" width="3" height="13" fill="#ffd25a" transform="rotate(-12 30 14)"/>
+  <rect x="36" y="4" width="12" height="15" rx="1.5" fill="#2f9ed6" transform="rotate(10 42 12)"/>
+  <rect x="40.5" y="4" width="3" height="15" fill="#fff" transform="rotate(10 42 12)"/>
+  <path d="M22,22 C28,26 40,26 46,22" stroke="#6b4a26" stroke-width="2" fill="none"/>
+  <!-- Santa -->
+  <path d="M52,60 C50,40 58,26 72,25 C86,25 94,40 92,60 Z" fill="url(#coat)"/>
+  <rect x="53" y="46" width="39" height="6" rx="1" fill="#2b2b33"/>
+  <rect x="68" y="45" width="8" height="8" rx="1.5" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M71,25 L72,60" stroke="#fff" stroke-width="4" opacity=".9"/>
+  <circle cx="72" cy="15" r="9" fill="#f7c9a5"/>
+  <circle cx="78" cy="17" r="2.6" fill="#f29a8f" opacity=".8"/>
+  <circle cx="75" cy="12" r="1.2" fill="#2a1a10"/>
+  <path d="M62,16 C60,27 66,35 73,35 C81,35 85,27 83,16 C80,21 74,22 72,19 C70,22 65,21 62,16 Z" fill="url(#fur)"/>
+  <path d="M68,19 C71,17 74,17 77,19 C75,21 70,21 68,19 Z" fill="#fff"/>
+  <circle cx="80" cy="15.5" r="1.6" fill="#f2a88a"/>
+  <path d="M62,9 C62,-1 72,-7 82,-3 C89,0 93,6 95,13 L90,14 C89,8 85,4 81,5 C83,7 83,9 83,9 Z" fill="url(#coat)"/>
+  <rect x="61" y="6" width="23" height="6.5" rx="3.2" fill="url(#fur)"/>
+  <circle cx="94" cy="14" r="3.8" fill="url(#fur)"/>
+  <path d="M84,34 C92,36 100,35 104,32" stroke="url(#coat)" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M83,33.5 l3,6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="106" cy="32" r="4.2" fill="#2b2b33"/>
+  <!-- sleigh body -->
+  <path d="M6,26 C2,26 0,32 2,40 L8,68 C10,74 16,76 24,76 L100,76 C114,76 122,70 128,60 C132,52 136,44 142,40 C148,36 153,41 149,46 C146,49 141,48 141,45 L137,50 C132,58 124,62 114,62 L36,62 L32,32 C31,28 26,25 20,25 Z" fill="url(#sl)"/>
+  <path d="M20,25 C26,25 31,28 32,32 L36,62 L114,62 C124,62 132,58 137,50 L141,45 C141,48 146,49 149,46 C153,41 148,36 142,40" stroke="url(#gold)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14,44 C30,40 34,52 22,58 M50,68 C70,64 92,64 112,68" stroke="#ffd25a" stroke-width="1.6" fill="none" opacity=".75" stroke-linecap="round"/>
+  <path d="M10,70 C30,73 60,73 88,72" stroke="#fff" stroke-width="2" opacity=".25" fill="none" stroke-linecap="round"/>
+  <!-- runners -->
+  <path d="M0,88 L112,88 C126,88 134,82 136,74 C137,70 133,68 131,71" stroke="url(#gold)" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <path d="M26,76 V88 M88,76 V88" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+</g></g>
+</svg>

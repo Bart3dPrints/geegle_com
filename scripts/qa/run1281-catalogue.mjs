@@ -31,6 +31,7 @@ const base = remote || 'http://127.0.0.1:5099';
 const evidence = path.resolve(process.env.EVIDENCE_DIR ?? 'docs/final-repair/evidence/run1281');
 const shots = path.join(evidence, 'shots');
 const timeout = Number(process.env.GAME_TIMEOUT ?? 20_000);
+const capturedAssets = new Map();
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -58,6 +59,9 @@ function proxy(req, res) {
     },
     (answer) => {
       const headers = { ...answer.headers };
+      const assetPath = (req.url ?? '').replace(/^\/gust-assets/, '');
+      const assetType = String(answer.headers['content-type'] ?? '').toLowerCase();
+      if (/^(image|font|audio|video)\//.test(assetType)) capturedAssets.set(assetPath, assetType);
       delete headers['content-encoding'];
       delete headers['transfer-encoding'];
       res.writeHead(answer.statusCode ?? 502, headers);
@@ -571,6 +575,7 @@ try {
 } finally {
   await mkdir(evidence, { recursive: true }).catch(() => {});
   await writeFile(path.join(evidence, 'catalogue.json'), JSON.stringify(report, null, 2)).catch(() => {});
+  await writeFile('/tmp/gust-assets-captured.json', JSON.stringify([...capturedAssets], null, 2)).catch(() => {});
   await browser.close();
   server?.close();
 }
