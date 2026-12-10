@@ -1,12 +1,21 @@
 # Run 14 — final completion report
 
 Branch: `run14/final-completion`, based on the verified Web Service release
-`cd7043caeef632dc58123d5982508c6b06dcaacf`. The checkout that was open at the
-start (`d9d5c64`, PR #51) is not the base: that branch deletes `npm start` and
-`render.yaml`. Nothing was merged, deployed or written to production.
+`cd7043caeef632dc58123d5982508c6b06dcaacf`. PR #51 was later merged into
+`main` by mistake (`9bef0b2`); this branch merged that main and restored
+`npm start`, `render.yaml` and the Web Service deployment files. The Run 14
+work below is unchanged. Run 14 itself merged nothing and wrote nothing to
+production.
 
 Pull request: **#52**, https://github.com/Bart3dPrints/geegle_com/pull/52
-(target `main`, no merge). PR #51 has a superseded comment.
+(target `main`, no merge). PR #51 is merged into main; PR #52 restores the
+Web Service path on top of it.
+
+Post-merge verification: `bun test tests` -> **570 pass, 0 fail**; build exit
+0, entry 1,133.72 kB / 318.00 kB gzip; `npm start` HTTP 200 on
+`127.0.0.1:5092` (5091 was already occupied by an older server). The restored
+`render.yaml`, `README.md`, `docs/final-repair/DEPLOYMENT.md` and
+`docs/final-repair/RUN1281.md` match `origin/web-service-release`.
 
 ## Final result
 

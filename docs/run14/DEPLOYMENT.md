@@ -1,8 +1,9 @@
 # Run 14 deployment instructions (owner action)
 
-The selected architecture is the **Render Web Service**. The static-only attempt
-(PR #51) is not used. This branch keeps `npm start`, `render.yaml`, `Procfile`
-and the fixed `/gust-assets/*` proxy.
+The selected architecture is the **Render Web Service**. PR #51 is now merged
+into `main`, but its static-only path is not the deployment target. This branch
+merged `main` and keeps `npm start`, `render.yaml`, `Procfile` and the fixed
+`/gust-assets/*` proxy.
 
 ## What is in the candidate
 

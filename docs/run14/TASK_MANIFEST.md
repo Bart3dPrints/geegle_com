@@ -4,14 +4,15 @@ Base: `run14/final-completion`, created at the verified Web Service release
 `cd7043caeef632dc58123d5982508c6b06dcaacf` (identical to
 `origin/web-service-release`). The checkout that was open when the run started
 was the head of PR #51 (`d9d5c64`), which removes `npm start` and `render.yaml`.
-Those two commits are **not** part of this branch.
+PR #51 was later merged into `main`; this branch merged `main` (`9bef0b2`) and
+restored those Web Service files. The Run 14 work is unchanged.
 
 Status vocabulary: **VERIFIED** (evidence in this run), **IMPLEMENTED BUT
 UNVERIFIED**, **BLOCKED**, **NOT STARTED**, **CANCELED BY OWNER**.
 
 | # | Requirement | Status | Evidence / reason |
 |---|---|---|---|
-| 1 | Preserve the working Web Service website | VERIFIED (source) | `npm start` -> `scripts/serve-production.mjs`, `render.yaml`, `Procfile`, 60 Everythingle games and the official Krillion embed are present at the base commit. No static-only change was carried over. |
+| 1 | Preserve the working Web Service website | VERIFIED (source) | `npm start` -> `scripts/serve-production.mjs`, `render.yaml`, `Procfile`, 60 Everythingle games and the official Krillion embed are present. PR #51's static mirror is kept, but it is not the production path. |
 | 2 | Recover unfinished work into one manifest | VERIFIED | This file, plus `docs/final-repair/REQUIREMENTS.md` and `RELEASE_BACKLOG.md`. |
 | 3 | Owner announcement | VERIFIED | `src/components/OwnerAnnouncement.tsx`, `src/lib/ownerAnnouncement.ts`, 28/28 browser checks incl. exact copy, both dismissal scopes, 390 px, Escape and one-dialog rule (`docs/evidence/run14/acceptance.json`). |
 | 4 | Six interactive backgrounds | VERIFIED | `backgroundRenderer.ts` upgraded with a secondary colour and new compositions. Renderer harness: shared controls true for all six presets, `cursorHonest: true`, still frame stable, 12 screenshots. |
