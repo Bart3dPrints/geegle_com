@@ -310,5 +310,21 @@ export async function probeBackgroundApp(browser, appUrl, outDir = 'docs/evidenc
   await reduced.context.close();
 
   result.errors = [...new Set(result.errors)].slice(0, 12);
+  result.ok = Boolean(
+    result.enabledCanvases === 1
+    && result.drawsPerSecond >= 20 && result.drawsPerSecond <= 35
+    && result.longTasks === 0
+    && result.settingsPause?.paused
+    && result.settingsPause.draws === 0
+    && result.settingsPause.hashStable
+    && result.settingsPause.resumedDraws > 0
+    && result.gamePause?.player && result.gamePause.paused
+    && result.gamePause.draws === 0 && result.gamePause.hashStable
+    && result.hiddenTab?.visibility === 'hidden'
+    && result.hiddenTab.draws === 0 && result.hiddenTab.raf === 0
+    && result.hiddenTab.hashStable && result.hiddenTab.resumedDraws > 0
+    && result.reducedMotion?.still
+    && result.reducedMotion.draws === 0 && result.reducedMotion.hashStable,
+  );
   return result;
 }

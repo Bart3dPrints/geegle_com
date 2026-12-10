@@ -21,7 +21,7 @@ Pull request: **#52**, https://github.com/Bart3dPrints/geegle_com/pull/52
 | Two-account social | **66/66** checks | `docs/evidence/run14/social-final.log` |
 | Four viewports | 4/4, no overflow, 0 console errors | `docs/evidence/run14/viewports.json` |
 | Background renderer | six presets, shared controls, 4x throttle, 12 screenshots | `docs/evidence/run14/backgrounds.json` |
-| Background in the app | 30.0 draws/s, 0 long tasks, 18 MB heap, all pause states | `docs/evidence/run14/backgrounds.json` |
+| Background in the app | 30.5 draws/s, 0 long tasks, 18 MB heap, all pause states | `docs/evidence/run14/backgrounds.json` |
 | Latency | landing 104 ms, landing search to usable library 3,896 ms, settings 115 ms, app heap 14 MB | `docs/evidence/run14/performance.json` |
 
 The clean build contains no local Supabase URL (`grep` for `127.0.0.1:56421`
@@ -76,7 +76,7 @@ hash is unchanged. It also confirms one animated canvas at a time and no second
 canvas after preset switches.
 
 Draw time is **0.01–0.26 ms** per frame at 1366x768 DPR 1.5, and **0.03–1.3 ms**
-with the page throttled to 4x CPU. In the built app the page layer drew **30.0
+with the page throttled to 4x CPU. In the built app the page layer drew **30.5
 frames/s** — its 30 fps cap — while the browser ran at 60.4 frames/s. The same
 2-second window had **0 long tasks** and an **18 MB** JS heap.
 

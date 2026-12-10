@@ -396,4 +396,7 @@ const report = {
 };
 await writeFile(resolve(outDir, '..', 'backgrounds.json'), `${JSON.stringify(report, null, 2)}\n`);
 console.log(JSON.stringify(report, null, 2));
+// A recorded app-probe failure must fail the harness, not look like a pass in
+// CI just because the renderer half succeeded.
+if (!appProbe.ok) process.exitCode = 1;
 await browser.close();

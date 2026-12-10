@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T01:21:19.008Z",
+  "generatedAt": "2026-12-10T01:22:35.592Z",
   "surface": {
     "width": 960,
     "height": 540,
@@ -13,7 +13,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.19,
+      "averageDrawMs": 0.11,
       "frames": 24
     },
     {
@@ -31,7 +31,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.14,
+      "averageDrawMs": 0.12,
       "frames": 24
     },
     {
@@ -49,7 +49,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.1,
+      "averageDrawMs": 0.13,
       "frames": 24
     },
     {
@@ -58,7 +58,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.07,
+      "averageDrawMs": 0.06,
       "frames": 24
     },
     {
@@ -85,7 +85,7 @@
       "width": 960,
       "height": 540,
       "dpr": 1.5,
-      "averageDrawMs": 0.08,
+      "averageDrawMs": 0.09,
       "frames": 24
     },
     {
@@ -124,7 +124,7 @@
       "dpr": 1.5,
       "warmupFrames": 6,
       "frames": 60,
-      "averageDrawMs": 0.06
+      "averageDrawMs": 0.04
     },
     {
       "preset": "aurora",
@@ -160,7 +160,7 @@
       "dpr": 1.5,
       "warmupFrames": 6,
       "frames": 60,
-      "averageDrawMs": 0.08
+      "averageDrawMs": 0.06
     },
     {
       "preset": "static",
@@ -248,17 +248,17 @@
     {
       "preset": "particles",
       "frames": 30,
-      "averageDrawMs": 0.15
+      "averageDrawMs": 0.14
     },
     {
       "preset": "aurora",
       "frames": 30,
-      "averageDrawMs": 0.19
+      "averageDrawMs": 0.15
     },
     {
       "preset": "contour",
       "frames": 30,
-      "averageDrawMs": 0.23
+      "averageDrawMs": 0.21
     },
     {
       "preset": "grid",
@@ -273,13 +273,13 @@
     {
       "preset": "static",
       "frames": 1,
-      "averageDrawMs": 0.9
+      "averageDrawMs": 0.6
     }
   ],
   "runtime": {
-    "seconds": 2.02,
+    "seconds": 2,
     "frames": 122,
-    "fps": 60.5,
+    "fps": 61,
     "longTasks": 0,
     "heapMb": 87,
     "note": "renderer-only rAF loop; the app caps its library layer at 30 fps"
@@ -293,7 +293,7 @@
     "preset": "particles",
     "enabledCanvases": 1,
     "seconds": 2,
-    "drawsPerSecond": 30,
+    "drawsPerSecond": 30.5,
     "rafPerSecond": 60.4,
     "longTasks": 0,
     "heapMb": 18,
@@ -327,7 +327,8 @@
       "still": true,
       "draws": 0,
       "hashStable": true
-    }
+    },
+    "ok": true
   },
   "outDir": "/Users/hobartwang/.config/freebuff-desktop/cloud-projects/4fba871ff6eea7c6a7b0e69e67a9d3dc09eb30c8dddb64dd8aeb827f9d3f908d/docs/evidence/run14/backgrounds",
   "shots": [
