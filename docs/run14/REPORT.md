@@ -21,6 +21,7 @@ Pull request: **#52**, https://github.com/Bart3dPrints/geegle_com/pull/52
 | Two-account social | **66/66** checks | `docs/evidence/run14/social-final.log` |
 | Four viewports | 4/4, no overflow, 0 console errors | `docs/evidence/run14/viewports.json` |
 | Background renderer | six presets, shared controls, 4x throttle, 12 screenshots | `docs/evidence/run14/backgrounds.json` |
+| Background in the app | 30.0 draws/s, 0 long tasks, 18 MB heap, all pause states | `docs/evidence/run14/backgrounds.json` |
 | Latency | landing 104 ms, landing search to usable library 3,896 ms, settings 115 ms, app heap 14 MB | `docs/evidence/run14/performance.json` |
 
 The clean build contains no local Supabase URL (`grep` for `127.0.0.1:56421`
@@ -75,11 +76,20 @@ hash is unchanged. It also confirms one animated canvas at a time and no second
 canvas after preset switches.
 
 Draw time is **0.01–0.26 ms** per frame at 1366x768 DPR 1.5, and **0.03–1.3 ms**
-with the page throttled to 4x CPU. A two-second renderer loop ran at 60.8 fps
-with zero long tasks; that is the renderer's ceiling, not the app's 30 fps cap.
-The still frame is byte-stable for all six presets, which is what reduced motion
-and weak devices display. Twelve light/dark screenshots are in
-`docs/evidence/run14/backgrounds/`.
+with the page throttled to 4x CPU. In the built app the page layer drew **30.0
+frames/s** — its 30 fps cap — while the browser ran at 60.4 frames/s. The same
+2-second window had **0 long tasks** and an **18 MB** JS heap.
+
+Opening Settings stopped the layer: **0 draws** in 0.7 s with identical pixels,
+and closing it resumed 15 draws in 0.5 s. Opening a real game player stopped it
+the same way. A hidden-tab visibility change stopped both draws and rAF
+(**0 draws, 0 rAF**) and returning to the tab resumed 15 draws in 0.5 s. With
+reduced motion the layer is still (0 draws, identical pixels). Headless Chromium
+does not hide a background page: the DevTools method failed with
+`Protocol error (Emulation.setPageVisibilityOverride): ... wasn't found`. The
+hidden state was therefore emulated with the same `visibilitychange` event the
+browser sends (`method: "synthetic"`), not a real second window. Twelve
+light/dark screenshots are in `docs/evidence/run14/backgrounds/`.
 
 One real crash was found in the browser and fixed: the particle link renderer
 called `this.color` unbound (`Cannot read properties of undefined (reading
@@ -105,11 +115,40 @@ has the same gap, much larger (6 migrations; see below), so the frontend and
 database must ship together.
 
 Library, collection, rating, notes, favorites, recent and queue behaviour is
-covered by the passing unit contracts. A live Everythingle 60-game
-re-enumeration and a fresh cloud-save gameplay round trip were **not** re-run in
-this session; the Run 12.8.2 60/60 artefact is preserved and not re-claimed.
+covered by the passing unit contracts. A full 60-game re-enumeration and a fresh
+cloud-save gameplay round trip were **not** re-run in this session; the Run
+12.8.2 60/60 artefact is preserved and not re-claimed.
 The four-viewport sweep checks the library and settings for overflow at
 1440x900, 1366x768, 1024x600 and 390x844; all pass with zero console errors.
+
+## Live applications
+
+`npm run qa:apps` built the bridge bundle and served the shell on 5006 and the
+second GUST origin on 5007; both answered 200. It is a local QA environment, not
+a test suite (`docs/evidence/run14/apps/qa-apps.log`).
+
+On the built app served by `npm start` (port 5091):
+
+- **Doomscrillion** launched in 382 ms, took real text input after a button,
+  changed state, returned to the catalogue and reopened. Screenshot:
+  `docs/evidence/run14/apps/everythingle/shots/08-Doomscrillion.png`.
+- **Scale of Things** launched in 200 ms, accepted a real button input, changed
+  state, returned and reopened. Screenshot:
+  `docs/evidence/run14/apps/everythingle/shots/42-Scale of Things.png`.
+  The focused catalogue record is `everythingle/catalogue.json`: 2 tested,
+  2 playable, 2 returned, 2 reopened.
+- **Official Krillion** passed 5/5: the `https://krillion.cc/embed/` frame opened
+  from the real Apps card, the home screen rendered, BEGIN DESCENT started a
+  dive, typing `pizza` returned the game's own verdict
+  (`“pizza”: no echo. try again`), and Back to library returned to the Apps
+  grid with 6 cards. The home screen took 36.1 s on this network; that is a
+  network wait, not a renderer measurement. Results and two screenshots:
+  `docs/evidence/run14/apps/krillion-live.json`, `krillion-home.png`,
+  `krillion-answered.png`.
+
+One 404 for `/js/main.js` appeared when a bundled game player opened. The player
+still rendered and played. Many bundled game HTML files reference that common
+path; the missing file is pre-existing and was not introduced by Run 14.
 
 ## Latency
 
@@ -153,14 +192,14 @@ env vars are in `docs/run14/DEPLOYMENT.md`.
 ## Not verified / limits
 
 - No production migration, backup or deploy. Owner approval is required.
-- No full 60-game playthrough or official Krillion round in this session. The
-  prior Run 12.8.2 evidence stands as previous verification only.
+- No full 60-game playthrough. Only Doomscrillion and Scale of Things were
+  exercised live; the Run 12.8.2 60/60 evidence stands as previous verification.
 - No new in-game cloud-save write/restore. Account sign-in, switching and data
   isolation were verified in the 66/66 run.
 - Physical low-end hardware and real mobile devices were not tested. The 4x
   CPU throttle covers the renderer on a constrained main thread, and the still
-  frame covers reduced motion and weak devices. Hidden-tab and game pause were
-  verified in Run 10D and are unchanged, but were not re-measured this run.
+  frame covers reduced motion and weak devices. Hidden-tab was emulated with the
+  standard visibility event; a real second browser window was not used.
 - The local Realtime container needed a manual network alias and the missing
   migrations; a normal `supabase start` may not reproduce that state.
 

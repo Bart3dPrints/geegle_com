@@ -23,9 +23,12 @@ const args = process.argv.slice(2);
 const remote = args.find((arg) => arg.startsWith('--url='))?.slice(6) ?? '';
 const limit = Number(process.env.LIMIT ?? 0);
 const startAt = Number(process.env.START ?? 0);
+// A focused rerun can name the games it needs without touching the committed
+// 60-game evidence: ONLY='Doomscrillion|Scale of Things'.
+const only = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;
 const root = path.resolve('dist');
 const base = remote || 'http://127.0.0.1:5099';
-const evidence = path.join('docs/final-repair/evidence/run1281');
+const evidence = path.resolve(process.env.EVIDENCE_DIR ?? 'docs/final-repair/evidence/run1281');
 const shots = path.join(evidence, 'shots');
 const timeout = Number(process.env.GAME_TIMEOUT ?? 20_000);
 const types = {
@@ -435,9 +438,12 @@ try {
   };
   const failuresBefore = pageErrors.length + failedRequests.length;
   const end = limit ? Math.min(listed.length, startAt + limit) : listed.length;
+  const targets = listed
+    .map((tile, index) => ({ tile, index }))
+    .filter(({ tile, index }) => (!only || only.test(tile.name))
+      && (!limit || (index >= startAt && index < end)));
 
-  for (let index = startAt; index < end; index += 1) {
-    const tile = listed[index];
+  for (const { tile, index } of targets) {
     const slug = tile.name || tile.href.replace(/^https?:\/\/[^/]+\//, '').replace(/\/$/, '').replace(/\W+/g, '-');
     const record = {
       index,

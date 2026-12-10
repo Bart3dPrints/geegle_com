@@ -10,6 +10,7 @@
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { probeBackgroundApp } from './run14-app-probe.mjs';
 
 const devUrl = process.argv[2] || 'http://127.0.0.1:57123/';
 const outDir = resolve(process.argv[3] || 'docs/evidence/run10/backgrounds');
@@ -362,6 +363,16 @@ const runtime = await page.evaluate(async () => {
   };
 });
 
+// Real app behaviour: the renderer numbers above are useful, but the plan also
+// needs the layer's draw rate, pause rules, hidden tab and reduced motion in
+// the built product. A failure here is recorded, not hidden.
+let appProbe;
+try {
+  appProbe = await probeBackgroundApp(browser, process.env.APP_URL || 'http://127.0.0.1:5091/', outDir);
+} catch (error) {
+  appProbe = { error: String(error?.message ?? error).slice(0, 500) };
+}
+
 const { writeFile } = await import('node:fs/promises');
 const shots = await page.evaluate(() => {
   const entries = Object.entries(window.__shots || {});
@@ -379,6 +390,7 @@ const report = {
   ...data,
   throttled4x: throttled,
   runtime,
+  app: appProbe,
   outDir,
   shots: shots.map((shot) => shot.name),
 };
