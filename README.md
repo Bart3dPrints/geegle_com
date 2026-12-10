@@ -59,13 +59,14 @@ RPC without updating and testing the client and schema together.
 
 - Production website: `https://g8gkdg9rh3509290f2ljdfhvu4g5fuikwlf34590.onrender.com/`
   (existing Render Static Site `srv-dc8ttmgm7kps73e9i3c0`, branch `main`).
-  It predates the repair; deploying this branch fixes it in place.
-- The repair stays on the existing **Render Static Site**: build
-  `npm install && npm run build`, publish `dist`. No Node start command,
-  server, new service or extra hosting cost is required.
-- The 234 inert Everythingle assets needed by `/gust-assets/*` are captured in
-  `public/gust-assets` and committed; Vite copies them into `dist`.
-  `public/_headers` gives them a sandboxing CSP and `nosniff` on Render.
+  It predates the repair and cannot serve `/gust-assets`.
+- The Repair candidate needs a **Node Web Service**, not a static site:
+  - Build: `npm ci && npm run build`
+  - Start: `npm start` (`node scripts/serve-production.mjs`)
+  - Environment: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+  - `render.yaml` contains the same settings as a Render Blueprint.
+- Static text and JS are gzipped (`everythingle.html`: 3.76 MB raw → 1.23 MB
+  compressed). `/gust-assets/*` is proxied only to the fixed upstream `everythingle.com`;
   Everythingle's GUST build boots in the opaque player without a second origin.
   GUST Browser and Krillion Backup still need one and remain behind their
   notice. See `docs/final-repair/DEPLOYMENT.md`.
