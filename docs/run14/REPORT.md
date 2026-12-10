@@ -5,6 +5,9 @@ Branch: `run14/final-completion`, based on the verified Web Service release
 start (`d9d5c64`, PR #51) is not the base: that branch deletes `npm start` and
 `render.yaml`. Nothing was merged, deployed or written to production.
 
+Pull request: **#52**, https://github.com/Bart3dPrints/geegle_com/pull/52
+(target `main`, no merge). PR #51 has a superseded comment.
+
 ## Final result
 
 | Gate | Result | Evidence |
@@ -162,4 +165,5 @@ the request-time proxy is already fixed and same-origin, so the mirror is
 redundant. Its `public/_headers` file is inert on Render Web Services. The only
 idea worth keeping, a sandbox CSP on proxied assets, is not required for this
 candidate. PR #51 can be closed as superseded by this branch once the owner
-reviews the Run 14 PR. This run did not merge or close it.
+reviews the Run 14 PR. This run did not merge or close it. The superseded
+comment is at https://github.com/Bart3dPrints/geegle_com/pull/51#issuecomment-7571019460.
