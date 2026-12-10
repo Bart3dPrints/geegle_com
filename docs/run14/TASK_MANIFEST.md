@@ -1,0 +1,43 @@
+# Run 14 — consolidated task manifest
+
+Base: `run14/final-completion`, created at the verified Web Service release
+`cd7043caeef632dc58123d5982508c6b06dcaacf` (identical to
+`origin/web-service-release`). The checkout that was open when the run started
+was the head of PR #51 (`d9d5c64`), which removes `npm start` and `render.yaml`.
+Those two commits are **not** part of this branch.
+
+Status vocabulary: **VERIFIED** (evidence in this run), **IMPLEMENTED BUT
+UNVERIFIED**, **BLOCKED**, **NOT STARTED**, **CANCELED BY OWNER**.
+
+| # | Requirement | Status | Evidence / reason |
+|---|---|---|---|
+| 1 | Preserve the working Web Service website | VERIFIED (source) | `npm start` -> `scripts/serve-production.mjs`, `render.yaml`, `Procfile`, 60 Everythingle games and the official Krillion embed are present at the base commit. No static-only change was carried over. |
+| 2 | Recover unfinished work into one manifest | VERIFIED | This file, plus `docs/final-repair/REQUIREMENTS.md` and `RELEASE_BACKLOG.md`. |
+| 3 | Owner announcement | VERIFIED | `src/components/OwnerAnnouncement.tsx`, `src/lib/ownerAnnouncement.ts`, 28/28 browser checks incl. exact copy, both dismissal scopes, 390 px, Escape and one-dialog rule (`docs/evidence/run14/acceptance.json`). |
+| 4 | Six interactive backgrounds | VERIFIED | `backgroundRenderer.ts` upgraded with a secondary colour and new compositions. Renderer harness: all controls true for all six presets, `cursorHonest: true`, 12 screenshots. |
+| 5 | Background customization | VERIFIED | Primary/secondary colour pickers and HEX fields, speed, intensity, density, cursor, opacity, reset. Secondary HEX reached the saved appearance; card styling unchanged (`acceptance.json`). |
+| 6 | Background performance | VERIFIED (desktop Chromium) | Average draw 0.01–0.26 ms at 1366x768 DPR 1.5, 60 frames after warm-up (`docs/evidence/run14/backgrounds.json`). Still-frame and pause rules from Run 10D are unchanged. Physical low-end hardware is not measured. |
+| 7 | Friends, chat, notifications | VERIFIED | Two real browser contexts on the isolated stack: **66/66** checks passed, 0 skipped, including presence, friend acceptance on both sides, live online dots, manager removal with reason history, groups and blocking (`docs/evidence/run14/social-final.log`). The local database had only migration 0021 recorded; applying 0022–0030 to that isolated database fixed the earlier failures. No product code was changed for this. |
+| 8 | Library and catalogue | PARTIAL | `bun test tests` passes all catalogue/search/collection/rating contracts. Four-viewport sweep at 1440x900, 1366x768, 1024x600 and 390x844: no overflow, settings reachable, 0 console errors (`docs/evidence/run14/viewports.json`). Real Everythingle cards and official Krillion were not re-enumerated this run; the Run 12.8.2 60/60 artifact is preserved and not re-claimed. |
+| 9 | Accounts and cloud saves | PARTIAL | Two disposable accounts signed in, switched and stayed isolated through the real dialog (66/66 run). A real in-game cloud-save round trip was not re-run this run; earlier Run 9.2/10C evidence stands as previous verification only. |
+| 10 | Appearance and settings | VERIFIED (backgrounds) | New background controls verified; existing 22 themes, day/night, clock, startup toggle and tutorial untouched by this diff. |
+| 11 | Application and game regression | NOT RE-RUN | No launch was re-enumerated. The base commit is the Run 12.8.2 Web Service release, which verified 60/60 Everythingle games and official Krillion. |
+| 12 | Fix existing bugs | VERIFIED (found + fixed) | A detached `this` in the particle link renderer crashed the page on first frame; fixed and re-tested. The announcement covered Chat and blocked moderation; it now closes for the session on Chat/game entry. Both were reproduced in the real app. |
+| 13 | Reduce repository size | PARTIAL | 1,714.8 MB tracked, 1.5 GB of it `public/games`; git pack 1.6 GB. The two largest duplicate files are intentional catalogue entries (`duplicateOf`), so they stay. Two stale local worktrees (6.5 GB) were clean and already merged and were removed; `.gitignore` now excludes worktrees. No history rewrite. |
+| 14 | Production database compatibility | BLOCKED (owner action) | Read-only production check: 18 `geegle_*` tables, 37 `geegle_*` functions, 6 recorded migrations, RLS on all 40 public tables. The chain expects 45/180/30. Nothing was applied. Runbook: `docs/run14/PRODUCTION_DB.md`. |
+| 15 | Performance optimization | VERIFIED (measured) | Production bundle entry 1,107.15 kB / 318,007 B gzip. Median cold load: landing 104 ms, library entry 3,896 ms, Settings 115 ms, heap 14 MB (`docs/evidence/run14/performance.json`). Background draw 0.01–0.26 ms. Library entry is the slowest step; no speedup is claimed for it. |
+| 16 | Execution strategy | VERIFIED (honest) | Work was done as sequential packages in one session; no parallel subagents are claimed. |
+| 17 | Completion contract | VERIFIED | Every claim above names a command or a file. Unverified items say so. |
+| 18 | Final verification | VERIFIED (local) | Typecheck 0, lint 0 errors, **569 unit tests pass / 0 skip / 0 fail**, production build exit 0 with no QA URL in the bundle, `npm start` smoke 200, 28/28 announcement/background checks, 66/66 two-account checks, 4/4 viewports, 0 console errors. Production deployment is not claimed. |
+| 19 | Delivery | PENDING | `run14/final-completion` is ready. Push and one PR against `main` follow the final commit; PR #51 is reported as superseded. Nothing will be merged or deployed. |
+
+## Owner decisions preserved
+
+Soundboard, Xylora, Bull-33 shells, the layout editor, inactivity deletion and
+the GUST Patcher stay canceled. The YouTube assignment stays paused. Chat,
+notifications and friends stay present until the owner decides.
+
+## Not restored
+
+- No production migration, no deployment, no force-push.
+- No new hosting service: the selected Render Web Service stays.

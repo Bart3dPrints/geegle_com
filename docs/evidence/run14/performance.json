@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-10T00:36:19.657Z",
+  "baseUrl": "http://127.0.0.1:5091",
+  "viewport": "1440x900",
+  "samples": {
+    "libraryEntryMs": [
+      3896,
+      3930,
+      3866
+    ],
+    "settingsOpenMs": [
+      81,
+      118,
+      115
+    ],
+    "usedHeapMb": 14,
+    "landingMs": [
+      220,
+      104,
+      102
+    ]
+  },
+  "median": {
+    "landingMs": 104,
+    "libraryEntryMs": 3896,
+    "settingsOpenMs": 115
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-12-10T00:12:00.065Z",
+  "baseUrl": "http://127.0.0.1:5091",
+  "passed": 28,
+  "failed": 0,
+  "results": [
+    {
+      "name": "landing page does not show the owner announcement",
+      "ok": true
+    },
+    {
+      "name": "owner copy is exact",
+      "ok": true,
+      "detail": "\"hi guys :) if ygs arent gonna use chat n\""
+    },
+    {
+      "name": "no heading, title or icon in the dialog",
+      "ok": true,
+      "detail": "1 svg (the close cross)"
+    },
+    {
+      "name": "Close and Never show again are present",
+      "ok": true
+    },
+    {
+      "name": "only one dialog is open",
+      "ok": true,
+      "detail": "1 dialogs"
+    },
+    {
+      "name": "Close receives focus when the dialog opens",
+      "ok": true,
+      "detail": "Close"
+    },
+    {
+      "name": "Escape closes the announcement",
+      "ok": true
+    },
+    {
+      "name": "Close is stored for this tab session",
+      "ok": true,
+      "detail": "geegle-owner-announcement-session:owner-2026-12"
+    },
+    {
+      "name": "Close survives a reload in the same tab",
+      "ok": true
+    },
+    {
+      "name": "a new tab shows the announcement again (session scope)",
+      "ok": true
+    },
+    {
+      "name": "Never show again writes the versioned browser preference",
+      "ok": true,
+      "detail": "geegle-owner-announcement:owner-2026-12"
+    },
+    {
+      "name": "Never show again survives a reload",
+      "ok": true
+    },
+    {
+      "name": "the background switch turns on",
+      "ok": true
+    },
+    {
+      "name": "enabling the background runs exactly one animated canvas",
+      "ok": true,
+      "detail": "1 animated canvases"
+    },
+    {
+      "name": "the library layer pauses while the settings preview is open",
+      "ok": true
+    },
+    {
+      "name": "the live preview is the real component",
+      "ok": true
+    },
+    {
+      "name": "Particle Network switches the live layer",
+      "ok": true
+    },
+    {
+      "name": "Aurora switches the live layer",
+      "ok": true
+    },
+    {
+      "name": "Contour Waves switches the live layer",
+      "ok": true
+    },
+    {
+      "name": "Interactive Grid switches the live layer",
+      "ok": true
+    },
+    {
+      "name": "Starfield switches the live layer",
+      "ok": true
+    },
+    {
+      "name": "Static switches the live layer",
+      "ok": true
+    },
+    {
+      "name": "switching presets never runs two animated canvases",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "the secondary HEX reaches the saved appearance",
+      "ok": true,
+      "detail": "\"#f59e0b\""
+    },
+    {
+      "name": "colour changes do not rewrite game-card styling",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "the announcement fits a 390 px screen",
+      "ok": true,
+      "detail": "363 px"
+    },
+    {
+      "name": "both buttons are visible on a small screen",
+      "ok": true
+    },
+    {
+      "name": "Escape works on the small screen",
+      "ok": true
+    }
+  ],
+  "consoleErrors": []
+}

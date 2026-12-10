@@ -1,0 +1,73 @@
+# Run 14 deployment instructions (owner action)
+
+The selected architecture is the **Render Web Service**. The static-only attempt
+(PR #51) is not used. This branch keeps `npm start`, `render.yaml`, `Procfile`
+and the fixed `/gust-assets/*` proxy.
+
+## What is in the candidate
+
+- Everythingle and its 60 playable games through the bundled GUST player.
+- Official Krillion through the publisher's `https://krillion.cc/embed/` iframe.
+  It is never described as GUST.
+- The six interactive backgrounds with primary/secondary colours.
+- The owner announcement.
+- No database migration and no production write.
+
+## Local production-shaped test
+
+```bash
+npm ci
+npm run build
+PORT=5091 HOST=127.0.0.1 npm start
+# open http://127.0.0.1:5091/
+```
+
+`npm start` serves `dist` and proxies only `/gust-assets/*` to
+`https://everythingle.com/`. It binds `0.0.0.0` when `HOST` is not set, which is
+what Render needs.
+
+## Render Web Service
+
+1. Create (or keep) the Web Service from this repository.
+2. Branch: the merged `main` after the owner merges the Run 14 PR.
+3. Build command: `npm ci && npm run build`
+4. Start command: `npm start`
+5. Health check path: `/`
+6. Node version: `20.18.1` (from `render.yaml`).
+7. Environment variables (Render dashboard, never in git):
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+   These are read at build time by Vite. Rebuild after changing them.
+8. Confirm the Web Service answers `/` and that a broken `/gust-assets/...`
+   path returns a proxy error rather than the app shell.
+
+## Order of operations
+
+1. **Database first.** Apply `supabase/migrations/0001…0030` per
+   `docs/run14/PRODUCTION_DB.md`. Production currently has 18 tables,
+   37 functions and 6 migrations; the app needs 45/180/30.
+2. **Then deploy the Web Service.** The frontend calls functions that do not
+   exist in the old schema.
+3. **Keep the old static site** until the Web Service is verified, then point
+   the production URL or custom domain at the Web Service. Do not delete the
+   old site in the same step.
+4. **Rollback:** point the domain back to the old static site and restore the
+   database dump. Do not roll back only one of the two.
+
+## PR #51 disposition
+
+PR #51 (`run12.8/production-repair`, head `d9d5c64`) is the static-site attempt.
+It removes `render.yaml` and `npm start`, and adds a 234-file `/gust-assets`
+mirror plus `public/_headers`. Under the selected Web Service the request-time
+proxy already serves those assets, so the mirror is redundant. The only idea
+worth keeping is the sandbox CSP on `/gust-assets/*`; `public/_headers` is inert
+on Render Web Services and was not merged. **PR #51 can be closed as superseded
+by the Run 14 PR** once the owner reviews that PR. Nothing was merged or closed
+by this run.
+
+## Known production limits
+
+- Cloud saves, chat and notifications only work after the database migration.
+- A real deployment was not performed. All Run 14 verification is local.
+- The old static site cannot serve `/gust-assets/*`; do not point the domain
+  back to it after the Web Service is live unless the static mirror is applied.

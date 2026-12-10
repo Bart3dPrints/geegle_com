@@ -64,8 +64,10 @@ export interface InteractiveBackgroundSettings {
   cursor: boolean;
   /** Layer opacity, 0.05–1. */
   opacity: number;
-  /** Line and highlight colour. */
+  /** Primary structural colour: links, contour lines, grid. */
   accent: string;
+  /** Secondary accent light: points, ribbons, highlighted intersections. */
+  secondary: string;
   /** Optional solid base colour; null follows the active theme. */
   background: string | null;
 }
@@ -79,6 +81,7 @@ export const DEFAULT_INTERACTIVE_BACKGROUND: InteractiveBackgroundSettings = {
   cursor: true,
   opacity: 0.9,
   accent: '#9ca3af',
+  secondary: '#22d3ee',
   background: null,
 };
 
@@ -106,6 +109,7 @@ function presetOf(value: unknown): InteractiveBackgroundPreset {
 export function parseInteractiveBackground(value: unknown): InteractiveBackgroundSettings {
   const row = record(value);
   const accent = typeof row.accent === 'string' && HEX.test(row.accent) ? row.accent : null;
+  const secondary = typeof row.secondary === 'string' && HEX.test(row.secondary) ? row.secondary : null;
   const background = typeof row.background === 'string' && HEX.test(row.background) ? row.background : null;
   return {
     enabled: row.enabled === true,
@@ -116,6 +120,7 @@ export function parseInteractiveBackground(value: unknown): InteractiveBackgroun
     cursor: row.cursor !== false,
     opacity: numberIn(row.opacity, DEFAULT_INTERACTIVE_BACKGROUND.opacity, 0.05, 1),
     accent: accent ?? DEFAULT_INTERACTIVE_BACKGROUND.accent,
+    secondary: secondary ?? DEFAULT_INTERACTIVE_BACKGROUND.secondary,
     background,
   };
 }

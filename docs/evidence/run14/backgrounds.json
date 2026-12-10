@@ -1,0 +1,262 @@
+{
+  "generatedAt": "2026-12-09T23:48:12.210Z",
+  "surface": {
+    "width": 960,
+    "height": 540,
+    "dpr": 1.5,
+    "note": "visual renders"
+  },
+  "results": [
+    {
+      "preset": "particles",
+      "dark": true,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.2,
+      "frames": 24
+    },
+    {
+      "preset": "particles",
+      "dark": false,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.07,
+      "frames": 24
+    },
+    {
+      "preset": "aurora",
+      "dark": true,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.13,
+      "frames": 24
+    },
+    {
+      "preset": "aurora",
+      "dark": false,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.05,
+      "frames": 24
+    },
+    {
+      "preset": "contour",
+      "dark": true,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.09,
+      "frames": 24
+    },
+    {
+      "preset": "contour",
+      "dark": false,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.06,
+      "frames": 24
+    },
+    {
+      "preset": "grid",
+      "dark": true,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.02,
+      "frames": 24
+    },
+    {
+      "preset": "grid",
+      "dark": false,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.01,
+      "frames": 24
+    },
+    {
+      "preset": "starfield",
+      "dark": true,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.08,
+      "frames": 24
+    },
+    {
+      "preset": "starfield",
+      "dark": false,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.08,
+      "frames": 24
+    },
+    {
+      "preset": "static",
+      "dark": true,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.4,
+      "frames": 1
+    },
+    {
+      "preset": "static",
+      "dark": false,
+      "width": 960,
+      "height": 540,
+      "dpr": 1.5,
+      "averageDrawMs": 0.3,
+      "frames": 1
+    }
+  ],
+  "perf": [
+    {
+      "preset": "particles",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
+      "averageDrawMs": 0.04
+    },
+    {
+      "preset": "aurora",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
+      "averageDrawMs": 0.06
+    },
+    {
+      "preset": "contour",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
+      "averageDrawMs": 0.06
+    },
+    {
+      "preset": "grid",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
+      "averageDrawMs": 0.01
+    },
+    {
+      "preset": "starfield",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
+      "averageDrawMs": 0.07
+    },
+    {
+      "preset": "static",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1.5,
+      "warmupFrames": 6,
+      "frames": 60,
+      "averageDrawMs": 0.26
+    }
+  ],
+  "perfSurface": {
+    "width": 1366,
+    "height": 768,
+    "dpr": 1.5,
+    "warmupFrames": 6,
+    "frames": 60
+  },
+  "controls": {
+    "stillRepeatable": {
+      "particles": true,
+      "aurora": true,
+      "contour": true,
+      "grid": true,
+      "starfield": true,
+      "static": true
+    },
+    "animates": {
+      "particles": true,
+      "aurora": true,
+      "contour": true,
+      "grid": true,
+      "starfield": true
+    },
+    "densityChanges": {
+      "particles": true,
+      "aurora": true,
+      "contour": true,
+      "grid": true,
+      "starfield": true,
+      "static": true
+    },
+    "cursorChanges": {
+      "particles": true,
+      "aurora": false,
+      "contour": true,
+      "grid": true,
+      "starfield": true,
+      "static": false
+    },
+    "intensityChanges": {
+      "particles": true,
+      "aurora": true,
+      "contour": true,
+      "grid": true,
+      "starfield": true,
+      "static": true
+    },
+    "colorChanges": {
+      "particles": true,
+      "aurora": true,
+      "contour": true,
+      "grid": true,
+      "starfield": true,
+      "static": true
+    },
+    "secondaryChanges": {
+      "particles": true,
+      "aurora": true,
+      "contour": true,
+      "grid": true,
+      "starfield": true,
+      "static": true
+    },
+    "speedChanges": {
+      "particles": true,
+      "grid": true,
+      "aurora": true,
+      "contour": true,
+      "starfield": true
+    },
+    "cursorHonest": true
+  },
+  "outDir": "/Users/hobartwang/.config/freebuff-desktop/cloud-projects/4fba871ff6eea7c6a7b0e69e67a9d3dc09eb30c8dddb64dd8aeb827f9d3f908d/docs/evidence/run14/backgrounds",
+  "shots": [
+    "particles-dark",
+    "particles-light",
+    "aurora-dark",
+    "aurora-light",
+    "contour-dark",
+    "contour-light",
+    "grid-dark",
+    "grid-light",
+    "starfield-dark",
+    "starfield-light",
+    "static-dark",
+    "static-light"
+  ]
+}

@@ -1,0 +1,165 @@
+# Run 14 — final completion report
+
+Branch: `run14/final-completion`, based on the verified Web Service release
+`cd7043caeef632dc58123d5982508c6b06dcaacf`. The checkout that was open at the
+start (`d9d5c64`, PR #51) is not the base: that branch deletes `npm start` and
+`render.yaml`. Nothing was merged, deployed or written to production.
+
+## Final result
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Typecheck | 0 errors | `npm run typecheck` |
+| Lint | 0 errors | `npm run lint` |
+| Unit tests | **569 pass, 0 skip, 0 fail** | `/tmp/gate-tests.log`, 79 files |
+| Production build | pass, entry **1,107.15 kB / 318,007 B gzip** | `/tmp/gate-build.log` |
+| `npm start` smoke | HTTP 200 on `127.0.0.1:5091` | live server |
+| Announcement + backgrounds | **28/28** browser checks | `docs/evidence/run14/acceptance.json` |
+| Two-account social | **66/66** checks | `docs/evidence/run14/social-final.log` |
+| Four viewports | 4/4, no overflow, 0 console errors | `docs/evidence/run14/viewports.json` |
+| Background renderer | all six presets, all controls, 12 screenshots | `docs/evidence/run14/backgrounds.json` |
+| Latency | landing 104 ms, library 3,896 ms, settings 115 ms, heap 14 MB | `docs/evidence/run14/performance.json` |
+
+The clean build contains no local Supabase URL (`grep` for `127.0.0.1:56421`
+in `dist/assets/*.js` finds nothing). The QA build used for the multi-account
+run was rebuilt without the QA environment before these gates.
+
+## What changed
+
+- `src/lib/backgroundRenderer.ts`: secondary colour in all six presets, new
+  particle links, aurora ribbons, contour bands, grid horizon and starfield
+  depth, eased pointer, cached gradients. Still one canvas and one RAF loop.
+- `src/lib/interactiveBackground.ts`: `secondary` parsing and clamping.
+- `src/components/InteractiveBackground.tsx`: passes the secondary colour and
+  releases the scene on unmount.
+- `src/components/settings/InteractiveBackgroundSettings.tsx`: Primary and
+  Secondary colour pickers with HEX inputs, Reset to defaults.
+- `src/components/OwnerAnnouncement.tsx`, `src/lib/ownerAnnouncement.ts`:
+  exact owner copy, no heading or icon, X / Close / Never show again, Escape,
+  focus trap and restore, reduced motion, session vs browser scope with the
+  versioned key `owner-2026-12`.
+- `src/App.tsx`: the announcement mounts only in the library when startup is
+  off, no game/proxy/tutorial/dialog is active, and it closes for the session
+  when Chat or a game opens. Background pauses while settings are open.
+- `scripts/qa/run14-acceptance.mjs`, `run14-perf.mjs`, `run14-viewports.mjs`:
+  new repeatable evidence harnesses.
+- `tests/run14-owner-announcement.test.mjs`, `tests/run14-backgrounds.test.mjs`:
+  contracts for the copy, dismissal scopes, gates and renderer controls.
+- `.gitignore`: ignores `.run*-worktree/`, `.run*-integration/`, `.run*-qa/`.
+
+## Announcement
+
+The dialog uses the owner text verbatim, with no heading, title, developer
+label or icon. The only icon is the small close cross. Controls are `Close`
+(session only) and `Never show again` (browser, versioned key), plus the X.
+Escape closes it, focus starts on Close and returns to the trigger. It does not
+mount on the landing page or over a game, and it waits behind the library
+notice and other dialogs instead of stacking. It is 364 px wide at a 390 px
+viewport. Screenshots: `announcement-1440x900.png`,
+`announcement-390x844.png`.
+
+Tests also found and fixed a real conflict: the dialog used to stay open over
+Chat and block the moderation control. It now closes for the session when Chat
+or a game opens. This was reproduced with two accounts and re-tested.
+
+## Backgrounds
+
+Six presets gained a second colour and richer composition. Primary/Secondary
+colour pickers and HEX fields, speed, intensity, density, cursor, opacity and
+Reset all work. The harness confirms all controls change output for all six
+presets, cursor effects are honest (Aurora and Static ignore the pointer), one
+animated canvas at a time, and no second canvas after preset switches. Draw
+time is **0.01–0.26 ms** per frame at 1366x768 DPR 1.5. Twelve light/dark
+screenshots are in `docs/evidence/run14/backgrounds/`.
+
+One real crash was found in the browser and fixed: the particle link renderer
+called `this.color` unbound (`Cannot read properties of undefined (reading
+'colorCacheAccent')`). Aurora's hard horizontal band and the grid's
+vanishing-point spike were also removed after screenshot review.
+
+## Social, library, accounts and saves
+
+The two-account run uses two isolated browser contexts and a real local
+Supabase stack. Final result: **66/66**. It covers public chat, DMs, edits,
+unsend, reactions, replies, attachments, saved/pinned lists, notifications and
+badges, presence and visitor counts, friend requests and acceptance on both
+sides, live online dots, groups, invites, blocking, manager moderation with
+reason history, account switching and isolation. No page errors and no failed
+API calls.
+
+Important environment finding: the local Supabase database had only migration
+`0021` recorded, while the app expects `0030`. That missing schema caused the
+earlier presence, friend-acceptance and manager-removal failures and a
+non-existent `geegle_manager_unsend_message`. I applied `0022`–`0030` to the
+**isolated local QA database only**. The same 66/66 run then passed. Production
+has the same gap, much larger (6 migrations; see below), so the frontend and
+database must ship together.
+
+Library, collection, rating, notes, favorites, recent and queue behaviour is
+covered by the passing unit contracts. A live Everythingle 60-game
+re-enumeration and a fresh cloud-save gameplay round trip were **not** re-run in
+this session; the Run 12.8.2 60/60 artefact is preserved and not re-claimed.
+The four-viewport sweep checks the library and settings for overflow at
+1440x900, 1366x768, 1024x600 and 390x844; all pass with zero console errors.
+
+## Latency
+
+Measured in the built app at 1440x900 in headless Chromium, median of three
+cold page loads (`docs/evidence/run14/performance.json`):
+
+- landing usable: 104 ms
+- library search submitted to cards visible: 3,896 ms
+- Settings button to dialog: 115 ms
+- JS heap after entry: 14 MB
+
+Library entry is the slowest user step. It includes the virtualized grid's
+first paint and artwork decode, not a network fetch of the whole catalogue.
+No speedup is claimed for it.
+
+## Repository size
+
+- Tracked files: 1,714.8 MB; `public/games` is 1,517 MB in 2,858 files; `.git`
+  is about 1.6 GB. `src` is about 4.7 MB, so the announcement's "3 gb of code"
+  line is the owner's wording, not a measurement of `src`.
+- The two largest duplicate game files are deliberate catalogue entries
+  (`duplicateOf`), so they were kept.
+- Two stale local worktrees (`.run43c-worktree`, `.run6-integration`, 6.5 GB)
+  had no unique commits; they were removed. `.gitignore` now covers worktree
+  folders. No history rewrite, no game or evidence deletion.
+
+## Production database
+
+Read-only check of `oizdbkxnzwatytxcrvoo`: 18 `geegle_*` tables, 37
+`geegle_*` functions, 6 recorded migrations, RLS on 40 of 40 public tables. The
+repository chain expects 45 tables, 180 functions and 30 migrations. Production
+is therefore **not compatible** with this frontend yet: notifications, ratings,
+notes, collections, presence, attachment release, moderation and realtime
+privacy call objects that are absent. The `wkdlsaydqyymynoipmhl` project is not
+an upgraded copy (5 functions, 7 tables, 1 migration).
+
+Nothing was applied. The ordered backup, rehearsal, apply, verify and rollback
+procedure is in `docs/run14/PRODUCTION_DB.md`. The Web Service deploy order and
+env vars are in `docs/run14/DEPLOYMENT.md`.
+
+## Not verified / limits
+
+- No production migration, backup or deploy. Owner approval is required.
+- No full 60-game playthrough or official Krillion round in this session. The
+  prior Run 12.8.2 evidence stands as previous verification only.
+- No new in-game cloud-save write/restore. Account sign-in, switching and data
+  isolation were verified in the 66/66 run.
+- Physical low-end hardware and real mobile devices were not tested; reduced
+  motion, hidden tab, weak-device still frame and 4x CPU throttle are covered by
+  the renderer harness.
+- The local Realtime container needed a manual network alias and the missing
+  migrations; a normal `supabase start` may not reproduce that state.
+
+## PR #51
+
+PR #51 (`d9d5c64`) is the static-site attempt. It removes `npm start` and
+`render.yaml` and adds a 234-file `/gust-assets` mirror. Under the Web Service
+the request-time proxy is already fixed and same-origin, so the mirror is
+redundant. Its `public/_headers` file is inert on Render Web Services. The only
+idea worth keeping, a sandbox CSP on proxied assets, is not required for this
+candidate. PR #51 can be closed as superseded by this branch once the owner
+reviews the Run 14 PR. This run did not merge or close it.

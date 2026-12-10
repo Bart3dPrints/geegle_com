@@ -44,6 +44,7 @@ const data = await page.evaluate(async () => {
         density: 0.6,
         cursor: false,
         accent: '#9ca3af',
+        secondary: '#22d3ee',
         dark,
       });
       let time = 0;
@@ -95,7 +96,7 @@ const data = await page.evaluate(async () => {
     const canvas = document.createElement('canvas');
     const scene = new BackgroundScene(canvas);
     scene.resize(1366, 768, 2);
-    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: true, accent: '#9ca3af', dark: true });
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: true, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
     let time = 0;
     // Warm up.
     for (let i = 0; i < 6; i += 1) {
@@ -118,14 +119,19 @@ const data = await page.evaluate(async () => {
   // Control behaviour, measured on the real renderer. A hash is the FNV-1a
   // digest of the alpha channel; it is only compared between frames of the
   // same canvas and settings, where any difference is a visible change.
+  // FNV-1a over RGBA. Hashing alpha alone cannot see a colour-only change,
+  // which is exactly what the primary/secondary controls test.
   const hashCanvas = (canvas) => {
     const context = canvas.getContext('2d');
     const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
     let hash = 2166136261;
     let ink = 0;
-    for (let index = 3; index < data.length; index += 16) {
-      const alpha = data[index];
+    for (let index = 0; index < data.length; index += 4) {
+      const alpha = data[index + 3];
       if (alpha) ink += 1;
+      hash = Math.imul(hash ^ data[index], 16777619) >>> 0;
+      hash = Math.imul(hash ^ data[index + 1], 16777619) >>> 0;
+      hash = Math.imul(hash ^ data[index + 2], 16777619) >>> 0;
       hash = Math.imul(hash ^ alpha, 16777619) >>> 0;
     }
     return { hash, ink };
@@ -141,13 +147,14 @@ const data = await page.evaluate(async () => {
       density: 0.6,
       cursor: false,
       accent: '#9ca3af',
+      secondary: '#22d3ee',
       dark: true,
       ...overrides,
     });
     return { canvas, scene };
   };
   const snapshot = (canvas) => canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.slice();
-  const controls = { stillRepeatable: {}, animates: {}, densityChanges: {}, cursorChanges: {}, intensityChanges: {}, colorChanges: {}, speedChanges: {} };
+  const controls = { stillRepeatable: {}, animates: {}, densityChanges: {}, cursorChanges: {}, intensityChanges: {}, colorChanges: {}, secondaryChanges: {}, speedChanges: {} };
   for (const preset of presets) {
     const { canvas, scene } = makeScene(preset);
     scene.draw(1000, true);
@@ -174,11 +181,11 @@ const data = await page.evaluate(async () => {
     // Density is changed on the same scene so random particle placement cannot
     // account for a difference. Static's pitch is the cleanest demonstration;
     // the particle and star arrays are counted directly.
-    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.2, cursor: false, accent: '#9ca3af', dark: true });
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.2, cursor: false, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
     scene.draw(1000, true);
     const sparse = hashCanvas(canvas);
     const sparseCount = scene.particles.length + scene.stars.length;
-    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.9, cursor: false, accent: '#9ca3af', dark: true });
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.9, cursor: false, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
     scene.draw(1000, true);
     const dense = hashCanvas(canvas);
     const denseCount = scene.particles.length + scene.stars.length;
@@ -189,7 +196,7 @@ const data = await page.evaluate(async () => {
 
     // Pointer support must be enabled for the comparison; the renderer
     // ignores the pointer when the visitor turned cursor interaction off.
-    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: true, accent: '#9ca3af', dark: true });
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: true, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
     scene.setPointer(0, 0, false);
     scene.draw(1000, true);
     const withoutPointer = hashCanvas(canvas);
@@ -198,18 +205,28 @@ const data = await page.evaluate(async () => {
     const withPointer = hashCanvas(canvas);
     controls.cursorChanges[preset] = withPointer.hash !== withoutPointer.hash;
 
-    scene.configure({ preset, intensity: 0.25, speed: 0.55, density: 0.6, cursor: false, accent: '#9ca3af', dark: true });
+    scene.configure({ preset, intensity: 0.25, speed: 0.55, density: 0.6, cursor: false, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
     scene.draw(1000, true);
     const faint = hashCanvas(canvas);
-    scene.configure({ preset, intensity: 1, speed: 0.55, density: 0.6, cursor: false, accent: '#9ca3af', dark: true });
+    scene.configure({ preset, intensity: 1, speed: 0.55, density: 0.6, cursor: false, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
     scene.draw(1000, true);
     const strong = hashCanvas(canvas);
     controls.intensityChanges[preset] = faint.hash !== strong.hash;
 
-    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: false, accent: '#38bdf8', dark: true });
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: false, accent: '#38bdf8', secondary: '#22d3ee', dark: true });
     scene.draw(1000, true);
     const cyan = hashCanvas(canvas);
     controls.colorChanges[preset] = strong.hash !== cyan.hash && cyan.ink > 0;
+
+    // The secondary colour must reach the canvas on every preset, including
+    // the still one, or the second picker is decoration.
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: false, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
+    scene.draw(1000, true);
+    const secondaryA = hashCanvas(canvas);
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: false, accent: '#9ca3af', secondary: '#f59e0b', dark: true });
+    scene.draw(1000, true);
+    const secondaryB = hashCanvas(canvas);
+    controls.secondaryChanges[preset] = secondaryA.hash !== secondaryB.hash && secondaryB.ink > 0;
   }
   // Animation speed must change the amount of motion, not just exist. Particle
   // displacement is measured over the same one-second step at two speeds; the
@@ -233,7 +250,7 @@ const data = await page.evaluate(async () => {
   const { canvas: gridCanvas, scene: gridScene } = makeScene('grid', { speed: 0.1 });
   gridScene.draw(1000, false);
   const slowGrid = hashCanvas(gridCanvas);
-  gridScene.configure({ preset: 'grid', intensity: 0.8, speed: 1, density: 0.6, cursor: false, accent: '#9ca3af', dark: true });
+  gridScene.configure({ preset: 'grid', intensity: 0.8, speed: 1, density: 0.6, cursor: false, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
   gridScene.draw(1000, false);
   const fastGrid = hashCanvas(gridCanvas);
   controls.speedChanges.grid = slowGrid.hash !== fastGrid.hash;
