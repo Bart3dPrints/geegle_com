@@ -125,6 +125,7 @@ const Notifications = deferred(
 import { VisitorCounter } from './components/VisitorCounter';
 import { useSocialPresence } from './hooks/useSocialPresence';
 import { DevelopmentNotice } from './components/DevelopmentNotice';
+import { OwnerAnnouncement } from './components/OwnerAnnouncement';
 import {
   announcementDismissed,
   dismissAnnouncement,
@@ -177,6 +178,12 @@ import type {
   TutorialStep,
 } from './tutorials/types';
 import { consumeStartupPending, onEntryUnlock } from './lib/startup';
+import {
+  closeOwnerAnnouncementForSession,
+  neverShowOwnerAnnouncement,
+  ownerAnnouncementClosedThisSession,
+  ownerAnnouncementDismissed,
+} from './lib/ownerAnnouncement';
 import {
   NEW_FEATURE_TUTORIAL_SECTION,
   RELEASE_VERSION,
@@ -427,6 +434,11 @@ export default function App() {
   const [landingAppearance, setLandingAppearance] = useState<{ owner: string; value: LandingAppearance | null } | null>(null);
   const [shortcut, setShortcut] = useState<NavigationShortcut>(DEFAULT_SHORTCUT);
   const [announcementOpen, setAnnouncementOpen] = useState(false);
+  // The owner's message about chat, notifications and friends. It is separate
+  // from the development notice above: that one is an inline card, this one is
+  // a modal that waits for the library and for every other dialog to clear.
+  const [ownerNoticeOpen, setOwnerNoticeOpen] = useState(false);
+  const ownerNoticeShownRef = useRef(false);
 
   // Onboarding state: tutorial progress per feature+version, the once-per-
   // release acknowledgment, and the post-unlock startup stage.
@@ -967,6 +979,41 @@ export default function App() {
   // Popups wait for the startup screen: an entry notice, release note, tour or
   // reminder must not cover the wordmark or the reveal it is part of.
   const startupRunning = startupStage !== 'off';
+
+  // The owner announcement belongs to the actual library, after the startup
+  // animation, and never to the public landing page. It waits for the existing
+  // library notice, reminder, sign-in form, settings and tour to finish so two
+  // dialogs never stack. The short delay lets a closing notice finish its exit
+  // animation before this modal paints. Once it has appeared in this tab it
+  // does not reappear on ordinary navigation.
+  useEffect(() => {
+    if (ownerNoticeShownRef.current) return;
+    if (showLanding || startupStage !== 'off' || tab === 'chat') return;
+    if (ownerAnnouncementDismissed() || ownerAnnouncementClosedThisSession()) return;
+    if (
+      active || activeProxy || youtubeOpen || pendingProxy || noticeOpen ||
+      reminderOpen || authOpen || settingsOpen || tutorial.active
+    ) return;
+    const timer = window.setTimeout(() => {
+      if (ownerNoticeShownRef.current) return;
+      ownerNoticeShownRef.current = true;
+      setOwnerNoticeOpen(true);
+    }, 260);
+    return () => window.clearTimeout(timer);
+  }, [
+    showLanding, startupStage, tab, active, activeProxy, youtubeOpen, pendingProxy,
+    noticeOpen, reminderOpen, authOpen, settingsOpen, tutorial.active,
+  ]);
+
+  // Opening a game or the chat surface while the announcement is up closes it
+  // for this session. It was shown; it must not cover a live conversation or
+  // return after every game as a second interruption.
+  useEffect(() => {
+    if (!ownerNoticeOpen) return;
+    if (!active && !activeProxy && !youtubeOpen && tab !== 'chat') return;
+    setOwnerNoticeOpen(false);
+    closeOwnerAnnouncementForSession();
+  }, [active, activeProxy, youtubeOpen, tab, ownerNoticeOpen]);
 
   // One animation per successful entry-password unlock. The pending flag is set
   // by the gate and consumed exactly once; reduced motion skips it entirely.
@@ -1570,7 +1617,7 @@ export default function App() {
       {appearance.interactive.enabled && !rendering.wallpaper && (
         <InteractiveBackground
           settings={appearance.interactive}
-          paused={Boolean(active || activeProxy || youtubeOpen)}
+          paused={Boolean(active || activeProxy || youtubeOpen || settingsOpen)}
           still={!rendering.animations || rendering.lowEnd}
         />
       )}
@@ -1998,7 +2045,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {reminderOpen && pendingLaunch && !tutorial.active && !startupRunning && (
+        {reminderOpen && pendingLaunch && !tutorial.active && !startupRunning && !ownerNoticeOpen && (
           <AccountReminder
             onSignIn={() => {
               authFromReminderRef.current = true;
@@ -2025,7 +2072,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {noticeOpen && !showLanding && !tutorial.active && !startupRunning && (
+        {noticeOpen && !showLanding && !tutorial.active && !startupRunning && !ownerNoticeOpen && (
           <LibraryNotice
             onDismiss={() => setNoticeOpen(false)}
             onDismissForever={() => {
@@ -2034,6 +2081,21 @@ export default function App() {
               void saveLibraryNoticeDismissed(true, userId).then((result) => {
                 if (!result.ok) setSyncError(result.error ?? null);
               });
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {ownerNoticeOpen && tab !== 'chat' && !showLanding && startupStage === 'off' && !active && !activeProxy && !youtubeOpen && !tutorial.active && !noticeOpen && !reminderOpen && !authOpen && !settingsOpen && !pendingProxy && (
+          <OwnerAnnouncement
+            onClose={() => {
+              setOwnerNoticeOpen(false);
+              closeOwnerAnnouncementForSession();
+            }}
+            onNeverShow={() => {
+              setOwnerNoticeOpen(false);
+              neverShowOwnerAnnouncement();
             }}
           />
         )}
