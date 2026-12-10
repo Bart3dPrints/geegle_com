@@ -58,13 +58,13 @@ what Render needs.
 ## PR #51 disposition
 
 PR #51 (`run12.8/production-repair`, head `d9d5c64`) is the static-site attempt.
-It removes `render.yaml` and `npm start`, and adds a 234-file `/gust-assets`
-mirror plus `public/_headers`. Under the selected Web Service the request-time
-proxy already serves those assets, so the mirror is redundant. The only idea
-worth keeping is the sandbox CSP on `/gust-assets/*`; `public/_headers` is inert
-on Render Web Services and was not merged. **PR #51 can be closed as superseded
-by the Run 14 PR** once the owner reviews that PR. Nothing was merged or closed
-by this run.
+It removed `render.yaml` and `npm start`, and added a 234-file `/gust-assets`
+mirror plus `public/_headers`. It was accidentally merged into `main`
+(`9bef0b2`). This branch merged that main and restored the Web Service files.
+The mirror and `_headers` stay in the tree, but they are not the production
+path; the request-time proxy already serves `/gust-assets/*`, and `_headers` is
+inert on Render Web Services. The update did not create another PR, merge,
+deploy or write to production.
 
 ## Known production limits
 

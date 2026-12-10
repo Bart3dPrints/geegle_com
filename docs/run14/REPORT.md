@@ -219,11 +219,9 @@ env vars are in `docs/run14/DEPLOYMENT.md`.
 
 ## PR #51
 
-PR #51 (`d9d5c64`) is the static-site attempt. It removes `npm start` and
-`render.yaml` and adds a 234-file `/gust-assets` mirror. Under the Web Service
-the request-time proxy is already fixed and same-origin, so the mirror is
-redundant. Its `public/_headers` file is inert on Render Web Services. The only
-idea worth keeping, a sandbox CSP on proxied assets, is not required for this
-candidate. PR #51 can be closed as superseded by this branch once the owner
-reviews the Run 14 PR. This run did not merge or close it. The superseded
-comment is at https://github.com/Bart3dPrints/geegle_com/pull/51#issuecomment-7571019460.
+PR #51 (`d9d5c64`) is the static-site attempt. It removed `npm start` and
+`render.yaml` and added a 234-file `/gust-assets` mirror. It was accidentally
+merged into `main` (`9bef0b2`). This branch merged that main and restored the
+Web Service files; the mirror and `public/_headers` stay in the tree, but they
+are not the production path. `npm start` and the fixed proxy serve those assets.
+The update did not create another PR, merge, deploy or write to production.
