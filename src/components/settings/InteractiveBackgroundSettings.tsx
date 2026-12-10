@@ -11,6 +11,7 @@ import { useReducedMotion } from 'motion/react';
 import type { AppearanceSettings } from '../../lib/userData';
 import {
   DEFAULT_INTERACTIVE_BACKGROUND,
+  HEX,
   INTERACTIVE_BACKGROUND_PRESETS,
   presetInfo,
   type InteractiveBackgroundPreset,
@@ -62,7 +63,6 @@ function Slider({
   );
 }
 
-const HEX = /^#[\da-f]{6}$/i;
 
 /** A colour picker plus a HEX field. The text commits only a valid colour. */
 function ColorField({

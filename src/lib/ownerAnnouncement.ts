@@ -57,12 +57,3 @@ export function closeOwnerAnnouncementForSession(): void {
   write(sessionStorage, SESSION_KEY, 'closed');
 }
 
-/** Used by tests and by a future "show announcements again" control. */
-export function resetOwnerAnnouncementDismissal(): void {
-  try {
-    localStorage?.removeItem(NEVER_KEY);
-    sessionStorage?.removeItem(SESSION_KEY);
-  } catch {
-    // Nothing to clear when storage is unavailable.
-  }
-}

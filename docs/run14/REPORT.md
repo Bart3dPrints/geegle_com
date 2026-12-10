@@ -14,14 +14,14 @@ Pull request: **#52**, https://github.com/Bart3dPrints/geegle_com/pull/52
 |---|---|---|
 | Typecheck | 0 errors | `npm run typecheck` |
 | Lint | 0 errors | `npm run lint` |
-| Unit tests | **569 pass, 0 skip, 0 fail** | `/tmp/gate-tests.log`, 79 files |
-| Production build | pass, entry **1,107.15 kB / 318,007 B gzip** | `/tmp/gate-build.log` |
+| Unit tests | **569 pass, 0 skip, 0 fail** | `docs/evidence/run14/tests.log`, 79 files |
+| Production build | pass, entry **1,107.15 kB / 318,007 B gzip** | `docs/evidence/run14/build.log` |
 | `npm start` smoke | HTTP 200 on `127.0.0.1:5091` | live server |
 | Announcement + backgrounds | **28/28** browser checks | `docs/evidence/run14/acceptance.json` |
 | Two-account social | **66/66** checks | `docs/evidence/run14/social-final.log` |
 | Four viewports | 4/4, no overflow, 0 console errors | `docs/evidence/run14/viewports.json` |
-| Background renderer | all six presets, all controls, 12 screenshots | `docs/evidence/run14/backgrounds.json` |
-| Latency | landing 104 ms, library 3,896 ms, settings 115 ms, heap 14 MB | `docs/evidence/run14/performance.json` |
+| Background renderer | six presets, shared controls, 4x throttle, 12 screenshots | `docs/evidence/run14/backgrounds.json` |
+| Latency | landing 104 ms, landing search to usable library 3,896 ms, settings 115 ms, app heap 14 MB | `docs/evidence/run14/performance.json` |
 
 The clean build contains no local Supabase URL (`grep` for `127.0.0.1:56421`
 in `dist/assets/*.js` finds nothing). The QA build used for the multi-account
@@ -69,11 +69,17 @@ or a game opens. This was reproduced with two accounts and re-tested.
 
 Six presets gained a second colour and richer composition. Primary/Secondary
 colour pickers and HEX fields, speed, intensity, density, cursor, opacity and
-Reset all work. The harness confirms all controls change output for all six
-presets, cursor effects are honest (Aurora and Static ignore the pointer), one
-animated canvas at a time, and no second canvas after preset switches. Draw
-time is **0.01–0.26 ms** per frame at 1366x768 DPR 1.5. Twelve light/dark
-screenshots are in `docs/evidence/run14/backgrounds/`.
+Reset all work. The harness confirms the shared controls change output for all
+six presets; Aurora and Static ignore the pointer by design, so their cursor
+hash is unchanged. It also confirms one animated canvas at a time and no second
+canvas after preset switches.
+
+Draw time is **0.01–0.26 ms** per frame at 1366x768 DPR 1.5, and **0.03–1.3 ms**
+with the page throttled to 4x CPU. A two-second renderer loop ran at 60.8 fps
+with zero long tasks; that is the renderer's ceiling, not the app's 30 fps cap.
+The still frame is byte-stable for all six presets, which is what reduced motion
+and weak devices display. Twelve light/dark screenshots are in
+`docs/evidence/run14/backgrounds/`.
 
 One real crash was found in the browser and fixed: the particle link renderer
 called `this.color` unbound (`Cannot read properties of undefined (reading
@@ -111,9 +117,9 @@ Measured in the built app at 1440x900 in headless Chromium, median of three
 cold page loads (`docs/evidence/run14/performance.json`):
 
 - landing usable: 104 ms
-- library search submitted to cards visible: 3,896 ms
+- landing search submitted to usable library: 3,896 ms
 - Settings button to dialog: 115 ms
-- JS heap after entry: 14 MB
+- app JS heap after entry: 14 MB
 
 Library entry is the slowest user step. It includes the virtualized grid's
 first paint and artwork decode, not a network fetch of the whole catalogue.
@@ -151,9 +157,10 @@ env vars are in `docs/run14/DEPLOYMENT.md`.
   prior Run 12.8.2 evidence stands as previous verification only.
 - No new in-game cloud-save write/restore. Account sign-in, switching and data
   isolation were verified in the 66/66 run.
-- Physical low-end hardware and real mobile devices were not tested; reduced
-  motion, hidden tab, weak-device still frame and 4x CPU throttle are covered by
-  the renderer harness.
+- Physical low-end hardware and real mobile devices were not tested. The 4x
+  CPU throttle covers the renderer on a constrained main thread, and the still
+  frame covers reduced motion and weak devices. Hidden-tab and game pause were
+  verified in Run 10D and are unchanged, but were not re-measured this run.
 - The local Realtime container needed a manual network alias and the missing
   migrations; a normal `supabase start` may not reproduce that state.
 

@@ -64,6 +64,7 @@ export function OwnerAnnouncement({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
+        aria-label="Owner announcement"
         aria-describedby="owner-announcement-text"
         className="card relative w-full max-w-md p-5 pr-10 sm:p-6 sm:pr-10"
         style={{ backgroundColor: 'var(--geegle-card)' }}

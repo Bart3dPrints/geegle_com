@@ -285,6 +285,83 @@ const data = await page.evaluate(async () => {
   return { results, perf, perfSurface, controls: { ...controls, cursorHonest } };
 });
 
+// Draw cost on a 4x CPU-throttled page. This is the nearest CI-safe stand-in
+// for a weak laptop; it measures the renderer, not the whole application.
+const cdp = await page.context().newCDPSession(page);
+await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+const throttled = await page.evaluate(async () => {
+  const { BackgroundScene } = await import('/src/lib/backgroundRenderer.ts');
+  const presets = ['particles', 'aurora', 'contour', 'grid', 'starfield', 'static'];
+  const rows = [];
+  for (const preset of presets) {
+    const canvas = document.createElement('canvas');
+    const scene = new BackgroundScene(canvas);
+    scene.resize(1366, 768, 2);
+    scene.configure({ preset, intensity: 0.8, speed: 0.55, density: 0.6, cursor: false, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
+    let time = 0;
+    for (let i = 0; i < 6; i += 1) {
+      time += 33;
+      scene.draw(time, false);
+    }
+    const frames = preset === 'static' ? 1 : 30;
+    const start = performance.now();
+    for (let i = 0; i < frames; i += 1) {
+      time += 33;
+      scene.draw(time, false);
+    }
+    rows.push({
+      preset,
+      frames,
+      averageDrawMs: Number(((performance.now() - start) / frames).toFixed(2)),
+    });
+  }
+  return rows;
+});
+await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+
+// A real two-second animation loop: frame cadence, long tasks and heap while
+// the renderer draws through requestAnimationFrame. The app caps the library
+// layer at 30 fps; this number is the renderer's own ceiling.
+const runtime = await page.evaluate(async () => {
+  const { BackgroundScene } = await import('/src/lib/backgroundRenderer.ts');
+  const canvas = document.createElement('canvas');
+  const scene = new BackgroundScene(canvas);
+  scene.resize(1366, 768, 2);
+  scene.configure({ preset: 'particles', intensity: 0.8, speed: 0.55, density: 0.6, cursor: true, accent: '#9ca3af', secondary: '#22d3ee', dark: true });
+  let longTasks = 0;
+  let observer = null;
+  try {
+    observer = new PerformanceObserver((list) => { longTasks += list.getEntries().length; });
+    observer.observe({ entryTypes: ['longtask'] });
+  } catch {
+    // A browser without long-task entries still reports frames and heap.
+  }
+  let frames = 0;
+  const start = performance.now();
+  await new Promise((resolve) => {
+    const tick = (now) => {
+      scene.draw(now, false);
+      frames += 1;
+      if (now - start < 2000) requestAnimationFrame(tick);
+      else resolve();
+    };
+    requestAnimationFrame(tick);
+  });
+  const seconds = (performance.now() - start) / 1000;
+  observer?.disconnect();
+  const heapMb = performance.memory
+    ? Math.round(performance.memory.usedJSHeapSize / 1048576)
+    : null;
+  return {
+    seconds: Number(seconds.toFixed(2)),
+    frames,
+    fps: Number((frames / seconds).toFixed(1)),
+    longTasks,
+    heapMb,
+    note: 'renderer-only rAF loop; the app caps its library layer at 30 fps',
+  };
+});
+
 const { writeFile } = await import('node:fs/promises');
 const shots = await page.evaluate(() => {
   const entries = Object.entries(window.__shots || {});
@@ -300,6 +377,8 @@ const report = {
   generatedAt: new Date().toISOString(),
   surface: { width: 960, height: 540, dpr: 1.5, note: 'visual renders' },
   ...data,
+  throttled4x: throttled,
+  runtime,
   outDir,
   shots: shots.map((shot) => shot.name),
 };

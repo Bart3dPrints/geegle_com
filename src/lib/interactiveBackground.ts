@@ -85,7 +85,7 @@ export const DEFAULT_INTERACTIVE_BACKGROUND: InteractiveBackgroundSettings = {
   background: null,
 };
 
-const HEX = /^#[\da-f]{6}$/i;
+export const HEX = /^#[\da-f]{6}$/i;
 const PRESET_IDS = new Set<string>(INTERACTIVE_BACKGROUND_PRESETS.map((preset) => preset.id));
 
 function record(value: unknown): Record<string, unknown> {

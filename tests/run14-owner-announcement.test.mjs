@@ -52,6 +52,7 @@ test('the dialog has no heading, title, developer label or icon', () => {
 test('the dialog is accessible and responsive', () => {
   assert.ok(component.includes('role="dialog"'));
   assert.ok(component.includes('aria-modal="true"'));
+  assert.ok(component.includes('aria-label="Owner announcement"'), 'the dialog needs an accessible name');
   assert.ok(component.includes('aria-describedby'));
   assert.ok(component.includes('Escape'));
   assert.ok(component.includes("event.key !== 'Tab'"), 'Tab must be trapped');

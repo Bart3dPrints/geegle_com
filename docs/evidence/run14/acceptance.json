@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:12:00.065Z",
+  "generatedAt": "2026-12-10T01:02:46.360Z",
   "baseUrl": "http://127.0.0.1:5091",
   "passed": 28,
   "failed": 0,
@@ -117,7 +117,7 @@
     {
       "name": "the announcement fits a 390 px screen",
       "ok": true,
-      "detail": "363 px"
+      "detail": "362 px"
     },
     {
       "name": "both buttons are visible on a small screen",
