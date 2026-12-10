@@ -551,6 +551,19 @@ try {
     catalogueReadyMs,
   };
   console.log('SUMMARY', JSON.stringify(report.summary));
+  // A focused run is a pass/fail sample. With no ONLY filter this stays the
+  // historical report-only mode used by the 60-game evidence.
+  if (only) {
+    const failed = report.games.filter((game) =>
+      !game.playable || game.return !== 'ok' || game.reopen !== 'ok');
+    if (report.tested === 0) {
+      console.error(`ONLY=${process.env.ONLY} matched no games`);
+      process.exitCode = 1;
+    } else if (failed.length) {
+      console.error('FOCUSED FAILURES', failed.map((game) => game.name).join(', '));
+      process.exitCode = 1;
+    }
+  }
 } catch (error) {
   report.fatal = String(error?.stack ?? error).slice(0, 1000);
   console.error('FATAL', report.fatal);

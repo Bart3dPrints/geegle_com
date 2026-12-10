@@ -1,0 +1,17 @@
+  play stage text input count
+  play stage start count
+  play stage start label
+  play stage start box
+  play stage start mouse
+  play stage late input count
+  play stage late input fill
+  play stage late input enter
+{"i":8,"name":"Doomscrillion","launch":"ok","launchMs":509,"controls":0,"input":"button+text","changed":true,"back":"ok","reopen":"ok"}
+  play stage text input count
+  play stage start count
+  play stage start label
+  play stage start box
+  play stage start mouse
+  play stage late input count
+{"i":42,"name":"Scale of Things","launch":"ok","launchMs":636,"controls":8,"input":"button","changed":true,"back":"ok","reopen":"ok"}
+SUMMARY {"clickToCatalogueMs":2419,"tested":2,"launchOk":2,"playable":2,"returnOk":2,"reopenOk":2,"catalogueReadyMs":9423}

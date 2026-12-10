@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T01:15:34.504Z",
+  "generatedAt": "2026-12-10T01:29:52.341Z",
   "base": "http://127.0.0.1:5091",
   "totalGames": 60,
   "tested": 2,
@@ -10,7 +10,7 @@
       "name": "Doomscrillion",
       "href": "https://everythingle.com/games/doomscrillion/",
       "artwork": true,
-      "launchMs": 382,
+      "launchMs": 509,
       "destination": "https://everythingle.com/games/doomscrillion/",
       "title": "Doomscrillion – Doomscroll Krillion Game, Play Free Online",
       "bodyChars": 6890,
@@ -21,7 +21,7 @@
         "inputMethod": "button+text",
         "inputDetail": "▼ START SCROLLING ▼",
         "changed": true,
-        "afterSample": "DEPTH 0 PROMPT 1 OF 7 SCORE 0 SOUND OFF DOOMSCRILLION UNLIMITED THE UNLIMITED DEEP SCROLL PROMPT 1 OF 7 Name an EDM or house DJ everythingle.com/doomscrillion 1 you test ▼ “test” isn't in anyone's fee"
+        "afterSample": "DEPTH 0 PROMPT 1 OF 7 SCORE 0 SOUND OFF DOOMSCRILLION UNLIMITED THE UNLIMITED DEEP SCROLL PROMPT 1 OF 7 Name a nonchalant way to say happy birthday everythingle.com/doomscrillion 1 you test ▼ “test” i"
       },
       "playable": true,
       "return": "ok",
@@ -35,7 +35,7 @@
       "name": "Scale of Things",
       "href": "https://everythingle.com/games/scale-of-things/",
       "artwork": true,
-      "launchMs": 200,
+      "launchMs": 636,
       "destination": "https://everythingle.com/games/scale-of-things/",
       "title": "Scale of Things – Size Comparison Game, Guess How Big Things Are",
       "bodyChars": 5688,
@@ -46,7 +46,7 @@
         "inputMethod": "button",
         "inputDetail": "Lock it in",
         "changed": true,
-        "afterSample": "Scale of Things EASY EASY MED ×2 HARD ×3 HARD ×3 40/ 1,000 1 / 5 Restart Scale Dodo to its true size everythingle.com/scale-of-things Cow 2.4 m long − + 40% ↑ 106% too big Really 1 m, you said 2.1 m 4"
+        "afterSample": "Scale of Things EASY EASY MED ×2 HARD ×3 HARD ×3 23/ 1,000 1 / 5 Restart Scale Common octopus to its true size everythingle.com/scale-of-things Red squirrel 40 cm long − + 23% ↓ 63% too small Really 1"
       },
       "playable": true,
       "return": "ok",
@@ -67,16 +67,16 @@
     "search": 1,
     "bodyFont": "Montserrat, system-ui, sans-serif",
     "background": "rgb(214, 236, 251)",
-    "readyMs": 8948,
-    "clickToCatalogueMs": 1976
+    "readyMs": 9423,
+    "clickToCatalogueMs": 2419
   },
   "summary": {
-    "clickToCatalogueMs": 1976,
+    "clickToCatalogueMs": 2419,
     "tested": 2,
     "launchOk": 2,
     "playable": 2,
     "returnOk": 2,
     "reopenOk": 2,
-    "catalogueReadyMs": 8948
+    "catalogueReadyMs": 9423
   }
 }

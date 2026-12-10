@@ -5,7 +5,12 @@
 // preset and reports the average draw time. No mock renderer and no copied
 // artwork: this is the component the library ships.
 //
-//   node scripts/qa/run10d-backgrounds.mjs [devUrl] [outDir]
+//   APP_URL=http://127.0.0.1:5091/ \
+//     node scripts/qa/run10d-backgrounds.mjs [devUrl] [outDir]
+//
+// APP_URL is the built app served by `npm start`. The harness opens it after
+// the renderer benchmark and records the real page layer. The run exits 1 if
+// that app probe fails, so a missing app server is a failure, not a pass.
 //
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';

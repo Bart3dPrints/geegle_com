@@ -75,7 +75,7 @@ six presets; Aurora and Static ignore the pointer by design, so their cursor
 hash is unchanged. It also confirms one animated canvas at a time and no second
 canvas after preset switches.
 
-Draw time is **0.01–0.26 ms** per frame at 1366x768 DPR 1.5, and **0.03–1.3 ms**
+Draw time is **0.01–0.26 ms** per frame at 1366x768 DPR 1.5, and **0.06–0.6 ms**
 with the page throttled to 4x CPU. In the built app the page layer drew **30.5
 frames/s** — its 30 fps cap — while the browser ran at 60.4 frames/s. The same
 2-second window had **0 long tasks** and an **18 MB** JS heap.
@@ -123,26 +123,30 @@ The four-viewport sweep checks the library and settings for overflow at
 
 ## Live applications
 
-`npm run qa:apps` built the bridge bundle and served the shell on 5006 and the
-second GUST origin on 5007; both answered 200. It is a local QA environment, not
-a test suite (`docs/evidence/run14/apps/qa-apps.log`).
+`npm run qa:apps` built the bridge bundle, started the shell on 5006 and the
+second GUST origin on 5007, then stopped both. Its log records the build,
+startup URLs and clean stop; it is a local QA environment, not a test suite
+(`docs/evidence/run14/apps/qa-apps.log`).
 
 On the built app served by `npm start` (port 5091):
 
-- **Doomscrillion** launched in 382 ms, took real text input after a button,
+- **Doomscrillion** launched in 509 ms, took real text input after a button,
   changed state, returned to the catalogue and reopened. Screenshot:
   `docs/evidence/run14/apps/everythingle/shots/08-Doomscrillion.png`.
-- **Scale of Things** launched in 200 ms, accepted a real button input, changed
+- **Scale of Things** launched in 636 ms, accepted a real button input, changed
   state, returned and reopened. Screenshot:
   `docs/evidence/run14/apps/everythingle/shots/42-Scale of Things.png`.
   The focused catalogue record is `everythingle/catalogue.json`: 2 tested,
-  2 playable, 2 returned, 2 reopened.
+  2 playable, 2 returned, 2 reopened. That run exited 0; the same script with an
+  `ONLY` filter that matched no game exited 1, so a focused sample cannot pass
+  by selecting nothing.
 - **Official Krillion** passed 5/5: the `https://krillion.cc/embed/` frame opened
   from the real Apps card, the home screen rendered, BEGIN DESCENT started a
   dive, typing `pizza` returned the game's own verdict
   (`“pizza”: no echo. try again`), and Back to library returned to the Apps
-  grid with 6 cards. The home screen took 36.1 s on this network; that is a
-  network wait, not a renderer measurement. Results and two screenshots:
+  grid with 6 cards. The whole open flow, from navigation to a playable home,
+  took 36.1 s including the library, Apps tab, card and sign-in/notice waits;
+  that is an end-to-end network wait, not a renderer measurement. Results and two screenshots:
   `docs/evidence/run14/apps/krillion-live.json`, `krillion-home.png`,
   `krillion-answered.png`.
 
@@ -192,8 +196,9 @@ env vars are in `docs/run14/DEPLOYMENT.md`.
 ## Not verified / limits
 
 - No production migration, backup or deploy. Owner approval is required.
-- No full 60-game playthrough. Only Doomscrillion and Scale of Things were
-  exercised live; the Run 12.8.2 60/60 evidence stands as previous verification.
+- No full 60-game playthrough. Only Doomscrillion, Scale of Things and one
+  official Krillion round were exercised live; the Run 12.8.2 60/60 evidence
+  stands as previous verification.
 - No new in-game cloud-save write/restore. Account sign-in, switching and data
   isolation were verified in the 66/66 run.
 - Physical low-end hardware and real mobile devices were not tested. The 4x
