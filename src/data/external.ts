@@ -3,8 +3,9 @@
 // Run 10C.4: the supplied launchers and the general GUST Browser are the cards,
 // not additional copies. Each is a full GUST Browser v4.0 build (AGPL-3.0).
 // Everythingle always launches its bundled GUST build (Run 12.8.1); it never
-// substitutes the official site. Every card has its own image: gust.jpg,
-// everythingle.webp, clkrillion.webp and clkrillion-backup.webp.
+// substitutes the official site. Every card has its own image. Run 15 adds the
+// seven owner-named games below as fixed-destination GUST launchers, each pinned
+// to the game's own play or embed address.
 //
 // Verified in Chromium on the Run 10C.4 branch:
 // - GUST Browser reached "Example Domain" via the default WISP.
@@ -101,4 +102,124 @@ export const GUST_ENTRIES: GameEntry[] = [
   EVERYTHINGLE,
   KRILLION,
   KRILLION_BACKUP,
+];
+
+/**
+ * Owner-added word and trivia games (Run 15).
+ *
+ * Each card opens a fixed-destination GUST session from `/apps/gust/`. The
+ * launcher pins the game's own play or embed address, so site chrome stays
+ * out where the site publishes one: eraly.cc /embed/, Clueffy /embed/,
+ * Anthropeum /embed/, STRANDED /embed and Hopdown /play. Cosmillion and
+ * CartoVoxel publish no game-only route, so their launcher pins the
+ * single-game page.
+ *
+ * The launcher is the same hardened GUST build as krillion.html, with the same
+ * CSP, no Discord client, and the fixed-destination bootstrap. It runs in the
+ * player's opaque sandbox: Geegle's origin, storage and cookies are not
+ * shared, and no top-navigation permission is granted. Each destination is
+ * fetched through the WISP relay, not loaded as a direct third-party frame.
+ */
+export const ERALY_UNLIMITED: GameEntry = {
+  id: 'eraly-unlimited',
+  title: 'Eraly Unlimited',
+  path: '/apps/gust/eraly-unlimited.html',
+  categories: ['puzzle', 'casual'],
+  kind: 'app',
+  aliases: [
+    'eraly',
+    'eraly infinite',
+    'eraly endless',
+    'history game',
+    'guess the year',
+    'history timeline',
+  ],
+  thumb: '/artwork/eraly-unlimited.webp',
+  source:
+    'Fixed-destination GUST session to the official eraly.cc embed (https://eraly.cc/embed/?mode=unlimited), the game without the site header and articles',
+  description:
+    'Eight moments from history, thirty seconds each. Guess the year and start a new journey as often as you like.',
+};
+
+export const CLUEFFY: GameEntry = {
+  id: 'clueffy',
+  title: 'Clueffy',
+  path: '/apps/gust/clueffy.html',
+  categories: ['puzzle', 'casual'],
+  kind: 'app',
+  aliases: ['clueffy game', 'daily mission', 'alien game', 'clue game'],
+  thumb: '/artwork/clueffy.webp',
+  source: 'Fixed-destination GUST session to the official Clueffy embed (https://clueffy.games/embed/)',
+  description: 'A daily mission for one fluffy cadet. Guess what it beams home.',
+};
+
+export const STRANDED: GameEntry = {
+  id: 'stranded',
+  title: 'Stranded',
+  path: '/apps/gust/stranded.html',
+  categories: ['puzzle', 'casual', 'adventure'],
+  kind: 'app',
+  aliases: ['stranded run', 'stranded word game', 'alien game', 'rare answers'],
+  thumb: '/artwork/stranded.webp',
+  source: 'Fixed-destination GUST session to the official STRANDED embed (https://stranded.run/embed)',
+  description: 'One small alien, one crashed ship. Rare answers carry him further.',
+};
+
+export const COSMILLION: GameEntry = {
+  id: 'cosmillion',
+  title: 'Cosmillion',
+  path: '/apps/gust/cosmillion.html',
+  categories: ['puzzle', 'casual'],
+  kind: 'app',
+  aliases: ['cosmillion daily', 'rocket word game', 'rare answers', 'space word game'],
+  thumb: '/artwork/cosmillion.webp',
+  source: 'Fixed-destination GUST session to the official Cosmillion site (https://cosmillion.com/); a single-game site with no separate play address',
+  description: 'Seven prompts a day. Name the answer nobody else thinks of and fly higher.',
+};
+
+export const HOPDOWN: GameEntry = {
+  id: 'hopdown',
+  title: 'Hopdown',
+  path: '/apps/gust/hopdown.html',
+  categories: ['puzzle', 'casual'],
+  kind: 'app',
+  aliases: ['hop down', 'bunny trivia', 'daily dig', 'rare answers'],
+  thumb: '/artwork/hopdown.webp',
+  source: 'Fixed-destination GUST session to the official Hopdown play screen (https://www.hopdown.io/play)',
+  description: 'Name anything that fits. The rarer your answer, the deeper the bunny digs.',
+};
+
+export const ANTHROPEUM: GameEntry = {
+  id: 'anthropeum',
+  title: 'Anthropeum',
+  path: '/apps/gust/anthropeum.html',
+  categories: ['puzzle', 'casual'],
+  kind: 'app',
+  aliases: ['anthropology game', 'artifact game', 'history game', 'museum game'],
+  thumb: '/artwork/anthropeum.webp',
+  source: 'Fixed-destination GUST session to the official Anthropeum embed (https://anthropeum.com/embed)',
+  description: 'Ten human artifacts a day. Guess where and when each one belongs.',
+};
+
+export const MINECRAFT_KRILLION: GameEntry = {
+  id: 'minecraft-krillion',
+  title: 'Minecraft Krillion',
+  path: '/apps/gust/minecraft-krillion.html',
+  categories: ['puzzle', 'casual'],
+  kind: 'app',
+  aliases: ['minecraft trivia', 'krillion minecraft', 'minecraft quiz', 'rare answers'],
+  thumb: '/artwork/minecraft-krillion.webp',
+  source: 'Fixed-destination GUST session to the official CartoVoxel Minecraft Krillion page (https://cartovoxel.com/minecraft-krillion), which publishes no separate play address',
+  description: 'Name Minecraft mobs, blocks and biomes. Rare answers dig deeper.',
+};
+
+/** Owner-added embedded games, kept separate from the bundled GUST builds. */
+export const EMBED_GAME_ENTRIES: GameEntry[] = [
+  ERALY_UNLIMITED,
+  CLUEFFY,
+  STRANDED,
+  COSMILLION,
+  HOPDOWN,
+  ANTHROPEUM,
+  MINECRAFT_KRILLION,
 ];

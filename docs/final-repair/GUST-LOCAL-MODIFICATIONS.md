@@ -1,6 +1,6 @@
 # Local modifications to the bundled GUST builds
 
-The four vendored pages in this directory are GUST Browser v4.0 builds,
+The eleven vendored pages in this directory are GUST Browser v4.0 builds,
 licensed under the **GNU Affero General Public License v3.0** (see
 `LICENSE-GUST.txt`; the bundled acorn is MIT, see `LICENSE-ACORN-MIT.txt`).
 The owner of this repository authorized modifying them for Run 12.4, so the
@@ -8,8 +8,8 @@ pages are now **modified versions**, not byte-identical upstream copies.
 
 ## What changed
 
-Each of `GUST.html`, `everythingle.html`, `krillion.html` and
-`krillion-backup.html` has one added block, immediately after
+The original four (`GUST.html`, `everythingle.html`, `krillion.html` and
+`krillion-backup.html`) each have one added block, immediately after
 `const frame = $('frame');`:
 
 ```js
@@ -102,6 +102,102 @@ Verified: Doomscrillion reached `PROMPT 1 OF 7`, accepted a typed answer and
 advanced; Scale of Things accepted **Lock it in** and scored a round. The
 sandbox, frame policy, isolation headers, allowlist and CSP are unchanged.
 
+## Eighth revision (Run 15, rewritten scripts outside the page)
+
+`everythingle.html` only. `rewriteLocationRefs` now prepends a small guard to a
+script it actually rewrote. The guard defines `__gustLoc`, `__gustSafe` and the
+`__gustLoc$` accessor only when they are missing, and does nothing in a normal
+proxied page, where the document runtime already provides them.
+
+The guard is inserted after the directive prologue and after a leading `#!`
+line, so `"use strict"` stays the first statement of the script.
+
+Why: a rewritten script can run outside the page document — a Web Worker (the
+Chess engine is one), a service worker, or a frame the page creates itself.
+Those scopes carry no document runtime, so the rewritten names threw
+`__gustLoc is not defined` and that part of the game stopped silently. Measured
+on Chess through the real player: the page error was present before the change
+and absent after it, while the page still launched, played, returned and
+reopened. No sandbox flag, isolation header, allowlist or CSP changed.
+
+A second case needed the same names. The Worker shim builds each worker from
+rewritten function source, so the per-script guard never reaches that worker.
+Farflung Unlimited did not start because its MapLibre map worker threw
+`ReferenceError: __gustLoc is not defined at t.F.receive`. The shim now defines
+`__gustLoc`, `__gustSafe` and `__gustLoc$` at the top of every worker it builds,
+only when they are missing. Measured through the real player: before the
+change Farflung reported that error; after it, the same probe reported no page
+error and the map worker reported
+`typeof __gustLoc === "object"`. A full 60-card error scan then opened every
+catalogue game with zero page errors (`HITS []`).
+
+## Ninth revision (Run 15, seven fixed-destination launchers)
+
+Seven launchers were added for the owner's other games: `eraly-unlimited.html`,
+`clueffy.html`, `stranded.html`, `cosmillion.html`, `hopdown.html`,
+`anthropeum.html` and `minecraft-krillion.html`. Each is a copy of the hardened
+`krillion.html` build with these edits:
+
+- `GUST_LAUNCH_URL`, the page title and the launcher label are replaced with the
+  game's own play or embed address. The launcher calls `go(GUST_LAUNCH_URL)` on
+  load, so it is a fixed-destination GUST session, not a general browser.
+- The shell carries the `data-geegle-opaque-storage` fallback that Everythingle
+  uses, because the player's opaque sandbox cannot read `localStorage` while the
+  shell boots.
+- `const parent = window.parent;` makes the proxied page's nested game frame
+  target the launcher. `window.top` is Geegle's own window and cannot hold the
+  game document.
+- Hydrated scripts keep their authored URL in `data-authored-src` and
+  `getAttribute('src')` returns it, while `.src` resolves normally, so Turbopack
+  does not re-execute a proxied script from a replaced URL.
+- `stranded.html` also rewrites the site's Functions host to
+  `https://us-central1-last-minute-productions.cloudfunctions.net/` (the site
+  derives it from `location.hostname`, which is empty in an opaque frame) and
+  routes detached `new Image()` preloads through the proxy, because those never
+  enter the DOM for the MutationObserver.
+
+The CSP, sandbox flags, isolation headers and allowlist are identical to
+`krillion.html`; no general proxy was added and no access rule changed.
+Measured through the real player: all seven cards opened their destination and
+painted their game screen; Stranded answered its run API and showed question
+`01 / 06`.
+
+Additional Run 15 fixes in this set:
+
+- `minecraft-krillion.html` leaves a form **without** an `action` to the page.
+  The runtime form interceptor otherwise posts a navigation to
+  `blob:null/…?` before the game's React submit handler sees the event. After
+  the change, Mine/Enter accepts an answer (`caves` scored +10) and Dig deeper
+  reaches `PROMPT 2 OF 7`.
+- `cosmillion.html` clicks the site's own **Launch** button after hydration.
+  Cosmillion publishes no embed or play route; its Launch control opens the
+  full-window game screen, so the card shows the game and not the marketing
+  page.
+- Every launcher skips non-JS/402 script bodies (`Payment required`,
+  `Page not found`, HTML/JSON error pages) instead of inlining them as
+  `data:` JavaScript. The same guard is in all seven copies for classic scripts;
+  Stranded and
+  Hopdown both hit the advertising variant during the seven-card pass.
+
+## Tenth revision (Run 15, Everythingle interaction fixes)
+
+`everythingle.html` gained three changes needed to make catalogue games play,
+not just open:
+
+- The Worker shim resolves and **inlines** every `importScripts()` target
+  through the page proxy. A worker's own network access bypasses WISP, and the
+  page CSP does not allow `everythingle.com` directly, so Chess's
+  `engine.js`, `bots.js` and `brain.js` failed to load. The shim also queues
+  messages posted before the real worker is ready; Chess sends its first
+  position immediately and those messages were dropped.
+- `jsBufToDataUrl` and the dynamic `qjs` path skip error-page bodies before
+  creating a `data:` module, so an ad script that answers "Page not found"
+  cannot raise `Unexpected identifier`.
+- Measured through the real player: Chess accepted `e4`, the Club bot replied
+  `d5` (Scandinavian Defense) and the clock returned to "Your turn"; Farflung
+  accepted a dropped pin, returned an answer result and Next prompt reached
+  `PROMPT 2 OF 5`.
+
 ## Corresponding source
 
 The pages themselves are the complete corresponding source of these builds
@@ -115,8 +211,10 @@ satisfies AGPL-3.0 source availability for the deployed version.
 verifies with `shasum -a 256 -c`. `THIRD-PARTY-NOTICES.txt` records the
 modifications. Upstream version: GUST Browser v4.0 (`GUST.html`, 3,745,812
 bytes upstream). Everythingle's local changes: the Run 12.4 click block, the
-Run 12.8.1 in-document forwarder, the Run 12.8.1 opaque-storage shell shim and
-the Run 12.8.2 nested-frame `srcdoc`/inlining pass, no other edits.
+Run 12.8.1 in-document forwarder, the Run 12.8.1 opaque-storage shell shim, the
+Run 12.8.2 nested-frame `srcdoc`/inlining pass and the Run 15 rewritten-script
+guard and worker-shim guard, no other edits. The seven Run 15 launchers carry
+the changes listed above, no other edits.
 
 ## Third revision (Run 12.4, honesty pass)
 
@@ -125,7 +223,7 @@ the Run 12.8.2 nested-frame `srcdoc`/inlining pass, no other edits.
   GUST Browser no longer swallows in-page links.
 - The fallback base for a frame without an http(s) page URL is the
   Everythingle catalogue, not DuckDuckGo.
-- `SHA256SUMS.txt` lists the four shipped files as repo-relative lines
+- `SHA256SUMS.txt` lists the shipped files as repo-relative lines
   (portable), and `tests/run10c3-gust-integration.test.mjs` takes the
   digests from that one manifest instead of a second copy.
 

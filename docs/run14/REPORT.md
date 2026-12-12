@@ -11,7 +11,7 @@ Pull request: **#52**, https://github.com/Bart3dPrints/geegle_com/pull/52
 (target `main`, no merge). PR #51 is merged into main; PR #52 restores the
 Web Service path on top of it.
 
-Post-merge verification: `bun test tests` -> **570 pass, 0 fail**; build exit
+Post-merge verification (final tree): `bun test tests` -> **572 pass, 0 fail**; build exit
 0, entry 1,133.72 kB / 318.00 kB gzip; `npm start` HTTP 200 on
 `127.0.0.1:5092` (5091 was already occupied by an older server). The restored
 `render.yaml`, `README.md`, `docs/final-repair/DEPLOYMENT.md` and
@@ -225,3 +225,137 @@ merged into `main` (`9bef0b2`). This branch merged that main and restored the
 Web Service files; the mirror and `public/_headers` stay in the tree, but they
 are not the production path. `npm start` and the fixed proxy serve those assets.
 The update did not create another PR, merge, deploy or write to production.
+
+## Run 15 addendum — owner games and Everythingle
+
+The owner supplied seven game addresses. Each one is now an app card that
+opens a fixed-destination **GUST session**: a 3.76 MB `krillion.html`-derived
+launcher under `public/apps/gust/`, pinned to the game's own play or embed
+address and auto-launched. The player mounts it with the same opaque-origin
+sandbox, CSP and WISP routing as the other bundled GUST pages; there is no
+general proxy and no change to auth or RLS.
+
+| Card | Launcher | Destination | What the session shows |
+| --- | --- | --- | --- |
+| Eraly Unlimited | `/apps/gust/eraly-unlimited.html` | `https://eraly.cc/embed/?mode=unlimited` | the site's own embed route |
+| Clueffy | `/apps/gust/clueffy.html` | `https://clueffy.games/embed/` | the site's own embed route |
+| Stranded | `/apps/gust/stranded.html` | `https://stranded.run/embed` | the site's own embed route |
+| Cosmillion | `/apps/gust/cosmillion.html` | `https://cosmillion.com/` | the site's own full-window game screen, auto-started |
+| Hopdown | `/apps/gust/hopdown.html` | `https://www.hopdown.io/play` | the site's own play screen |
+| Anthropeum | `/apps/gust/anthropeum.html` | `https://anthropeum.com/embed` | the site's own embed route |
+| Minecraft Krillion | `/apps/gust/minecraft-krillion.html` | `https://cartovoxel.com/minecraft-krillion` | the single-game page |
+
+Cosmillion and CartoVoxel publish no game-only route. On Cosmillion, `/embed`,
+`/play`, `/game` and `/embed/game` all return 404; `?play=1`, `?play` and `#play`
+still show the landing page. Its launcher therefore clicks the site's own Launch
+control after hydration; that control replaces the landing page with the
+full-window game screen. CartoVoxel's session pins the
+single-game page, whose quiz is the page body. Hopdown publishes `/play`, so its
+session drops the site landing page. The other four use the site's own embed
+route. The destinations come from the owner's addresses where a route exists.
+
+Browser check through the real player (built `dist`, 1440x900): all seven
+cards appear and each frame loaded the destination above. Eraly painted its
+canvas and intro. Clueffy reached mission #49. Stranded showed its run screen;
+after the run started it read `SCORE 0`, `RUN #63`, `01 / 06` and the first
+question, with no page error. Cosmillion auto-started the site's own
+full-window game screen and accepted a test answer (`a` → `GROUNDED`).
+Hopdown painted "Play today's dig". Anthropeum painted "Play today's game".
+Minecraft Krillion accepted `caves` for **+10**, then Dig deeper reached
+`PROMPT 2 OF 7`. No game-side page error appeared.
+
+The first Everythingle pass in this round opened all 60 cards; a page-error scan
+is not proof of play. A second pass played the two
+cards that had failed before. Chess started a computer game; `e4` was accepted,
+the Club bot replied `d5` (Scandinavian Defense) and the game returned to
+"Your turn". Farflung accepted a dropped pin, returned an answer result, and
+Next prompt reached `PROMPT 2 OF 5`. Both ran through the real player.
+
+Six local fixes were needed, all inside the launchers:
+
+- The player mounts bundled pages in an opaque sandbox. The shell reads
+  `localStorage` and opens IndexedDB before the proxied page's shim exists, so
+  all seven launchers carry the `data-geegle-opaque-storage` fallback that
+  Everythingle uses.
+- A proxied page's nested game frame must be parented to the launcher
+  (`window.parent`), not to Geegle (`window.top`). All seven launchers set
+  `const parent = window.parent;`.
+- Turbopack reads `script.getAttribute('src')` after hydration. The launchers
+  keep the authored URL in `data-authored-src` and return it from
+  `getAttribute('src')` while `.src` resolves normally.
+- Stranded derives its Cloud Functions host from `location.hostname`, which is
+  empty in the opaque frame, and preloads artwork with `new Image()` outside the
+  DOM. Its launcher rewrites the Functions host and routes detached image
+  preloads through the proxy.
+- All seven launchers skip 402/non-JS classic script bodies before inlining. An ad
+  script that answers "Payment required" or "Page not found" no longer raises a
+  `data:` module error. Stranded and Hopdown both hit the advertising variant;
+  both now log no page error.
+- Cosmillion has no embed route. Its launcher clicks the site's own Launch
+  control after hydration, which opens the full-window game screen.
+- Minecraft Krillion's form has no `action`; the runtime interceptor now leaves
+  it to the game's own React handler instead of navigating to `blob:null/…?`.
+
+Everythingle needed three more fixes in its Worker shim: inline every
+`importScripts()` target through the proxy, queue worker messages posted before
+the worker is ready, and skip non-JS error bodies before creating `data:`
+modules. Chess and Farflung were replayed after these changes; see above.
+
+Seven thumbnails were captured from the live start screens and added with
+provenance records (`scripts/artwork/captured.json`, `reviewStatus:
+awaiting-review`). The artwork index still has 2,695 entries, one per
+`public/artwork/*.webp` file. The cards are searchable: typing "cosmillion"
+or "anthropeum" suggests the game in the library.
+
+### Everythingle
+
+The owner said many Everythingle pages do not work. A page-error scan is not
+proof of play, so Run 15's follow-up pass played the two cards that had failed
+before, Chess and Farflung, through the real player. Chess accepted `e4`, the
+Club bot replied `d5` (Scandinavian Defense), and the game returned to "Your
+turn". Farflung accepted a dropped pin, returned an answer result, and Next
+prompt reached `PROMPT 2 OF 5`. The earlier **60/60 launch, accept input, return
+and reopen** result is the Run 12.8.2 record (`docs/evidence`); this pass does
+not re-claim it.
+
+Run 15 did not repeat the full 60-game play-through; that evidence stays the
+Run 12.8.2 record. It did run a fresh error scan of every one of the 60 cards.
+The first pass found one page error: Farflung Unlimited. Everythingle's proxy rewrites `location` reads in fetched scripts to
+its own names. A rewritten script can also run outside the page: a Web Worker
+(the Chess engine is one), a service worker, or a frame the page creates. Those
+scopes had no runtime, so the game threw `__gustLoc is not defined` and that
+part of the game silently stopped.
+
+Two fixes were made, both in `everythingle.html`:
+
+1. A small guard is prepended to a script the proxy rewrote. It defines the
+   names only when they are missing and is a no-op in a normal page. It goes
+   after the directive prologue and after a leading `#!` line, so `"use
+   strict"` stays a directive.
+2. The Worker shim defines the same names at the top of every worker it builds.
+   Farflung's map worker is built from rewritten function source, so the
+   per-script guard never reached it; it threw `ReferenceError: __gustLoc is not
+   defined at t.F.receive`. After the shim change the worker reports
+   `typeof __gustLoc === "object"`.
+
+Follow-up fixes in the same file made the games play, not only open. The Worker
+shim now fetches and inlines every `importScripts()` target through the proxy
+and queues messages posted before the worker is ready; `jsBufToDataUrl` and the
+dynamic `qjs` path skip error-page bodies before creating a `data:` module.
+
+Final 60-card scan on the built `dist`: **60/60 opened**. One page error
+remained: `Unexpected identifier 'found'` on Farflung Unlimited. It comes from a
+third-party ad script that returns "Page not found", not from the game. It does
+not block play: Farflung accepted a dropped pin, returned a result, and Next
+prompt reached `PROMPT 2 OF 5`. Chess accepted `e4`, the Club bot replied `d5`
+(Scandinavian Defense), and the game returned to "Your turn". No other game
+reported a page error in the scan.
+
+Final tree: `npm run typecheck` and `npm run build` pass, **572 tests pass**,
+and `shasum -a 256 -c public/apps/gust/SHA256SUMS.txt` reports **11/11 OK**.
+
+The fixes are recorded in `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`, and
+`SHA256SUMS.txt` and `THIRD-PARTY-NOTICES.txt` were regenerated.
+
+No commit, PR, merge or deploy was made for this addendum. PR #52 was already
+merged before this work, so these changes are uncommitted on the local branch.
