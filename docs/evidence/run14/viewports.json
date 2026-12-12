@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-10T00:36:36.344Z",
+  "baseUrl": "http://127.0.0.1:5091",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "landingOverflow": 0,
+      "libraryOverflow": 0,
+      "announcementBox": null,
+      "announcementFits": null,
+      "settingsBox": {
+        "x": 384,
+        "y": 136.17449951171875,
+        "width": 672,
+        "height": 640
+      },
+      "settingsOpened": true,
+      "settingsFits": true,
+      "settingsOverflow": 0
+    },
+    {
+      "viewport": "1366x768",
+      "landingOverflow": 0,
+      "libraryOverflow": 0,
+      "announcementBox": null,
+      "announcementFits": null,
+      "settingsBox": {
+        "x": 347,
+        "y": 70.12618255615234,
+        "width": 672,
+        "height": 639.9999771118164
+      },
+      "settingsOpened": true,
+      "settingsFits": true,
+      "settingsOverflow": 0
+    },
+    {
+      "viewport": "1024x600",
+      "landingOverflow": 0,
+      "libraryOverflow": 0,
+      "announcementBox": null,
+      "announcementFits": null,
+      "settingsBox": {
+        "x": 176,
+        "y": 22.12631607055664,
+        "width": 672,
+        "height": 568.0000267028809
+      },
+      "settingsOpened": true,
+      "settingsFits": true,
+      "settingsOverflow": 0
+    },
+    {
+      "viewport": "390x844",
+      "landingOverflow": 0,
+      "libraryOverflow": 0,
+      "announcementBox": null,
+      "announcementFits": null,
+      "settingsBox": {
+        "x": 16,
+        "y": 107.06446075439453,
+        "width": 358,
+        "height": 639.9999923706055
+      },
+      "settingsOpened": true,
+      "settingsFits": true,
+      "settingsOverflow": 0
+    }
+  ],
+  "consoleErrors": [],
+  "ok": true
+}

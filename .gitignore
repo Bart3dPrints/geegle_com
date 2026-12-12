@@ -42,3 +42,9 @@ dist-qa/
 
 # Run 12.5 bridge build output
 dist-bridge/
+
+# Local parallel-run worktrees. They are separate checkouts, never part of the
+# clone; removing one must not look like a repository change.
+.run*-worktree/
+.run*-integration/
+.run*-qa/

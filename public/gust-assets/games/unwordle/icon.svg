@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Unwordle Unlimited"><title>Unwordle Unlimited</title>
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#ff7b6b"/><stop offset=".55" stop-color="#f03e3e"/><stop offset="1" stop-color="#c21f2a"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="470" cy="40" r="90" fill="#fff" opacity=".1"/>
+<circle cx="30" cy="490" r="80" fill="#fff" opacity=".1"/>
+<g filter="url(#sh)">
+<g transform="translate(86,58)">
+<rect x="0" y="0" width="60" height="60" rx="11" fill="#6b7591"/><rect x="70" y="0" width="60" height="60" rx="11" fill="#f5a815"/><rect x="140" y="0" width="60" height="60" rx="11" fill="#6b7591"/><rect x="210" y="0" width="60" height="60" rx="11" fill="#6b7591"/><rect x="280" y="0" width="60" height="60" rx="11" fill="#f5a815"/>
+<rect x="0" y="70" width="60" height="60" rx="11" fill="#f5a815"/><rect x="70" y="70" width="60" height="60" rx="11" fill="#6b7591"/><rect x="140" y="70" width="60" height="60" rx="11" fill="#2fbf5b"/><rect x="210" y="70" width="60" height="60" rx="11" fill="#f5a815"/><rect x="280" y="70" width="60" height="60" rx="11" fill="#6b7591"/>
+<rect x="0" y="140" width="60" height="60" rx="11" fill="#2fbf5b"/><rect x="70" y="140" width="60" height="60" rx="11" fill="#2fbf5b"/><rect x="140" y="140" width="60" height="60" rx="11" fill="#2fbf5b"/><rect x="210" y="140" width="60" height="60" rx="11" fill="#6b7591"/><rect x="280" y="140" width="60" height="60" rx="11" fill="#2fbf5b"/>
+</g>
+<g font-family="Arial Black, Segoe UI, system-ui, sans-serif" font-weight="900" font-size="42" fill="#fff" text-anchor="middle">
+<g transform="translate(26,316)">
+<rect x="0" y="0" width="52" height="64" rx="10" fill="#2fbf5b"/><text x="26" y="47">U</text>
+<rect x="58" y="0" width="52" height="64" rx="10" fill="#2fbf5b"/><text x="84" y="47">N</text>
+<rect x="116" y="0" width="52" height="64" rx="10" fill="#2fbf5b"/><text x="142" y="47">W</text>
+<rect x="174" y="0" width="52" height="64" rx="10" fill="#2fbf5b"/><text x="200" y="47">O</text>
+<rect x="232" y="0" width="52" height="64" rx="10" fill="#2fbf5b"/><text x="258" y="47">R</text>
+<rect x="290" y="0" width="52" height="64" rx="10" fill="#2fbf5b"/><text x="316" y="47">D</text>
+<rect x="348" y="0" width="52" height="64" rx="10" fill="#2fbf5b"/><text x="374" y="47">L</text>
+<rect x="406" y="0" width="52" height="64" rx="10" fill="#2fbf5b"/><text x="432" y="47">E</text>
+</g>
+</g>
+</g>
+<text x="256" y="452" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="6" fill="#fff" opacity=".9">REVERSE WORDLE</text>
+</svg>

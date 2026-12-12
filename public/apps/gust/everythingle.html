@@ -16615,26 +16615,70 @@ try {
     Object.defineProperty(MediaSource, 'canConstructInDedicatedWorker', { get: function () { return false; }, configurable: true });
   }
 } catch (e) {}
-const _mseWorkerShim = 'try{if(self.MediaSource&&self.MediaSource.canConstructInDedicatedWorker)Object.defineProperty(self.MediaSource,"canConstructInDedicatedWorker",{get:function(){return false;},configurable:true});}catch(e){}' + String.fromCharCode(10);
+const _mseWorkerShim = 'try{if(self.MediaSource&&self.MediaSource.canConstructInDedicatedWorker)Object.defineProperty(self.MediaSource,"canConstructInDedicatedWorker",{get:function(){return false;},configurable:true});}catch(e){}'
+  // Worker sources can carry rewritten location reads without the per-script
+  // guard: MapLibre builds its map worker by serialising functions from a
+  // rewritten script, and only function bodies are serialised. Define the
+  // same fallbacks at the top of every worker this shim starts.
+  + 'try{if(typeof self.__gustLoc==="undefined")Object.defineProperty(self,"__gustLoc",{get:function(){return self.location},set:function(v){try{self.location.href=v}catch(e){}},configurable:true})}catch(e){}'
+  + 'try{if(typeof self.__gustSafe!=="function")self.__gustSafe=function(o){return o}}catch(e){}'
+  + 'try{if(!Object.prototype.hasOwnProperty.call(Object.prototype,"__gustLoc$"))Object.defineProperty(Object.prototype,"__gustLoc$",{get:function(){try{return this.location}catch(e){return undefined}},set:function(v){try{this.location=v}catch(e){}},configurable:true})}catch(e){}'
+  + String.fromCharCode(10);
 const OrigWorker = window.Worker;
 if (OrigWorker) {
   window.Worker = function(url, opts) {
     const absUrl = resolve(url);
-    const w = { onmessage: null, onerror: null, postMessage: () => {}, terminate: () => {}, addEventListener: () => {}, removeEventListener: () => {} };
+    // A worker is created asynchronously after its script and imports are
+    // fetched. Queue messages until it is ready; otherwise a game that posts
+    // its first position immediately (Chess) loses the message and waits forever.
+    const pending = [];
+    const w = { onmessage: null, onerror: null, postMessage: m => { pending.push(m); }, terminate: () => {}, addEventListener: () => {}, removeEventListener: () => {} };
     const p = /^(data:|blob:)/i.test(absUrl)
       ? _fetch.call(window, absUrl).then(r => r.arrayBuffer()).then(buf => { const arr = new Uint8Array(buf); return { d: Base64.encode(arr) }; })
       : req(absUrl);
-    p.then(r => {
+    p.then(async r => {
       const arr = Base64.decode(r.d || '');
       const source = new TextDecoder().decode(arr);
-      const lineEnd = source.startsWith('#!') ? source.indexOf(String.fromCharCode(10)) : -1;
+      // Relative importScripts() inside a worker resolves against its blob URL,
+      // which has no path (blob:null/...), so 'engine.js' is invalid and the
+      // Chess engine never starts. Resolve those calls against the page URL.
+      const importBase = /^(data:|blob:)/i.test(absUrl) ? BASE : absUrl;
+      // Fetch every relative importScripts() target through the page proxy and
+      // inline it. A worker's own network access bypasses WISP, and the page CSP
+      // does not allow the site's origin directly, so Chess's engine, bot and
+      // brain scripts would otherwise fail to load.
+      let sourceFixed = source;
+      try {
+        let from = 0;
+        while ((from = sourceFixed.indexOf('importScripts(', from)) >= 0) {
+          const close = sourceFixed.indexOf(')', from);
+          if (close < 0) break;
+          const inside = sourceFixed.slice(from + 14, close);
+          const codes = [];
+          for (const part of inside.split(',')) {
+            let v = part.trim();
+            if (v.length >= 2 && ((v[0] === '"' && v[v.length - 1] === '"') || (v[0] === "'" && v[v.length - 1] === "'"))) v = v.slice(1, -1);
+            if (!v) continue;
+            try {
+              const target = /^(data:|blob:)/i.test(v) ? v : new URL(v, importBase).href;
+              const rr = await req(target);
+              codes.push(new TextDecoder('utf-8').decode(Base64.decode(rr.d || '')));
+            } catch (e) {}
+          }
+          const replacement = codes.join(String.fromCharCode(10) + ';' + String.fromCharCode(10));
+          sourceFixed = sourceFixed.slice(0, from) + replacement + sourceFixed.slice(close + 1);
+          from += replacement.length;
+        }
+      } catch (e) { sourceFixed = source; }
+      const lineEnd = sourceFixed.startsWith('#!') ? sourceFixed.indexOf(String.fromCharCode(10)) : -1;
       const workerSource = lineEnd >= 0
-        ? [source.slice(0, lineEnd + 1), _mseWorkerShim, source.slice(lineEnd + 1)]
-        : source.startsWith('#!')
-          ? [source + String.fromCharCode(10), _mseWorkerShim]
-          : [_mseWorkerShim, source];
+        ? [sourceFixed.slice(0, lineEnd + 1), _mseWorkerShim, sourceFixed.slice(lineEnd + 1)]
+        : sourceFixed.startsWith('#!')
+          ? [sourceFixed + String.fromCharCode(10), _mseWorkerShim]
+          : [_mseWorkerShim, sourceFixed];
       const blob = new Blob(workerSource, { type: 'application/javascript' });
       const real = new OrigWorker(URL.createObjectURL(blob), opts);
+      for (const m of pending.splice(0)) { try { real.postMessage(m); } catch (e) {} }
       w.postMessage = m => real.postMessage(m);
       w.terminate = () => real.terminate();
       w.addEventListener = (t, fn) => real.addEventListener(t, fn);
@@ -17273,6 +17317,13 @@ parent.postMessage({ t: 'ready' }, '*');
                         if (r.status < 200 || r.status >= 300) { _replyTo?.postMessage({ t: 'r', i, e: 'HTTP ' + r.status }, '*'); return; }
                         if (r.skipped || !r.buf || !r.buf.byteLength) { _replyTo?.postMessage({ t: 'r', i, e: 'empty' }, '*'); return; }
                         let jsText = new TextDecoder('utf-8').decode(new Uint8Array(r.buf));
+                        const _qhead = jsText.slice(0, 120).trim().toLowerCase();
+                        if (_qhead.indexOf('page not found') === 0 || _qhead.indexOf('not found') === 0 ||
+                            _qhead.indexOf('payment required') === 0 || _qhead.indexOf('unauthorized') === 0 ||
+                            _qhead.indexOf('forbidden') === 0 || _qhead.indexOf('access denied') === 0) {
+                            _replyTo?.postMessage({ t: 'r', i, e: 'non-JS response' }, '*');
+                            return;
+                        }
                         try { if (window.__gustRewriteJs) jsText = window.__gustRewriteJs(jsText); } catch (e) {}
                         const bytes = new TextEncoder().encode(jsText);
                         let bin = ''; const CH = 32768;
@@ -19002,7 +19053,37 @@ _VIEWER_DL_JS +
                             if (edit.end > cursor) cursor = edit.end;
                         }
                         parts.push(src.slice(cursor));
-                        return parts.join('');
+                        const rewritten = parts.join('');
+                        if (!edits.length) return rewritten;
+                        // A rewritten script can run outside the page document: a Web
+                        // Worker (the chess engine is one), a service worker, a nested
+                        // frame the page creates itself, or a worker built at runtime from
+                        // rewritten function source (MapLibre's map worker). Those scopes
+                        // carry no document runtime, so the rewritten names threw
+                        // "__gustLoc is not defined" and that part of the game silently
+                        // stopped. Prepend a fallback that defines them only when they are
+                        // missing; in a normal proxied page every branch is a no-op.
+                        const guard = '(function(){var g=typeof globalThis!=="undefined"?globalThis:self;'
+                            + 'try{if(typeof g.__gustLoc==="undefined")Object.defineProperty(g,"__gustLoc",{get:function(){return g.location},set:function(v){try{g.location.href=v}catch(e){}},configurable:true})}catch(e){}'
+                            + 'try{if(typeof g.__gustSafe!=="function")g.__gustSafe=function(o){return o}}catch(e){}'
+                            + 'try{if(!Object.prototype.hasOwnProperty.call(Object.prototype,"__gustLoc$"))Object.defineProperty(Object.prototype,"__gustLoc$",{get:function(){try{return this.location}catch(e){return undefined}},set:function(v){try{this.location=v}catch(e){}},configurable:true})}catch(e){}'
+                            + '})();';
+                        // Keep a leading hashbang first and keep a directive prologue
+                        // ("use strict") a directive: the guard is a statement, so it
+                        // goes after the last leading string directive.
+                        let insertAt = 0;
+                        for (const statement of ast.body) {
+                            if (statement.directive === undefined) break;
+                            insertAt = statement.end;
+                        }
+                        if (insertAt === 0) {
+                            if (rewritten.startsWith('#!')) {
+                                const nl = rewritten.indexOf('\n');
+                                return nl === -1 ? rewritten : rewritten.slice(0, nl + 1) + guard + rewritten.slice(nl + 1);
+                            }
+                            return guard + rewritten;
+                        }
+                        return rewritten.slice(0, insertAt) + ';' + guard + rewritten.slice(insertAt);
                     }
                     // Expose the AST rewriter to the parent-scope message handler so
                     // dynamically-injected <script src> (fetched at runtime, not in the
@@ -19043,6 +19124,15 @@ _VIEWER_DL_JS +
                         return rewriteLocationRefs(text);
                     }
                     async function jsBufToDataUrl(buf, scriptUrl) {
+                        // Never execute an error page as JavaScript (Farflung's ad
+                        // script returned "Page not found" and logged Unexpected identifier).
+                        const _head = new TextDecoder('utf-8').decode(new Uint8Array(buf).subarray(0, 120)).trim().toLowerCase();
+                        if (_head.indexOf('page not found') === 0 || _head.indexOf('not found') === 0 ||
+                            _head.indexOf('payment required') === 0 || _head.indexOf('unauthorized') === 0 ||
+                            _head.indexOf('forbidden') === 0 || _head.indexOf('access denied') === 0 ||
+                            _head.indexOf('<!doctype') === 0 || _head.indexOf('<html') === 0) {
+                            return 'data:text/javascript;charset=utf-8,' + encodeURIComponent('/* GUST: non-JS response skipped */');
+                        }
                         if (buf.byteLength >= 16384) {
                             gustJsWorkerPool.init(rewriteLocationRefs);
                             if (gustJsWorkerPool.ready) {
@@ -19253,6 +19343,20 @@ _VIEWER_DL_JS +
                             const jsR = await _scriptFetches.get(jsUrl);
                             if (activeTabId !== initiatorTabId) return;
                             if (jsR.buf && jsR.buf.byteLength) {
+                                // An ad script can answer with a plain-text "not found" body.
+                                // Inlining that as JavaScript raised Unexpected identifier
+                                // errors on Farflung and other catalogue pages. Only inline a
+                                // 2xx body that does not look like an error page.
+                                const ct = String(jsR.mime || '').toLowerCase();
+                                const head = new TextDecoder('utf-8').decode(new Uint8Array(jsR.buf).subarray(0, 200)).trim().toLowerCase();
+                                const badStatus = jsR.status && (jsR.status < 200 || jsR.status >= 300);
+                                const nonJs = head.indexOf('payment required') === 0 || head.indexOf('unauthorized') === 0 ||
+                                    head.indexOf('forbidden') === 0 || head.indexOf('access denied') === 0 ||
+                                    head.indexOf('page not found') === 0 || head.indexOf('not found') === 0 ||
+                                    head.indexOf('<!doctype') === 0 || head.indexOf('<html') === 0 ||
+                                    ct.indexOf('application/json') === 0 ||
+                                    (head.charAt(0) === '{' && /"(?:error|message|status)"/.test(head) && ct.indexOf('javascript') < 0 && ct.indexOf('ecmascript') < 0);
+                                if (badStatus || nonJs) { try { scr.remove(); } catch (e) {} return; }
                                 const dataUrl = await jsBufToDataUrl(jsR.buf, jsUrl);
                                 scr.removeAttribute('integrity');   // SRI hash won't match a data: URL; bytes already came via our proxy
                                 scr.setAttribute('src', dataUrl);

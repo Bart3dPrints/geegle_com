@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-10T01:17:25.331Z",
+  "baseUrl": "http://127.0.0.1:5091/",
+  "viewport": "1440x900",
+  "openedMs": 43704,
+  "results": [
+    {
+      "name": "the official Krillion embed opens from the real Apps card",
+      "ok": true,
+      "detail": "https://krillion.cc/embed/"
+    },
+    {
+      "name": "the official home screen renders",
+      "ok": true,
+      "detail": "36097 ms to frame, 36119 ms to home; KRILLIONTHE DAILY DIVE7 prompts · 25 seconds each · rarer answers sink deeper▸ HOW TO PLAYDAILY · #101UNLIMITED ∞ ↗CHRISTMAS ★▼ BEGIN DESCEN"
+    },
+    {
+      "name": "BEGIN DESCENT starts a real dive",
+      "ok": true,
+      "detail": "the shelf beginsmost sunlight stops heredeepest scuba dive on recordpressure: 100x the surfaceanglers hunt below herethe Titanic lies herethe hadal zone beginst"
+    },
+    {
+      "name": "typing “pizza” returns the game's own verdict",
+      "ok": true,
+      "detail": "input enabled | typed “pizza” | bsite or app▼ rarer answers sink deeper ▼25PASSDIVE“pizza”: no echo. try again "
+    },
+    {
+      "name": "closing the player returns to the library",
+      "ok": true,
+      "detail": "6 cards visible, search box 1"
+    }
+  ],
+  "errors": [],
+  "passed": 5,
+  "failed": 0
+}

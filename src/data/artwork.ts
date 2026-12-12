@@ -51,6 +51,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
   identityEvidence: string;
   reuseEvidence: string;
 }>> = {
+  "anthropeum": {
+    "title": "Anthropeum",
+    "url": "/artwork/anthropeum.webp",
+    "source": "https://anthropeum.com/embed",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game’s own start screen at https://anthropeum.com/embed in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Anthropeum\".",
+    "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "bank-robbery": {
     "title": "Bank Robbery",
     "url": "/artwork/bank-robbery.webp",
@@ -20099,6 +20107,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the actual game this repository serves at /games/cluckyblockobbyeuophratesriver.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "clueffy": {
+    "title": "Clueffy",
+    "url": "/artwork/clueffy.webp",
+    "source": "https://clueffy.games/embed/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game’s own start screen at https://clueffy.games/embed/ in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Clueffy\".",
+    "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "clufoswampoddysey": {
     "title": "UFO Swamp Odyssey",
     "url": "/artwork/clufoswampoddysey.webp",
@@ -21283,6 +21299,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Colorbox Mustard game\" in Bing Images and taking result 3; the image was checked against the catalog title \"Colorbox Mustard\" before use. Source page: https://spunkyplay.com/ja/colorbox-mustard",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "cosmillion": {
+    "title": "Cosmillion",
+    "url": "/artwork/cosmillion.webp",
+    "source": "https://cosmillion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game’s own start screen at https://cosmillion.com/ in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Cosmillion\".",
+    "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "drive-mad": {
     "title": "Drive Mad",
     "url": "/artwork/drive-mad.webp",
@@ -21314,6 +21338,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the actual game this repository serves at /games/eb-client-v1-0-0r2-wasm.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "eraly-unlimited": {
+    "title": "Eraly Unlimited",
+    "url": "/artwork/eraly-unlimited.webp",
+    "source": "https://eraly.cc/embed/?mode=unlimited",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game’s own start screen at https://eraly.cc/embed/?mode=unlimited in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Eraly Unlimited\".",
+    "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "everythingle": {
     "title": "Everythingle",
@@ -21347,6 +21379,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the actual game this repository serves at /games/helios-offline--1.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "hopdown": {
+    "title": "Hopdown",
+    "url": "/artwork/hopdown.webp",
+    "source": "https://www.hopdown.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game’s own start screen at https://www.hopdown.io/ in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Hopdown\".",
+    "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "krillion": {
     "title": "Krillion",
     "url": "/artwork/krillion.webp",
@@ -21378,6 +21418,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the actual game this repository serves at /games/minecraft.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "minecraft-krillion": {
+    "title": "Minecraft Krillion",
+    "url": "/artwork/minecraft-krillion.webp",
+    "source": "https://cartovoxel.com/minecraft-krillion",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game’s own start screen at https://cartovoxel.com/minecraft-krillion in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Minecraft Krillion\".",
+    "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "minecrafttowerdefense": {
     "title": "Minecraft Tower Defense",
@@ -21458,6 +21506,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "owner-supplied",
     "identityEvidence": "Owner-supplied cover artwork for the Soundboard application: four arcade buttons, two red above two green.",
     "reuseEvidence": "Provided by the site owner for use as the Soundboard application thumbnail on this platform."
+  },
+  "stranded": {
+    "title": "Stranded",
+    "url": "/artwork/stranded.webp",
+    "source": "https://stranded.run/embed",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game’s own start screen at https://stranded.run/embed in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Stranded\".",
+    "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "suggestions": {
     "title": "Suggestions",

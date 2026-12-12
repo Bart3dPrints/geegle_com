@@ -74,6 +74,7 @@ export function InteractiveBackground({
       density: settingsRef.current.density,
       cursor: settingsRef.current.cursor,
       accent: settingsRef.current.accent,
+      secondary: settingsRef.current.secondary,
       dark,
     });
 
@@ -169,6 +170,7 @@ export function InteractiveBackground({
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('blur', onPointerLeave);
+      scene.dispose();
       sceneRef.current = null;
     };
   }, []);
@@ -185,6 +187,7 @@ export function InteractiveBackground({
       density: settings.density,
       cursor: settings.cursor,
       accent: settings.accent,
+      secondary: settings.secondary,
       dark: isDarkTheme(),
     });
     // A still layer has no frame loop to pick the new settings up. Without
@@ -193,7 +196,7 @@ export function InteractiveBackground({
     if (stillRef.current || pausedRef.current || !settingsRef.current.enabled) {
       drawOnceRef.current();
     }
-  }, [settings.preset, settings.intensity, settings.speed, settings.density, settings.cursor, settings.accent]);
+  }, [settings.preset, settings.intensity, settings.speed, settings.density, settings.cursor, settings.accent, settings.secondary]);
 
   // `tick` stops scheduling frames while paused/still, and nothing else used to
   // restart it: closing a game left the background frozen until a resize or a

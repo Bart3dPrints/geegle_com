@@ -6,10 +6,12 @@
 // the existing preview, debounce, guest persistence and account sync.
 
 import { RotateCcw } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import type { AppearanceSettings } from '../../lib/userData';
 import {
   DEFAULT_INTERACTIVE_BACKGROUND,
+  HEX,
   INTERACTIVE_BACKGROUND_PRESETS,
   presetInfo,
   type InteractiveBackgroundPreset,
@@ -58,6 +60,67 @@ function Slider({
         aria-label={label}
       />
     </label>
+  );
+}
+
+
+/** A colour picker plus a HEX field. The text commits only a valid colour. */
+function ColorField({
+  label,
+  hint,
+  value,
+  disabled,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  value: string;
+  disabled: boolean;
+  onChange: (value: string) => void;
+}) {
+  const [draft, setDraft] = useState(value);
+  useEffect(() => setDraft(value), [value]);
+  const commit = (next: string) => {
+    const normalized = next.trim().startsWith('#') ? next.trim() : `#${next.trim()}`;
+    if (HEX.test(normalized)) onChange(normalized.toLowerCase());
+    else setDraft(value);
+  };
+  return (
+    <div
+      className={`flex items-center gap-2 text-xs text-[var(--geegle-muted)] ${disabled ? 'opacity-60' : ''}`}
+      data-color-field={label.toLowerCase()}
+    >
+      <input
+        type="color"
+        aria-label={`${label} colour`}
+        value={value}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.value)}
+        className="h-7 w-9 cursor-pointer border-0 bg-transparent p-0 disabled:cursor-default"
+      />
+      <span className="flex flex-col">
+        <span className="flex items-center gap-1.5">
+          <span>{label}</span>
+          <input
+            type="text"
+            aria-label={`${label} HEX colour`}
+            value={draft}
+            disabled={disabled}
+            spellCheck={false}
+            onChange={(event) => setDraft(event.target.value)}
+            onBlur={() => commit(draft)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                commit(draft);
+              }
+            }}
+            className="w-[5.4rem] rounded border border-[var(--geegle-border)] bg-transparent px-1 py-0.5 font-mono text-[11px] uppercase text-[var(--geegle-text)]"
+          />
+        </span>
+        <span className="text-[10px]">{hint}</span>
+      </span>
+    </div>
   );
 }
 
@@ -208,36 +271,51 @@ export function InteractiveBackgroundSettings({
           </span>
         </label>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-[var(--geegle-muted)]">
-            Accent
-            <input
-              type="color"
-              aria-label="Background accent colour"
-              value={settings.accent}
-              onChange={(event) => patch({ accent: event.target.value })}
-              className="h-7 w-9 cursor-pointer border-0 bg-transparent p-0"
-            />
-          </label>
+        <div className="flex flex-wrap items-center gap-4">
+          <ColorField
+            label="Primary"
+            hint="Links and lines"
+            value={settings.accent}
+            onChange={(accent) => patch({ accent })}
+            disabled={!settings.enabled}
+          />
+          <ColorField
+            label="Secondary"
+            hint="Highlights"
+            value={settings.secondary}
+            onChange={(secondary) => patch({ secondary })}
+            disabled={!settings.enabled}
+          />
           <label className="flex items-center gap-2 text-xs text-[var(--geegle-muted)]">
             Base
             <input
               type="color"
               aria-label="Background base colour"
               value={settings.background ?? '#0a0a0a'}
+              disabled={!settings.enabled}
               onChange={(event) => patch({ background: event.target.value })}
               className="h-7 w-9 cursor-pointer border-0 bg-transparent p-0"
             />
             {settings.background ? (
-              <button type="button" className="underline underline-offset-2" onClick={() => patch({ background: null })}>
+              <button
+                type="button"
+                className="underline underline-offset-2 disabled:opacity-50"
+                disabled={!settings.enabled}
+                onClick={() => patch({ background: null })}
+              >
                 Use theme
               </button>
             ) : (
               <span className="text-[11px]">Theme</span>
             )}
           </label>
-          <button type="button" className="btn-secondary ml-auto inline-flex items-center gap-1 py-1 text-xs" onClick={reset}>
-            <RotateCcw size={12} /> Reset
+          <button
+            type="button"
+            className="btn-secondary ml-auto inline-flex items-center gap-1 py-1 text-xs disabled:opacity-50"
+            onClick={reset}
+            disabled={!settings.enabled}
+          >
+            <RotateCcw size={12} /> Reset to defaults
           </button>
         </div>
 

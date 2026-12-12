@@ -23,11 +23,15 @@ const args = process.argv.slice(2);
 const remote = args.find((arg) => arg.startsWith('--url='))?.slice(6) ?? '';
 const limit = Number(process.env.LIMIT ?? 0);
 const startAt = Number(process.env.START ?? 0);
+// A focused rerun can name the games it needs without touching the committed
+// 60-game evidence: ONLY='Doomscrillion|Scale of Things'.
+const only = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;
 const root = path.resolve('dist');
 const base = remote || 'http://127.0.0.1:5099';
-const evidence = path.join('docs/final-repair/evidence/run1281');
+const evidence = path.resolve(process.env.EVIDENCE_DIR ?? 'docs/final-repair/evidence/run1281');
 const shots = path.join(evidence, 'shots');
 const timeout = Number(process.env.GAME_TIMEOUT ?? 20_000);
+const capturedAssets = new Map();
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -55,6 +59,9 @@ function proxy(req, res) {
     },
     (answer) => {
       const headers = { ...answer.headers };
+      const assetPath = (req.url ?? '').replace(/^\/gust-assets/, '');
+      const assetType = String(answer.headers['content-type'] ?? '').toLowerCase();
+      if (/^(image|font|audio|video)\//.test(assetType)) capturedAssets.set(assetPath, assetType);
       delete headers['content-encoding'];
       delete headers['transfer-encoding'];
       res.writeHead(answer.statusCode ?? 502, headers);
@@ -435,9 +442,12 @@ try {
   };
   const failuresBefore = pageErrors.length + failedRequests.length;
   const end = limit ? Math.min(listed.length, startAt + limit) : listed.length;
+  const targets = listed
+    .map((tile, index) => ({ tile, index }))
+    .filter(({ tile, index }) => (!only || only.test(tile.name))
+      && (!limit || (index >= startAt && index < end)));
 
-  for (let index = startAt; index < end; index += 1) {
-    const tile = listed[index];
+  for (const { tile, index } of targets) {
     const slug = tile.name || tile.href.replace(/^https?:\/\/[^/]+\//, '').replace(/\/$/, '').replace(/\W+/g, '-');
     const record = {
       index,
@@ -545,6 +555,19 @@ try {
     catalogueReadyMs,
   };
   console.log('SUMMARY', JSON.stringify(report.summary));
+  // A focused run is a pass/fail sample. With no ONLY filter this stays the
+  // historical report-only mode used by the 60-game evidence.
+  if (only) {
+    const failed = report.games.filter((game) =>
+      !game.playable || game.return !== 'ok' || game.reopen !== 'ok');
+    if (report.tested === 0) {
+      console.error(`ONLY=${process.env.ONLY} matched no games`);
+      process.exitCode = 1;
+    } else if (failed.length) {
+      console.error('FOCUSED FAILURES', failed.map((game) => game.name).join(', '));
+      process.exitCode = 1;
+    }
+  }
 } catch (error) {
   report.fatal = String(error?.stack ?? error).slice(0, 1000);
   console.error('FATAL', report.fatal);
@@ -552,6 +575,7 @@ try {
 } finally {
   await mkdir(evidence, { recursive: true }).catch(() => {});
   await writeFile(path.join(evidence, 'catalogue.json'), JSON.stringify(report, null, 2)).catch(() => {});
+  await writeFile('/tmp/gust-assets-captured.json', JSON.stringify([...capturedAssets], null, 2)).catch(() => {});
   await browser.close();
   server?.close();
 }
