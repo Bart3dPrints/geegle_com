@@ -88,7 +88,10 @@ test('Run 15 launcher fixes stay in place', () => {
   const stranded = readFileSync('public/apps/gust/stranded.html', 'utf8');
   const everythingle = readFileSync('public/apps/gust/everythingle.html', 'utf8');
   assert.ok(cosmillion.includes('data-geegle-auto-launch'), 'Cosmillion starts its own game screen');
-  assert.ok(minecraft.includes("if (!form.hasAttribute('action') && !form.getAttribute('data-gust-action')) return;"), 'Minecraft keeps no-action forms for the page');
+  for (const name of ['eraly-unlimited', 'clueffy', 'stranded', 'cosmillion', 'hopdown', 'anthropeum', 'minecraft-krillion']) {
+    const page = readFileSync(`public/apps/gust/${name}.html`, 'utf8');
+    assert.ok(page.includes("if (!form.hasAttribute('action') && !form.getAttribute('data-gust-action')) { e.preventDefault(); return; }"), `${name} blocks native submits for actionless forms`);
+  }
   for (const name of ['eraly-unlimited', 'clueffy', 'stranded', 'cosmillion', 'hopdown', 'anthropeum', 'minecraft-krillion']) {
     const page = readFileSync(`public/apps/gust/${name}.html`, 'utf8');
     assert.ok(page.includes('if (badStatus || nonJs) { try { scr.remove(); } catch (e) {} return; }') && page.includes('payment required'), `${name} skips non-JS script bodies`);
