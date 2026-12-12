@@ -17,7 +17,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { GameEntry, ThemePreference } from './types';
 import { legacyCatalog } from './data/catalog';
-import { GUST_ENTRIES } from './data/external';
+import { EMBED_GAME_ENTRIES, GUST_ENTRIES } from './data/external';
 import { useAuth } from './hooks/useAuth';
 import {
   toggleFavorite,
@@ -237,6 +237,7 @@ const APPS: GameEntry[] = [
     source: 'Official YouTube privacy-enhanced embed (youtube-nocookie.com)',
   },
   ...GUST_ENTRIES,
+  ...EMBED_GAME_ENTRIES,
   {
     id: 'suggestions',
     title: 'Feedback',

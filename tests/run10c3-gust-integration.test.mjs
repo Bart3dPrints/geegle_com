@@ -1,9 +1,9 @@
 // Run 10C.3 — GUST integration contracts.
 //
-// The three supplied launchers are byte-identical to the supplied documents and
-// the general GUST browser is derived from the same hardened build. Every file
-// is a bundled app under /apps/gust/, mounted only with the opaque-origin
-// player sandbox, and no build ships the upstream Discord user-token client.
+// Every file is a bundled GUST build under /apps/gust/: the general browser,
+// the original three launchers and the seven Run 15 fixed-destination
+// launchers. Each is mounted only with the opaque-origin player sandbox, and no
+// build ships the upstream Discord user-token client.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,21 +42,63 @@ test('every bundled GUST page is present and matches its declared hash', () => {
   for (const [file, expected] of Object.entries(FILES)) {
     assert.ok(existsSync(file), file);
     assert.equal(sha(file), expected, file);
-    assert.equal(Object.keys(FILES).length, 4);
+    assert.equal(Object.keys(FILES).length, 11);
     assert.ok(notices.includes(expected), `${file}'s digest is listed in THIRD-PARTY-NOTICES.txt`);
   }
 });
 
 test('the integrity manifest is portable and lists every shipped page', () => {
   const lines = sums.trim().split('\n');
-  assert.equal(lines.length, 4);
+  assert.equal(lines.length, 11);
   for (const line of lines) {
     assert.match(line, /^[0-9a-f]{64} {2}public\/apps\/gust\/[A-Za-z0-9._-]+\.html$/);
   }
 });
 
+const OWNER_LAUNCHERS = [
+  ['eraly-unlimited.html', 'Eraly Unlimited', 'https://eraly.cc/embed/?mode=unlimited'],
+  ['clueffy.html', 'Clueffy', 'https://clueffy.games/embed/'],
+  ['stranded.html', 'Stranded', 'https://stranded.run/embed'],
+  ['cosmillion.html', 'Cosmillion', 'https://cosmillion.com/'],
+  ['hopdown.html', 'Hopdown', 'https://www.hopdown.io/play'],
+  ['anthropeum.html', 'Anthropeum', 'https://anthropeum.com/embed'],
+  ['minecraft-krillion.html', 'Minecraft Krillion', 'https://cartovoxel.com/minecraft-krillion'],
+];
+const KR_HTML = readFileSync('public/apps/gust/krillion.html', 'utf8');
+const KR_CSP = /http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(KR_HTML)?.[1];
+
+test('the seven owner games are fixed-destination GUST sessions', () => {
+  for (const [file, title, url] of OWNER_LAUNCHERS) {
+    const html = readFileSync(`public/apps/gust/${file}`, 'utf8');
+    assert.ok(html.includes(`GUST_LAUNCH_URL = "${url}"`), `${file} pins ${url}`);
+    assert.ok(html.includes(`<title>${title}</title>`), `${file} title`);
+    assert.equal(/http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(html)?.[1], KR_CSP, `${file} CSP`);
+    assert.equal(frame.OPAQUE_GUST_PAGES.has(`/apps/gust/${file}`), true, `${file} boots opaque`);
+    const policy = frame.externalFramePolicy(`/apps/gust/${file}`);
+    assert.equal(policy?.src, `/apps/gust/${file}`);
+    assert.equal(policy?.canBoot, true, `${file} can boot`);
+    assert.doesNotMatch(policy.sandbox, /allow-same-origin/, `${file} sandbox`);
+    assert.ok(external.includes(`path: '/apps/gust/${file}'`), `${file} card`);
+  }
+});
+
+test('Run 15 launcher fixes stay in place', () => {
+  const cosmillion = readFileSync('public/apps/gust/cosmillion.html', 'utf8');
+  const minecraft = readFileSync('public/apps/gust/minecraft-krillion.html', 'utf8');
+  const stranded = readFileSync('public/apps/gust/stranded.html', 'utf8');
+  const everythingle = readFileSync('public/apps/gust/everythingle.html', 'utf8');
+  assert.ok(cosmillion.includes('data-geegle-auto-launch'), 'Cosmillion starts its own game screen');
+  assert.ok(minecraft.includes("if (!form.hasAttribute('action') && !form.getAttribute('data-gust-action')) return;"), 'Minecraft keeps no-action forms for the page');
+  for (const name of ['eraly-unlimited', 'clueffy', 'stranded', 'cosmillion', 'hopdown', 'anthropeum', 'minecraft-krillion']) {
+    const page = readFileSync(`public/apps/gust/${name}.html`, 'utf8');
+    assert.ok(page.includes('if (badStatus || nonJs) { try { scr.remove(); } catch (e) {} return; }') && page.includes('payment required'), `${name} skips non-JS script bodies`);
+  }
+  assert.ok(everythingle.includes('pending.push(m)'), 'Everythingle queues worker messages');
+  assert.ok(everythingle.includes('importScripts('), 'Everythingle rewrites worker imports');
+});
+
 test('/apps/gust pages use the opaque-origin player and accept only bundled paths', () => {
-  for (const file of ['GUST.html', 'everythingle.html', 'krillion.html', 'krillion-backup.html']) {
+  for (const file of ['GUST.html', 'everythingle.html', 'krillion.html', 'krillion-backup.html', 'eraly-unlimited.html', 'clueffy.html', 'stranded.html', 'cosmillion.html', 'hopdown.html', 'anthropeum.html', 'minecraft-krillion.html']) {
     const policy = frame.externalFramePolicy(`/apps/gust/${file}`);
     assert.ok(policy, file);
     assert.equal(policy.remote, false, file);

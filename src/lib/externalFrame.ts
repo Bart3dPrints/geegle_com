@@ -22,11 +22,12 @@ export interface ExternalFramePolicy {
   /** Value for the iframe sandbox attribute. */
   sandbox: string;
   /**
-   * False for a bundled GUST page that cannot boot in an opaque frame. The
-   * Everythingle build is the exception: it carries an in-memory storage shim
-   * and an in-document click forwarder, so its catalogue works there. The other
-   * builds still expect a same-origin blob document; a second origin makes them
-   * boot, and its absence is reported honestly instead of spinning.
+   * False for a bundled GUST page that cannot boot in an opaque frame.
+   * Everythingle and the seven Run 15 launchers are the exceptions: each
+   * carries an in-memory storage shim, and Everythingle also has an
+   * in-document click forwarder. The other three builds still expect a
+   * same-origin blob document; a second origin makes them boot, and its
+   * absence is reported honestly instead of spinning.
    */
   canBoot: boolean;
 }
@@ -74,10 +75,10 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
       remote: false,
       host: 'Bundled app',
       sandbox: BUNDLED_SANDBOX,
-      // Everythingle boots in the opaque sandbox: its build shims the storage
-      // APIs it probes and forwards catalogue clicks from inside the proxied
-      // document. The other GUST builds still need their own origin.
-      canBoot: !gust || src === EVERYTHINGLE_PATH,
+      // These builds shim the storage APIs they probe while booting, so they
+      // work in the opaque sandbox. Other GUST builds still need their own
+      // origin; they show the notice instead of spinning.
+      canBoot: !gust || OPAQUE_GUST_PAGES.has(src),
     };
   }
 
@@ -90,25 +91,42 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
   return { src, remote: true, host, sandbox: REMOTE_SANDBOX, canBoot: true };
 }
 
-/** The one bundled page that boots without a second origin (Run 12.8.1). */
+/** The bundled page that first booted without a second origin (Run 12.8.1). */
 export const EVERYTHINGLE_PATH = '/apps/gust/everythingle.html';
 
 /**
- * Optional second origin that hosts the four bundled GUST builds.
+ * Bundled GUST launchers that carry the in-memory storage shim and therefore
+ * boot in the player's opaque sandbox. Everythingle carries the same shim
+ * plus its catalogue bridge; Run 15 added the seven fixed-destination
+ * launchers with the storage shim and their pinned play addresses.
+ */
+export const OPAQUE_GUST_PAGES: ReadonlySet<string> = new Set([
+  EVERYTHINGLE_PATH,
+  '/apps/gust/eraly-unlimited.html',
+  '/apps/gust/clueffy.html',
+  '/apps/gust/stranded.html',
+  '/apps/gust/cosmillion.html',
+  '/apps/gust/hopdown.html',
+  '/apps/gust/anthropeum.html',
+  '/apps/gust/minecraft-krillion.html',
+]);
+
+/**
+ * Optional second origin that hosts the bundled GUST builds without the shim.
  *
  * The other GUST pages read a same-origin blob document and use browser
  * storage while they boot. The player mounts bundled pages in a sandboxed
  * frame without `allow-same-origin`, so those documents have an opaque origin
  * and the pages never finish booting. `allow-same-origin` on Geegle's own
  * origin would hand third-party code Geegle's storage and session, so that is
- * not an option. Serving the same four files from a second origin (another
+ * not an option. Serving those files from a second origin (another
  * static site on the same build output) gives them their own storage, and
  * `allow-same-origin` there exposes nothing of Geegle's.
  *
- * Everythingle no longer needs it: its build shims storage and forwards
- * clicks inside the proxied document. Set VITE_GUST_APP_ORIGIN at build time
- * to enable the other three bundled applications; leave it unset and they show
- * an honest notice instead of an endless spinner.
+ * Everythingle and the seven Run 15 launchers no longer need it: their builds
+ * shim storage. Set VITE_GUST_APP_ORIGIN at build time to enable the three
+ * builds that do not; leave it unset and they show an honest notice instead
+ * of an endless spinner.
  */
 export const GUST_APP_ORIGIN = String(
   (import.meta as unknown as { env?: Record<string, string | undefined> }).env

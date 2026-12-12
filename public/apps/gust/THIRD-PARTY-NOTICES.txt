@@ -1,9 +1,10 @@
 # GUST bundles — provenance and notices
 
-These four documents are GUST Browser v4.0 builds. GUST is a client-side
+These eleven documents are GUST Browser v4.0 builds. All but `GUST.html` are
+fixed-destination launchers. GUST is a client-side
 browser-in-a-browser that fetches a destination through a WISP WebSocket relay
-and renders the result in a sandboxed `blob:` frame. The three launchers add a
-fixed-destination bootstrap on top of the same build.
+and renders the result in a sandboxed `blob:` frame. Each launcher adds a fixed-destination
+bootstrap on top of the same build.
 
 The owner of this repository authorized bundling them for Run 10C.3. The file
 metadata still attributes GUST upstream to `nautilus-os/GUST`; the owner's
@@ -15,16 +16,23 @@ preserve the upstream attribution rather than replacing it.
 | File | Bytes | SHA-256 | Source |
 | --- | ---: | --- | --- |
 | `GUST.html` | 3,747,806 | `3dd7bc1fc022ab328a980c4ddf2f21057cd96ec482ea8dcbf3e6557fe4aec391` | Derived (see below) |
-| `everythingle.html` | 3,762,398 | `b23d77d6e19e16a467a6a919d73655e894e0c064cf1ca716e47d23f78d399d5a` | Supplied launcher, **locally modified in Run 12.4, 12.8.1, 12.8.2** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `everythingle.html` | 3,770,961 | `10538c9fb221523c8911aac216866b40a771f586600a3af1ee69ecc39f086a73` | Supplied launcher, **locally modified in Run 12.4, 12.8.1, 12.8.2, 15** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 | `krillion.html` | 3,753,005 | `4125b917dc584170ce328a530ede8efbd8c786e3e3cc40d308bbeacea164a20f` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 | `krillion-backup.html` | 3,753,075 | `9d725030b0f5b21006b162852716709b8859b04f929bcb451cca234f767e2909` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `eraly-unlimited.html` | 3,757,684 | `fa7dd3d06c0200d1ac32ca0f249ba86a32465a53e1371f3d88446ec460f34d71` | `krillion.html`-derived fixed-destination launcher, **locally modified in Run 15** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `clueffy.html` | 3,757,851 | `2640105d8b62191703b5a5d3311ff294d1ad8b83cae5cb75f0c38e42e3850706` | Same, fixed-destination launcher (Run 15) |
+| `stranded.html` | 3,760,059 | `bf429a20cb42cecf33ea4e099dbd10f3b839d8305f3ebffa102303537f363627` | Same, plus site-specific host and image routing (Run 15) |
+| `cosmillion.html` | 3,758,807 | `f332b6a7c3af54a9e64d51a3911298c29cd455c6fbe828e0ffced8b777cb056c` | Same, fixed-destination launcher (Run 15) |
+| `hopdown.html` | 3,757,849 | `d30ff829c1f71c2eedd615e64c63cf683147d97df780aabbcd673dfa6c2dd535` | Same, fixed-destination launcher (Run 15) |
+| `anthropeum.html` | 3,757,863 | `4b83bd89eaa7ed6205a9782c9016136a4911da21ab6840b70f50dec3a0ad0b7a` | Same, fixed-destination launcher (Run 15) |
+| `minecraft-krillion.html` | 3,758,005 | `4c3ab8b75cdb44e90ab0057964003c580ff569f7327dd8e2c178bd4acc4954fd` | Same, fixed-destination launcher (Run 15) |
 
 
-`SHA256SUMS.txt` records the four shipped files' hashes as repo-relative lines; the owner's original copies are not in this repository.
+`SHA256SUMS.txt` records the eleven shipped files' hashes as repo-relative lines; the owner's original copies are not in this repository.
 
 ## Modifications
 
-- The three launchers started as the owner's supplied copies; Run 12.4 modified each one with the documented block. They already differ from the
+- The original three launchers started as the owner's supplied copies; Run 12.4 modified each one with the documented block. They already differ from the
   supplied general `GUST.html` by adding a CSP, removing the embedded Discord
   Anywhere client, and adding the fixed-destination bootstrap.
 - `GUST.html` here is the same hardened build as `krillion.html`, with the
@@ -32,8 +40,20 @@ preserve the upstream attribution rather than replacing it.
   inserted `go(GUST_LAUNCH_URL)` call, and the tail auto-launch bootstrap
   removed. Its title is `GUST Browser`. This keeps the general browser without
   shipping the upstream Discord user-token client.
-- The only local change is the documented block. The documents are complete single-file builds, so
-  the HTML file itself is the corresponding source (AGPL-3.0 section 13).
+- The seven Run 15 launchers are copies of the hardened `krillion.html` build with a new
+  fixed destination, title and slug. Each adds the `data-geegle-opaque-storage`
+  shell fallback, the authored-`src` attribute for hydrated scripts and
+  `const parent = window.parent;`; Stranded also adds its Functions-host rewrite
+  and detached-image routing.
+- Everythingle's Run 15 changes also inline worker `importScripts()` targets
+  through the proxy, queue worker messages sent before the worker is ready, and
+  skip non-JS/error script bodies before creating `data:` modules.
+- The Run 15 launchers add a no-action form pass-through for Minecraft Krillion,
+  an auto-click of the site's own Launch control for Cosmillion, and a non-JS
+  script-body guard in all seven launchers.
+- Each document carries only the local changes named for it above. The
+  documents are complete single-file builds, so the HTML file itself is the
+  corresponding source (AGPL-3.0 section 13).
 
 ## Licences
 
@@ -49,11 +69,13 @@ preserve the upstream attribution rather than replacing it.
 
 ## Runtime use
 
-All four documents are served from this Geegle origin but mounted inside the
+All eleven documents are served from this Geegle origin but mounted inside the
 opaque-origin player (`sandbox` without `allow-same-origin`). They therefore
 cannot read Geegle's `localStorage`, `sessionStorage`, IndexedDB, cookies or
 authenticated account data. Everythingle's build additionally keeps its own
 in-memory storage shim, installs the same fallback for the shell before it
 boots, and forwards catalogue clicks from inside its proxied document, so it
-boots and navigates in that opaque origin without a second origin. The player never offers "open in a new tab" for a
+boots and navigates in that opaque origin without a second origin. The seven Run 15 launchers install the same shell fallback; Stranded
+also rewrites its Functions host and routes detached image preloads through the
+proxy. The player never offers "open in a new tab" for a
 bundled page, because a top-level page would no longer be sandboxed.
