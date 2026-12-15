@@ -236,11 +236,25 @@ Measured through the real player on 2026-12-15: after the exemption, the
 launcher mapped `heads.js` and the rest of the module graph to local blobs, and
 the Minellion title screen appeared. Its own **Start today's dig** control
 opened the first prompt. Typing `creeper` showed the game's correction; Enter
-then sent it. The result showed **Creeper Head**, scored **+25 blocks**, and
-stayed on the same `blob:` document. On prompt 2 a trusted click on the game's
-own **Mine** button (`type="submit"`, actionless form) sent `tnt`, scored
-**TNT +8 blocks**, and also stayed on the same document. Both paths reported
-zero frame navigations. The start screen also supplies the card artwork.
+then sent it. The result showed **Creeper Head** and scored **+25 blocks** in
+the local check; the deployed web service returned **+24 blocks** for the same
+answer. On prompt 2 a trusted click on the game's own **Mine** button
+(`type="submit"`, actionless form) sent `tnt`, scored **TNT +8 blocks**, and
+also stayed on the same document. Both paths reported zero frame navigations.
+The start screen also supplies the card artwork.
+
+Deployed on the live web service
+(`https://blocked-goguardian-com.onrender.com/`, branch `web-service-release`),
+the card opened the Minellion title screen. **Start today's dig** showed prompt
+1; `creeper` became **Creeper Head** and scored **Mythic +24 blocks**; prompt
+2's `tnt`, sent with the game's **Mine** button, scored **Uncommon TNT +8
+blocks**. Both answers stayed on the same `blob:` document with zero
+navigations. The same deployment brought the actionless-form guard to the
+seven earlier launchers: Eraly `1900` stayed on its page and scored +10,
+Hopdown `phone` scored +205 m, and Minecraft Krillion advanced to prompt 2
+after the game's own correction. The live service is on Render's free plan;
+the first request after spin-down can take time to wake, and a cold start was
+not measured.
 
 Known limitations: the page still asks directly for `ads.js`, `analytics.js`,
 its favicon and a font preload. The player CSP blocks those direct requests.

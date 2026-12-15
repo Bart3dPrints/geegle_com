@@ -31,5 +31,19 @@
   "32": "Cleanup after the integration release: duplicate interface code removed, the header compiled into one row, and the handwritten wordmark made unmistakable.",
   "33": "Faster first paint, fewer mounted cards and a lighter default appearance.",
   "39": "Runs 7A to 7F land together: a faster library, chat and notifications, catalog search repairs, cloud saves and one consolidated interface.",
-  "41": "External apps now open with a reliable player: Krillion reports when it is ready instead of staying on a loading line, and the player no longer asks for an invalid browser permission."
+  "41": "External apps now open with a reliable player: Krillion reports when it is ready instead of staying on a loading line, and the player no longer asks for an invalid browser permission.",
+  "42": "The four external applications are repaired and verified, including Everythingle and both Krillion entries.",
+  "43": "Accounts, chat, cloud saves and database security work land together as a production-compatible release.",
+  "44": "External apps are verified, the player keeps just Back and Fullscreen, Xylora is removed and an offline file build opens from disk.",
+  "45": "The site can be published with Firebase Hosting.",
+  "46": "The site can be published as a static Cloudflare Pages build.",
+  "47": "Social features are completed: friends, presence, private messages and notifications.",
+  "48": "The library loads faster and game cards follow the chosen appearance settings.",
+  "49": "Cloud saves can now be managed from each game card's information menu.",
+  "50": "GUST's licence and attribution files now ship with the bundled games.",
+  "51": "Everythingle's catalogue artwork is served from the existing static site so the game cards show their pictures.",
+  "52": "The owner announcement, six interactive backgrounds and a full verification pass arrive together.",
+  "53": "Seven games join through GUST: Eraly Unlimited, Clueffy, Stranded, Cosmillion, Hopdown, Anthropeum and Minecraft Krillion. Everythingle's catalogue is repaired too.",
+  "54": "The web service deployment branch now carries the current library, Everythingle repairs and the seven owner games.",
+  "55": "Pressing Enter in a game's answer field no longer blanks the player; the game now shows its own answer or correction."
 }
