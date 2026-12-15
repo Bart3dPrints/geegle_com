@@ -1,5 +1,20 @@
 # Run 14 deployment instructions (owner action)
 
+## Current status (15 December 2026)
+
+The Web Service is deployed and live at
+`https://blocked-goguardian-com.onrender.com/` (Render Web Service
+`srv-dce6durncjis73b82a0g`, branch `web-service-release`). It runs the Node
+service in `scripts/serve-production.mjs` with the fixed `/gust-assets/*`
+proxy and serves the eight fixed-destination GUST launchers, including
+Minellion. The service is on Render's free plan, so the first request after
+spin-down can take time to wake.
+
+The service name `blocked.goguardian.com` is only a label. The public
+`blocked.goguardian.com` domain points to GoGuardian, not to Geegle. Use the
+`onrender.com` address until a real custom domain is connected. The sections
+below are the Run 14 instructions and predate this deployment.
+
 The selected architecture is the **Render Web Service**. PR #51 is now merged
 into `main`, but its static-only path is not the deployment target. This branch
 merged `main` and keeps `npm start`, `render.yaml`, `Procfile` and the fixed
@@ -69,6 +84,6 @@ deploy or write to production.
 ## Known production limits
 
 - Cloud saves, chat and notifications only work after the database migration.
-- A real deployment was not performed. All Run 14 verification is local.
+- Run 14 itself was verified locally; the web-service deployment now live is recorded under "Current status" above.
 - The old static site cannot serve `/gust-assets/*`; do not point the domain
   back to it after the Web Service is live unless the static mirror is applied.

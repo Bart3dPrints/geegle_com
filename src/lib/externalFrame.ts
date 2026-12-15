@@ -23,7 +23,7 @@ export interface ExternalFramePolicy {
   sandbox: string;
   /**
    * False for a bundled GUST page that cannot boot in an opaque frame.
-   * Everythingle and the seven Run 15 launchers are the exceptions: each
+   * Everythingle and the eight Run 15 launchers are the exceptions: each
    * carries an in-memory storage shim, and Everythingle also has an
    * in-document click forwarder. The other three builds still expect a
    * same-origin blob document; a second origin makes them boot, and its
@@ -97,7 +97,7 @@ export const EVERYTHINGLE_PATH = '/apps/gust/everythingle.html';
 /**
  * Bundled GUST launchers that carry the in-memory storage shim and therefore
  * boot in the player's opaque sandbox. Everythingle carries the same shim
- * plus its catalogue bridge; Run 15 added the seven fixed-destination
+ * plus its catalogue bridge; Run 15 added the eight fixed-destination
  * launchers with the storage shim and their pinned play addresses.
  */
 export const OPAQUE_GUST_PAGES: ReadonlySet<string> = new Set([
@@ -109,6 +109,7 @@ export const OPAQUE_GUST_PAGES: ReadonlySet<string> = new Set([
   '/apps/gust/hopdown.html',
   '/apps/gust/anthropeum.html',
   '/apps/gust/minecraft-krillion.html',
+  '/apps/gust/minellion.html',
 ]);
 
 /**
@@ -123,7 +124,7 @@ export const OPAQUE_GUST_PAGES: ReadonlySet<string> = new Set([
  * static site on the same build output) gives them their own storage, and
  * `allow-same-origin` there exposes nothing of Geegle's.
  *
- * Everythingle and the seven Run 15 launchers no longer need it: their builds
+ * Everythingle and the eight Run 15 launchers no longer need it: their builds
  * shim storage. Set VITE_GUST_APP_ORIGIN at build time to enable the three
  * builds that do not; leave it unset and they show an honest notice instead
  * of an endless spinner.

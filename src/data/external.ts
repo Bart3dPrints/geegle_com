@@ -4,7 +4,7 @@
 // not additional copies. Each is a full GUST Browser v4.0 build (AGPL-3.0).
 // Everythingle always launches its bundled GUST build (Run 12.8.1); it never
 // substitutes the official site. Every card has its own image. Run 15 adds the
-// seven owner-named games below as fixed-destination GUST launchers, each pinned
+// eight owner-named games below as fixed-destination GUST launchers, each pinned
 // to the game's own play or embed address.
 //
 // Verified in Chromium on the Run 10C.4 branch:
@@ -110,9 +110,9 @@ export const GUST_ENTRIES: GameEntry[] = [
  * Each card opens a fixed-destination GUST session from `/apps/gust/`. The
  * launcher pins the game's own play or embed address, so site chrome stays
  * out where the site publishes one: eraly.cc /embed/, Clueffy /embed/,
- * Anthropeum /embed/, STRANDED /embed and Hopdown /play. Cosmillion and
- * CartoVoxel publish no game-only route, so their launcher pins the
- * single-game page.
+ * Anthropeum /embed/, STRANDED /embed and Hopdown /play. Cosmillion,
+ * CartoVoxel and Minellion publish no game-only route, so their launcher pins
+ * the single-game page.
  *
  * The launcher is the same hardened GUST build as krillion.html, with the same
  * CSP, no Discord client, and the fixed-destination bootstrap. It runs in the
@@ -213,6 +213,27 @@ export const MINECRAFT_KRILLION: GameEntry = {
   description: 'Name Minecraft mobs, blocks and biomes. Rare answers dig deeper.',
 };
 
+export const MINELLION: GameEntry = {
+  id: 'minellion',
+  title: 'Minellion',
+  path: '/apps/gust/minellion.html',
+  categories: ['puzzle', 'casual'],
+  kind: 'app',
+  aliases: [
+    'mineillion',
+    'minelion',
+    'minemillion',
+    'minillion',
+    'minecraft krillion',
+    'minecraft trivia',
+    'daily minecraft trivia',
+    'rare answers',
+  ],
+  thumb: '/artwork/minellion.webp',
+  source: 'Fixed-destination GUST session to the official Minellion site (https://minellion.io/); the game and its start screen, with no separate play address',
+  description: 'Seven Minecraft prompts a day. The rarer your answer, the deeper you dig.',
+};
+
 /** Owner-added embedded games, kept separate from the bundled GUST builds. */
 export const EMBED_GAME_ENTRIES: GameEntry[] = [
   ERALY_UNLIMITED,
@@ -222,4 +243,5 @@ export const EMBED_GAME_ENTRIES: GameEntry[] = [
   HOPDOWN,
   ANTHROPEUM,
   MINECRAFT_KRILLION,
+  MINELLION,
 ];

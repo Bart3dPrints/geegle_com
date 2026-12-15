@@ -1,5 +1,10 @@
 # Render Blueprint for the production repair (Run 12.8.2).
 #
+# The live service is the Render Web Service named `blocked.goguardian.com`
+# (srv-dce6durncjis73b82a0g) on branch `web-service-release`, plan free. The
+# Blueprint below describes a separate `geegle-web` starter service and is not
+# the live service's configuration.
+#
 # The existing Render Static Site cannot serve /gust-assets/*, and Everythingle's
 # bundled GUST launcher needs that same-origin proxy for its catalogue artwork.
 # This Web Service runs scripts/serve-production.mjs: static `dist` plus the

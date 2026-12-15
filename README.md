@@ -57,14 +57,22 @@ RPC without updating and testing the client and schema together.
 
 ## Deployment
 
-- Production website: `https://g8gkdg9rh3509290f2ljdfhvu4g5fuikwlf34590.onrender.com/`
-  (existing Render Static Site `srv-dc8ttmgm7kps73e9i3c0`, branch `main`).
-  It predates the repair and cannot serve `/gust-assets`.
-- The Repair candidate needs a **Node Web Service**, not a static site:
+- Live Web Service: `https://blocked-goguardian-com.onrender.com/`
+  (Render Web Service `srv-dce6durncjis73b82a0g`, branch `web-service-release`).
+  It serves the library and the GUST launchers, including `/gust-assets`.
+  The service name `blocked.goguardian.com` is only a label: the public
+  `blocked.goguardian.com` domain points to GoGuardian, not this app. The live
+  service is on Render's free plan, so the first request after spin-down can
+  take time to wake. The older static site
+  `https://g8gkdg9rh3509290f2ljdfhvu4g5fuikwlf34590.onrender.com/`
+  (`srv-dc8ttmgm7kps73e9i3c0`) is not the Web Service and cannot serve
+  `/gust-assets`.
+- The Web Service runs as a **Node Web Service**, not a static site:
   - Build: `npm ci && npm run build`
   - Start: `npm start` (`node scripts/serve-production.mjs`)
   - Environment: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
-  - `render.yaml` contains the same settings as a Render Blueprint.
+  - `render.yaml` describes a separate `geegle-web` starter Blueprint; the live
+    service is managed in the Render dashboard on the free plan.
 - Static text and JS are gzipped (`everythingle.html`: 3.76 MB raw → 1.23 MB
   compressed). `/gust-assets/*` is proxied only to the fixed upstream `everythingle.com`;
   Everythingle's GUST build boots in the opaque player without a second origin.

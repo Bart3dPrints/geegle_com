@@ -2,24 +2,79 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 55,
+      "mergedAt": "2026-12-12T22:27:06Z",
+      "summary": "Pressing Enter in a game's answer field no longer blanks the player; the game now shows its own answer or correction."
+    },
+    {
+      "pr": 54,
+      "mergedAt": "2026-12-12T21:44:55Z",
+      "summary": "The web service deployment branch now carries the current library, Everythingle repairs and the seven owner games."
+    },
+    {
+      "pr": 53,
+      "mergedAt": "2026-12-12T21:30:31Z",
+      "summary": "Seven games join through GUST: Eraly Unlimited, Clueffy, Stranded, Cosmillion, Hopdown, Anthropeum and Minecraft Krillion. Everythingle's catalogue is repaired too."
+    },
+    {
+      "pr": 52,
+      "mergedAt": "2026-12-10T02:47:46Z",
+      "summary": "The owner announcement, six interactive backgrounds and a full verification pass arrive together."
+    },
+    {
+      "pr": 51,
+      "mergedAt": "2026-12-10T02:33:44Z",
+      "summary": "Everythingle's catalogue artwork is served from the existing static site so the game cards show their pictures."
+    },
+    {
+      "pr": 43,
+      "mergedAt": "2026-12-06T20:49:18Z",
+      "summary": "Accounts, chat, cloud saves and database security work land together as a production-compatible release."
+    },
+    {
+      "pr": 50,
+      "mergedAt": "2026-12-06T20:49:07Z",
+      "summary": "GUST's licence and attribution files now ship with the bundled games."
+    },
+    {
+      "pr": 48,
+      "mergedAt": "2026-12-04T02:55:44Z",
+      "summary": "The library loads faster and game cards follow the chosen appearance settings."
+    },
+    {
+      "pr": 49,
+      "mergedAt": "2026-12-04T02:55:28Z",
+      "summary": "Cloud saves can now be managed from each game card's information menu."
+    },
+    {
+      "pr": 40,
+      "mergedAt": "2026-12-04T02:55:16Z",
+      "summary": "Run 8: Production Repair and Complete Verification"
+    },
+    {
+      "pr": 47,
+      "mergedAt": "2026-12-04T02:55:14Z",
+      "summary": "Social features are completed: friends, presence, private messages and notifications."
+    },
+    {
       "pr": 46,
       "mergedAt": "2026-12-03T21:04:23Z",
-      "summary": "Configure Cloudflare static hosting"
+      "summary": "The site can be published as a static Cloudflare Pages build."
     },
     {
       "pr": 45,
       "mergedAt": "2026-12-03T21:00:03Z",
-      "summary": "Configure Firebase Hosting automatic deployment"
+      "summary": "The site can be published with Firebase Hosting."
     },
     {
       "pr": 44,
       "mergedAt": "2026-12-03T02:59:20Z",
-      "summary": "Run 9.1: external apps verified, minimal player, Xylora removed, file:// build"
+      "summary": "External apps are verified, the player keeps just Back and Fullscreen, Xylora is removed and an offline file build opens from disk."
     },
     {
       "pr": 42,
       "mergedAt": "2026-12-02T21:56:18Z",
-      "summary": "Run 9: verify and repair the four external applications"
+      "summary": "The four external applications are repaired and verified, including Everythingle and both Krillion entries."
     },
     {
       "pr": 41,

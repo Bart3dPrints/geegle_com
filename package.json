@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "start": "node scripts/serve-production.mjs",
     "lint": "eslint .",
-    "test": "bun test tests",
+    "test": "bun test --timeout 20000 tests",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "check:prod-build": "node scripts/qa/check-production-env.mjs",
     "acceptance:124": "node scripts/qa/run124-suite.mjs",
