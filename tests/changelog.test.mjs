@@ -111,7 +111,7 @@ test('the committed changelog holds the real merged history', () => {
   // below checks for every entry.
   // The hosting merges (#45, #46) are part of this branch's real merged
   // history; worker C's older base predates them, so keep them accepted here.
-  assert.ok([46, 45, 44, 42, 41, 39, 33, 32, 31, 30, 26, 24].includes(entries[0].pr), `the newest merge is a real release (got ${entries[0].pr})`);
+  assert.ok([55, 54, 53, 46, 45, 44, 42, 41, 39, 33, 32, 31, 30, 26, 24].includes(entries[0].pr), `the newest merge is a real release (got ${entries[0].pr})`);
   const latest = byPr.get(29);
   assert.deepEqual(formatEastern(latest.mergedAt), { date: 'November 29, 2026', time: '8:03 PM EST' });
   assert.ok(!/^Run \d/i.test(latest.summary), 'no raw development PR title is shown');

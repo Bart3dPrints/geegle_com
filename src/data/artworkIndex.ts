@@ -2681,6 +2681,7 @@ export const ARTWORK_INDEX: Readonly<Record<string, { url: string; tier: Artwork
   "minecraft": { url: "/artwork/minecraft.webp", tier: 'captured' },
   "minecraft-krillion": { url: "/artwork/minecraft-krillion.webp", tier: 'captured' },
   "minecrafttowerdefense": { url: "/artwork/minecrafttowerdefense.webp", tier: 'captured' },
+  "minellion": { url: "/artwork/minellion.webp", tier: 'captured' },
   "nazi-zombies": { url: "/artwork/nazi-zombies.webp", tier: 'captured' },
   "pvzm": { url: "/artwork/pvzm.webp", tier: 'captured' },
   "redvbluefix": { url: "/artwork/redvbluefix.webp", tier: 'captured' },

@@ -2,6 +2,61 @@
   "source": "github:Bart3dPrints/geegle_com",
   "entries": [
     {
+      "pr": 55,
+      "mergedAt": "2026-12-12T22:27:06Z",
+      "summary": "Stop actionless game forms from blanking the GUST frame"
+    },
+    {
+      "pr": 54,
+      "mergedAt": "2026-12-12T21:44:55Z",
+      "summary": "Update the web service deployment branch to main (Run 15)"
+    },
+    {
+      "pr": 53,
+      "mergedAt": "2026-12-12T21:30:31Z",
+      "summary": "Run 15: add the seven owner games and repair Everythingle"
+    },
+    {
+      "pr": 52,
+      "mergedAt": "2026-12-10T02:47:46Z",
+      "summary": "Run 14: owner announcement, upgraded backgrounds and full verification"
+    },
+    {
+      "pr": 51,
+      "mergedAt": "2026-12-10T02:33:44Z",
+      "summary": "Run 12.8.3: serve Everythingle from the existing static site"
+    },
+    {
+      "pr": 43,
+      "mergedAt": "2026-12-06T20:49:18Z",
+      "summary": "Run 10: database, security and production-compatible release candidate"
+    },
+    {
+      "pr": 50,
+      "mergedAt": "2026-12-06T20:49:07Z",
+      "summary": "Fix GNU AGPLv3 license & attribution compliance (GUST)"
+    },
+    {
+      "pr": 48,
+      "mergedAt": "2026-12-04T02:55:44Z",
+      "summary": "Run10/library appearance performance"
+    },
+    {
+      "pr": 49,
+      "mergedAt": "2026-12-04T02:55:28Z",
+      "summary": "Run10/player cloud saves"
+    },
+    {
+      "pr": 40,
+      "mergedAt": "2026-12-04T02:55:16Z",
+      "summary": "Run 8: Production Repair and Complete Verification"
+    },
+    {
+      "pr": 47,
+      "mergedAt": "2026-12-04T02:55:14Z",
+      "summary": "Run10/social completion"
+    },
+    {
       "pr": 46,
       "mergedAt": "2026-12-03T21:04:23Z",
       "summary": "Configure Cloudflare static hosting"

@@ -1,6 +1,6 @@
 # Local modifications to the bundled GUST builds
 
-The eleven vendored pages in this directory are GUST Browser v4.0 builds,
+The twelve vendored pages in this directory are GUST Browser v4.0 builds,
 licensed under the **GNU Affero General Public License v3.0** (see
 `LICENSE-GUST.txt`; the bundled acorn is MIT, see `LICENSE-ACORN-MIT.txt`).
 The owner of this repository authorized modifying them for Run 12.4, so the
@@ -209,6 +209,46 @@ not just open:
   accepted a dropped pin, returned an answer result and Next prompt reached
   `PROMPT 2 OF 5`.
 
+## Eleventh revision (Run 15, Minellion launcher)
+
+`minellion.html` is the eighth fixed-destination launcher. It is a copy of
+`minecraft-krillion.html` with the title, launcher name and pinned address
+changed to the official Minellion site, `https://minellion.io/`, plus the
+`heads.js` filter exemption described below. Minellion is a
+daily Minecraft trivia game with the same seven-prompt format as Minecraft
+Krillion; its home page is the game's own start screen, and the site publishes
+no separate play or embed route. The launcher keeps the actionless-form guard,
+the opaque-storage shell fallback and the non-JS script skip that the other
+seven launchers carry. No CSP, sandbox flag, isolation header, allowlist or
+access rule changed.
+
+The first load exposed one more launcher bug, now fixed in this copy. The
+network filter matches every skip-list entry as a substring of the whole URL.
+The game module `heads.js` contains the substring `ads.js`, so the filter
+blocked it. The module graph then could not start: the page document and title
+appeared, but every screen stayed hidden and the game never booted. This copy
+ignores only the built-in `ads.` rule for the exact host and path
+`minellion.io/heads.js`; every other rule and every custom filter still
+applies, so the site's ad and tracking scripts stay blocked. The exemption is
+scoped to this fixed-destination launcher.
+
+Measured through the real player on 2026-12-15: after the exemption, the
+launcher mapped `heads.js` and the rest of the module graph to local blobs, and
+the Minellion title screen appeared. Its own **Start today's dig** control
+opened the first prompt. Typing `creeper` showed the game's correction; Enter
+then sent it. The result showed **Creeper Head**, scored **+25 blocks**, and
+stayed on the same `blob:` document. On prompt 2 a trusted click on the game's
+own **Mine** button (`type="submit"`, actionless form) sent `tnt`, scored
+**TNT +8 blocks**, and also stayed on the same document. Both paths reported
+zero frame navigations. The start screen also supplies the card artwork.
+
+Known limitations: the page still asks directly for `ads.js`, `analytics.js`,
+its favicon and a font preload. The player CSP blocks those direct requests.
+They do not affect play: the game's text font is already embedded as a data
+URL, the canvas and HUD render, and both answer paths score normally. The
+blocked requests are expected under the fixed-destination CSP and should not
+be treated as new faults.
+
 ## Corresponding source
 
 The pages themselves are the complete corresponding source of these builds
@@ -224,7 +264,7 @@ modifications. Upstream version: GUST Browser v4.0 (`GUST.html`, 3,745,812
 bytes upstream). Everythingle's local changes: the Run 12.4 click block, the
 Run 12.8.1 in-document forwarder, the Run 12.8.1 opaque-storage shell shim, the
 Run 12.8.2 nested-frame `srcdoc`/inlining pass and the Run 15 rewritten-script
-guard and worker-shim guard, no other edits. The seven Run 15 launchers carry
+guard and worker-shim guard, no other edits. The eight Run 15 launchers carry
 the changes listed above, no other edits.
 
 ## Third revision (Run 12.4, honesty pass)

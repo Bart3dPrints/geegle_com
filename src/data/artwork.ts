@@ -21435,6 +21435,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Minecraft Tower Defense game\" in Bing Images and taking result 2; the image was checked against the catalog title \"Minecraft Tower Defense\" before use. Source page: https://mcmodshub.com/mod/547000",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "minellion": {
+    "title": "Minellion",
+    "url": "/artwork/minellion.webp",
+    "source": "https://minellion.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game’s own start screen at https://minellion.io/ in Chromium on 2026-12-15. The page title and the visible Minellion logo match the card title.",
+    "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "nazi-zombies": {
     "title": "Nazi Zombies Portable",
     "url": "/artwork/nazi-zombies.webp",
