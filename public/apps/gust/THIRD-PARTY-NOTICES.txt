@@ -19,13 +19,13 @@ preserve the upstream attribution rather than replacing it.
 | `everythingle.html` | 3,770,961 | `10538c9fb221523c8911aac216866b40a771f586600a3af1ee69ecc39f086a73` | Supplied launcher, **locally modified in Run 12.4, 12.8.1, 12.8.2, 15** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 | `krillion.html` | 3,753,005 | `4125b917dc584170ce328a530ede8efbd8c786e3e3cc40d308bbeacea164a20f` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
 | `krillion-backup.html` | 3,753,075 | `9d725030b0f5b21006b162852716709b8859b04f929bcb451cca234f767e2909` | Supplied launcher, **locally modified in Run 12.4** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
-| `eraly-unlimited.html` | 3,757,684 | `fa7dd3d06c0200d1ac32ca0f249ba86a32465a53e1371f3d88446ec460f34d71` | `krillion.html`-derived fixed-destination launcher, **locally modified in Run 15** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
-| `clueffy.html` | 3,757,851 | `2640105d8b62191703b5a5d3311ff294d1ad8b83cae5cb75f0c38e42e3850706` | Same, fixed-destination launcher (Run 15) |
-| `stranded.html` | 3,760,059 | `bf429a20cb42cecf33ea4e099dbd10f3b839d8305f3ebffa102303537f363627` | Same, plus site-specific host and image routing (Run 15) |
-| `cosmillion.html` | 3,758,807 | `f332b6a7c3af54a9e64d51a3911298c29cd455c6fbe828e0ffced8b777cb056c` | Same, fixed-destination launcher (Run 15) |
-| `hopdown.html` | 3,757,849 | `d30ff829c1f71c2eedd615e64c63cf683147d97df780aabbcd673dfa6c2dd535` | Same, fixed-destination launcher (Run 15) |
-| `anthropeum.html` | 3,757,863 | `4b83bd89eaa7ed6205a9782c9016136a4911da21ab6840b70f50dec3a0ad0b7a` | Same, fixed-destination launcher (Run 15) |
-| `minecraft-krillion.html` | 3,758,005 | `4c3ab8b75cdb44e90ab0057964003c580ff569f7327dd8e2c178bd4acc4954fd` | Same, fixed-destination launcher (Run 15) |
+| `eraly-unlimited.html` | 3757792 | `96849e00d7ca2f04031d0f3f8a30c7ca4892a0f20cec136885879226d4c732dd` | `krillion.html`-derived fixed-destination launcher, **locally modified in Run 15** (see `docs/final-repair/GUST-LOCAL-MODIFICATIONS.md`) |
+| `clueffy.html` | 3757959 | `7bbc60cb3c8a11bf3a3e56860cce9f113522c5bdf43003032f6d604cb13f26e7` | Same, fixed-destination launcher (Run 15) |
+| `stranded.html` | 3760167 | `56cab7eda537f311a29bed66d5670d40d53109a07205ef67ad7d1526aeb7c3ab` | Same, plus site-specific host and image routing (Run 15) |
+| `cosmillion.html` | 3758915 | `c1e94e28d1c1e7224aa875ed8140ec4fa18f02282c14477910a5d0c713c57ff9` | Same, fixed-destination launcher (Run 15) |
+| `hopdown.html` | 3757957 | `c8107f53796ae4b2baa993e982efe1fee3a08c6312d0348fdc0accc4fff8ef30` | Same, fixed-destination launcher (Run 15) |
+| `anthropeum.html` | 3757971 | `a22f057a1a96ba4449ca4c53f8e3d963ba92b59e75f8f3d55377f184c940e318` | Same, fixed-destination launcher (Run 15) |
+| `minecraft-krillion.html` | 3758029 | `bff13151ed73518c5e95fd6073561bbcfb07221ea4b22e1c6ed6bebac46520df` | Same, fixed-destination launcher (Run 15) |
 
 
 `SHA256SUMS.txt` records the eleven shipped files' hashes as repo-relative lines; the owner's original copies are not in this repository.
@@ -48,9 +48,10 @@ preserve the upstream attribution rather than replacing it.
 - Everythingle's Run 15 changes also inline worker `importScripts()` targets
   through the proxy, queue worker messages sent before the worker is ready, and
   skip non-JS/error script bodies before creating `data:` modules.
-- The Run 15 launchers add a no-action form pass-through for Minecraft Krillion,
-  an auto-click of the site's own Launch control for Cosmillion, and a non-JS
-  script-body guard in all seven launchers.
+- All seven Run 15 launchers stop native submission of a form without an
+  `action` (`preventDefault()`), so Enter in a game answer field cannot post a
+  blank `blob:` navigation. Cosmillion also auto-clicks the site's own Launch
+  control, and every launcher skips non-JS/error script bodies.
 - Each document carries only the local changes named for it above. The
   documents are complete single-file builds, so the HTML file itself is the
   corresponding source (AGPL-3.0 section 13).

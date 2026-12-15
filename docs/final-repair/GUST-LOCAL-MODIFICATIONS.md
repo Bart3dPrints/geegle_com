@@ -164,11 +164,22 @@ painted their game screen; Stranded answered its run API and showed question
 
 Additional Run 15 fixes in this set:
 
-- `minecraft-krillion.html` leaves a form **without** an `action` to the page.
-  The runtime form interceptor otherwise posts a navigation to
-  `blob:null/…?` before the game's React submit handler sees the event. After
-  the change, Mine/Enter accepts an answer (`caves` scored +10) and Dig deeper
-  reaches `PROMPT 2 OF 7`.
+- All seven launchers stop a native submit on a form **without** an `action`
+  (`preventDefault()` and return). The runtime form interceptor otherwise posts
+  a navigation to `blob:null/…?` before the game's own submit/key handler sees
+  the event, which blanks the game frame. Eraly reproduced it: Enter in the
+  Year field replaced the game with `about:blank`. After the change, Enter in
+  Eraly scored `1900` as +10, stayed on the blob URL, and sent no `form: 1`
+  navigation. In the real player, Enter then produced the game's own answer
+  response on Eraly (`1900` +10), Stranded (`"1900" … try another`), Minecraft
+  (`caves` +10), Clueffy (`The beam can't lock on to that`) and Hopdown
+  (`"1900" isn't on the list`), all on the same blob URL with zero frame
+  navigations. The guard covers `eraly-unlimited`, `clueffy`, `stranded`,
+  `cosmillion`, `hopdown`, `anthropeum` and `minecraft-krillion`; Minecraft's
+  earlier return-only guard is now also `preventDefault()`. Cosmillion stayed
+  on a Cloudflare `Checking your Browser…` interstitial during this pass, and
+  Anthropeum's map/timeline screen has no text form; neither was exercised for
+  Enter.
 - `cosmillion.html` clicks the site's own **Launch** button after hydration.
   Cosmillion publishes no embed or play route; its Launch control opens the
   full-window game screen, so the card shows the game and not the marketing
