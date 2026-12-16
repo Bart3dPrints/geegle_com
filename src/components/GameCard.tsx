@@ -151,7 +151,11 @@ function GameCardImpl({
           {nickname || game.title}
         </span>
         {nickname && <span className="block truncate text-[11px] text-[var(--geegle-muted)]">{game.title}</span>}
-        {categoryLabel && <span className="block truncate text-[11px] text-[var(--geegle-muted)]">{categoryLabel}</span>}
+        {(categoryLabel || game.modes?.length) && (
+          <span className="block truncate text-[11px] text-[var(--geegle-muted)]">
+            {[categoryLabel, game.modes?.join(' · ')].filter(Boolean).join(' · ')}
+          </span>
+        )}
         {aggregate && aggregate.count > 0 && (
           <span className="block truncate text-[11px] text-[var(--geegle-muted)]">{ratingLabel(aggregate)}</span>
         )}
@@ -164,8 +168,13 @@ function GameCardImpl({
       data-card-focus=""
       aria-label={`${game.kind === 'app' ? 'Open' : 'Play'} ${game.title}`}
     >
-      <div className={`flex items-center justify-center overflow-hidden bg-neutral-200 ${gridAspect}`}>
+      <div className={`relative flex items-center justify-center overflow-hidden bg-neutral-200 ${gridAspect}`}>
         {nearViewport && <GameArt game={game} className={artClass} />}
+        {game.modes && game.modes.length > 0 && (
+          <span className="pointer-events-none absolute left-2 top-2 rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+            {game.modes[0]}
+          </span>
+        )}
       </div>
       <div className={size === 'compact' ? 'p-2' : 'p-3'}>
         <p className={`truncate font-medium ${titleSize}`} data-card-nickname>

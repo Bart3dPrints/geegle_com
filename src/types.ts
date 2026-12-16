@@ -8,6 +8,7 @@ export type {
   CategoryDef,
   EntryKind,
   GameEntry,
+  GameMode,
 } from './data/types';
 
 export { CATEGORIES } from './data/types';

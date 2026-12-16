@@ -56,6 +56,15 @@ const BUNDLED_SANDBOX = [
 /** Bundled application pages this repository serves under /apps/. */
 const BUNDLED_APP_PAGE = /^\/apps\/[^?#]+\.html?$/i;
 
+/** Shared GUST Trivia launcher: one page, one allowlisted game per query. */
+export const TRIVIA_LAUNCHER_PATH = '/apps/gust/trivia.html';
+const TRIVIA_GAME_PAGE = /^\/apps\/gust\/trivia\.html\?game=[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** True for a plain bundled /apps/ page or the allowlisted-shape trivia launch. */
+function isBundledAppPage(input: string): boolean {
+  return BUNDLED_APP_PAGE.test(input) || TRIVIA_GAME_PAGE.test(input);
+}
+
 /**
  * Validates an external destination and returns the frame policy, or null when
  * the destination is not safe to frame. Only absolute http(s) URLs and
@@ -67,9 +76,9 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
 
   if (src.startsWith('/')) {
     const bundled =
-      (src.startsWith('/games/') && !src.includes('..')) || BUNDLED_APP_PAGE.test(src);
+      (src.startsWith('/games/') && !src.includes('..')) || isBundledAppPage(src);
     if (!bundled) return null;
-    const gust = BUNDLED_APP_PAGE.test(src) && src.startsWith('/apps/gust/');
+    const gust = isBundledAppPage(src) && src.startsWith('/apps/gust/');
     return {
       src,
       remote: false,
@@ -77,8 +86,10 @@ export function externalFramePolicy(input: string): ExternalFramePolicy | null {
       sandbox: BUNDLED_SANDBOX,
       // These builds shim the storage APIs they probe while booting, so they
       // work in the opaque sandbox. Other GUST builds still need their own
-      // origin; they show the notice instead of spinning.
-      canBoot: !gust || OPAQUE_GUST_PAGES.has(src),
+      // origin; they show the notice instead of spinning. The shared trivia
+      // launcher uses the same shim; its slug is validated against the query
+      // shape here and against the embedded allowlist in the page itself.
+      canBoot: !gust || OPAQUE_GUST_PAGES.has(src) || TRIVIA_GAME_PAGE.test(src),
     };
   }
 
@@ -110,6 +121,7 @@ export const OPAQUE_GUST_PAGES: ReadonlySet<string> = new Set([
   '/apps/gust/anthropeum.html',
   '/apps/gust/minecraft-krillion.html',
   '/apps/gust/minellion.html',
+  TRIVIA_LAUNCHER_PATH,
 ]);
 
 /**
@@ -137,7 +149,7 @@ export const GUST_APP_ORIGIN = String(
 /** True for a path served by this application, under /apps/gust/. */
 export function isGustAppPath(input: string): boolean {
   const src = normalizeExternalUrl(input);
-  return Boolean(src && BUNDLED_APP_PAGE.test(src) && src.startsWith('/apps/gust/'));
+  return Boolean(src && isBundledAppPage(src) && src.startsWith('/apps/gust/'));
 }
 
 /**
@@ -170,7 +182,7 @@ export function isRemoteExternal(input: string): boolean {
  */
 export function isBundledExternalApp(input: string): boolean {
   const src = normalizeExternalUrl(input);
-  return Boolean(src && BUNDLED_APP_PAGE.test(src));
+  return Boolean(src && isBundledAppPage(src));
 }
 
 /** Opens only validated remote destinations from a user gesture. */
