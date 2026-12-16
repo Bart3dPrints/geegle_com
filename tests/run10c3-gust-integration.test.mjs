@@ -126,17 +126,21 @@ test('/apps/gust pages use the opaque-origin player and accept only bundled path
 test('the catalog keeps one card per application and Krillion is not proxied', () => {
   for (const [id, title, path] of [
     ['everythingle', 'Everythingle', '/apps/gust/everythingle.html'],
-    ['clkrillion', 'Krillion', 'https://krillion.cc/embed/'],
-    ['clkrillion-backup', 'Krillion Backup', '/apps/gust/krillion-backup.html'],
+    ['krillionverse', 'Krillionverse', 'https://krillionverse.com/games'],
+    ['clkrillion', 'Krillion', '/apps/gust/trivia.html?game=clkrillion'],
+    ['clkrillion-backup', 'Krillion Unlimited', '/apps/gust/trivia.html?game=clkrillion-backup'],
   ]) {
     assert.equal((external.match(new RegExp(`id: '${id}'`, 'g')) ?? []).length, 1, id);
     assert.equal((external.match(new RegExp(`title: '${title}'`, 'g')) ?? []).length, 1, title);
-    assert.match(external, new RegExp(`path: '${path.replaceAll('/', '\\/')}'`), path);
+    assert.match(external, new RegExp(`path: '${path.replaceAll('/', '\\/').replaceAll('?', '\\?')}'`), path);
   }
   // GUST Browser is a proxy, not an application: one card, in Proxies.
   assert.doesNotMatch(external, /GUST_BROWSER|id: 'gust-browser'/);
   assert.doesNotMatch(external, /everythingle-gust|krillion-gust|krillion-backup-gust/);
-  assert.match(external, /export const GUST_ENTRIES: GameEntry\[\] = \[\n  EVERYTHINGLE,\n\];/);
+  assert.match(external, /export const GUST_ENTRIES: GameEntry\[\] = \[\n  EVERYTHINGLE,\n  KRILLIONVERSE,\n\];/);
+  const html = readFileSync('public/apps/gust/trivia.html', 'utf8');
+  assert.match(html, /"clkrillion":\{"url":"https:\/\/krillion\.cc\/embed\/","name":"Krillion"\}/);
+  assert.match(html, /"clkrillion-backup":\{"url":"https:\/\/krillionunlimited\.org\/","name":"Krillion Unlimited"\}/);
   assert.match(external, /export const TRIVIA_CORE_ENTRIES: GameEntry\[\] = \[\n  KRILLION,\n  KRILLION_BACKUP,\n  \.\.\.EMBED_GAME_ENTRIES,\n\];/);
   assert.doesNotMatch(external, /^ {2}GUST_BROWSER,$/m);
   assert.match(app, /\.\.\.GUST_ENTRIES,/);
