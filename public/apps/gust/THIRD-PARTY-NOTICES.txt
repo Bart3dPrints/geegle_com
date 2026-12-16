@@ -1,7 +1,8 @@
 # GUST bundles — provenance and notices
 
-These twelve documents are GUST Browser v4.0 builds. All but `GUST.html` are
-fixed-destination launchers. GUST is a client-side
+These thirteen documents are GUST Browser v4.0 builds. All but `GUST.html` are
+launchers: eleven use a fixed destination, and `trivia.html` selects one
+game from an embedded slug allowlist. GUST is a client-side
 browser-in-a-browser that fetches a destination through a WISP WebSocket relay
 and renders the result in a sandboxed `blob:` frame. Each launcher adds a fixed-destination
 bootstrap on top of the same build.
@@ -28,8 +29,9 @@ preserve the upstream attribution rather than replacing it.
 | `minecraft-krillion.html` | 3758029 | `bff13151ed73518c5e95fd6073561bbcfb07221ea4b22e1c6ed6bebac46520df` | Same, fixed-destination launcher (Run 15) |
 | `minellion.html` | 3758638 | `b4105974b74efe539df9f87bcbd6ec9dcbc8109346a574c4413e1f71c9fa838e` | Same, fixed-destination launcher; scoped ad-filter exemption for `minellion.io/heads.js` (Run 15) |
 
+| `trivia.html` | 3,782,880 | `0685368648063efe8aee8301d4b97bf615740e90149f36b553c8a71f322dfa6c` | `minellion.html`-derived shared launcher with an embedded per-game allowlist (Run 17) |
 
-`SHA256SUMS.txt` records the twelve shipped files' hashes as repo-relative lines; the owner's original copies are not in this repository.
+`SHA256SUMS.txt` records the thirteen shipped files' hashes as repo-relative lines; the owner's original copies are not in this repository.
 
 ## Modifications
 
@@ -53,6 +55,11 @@ preserve the upstream attribution rather than replacing it.
   `action` (`preventDefault()`), so Enter in a game answer field cannot post a
   blank `blob:` navigation. Cosmillion also auto-clicks the site's own Launch
   control, and every launcher skips non-JS/error script bodies.
+- `trivia.html` is the shared Trivia Games launcher, derived from the hardened
+  `minellion.html` build. It reads one `game` slug from its query string and
+  looks it up in an embedded destination allowlist; an unknown, missing or
+  malformed slug fails closed with a notice and loads nothing. Its per-game
+  destinations and titles live only in that allowlist.
 - Each document carries only the local changes named for it above. The
   documents are complete single-file builds, so the HTML file itself is the
   corresponding source (AGPL-3.0 section 13).
@@ -71,13 +78,14 @@ preserve the upstream attribution rather than replacing it.
 
 ## Runtime use
 
-All twelve documents are served from this Geegle origin but mounted inside the
+All thirteen documents are served from this Geegle origin but mounted inside the
 opaque-origin player (`sandbox` without `allow-same-origin`). They therefore
 cannot read Geegle's `localStorage`, `sessionStorage`, IndexedDB, cookies or
 authenticated account data. Everythingle's build additionally keeps its own
 in-memory storage shim, installs the same fallback for the shell before it
 boots, and forwards catalogue clicks from inside its proxied document, so it
-boots and navigates in that opaque origin without a second origin. The eight Run 15 launchers install the same shell fallback; Stranded
+boots and navigates in that opaque origin without a second origin. The eight Run 15 launchers and the Run 17 `trivia.html` launcher install the
+same shell fallback; Stranded
 also rewrites its Functions host and routes detached image preloads through the
 proxy. The player never offers "open in a new tab" for a
 bundled page, because a top-level page would no longer be sandboxed.

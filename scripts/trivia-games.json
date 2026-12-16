@@ -1,0 +1,7795 @@
+[
+ {
+  "id": "formullion",
+  "title": "Formullion",
+  "url": "https://formudle.com/formullion",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Start in P22 and overtake the field in seven sectors by naming Formula 1 drivers. Rarer answers pass more cars; a new race starts daily.",
+  "aliases": [
+   "formudle.com",
+   "formudle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.8,
+   "pageTitle": "Formullion - Daily F1 Krillion Game | Formudle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "think-rarer",
+  "title": "Think Rarer",
+  "url": "https://thinkrarer.com/unlimited",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Unlimited",
+   "Random",
+   "Daily",
+   "Archive"
+  ],
+  "description": "A free Krillion-style rare-answer game with seven prompts per round and as many rounds as you like.",
+  "aliases": [
+   "thinkrarer.com",
+   "thinkrarer"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.2,
+   "pageTitle": "Krillion Unlimited Alternative — Free, No Daily Limit · Think Rarer",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "rarest",
+  "title": "Rarest",
+  "url": "https://rarest.me/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily rare-answer game: seven prompts, 25 seconds each, and the rarer your correct answer the higher your balloon flies.",
+  "aliases": [
+   "rarest.me"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.6,
+   "pageTitle": "Rarest – The Daily Trivia Game Where the Rarest Answer Wins",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "rarest-answer",
+  "title": "Rarest Answer",
+  "url": "https://rarestanswer.com/unlimited/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Unlimited",
+   "Endless"
+  ],
+  "description": "Endless rare-answer trivia across eight topics: name a correct answer few other players think of.",
+  "aliases": [
+   "rarestanswer.com",
+   "rarestanswer"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.8,
+   "pageTitle": "Rare Answer Game Unlimited — Endless Trivia | Rarest Answer",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "odd-answer",
+  "title": "Odd Answer",
+  "url": "https://oddanswer.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "Name the rarest correct answer to open trivia prompts, with no daily limit and optional group leaderboards.",
+  "aliases": [
+   "oddanswer.com",
+   "oddanswer"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.8,
+   "pageTitle": "Odd Answer – Free Game Like Krillion: Name the Rarest Answer",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "uncommon-trivia",
+  "title": "Uncommon Trivia",
+  "url": "https://uncommontrivia.com/unlimited",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Unlimited",
+   "Random"
+  ],
+  "description": "Unlimited rounds of uncommon trivia with randomly picked questions.",
+  "aliases": [
+   "uncommontrivia.com",
+   "uncommontrivia"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Unlimited Mode · Uncommon Trivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "clamber",
+  "title": "Clamber",
+  "url": "https://clamber.me/endless/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Endless"
+  ],
+  "description": "Endless rare-answer climbing: name answers to climb past the Moon, Mars and beyond, and choose a theme pack.",
+  "aliases": [
+   "clamber.me"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 17.3,
+   "pageTitle": "Clamber Endless: climb past the Moon",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "noillirk",
+  "title": "Noillirk",
+  "url": "https://playdaily.org/noillirk",
+  "categories": [
+   "trivia",
+   "party"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "The original Noillirk daily climb: seven survey prompts, 25 seconds each, where the most common answer climbs highest.",
+  "aliases": [
+   "noillirk daily",
+   "playdaily.org",
+   "playdaily"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.4,
+   "pageTitle": "Noillirk",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "earthillion",
+  "title": "Earthillion",
+  "url": "https://earthillion.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A Krillion-style rare-answer game: name a country, animal, film or god and score higher for rarer answers.",
+  "aliases": [
+   "earthillion.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.1,
+   "pageTitle": "Krillion Unlimited: Free Endless World Trivia | Earthillion",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "ascent",
+  "title": "Ascent",
+  "url": "https://climbascent.com/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "Seven quick daily word and trivia prompts; name answers that fit the clues and climb.",
+  "aliases": [
+   "climbascent.com",
+   "climbascent"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.3,
+   "pageTitle": "Ascent: Free Daily Word & Trivia Game Online",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "wormillion",
+  "title": "Wormillion",
+  "url": "https://wormillion.net/play/endless",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Endless",
+   "Practice"
+  ],
+  "description": "A fresh ten-round geography game: name cities, rivers and places by rare answers and dig deeper.",
+  "aliases": [
+   "wormillion.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.5,
+   "pageTitle": "Play endless geography games | Wormillion",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "squillion",
+  "title": "Squillion",
+  "url": "https://squillion.fun/",
+  "categories": [
+   "trivia",
+   "party"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Name things nobody else would think of, climb the tree and outlast rivals in this rare-answer trivia game.",
+  "aliases": [
+   "squillion.fun"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.7,
+   "pageTitle": "Squillion",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "glimmion",
+  "title": "Glimmion",
+  "url": "https://glimmion.com/",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily space trivia game where the uncommon answers beam you higher.",
+  "aliases": [
+   "glimmion.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3,
+   "pageTitle": "GLIMMION – the rarer the answer, the further you fly",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "quizzara",
+  "title": "Quizzara",
+  "url": "https://quizzara.com/?mode=endless",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Endless",
+   "Unlimited",
+   "Practice",
+   "Daily",
+   "Archive"
+  ],
+  "description": "An independent daily word-association game with unlimited and practice modes.",
+  "aliases": [
+   "quizzara.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.7,
+   "pageTitle": "Play a Krillion Alternative – Daily & Endless Game | Quizzara",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "geography-krillion",
+  "title": "Geography Krillion",
+  "url": "https://geographykrillion.org/unlimited/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Endless",
+   "Daily"
+  ],
+  "description": "Name countries, rivers, landmarks and other places in runs of 10, 20 or endless rounds; rarer answers score higher.",
+  "aliases": [
+   "geographykrillion.org",
+   "geographykrillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.1,
+   "pageTitle": "Geography Krillion Unlimited: Free Endless Map Trivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "zebra-krillion",
+  "title": "Zebra Krillion",
+  "url": "https://zebrakrillion.com/unlimited",
+  "categories": [
+   "trivia",
+   "medical"
+  ],
+  "modes": [
+   "Unlimited",
+   "Practice",
+   "Archive",
+   "Daily"
+  ],
+  "description": "A medical rare-answer game: work through a shuffled deck of timed prompts and recall uncommon diagnoses, signs and terms.",
+  "aliases": [
+   "zebrakrillion.com",
+   "zebrakrillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.9,
+   "pageTitle": "Zebra Krillion Unlimited – Medical Trivia Practice",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cars-and-transport-krillion",
+  "title": "Cars and Transport Krillion",
+  "url": "https://playwordle.org/krillion-cars/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Unlimited car and transport trivia: name models, makers and transport terms, scored by how rare your answer is.",
+  "aliases": [
+   "playwordle.org",
+   "playwordle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.7,
+   "pageTitle": "Cars & Transport Krillion – Play Unlimited Cars & Transport Trivia, No Daily Limit",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "jinxed",
+  "title": "Jinxed",
+  "url": "https://jinxed.party/",
+  "categories": [
+   "trivia",
+   "party",
+   "multiplayer"
+  ],
+  "modes": [
+   "Free Play",
+   "Multiplayer"
+  ],
+  "description": "A party rare-answer game: type answers against the clock, score more for rarer answers and avoid matching other players.",
+  "aliases": [
+   "jinxed.party"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 15.3,
+   "pageTitle": "Jinxed: the party trivia game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "chronophoto",
+  "title": "Chronophoto",
+  "url": "https://www.chronophoto.app/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Guess the year each photo was taken, from 1900 to today, in daily and unlimited modes.",
+  "aliases": [
+   "chronophoto.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8,
+   "pageTitle": "Chronophoto: Guess the Year a Photo Was Taken",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "worldguessr",
+  "title": "WorldGuessr",
+  "url": "https://www.worldguessr.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Multiplayer"
+  ],
+  "description": "A free GeoGuessr-style game with unlimited single-player rounds and multiplayer modes.",
+  "aliases": [
+   "worldguessr.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.6,
+   "pageTitle": "WorldGuessr - Play GeoGuessr for free",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "travle",
+  "title": "Travle",
+  "url": "https://travle.earth/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "A daily route game: connect two countries by naming as few neighbouring countries as possible.",
+  "aliases": [
+   "travle.earth"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.1,
+   "pageTitle": "travle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "minecraftle-random",
+  "title": "Minecraftle Random",
+  "url": "https://minecraftle.zachmanson.com/?random=true",
+  "categories": [
+   "trivia",
+   "gaming",
+   "word"
+  ],
+  "modes": [
+   "Random"
+  ],
+  "description": "A random Minecraft word-guessing game: guess the Minecraft item from property clues and partial reveals.",
+  "aliases": [
+   "minecraftle.zachmanson.com",
+   "minecraftle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.9,
+   "pageTitle": "Minecraftle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "gamedle-unlimited",
+  "title": "Gamedle Unlimited",
+  "url": "https://www.gamedle.wtf/unlimited",
+  "categories": [
+   "trivia",
+   "gaming"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "Guess video games from their cover art, screenshots and clues without waiting for tomorrow.",
+  "aliases": [
+   "gamedle.wtf",
+   "gamedle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.9,
+   "pageTitle": "Unlimited Video Game Cover Quiz | Gamedle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "pokedoku-unlimited",
+  "title": "PokeDoku Unlimited",
+  "url": "https://pokedoku.com/unlimited",
+  "categories": [
+   "trivia",
+   "pokemon",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "Unlimited Pokedoku puzzles: fill a three-by-three grid so every Pokémon matches its row and column categories.",
+  "aliases": [
+   "pokedoku.com",
+   "pokedoku"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.5,
+   "pageTitle": "PokeDoku Unlimited Mode",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "redactle",
+  "title": "Redactle",
+  "url": "https://redactle.net/",
+  "categories": [
+   "trivia",
+   "word",
+   "literature"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily Wikipedia guessing game: words in a redacted article are hidden until you uncover enough to identify the topic.",
+  "aliases": [
+   "redactle.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14,
+   "pageTitle": "Redactle: The Daily Wikipedia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "disordle",
+  "title": "Disordle",
+  "url": "https://disordle.com/",
+  "categories": [
+   "trivia",
+   "medical",
+   "science"
+  ],
+  "modes": [
+   "Daily",
+   "Random"
+  ],
+  "description": "A daily medical-diagnosis puzzle: identify the disorder from progressive patient clues.",
+  "aliases": [
+   "disordle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.2,
+   "pageTitle": "Disordle Clinical Puzzles & Differential Mastery",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "the-game-of-knowledge",
+  "title": "Motherlode",
+  "url": "https://www.knowledgegame.io/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Motherlode, the daily game of knowledge: haul up answers to trivia prompts and dig deeper with rarer finds.",
+  "aliases": [
+   "The Game of Knowledge",
+   "the game of knowledge",
+   "knowledgegame",
+   "knowledgegame.io"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.8,
+   "pageTitle": "Motherlode: A Free Daily Game Like Krillion and Wonderhop",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "round",
+  "title": "Round",
+  "url": "https://puzzletheory.fun/games/round?mode=practice",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "Five general-knowledge trivia questions a day across geography, history, science and more, with a free practice mode.",
+  "aliases": [
+   "puzzletheory.fun",
+   "puzzletheory"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.2,
+   "pageTitle": "Round — free daily trivia quiz · Puzzle Theory",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cardle-unlimited",
+  "title": "Cardle Unlimited",
+  "url": "https://cardle.games/?mode=random",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Random"
+  ],
+  "description": "A free unlimited car guessing game: identify the car from clues and compare make, body and engine details.",
+  "aliases": [
+   "cardle.games",
+   "cardle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16.8,
+   "pageTitle": "Cardle Random — Unlimited Car Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "car-wordle",
+  "title": "Car Wordle",
+  "url": "https://cardledaily.com/car-wordle",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A car-guessing game with unlimited rounds: every guess shows make, country, body and launch details.",
+  "aliases": [
+   "cardledaily.com",
+   "cardledaily"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.7,
+   "pageTitle": "Car Wordle Unlimited: Free Wordle-Style Car Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-trivia",
+  "title": "Daily Trivia",
+  "url": "https://dailytrivia.fyi/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Unlimited",
+   "Archive"
+  ],
+  "description": "Play today's Daily Trivia: ten multiple-choice questions with a fresh set every day, unlimited mode and an archive.",
+  "aliases": [
+   "dailytrivia.fyi",
+   "dailytrivia"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 6.2,
+   "pageTitle": "Daily Trivia Game – Free, 10 New Questions Every Day",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "play-daily-trivia",
+  "title": "Play Daily Trivia",
+  "url": "https://www.playdailytrivia.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Unlimited",
+   "Archive"
+  ],
+  "description": "A free 10-question daily trivia quiz across eight general-knowledge categories, with unlimited play and an archive.",
+  "aliases": [
+   "playdailytrivia.com",
+   "playdailytrivia"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.7,
+   "pageTitle": "Play Daily Trivia: Free 10-Question Daily Quiz",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "fairway",
+  "title": "Fairway",
+  "url": "https://fairways.world/",
+  "categories": [
+   "trivia",
+   "sports",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily pixel-golf word game: five holes, a new prompt every shot and rarer answers hit farther.",
+  "aliases": [
+   "fairways.world",
+   "fairways"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.5,
+   "pageTitle": "Fairway",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "redline",
+  "title": "Redline",
+  "url": "https://playredline.vercel.app/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "Seven daily car-trivia questions: name the rare answer and drive farther along the route.",
+  "aliases": [
+   "playredline.vercel.app",
+   "playredline"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.8,
+   "pageTitle": "Redline · the daily car-trivia drive",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "anything-grid",
+  "title": "Anything Grid",
+  "url": "https://anythinggrid.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily trivia grid: match any two categories with an answer that fits both.",
+  "aliases": [
+   "anythinggrid.com",
+   "anythinggrid"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.1,
+   "pageTitle": "Anything Grid — Daily Trivia Grid Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "seldom",
+  "title": "Seldom",
+  "url": "https://www.playseldom.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily rare-answer game: name the rarest answer you can think of across five prompts.",
+  "aliases": [
+   "playseldom.com",
+   "playseldom"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.7,
+   "pageTitle": "Seldom - The Daily Trivia Game Where the Rarest Answer Wins",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "out-on-a-limb",
+  "title": "Out on a Limb",
+  "url": "https://outonalimb.app/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Seven daily prompts: name something common and stay near the trunk, or something rare and climb out on a limb.",
+  "aliases": [
+   "outonalimb.app",
+   "outonalimb"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 0,
+   "pageTitle": "Out on a Limb · Daily Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "dartle",
+  "title": "Dartle",
+  "url": "https://dartle.net/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily darts-themed trivia game: name up to three things for each prompt and check out from 501.",
+  "aliases": [
+   "dartle.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 20.3,
+   "pageTitle": "Dartle: the daily trivia darts game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "kegillion",
+  "title": "Kegillion",
+  "url": "https://kegillion.io/",
+  "categories": [
+   "trivia",
+   "party"
+  ],
+  "modes": [
+   "Random",
+   "Archive",
+   "Daily"
+  ],
+  "description": "A daily college-party trivia game: answer seven party prompts in 25 seconds each for rare-answer points.",
+  "aliases": [
+   "kegillion.io"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14.8,
+   "pageTitle": "Kegillion: The Daily College Party Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "medrare",
+  "title": "MedRare",
+  "url": "https://medrare.io/",
+  "categories": [
+   "trivia",
+   "medical",
+   "science"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily med-school browser game: seven patients, 30 seconds each, and one rare answer per patient.",
+  "aliases": [
+   "medrare.io"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.7,
+   "pageTitle": "MedRare · Daily med-school game: the rarer the answer, the deeper you go",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "enginillion",
+  "title": "Enginillion",
+  "url": "https://enginillion.org/",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Unlimited",
+   "Endless",
+   "Daily"
+  ],
+  "description": "Seven engineering trivia questions in Daily mode, or keep answering in Endless mode.",
+  "aliases": [
+   "enginillion.org"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.1,
+   "pageTitle": "Enginillion — Daily Engineering Trivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "curryillion",
+  "title": "Curryillion",
+  "url": "https://www.curryillion.com/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily NBA trivia game with seven prompts on players, teams and stats; rarer answers score more.",
+  "aliases": [
+   "curryillion.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.1,
+   "pageTitle": "Curryillion | Daily NBA Trivia Where Rare Answers Score More",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "footbillion",
+  "title": "Footbillion",
+  "url": "https://footbillion.net/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily football quiz with seven open-answer rounds, unlimited play and extra points for rare answers.",
+  "aliases": [
+   "footbillion.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 18.8,
+   "pageTitle": "Footbillion – Free Daily Football Quiz & Soccer Trivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "lamarillion",
+  "title": "Lamarillion",
+  "url": "https://lamarillion.com/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Daily NFL trivia: seven prompts, 25 seconds each, and rarer answers climb higher.",
+  "aliases": [
+   "lamarillion.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 24.5,
+   "pageTitle": "Lamarillion",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "pokekrill",
+  "title": "PokéKrill",
+  "url": "https://pokekrill.com/",
+  "categories": [
+   "trivia",
+   "pokemon"
+  ],
+  "modes": [
+   "Practice",
+   "Daily"
+  ],
+  "description": "A daily Pokémon rare-answer game: name Pokémon that fit each prompt, with practice and archive modes.",
+  "aliases": [
+   "pokekrillion",
+   "poke krillion",
+   "pokekrill.com",
+   "pokekrill"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.7,
+   "pageTitle": "PokéKrill (PokéKrillion) – Daily Pokémon Quiz & Trivia | Pokémon Krillion",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "reelion",
+  "title": "Reelion",
+  "url": "https://reelion.app/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily film-trivia quiz for film buffs.",
+  "aliases": [
+   "reelion.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.7,
+   "pageTitle": "Reelion",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "anime-krillion",
+  "title": "Anime Krillion",
+  "url": "https://animekrillion.com/",
+  "categories": [
+   "trivia",
+   "anime"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Seven daily anime rare-answer prompts with a 30-second clock and a large prompt bank.",
+  "aliases": [
+   "animekrillion.com",
+   "animekrillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.3,
+   "pageTitle": "Anime Krillion — Free Daily Rare-Answer Anime Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "genshillion",
+  "title": "Genshillion",
+  "url": "https://genshillion.app/",
+  "categories": [
+   "trivia",
+   "anime",
+   "gaming"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A daily Genshin Impact trivia game: name the rarest valid characters, weapons and terms.",
+  "aliases": [
+   "genshillion.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.4,
+   "pageTitle": "Genshillion | Play the Daily Trivia Dive",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "gd-krillion",
+  "title": "GD Krillion",
+  "url": "https://gdkrillion.com/",
+  "categories": [
+   "trivia",
+   "gaming"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A Geometry Dash rare-answer quiz: answers fewer players give score higher.",
+  "aliases": [
+   "gdkrillion.com",
+   "gdkrillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.4,
+   "pageTitle": "GD Krillion: Rare Answer Geometry Dash Trivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "devnet-krillion",
+  "title": "DevNet Krillion",
+  "url": "https://devnet-krillion.vercel.app/",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily developer and computer-science trivia game with rare-answer scoring.",
+  "aliases": [
+   "devnet-krillion.vercel.app",
+   "devnet-krillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.1,
+   "pageTitle": "DevNet Krillion",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "scriptle",
+  "title": "Scriptle",
+  "url": "https://scriptle.games/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A rare-answer trivia game: find the answer nobody else thinks of across technical and general prompts.",
+  "aliases": [
+   "scriptle.games"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 0,
+   "pageTitle": "Scriptle · Daily faith trivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "down-the-line",
+  "title": "Octet",
+  "url": "https://playoctet.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Octet (formerly Down the Line) sets eight different daily games to test how good you are at everything.",
+  "aliases": [
+   "Down the Line",
+   "down the line",
+   "playoctet",
+   "playoctet.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.1,
+   "pageTitle": "Octet: how good are you at everything?",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "alpha-bit",
+  "title": "Alpha-Bit",
+  "url": "https://alphabit.run/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Daily trivia where each correct answer starts later in the alphabet; smaller steps score more.",
+  "aliases": [
+   "alphabit.run",
+   "alphabit"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.1,
+   "pageTitle": "Alpha-Bit · The Daily Alphabet Quest",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "moonshot",
+  "title": "Moonshot",
+  "url": "https://moonshotdailygame.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A daily mission game with common-versus-rare answer scoring and ladder progression.",
+  "aliases": [
+   "moonshotdailygame.com",
+   "moonshotdailygame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.8,
+   "pageTitle": "Moonshot Daily Game · Common vs Blue Moon & The Ladder",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "majority",
+  "title": "Majority",
+  "url": "https://www.majoritygame.com/",
+  "categories": [
+   "trivia",
+   "party"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Five new questions a day: guess the most popular answer instead of the right one.",
+  "aliases": [
+   "majoritygame.com",
+   "majoritygame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.4,
+   "pageTitle": "Majority the Game: Guess What Most People Said",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "topple",
+  "title": "Topple",
+  "url": "https://topple.fun/",
+  "categories": [
+   "trivia",
+   "party"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily survey guessing game: find out how normal your answers are compared with real people.",
+  "aliases": [
+   "topple.fun"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3,
+   "pageTitle": "Topple",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "headcount",
+  "title": "Headcount",
+  "url": "https://headcountgame.com/",
+  "categories": [
+   "trivia",
+   "party"
+  ],
+  "modes": [
+   "Archive",
+   "Free Play"
+  ],
+  "description": "A nightly party game: guess how everyone else answered and see how the crowd thinks.",
+  "aliases": [
+   "headcountgame.com",
+   "headcountgame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.7,
+   "pageTitle": "Headcount Game — the nightly party game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-tens",
+  "title": "Daily Tens",
+  "url": "https://dailytens.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Name all ten entries on one top-10 list each day before you make five wrong guesses.",
+  "aliases": [
+   "dailytens.com",
+   "dailytens"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.7,
+   "pageTitle": "Daily Tens – Daily Top 10 Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "factle",
+  "title": "Factle",
+  "url": "https://frontofficesports.com/trivia/factle/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily trivia game: guess all five answers on a grid and learn facts from the revealed clues.",
+  "aliases": [
+   "frontofficesports.com",
+   "frontofficesports"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.7,
+   "pageTitle": "Factle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cliffle",
+  "title": "Cliffle",
+  "url": "https://cliffle.net/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Seven top-10 lists a day with one guess each: how far down each list do you dare to go?",
+  "aliases": [
+   "cliffle.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.9,
+   "pageTitle": "Cliffle: the daily top-10 list game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "ten-spot",
+  "title": "Ten Spot",
+  "url": "https://tenspot.play2dgames.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "One top-10 list a day: name as many entries as you can before you run out of misses.",
+  "aliases": [
+   "tenspot.play2dgames.com",
+   "tenspot"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.9,
+   "pageTitle": "Ten Spot · a daily top-10 game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "tower-of-questions",
+  "title": "Tower of Questions",
+  "url": "https://towerofquestions.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A high-stakes daily trivia climb: answer questions correctly to build your tower higher.",
+  "aliases": [
+   "towerofquestions.com",
+   "towerofquestions"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Tower of Questions — Daily Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "trivia-gauntlet",
+  "title": "Trivia Gauntlet",
+  "url": "https://trivia-gauntlet.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Name the top five answers in geography, sports and more, ranked by how close you get to the world.",
+  "aliases": [
+   "trivia-gauntlet.com",
+   "trivia-gauntlet"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.4,
+   "pageTitle": "Trivia Gauntlet - Daily Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "jeopardiem",
+  "title": "Jeopardiem",
+  "url": "https://jeopardiem.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A new Jeopardy!-style trivia puzzle every day.",
+  "aliases": [
+   "jeopardiem.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.8,
+   "pageTitle": "Jeopardiem",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "thrice",
+  "title": "Thrice",
+  "url": "https://thrice.geekswhodrink.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily trivia game from Geeks Who Drink with three chances to get each answer.",
+  "aliases": [
+   "thrice.geekswhodrink.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.3,
+   "pageTitle": "Thrice",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "clocked",
+  "title": "Clocked",
+  "url": "https://playclocked.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily trivia quiz: 20 general knowledge questions in five minutes.",
+  "aliases": [
+   "playclocked.com",
+   "playclocked"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.1,
+   "pageTitle": "Clocked Quiz — Daily Trivia: 20 Questions in 5 Minutes | Play Clocked",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-orbs",
+  "title": "Daily Orbs",
+  "url": "https://dailyorbs.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily trivia game: answer questions to collect orbs and keep your streak alive.",
+  "aliases": [
+   "dailyorbs.com",
+   "dailyorbs"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Daily Orbs",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-roll",
+  "title": "Daily Roll",
+  "url": "https://playdailyroll.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily naming game: name as many answers as you can to keep your snowball rolling.",
+  "aliases": [
+   "playdailyroll.com",
+   "playdailyroll"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16.5,
+   "pageTitle": "Daily Roll",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "decoydle",
+  "title": "Decoydle",
+  "url": "https://decoydle.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily trivia quiz with a twist: match seven facts to their numbers.",
+  "aliases": [
+   "decoydle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 0,
+   "pageTitle": "Free Daily Trivia Quiz & Number Puzzle | Decoydle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "infoboxing",
+  "title": "Infoboxing",
+  "url": "https://www.infoboxing.net/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Guess five Wikipedia articles from their infoboxes every day, with one guess each.",
+  "aliases": [
+   "infoboxing.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.3,
+   "pageTitle": "Infoboxing · Daily Wikipedia guessing game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "triviaedge",
+  "title": "TriviaEdge Daily",
+  "url": "https://triviaedge.com/daily/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "The Daily Edge: a shared 10-question trivia challenge with a new category every day, plus topic quizzes and practice.",
+  "aliases": [
+   "TriviaEdge",
+   "triviaedge",
+   "daily edge",
+   "triviaedge.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.7,
+   "pageTitle": "Daily Trivia Challenge | TriviaEdge",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "google-feud",
+  "title": "Google Feud",
+  "url": "https://googlefeud.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "The autocomplete guessing game: guess how Google completes a search and earn points for popular answers.",
+  "aliases": [
+   "googlefeud.com",
+   "googlefeud"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.5,
+   "pageTitle": "Google Feud | How does Google autocomplete this search?",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "searchle",
+  "title": "Searchle",
+  "url": "https://searchle.net/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily Google autocomplete word game: guess the top autocomplete result for a search.",
+  "aliases": [
+   "searchle.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.7,
+   "pageTitle": "Searchle | The Daily Google Autocomplete Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "whos-more-famous",
+  "title": "Who's More Famous",
+  "url": "https://whosmorefamous.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "A higher-or-lower game with real Google searches: guess which of two names is searched for more.",
+  "aliases": [
+   "whos more famous",
+   "whosmorefamous.com",
+   "whosmorefamous"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16.6,
+   "pageTitle": "Who's More Famous? Higher or Lower with Google Searches",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "six-hunches",
+  "title": "Six Hunches",
+  "url": "https://sixhunches.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Six daily questions with maps, years and estimates: how close can you get?",
+  "aliases": [
+   "sixhunches.com",
+   "sixhunches"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 6.5,
+   "pageTitle": "Six questions. How close can you get? · Six Hunches",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "nigh",
+  "title": "Nigh",
+  "url": "https://www.playnigh.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily trivia game: name something as close to the limit as you can without going over.",
+  "aliases": [
+   "playnigh.com",
+   "playnigh"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.3,
+   "pageTitle": "Nigh - The Daily Closest Without Going Over Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "statduels",
+  "title": "StatDuels",
+  "url": "https://statduels.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A stat-card game: pick decks, compare sports and pop-culture stats and beat the AI.",
+  "aliases": [
+   "statduels.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16.7,
+   "pageTitle": "Battle with Stats. Win with Facts. | StatDuels",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "sideways",
+  "title": "Sideways",
+  "url": "https://sideways.ws/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "One connection, one minute: name as many answers as you can in a shared category, solo or with friends.",
+  "aliases": [
+   "sideways.ws"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 0,
+   "pageTitle": "Sideways - Daily Word Game | Right is good. Rare is better.",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "rulemiss",
+  "title": "Rulemiss",
+  "url": "https://webgamesdaily.com/rulemiss",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Three rules, break exactly one: daily and unlimited knowledge puzzles in music, movies and more.",
+  "aliases": [
+   "webgamesdaily.com",
+   "webgamesdaily"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.7,
+   "pageTitle": "Rulemiss — daily logic trivia | WebGamesDaily",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "trivia-blitz",
+  "title": "Trivia Blitz",
+  "url": "https://gotrivia.org/trivia",
+  "categories": [
+   "trivia",
+   "party",
+   "multiplayer"
+  ],
+  "modes": [
+   "Free Play",
+   "Multiplayer"
+  ],
+  "description": "Six real-time multiplayer party games including trivia, Pictionary, Scattergories and Sudoku Duel.",
+  "aliases": [
+   "gotrivia.org",
+   "gotrivia"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.7,
+   "pageTitle": "Trivia — GoTrivia — GoTrivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "i-know",
+  "title": "I Know",
+  "url": "https://gamesiknow.com/games/i-know/",
+  "categories": [
+   "trivia",
+   "party",
+   "multiplayer"
+  ],
+  "modes": [
+   "Free Play",
+   "Multiplayer"
+  ],
+  "description": "A 10-question trivia game for up to five friends with one shared timer and a high-score winner.",
+  "aliases": [
+   "gamesiknow.com",
+   "gamesiknow"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.7,
+   "pageTitle": "I Know Game - Free Trivia for Up to 5 Friends | Games I Know",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "funtrivia",
+  "title": "FunTrivia Daily Game",
+  "url": "https://www.funtrivia.com/daily/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "FunTrivia’s Daily Game: a fresh set of 20 trivia questions each day with timed and untimed play.",
+  "aliases": [
+   "FunTrivia",
+   "funtrivia",
+   "fun trivia",
+   "funtrivia.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8,
+   "pageTitle": "Daily Trivia - The Daily Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "jetpunk",
+  "title": "JetPunk Quiz of the Day",
+  "url": "https://www.jetpunk.com/daily-trivia",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Archive",
+   "Random"
+  ],
+  "description": "JetPunk’s Quiz of the Day: a timed 10-question multiple-choice quiz with a new set each day and an archive.",
+  "aliases": [
+   "JetPunk",
+   "jetpunk",
+   "quiz of the day",
+   "jetpunk.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.5,
+   "pageTitle": "JetPunk Quiz of the Day",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "almanac",
+  "title": "Almanac",
+  "url": "https://www.almanacgame.com/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A new chapter of history every day: answer questions and place what you learn into your own book.",
+  "aliases": [
+   "almanacgame.com",
+   "almanacgame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.4,
+   "pageTitle": "Timeline Daily: order today's 5 historical events | Almanac",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "wikitrivia",
+  "title": "Wikitrivia",
+  "url": "https://wikitrivia.tomjwatson.com/play/all",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Place historical events on a timeline and score points for correct order.",
+  "aliases": [
+   "wikitrivia.tomjwatson.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.7,
+   "pageTitle": "All | Wikitrivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "chronos",
+  "title": "Chronos",
+  "url": "https://dailychronos.com/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess the historical event from seven progressively clearer hints in Daily Chronos.",
+  "aliases": [
+   "dailychronos.com",
+   "dailychronos"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.7,
+   "pageTitle": "Daily Chronos — Free Daily History Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "gazillion",
+  "title": "Gazillion",
+  "url": "https://gazillion.world/",
+  "categories": [
+   "trivia",
+   "history",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited",
+   "Practice",
+   "Daily"
+  ],
+  "description": "A free daily history game: place five moments on a timeline stretching from the Big Bang to today.",
+  "aliases": [
+   "gazillion.world"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3,
+   "pageTitle": "Gazillion — Daily History Game: Guess the Year",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "timeline-quiz",
+  "title": "Timeline Quiz",
+  "url": "https://timelinequiz.com/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Interactive timeline quizzes on history, film, music and sports: place events in the right order.",
+  "aliases": [
+   "timelinequiz.com",
+   "timelinequiz"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.6,
+   "pageTitle": "Timeline Quiz - Test Your Historical Knowledge",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "deckades",
+  "title": "Deckades",
+  "url": "https://deckades.app/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily timeline trivia game: place movies, music, books, inventions and history in the right decade.",
+  "aliases": [
+   "deckades.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.5,
+   "pageTitle": "Deckades - Place Moments on a Timeline",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "sordit",
+  "title": "Sordit",
+  "url": "https://sordit.com/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily sorting game: put history, pop culture and more in the right order.",
+  "aliases": [
+   "sordit.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.5,
+   "pageTitle": "Sordit – Daily Timeline Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "hidden-threads",
+  "title": "Hidden Threads",
+  "url": "https://hiddenthreadsgame.com/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily history game: place five events on a timeline, then discover how they connect.",
+  "aliases": [
+   "hiddenthreadsgame.com",
+   "hiddenthreadsgame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 17.2,
+   "pageTitle": "Hidden Threads",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "time-clocker",
+  "title": "Time Clocker",
+  "url": "https://timeclocker.io/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Seven moments in history: set the time machine to the year each event happened.",
+  "aliases": [
+   "timeclocker.io",
+   "timeclocker"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 19.7,
+   "pageTitle": "Time Clocker",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "yearbook",
+  "title": "Yearbook",
+  "url": "https://yearbook.hindsightgames.com/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Four clues, one year: read a daily yearbook page of famous births, films, games and events.",
+  "aliases": [
+   "yearbook.hindsightgames.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.4,
+   "pageTitle": "Yearbook: Daily Guess the Year Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "chartered",
+  "title": "Chartered",
+  "url": "https://playchartered.com/",
+  "categories": [
+   "trivia",
+   "geography",
+   "history"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Pin the location and guess the year in Chartered, a daily geography and history game.",
+  "aliases": [
+   "playchartered.com",
+   "playchartered"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.8,
+   "pageTitle": "Play Chartered Game | Daily Geography & History",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "whentaken",
+  "title": "WhenTaken",
+  "url": "https://whentaken.com/",
+  "categories": [
+   "trivia",
+   "geography",
+   "history"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Guess when and where a photo was taken from visual clues, with daily and archive games.",
+  "aliases": [
+   "whentaken.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 26.5,
+   "pageTitle": "WhenTaken",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "price-time-machine",
+  "title": "Price Time Machine",
+  "url": "https://pricetimemachine.com/",
+  "categories": [
+   "trivia",
+   "history",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Seven daily history and price games: guess launch prices, pin places and play the 10-question game.",
+  "aliases": [
+   "pricetimemachine.com",
+   "pricetimemachine"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.8,
+   "pageTitle": "Price Time Machine | Free Daily Price Guessing Games",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "words-ago",
+  "title": "Words Ago",
+  "url": "https://wordsago.com/",
+  "categories": [
+   "trivia",
+   "word",
+   "history"
+  ],
+  "modes": [
+   "Practice",
+   "Archive",
+   "Daily"
+  ],
+  "description": "Guess the mystery word from its 200-year usage curve in books.",
+  "aliases": [
+   "wordsago.com",
+   "wordsago"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 17.6,
+   "pageTitle": "Words Ago: The Daily Word History Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "artle",
+  "title": "Artle",
+  "url": "https://www.nga.gov/artle",
+  "categories": [
+   "trivia",
+   "art",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily art-exploration game from the National Gallery of Art: four artworks, guess the artist.",
+  "aliases": [
+   "nga.gov",
+   "nga"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 20.3,
+   "pageTitle": "Artle - National Gallery of Art",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "compass-rift",
+  "title": "Compass Rift",
+  "url": "https://compassrift.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "A free daily geography game: read a clue, tap the place on the world map and score points.",
+  "aliases": [
+   "compassrift.com",
+   "compassrift"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.7,
+   "pageTitle": "Compass Rift: Daily Geography Game – Find Places on the Map",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "road-trip",
+  "title": "Road Trip Route",
+  "url": "https://historicplacesatlas.com/route",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Road Trip Route: name the US states you would drive through to cross America in as few states as possible.",
+  "aliases": [
+   "Road Trip",
+   "road trip",
+   "historic places atlas",
+   "historicplacesatlas.com",
+   "historicplacesatlas"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.5,
+   "pageTitle": "Road Trip Route: a daily US states route puzzle | Historic Places Atlas",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "geoconnections",
+  "title": "GeoConnections",
+  "url": "https://geoconnections.net/",
+  "categories": [
+   "trivia",
+   "geography",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily geography puzzle: group countries into connected categories.",
+  "aliases": [
+   "geoconnections.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.6,
+   "pageTitle": "GeoConnections | Daily Geography Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "globle-capitals",
+  "title": "Globle Capitals",
+  "url": "https://globle-capitals.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily geography game: find the mystery capital city on the globe with fewer guesses.",
+  "aliases": [
+   "globle-capitals.com",
+   "globle-capitals"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.5,
+   "pageTitle": "Globle: Capitals",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "neighborle",
+  "title": "Neighborle",
+  "url": "https://neighborle.com/",
+  "categories": [
+   "trivia",
+   "geography",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily geography game inspired by Wordle: guess the countries neighbouring the target.",
+  "aliases": [
+   "neighborle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.9,
+   "pageTitle": "Country borders game | Neighborle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "wheretaken",
+  "title": "WhereTaken",
+  "url": "https://wheretaken.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Guess where a photo was taken from visual clues, with daily and archive games.",
+  "aliases": [
+   "wheretaken.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 33.8,
+   "pageTitle": "WhereTaken",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cut-the-country",
+  "title": "Cut the Country",
+  "url": "https://tomttk.github.io/cut-the-country/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "Cut the Country: slice a country into two equal halves with a single straight line, with a daily challenge and practice.",
+  "aliases": [
+   "tomttk.github.io",
+   "tomttk"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.4,
+   "pageTitle": "Cut the Country",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "battuta",
+  "title": "Battuta",
+  "url": "https://playbattuta.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Free geography games and quizzes on a 3D globe: find countries, follow clues and explore.",
+  "aliases": [
+   "playbattuta.com",
+   "playbattuta"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 2.7,
+   "pageTitle": "Free Geography Games & Quizzes on a 3D Globe · Battuta",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "earthchasers",
+  "title": "EarthChasers",
+  "url": "https://earthchasers.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Drop into a real place in photorealistic 3D, look around from the air and pin it on the world map.",
+  "aliases": [
+   "earthchasers.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.2,
+   "pageTitle": "EarthChasers - A 3D Geography Game Seen From the Air",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "geogamer",
+  "title": "GeoGamer",
+  "url": "https://geogamer.gg/",
+  "categories": [
+   "trivia",
+   "geography",
+   "gaming"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily geography quiz for video-game and esports fans: find places from gaming history.",
+  "aliases": [
+   "geogamer.gg"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.8,
+   "pageTitle": "GeoGamer: free daily esports and video game geography quiz",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "geotalez",
+  "title": "GeoTalez",
+  "url": "https://geotalez.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Four free daily geography puzzles, including Missing Link, about borders, flags and places.",
+  "aliases": [
+   "geotalez.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.2,
+   "pageTitle": "GeoTalez — Daily Geography Puzzles",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "one-star",
+  "title": "One Star",
+  "url": "https://onestardaily.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily",
+   "Unlimited",
+   "Practice"
+  ],
+  "description": "A daily game: read the worst reviews of a famous place and name it in six guesses.",
+  "aliases": [
+   "onestardaily.com",
+   "onestardaily"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 18.9,
+   "pageTitle": "One Star · Guess the landmark from its 1-star reviews",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "streetle",
+  "title": "Streetle",
+  "url": "https://fourthmeridiangames.com/streetle/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily city-guessing game: read an unlabelled 3D street model and name the city.",
+  "aliases": [
+   "fourthmeridiangames.com",
+   "fourthmeridiangames"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 0,
+   "pageTitle": "Streetle · Name the city from its streets",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "the-daily-atlas",
+  "title": "The Daily Atlas",
+  "url": "https://dailyatlas.io/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily geography game: six questions a day where rarer answers score more.",
+  "aliases": [
+   "dailyatlas.io",
+   "dailyatlas"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14.6,
+   "pageTitle": "The Daily Atlas ~ daily geography quiz",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "antipodle",
+  "title": "Antipodle",
+  "url": "https://antipodle.vercel.app/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess the country on the opposite side of the world from the exporter.",
+  "aliases": [
+   "antipodle.vercel.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.8,
+   "pageTitle": "Antipodle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "geography-practice",
+  "title": "Geography Practice Daily",
+  "url": "https://geographypractice.com/daily",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "Daily Geography Challenge: 10 questions on countries, capitals and flags, with extra practice topics.",
+  "aliases": [
+   "Geography Practice",
+   "geography practice",
+   "geographypractice.com",
+   "geographypractice"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.8,
+   "pageTitle": "Daily Geography Challenge | Geography Practice",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "flag-drill",
+  "title": "Flag Drill",
+  "url": "https://flagdrill.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "An adult national flag quiz and geography trivia gym covering all 193 UN flags and more.",
+  "aliases": [
+   "flagdrill.com",
+   "flagdrill"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12,
+   "pageTitle": "Flag Drill — World Flag Quiz, Capitals & Similar Flags",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "vexle",
+  "title": "Vexle",
+  "url": "https://vexle.org/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily flag drawing game: draw the flag of a country from memory and see how close you get.",
+  "aliases": [
+   "vexle.org"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.5,
+   "pageTitle": "Vexle - Flag Drawing Game | Draw the Daily Flag From Memory",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "foodguessr",
+  "title": "FoodGuessr",
+  "url": "https://www.foodguessr.com/",
+  "categories": [
+   "trivia",
+   "food",
+   "geography"
+  ],
+  "modes": [
+   "Daily",
+   "Random"
+  ],
+  "description": "Test your geography, food and culture knowledge: guess where a dish comes from and explore cuisines.",
+  "aliases": [
+   "foodguessr.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.1,
+   "pageTitle": "FoodGuessr - Explore the world by food!",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "who-what-where",
+  "title": "Who? What? Where?",
+  "url": "https://playwhowhatwheregame.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Seventeen daily games about people, places and things: guess where the famous were born, locate cities and more.",
+  "aliases": [
+   "Who What Where",
+   "who what where",
+   "playwhowhatwheregame.com",
+   "playwhowhatwheregame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 18.8,
+   "pageTitle": "Who? What? Where?",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "airportle",
+  "title": "Airportle",
+  "url": "https://airportle.net/",
+  "categories": [
+   "trivia",
+   "geography",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily game: guess the three-letter IATA airport code in six tries with country and region clues.",
+  "aliases": [
+   "airportle.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 6.3,
+   "pageTitle": "Airportle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "metazooa",
+  "title": "Metazooa",
+  "url": "https://metazooa.com/",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily biology game: find the mystery animal by navigating the phylogenetic tree.",
+  "aliases": [
+   "metazooa.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.7,
+   "pageTitle": "Metazooa",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "dsmdle",
+  "title": "DSMdle",
+  "url": "https://www.dsmdle.com/",
+  "categories": [
+   "trivia",
+   "medical",
+   "science"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily clinical psychology game: read progressive patient clues and guess the DSM-5 diagnosis.",
+  "aliases": [
+   "dsmdle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.8,
+   "pageTitle": "DSMdle | Daily DSM-5 Wordle-style Diagnosis Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "real-bird-fake-bird",
+  "title": "Real Bird Fake Bird",
+  "url": "https://realbirdfakebird.com/",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily sorting game from Studio Folly: tell real birds from AI fakes.",
+  "aliases": [
+   "realbirdfakebird.com",
+   "realbirdfakebird"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.3,
+   "pageTitle": "Real Bird Fake Bird - A Daily Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "arkwordle",
+  "title": "ArkWordle",
+  "url": "https://ark-wordle.vercel.app/",
+  "categories": [
+   "trivia",
+   "science",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "An Ark Nova animal-card deduction quiz: compare size, enclosure, cost, continent and abilities to find today’s animal.",
+  "aliases": [
+   "ark-wordle.vercel.app",
+   "ark-wordle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.3,
+   "pageTitle": "아크워들 (ArkWordle) - 아크노바 동물카드 맞히기 퀴즈",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "jargle",
+  "title": "Jargle",
+  "url": "https://whyater.github.io/Jargle/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Daily",
+   "Unlimited",
+   "Practice"
+  ],
+  "description": "A daily tech word game: one new word a day, explained, with practice and unlimited modes.",
+  "aliases": [
+   "whyater.github.io",
+   "whyater"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.3,
+   "pageTitle": "Jargle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "bullseye",
+  "title": "Bullseye",
+  "url": "https://playbullseye.net/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily estimation game: five questions, one slider, and a score for how close you get.",
+  "aliases": [
+   "playbullseye.net",
+   "playbullseye"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.6,
+   "pageTitle": "Bullseye",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "magnitudle",
+  "title": "Magnitudle",
+  "url": "https://magnitudle.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Daily estimation games including Size It Up, What If?, Pop Culture and Geography.",
+  "aliases": [
+   "magnitudle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.3,
+   "pageTitle": "Magnitudle – Daily Estimation Games | Size It Up",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "plain",
+  "title": "Jetish",
+  "url": "https://jetish.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Jetish, the free three-minute daily game: seven prompts, one target number each, and points for answers near the target.",
+  "aliases": [
+   "Plain",
+   "plain",
+   "playplain",
+   "jetish.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.8,
+   "pageTitle": "Jetish — the daily guessing game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "roughly",
+  "title": "Roughly",
+  "url": "https://roughly.is/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Free daily guessing games: drag, pull or draw a guess, then see the real number and how far off you were.",
+  "aliases": [
+   "roughly.is"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "roughly. Free daily guessing games.",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "changel",
+  "title": "Changel",
+  "url": "https://changel.app/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A real number from the past: guess how many times bigger or smaller it became across five daily rounds.",
+  "aliases": [
+   "changel.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5,
+   "pageTitle": "Changel — the daily game about how much the world changed",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cutsies",
+  "title": "Cutsies",
+  "url": "https://www.cutsies.dev/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily",
+   "Unlimited",
+   "Practice"
+  ],
+  "description": "A free daily slicing game judged by eye: divide five objects into a requested number of pieces.",
+  "aliases": [
+   "cutsies.dev"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.4,
+   "pageTitle": "Cutsies · A free daily slicing game, judged by eye",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "amountle",
+  "title": "Amountle",
+  "url": "https://amountle.dev/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A free daily visual estimation game: watch objects fall and estimate the count.",
+  "aliases": [
+   "amountle.dev"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.3,
+   "pageTitle": "Amountle · Free Daily Visual Estimation Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "ballpark",
+  "title": "Ballpark",
+  "url": "https://ballpark-game.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily estimation game like Wordle with numbers: guess five real-world figures.",
+  "aliases": [
+   "ballpark-game.com",
+   "ballpark-game"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.3,
+   "pageTitle": "Ballpark: the daily estimation game. 5 numbers, 30 seconds",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "factual",
+  "title": "Factual",
+  "url": "https://playfactual.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A free daily trivia game played on charts: six scatter charts, one missing point to place.",
+  "aliases": [
+   "playfactual.com",
+   "playfactual"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.8,
+   "pageTitle": "Factual: Daily Chart Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "gesstimate",
+  "title": "Gesstimate",
+  "url": "https://gesstimate.co.uk/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess the number and feel the heat: a free daily number puzzle with surprising answers.",
+  "aliases": [
+   "gesstimate.co.uk"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.9,
+   "pageTitle": "Gesstimate: the daily number-guessing game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "paper-plane",
+  "title": "Paper Plane",
+  "url": "https://paperplaneplay.io/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily numbers game: five questions, and the closer your answer the farther your paper plane flies.",
+  "aliases": [
+   "paperplaneplay.io",
+   "paperplaneplay"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 15.1,
+   "pageTitle": "Paper Plane · Flight 17",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "spanzo",
+  "title": "Spanzo",
+  "url": "https://spanzo.app/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily game where you place a mystery item between two things you know across five rounds.",
+  "aliases": [
+   "spanzo.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.1,
+   "pageTitle": "Spanzo — How close can you get?",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "tenfold",
+  "title": "Tenfold",
+  "url": "https://tenfold-gold.vercel.app/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily estimation game: one question, six guesses, and numbers like the distance to the Moon.",
+  "aliases": [
+   "tenfold-gold.vercel.app",
+   "tenfold-gold"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.2,
+   "pageTitle": "tenfold — one estimate a day",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "a-stones-throw",
+  "title": "A Stone's Throw",
+  "url": "https://astonesthrow.app/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Five questions a day, one number each: throw your stone at the answer and see how close you get.",
+  "aliases": [
+   "astonesthrow.app",
+   "astonesthrow"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 0,
+   "pageTitle": "A Stone's Throw · Daily Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cut-it-close",
+  "title": "Cut It Close",
+  "url": "https://cutitclose.app/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Five leaves a day: cut each into three equal piles with two straight cuts, judged by eye.",
+  "aliases": [
+   "cutitclose.app",
+   "cutitclose"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 0,
+   "pageTitle": "Cut It Close · Daily Leaf-Cutting Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "think-in-odds",
+  "title": "Think in Odds",
+  "url": "https://thinkinodds.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily probability puzzle with progressive hints, clear assumptions and solutions.",
+  "aliases": [
+   "thinkinodds.com",
+   "thinkinodds"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.5,
+   "pageTitle": "Think in Odds — A daily probability puzzle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "per-night",
+  "title": "Per Night",
+  "url": "https://www.pernight.app/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "One real hotel a day, six guesses: how well do you know what a room costs?",
+  "aliases": [
+   "pernight.app",
+   "pernight"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 15.4,
+   "pageTitle": "Per Night — guess tonight’s hotel price",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "skombo",
+  "title": "Skombo",
+  "url": "https://skombo.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily",
+   "Archive"
+  ],
+  "description": "Guess the real price of five products daily, with unlimited and archive modes.",
+  "aliases": [
+   "skombo.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.4,
+   "pageTitle": "Skombo: the daily guess-the-price game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "the-spread",
+  "title": "The Spread",
+  "url": "https://www.spreadtrivia.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Five stats a day in sports, movies, music, history and science: guess the number and set your spread.",
+  "aliases": [
+   "spreadtrivia.com",
+   "spreadtrivia"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 20.6,
+   "pageTitle": "The Spread",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-triplets",
+  "title": "Daily Triplets",
+  "url": "https://www.dailytriplets.com/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Find the hidden rule by testing triplets that fit the rule or do not.",
+  "aliases": [
+   "dailytriplets.com",
+   "dailytriplets"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14.1,
+   "pageTitle": "Daily Triplets - math puzzle daily game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "nerdle",
+  "title": "Nerdle",
+  "url": "https://nerdlegame.com/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess the hidden equation in six tries, with classic, mini, speed and pro modes.",
+  "aliases": [
+   "nerdlegame.com",
+   "nerdlegame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.8,
+   "pageTitle": "Nerdle - daily number puzzles, brain-teasers & math games",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "mathler",
+  "title": "Mathler",
+  "url": "https://www.mathler.com/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Practice",
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily math Wordle-style puzzle: guess the hidden equation in six tries.",
+  "aliases": [
+   "mathler.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 0,
+   "pageTitle": "Mathler – Daily Math Puzzle Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "countle",
+  "title": "Countle",
+  "url": "https://www.countle.org/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "The numbers game from Countdown: make the target from six numbers, with a new round every day.",
+  "aliases": [
+   "countle.org"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 6,
+   "pageTitle": "Countle - Daily Countdown Numbers Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "summle",
+  "title": "Summle",
+  "url": "https://summle.net/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Create sums to reach the target number with the given numbers and operators; a new challenge daily.",
+  "aliases": [
+   "summle.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Summle - a daily maths game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "sumplete",
+  "title": "Sumplete",
+  "url": "https://sumplete.com/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily",
+   "Archive"
+  ],
+  "description": "Delete numbers from a grid until each row and column matches its target, with a new puzzle daily.",
+  "aliases": [
+   "sumplete.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Sumplete – Free Daily Number Logic Puzzle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "numblitz",
+  "title": "Numblitz",
+  "url": "https://numblitz.com/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily",
+   "Practice"
+  ],
+  "description": "A daily numbers puzzle with six numbers, four operations and one target, plus practice and 1v1 duels.",
+  "aliases": [
+   "numblitz.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Numblitz – Daily Numbers Puzzle and 1v1 Math Duel",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "noughtilus",
+  "title": "Noughtilus",
+  "url": "https://noughtilus-game.com/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily maths puzzle: drag operator and number blocks into a chain that reaches the target.",
+  "aliases": [
+   "noughtilus-game.com",
+   "noughtilus-game"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.6,
+   "pageTitle": "Noughtilus: Free Daily Maths Puzzle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "knotilus",
+  "title": "Knotilus",
+  "url": "https://knotil.us/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily logic puzzle inspired by Fibonacci-like sequences: use addition to uncover the sequence.",
+  "aliases": [
+   "knotil.us",
+   "knotil"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Knotilus - Daily Puzzle Inspired by Fibonacci-like Sequences",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "make10",
+  "title": "Make10",
+  "url": "https://make10game.com/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily",
+   "Archive"
+  ],
+  "description": "Use all four digits to make 10: a new game every day with unlimited play and an archive.",
+  "aliases": [
+   "make10game.com",
+   "make10game"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7,
+   "pageTitle": "make10",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "summit",
+  "title": "Summit",
+  "url": "https://summit-eta-snowy.vercel.app/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "A new number puzzle every day: trace a path that adds up to the target across three rounds.",
+  "aliases": [
+   "summit-eta-snowy.vercel.app",
+   "summit-eta-snowy"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.3,
+   "pageTitle": "Summit: Daily Number Puzzle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "arrow-away",
+  "title": "Arrow Away",
+  "url": "https://arrowaway.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free browser puzzle: untangle curved, interlocking arrows and clear shaped arrow boards.",
+  "aliases": [
+   "arrowaway.com",
+   "arrowaway"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.3,
+   "pageTitle": "Arrow Puzzle — Play Arrow Away Free in Your Browser",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "eep-quest",
+  "title": "EEP Quest",
+  "url": "https://eepquest.com/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Help EEP solve maths puzzles: pick the right numbers to open the path and complete levels.",
+  "aliases": [
+   "eepquest.com",
+   "eepquest"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.7,
+   "pageTitle": "EEP Quest",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "sum-break",
+  "title": "Sum Break",
+  "url": "https://sum-break.com/",
+  "categories": [
+   "trivia",
+   "math",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Practice",
+   "Random",
+   "Daily"
+  ],
+  "description": "Merge identical neighbouring numbers until one tile remains, with unlimited play and daily puzzles.",
+  "aliases": [
+   "sum-break.com",
+   "sum-break"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5,
+   "pageTitle": "Sumbreak – Play Unlimited Sumbreak Puzzles Free Online",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-salami",
+  "title": "Daily Salami",
+  "url": "https://dailysalami.com/",
+  "categories": [
+   "trivia",
+   "estimation",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily perception puzzle: identify a 3D object from a single 2D slice.",
+  "aliases": [
+   "dailysalami.com",
+   "dailysalami"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.1,
+   "pageTitle": "Daily Salami",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "neurigma",
+  "title": "Neurigma",
+  "url": "https://neurigma.eu/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Solve free browser mystery cases and logic puzzles from the Neurigma series.",
+  "aliases": [
+   "neurigma.eu"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.9,
+   "pageTitle": "Neurigma | Libros de enigmas y casos para resolver",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "mise",
+  "title": "Mise",
+  "url": "https://dailyjoe.games/mise/",
+  "categories": [
+   "trivia",
+   "food"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily game on Daily Joe: guess the dish from clues about its ingredients.",
+  "aliases": [
+   "dailyjoe.games",
+   "dailyjoe"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4,
+   "pageTitle": "Mise Game: Daily Guess the Dish | Daily Joe",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "scrandle",
+  "title": "Scrandle",
+  "url": "https://scrandle.com/",
+  "categories": [
+   "trivia",
+   "food",
+   "estimation"
+  ],
+  "modes": [
+   "Practice",
+   "Random",
+   "Daily"
+  ],
+  "description": "A daily food-comparison game: judge which dish is healthier, pricier or more popular, with practice and random mode.",
+  "aliases": [
+   "scrandle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 6.3,
+   "pageTitle": "Scrandle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "shople",
+  "title": "Shople",
+  "url": "https://playshople.com/",
+  "categories": [
+   "trivia"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Guess the daily brand in ten tries using clues like HQ country, founding year, revenue and employees.",
+  "aliases": [
+   "playshople.com",
+   "playshople"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.3,
+   "pageTitle": "Shople | Daily Brand Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-ticker",
+  "title": "Daily Ticker",
+  "url": "https://marketcaparena.com/",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily market-cap game: identify the largest companies and follow the daily ticker.",
+  "aliases": [
+   "marketcaparena.com",
+   "marketcaparena"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.8,
+   "pageTitle": "Largest companies by market cap | Market Cap Arena",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "crown-daily",
+  "title": "Crown Daily",
+  "url": "https://crowndaily.io/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Five quick puzzle games a day — words, numbers, logic, memory and more — the same five for everyone.",
+  "aliases": [
+   "crowndaily.io",
+   "crowndaily"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.1,
+   "pageTitle": "Crown Daily: five quick puzzle games a day, free",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "framed",
+  "title": "Framed",
+  "url": "https://framed.wtf/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Guess the movie from up to six frames; a new film puzzle every day with an archive.",
+  "aliases": [
+   "framed.wtf"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.6,
+   "pageTitle": "Framed - The daily movie guessing game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "actorle",
+  "title": "Actorle",
+  "url": "https://actorle.com/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Guess the mystery actor of the day from their filmography, with movie titles hidden at first.",
+  "aliases": [
+   "actorle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 18.4,
+   "pageTitle": "Actorle - Daily Actor Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cine2nerdle",
+  "title": "Cine2Nerdle",
+  "url": "https://www.cinenerdle.app/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily",
+   "Random",
+   "Archive"
+  ],
+  "description": "Daily movie puzzles and games, including Cine2Nerdle, battle mode and movie trivia.",
+  "aliases": [
+   "cinenerdle.app",
+   "cinenerdle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.4,
+   "pageTitle": "CineNerdle | Daily Movie Puzzles & Games",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "emovi",
+  "title": "Emovi",
+  "url": "https://emovi.teuteuf.fr/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess a movie from emoji clues.",
+  "aliases": [
+   "emovi.teuteuf.fr"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8,
+   "pageTitle": "Emovi",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "blurdle",
+  "title": "Blurdle",
+  "url": "https://blurdle-five.vercel.app/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Unlimited",
+   "Practice",
+   "Archive",
+   "Daily"
+  ],
+  "description": "A daily movie guessing game: name the film from a blurred frame before it comes into focus.",
+  "aliases": [
+   "blurdle-five.vercel.app",
+   "blurdle-five"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.3,
+   "pageTitle": "Blurdle — Daily Movie Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "blurrle",
+  "title": "Blurrle",
+  "url": "https://blurrle.vercel.app/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily face-guessing game: identify famous actors, leaders, musicians and athletes from blurred portraits.",
+  "aliases": [
+   "blurrle.vercel.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 6.6,
+   "pageTitle": "Blurrle — Beat the blur.",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "moviedle",
+  "title": "Moviedle",
+  "url": "https://moviedle.xyz/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "Guess the mystery movie of the day from its cast, revealed one actor at a time.",
+  "aliases": [
+   "moviedle.xyz"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.7,
+   "pageTitle": "Moviedle - Daily Movie Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cast-chain",
+  "title": "Cast Chain",
+  "url": "https://castchain.app/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A daily movie game: connect actors and films in a chain.",
+  "aliases": [
+   "castchain.app",
+   "castchain"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Cast Chain: a daily film puzzle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cast-six",
+  "title": "Cast Six",
+  "url": "https://www.castsix.com/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily movie puzzle: match six movies to six clues with three checks.",
+  "aliases": [
+   "castsix.com",
+   "castsix"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.8,
+   "pageTitle": "Cast Six: Daily Movie Trivia Puzzle, Free on Web and iPhone",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "star-trek-episodle",
+  "title": "Star Trek Episodle",
+  "url": "https://tng.episodle.com/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily Star Trek guessing game: identify the episode from clues and images.",
+  "aliases": [
+   "tng.episodle.com",
+   "tng"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.3,
+   "pageTitle": "TNG: Episodle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "anidle",
+  "title": "Anidle",
+  "url": "https://anidle.net/",
+  "categories": [
+   "trivia",
+   "anime"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A daily anime guessing game: identify the anime from clues and comparisons.",
+  "aliases": [
+   "anidle.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.5,
+   "pageTitle": "Anidle - the anime guessing game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "anidoku",
+  "title": "Anidoku",
+  "url": "https://anidoku.moe/",
+  "categories": [
+   "trivia",
+   "anime",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily anime trivia grid: fill all nine cells with anime matching each row and column.",
+  "aliases": [
+   "anidoku.moe"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.5,
+   "pageTitle": "Anidoku · Daily anime sudoku",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "animdle",
+  "title": "Animdle",
+  "url": "https://animdle.com/",
+  "categories": [
+   "trivia",
+   "anime",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily anime word-guessing game: guess the anime from openings, clues and feedback.",
+  "aliases": [
+   "animdle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7,
+   "pageTitle": "Animdle | The Daily Anime Wordle Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "avatardle",
+  "title": "Avatardle",
+  "url": "https://avatardle.com/",
+  "categories": [
+   "trivia",
+   "anime"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily guessing game based on Avatar: The Last Airbender and The Legend of Korra.",
+  "aliases": [
+   "avatardle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.3,
+   "pageTitle": "Avatardle | Daily Avatar Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "otakuguessr",
+  "title": "OtakuGuessr",
+  "url": "https://otakuguessrv1.vercel.app/",
+  "categories": [
+   "trivia",
+   "anime"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Daily anime guessing games: test your otaku knowledge across characters, openings and series.",
+  "aliases": [
+   "otakuguessrv1.vercel.app",
+   "otakuguessrv1"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.9,
+   "pageTitle": "OtakuGuessr — Daily Anime Games",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "bandle",
+  "title": "Bandle",
+  "url": "https://bandle.app/",
+  "categories": [
+   "trivia",
+   "music"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily music guessing game: name the song with the fewest instruments revealed.",
+  "aliases": [
+   "bandle.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.9,
+   "pageTitle": "Bandle - Guess the song, one instrument at a time",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "songless-unlimited",
+  "title": "Songless Unlimited",
+  "url": "https://songlessunlimited.com/",
+  "categories": [
+   "trivia",
+   "music"
+  ],
+  "modes": [
+   "Unlimited",
+   "Archive",
+   "Daily"
+  ],
+  "description": "Name the song from a short clip across five difficulty levels and unlimited plays.",
+  "aliases": [
+   "songlessunlimited.com",
+   "songlessunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.6,
+   "pageTitle": "Songless Unlimited — Guess the Song in 0.1 Seconds",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "lyricle",
+  "title": "Lyricle",
+  "url": "https://www.lyricle.app/",
+  "categories": [
+   "trivia",
+   "music"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "Guess the song from its lyrics.",
+  "aliases": [
+   "lyricle.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.6,
+   "pageTitle": "Lyricle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "fretdle",
+  "title": "Fretdle",
+  "url": "https://fretdle.com/",
+  "categories": [
+   "trivia",
+   "music",
+   "puzzle"
+  ],
+  "modes": [
+   "Practice",
+   "Daily"
+  ],
+  "description": "A daily guitar-scale puzzle: place note shapes on the fretboard using only notes of the target scale.",
+  "aliases": [
+   "fretdle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.9,
+   "pageTitle": "Fretdle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "harmonies",
+  "title": "Harmonies",
+  "url": "https://harmonies.io/",
+  "categories": [
+   "trivia",
+   "music",
+   "word"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily music connections game: find the common themes between songs.",
+  "aliases": [
+   "harmonies.io"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.3,
+   "pageTitle": "Harmonies: Music Connections Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "musicle",
+  "title": "Musicle",
+  "url": "https://musicle.app/",
+  "categories": [
+   "trivia",
+   "music"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "A daily music guessing game with hints, stats and a hard mode.",
+  "aliases": [
+   "musicle.app"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.4,
+   "pageTitle": "Musicle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "heardle-decades",
+  "title": "Heardle Decades",
+  "url": "https://heardledecades.com/",
+  "categories": [
+   "trivia",
+   "music"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess songs from the 60s to the 2010s in Heardle Decades, with genre and artist modes.",
+  "aliases": [
+   "heardledecades.com",
+   "heardledecades"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.9,
+   "pageTitle": "Heardle Decades - The home of Heardle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "guessthe-game",
+  "title": "GuessThe.Game",
+  "url": "https://guessthe.game/",
+  "categories": [
+   "trivia",
+   "gaming"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess the video game from screenshots in six guesses or fewer.",
+  "aliases": [
+   "guessthe"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 17.7,
+   "pageTitle": "Guess The.Game #1676",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "squirdle",
+  "title": "Squirdle",
+  "url": "https://squirdle.fireblend.com/",
+  "categories": [
+   "trivia",
+   "pokemon",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A Pokémon word-guessing game: narrow down the mystery Pokémon with type, generation and stat clues.",
+  "aliases": [
+   "squirdle.fireblend.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.6,
+   "pageTitle": "Squirdle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "genshindle",
+  "title": "Genshindle",
+  "url": "https://genshindle.com/",
+  "categories": [
+   "trivia",
+   "anime",
+   "gaming"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "A Genshin Impact guessing game: identify the character from clues and feedback.",
+  "aliases": [
+   "genshindle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.3,
+   "pageTitle": "Genshindle - Guessing Game with Genshin Impact characters",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "spawnle",
+  "title": "Spawnle",
+  "url": "https://www.spawnle.online/",
+  "categories": [
+   "trivia",
+   "gaming"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily gaming mystery game: ten guesses and eleven clues to put your gaming knowledge to the test.",
+  "aliases": [
+   "spawnle.online"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Spawnle — Guess the game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "minepuzzle",
+  "title": "MinePuzzle",
+  "url": "https://minepuzzle.net/",
+  "categories": [
+   "trivia",
+   "gaming"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Daily Minecraft puzzles and quizzes including Mob of the Day, 3x3 Grid and Higher or Lower.",
+  "aliases": [
+   "minepuzzle.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "MinePuzzle — Free Minecraft Puzzle Games in Your Browser",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "pixlore",
+  "title": "Pixlore",
+  "url": "https://pixlore.gg/",
+  "categories": [
+   "trivia",
+   "gaming"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A Minellion-style daily Minecraft reverse-trivia game: guess the block or mob from clues.",
+  "aliases": [
+   "pixlore.gg"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.2,
+   "pageTitle": "Pixlore — Minecraft Reverse-Trivia Game Like Minellion",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "rare-encounter",
+  "title": "Rare Encounter",
+  "url": "https://rare-encounter-sigma.vercel.app/",
+  "categories": [
+   "trivia",
+   "pokemon"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Five Pokémon prompts a day: the rarer your correct answer, the higher your score.",
+  "aliases": [
+   "rare-encounter-sigma.vercel.app",
+   "rare-encounter-sigma"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.2,
+   "pageTitle": "Rare Encounter — the daily Pokémon rarity game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "poeltl",
+  "title": "Poeltl",
+  "url": "https://poeltl.nbpa.com/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A basketball player guessing game: name the mystery NBA player in eight guesses.",
+  "aliases": [
+   "poeltl.nbpa.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.7,
+   "pageTitle": "Poeltl - The NBPA player guessing game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "weddle",
+  "title": "Weddle",
+  "url": "https://www.weddlegame.com/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "A daily basketball guessing game: identify the mystery player from clues.",
+  "aliases": [
+   "weddlegame.com",
+   "weddlegame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Weddle - NFL Wordle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "puckdoku",
+  "title": "Puckdoku",
+  "url": "https://www.puckdoku.com/",
+  "categories": [
+   "trivia",
+   "sports",
+   "puzzle"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "A daily NHL grid game: fill nine cells with players matching each team, season and stat category.",
+  "aliases": [
+   "puckdoku.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.6,
+   "pageTitle": "Puckdoku",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "hoopgrids",
+  "title": "HoopGrids",
+  "url": "https://www.hoopgrids.com/",
+  "categories": [
+   "trivia",
+   "sports",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily",
+   "Archive"
+  ],
+  "description": "A daily NBA grid game: fill the grid with players matching team, season and stat categories.",
+  "aliases": [
+   "hoopgrids.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.7,
+   "pageTitle": "HoopGrids | Daily NBA Grid Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "crossover-grid",
+  "title": "Crossover Grid",
+  "url": "https://crossovergrid.com/",
+  "categories": [
+   "trivia",
+   "sports",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Random",
+   "Daily"
+  ],
+  "description": "A daily sports and movies grid game: fill every cell with a player or film that matches both clues.",
+  "aliases": [
+   "crossovergrid.com",
+   "crossovergrid"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.9,
+   "pageTitle": "Crossover Grid: Daily Sports Trivia Games",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "ball-recall",
+  "title": "Ball Recall",
+  "url": "https://ballrecall.io/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily NFL trivia game: answer five football questions and recall as much as you can.",
+  "aliases": [
+   "ballrecall.io",
+   "ballrecall"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 5.2,
+   "pageTitle": "Ball Recall — Free Daily NFL Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "4th-and-long",
+  "title": "4th and Long",
+  "url": "https://4thandlong.io/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Practice",
+   "Archive",
+   "Daily"
+  ],
+  "description": "A free daily football trivia game: rare answers gain yards and move the chains.",
+  "aliases": [
+   "4thandlong.io",
+   "4thandlong"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.8,
+   "pageTitle": "4th & Long · The Daily Drive · Daily Football Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "who-are-ya",
+  "title": "Who Are Ya",
+  "url": "https://playfootball.games/who-are-ya/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Random",
+   "Daily"
+  ],
+  "description": "A football guessing game: identify players from top European leagues and play extra football quizzes.",
+  "aliases": [
+   "playfootball.games",
+   "playfootball"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Who Are Ya? - Soccer Quiz",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "box2box",
+  "title": "Box2Box",
+  "url": "https://playfootball.games/box2box/",
+  "categories": [
+   "trivia",
+   "sports",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Test your immaculate footy knowledge and fill the Football Grid. Box2Box is a daily soccer trivia game by Play Football Games. Come back for a new soccer grid every day!",
+  "aliases": [
+   "playfootball.games",
+   "playfootball"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.6,
+   "pageTitle": "Box2Box - Fill the Football Grid",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "missing-11",
+  "title": "Missing 11",
+  "url": "https://playfootball.games/missing-11/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Can you guess all Missing 11 football players that started a classic football game? A new starting 11 is available to guess each day",
+  "aliases": [
+   "playfootball.games",
+   "playfootball"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.9,
+   "pageTitle": "Missing 11 - Guess the Starting 11 Football Quiz",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "goaler",
+  "title": "Goaler",
+  "url": "https://goaler.net/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Random",
+   "Archive",
+   "Daily"
+  ],
+  "description": "Free daily football trivia: Tic-Tac-Toe grids, Bracket and Build Your XI. Name players who played for both clubs, then challenge a friend.",
+  "aliases": [
+   "goaler.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4,
+   "pageTitle": "Goaler: Daily Football Trivia Grid Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "deuce-day",
+  "title": "Deuce Day",
+  "url": "https://deuce.day/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Practice",
+   "Archive",
+   "Daily"
+  ],
+  "description": "Five daily tennis quiz matches: Mystery Player, Slam Run, Deuce, Rally and Tiebreak. The same card for everyone.",
+  "aliases": [
+   "deuce.day",
+   "deuce"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.9,
+   "pageTitle": "Deuce Day — today's 5 matches",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "gridiron-grids",
+  "title": "Gridiron Grids",
+  "url": "https://gridirongrids.com/",
+  "categories": [
+   "trivia",
+   "sports",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily",
+   "Unlimited"
+  ],
+  "description": "A daily NFL grid game. Fill the grid with your knowledge of past and present players. New grid every day at 8PM ET!",
+  "aliases": [
+   "gridirongrids.com",
+   "gridirongrids"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.7,
+   "pageTitle": "Gridiron Grids | Daily NFL Grid Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "tipoff",
+  "title": "Tipoff",
+  "url": "https://playtipoff.com/",
+  "categories": [
+   "trivia",
+   "sports",
+   "estimation"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "A free daily sports game: three famous sports photos a day. Guess the stadium, the year and the player. Basketball, football, baseball, soccer and more.",
+  "aliases": [
+   "playtipoff.com",
+   "playtipoff"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.8,
+   "pageTitle": "Tipoff: The Daily Sports Game · Guess the Photo",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "unicorner",
+  "title": "Unicorner",
+  "url": "https://unicornergame.lol/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "5 football questions a day, 30 seconds each. The obvious answer scores least — how deep is your ball knowledge?",
+  "aliases": [
+   "unicornergame.lol",
+   "unicornergame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.5,
+   "pageTitle": "Unicorner: Daily Football Trivia Game & Football Quiz",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "euroguess",
+  "title": "EuroGuess",
+  "url": "https://euroguess.pages.dev/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "EuroGuess is a free daily EuroLeague basketball guessing game. Find the mystery EuroLeague player in 8 guesses using team, nationality, position, age, height, shirt number and EuroLeague experience. Like Poeltl, for EuroLeague fans.",
+  "aliases": [
+   "euroguess.pages.dev"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9,
+   "pageTitle": "EuroGuess – Daily EuroLeague Player Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "green-bean",
+  "title": "Green Bean",
+  "url": "https://playgreenbean.com/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Green Bean: a daily NBA guessing game. Name the player in green.",
+  "aliases": [
+   "playgreenbean.com",
+   "playgreenbean"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 17.1,
+   "pageTitle": "Green Bean",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "hoopl",
+  "title": "Hoopl",
+  "url": "https://www.hoopl.io/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Hoopl (hoopl.io) is a free daily NBA trivia game. The more obscure your answer, the deeper the shot. New questions every day, plus 1v1s with friends.",
+  "aliases": [
+   "hoopl.io"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 8.6,
+   "pageTitle": "Hoopl · Can You Hoop?",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "teamsheet",
+  "title": "Teamsheet",
+  "url": "https://teamsheet-daily.fly.dev/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily football lineup quiz: name three players from a famous match lineup.",
+  "aliases": [
+   "teamsheet-daily.fly.dev",
+   "teamsheet-daily"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16,
+   "pageTitle": "Teamsheet",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "undercut",
+  "title": "Undercut",
+  "url": "https://rishanrastogi.github.io/undercut-daily/",
+  "categories": [
+   "trivia",
+   "sports",
+   "estimation"
+  ],
+  "modes": [
+   "Archive",
+   "Daily"
+  ],
+  "description": "A daily racing-stat estimation game: three questions and one guess each.",
+  "aliases": [
+   "rishanrastogi.github.io",
+   "rishanrastogi"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16.2,
+   "pageTitle": "Undercut",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "guess-the-jumpshot",
+  "title": "Guess the Jumpshot",
+  "url": "https://guessjumpshot.com/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Identify NBA players from blurred jumpshot videos.",
+  "aliases": [
+   "guessjumpshot.com",
+   "guessjumpshot"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.1,
+   "pageTitle": "Guess the Jumpshot Game - Can You Guess The NBA Player By Jumpshot?",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "kick-off-grid",
+  "title": "Kick Off Grid",
+  "url": "https://kickoffgrid.com/",
+  "categories": [
+   "trivia",
+   "sports",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily football guessing game with player, team and foot clues.",
+  "aliases": [
+   "kickoffgrid.com",
+   "kickoffgrid"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.3,
+   "pageTitle": "Kick Off Grid | Daily Football Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "qb-dimes",
+  "title": "QB Dimes",
+  "url": "https://qbdimes.io/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily quarterback game: read five defensive snaps and choose the best throw.",
+  "aliases": [
+   "qbdimes.io",
+   "qbdimes"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 7.6,
+   "pageTitle": "QB Dimes: the daily quarterback read game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "semantle",
+  "title": "Semantle",
+  "url": "https://semantle.com/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily semantic word-guessing game: find the hidden word using similarity scores for each guess.",
+  "aliases": [
+   "semantle.com"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.4,
+   "pageTitle": "Semantle | Daily Word Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "poemdle",
+  "title": "Poemdle",
+  "url": "https://poemdle.org/",
+  "categories": [
+   "trivia",
+   "word",
+   "literature"
+  ],
+  "modes": [
+   "Daily",
+   "Unlimited"
+  ],
+  "description": "Guess the poem from a fragment; a new poem every day with an endless mode.",
+  "aliases": [
+   "poemdle.org"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 4.6,
+   "pageTitle": "Poemdle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "phoodle",
+  "title": "Phoodle",
+  "url": "https://www.phoodle.net/",
+  "categories": [
+   "trivia",
+   "word",
+   "food"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily food-themed word puzzle: guess the five-letter food word in six tries.",
+  "aliases": [
+   "phoodle.net"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 0,
+   "pageTitle": "Phoodle - A Daily Food Word Puzzle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "word-salad",
+  "title": "Word Salad",
+  "url": "https://wordsalad.online/",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A challenging daily word puzzle: rearrange letters to find the hidden words.",
+  "aliases": [
+   "wordsalad.online",
+   "wordsalad"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.5,
+   "pageTitle": "Word Salad",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "crypticle",
+  "title": "Crypticle",
+  "url": "https://dailycrypticle.com/",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily cryptic crossword clue game: solve the clue with wordplay and definition help.",
+  "aliases": [
+   "dailycrypticle.com",
+   "dailycrypticle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 3.3,
+   "pageTitle": "Daily Crypticle - Cryptic Crossword Puzzle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "analyst-eye",
+  "title": "Analyst Eye",
+  "url": "https://analyst-eye.github.io/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Analyst Eye is a daily Aerial Photo Game: Spot the Target From Above.",
+  "aliases": [
+   "analyst-eye"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.1,
+   "pageTitle": "Analyst Eye: daily satellite-imagery spotting game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "capital-coords",
+  "title": "Capital Coords",
+  "url": "https://a-nelas.github.io/capital-coords",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Capital Coords is a daily capital city location challenge: place the world capital on the globe and see how close you are.",
+  "aliases": [
+   "a-nelas"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.2,
+   "pageTitle": "Capital Coords",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-departure",
+  "title": "Daily Departure",
+  "url": "https://voyageary.com/travel-games/daily-departure",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Daily Departure is a daily destination guessing game: use travel clues and passport stamps to find the mystery destination.",
+  "aliases": [
+   "voyageary",
+   "departure"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.1,
+   "pageTitle": "Daily Departure — Travel Games",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "expedition",
+  "title": "Expedition",
+  "url": "https://wolfje47.github.io/expedition-play",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Expedition is a daily Five-Round Casual Geography Challenge.",
+  "aliases": [
+   "wolfje47"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12,
+   "pageTitle": "Expedition: Daily Geography Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "fall-in-line",
+  "title": "Fall in Line",
+  "url": "https://fallinline.app/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Daily Ordering Game Where Five Ducklings Line Up in Order.",
+  "aliases": [
+   "fallinline"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "Fall in Line · Daily Ordering Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "kabloom",
+  "title": "Kabloom",
+  "url": "https://kabloom.io/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Kabloom is a daily Trivia Climb Where Every Answer Works Only Once.",
+  "aliases": [
+   "kabloom"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "Kabloom · the daily trivia game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "million-climb-quiz",
+  "title": "Million Climb Quiz",
+  "url": "https://konechoco.itch.io/million-climb-quiz",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Million Climb Quiz is a daily Ten-Question Trivia Climb With Lifelines.",
+  "aliases": [
+   "konechoco"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "Million Climb Quiz by KONECHOCO",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "nightfall",
+  "title": "Nightfall",
+  "url": "https://nightfall-nine-lyart.vercel.app/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Nightfall is a daily Geography Puzzle from Nighttime Satellite Images.",
+  "aliases": [
+   "nightfall-nine-lyart"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.9,
+   "pageTitle": "Nightfall — Light Pollution Fingerprints",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "pawdle",
+  "title": "Pawdle",
+  "url": "https://playpawdle.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Pawdle is a daily Cat Game: Guess Which Cat the Crowd Picked.",
+  "aliases": [
+   "playpawdle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.5,
+   "pageTitle": "Pawdle: your cat’s social network, plus a free daily cat game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "read-the-world",
+  "title": "Read the World",
+  "url": "https://readtheworldgame.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Read the World is a daily Geography Game: Guess the Country by Its Reading.",
+  "aliases": [
+   "readtheworldgame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "Read the World: Daily Geography Game – Guess the Country",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "rumbo",
+  "title": "Rumbo",
+  "url": "https://rumbogeo.com/",
+  "categories": [
+   "trivia",
+   "geography",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Rumbo is a daily City Guesses with Distance and Direction.",
+  "aliases": [
+   "rumbogeo"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "Rumbo · Guess the city of the day, a daily geography game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "second-guess",
+  "title": "Second Guess",
+  "url": "https://secondguess.online/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Second Guess is a daily Quick Comparisons with Two Second Chances.",
+  "aliases": [
+   "secondguess"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.9,
+   "pageTitle": "Second Guess: the daily gut-check game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "subrational",
+  "title": "SubRational",
+  "url": "https://subrational.io/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "SubRational is a daily Timed Trivia with a Water Budget.",
+  "aliases": [
+   "subrational"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.7,
+   "pageTitle": "SubRational · the daily LLM game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "synergyle",
+  "title": "Synergyle",
+  "url": "https://synergyle.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Synergyle is a daily Trivia Game of Hidden Links Between Things.",
+  "aliases": [
+   "synergyle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "Synergyle — Daily Trivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "whither",
+  "title": "Whither",
+  "url": "https://playwhither.com/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Whither is a daily Trivia Board: Answer by Letter, Top to Bottom.",
+  "aliases": [
+   "playwhither"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "Whither - The Daily Trivia Game Where You Answer by Letter",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "501fc",
+  "title": "501FC",
+  "url": "https://501fc.com/daily",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "501FC is a daily football darts trivia game: answer football questions and land your darts on the board for points.",
+  "aliases": [
+   "501fc"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.6,
+   "pageTitle": "Daily Football Darts Challenge | 501FC",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "campuspin-showdown",
+  "title": "CampusPin Showdown",
+  "url": "https://campuspinshowdown.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "CampusPin Showdown is a daily U.S. College Town Map Game.",
+  "aliases": [
+   "campuspinshowdown"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10,
+   "pageTitle": "CampusPin Showdown — daily college-town map game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cheap-or-steep",
+  "title": "Cheap or Steep",
+  "url": "https://voyageary.com/travel-games/cheap-or-steep",
+  "categories": [
+   "trivia",
+   "geography",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Cheap or Steep is a daily Higher-or-Lower City Cost Game.",
+  "aliases": [
+   "voyageary"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.9,
+   "pageTitle": "Cheap or Steep — Travel Games",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "crosswired",
+  "title": "CrossWired",
+  "url": "https://playcrosswired.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "CrossWired is a daily Trivia Grid of Themes and Missing Links.",
+  "aliases": [
+   "playcrosswired"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14.7,
+   "pageTitle": "CrossWired: the daily trivia puzzle. Play now for free.",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "dashllion",
+  "title": "Dashllion",
+  "url": "https://dashllion.com/",
+  "categories": [
+   "trivia",
+   "math"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Dashllion is a daily Geometry Dash trivia game: answer seven prompts and score higher for rarer Geometry Dash answers.",
+  "aliases": [
+   "dashllion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14.3,
+   "pageTitle": "Dashllion - Original Daily Geometry Dash Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "deep-cut",
+  "title": "Deep Cut",
+  "url": "https://thepuckempire.com/deep-cut",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Daily Hockey Trivia: Name the Rarest NHL Player That Fits.",
+  "aliases": [
+   "thepuckempire"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 25.9,
+   "pageTitle": "Deep Cut: Daily Hockey Trivia Game - Puck Empire",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "dreadly",
+  "title": "Dreadly",
+  "url": "https://dreadly.fun/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Dreadly is a daily Horror Movie Guessing with Similarity Ranks.",
+  "aliases": [
+   "dreadly"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 19.6,
+   "pageTitle": "Dreadly: Daily Horror Movie Guessing Game | Dreadly",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "echoes",
+  "title": "Echoes",
+  "url": "https://hearechoes.com/",
+  "categories": [
+   "trivia",
+   "history",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Echoes is a daily History Game: Five Voices, Guess Where and When.",
+  "aliases": [
+   "hearechoes"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 15.1,
+   "pageTitle": "Echoes",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "farfound",
+  "title": "Farfound",
+  "url": "https://farfoundtrivia.com/play",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Farfound is a daily Trivia Where Unusual Answers Fly Further.",
+  "aliases": [
+   "farfoundtrivia"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 23.3,
+   "pageTitle": "Play Farfound: rare-answer trivia in your browser",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "fermi",
+  "title": "Fermi",
+  "url": "https://fermi.gg/",
+  "categories": [
+   "trivia",
+   "math"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Fermi is a daily Estimation Puzzle: Three Guesses at Wild Numbers.",
+  "aliases": [
+   "fermi"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 26.8,
+   "pageTitle": "Fermi: The Daily Estimation Puzzle Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "firstdle",
+  "title": "Firstdle",
+  "url": "https://firstdle.io/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Firstdle is a daily history quiz: decide which of two events happened first across several rounds.",
+  "aliases": [
+   "firstdle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16.3,
+   "pageTitle": "Firstdle — Which was invented first?",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "flickle",
+  "title": "Flickle",
+  "url": "https://flickle.app/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Flickle is a daily Movie Guessing Game From Short Film Clips.",
+  "aliases": [
+   "flickle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 20.4,
+   "pageTitle": "Flickle - The daily movie guessing game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "flight-or-fiction",
+  "title": "Flight or Fiction",
+  "url": "https://voyageary.com/travel-games/flight-or-fiction",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Flight or Fiction is a daily Real-or-Invented Airline Route Quiz.",
+  "aliases": [
+   "voyageary"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.7,
+   "pageTitle": "Flight or Fiction — Travel Games",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "history-drop",
+  "title": "History Drop",
+  "url": "https://history-drop-six.vercel.app/",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "History Drop is a daily History Trivia: Seven Questions, 25 Seconds Each.",
+  "aliases": [
+   "history-drop-six"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.8,
+   "pageTitle": "History Drop",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "how-far-off",
+  "title": "How Far Off",
+  "url": "https://millerbrowngames.itch.io/how-far-off",
+  "categories": [
+   "trivia",
+   "geography",
+   "math",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "How Far Off is a daily City Statistics Guessed as a Number Range.",
+  "aliases": [
+   "millerbrowngames"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.5,
+   "pageTitle": "How Far Off by millerbrowngames",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "kaun-si-film",
+  "title": "Kaun Si Film?",
+  "url": "https://kaunsifilm.in/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Kaun Si Film? is a daily Bollywood Movie Guessing Game in 10 Tries.",
+  "aliases": [
+   "kaun si film",
+   "kaunsifilm"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.9,
+   "pageTitle": "Kaun Si Film? Daily Bollywood guessing game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "lootle",
+  "title": "Lootle",
+  "url": "https://lootle.app/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Lootle is a daily Trivia Heist: Rarer Answers Crack Bigger Safes.",
+  "aliases": [
+   "lootle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "Lootle: the daily trivia heist",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "made-of",
+  "title": "Made Of",
+  "url": "https://made-of.madeofgame.workers.dev/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Made Of is a daily Geography Game About Where Things Come From.",
+  "aliases": [
+   "made-of"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.4,
+   "pageTitle": "Made Of — a daily geography game about where things come from",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "songduel",
+  "title": "SongDuel",
+  "url": "https://songduel.game/",
+  "categories": [
+   "trivia",
+   "music"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "SongDuel is a daily Guess the Song From 0.1-Second Clips.",
+  "aliases": [
+   "songduel"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.7,
+   "pageTitle": "SongDuel: Free Guess the Song Game in 0.1 Seconds | Song Duel",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "spotle",
+  "title": "Spotle",
+  "url": "https://spotle.io/",
+  "categories": [
+   "trivia",
+   "music"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Spotle is a daily Music Artist Guessing Game With Clue Tiles.",
+  "aliases": [
+   "spotle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.9,
+   "pageTitle": "Spotle: Music Wordle Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "the-painting-code",
+  "title": "The Painting Code",
+  "url": "https://thepaintingcode.com/",
+  "categories": [
+   "trivia",
+   "art"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "The Painting Code is a daily Art Puzzle Naming Paintings From Color Stripes.",
+  "aliases": [
+   "thepaintingcode",
+   "painting code"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.4,
+   "pageTitle": "The Painting Code — Daily Art Puzzle & Painting Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "baffle",
+  "title": "Baffle",
+  "url": "https://baffle.games",
+  "categories": [
+   "trivia",
+   "art"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Baffle: A free daily guessing game of baffling museum objects.",
+  "aliases": [
+   "baffle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.9,
+   "pageTitle": "Baffle — Mystery Object Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "bridge-of-truth",
+  "title": "Bridge of Truth",
+  "url": "https://thetruthbridge.com",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Spot the truths among the lies in a new set of daily statements.",
+  "aliases": [
+   "thetruthbridge"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "Bridge of Truth",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "concludle",
+  "title": "Concludle",
+  "url": "https://tryhardguides.com/concludle",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Concludle: Guess the secret answer from a series of clues.",
+  "aliases": [
+   "tryhardguides"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.6,
+   "pageTitle": "Concludle - Try Hard Guides",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-dozen-trivia",
+  "title": "Daily Dozen Trivia",
+  "url": "https://dailydozentrivia.com",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Daily Dozen Trivia: Answer 9 trivia questions from various categories.",
+  "aliases": [
+   "dozen trivia",
+   "dailydozentrivia"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.4,
+   "pageTitle": "The Dozen: Daily Trivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-herd",
+  "title": "Daily Herd",
+  "url": "https://herdgamesonline.com/daily",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Answer 5 daily questions, predict what most people will say, earn points for matching the crowd, and build your streak.",
+  "aliases": [
+   "herd",
+   "herdgamesonline"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 20.6,
+   "pageTitle": "Daily Herd — Free Daily Party Game (Match the Herd)",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "battledle",
+  "title": "Battledle",
+  "url": "https://battledle.com",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess historical battles from authentic military maps in six tries, use historical clues, and explore daily military history puzzles.",
+  "aliases": [
+   "battledle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14.2,
+   "pageTitle": "Battledle — the daily battle map puzzle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "chrono-quest",
+  "title": "Chrono",
+  "url": "https://chrono.quest",
+  "categories": [
+   "trivia",
+   "history"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Put the events in chronological order in 3 tries or less.",
+  "aliases": [
+   "chrono"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 20.2,
+   "pageTitle": "Chrono History Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "chronotrivia",
+  "title": "ChronoTrivia",
+  "url": "https://chronotrivia.com",
+  "categories": [
+   "trivia",
+   "history",
+   "sports",
+   "science"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Place historical events in the correct chronological order across categories like tech, sports, and science.",
+  "aliases": [
+   "chronotrivia"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 19.8,
+   "pageTitle": "Chrono Trivia — The Daily Timeline Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "capitalle",
+  "title": "Capitalle",
+  "url": "https://play.capitalle.app",
+  "categories": [
+   "trivia",
+   "geography",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Name today's mystery world capital in 6 tries, with each guess revealing distance and direction.",
+  "aliases": [
+   "play"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.4,
+   "pageTitle": "Capitalle — Daily Geography Puzzles",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "citydle",
+  "title": "Citydle",
+  "url": "https://citydle.com",
+  "categories": [
+   "trivia",
+   "geography",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess the mystery city, with each guess revealing distance and direction to the target.",
+  "aliases": [
+   "citydle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.9,
+   "pageTitle": "Citydle - Guess the city every day!",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "beat-darwin",
+  "title": "Beat Darwin",
+  "url": "https://beatdarwin.com",
+  "categories": [
+   "trivia",
+   "geography",
+   "science"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Identify the daily species from images and clues to test your biodiversity knowledge.",
+  "aliases": [
+   "beatdarwin"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.9,
+   "pageTitle": "Beat Darwin – Daily Animal Guessing Game | Identify the Species from a Photo",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "chemdle",
+  "title": "Chemdle",
+  "url": "https://chemdle.com",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Chemdle: Solve the daily organic chemistry problem.",
+  "aliases": [
+   "chemdle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 17.7,
+   "pageTitle": "Chemdle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "costcodle",
+  "title": "Costcodle",
+  "url": "https://costcodle.com",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Costcodle: Guess the price of the given Costco item.",
+  "aliases": [
+   "costcodle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.8,
+   "pageTitle": "COSTCODLE",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "angle",
+  "title": "Angle",
+  "url": "https://angle.wtf",
+  "categories": [
+   "trivia",
+   "math",
+   "estimation"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Angle: Guess the angle in 4 guesses or less.",
+  "aliases": [
+   "angle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.3,
+   "pageTitle": "Angle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "birdie-game",
+  "title": "Birdie Game",
+  "url": "https://birdiegame.net",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Birdie Game: Guess the bird from cropped images and audio.",
+  "aliases": [
+   "birdiegame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "birdie",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "birdle",
+  "title": "Birdle",
+  "url": "https://play-birdle.com",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Birdle: Identify today's bird in 6 guesses or less.",
+  "aliases": [
+   "play-birdle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "Birdle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "bibdle",
+  "title": "Bibdle",
+  "url": "https://bibdle.com",
+  "categories": [
+   "trivia",
+   "literature"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Bibdle: Guess the bible book that the verse is from.",
+  "aliases": [
+   "bibdle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "BIBDLE — a daily Bible guessing game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "crosstune",
+  "title": "Crosstune",
+  "url": "https://crosstune.io",
+  "categories": [
+   "trivia",
+   "music",
+   "word"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "A music crossword puzzle where the clues include song audio.",
+  "aliases": [
+   "crosstune"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.1,
+   "pageTitle": "Crosstune: The Music Crossword",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-jingle",
+  "title": "Daily Jingle",
+  "url": "https://dailyjingle.me",
+  "categories": [
+   "trivia",
+   "music"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Daily Jingle: Guess the melody within 5 tries.",
+  "aliases": [
+   "dailyjingle",
+   "jingle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.8,
+   "pageTitle": "Your Daily Musical Training Warmup",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "curdle",
+  "title": "Curdle",
+  "url": "https://gumbo.systems/curdle",
+  "categories": [
+   "trivia",
+   "food"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Curdle: Guess the cheese from the zoomed-in photo.",
+  "aliases": [
+   "gumbo"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.1,
+   "pageTitle": "Curdle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "batter-up",
+  "title": "Batter Up",
+  "url": "https://batter-up.app",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Free Play"
+  ],
+  "description": "Based on a silhouette video of their batting stance, guess the MLB player.",
+  "aliases": [
+   "batter-up"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.2,
+   "pageTitle": "Batter Up!",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "actorle-tv",
+  "title": "Actorle TV",
+  "url": "https://actorle.tv",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess the TV actor based on the given information, with each guess revealing matching information.",
+  "aliases": [
+   "actorle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.5,
+   "pageTitle": "Actorle TV - Daily TV Actor Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "archiguessr",
+  "title": "Archiguessr",
+  "url": "https://archiguesser.com",
+  "categories": [
+   "trivia",
+   "movies",
+   "art"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess the name of the architecture, given a series of pictures.",
+  "aliases": [
+   "archiguesser"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.3,
+   "pageTitle": "ArchiGuesser #1628 - Guess the daily architectural project from the pictures",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "aita-guesser",
+  "title": "AITA Guesser",
+  "url": "https://muhashi.com/aita-guesser",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "AITA Guesser: Guess the verdict of Reddit AITA posts.",
+  "aliases": [
+   "muhashi"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14.5,
+   "pageTitle": "AITA Guesser Game - Guess if the Reddit poster is the asshole",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "book-krillion",
+  "title": "Book Krillion",
+  "url": "https://bookkrillion.com/",
+  "categories": [
+   "trivia",
+   "literature"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Book Krillion free online on bookkrillion.com: a trivia browser game covering trivia clues and daily browser prompts. Rules, strategy tips, and….",
+  "aliases": [
+   "bookkrillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 23.3,
+   "pageTitle": "Book Krillion — Daily Books, Literature & Book Series Trivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "boreen",
+  "title": "Boreen",
+  "url": "https://boreengame.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Boreen Unlimited free in your browser. Answer seven Irish trivia questions timed or untimed, and rarer answers earn more kilometres.",
+  "aliases": [
+   "boreengame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 13.9,
+   "pageTitle": "Boreen Unlimited – Play the Free Irish Trivia Game Online",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "brainpickle",
+  "title": "BrainPickle",
+  "url": "https://brainpickle.app/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play BrainPickle (brainpickle.app) free online: A daily set of ten trivia questions across topics, with a crowd target to beat each day. Free, no account….",
+  "aliases": [
+   "brainpickle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 27.7,
+   "pageTitle": "BrainPickle — Daily Trivia & Free Quizzes",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "canoedle",
+  "title": "Canoedle",
+  "url": "https://gamefinity.io/game/canoedle",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Canoedle (gamefinity.io) free online: Krillion-style rare answers against the clock: three categories a day, 60 seconds each, and you name as many as….",
+  "aliases": [
+   "gamefinity"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 20.5,
+   "pageTitle": "Canoedle: Daily Name-As-Many Category Game | Gamefinity",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "centumth",
+  "title": "Centumth",
+  "url": "https://centumth.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Centumth is a daily Top 100 guessing game: one topic, five guesses, and the best scores go to hidden gems ranked near #100. Learn how to play and win.",
+  "aliases": [
+   "centumth"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.8,
+   "pageTitle": "Centumth — Daily Top 100 Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "chrillion",
+  "title": "Chrillion",
+  "url": "https://chrillion.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Chrillion free online on chrillion.com: a history browser game covering history clues and daily browser prompts. Rules, strategy tips, and similar….",
+  "aliases": [
+   "chrillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 22,
+   "pageTitle": "Chrillion | Daily Bible Trivia & Rare-Answer Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "cluerious",
+  "title": "Cluerious",
+  "url": "https://cluerious.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Cluerious is a free daily guessing game with six clues and one mystery answer. Reveal clues, solve in six guesses, and share a spoiler-free result.",
+  "aliases": [
+   "cluerious"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.9,
+   "pageTitle": "Cluerious — Six clues. One answer. Every day.",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "crillion",
+  "title": "Crillion",
+  "url": "https://murdoku.fans/en/crillion/",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "Crillion is a free Krillion-style trivia game on life, nature and body topics. Answer seven timed questions per round and aim for rare answers to score more.",
+  "aliases": [
+   "murdoku"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.5,
+   "pageTitle": "Krillion-Style Rare-Answer Trivia | Crillion (Unofficial)",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "futbolle-rare-answer",
+  "title": "Futbolle Rare Answer",
+  "url": "https://futbolle.com/rare-answer",
+  "categories": [
+   "trivia",
+   "geography",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Futbolle Rare Answer, a free daily football trivia game. Name a player, club, manager or country, and the rarer your correct answer, the more points….",
+  "aliases": [
+   "futbolle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.1,
+   "pageTitle": "Rare Answer — Daily Football Trivia Game | Futbolle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "geodle",
+  "title": "Geodle",
+  "url": "https://geodle.me/",
+  "categories": [
+   "trivia",
+   "geography",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Geodle is a daily geography game where you guess a mystery country from clues like population, temperature and religion. See how to play and tips here.",
+  "aliases": [
+   "geodle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.3,
+   "pageTitle": "Geodle - Geography Wordle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "geoslice",
+  "title": "Geoslice",
+  "url": "https://geoslice.net/",
+  "categories": [
+   "trivia",
+   "geography",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "GeoSlice is a free daily geography game: draw lines to split a map's population as evenly as you can using real data, then see how close you got today.",
+  "aliases": [
+   "geoslice"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "GeoSlice | Free Daily Population Geography Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "nobori",
+  "title": "Nobori",
+  "url": "https://reflexdojo.com/nobori",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Nobori is a free daily trivia climb: answer seven prompts, one answer each, and the rarer your pick, the higher you climb Mount Fuji. Same prompts for all.",
+  "aliases": [
+   "reflexdojo"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.6,
+   "pageTitle": "Nobori — the daily climb · reflexdojo",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "oretrivia",
+  "title": "OreTrivia",
+  "url": "https://oretrivia.com/",
+  "categories": [
+   "trivia",
+   "gaming"
+  ],
+  "modes": [
+   "Unlimited",
+   "Practice",
+   "Daily"
+  ],
+  "description": "Play OreTrivia, a free daily Minecraft trivia game with seven timed clues and rare-answer scoring. Unlimited practice, no account needed, unofficial fan game.",
+  "aliases": [
+   "oretrivia"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "Minellion-Style Minecraft Trivia – Play Free | OreTrivia",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "ottermost",
+  "title": "Ottermost",
+  "url": "https://ottermost.net/ottermost/",
+  "categories": [
+   "trivia",
+   "movies",
+   "music"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Ottermost is a daily trivia game with three rounds on films, songs and landmarks. Keep cards under the limit, win two rounds and share scores with friends.",
+  "aliases": [
+   "ottermost"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14.7,
+   "pageTitle": "Ottermost Daily · Room for one more?",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "out-of-order",
+  "title": "Out of Order",
+  "url": "https://pobble.fun/out-of-order/",
+  "categories": [
+   "trivia",
+   "geography",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "Play Out of Order (pobble.fun) free online: Could you put six countries in order by population? Each day you rank a different set of six things, then see….",
+  "aliases": [
+   "pobble"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "Out of Order No. 9",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "peakillion",
+  "title": "Peakillion",
+  "url": "https://peakillion.com/play",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Peakillion free online on peakillion.com: a trivia browser game covering trivia clues and daily browser prompts. Rules, strategy tips, and similar….",
+  "aliases": [
+   "peakillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "Daily Rare-Answer Trivia Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "reborder",
+  "title": "Reborder",
+  "url": "https://reborder.app/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Reborder is a daily geography game where you draw the missing border between two neighbouring countries and see how close your line gets. Free to play online.",
+  "aliases": [
+   "reborder"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 14.5,
+   "pageTitle": "Reborder - Daily geography game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "roam",
+  "title": "Roam",
+  "url": "https://roamknight.com/",
+  "categories": [
+   "trivia",
+   "math"
+  ],
+  "modes": [
+   "Unlimited",
+   "Endless",
+   "Daily"
+  ],
+  "description": "Roam is a free daily estimation game. Guess seven real-world numbers, one per question, and score points for accuracy. Play daily, endless, or challenge a….",
+  "aliases": [
+   "roamknight"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.6,
+   "pageTitle": "Roam — the daily estimation game | RoamKnight",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "footle",
+  "title": "Footle",
+  "url": "https://footle.club/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A daily football player guessing game: name the mystery footballer using feedback from each guess.",
+  "aliases": [
+   "footle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 15,
+   "pageTitle": "Footle - The Daily Football Player Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "hang-five",
+  "title": "Hang Five",
+  "url": "https://playunlimited.io/hang-five",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Hang Five is a free daily trivia climb where you name answers to five prompts and score higher for rare responses.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "Hang Five Daily Word Game - Play Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "world-warp",
+  "title": "World Warp",
+  "url": "https://playunlimited.io/world-warp",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "World Warp is a free daily geography guessing game: use clues to locate the mystery place on the map.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "World Warp Geography Game - Play Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "size-it-up",
+  "title": "Size It Up",
+  "url": "https://playunlimited.io/size-it-up",
+  "categories": [
+   "trivia",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "Size It Up is a free size guessing game: trust your eyes, estimate the real-world size of everyday objects and see how close you are.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.6,
+   "pageTitle": "Size It Up Game - Play Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily360",
+  "title": "Daily360",
+  "url": "https://playunlimited.io/daily360",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Daily360 is a daily trivia game with unlimited play. Wager 10 to 80 points, answer eight general knowledge questions in 30 seconds each, and aim for 360. New Play Daily360 Eight qu.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.1,
+   "pageTitle": "Daily360 Trivia Game - Play Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "goonle",
+  "title": "Goonle",
+  "url": "https://playunlimited.io/goonle",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Goonle is a daily word ladder game with unlimited play. Change one letter at a time to reach GOON, follow gold tile clues, use hints, and aim for par. New Play Goonle One letter cl.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "Goonle Daily Word Ladder Game - Play Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "flagments",
+  "title": "Flagments",
+  "url": "https://playunlimited.io/flagments",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Flagments is a daily flag guessing game with unlimited play. Reveal tiny pieces, name the country, and save points with fewer peeks and wrong guesses. New Play Flagments Peek. Thin.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.4,
+   "pageTitle": "Flagments Daily Flag Game - Play Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "skillion",
+  "title": "Skillion",
+  "url": "https://playunlimited.io/skillion",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Skillion is a daily reverse trivia game with unlimited play. Find the category linking five clues, beat seven 25-second rounds, and earn points for speed. Play Skillion The answers.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "Skillion Daily Reverse Trivia Game - Play Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "vct-krillion",
+  "title": "VCT Krillion",
+  "url": "https://playunlimited.io/vct-krillion",
+  "categories": [
+   "trivia",
+   "gaming"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "VCT Krillion is a Valorant trivia game with unlimited play. Answer seven 30-second prompts, recall players and agents, and climb ranks with rare picks. Play VCT Krillion Seven prom.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "VCT Krillion - Play Valorant Krillion Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "hooked",
+  "title": "Hooked",
+  "url": "https://playunlimited.io/hooked",
+  "categories": [
+   "trivia",
+   "science",
+   "estimation"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "Hooked is a free fishing trivia game. Name rare answers, catch big fish, and enjoy five timed rounds with double weight in the finale and unlimited play. Play Hooked A quiet lake.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.3,
+   "pageTitle": "Hooked Fishing Trivia Game - Play Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "rabona",
+  "title": "Rabona",
+  "url": "https://playunlimited.io/rabona",
+  "categories": [
+   "trivia",
+   "geography",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Rabona is a free football game and soccer Krillion quiz. Name players, clubs, and countries, score with rare answers, and play seven-shot matches freely. Play Rabona Seven shots. A.",
+  "aliases": [
+   "playunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.5,
+   "pageTitle": "Rabona Football Game - Play Unlimited",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "riddler",
+  "title": "Riddler",
+  "url": "https://riddler.games/embed/",
+  "categories": [
+   "trivia",
+   "math"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play the Riddler game online, free: three math riddles a day and a hot-air balloon. Close, fast answers climb from Grounded all the way to the moon.",
+  "aliases": [
+   "riddler"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 15.7,
+   "pageTitle": "Riddler – the daily climb (full screen)",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "references",
+  "title": "References",
+  "url": "https://referencesgame.com/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily",
+   "Archive"
+  ],
+  "description": "Play the References game, the daily word puzzle from Clueffy’s video: four clues point to one hidden word. How it works, today’s answer and the archive.",
+  "aliases": [
+   "referencesgame"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16.6,
+   "pageTitle": "References",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "far-fetched",
+  "title": "Far-Fetched",
+  "url": "https://farfetchedgame.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play the Far-Fetched game, the daily news geography game from Clueffy’s video: seven odd headlines, five real and two fake. Spot the fakes, pin the real ones.",
+  "aliases": [
+   "farfetchedgame",
+   "far fetched"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 15.7,
+   "pageTitle": "Far-Fetched - The Daily Dig",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "minute-cryptic",
+  "title": "Minute Cryptic",
+  "url": "https://www.minutecryptic.com/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Minute Cryptic, the daily cryptic crossword clue from Clueffy’s video: one clue a day. No-spoiler hints for today’s clue, past clues and free courses.",
+  "aliases": [
+   "minutecryptic"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 15.8,
+   "pageTitle": "Minute Cryptic",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "geostimate",
+  "title": "Geostimate",
+  "url": "https://geostimate.com/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Geostimate — Solve five daily geography guessing games: estimate populations, draw rivers, compare country sizes, identify night lights, and analyze elevation profiles. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "geostimate"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 19.8,
+   "pageTitle": "Geostimate – Daily Geography & Trivia Guessing Games",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "movillion",
+  "title": "Movillion",
+  "url": "https://movillion.win/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Movillion — Daily movie quiz: name the most famous, most obscure, oldest or newest film that fits – 7 questions, 30 seconds each. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "movillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.9,
+   "pageTitle": "Movillion – the daily movie quiz",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "scorillion",
+  "title": "Scorillion",
+  "url": "https://scorillion.com/",
+  "categories": [
+   "trivia",
+   "sports"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Scorillion — Name athletes in daily sports trivia across six leagues. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "scorillion"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.5,
+   "pageTitle": "Scorillion — Sports Krillion Trivia, Hints & Answers",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "anime-ascent",
+  "title": "Anime Ascent",
+  "url": "https://shonenspin.com/",
+  "categories": [
+   "trivia",
+   "anime"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Anime Ascent — Answer seven anime trivia questions in 30 seconds each, naming the rarest valid answer to climb the mountain. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "shonenspin"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 18.1,
+   "pageTitle": "Anime Krillion — The Daily Anime Krillion Quiz | Shonen Spin",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "departle",
+  "title": "Departle",
+  "url": "https://departle.com",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited"
+  ],
+  "description": "Play Departle — Departle shows you a real departure board, captured from an airport somewhere in the world. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "departle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.1,
+   "pageTitle": "Departle — Guess the Airport From Its Departure Board",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "lineup",
+  "title": "LINEUP",
+  "url": "https://dailylineup.co.uk/",
+  "categories": [
+   "trivia",
+   "movies"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play LINEUP — Guess the mystery film from a lineup of 24 movies using up to five yes-or-no questions. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "dailylineup"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 15.4,
+   "pageTitle": "LINEUP — Daily Movie Guessing Game | Find the Film",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "lasso",
+  "title": "Lasso",
+  "url": "https://lasso.earth/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Lasso — Draw a loop on the map to catch the most of a daily target—volcanoes, cities, or landmarks. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "lasso"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 11.1,
+   "pageTitle": "Lasso · a daily map game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "charter",
+  "title": "Charter",
+  "url": "https://playgazetteer.com/charter",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Charter — Deduce the mystery city from seven urban metrics in ten tries. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "playgazetteer"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "CHARTER — Daily City Metrics Deduction | Gazetteer",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "daily-myth-challenge",
+  "title": "Daily Myth Challenge",
+  "url": "https://picwar.secondwindltd.xyz/daily",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Daily Myth Challenge — Pick one skill per mythic hero to defeat three bosses in three moves. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "picwar",
+   "myth challenge"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.9,
+   "pageTitle": "Daily Myth Challenge | PicWar",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "mindwink",
+  "title": "Mindwink",
+  "url": "https://playmindwink.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play Mindwink — Solve daily logic challenges on the honor system. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "playmindwink"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.9,
+   "pageTitle": "Mindwink",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "city-named",
+  "title": "CityNamed",
+  "url": "https://citynamed.com",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Play CityNamed — Guess world cities from the names other languages call them, like 'Londres' or 'Pékin'. Log your result on DLEs.io and keep your streak.",
+  "aliases": [
+   "citynamed"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "CityNamed — The Toponymical Guessing Daily Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "rarebit",
+  "title": "Rarebit",
+  "url": "https://dailyplay.org/rarebit/",
+  "categories": [
+   "trivia",
+   "math"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Rarebit is a free daily number-roll game: roll a number and discover its rarity rank, patterns and badges.",
+  "aliases": [
+   "dailyplay"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.9,
+   "pageTitle": "Rarebit — Roll a Daily Number and See How Rare It Is | DailyPlay",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "rare-air",
+  "title": "RARE Air",
+  "url": "https://krillionunlimited.top/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "RARE Air is a daily rare-answer trivia game: answer five timed prompts and lift your hot-air balloon higher with less obvious answers, with unlimited practice.",
+  "aliases": [
+   "krillionunlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16.2,
+   "pageTitle": "Daily Trivia & Unlimited Practice — RARE Air",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "materiale",
+  "title": "Materiale",
+  "url": "https://materiale.app/",
+  "categories": [
+   "trivia",
+   "science"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Materiale is a daily materials quiz: identify everyday specimens through their composition, physical properties and lifespan.",
+  "aliases": [
+   "materiale"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 16.2,
+   "pageTitle": "MATERIALE | Daily Material Learning Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "pantrydle",
+  "title": "Pantrydle",
+  "url": "https://pantrydle.com/",
+  "categories": [
+   "trivia",
+   "food"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Pantrydle is a daily food guessing game: name the hidden dish in eight guesses using cuisine, ingredient and cooking clues.",
+  "aliases": [
+   "pantrydle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.9,
+   "pageTitle": "Pantrydle — Daily Dish Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "zomzam",
+  "title": "ZomZam",
+  "url": "https://zomzam.com/",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "ZomZam is a daily rare-answer trivia game: name as many answers as you can in two minutes and score higher for rarer entries.",
+  "aliases": [
+   "zomzam"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.4,
+   "pageTitle": "Rare Answer Game — Name Things, Score by Rarity | ZomZam",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "trionine",
+  "title": "TrioNine",
+  "url": "https://trionine.day/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "TrioNine is a daily 3×3 word connections puzzle: sort nine words into three connected groups with four mistakes to spare.",
+  "aliases": [
+   "trionine"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.5,
+   "pageTitle": "Daily 3×3 Connections — Free Nine Word Puzzle | TrioNine",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "linxicon",
+  "title": "Linxicon",
+  "url": "https://linxicon.com/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Random"
+  ],
+  "description": "Linxicon is a free word game: connect two random words by building a chain of related words, with daily rounds and unlimited practice.",
+  "aliases": [
+   "linxicon"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 12.1,
+   "pageTitle": "Linxicon",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "foximax",
+  "title": "Foximax",
+  "url": "https://foximax.com/",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Foximax is a daily word guessing game: reveal letters and solve the hidden word with limited clues.",
+  "aliases": [
+   "foximax"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.2,
+   "pageTitle": "FoxiMax",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "betweenle",
+  "title": "Betweenle",
+  "url": "https://betweenle.com/",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Betweenle is a daily word guessing game: find the secret word hidden alphabetically between two clue words, and create custom puzzles.",
+  "aliases": [
+   "betweenle"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 10.9,
+   "pageTitle": "Betweenle - Daily Word Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "symble",
+  "title": "Symble",
+  "url": "https://www.symble.app/",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Symble is a daily code-cracking logic game: guess the secret five-letter word within eight attempts using symbol clues.",
+  "aliases": [
+   "symble"
+  ],
+  "probe": {
+   "ok": true,
+   "seconds": 9.9,
+   "pageTitle": "Symble",
+   "checkedOn": "2026-12-16"
+  }
+ }
+]

@@ -51,6 +51,142 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
   identityEvidence: string;
   reuseEvidence: string;
 }>> = {
+  "4th-and-long": {
+    "title": "4th and Long",
+    "url": "/artwork/4th-and-long.webp",
+    "source": "https://4thandlong.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"4th and Long\" at https://4thandlong.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"4th & Long · The Daily Drive · Daily Football Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "501fc": {
+    "title": "501FC",
+    "url": "/artwork/501fc.webp",
+    "source": "https://501fc.com/daily",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"501FC\" at https://501fc.com/daily in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Football Darts Challenge | 501FC\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "a-stones-throw": {
+    "title": "A Stone's Throw",
+    "url": "/artwork/a-stones-throw.webp",
+    "source": "https://astonesthrow.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"A Stone's Throw\" at https://astonesthrow.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"A Stone's Throw · Daily Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "actorle": {
+    "title": "Actorle",
+    "url": "/artwork/actorle.webp",
+    "source": "https://actorle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Actorle\" at https://actorle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Actorle - Daily Actor Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "actorle-tv": {
+    "title": "Actorle TV",
+    "url": "/artwork/actorle-tv.webp",
+    "source": "https://actorle.tv",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Actorle TV\" at https://actorle.tv in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Actorle TV - Daily TV Actor Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "airportle": {
+    "title": "Airportle",
+    "url": "/artwork/airportle.webp",
+    "source": "https://airportle.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Airportle\" at https://airportle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Airportle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "aita-guesser": {
+    "title": "AITA Guesser",
+    "url": "/artwork/aita-guesser.webp",
+    "source": "https://muhashi.com/aita-guesser",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"AITA Guesser\" at https://muhashi.com/aita-guesser in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"AITA Guesser Game - Guess if the Reddit poster is the asshole\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "almanac": {
+    "title": "Almanac",
+    "url": "/artwork/almanac.webp",
+    "source": "https://www.almanacgame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Almanac\" at https://www.almanacgame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Timeline Daily: order today's 5 historical events | Almanac\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "alpha-bit": {
+    "title": "Alpha-Bit",
+    "url": "/artwork/alpha-bit.webp",
+    "source": "https://alphabit.run/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Alpha-Bit\" at https://alphabit.run/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Alpha-Bit · The Daily Alphabet Quest\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "amountle": {
+    "title": "Amountle",
+    "url": "/artwork/amountle.webp",
+    "source": "https://amountle.dev/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Amountle\" at https://amountle.dev/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Amountle · Free Daily Visual Estimation Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "analyst-eye": {
+    "title": "Analyst Eye",
+    "url": "/artwork/analyst-eye.webp",
+    "source": "https://analyst-eye.github.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Analyst Eye\" at https://analyst-eye.github.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Analyst Eye: daily satellite-imagery spotting game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "angle": {
+    "title": "Angle",
+    "url": "/artwork/angle.webp",
+    "source": "https://angle.wtf",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Angle\" at https://angle.wtf in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Angle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "anidle": {
+    "title": "Anidle",
+    "url": "/artwork/anidle.webp",
+    "source": "https://anidle.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Anidle\" at https://anidle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Anidle - the anime guessing game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "anidoku": {
+    "title": "Anidoku",
+    "url": "/artwork/anidoku.webp",
+    "source": "https://anidoku.moe/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Anidoku\" at https://anidoku.moe/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Anidoku · Daily anime sudoku\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "animdle": {
+    "title": "Animdle",
+    "url": "/artwork/animdle.webp",
+    "source": "https://animdle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Animdle\" at https://animdle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Animdle | The Daily Anime Wordle Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "anime-ascent": {
+    "title": "Anime Ascent",
+    "url": "/artwork/anime-ascent.webp",
+    "source": "https://shonenspin.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Anime Ascent\" at https://shonenspin.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Anime Krillion — The Daily Anime Krillion Quiz | Shonen Spin\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "anime-krillion": {
+    "title": "Anime Krillion",
+    "url": "/artwork/anime-krillion.webp",
+    "source": "https://animekrillion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Anime Krillion\" at https://animekrillion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Anime Krillion — Free Daily Rare-Answer Anime Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "anthropeum": {
     "title": "Anthropeum",
     "url": "/artwork/anthropeum.webp",
@@ -58,6 +194,102 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the game’s own start screen at https://anthropeum.com/embed in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Anthropeum\".",
     "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "antipodle": {
+    "title": "Antipodle",
+    "url": "/artwork/antipodle.webp",
+    "source": "https://antipodle.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Antipodle\" at https://antipodle.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Antipodle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "anything-grid": {
+    "title": "Anything Grid",
+    "url": "/artwork/anything-grid.webp",
+    "source": "https://anythinggrid.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Anything Grid\" at https://anythinggrid.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Anything Grid — Daily Trivia Grid Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "archiguessr": {
+    "title": "Archiguessr",
+    "url": "/artwork/archiguessr.webp",
+    "source": "https://archiguesser.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Archiguessr\" at https://archiguesser.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"ArchiGuesser #1628 - Guess the daily architectural project from the pictures\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "arkwordle": {
+    "title": "ArkWordle",
+    "url": "/artwork/arkwordle.webp",
+    "source": "https://ark-wordle.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"ArkWordle\" at https://ark-wordle.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"아크워들 (ArkWordle) - 아크노바 동물카드 맞히기 퀴즈\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "arrow-away": {
+    "title": "Arrow Away",
+    "url": "/artwork/arrow-away.webp",
+    "source": "https://arrowaway.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Arrow Away\" at https://arrowaway.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Arrow Puzzle — Play Arrow Away Free in Your Browser\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "artle": {
+    "title": "Artle",
+    "url": "/artwork/artle.webp",
+    "source": "https://www.nga.gov/artle",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Artle\" at https://www.nga.gov/artle in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Artle - National Gallery of Art\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "ascent": {
+    "title": "Ascent",
+    "url": "/artwork/ascent.webp",
+    "source": "https://climbascent.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Ascent\" at https://climbascent.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Ascent: Free Daily Word & Trivia Game Online\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "avatardle": {
+    "title": "Avatardle",
+    "url": "/artwork/avatardle.webp",
+    "source": "https://avatardle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Avatardle\" at https://avatardle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Avatardle | Daily Avatar Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "baffle": {
+    "title": "Baffle",
+    "url": "/artwork/baffle.webp",
+    "source": "https://baffle.games",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Baffle\" at https://baffle.games in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Baffle — Mystery Object Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "ball-recall": {
+    "title": "Ball Recall",
+    "url": "/artwork/ball-recall.webp",
+    "source": "https://ballrecall.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Ball Recall\" at https://ballrecall.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Ball Recall — Free Daily NFL Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "ballpark": {
+    "title": "Ballpark",
+    "url": "/artwork/ballpark.webp",
+    "source": "https://ballpark-game.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Ballpark\" at https://ballpark-game.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Ballpark: the daily estimation game. 5 numbers, 30 seconds\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "bandle": {
+    "title": "Bandle",
+    "url": "/artwork/bandle.webp",
+    "source": "https://bandle.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Bandle\" at https://bandle.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Bandle - Guess the song, one instrument at a time\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "bank-robbery": {
     "title": "Bank Robbery",
@@ -67,6 +299,102 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Bank Robbery game\" in Bing Images and taking result 1; the image was checked against the catalog title \"Bank Robbery\" before use. Source page: https://www.amazon.in/Robbery-Crime-Simulator-Heist-Adventure/dp/B0CTX25YB1",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "batter-up": {
+    "title": "Batter Up",
+    "url": "/artwork/batter-up.webp",
+    "source": "https://batter-up.app",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Batter Up\" at https://batter-up.app in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Batter Up!\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "battledle": {
+    "title": "Battledle",
+    "url": "/artwork/battledle.webp",
+    "source": "https://battledle.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Battledle\" at https://battledle.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Battledle — the daily battle map puzzle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "battuta": {
+    "title": "Battuta",
+    "url": "/artwork/battuta.webp",
+    "source": "https://playbattuta.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Battuta\" at https://playbattuta.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Free Geography Games & Quizzes on a 3D Globe · Battuta\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "beat-darwin": {
+    "title": "Beat Darwin",
+    "url": "/artwork/beat-darwin.webp",
+    "source": "https://beatdarwin.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Beat Darwin\" at https://beatdarwin.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Beat Darwin – Daily Animal Guessing Game | Identify the Species from a Photo\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "betweenle": {
+    "title": "Betweenle",
+    "url": "/artwork/betweenle.webp",
+    "source": "https://betweenle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Betweenle\" at https://betweenle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Betweenle - Daily Word Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "bibdle": {
+    "title": "Bibdle",
+    "url": "/artwork/bibdle.webp",
+    "source": "https://bibdle.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Bibdle\" at https://bibdle.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"BIBDLE — a daily Bible guessing game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "birdie-game": {
+    "title": "Birdie Game",
+    "url": "/artwork/birdie-game.webp",
+    "source": "https://birdiegame.net",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Birdie Game\" at https://birdiegame.net in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"birdie\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "birdle": {
+    "title": "Birdle",
+    "url": "/artwork/birdle.webp",
+    "source": "https://play-birdle.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Birdle\" at https://play-birdle.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Birdle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "blurdle": {
+    "title": "Blurdle",
+    "url": "/artwork/blurdle.webp",
+    "source": "https://blurdle-five.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Blurdle\" at https://blurdle-five.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Blurdle — Daily Movie Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "blurrle": {
+    "title": "Blurrle",
+    "url": "/artwork/blurrle.webp",
+    "source": "https://blurrle.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Blurrle\" at https://blurrle.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Blurrle — Beat the blur.\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "book-krillion": {
+    "title": "Book Krillion",
+    "url": "/artwork/book-krillion.webp",
+    "source": "https://bookkrillion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Book Krillion\" at https://bookkrillion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Book Krillion — Daily Books, Literature & Book Series Trivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "boreen": {
+    "title": "Boreen",
+    "url": "/artwork/boreen.webp",
+    "source": "https://boreengame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Boreen\" at https://boreengame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Boreen Unlimited – Play the Free Irish Trivia Game Online\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "bowmasters": {
     "title": "Bowmasters",
     "url": "/artwork/bowmasters.webp",
@@ -75,6 +403,150 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Bowmasters game\" in Bing Images and taking result 3; the image was checked against the catalog title \"Bowmasters\" before use. Source page: https://www.gamerevolution.com/game/bowmasters",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "box2box": {
+    "title": "Box2Box",
+    "url": "/artwork/box2box.webp",
+    "source": "https://playfootball.games/box2box/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Box2Box\" at https://playfootball.games/box2box/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Box2Box - Fill the Football Grid\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "brainpickle": {
+    "title": "BrainPickle",
+    "url": "/artwork/brainpickle.webp",
+    "source": "https://brainpickle.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"BrainPickle\" at https://brainpickle.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"BrainPickle — Daily Trivia & Free Quizzes\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "bridge-of-truth": {
+    "title": "Bridge of Truth",
+    "url": "/artwork/bridge-of-truth.webp",
+    "source": "https://thetruthbridge.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Bridge of Truth\" at https://thetruthbridge.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Bridge of Truth\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "bullseye": {
+    "title": "Bullseye",
+    "url": "/artwork/bullseye.webp",
+    "source": "https://playbullseye.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Bullseye\" at https://playbullseye.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Bullseye\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "campuspin-showdown": {
+    "title": "CampusPin Showdown",
+    "url": "/artwork/campuspin-showdown.webp",
+    "source": "https://campuspinshowdown.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"CampusPin Showdown\" at https://campuspinshowdown.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"CampusPin Showdown — daily college-town map game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "canoedle": {
+    "title": "Canoedle",
+    "url": "/artwork/canoedle.webp",
+    "source": "https://gamefinity.io/game/canoedle",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Canoedle\" at https://gamefinity.io/game/canoedle in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Canoedle: Daily Name-As-Many Category Game | Gamefinity\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "capital-coords": {
+    "title": "Capital Coords",
+    "url": "/artwork/capital-coords.webp",
+    "source": "https://a-nelas.github.io/capital-coords",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Capital Coords\" at https://a-nelas.github.io/capital-coords in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Capital Coords\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "capitalle": {
+    "title": "Capitalle",
+    "url": "/artwork/capitalle.webp",
+    "source": "https://play.capitalle.app",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Capitalle\" at https://play.capitalle.app in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Capitalle — Daily Geography Puzzles\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "car-wordle": {
+    "title": "Car Wordle",
+    "url": "/artwork/car-wordle.webp",
+    "source": "https://cardledaily.com/car-wordle",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Car Wordle\" at https://cardledaily.com/car-wordle in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Car Wordle Unlimited: Free Wordle-Style Car Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "cardle-unlimited": {
+    "title": "Cardle Unlimited",
+    "url": "/artwork/cardle-unlimited.webp",
+    "source": "https://cardle.games/?mode=random",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cardle Unlimited\" at https://cardle.games/?mode=random in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cardle Random — Unlimited Car Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "cars-and-transport-krillion": {
+    "title": "Cars and Transport Krillion",
+    "url": "/artwork/cars-and-transport-krillion.webp",
+    "source": "https://playwordle.org/krillion-cars/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cars and Transport Krillion\" at https://playwordle.org/krillion-cars/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cars & Transport Krillion – Play Unlimited Cars & Transport Trivia, No Daily Limit\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "cast-chain": {
+    "title": "Cast Chain",
+    "url": "/artwork/cast-chain.webp",
+    "source": "https://castchain.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cast Chain\" at https://castchain.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cast Chain: a daily film puzzle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "cast-six": {
+    "title": "Cast Six",
+    "url": "/artwork/cast-six.webp",
+    "source": "https://www.castsix.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cast Six\" at https://www.castsix.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cast Six: Daily Movie Trivia Puzzle, Free on Web and iPhone\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "centumth": {
+    "title": "Centumth",
+    "url": "/artwork/centumth.webp",
+    "source": "https://centumth.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Centumth\" at https://centumth.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Centumth — Daily Top 100 Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "changel": {
+    "title": "Changel",
+    "url": "/artwork/changel.webp",
+    "source": "https://changel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Changel\" at https://changel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Changel — the daily game about how much the world changed\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "charter": {
+    "title": "Charter",
+    "url": "/artwork/charter.webp",
+    "source": "https://playgazetteer.com/charter",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Charter\" at https://playgazetteer.com/charter in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"CHARTER — Daily City Metrics Deduction | Gazetteer\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "chartered": {
+    "title": "Chartered",
+    "url": "/artwork/chartered.webp",
+    "source": "https://playchartered.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Chartered\" at https://playchartered.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Play Chartered Game | Daily Geography & History\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "cheap-or-steep": {
+    "title": "Cheap or Steep",
+    "url": "/artwork/cheap-or-steep.webp",
+    "source": "https://voyageary.com/travel-games/cheap-or-steep",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cheap or Steep\" at https://voyageary.com/travel-games/cheap-or-steep in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cheap or Steep — Travel Games\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "cheeserolling": {
     "title": "Cheese Rolling",
     "url": "/artwork/cheeserolling.webp",
@@ -82,6 +554,78 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the actual game this repository serves at /games/cheeserolling.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "chemdle": {
+    "title": "Chemdle",
+    "url": "/artwork/chemdle.webp",
+    "source": "https://chemdle.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Chemdle\" at https://chemdle.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Chemdle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "chrillion": {
+    "title": "Chrillion",
+    "url": "/artwork/chrillion.webp",
+    "source": "https://chrillion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Chrillion\" at https://chrillion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Chrillion | Daily Bible Trivia & Rare-Answer Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "chrono-quest": {
+    "title": "Chrono",
+    "url": "/artwork/chrono-quest.webp",
+    "source": "https://chrono.quest",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Chrono\" at https://chrono.quest in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Chrono History Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "chronophoto": {
+    "title": "Chronophoto",
+    "url": "/artwork/chronophoto.webp",
+    "source": "https://www.chronophoto.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Chronophoto\" at https://www.chronophoto.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Chronophoto: Guess the Year a Photo Was Taken\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "chronos": {
+    "title": "Chronos",
+    "url": "/artwork/chronos.webp",
+    "source": "https://dailychronos.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Chronos\" at https://dailychronos.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Chronos — Free Daily History Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "chronotrivia": {
+    "title": "ChronoTrivia",
+    "url": "/artwork/chronotrivia.webp",
+    "source": "https://chronotrivia.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"ChronoTrivia\" at https://chronotrivia.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Chrono Trivia — The Daily Timeline Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "cine2nerdle": {
+    "title": "Cine2Nerdle",
+    "url": "/artwork/cine2nerdle.webp",
+    "source": "https://www.cinenerdle.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cine2Nerdle\" at https://www.cinenerdle.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"CineNerdle | Daily Movie Puzzles & Games\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "city-named": {
+    "title": "CityNamed",
+    "url": "/artwork/city-named.webp",
+    "source": "https://citynamed.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"CityNamed\" at https://citynamed.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"CityNamed — The Toponymical Guessing Daily Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "citydle": {
+    "title": "Citydle",
+    "url": "/artwork/citydle.webp",
+    "source": "https://citydle.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Citydle\" at https://citydle.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Citydle - Guess the city every day!\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "cl1": {
     "title": "1 (Classic)",
@@ -786,6 +1330,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the actual game this repository serves at /games/clamaze.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "clamber": {
+    "title": "Clamber",
+    "url": "/artwork/clamber.webp",
+    "source": "https://clamber.me/endless/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Clamber\" at https://clamber.me/endless/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Clamber Endless: climb past the Moon\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "clambulencearush": {
     "title": "Ambulance Rush",
@@ -8787,6 +9339,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Idle Miner Zamnshes 12 game\" in Bing Images and taking result 2; the image was checked against the catalog title \"Idle Miner Zamnshes 12\" before use. Source page: https://apkpure.com/br/mineral-miner-idle-game/com.leaf.idleminer",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "cliffle": {
+    "title": "Cliffle",
+    "url": "/artwork/cliffle.webp",
+    "source": "https://cliffle.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cliffle\" at https://cliffle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cliffle: the daily top-10 list game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "clihateyou": {
     "title": "I Hate You",
     "url": "/artwork/clihateyou.webp",
@@ -12210,6 +12770,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "game-asset",
     "identityEvidence": "Found by searching \"Zelda: Ocarina of Time game\" in Bing Images and taking result 2; the image was checked against the catalog title \"Zelda: Ocarina of Time\" before use. Source page: https://www.nintendo.com/en-gb/Games/Nintendo-3DS-games/The-Legend-of-Zelda-Ocarina-of-Time-3D-275007.html",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
+  },
+  "clocked": {
+    "title": "Clocked",
+    "url": "/artwork/clocked.webp",
+    "source": "https://playclocked.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Clocked\" at https://playclocked.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Clocked Quiz — Daily Trivia: 20 Questions in 5 Minutes | Play Clocked\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "cloddbotout": {
     "title": "Odd Bot Out",
@@ -20115,6 +20683,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the game’s own start screen at https://clueffy.games/embed/ in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Clueffy\".",
     "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "cluerious": {
+    "title": "Cluerious",
+    "url": "/artwork/cluerious.webp",
+    "source": "https://cluerious.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cluerious\" at https://cluerious.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cluerious — Six clues. One answer. Every day.\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "clufoswampoddysey": {
     "title": "UFO Swamp Odyssey",
     "url": "/artwork/clufoswampoddysey.webp",
@@ -21299,6 +21875,22 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Colorbox Mustard game\" in Bing Images and taking result 3; the image was checked against the catalog title \"Colorbox Mustard\" before use. Source page: https://spunkyplay.com/ja/colorbox-mustard",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "compass-rift": {
+    "title": "Compass Rift",
+    "url": "/artwork/compass-rift.webp",
+    "source": "https://compassrift.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Compass Rift\" at https://compassrift.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Compass Rift: Daily Geography Game – Find Places on the Map\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "concludle": {
+    "title": "Concludle",
+    "url": "/artwork/concludle.webp",
+    "source": "https://tryhardguides.com/concludle",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Concludle\" at https://tryhardguides.com/concludle in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Concludle - Try Hard Guides\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "cosmillion": {
     "title": "Cosmillion",
     "url": "/artwork/cosmillion.webp",
@@ -21307,6 +21899,302 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the game’s own start screen at https://cosmillion.com/ in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Cosmillion\".",
     "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "costcodle": {
+    "title": "Costcodle",
+    "url": "/artwork/costcodle.webp",
+    "source": "https://costcodle.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Costcodle\" at https://costcodle.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"COSTCODLE\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "countle": {
+    "title": "Countle",
+    "url": "/artwork/countle.webp",
+    "source": "https://www.countle.org/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Countle\" at https://www.countle.org/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Countle - Daily Countdown Numbers Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "crillion": {
+    "title": "Crillion",
+    "url": "/artwork/crillion.webp",
+    "source": "https://murdoku.fans/en/crillion/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Crillion\" at https://murdoku.fans/en/crillion/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Krillion-Style Rare-Answer Trivia | Crillion (Unofficial)\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "crossover-grid": {
+    "title": "Crossover Grid",
+    "url": "/artwork/crossover-grid.webp",
+    "source": "https://crossovergrid.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Crossover Grid\" at https://crossovergrid.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Crossover Grid: Daily Sports Trivia Games\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "crosstune": {
+    "title": "Crosstune",
+    "url": "/artwork/crosstune.webp",
+    "source": "https://crosstune.io",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Crosstune\" at https://crosstune.io in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Crosstune: The Music Crossword\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "crosswired": {
+    "title": "CrossWired",
+    "url": "/artwork/crosswired.webp",
+    "source": "https://playcrosswired.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"CrossWired\" at https://playcrosswired.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"CrossWired: the daily trivia puzzle. Play now for free.\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "crown-daily": {
+    "title": "Crown Daily",
+    "url": "/artwork/crown-daily.webp",
+    "source": "https://crowndaily.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Crown Daily\" at https://crowndaily.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Crown Daily: five quick puzzle games a day, free\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "crypticle": {
+    "title": "Crypticle",
+    "url": "/artwork/crypticle.webp",
+    "source": "https://dailycrypticle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Crypticle\" at https://dailycrypticle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Crypticle - Cryptic Crossword Puzzle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "curdle": {
+    "title": "Curdle",
+    "url": "/artwork/curdle.webp",
+    "source": "https://gumbo.systems/curdle",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Curdle\" at https://gumbo.systems/curdle in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Curdle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "curryillion": {
+    "title": "Curryillion",
+    "url": "/artwork/curryillion.webp",
+    "source": "https://www.curryillion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Curryillion\" at https://www.curryillion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Curryillion | Daily NBA Trivia Where Rare Answers Score More\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "cut-it-close": {
+    "title": "Cut It Close",
+    "url": "/artwork/cut-it-close.webp",
+    "source": "https://cutitclose.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cut It Close\" at https://cutitclose.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cut It Close · Daily Leaf-Cutting Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "cut-the-country": {
+    "title": "Cut the Country",
+    "url": "/artwork/cut-the-country.webp",
+    "source": "https://tomttk.github.io/cut-the-country/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cut the Country\" at https://tomttk.github.io/cut-the-country/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cut the Country\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "cutsies": {
+    "title": "Cutsies",
+    "url": "/artwork/cutsies.webp",
+    "source": "https://www.cutsies.dev/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Cutsies\" at https://www.cutsies.dev/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Cutsies · A free daily slicing game, judged by eye\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-departure": {
+    "title": "Daily Departure",
+    "url": "/artwork/daily-departure.webp",
+    "source": "https://voyageary.com/travel-games/daily-departure",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Departure\" at https://voyageary.com/travel-games/daily-departure in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Departure — Travel Games\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-dozen-trivia": {
+    "title": "Daily Dozen Trivia",
+    "url": "/artwork/daily-dozen-trivia.webp",
+    "source": "https://dailydozentrivia.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Dozen Trivia\" at https://dailydozentrivia.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"The Dozen: Daily Trivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-herd": {
+    "title": "Daily Herd",
+    "url": "/artwork/daily-herd.webp",
+    "source": "https://herdgamesonline.com/daily",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Herd\" at https://herdgamesonline.com/daily in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Herd — Free Daily Party Game (Match the Herd)\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-jingle": {
+    "title": "Daily Jingle",
+    "url": "/artwork/daily-jingle.webp",
+    "source": "https://dailyjingle.me",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Jingle\" at https://dailyjingle.me in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Your Daily Musical Training Warmup\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-myth-challenge": {
+    "title": "Daily Myth Challenge",
+    "url": "/artwork/daily-myth-challenge.webp",
+    "source": "https://picwar.secondwindltd.xyz/daily",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Myth Challenge\" at https://picwar.secondwindltd.xyz/daily in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Myth Challenge | PicWar\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-orbs": {
+    "title": "Daily Orbs",
+    "url": "/artwork/daily-orbs.webp",
+    "source": "https://dailyorbs.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Orbs\" at https://dailyorbs.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Orbs\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-roll": {
+    "title": "Daily Roll",
+    "url": "/artwork/daily-roll.webp",
+    "source": "https://playdailyroll.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Roll\" at https://playdailyroll.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Roll\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-salami": {
+    "title": "Daily Salami",
+    "url": "/artwork/daily-salami.webp",
+    "source": "https://dailysalami.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Salami\" at https://dailysalami.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Salami\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-tens": {
+    "title": "Daily Tens",
+    "url": "/artwork/daily-tens.webp",
+    "source": "https://dailytens.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Tens\" at https://dailytens.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Tens – Daily Top 10 Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-ticker": {
+    "title": "Daily Ticker",
+    "url": "/artwork/daily-ticker.webp",
+    "source": "https://marketcaparena.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Ticker\" at https://marketcaparena.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Largest companies by market cap | Market Cap Arena\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-triplets": {
+    "title": "Daily Triplets",
+    "url": "/artwork/daily-triplets.webp",
+    "source": "https://www.dailytriplets.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Triplets\" at https://www.dailytriplets.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Triplets - math puzzle daily game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily-trivia": {
+    "title": "Daily Trivia",
+    "url": "/artwork/daily-trivia.webp",
+    "source": "https://dailytrivia.fyi/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily Trivia\" at https://dailytrivia.fyi/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Trivia Game – Free, 10 New Questions Every Day\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "daily360": {
+    "title": "Daily360",
+    "url": "/artwork/daily360.webp",
+    "source": "https://playunlimited.io/daily360",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Daily360\" at https://playunlimited.io/daily360 in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily360 Trivia Game - Play Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "dartle": {
+    "title": "Dartle",
+    "url": "/artwork/dartle.webp",
+    "source": "https://dartle.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Dartle\" at https://dartle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Dartle: the daily trivia darts game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "dashllion": {
+    "title": "Dashllion",
+    "url": "/artwork/dashllion.webp",
+    "source": "https://dashllion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Dashllion\" at https://dashllion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Dashllion - Original Daily Geometry Dash Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "deckades": {
+    "title": "Deckades",
+    "url": "/artwork/deckades.webp",
+    "source": "https://deckades.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Deckades\" at https://deckades.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Deckades - Place Moments on a Timeline\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "decoydle": {
+    "title": "Decoydle",
+    "url": "/artwork/decoydle.webp",
+    "source": "https://decoydle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Decoydle\" at https://decoydle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Free Daily Trivia Quiz & Number Puzzle | Decoydle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "deep-cut": {
+    "title": "Deep Cut",
+    "url": "/artwork/deep-cut.webp",
+    "source": "https://thepuckempire.com/deep-cut",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Deep Cut\" at https://thepuckempire.com/deep-cut in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Deep Cut: Daily Hockey Trivia Game - Puck Empire\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "departle": {
+    "title": "Departle",
+    "url": "/artwork/departle.webp",
+    "source": "https://departle.com",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Departle\" at https://departle.com in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Departle — Guess the Airport From Its Departure Board\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "deuce-day": {
+    "title": "Deuce Day",
+    "url": "/artwork/deuce-day.webp",
+    "source": "https://deuce.day/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Deuce Day\" at https://deuce.day/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Deuce Day — today's 5 matches\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "devnet-krillion": {
+    "title": "DevNet Krillion",
+    "url": "/artwork/devnet-krillion.webp",
+    "source": "https://devnet-krillion.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"DevNet Krillion\" at https://devnet-krillion.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"DevNet Krillion\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "disordle": {
+    "title": "Disordle",
+    "url": "/artwork/disordle.webp",
+    "source": "https://disordle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Disordle\" at https://disordle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Disordle Clinical Puzzles & Differential Mastery\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "down-the-line": {
+    "title": "Octet",
+    "url": "/artwork/down-the-line.webp",
+    "source": "https://playoctet.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Octet\" at https://playoctet.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Octet: how good are you at everything?\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "dreadly": {
+    "title": "Dreadly",
+    "url": "/artwork/dreadly.webp",
+    "source": "https://dreadly.fun/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Dreadly\" at https://dreadly.fun/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Dreadly: Daily Horror Movie Guessing Game | Dreadly\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "drive-mad": {
     "title": "Drive Mad",
     "url": "/artwork/drive-mad.webp",
@@ -21314,6 +22202,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the actual game this repository serves at /games/drive-mad.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "dsmdle": {
+    "title": "DSMdle",
+    "url": "/artwork/dsmdle.webp",
+    "source": "https://www.dsmdle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"DSMdle\" at https://www.dsmdle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"DSMdle | Daily DSM-5 Wordle-style Diagnosis Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "dta6": {
     "title": "DTA 6",
@@ -21331,6 +22227,22 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the actual game this repository serves at /games/eaglercraft-indev-offline--1.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "earthchasers": {
+    "title": "EarthChasers",
+    "url": "/artwork/earthchasers.webp",
+    "source": "https://earthchasers.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"EarthChasers\" at https://earthchasers.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"EarthChasers - A 3D Geography Game Seen From the Air\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "earthillion": {
+    "title": "Earthillion",
+    "url": "/artwork/earthillion.webp",
+    "source": "https://earthillion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Earthillion\" at https://earthillion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Krillion Unlimited: Free Endless World Trivia | Earthillion\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "eb-client-v1-0-0r2-wasm": {
     "title": "EB Client WASM",
     "url": "/artwork/eb-client-v1-0-0r2-wasm.webp",
@@ -21338,6 +22250,38 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the actual game this repository serves at /games/eb-client-v1-0-0r2-wasm.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "echoes": {
+    "title": "Echoes",
+    "url": "/artwork/echoes.webp",
+    "source": "https://hearechoes.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Echoes\" at https://hearechoes.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Echoes\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "eep-quest": {
+    "title": "EEP Quest",
+    "url": "/artwork/eep-quest.webp",
+    "source": "https://eepquest.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"EEP Quest\" at https://eepquest.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"EEP Quest\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "emovi": {
+    "title": "Emovi",
+    "url": "/artwork/emovi.webp",
+    "source": "https://emovi.teuteuf.fr/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Emovi\" at https://emovi.teuteuf.fr/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Emovi\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "enginillion": {
+    "title": "Enginillion",
+    "url": "/artwork/enginillion.webp",
+    "source": "https://enginillion.org/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Enginillion\" at https://enginillion.org/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Enginillion — Daily Engineering Trivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "eraly-unlimited": {
     "title": "Eraly Unlimited",
@@ -21347,6 +22291,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the game’s own start screen at https://eraly.cc/embed/?mode=unlimited in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Eraly Unlimited\".",
     "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "euroguess": {
+    "title": "EuroGuess",
+    "url": "/artwork/euroguess.webp",
+    "source": "https://euroguess.pages.dev/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"EuroGuess\" at https://euroguess.pages.dev/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"EuroGuess – Daily EuroLeague Player Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "everythingle": {
     "title": "Everythingle",
     "url": "/artwork/everythingle.webp",
@@ -21354,6 +22306,166 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "official-og",
     "identityEvidence": "Open Graph image served by everythingle.com itself, the site this catalog embeds at https://everythingle.com/. Shows the Everythingle wordmark and its game catalogue, so the card uses the application's own logo rather than a generic icon.",
     "reuseEvidence": "Artwork published by the service's own site for this application and used only as its thumbnail on this platform. Rights remain with the owner and it is removed on request."
+  },
+  "expedition": {
+    "title": "Expedition",
+    "url": "/artwork/expedition.webp",
+    "source": "https://wolfje47.github.io/expedition-play",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Expedition\" at https://wolfje47.github.io/expedition-play in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Expedition: Daily Geography Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "factle": {
+    "title": "Factle",
+    "url": "/artwork/factle.webp",
+    "source": "https://frontofficesports.com/trivia/factle/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Factle\" at https://frontofficesports.com/trivia/factle/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Factle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "factual": {
+    "title": "Factual",
+    "url": "/artwork/factual.webp",
+    "source": "https://playfactual.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Factual\" at https://playfactual.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Factual: Daily Chart Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "fairway": {
+    "title": "Fairway",
+    "url": "/artwork/fairway.webp",
+    "source": "https://fairways.world/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Fairway\" at https://fairways.world/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Fairway\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "fall-in-line": {
+    "title": "Fall in Line",
+    "url": "/artwork/fall-in-line.webp",
+    "source": "https://fallinline.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Fall in Line\" at https://fallinline.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Fall in Line · Daily Ordering Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "far-fetched": {
+    "title": "Far-Fetched",
+    "url": "/artwork/far-fetched.webp",
+    "source": "https://farfetchedgame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Far-Fetched\" at https://farfetchedgame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Far-Fetched - The Daily Dig\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "farfound": {
+    "title": "Farfound",
+    "url": "/artwork/farfound.webp",
+    "source": "https://farfoundtrivia.com/play",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Farfound\" at https://farfoundtrivia.com/play in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Play Farfound: rare-answer trivia in your browser\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "fermi": {
+    "title": "Fermi",
+    "url": "/artwork/fermi.webp",
+    "source": "https://fermi.gg/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Fermi\" at https://fermi.gg/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Fermi: The Daily Estimation Puzzle Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "firstdle": {
+    "title": "Firstdle",
+    "url": "/artwork/firstdle.webp",
+    "source": "https://firstdle.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Firstdle\" at https://firstdle.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Firstdle — Which was invented first?\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "flag-drill": {
+    "title": "Flag Drill",
+    "url": "/artwork/flag-drill.webp",
+    "source": "https://flagdrill.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Flag Drill\" at https://flagdrill.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Flag Drill — World Flag Quiz, Capitals & Similar Flags\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "flagments": {
+    "title": "Flagments",
+    "url": "/artwork/flagments.webp",
+    "source": "https://playunlimited.io/flagments",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Flagments\" at https://playunlimited.io/flagments in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Flagments Daily Flag Game - Play Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "flickle": {
+    "title": "Flickle",
+    "url": "/artwork/flickle.webp",
+    "source": "https://flickle.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Flickle\" at https://flickle.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Flickle - The daily movie guessing game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "flight-or-fiction": {
+    "title": "Flight or Fiction",
+    "url": "/artwork/flight-or-fiction.webp",
+    "source": "https://voyageary.com/travel-games/flight-or-fiction",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Flight or Fiction\" at https://voyageary.com/travel-games/flight-or-fiction in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Flight or Fiction — Travel Games\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "foodguessr": {
+    "title": "FoodGuessr",
+    "url": "/artwork/foodguessr.webp",
+    "source": "https://www.foodguessr.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"FoodGuessr\" at https://www.foodguessr.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"FoodGuessr - Explore the world by food!\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "footbillion": {
+    "title": "Footbillion",
+    "url": "/artwork/footbillion.webp",
+    "source": "https://footbillion.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Footbillion\" at https://footbillion.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Footbillion – Free Daily Football Quiz & Soccer Trivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "footle": {
+    "title": "Footle",
+    "url": "/artwork/footle.webp",
+    "source": "https://footle.club/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Footle\" at https://footle.club/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Footle - The Daily Football Player Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "formullion": {
+    "title": "Formullion",
+    "url": "/artwork/formullion.webp",
+    "source": "https://formudle.com/formullion",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Formullion\" at https://formudle.com/formullion in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Formullion - Daily F1 Krillion Game | Formudle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "foximax": {
+    "title": "Foximax",
+    "url": "/artwork/foximax.webp",
+    "source": "https://foximax.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Foximax\" at https://foximax.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"FoxiMax\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "framed": {
+    "title": "Framed",
+    "url": "/artwork/framed.webp",
+    "source": "https://framed.wtf/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Framed\" at https://framed.wtf/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Framed - The daily movie guessing game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "fretdle": {
+    "title": "Fretdle",
+    "url": "/artwork/fretdle.webp",
+    "source": "https://fretdle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Fretdle\" at https://fretdle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Fretdle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "friday-night-funkin": {
     "title": "Friday Night Funkin'",
@@ -21363,6 +22475,102 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Friday Night Funkin' game\" in Bing Images and taking result 1; the image was checked against the catalog title \"Friday Night Funkin'\" before use. Source page: https://portal.inmet.gov.br/store/apps/details/?id=jogos-friday-night-funkin",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "funtrivia": {
+    "title": "FunTrivia Daily Game",
+    "url": "/artwork/funtrivia.webp",
+    "source": "https://www.funtrivia.com/daily/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"FunTrivia Daily Game\" at https://www.funtrivia.com/daily/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Trivia - The Daily Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "futbolle-rare-answer": {
+    "title": "Futbolle Rare Answer",
+    "url": "/artwork/futbolle-rare-answer.webp",
+    "source": "https://futbolle.com/rare-answer",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Futbolle Rare Answer\" at https://futbolle.com/rare-answer in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Rare Answer — Daily Football Trivia Game | Futbolle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "gamedle-unlimited": {
+    "title": "Gamedle Unlimited",
+    "url": "/artwork/gamedle-unlimited.webp",
+    "source": "https://www.gamedle.wtf/unlimited",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Gamedle Unlimited\" at https://www.gamedle.wtf/unlimited in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Unlimited Video Game Cover Quiz | Gamedle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "gazillion": {
+    "title": "Gazillion",
+    "url": "/artwork/gazillion.webp",
+    "source": "https://gazillion.world/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Gazillion\" at https://gazillion.world/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Gazillion — Daily History Game: Guess the Year\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "gd-krillion": {
+    "title": "GD Krillion",
+    "url": "/artwork/gd-krillion.webp",
+    "source": "https://gdkrillion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"GD Krillion\" at https://gdkrillion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"GD Krillion: Rare Answer Geometry Dash Trivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "genshillion": {
+    "title": "Genshillion",
+    "url": "/artwork/genshillion.webp",
+    "source": "https://genshillion.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Genshillion\" at https://genshillion.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Genshillion | Play the Daily Trivia Dive\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "genshindle": {
+    "title": "Genshindle",
+    "url": "/artwork/genshindle.webp",
+    "source": "https://genshindle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Genshindle\" at https://genshindle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Genshindle - Guessing Game with Genshin Impact characters\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "geoconnections": {
+    "title": "GeoConnections",
+    "url": "/artwork/geoconnections.webp",
+    "source": "https://geoconnections.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"GeoConnections\" at https://geoconnections.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"GeoConnections | Daily Geography Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "geodle": {
+    "title": "Geodle",
+    "url": "/artwork/geodle.webp",
+    "source": "https://geodle.me/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Geodle\" at https://geodle.me/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Geodle - Geography Wordle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "geogamer": {
+    "title": "GeoGamer",
+    "url": "/artwork/geogamer.webp",
+    "source": "https://geogamer.gg/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"GeoGamer\" at https://geogamer.gg/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"GeoGamer: free daily esports and video game geography quiz\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "geography-krillion": {
+    "title": "Geography Krillion",
+    "url": "/artwork/geography-krillion.webp",
+    "source": "https://geographykrillion.org/unlimited/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Geography Krillion\" at https://geographykrillion.org/unlimited/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Geography Krillion Unlimited: Free Endless Map Trivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "geography-practice": {
+    "title": "Geography Practice Daily",
+    "url": "/artwork/geography-practice.webp",
+    "source": "https://geographypractice.com/daily",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Geography Practice Daily\" at https://geographypractice.com/daily in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Geography Challenge | Geography Practice\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "geometrydashlite": {
     "title": "Geometry Dash Lite",
     "url": "/artwork/geometrydashlite.webp",
@@ -21370,6 +22578,142 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "game-asset",
     "identityEvidence": "Found by searching \"Geometry Dash Lite game\" in Bing Images and taking result 2; the image was checked against the catalog title \"Geometry Dash Lite\" before use. Source page: https://block-blastonline.com/geometry-dash-lite-3d",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
+  },
+  "geoslice": {
+    "title": "Geoslice",
+    "url": "/artwork/geoslice.webp",
+    "source": "https://geoslice.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Geoslice\" at https://geoslice.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"GeoSlice | Free Daily Population Geography Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "geostimate": {
+    "title": "Geostimate",
+    "url": "/artwork/geostimate.webp",
+    "source": "https://geostimate.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Geostimate\" at https://geostimate.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Geostimate – Daily Geography & Trivia Guessing Games\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "geotalez": {
+    "title": "GeoTalez",
+    "url": "/artwork/geotalez.webp",
+    "source": "https://geotalez.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"GeoTalez\" at https://geotalez.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"GeoTalez — Daily Geography Puzzles\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "gesstimate": {
+    "title": "Gesstimate",
+    "url": "/artwork/gesstimate.webp",
+    "source": "https://gesstimate.co.uk/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Gesstimate\" at https://gesstimate.co.uk/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Gesstimate: the daily number-guessing game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "glimmion": {
+    "title": "Glimmion",
+    "url": "/artwork/glimmion.webp",
+    "source": "https://glimmion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Glimmion\" at https://glimmion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"GLIMMION – the rarer the answer, the further you fly\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "globle-capitals": {
+    "title": "Globle Capitals",
+    "url": "/artwork/globle-capitals.webp",
+    "source": "https://globle-capitals.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Globle Capitals\" at https://globle-capitals.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Globle: Capitals\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "goaler": {
+    "title": "Goaler",
+    "url": "/artwork/goaler.webp",
+    "source": "https://goaler.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Goaler\" at https://goaler.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Goaler: Daily Football Trivia Grid Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "google-feud": {
+    "title": "Google Feud",
+    "url": "/artwork/google-feud.webp",
+    "source": "https://googlefeud.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Google Feud\" at https://googlefeud.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Google Feud | How does Google autocomplete this search?\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "goonle": {
+    "title": "Goonle",
+    "url": "/artwork/goonle.webp",
+    "source": "https://playunlimited.io/goonle",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Goonle\" at https://playunlimited.io/goonle in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Goonle Daily Word Ladder Game - Play Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "green-bean": {
+    "title": "Green Bean",
+    "url": "/artwork/green-bean.webp",
+    "source": "https://playgreenbean.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Green Bean\" at https://playgreenbean.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Green Bean\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "gridiron-grids": {
+    "title": "Gridiron Grids",
+    "url": "/artwork/gridiron-grids.webp",
+    "source": "https://gridirongrids.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Gridiron Grids\" at https://gridirongrids.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Gridiron Grids | Daily NFL Grid Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "guess-the-jumpshot": {
+    "title": "Guess the Jumpshot",
+    "url": "/artwork/guess-the-jumpshot.webp",
+    "source": "https://guessjumpshot.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Guess the Jumpshot\" at https://guessjumpshot.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Guess the Jumpshot Game - Can You Guess The NBA Player By Jumpshot?\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "guessthe-game": {
+    "title": "GuessThe.Game",
+    "url": "/artwork/guessthe-game.webp",
+    "source": "https://guessthe.game/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"GuessThe.Game\" at https://guessthe.game/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Guess The.Game #1676\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "hang-five": {
+    "title": "Hang Five",
+    "url": "/artwork/hang-five.webp",
+    "source": "https://playunlimited.io/hang-five",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Hang Five\" at https://playunlimited.io/hang-five in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Hang Five Daily Word Game - Play Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "harmonies": {
+    "title": "Harmonies",
+    "url": "/artwork/harmonies.webp",
+    "source": "https://harmonies.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Harmonies\" at https://harmonies.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Harmonies: Music Connections Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "headcount": {
+    "title": "Headcount",
+    "url": "/artwork/headcount.webp",
+    "source": "https://headcountgame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Headcount\" at https://headcountgame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Headcount Game — the nightly party game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "heardle-decades": {
+    "title": "Heardle Decades",
+    "url": "/artwork/heardle-decades.webp",
+    "source": "https://heardledecades.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Heardle Decades\" at https://heardledecades.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Heardle Decades - The home of Heardle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "helios-offline--1": {
     "title": "Helios Offline",
@@ -21379,6 +22723,46 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the actual game this repository serves at /games/helios-offline--1.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "hidden-threads": {
+    "title": "Hidden Threads",
+    "url": "/artwork/hidden-threads.webp",
+    "source": "https://hiddenthreadsgame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Hidden Threads\" at https://hiddenthreadsgame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Hidden Threads\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "history-drop": {
+    "title": "History Drop",
+    "url": "/artwork/history-drop.webp",
+    "source": "https://history-drop-six.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"History Drop\" at https://history-drop-six.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"History Drop\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "hooked": {
+    "title": "Hooked",
+    "url": "/artwork/hooked.webp",
+    "source": "https://playunlimited.io/hooked",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Hooked\" at https://playunlimited.io/hooked in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Hooked Fishing Trivia Game - Play Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "hoopgrids": {
+    "title": "HoopGrids",
+    "url": "/artwork/hoopgrids.webp",
+    "source": "https://www.hoopgrids.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"HoopGrids\" at https://www.hoopgrids.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"HoopGrids | Daily NBA Grid Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "hoopl": {
+    "title": "Hoopl",
+    "url": "/artwork/hoopl.webp",
+    "source": "https://www.hoopl.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Hoopl\" at https://www.hoopl.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Hoopl · Can You Hoop?\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "hopdown": {
     "title": "Hopdown",
     "url": "/artwork/hopdown.webp",
@@ -21386,6 +22770,102 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the game’s own start screen at https://www.hopdown.io/ in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Hopdown\".",
     "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "how-far-off": {
+    "title": "How Far Off",
+    "url": "/artwork/how-far-off.webp",
+    "source": "https://millerbrowngames.itch.io/how-far-off",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"How Far Off\" at https://millerbrowngames.itch.io/how-far-off in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"How Far Off by millerbrowngames\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "i-know": {
+    "title": "I Know",
+    "url": "/artwork/i-know.webp",
+    "source": "https://gamesiknow.com/games/i-know/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"I Know\" at https://gamesiknow.com/games/i-know/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"I Know Game - Free Trivia for Up to 5 Friends | Games I Know\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "infoboxing": {
+    "title": "Infoboxing",
+    "url": "/artwork/infoboxing.webp",
+    "source": "https://www.infoboxing.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Infoboxing\" at https://www.infoboxing.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Infoboxing · Daily Wikipedia guessing game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "jargle": {
+    "title": "Jargle",
+    "url": "/artwork/jargle.webp",
+    "source": "https://whyater.github.io/Jargle/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Jargle\" at https://whyater.github.io/Jargle/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Jargle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "jeopardiem": {
+    "title": "Jeopardiem",
+    "url": "/artwork/jeopardiem.webp",
+    "source": "https://jeopardiem.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Jeopardiem\" at https://jeopardiem.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Jeopardiem\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "jetpunk": {
+    "title": "JetPunk Quiz of the Day",
+    "url": "/artwork/jetpunk.webp",
+    "source": "https://www.jetpunk.com/daily-trivia",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"JetPunk Quiz of the Day\" at https://www.jetpunk.com/daily-trivia in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"JetPunk Quiz of the Day\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "jinxed": {
+    "title": "Jinxed",
+    "url": "/artwork/jinxed.webp",
+    "source": "https://jinxed.party/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Jinxed\" at https://jinxed.party/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Jinxed: the party trivia game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "kabloom": {
+    "title": "Kabloom",
+    "url": "/artwork/kabloom.webp",
+    "source": "https://kabloom.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Kabloom\" at https://kabloom.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Kabloom · the daily trivia game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "kaun-si-film": {
+    "title": "Kaun Si Film?",
+    "url": "/artwork/kaun-si-film.webp",
+    "source": "https://kaunsifilm.in/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Kaun Si Film?\" at https://kaunsifilm.in/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Kaun Si Film? Daily Bollywood guessing game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "kegillion": {
+    "title": "Kegillion",
+    "url": "/artwork/kegillion.webp",
+    "source": "https://kegillion.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Kegillion\" at https://kegillion.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Kegillion: The Daily College Party Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "kick-off-grid": {
+    "title": "Kick Off Grid",
+    "url": "/artwork/kick-off-grid.webp",
+    "source": "https://kickoffgrid.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Kick Off Grid\" at https://kickoffgrid.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Kick Off Grid | Daily Football Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "knotilus": {
+    "title": "Knotilus",
+    "url": "/artwork/knotilus.webp",
+    "source": "https://knotil.us/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Knotilus\" at https://knotil.us/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Knotilus - Daily Puzzle Inspired by Fibonacci-like Sequences\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "krillion": {
     "title": "Krillion",
@@ -21395,6 +22875,22 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Open Graph image served by krillion.cc itself, the official game this catalog embeds at /games/krillion.html. Shows the Krillion wordmark and tagline.",
     "reuseEvidence": "Artwork published by the service's own site for this application and used only as its thumbnail on this platform. Rights remain with the owner and it is removed on request."
   },
+  "lamarillion": {
+    "title": "Lamarillion",
+    "url": "/artwork/lamarillion.webp",
+    "source": "https://lamarillion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Lamarillion\" at https://lamarillion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Lamarillion\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "lasso": {
+    "title": "Lasso",
+    "url": "/artwork/lasso.webp",
+    "source": "https://lasso.earth/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Lasso\" at https://lasso.earth/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Lasso · a daily map game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "lime": {
     "title": "Lime",
     "url": "/artwork/lime.webp",
@@ -21403,6 +22899,30 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Lime game\" in Bing Images and taking result 2; the image was checked against the catalog title \"Lime\" before use. Source page: https://www.youtube.com/watch?v=tyyfn9ws_GI",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "lineup": {
+    "title": "LINEUP",
+    "url": "/artwork/lineup.webp",
+    "source": "https://dailylineup.co.uk/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"LINEUP\" at https://dailylineup.co.uk/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"LINEUP — Daily Movie Guessing Game | Find the Film\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "linxicon": {
+    "title": "Linxicon",
+    "url": "/artwork/linxicon.webp",
+    "source": "https://linxicon.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Linxicon\" at https://linxicon.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Linxicon\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "lootle": {
+    "title": "Lootle",
+    "url": "/artwork/lootle.webp",
+    "source": "https://lootle.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Lootle\" at https://lootle.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Lootle: the daily trivia heist\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "lucid": {
     "title": "Lucid",
     "url": "/artwork/lucid.webp",
@@ -21410,6 +22930,94 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "game-asset",
     "identityEvidence": "Found by searching \"Lucid game\" in Bing Images and taking result 1; the image was checked against the catalog title \"Lucid\" before use. Source page: https://www.gematsu.com/2025/09/lucid-launches-in-q1-2026",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
+  },
+  "lyricle": {
+    "title": "Lyricle",
+    "url": "/artwork/lyricle.webp",
+    "source": "https://www.lyricle.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Lyricle\" at https://www.lyricle.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Lyricle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "made-of": {
+    "title": "Made Of",
+    "url": "/artwork/made-of.webp",
+    "source": "https://made-of.madeofgame.workers.dev/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Made Of\" at https://made-of.madeofgame.workers.dev/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Made Of — a daily geography game about where things come from\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "magnitudle": {
+    "title": "Magnitudle",
+    "url": "/artwork/magnitudle.webp",
+    "source": "https://magnitudle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Magnitudle\" at https://magnitudle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Magnitudle – Daily Estimation Games | Size It Up\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "majority": {
+    "title": "Majority",
+    "url": "/artwork/majority.webp",
+    "source": "https://www.majoritygame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Majority\" at https://www.majoritygame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Majority the Game: Guess What Most People Said\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "make10": {
+    "title": "Make10",
+    "url": "/artwork/make10.webp",
+    "source": "https://make10game.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Make10\" at https://make10game.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"make10\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "materiale": {
+    "title": "Materiale",
+    "url": "/artwork/materiale.webp",
+    "source": "https://materiale.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Materiale\" at https://materiale.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"MATERIALE | Daily Material Learning Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "mathler": {
+    "title": "Mathler",
+    "url": "/artwork/mathler.webp",
+    "source": "https://www.mathler.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Mathler\" at https://www.mathler.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Mathler – Daily Math Puzzle Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "medrare": {
+    "title": "MedRare",
+    "url": "/artwork/medrare.webp",
+    "source": "https://medrare.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"MedRare\" at https://medrare.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"MedRare · Daily med-school game: the rarer the answer, the deeper you go\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "metazooa": {
+    "title": "Metazooa",
+    "url": "/artwork/metazooa.webp",
+    "source": "https://metazooa.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Metazooa\" at https://metazooa.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Metazooa\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "million-climb-quiz": {
+    "title": "Million Climb Quiz",
+    "url": "/artwork/million-climb-quiz.webp",
+    "source": "https://konechoco.itch.io/million-climb-quiz",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Million Climb Quiz\" at https://konechoco.itch.io/million-climb-quiz in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Million Climb Quiz by KONECHOCO\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "mindwink": {
+    "title": "Mindwink",
+    "url": "/artwork/mindwink.webp",
+    "source": "https://playmindwink.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Mindwink\" at https://playmindwink.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Mindwink\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "minecraft": {
     "title": "Minecraft 1.12.2",
@@ -21427,6 +23035,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the game’s own start screen at https://cartovoxel.com/minecraft-krillion in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Minecraft Krillion\".",
     "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "minecraftle-random": {
+    "title": "Minecraftle Random",
+    "url": "/artwork/minecraftle-random.webp",
+    "source": "https://minecraftle.zachmanson.com/?random=true",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Minecraftle Random\" at https://minecraftle.zachmanson.com/?random=true in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Minecraftle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "minecrafttowerdefense": {
     "title": "Minecraft Tower Defense",
     "url": "/artwork/minecrafttowerdefense.webp",
@@ -21443,6 +23059,70 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the game’s own start screen at https://minellion.io/ in Chromium on 2026-12-15. The page title and the visible Minellion logo match the card title.",
     "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "minepuzzle": {
+    "title": "MinePuzzle",
+    "url": "/artwork/minepuzzle.webp",
+    "source": "https://minepuzzle.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"MinePuzzle\" at https://minepuzzle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"MinePuzzle — Free Minecraft Puzzle Games in Your Browser\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "minute-cryptic": {
+    "title": "Minute Cryptic",
+    "url": "/artwork/minute-cryptic.webp",
+    "source": "https://www.minutecryptic.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Minute Cryptic\" at https://www.minutecryptic.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Minute Cryptic\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "mise": {
+    "title": "Mise",
+    "url": "/artwork/mise.webp",
+    "source": "https://dailyjoe.games/mise/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Mise\" at https://dailyjoe.games/mise/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Mise Game: Daily Guess the Dish | Daily Joe\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "missing-11": {
+    "title": "Missing 11",
+    "url": "/artwork/missing-11.webp",
+    "source": "https://playfootball.games/missing-11/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Missing 11\" at https://playfootball.games/missing-11/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Missing 11 - Guess the Starting 11 Football Quiz\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "moonshot": {
+    "title": "Moonshot",
+    "url": "/artwork/moonshot.webp",
+    "source": "https://moonshotdailygame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Moonshot\" at https://moonshotdailygame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Moonshot Daily Game · Common vs Blue Moon & The Ladder\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "moviedle": {
+    "title": "Moviedle",
+    "url": "/artwork/moviedle.webp",
+    "source": "https://moviedle.xyz/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Moviedle\" at https://moviedle.xyz/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Moviedle - Daily Movie Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "movillion": {
+    "title": "Movillion",
+    "url": "/artwork/movillion.webp",
+    "source": "https://movillion.win/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Movillion\" at https://movillion.win/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Movillion – the daily movie quiz\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "musicle": {
+    "title": "Musicle",
+    "url": "/artwork/musicle.webp",
+    "source": "https://musicle.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Musicle\" at https://musicle.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Musicle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "nazi-zombies": {
     "title": "Nazi Zombies Portable",
     "url": "/artwork/nazi-zombies.webp",
@@ -21450,6 +23130,254 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "game-asset",
     "identityEvidence": "Found by searching \"Nazi Zombies Portable game\" in Bing Images and taking result 2; the image was checked against the catalog title \"Nazi Zombies Portable\" before use. Source page: https://www.gamebrew.org/wiki/Nazi_Zombies_Portable_PSP",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
+  },
+  "neighborle": {
+    "title": "Neighborle",
+    "url": "/artwork/neighborle.webp",
+    "source": "https://neighborle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Neighborle\" at https://neighborle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Country borders game | Neighborle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "nerdle": {
+    "title": "Nerdle",
+    "url": "/artwork/nerdle.webp",
+    "source": "https://nerdlegame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Nerdle\" at https://nerdlegame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Nerdle - daily number puzzles, brain-teasers & math games\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "neurigma": {
+    "title": "Neurigma",
+    "url": "/artwork/neurigma.webp",
+    "source": "https://neurigma.eu/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Neurigma\" at https://neurigma.eu/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Neurigma | Libros de enigmas y casos para resolver\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "nigh": {
+    "title": "Nigh",
+    "url": "/artwork/nigh.webp",
+    "source": "https://www.playnigh.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Nigh\" at https://www.playnigh.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Nigh - The Daily Closest Without Going Over Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "nightfall": {
+    "title": "Nightfall",
+    "url": "/artwork/nightfall.webp",
+    "source": "https://nightfall-nine-lyart.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Nightfall\" at https://nightfall-nine-lyart.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Nightfall — Light Pollution Fingerprints\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "nobori": {
+    "title": "Nobori",
+    "url": "/artwork/nobori.webp",
+    "source": "https://reflexdojo.com/nobori",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Nobori\" at https://reflexdojo.com/nobori in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Nobori — the daily climb · reflexdojo\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "noillirk": {
+    "title": "Noillirk",
+    "url": "/artwork/noillirk.webp",
+    "source": "https://playdaily.org/noillirk",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Noillirk\" at https://playdaily.org/noillirk in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Noillirk\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "noughtilus": {
+    "title": "Noughtilus",
+    "url": "/artwork/noughtilus.webp",
+    "source": "https://noughtilus-game.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Noughtilus\" at https://noughtilus-game.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Noughtilus: Free Daily Maths Puzzle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "numblitz": {
+    "title": "Numblitz",
+    "url": "/artwork/numblitz.webp",
+    "source": "https://numblitz.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Numblitz\" at https://numblitz.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Numblitz – Daily Numbers Puzzle and 1v1 Math Duel\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "odd-answer": {
+    "title": "Odd Answer",
+    "url": "/artwork/odd-answer.webp",
+    "source": "https://oddanswer.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Odd Answer\" at https://oddanswer.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Odd Answer – Free Game Like Krillion: Name the Rarest Answer\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "one-star": {
+    "title": "One Star",
+    "url": "/artwork/one-star.webp",
+    "source": "https://onestardaily.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"One Star\" at https://onestardaily.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"One Star · Guess the landmark from its 1-star reviews\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "oretrivia": {
+    "title": "OreTrivia",
+    "url": "/artwork/oretrivia.webp",
+    "source": "https://oretrivia.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"OreTrivia\" at https://oretrivia.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Minellion-Style Minecraft Trivia – Play Free | OreTrivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "otakuguessr": {
+    "title": "OtakuGuessr",
+    "url": "/artwork/otakuguessr.webp",
+    "source": "https://otakuguessrv1.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"OtakuGuessr\" at https://otakuguessrv1.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"OtakuGuessr — Daily Anime Games\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "ottermost": {
+    "title": "Ottermost",
+    "url": "/artwork/ottermost.webp",
+    "source": "https://ottermost.net/ottermost/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Ottermost\" at https://ottermost.net/ottermost/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Ottermost Daily · Room for one more?\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "out-of-order": {
+    "title": "Out of Order",
+    "url": "/artwork/out-of-order.webp",
+    "source": "https://pobble.fun/out-of-order/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Out of Order\" at https://pobble.fun/out-of-order/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Out of Order No. 9\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "out-on-a-limb": {
+    "title": "Out on a Limb",
+    "url": "/artwork/out-on-a-limb.webp",
+    "source": "https://outonalimb.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Out on a Limb\" at https://outonalimb.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Out on a Limb · Daily Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "pantrydle": {
+    "title": "Pantrydle",
+    "url": "/artwork/pantrydle.webp",
+    "source": "https://pantrydle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Pantrydle\" at https://pantrydle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Pantrydle — Daily Dish Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "paper-plane": {
+    "title": "Paper Plane",
+    "url": "/artwork/paper-plane.webp",
+    "source": "https://paperplaneplay.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Paper Plane\" at https://paperplaneplay.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Paper Plane · Flight 17\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "pawdle": {
+    "title": "Pawdle",
+    "url": "/artwork/pawdle.webp",
+    "source": "https://playpawdle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Pawdle\" at https://playpawdle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Pawdle: your cat’s social network, plus a free daily cat game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "peakillion": {
+    "title": "Peakillion",
+    "url": "/artwork/peakillion.webp",
+    "source": "https://peakillion.com/play",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Peakillion\" at https://peakillion.com/play in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Rare-Answer Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "per-night": {
+    "title": "Per Night",
+    "url": "/artwork/per-night.webp",
+    "source": "https://www.pernight.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Per Night\" at https://www.pernight.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Per Night — guess tonight’s hotel price\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "phoodle": {
+    "title": "Phoodle",
+    "url": "/artwork/phoodle.webp",
+    "source": "https://www.phoodle.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Phoodle\" at https://www.phoodle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Phoodle - A Daily Food Word Puzzle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "pixlore": {
+    "title": "Pixlore",
+    "url": "/artwork/pixlore.webp",
+    "source": "https://pixlore.gg/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Pixlore\" at https://pixlore.gg/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Pixlore — Minecraft Reverse-Trivia Game Like Minellion\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "plain": {
+    "title": "Jetish",
+    "url": "/artwork/plain.webp",
+    "source": "https://jetish.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Jetish\" at https://jetish.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Jetish — the daily guessing game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "play-daily-trivia": {
+    "title": "Play Daily Trivia",
+    "url": "/artwork/play-daily-trivia.webp",
+    "source": "https://www.playdailytrivia.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Play Daily Trivia\" at https://www.playdailytrivia.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Play Daily Trivia: Free 10-Question Daily Quiz\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "poeltl": {
+    "title": "Poeltl",
+    "url": "/artwork/poeltl.webp",
+    "source": "https://poeltl.nbpa.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Poeltl\" at https://poeltl.nbpa.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Poeltl - The NBPA player guessing game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "poemdle": {
+    "title": "Poemdle",
+    "url": "/artwork/poemdle.webp",
+    "source": "https://poemdle.org/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Poemdle\" at https://poemdle.org/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Poemdle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "pokedoku-unlimited": {
+    "title": "PokeDoku Unlimited",
+    "url": "/artwork/pokedoku-unlimited.webp",
+    "source": "https://pokedoku.com/unlimited",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"PokeDoku Unlimited\" at https://pokedoku.com/unlimited in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"PokeDoku Unlimited Mode\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "pokekrill": {
+    "title": "PokéKrill",
+    "url": "/artwork/pokekrill.webp",
+    "source": "https://pokekrill.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"PokéKrill\" at https://pokekrill.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"PokéKrill (PokéKrillion) – Daily Pokémon Quiz & Trivia | Pokémon Krillion\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "price-time-machine": {
+    "title": "Price Time Machine",
+    "url": "/artwork/price-time-machine.webp",
+    "source": "https://pricetimemachine.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Price Time Machine\" at https://pricetimemachine.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Price Time Machine | Free Daily Price Guessing Games\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "puckdoku": {
+    "title": "Puckdoku",
+    "url": "/artwork/puckdoku.webp",
+    "source": "https://www.puckdoku.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Puckdoku\" at https://www.puckdoku.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Puckdoku\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "pvzm": {
     "title": "PvZ Multiplayer",
@@ -21459,6 +23387,110 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "The wrapper this repository distributes for PvZ Multiplayer declares this image as its own artwork (official-og).",
     "reuseEvidence": "Artwork published by the game's own distribution for this title and referenced by the copy this repository serves; shown only on the same platform. Rights remain with the game's owner and it is removed on request."
   },
+  "qb-dimes": {
+    "title": "QB Dimes",
+    "url": "/artwork/qb-dimes.webp",
+    "source": "https://qbdimes.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"QB Dimes\" at https://qbdimes.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"QB Dimes: the daily quarterback read game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "quizzara": {
+    "title": "Quizzara",
+    "url": "/artwork/quizzara.webp",
+    "source": "https://quizzara.com/?mode=endless",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Quizzara\" at https://quizzara.com/?mode=endless in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Play a Krillion Alternative – Daily & Endless Game | Quizzara\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "rabona": {
+    "title": "Rabona",
+    "url": "/artwork/rabona.webp",
+    "source": "https://playunlimited.io/rabona",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Rabona\" at https://playunlimited.io/rabona in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Rabona Football Game - Play Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "rare-air": {
+    "title": "RARE Air",
+    "url": "/artwork/rare-air.webp",
+    "source": "https://krillionunlimited.top/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"RARE Air\" at https://krillionunlimited.top/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Trivia & Unlimited Practice — RARE Air\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "rare-encounter": {
+    "title": "Rare Encounter",
+    "url": "/artwork/rare-encounter.webp",
+    "source": "https://rare-encounter-sigma.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Rare Encounter\" at https://rare-encounter-sigma.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Rare Encounter — the daily Pokémon rarity game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "rarebit": {
+    "title": "Rarebit",
+    "url": "/artwork/rarebit.webp",
+    "source": "https://dailyplay.org/rarebit/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Rarebit\" at https://dailyplay.org/rarebit/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Rarebit — Roll a Daily Number and See How Rare It Is | DailyPlay\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "rarest": {
+    "title": "Rarest",
+    "url": "/artwork/rarest.webp",
+    "source": "https://rarest.me/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Rarest\" at https://rarest.me/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Rarest – The Daily Trivia Game Where the Rarest Answer Wins\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "rarest-answer": {
+    "title": "Rarest Answer",
+    "url": "/artwork/rarest-answer.webp",
+    "source": "https://rarestanswer.com/unlimited/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Rarest Answer\" at https://rarestanswer.com/unlimited/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Rare Answer Game Unlimited — Endless Trivia | Rarest Answer\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "read-the-world": {
+    "title": "Read the World",
+    "url": "/artwork/read-the-world.webp",
+    "source": "https://readtheworldgame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Read the World\" at https://readtheworldgame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Read the World: Daily Geography Game – Guess the Country\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "real-bird-fake-bird": {
+    "title": "Real Bird Fake Bird",
+    "url": "/artwork/real-bird-fake-bird.webp",
+    "source": "https://realbirdfakebird.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Real Bird Fake Bird\" at https://realbirdfakebird.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Real Bird Fake Bird - A Daily Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "reborder": {
+    "title": "Reborder",
+    "url": "/artwork/reborder.webp",
+    "source": "https://reborder.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Reborder\" at https://reborder.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Reborder - Daily geography game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "redactle": {
+    "title": "Redactle",
+    "url": "/artwork/redactle.webp",
+    "source": "https://redactle.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Redactle\" at https://redactle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Redactle: The Daily Wikipedia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "redline": {
+    "title": "Redline",
+    "url": "/artwork/redline.webp",
+    "source": "https://playredline.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Redline\" at https://playredline.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Redline · the daily car-trivia drive\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "redvbluefix": {
     "title": "Red vs Blue Fix",
     "url": "/artwork/redvbluefix.webp",
@@ -21466,6 +23498,22 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the actual game this repository serves at /games/redvbluefix.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "reelion": {
+    "title": "Reelion",
+    "url": "/artwork/reelion.webp",
+    "source": "https://reelion.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Reelion\" at https://reelion.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Reelion\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "references": {
+    "title": "References",
+    "url": "/artwork/references.webp",
+    "source": "https://referencesgame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"References\" at https://referencesgame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"References\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "repo": {
     "title": "R.E.P.O",
@@ -21475,6 +23523,14 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"R.E.P.O game\" in Bing Images and taking result 2; the image was checked against the catalog title \"R.E.P.O\" before use. Source page: https://wallpaperaccess.com/repo-game",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "riddler": {
+    "title": "Riddler",
+    "url": "/artwork/riddler.webp",
+    "source": "https://riddler.games/embed/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Riddler\" at https://riddler.games/embed/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Riddler – the daily climb (full screen)\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "riddleuneversityfix": {
     "title": "Riddle University Fix",
     "url": "/artwork/riddleuneversityfix.webp",
@@ -21482,6 +23538,158 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "game-asset",
     "identityEvidence": "Found by searching \"Riddle University Fix game\" in Bing Images and taking result 3; the image was checked against the catalog title \"Riddle University Fix\" before use. Source page: https://www.youtube.com/watch?v=sPlQ1rrOVcw",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
+  },
+  "road-trip": {
+    "title": "Road Trip Route",
+    "url": "/artwork/road-trip.webp",
+    "source": "https://historicplacesatlas.com/route",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Road Trip Route\" at https://historicplacesatlas.com/route in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Road Trip Route: a daily US states route puzzle | Historic Places Atlas\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "roam": {
+    "title": "Roam",
+    "url": "/artwork/roam.webp",
+    "source": "https://roamknight.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Roam\" at https://roamknight.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Roam — the daily estimation game | RoamKnight\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "roughly": {
+    "title": "Roughly",
+    "url": "/artwork/roughly.webp",
+    "source": "https://roughly.is/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Roughly\" at https://roughly.is/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"roughly. Free daily guessing games.\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "round": {
+    "title": "Round",
+    "url": "/artwork/round.webp",
+    "source": "https://puzzletheory.fun/games/round?mode=practice",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Round\" at https://puzzletheory.fun/games/round?mode=practice in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Round — free daily trivia quiz · Puzzle Theory\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "rulemiss": {
+    "title": "Rulemiss",
+    "url": "/artwork/rulemiss.webp",
+    "source": "https://webgamesdaily.com/rulemiss",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Rulemiss\" at https://webgamesdaily.com/rulemiss in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Rulemiss — daily logic trivia | WebGamesDaily\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "rumbo": {
+    "title": "Rumbo",
+    "url": "/artwork/rumbo.webp",
+    "source": "https://rumbogeo.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Rumbo\" at https://rumbogeo.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Rumbo · Guess the city of the day, a daily geography game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "scorillion": {
+    "title": "Scorillion",
+    "url": "/artwork/scorillion.webp",
+    "source": "https://scorillion.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Scorillion\" at https://scorillion.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Scorillion — Sports Krillion Trivia, Hints & Answers\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "scrandle": {
+    "title": "Scrandle",
+    "url": "/artwork/scrandle.webp",
+    "source": "https://scrandle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Scrandle\" at https://scrandle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Scrandle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "scriptle": {
+    "title": "Scriptle",
+    "url": "/artwork/scriptle.webp",
+    "source": "https://scriptle.games/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Scriptle\" at https://scriptle.games/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Scriptle · Daily faith trivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "searchle": {
+    "title": "Searchle",
+    "url": "/artwork/searchle.webp",
+    "source": "https://searchle.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Searchle\" at https://searchle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Searchle | The Daily Google Autocomplete Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "second-guess": {
+    "title": "Second Guess",
+    "url": "/artwork/second-guess.webp",
+    "source": "https://secondguess.online/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Second Guess\" at https://secondguess.online/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Second Guess: the daily gut-check game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "seldom": {
+    "title": "Seldom",
+    "url": "/artwork/seldom.webp",
+    "source": "https://www.playseldom.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Seldom\" at https://www.playseldom.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Seldom - The Daily Trivia Game Where the Rarest Answer Wins\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "semantle": {
+    "title": "Semantle",
+    "url": "/artwork/semantle.webp",
+    "source": "https://semantle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Semantle\" at https://semantle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Semantle | Daily Word Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "shople": {
+    "title": "Shople",
+    "url": "/artwork/shople.webp",
+    "source": "https://playshople.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Shople\" at https://playshople.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Shople | Daily Brand Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "sideways": {
+    "title": "Sideways",
+    "url": "/artwork/sideways.webp",
+    "source": "https://sideways.ws/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Sideways\" at https://sideways.ws/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Sideways - Daily Word Game | Right is good. Rare is better.\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "six-hunches": {
+    "title": "Six Hunches",
+    "url": "/artwork/six-hunches.webp",
+    "source": "https://sixhunches.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Six Hunches\" at https://sixhunches.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Six questions. How close can you get? · Six Hunches\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "size-it-up": {
+    "title": "Size It Up",
+    "url": "/artwork/size-it-up.webp",
+    "source": "https://playunlimited.io/size-it-up",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Size It Up\" at https://playunlimited.io/size-it-up in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Size It Up Game - Play Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "skillion": {
+    "title": "Skillion",
+    "url": "/artwork/skillion.webp",
+    "source": "https://playunlimited.io/skillion",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Skillion\" at https://playunlimited.io/skillion in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Skillion Daily Reverse Trivia Game - Play Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "skombo": {
+    "title": "Skombo",
+    "url": "/artwork/skombo.webp",
+    "source": "https://skombo.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Skombo\" at https://skombo.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Skombo: the daily guess-the-price game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "smash-hit-ripoff": {
     "title": "Smash Hit Ripoff",
@@ -21507,6 +23715,30 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Snow White game\" in Bing Images and taking result 1; the image was checked against the catalog title \"Snow White\" before use. Source page: https://disney-insight.fandom.com/wiki/Snow_White_and_the_Seven_Dwarfs_(Video_Game)",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "songduel": {
+    "title": "SongDuel",
+    "url": "/artwork/songduel.webp",
+    "source": "https://songduel.game/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"SongDuel\" at https://songduel.game/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"SongDuel: Free Guess the Song Game in 0.1 Seconds | Song Duel\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "songless-unlimited": {
+    "title": "Songless Unlimited",
+    "url": "/artwork/songless-unlimited.webp",
+    "source": "https://songlessunlimited.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Songless Unlimited\" at https://songlessunlimited.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Songless Unlimited — Guess the Song in 0.1 Seconds\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "sordit": {
+    "title": "Sordit",
+    "url": "/artwork/sordit.webp",
+    "source": "https://sordit.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Sordit\" at https://sordit.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Sordit – Daily Timeline Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "soundboard": {
     "title": "Soundboard",
     "url": "/artwork/soundboard.webp",
@@ -21514,6 +23746,62 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "owner-supplied",
     "identityEvidence": "Owner-supplied cover artwork for the Soundboard application: four arcade buttons, two red above two green.",
     "reuseEvidence": "Provided by the site owner for use as the Soundboard application thumbnail on this platform."
+  },
+  "spanzo": {
+    "title": "Spanzo",
+    "url": "/artwork/spanzo.webp",
+    "source": "https://spanzo.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Spanzo\" at https://spanzo.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Spanzo — How close can you get?\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "spawnle": {
+    "title": "Spawnle",
+    "url": "/artwork/spawnle.webp",
+    "source": "https://www.spawnle.online/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Spawnle\" at https://www.spawnle.online/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Spawnle — Guess the game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "spotle": {
+    "title": "Spotle",
+    "url": "/artwork/spotle.webp",
+    "source": "https://spotle.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Spotle\" at https://spotle.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Spotle: Music Wordle Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "squillion": {
+    "title": "Squillion",
+    "url": "/artwork/squillion.webp",
+    "source": "https://squillion.fun/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Squillion\" at https://squillion.fun/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Squillion\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "squirdle": {
+    "title": "Squirdle",
+    "url": "/artwork/squirdle.webp",
+    "source": "https://squirdle.fireblend.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Squirdle\" at https://squirdle.fireblend.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Squirdle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "star-trek-episodle": {
+    "title": "Star Trek Episodle",
+    "url": "/artwork/star-trek-episodle.webp",
+    "source": "https://tng.episodle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Star Trek Episodle\" at https://tng.episodle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"TNG: Episodle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "statduels": {
+    "title": "StatDuels",
+    "url": "/artwork/statduels.webp",
+    "source": "https://statduels.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"StatDuels\" at https://statduels.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Battle with Stats. Win with Facts. | StatDuels\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "stranded": {
     "title": "Stranded",
@@ -21523,6 +23811,22 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the game’s own start screen at https://stranded.run/embed in Chromium on 2026-12-11. The page title and visible game screen match the card title \"Stranded\".",
     "reuseEvidence": "Screenshot of the game’s own start screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "streetle": {
+    "title": "Streetle",
+    "url": "/artwork/streetle.webp",
+    "source": "https://fourthmeridiangames.com/streetle/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Streetle\" at https://fourthmeridiangames.com/streetle/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Streetle · Name the city from its streets\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "subrational": {
+    "title": "SubRational",
+    "url": "/artwork/subrational.webp",
+    "source": "https://subrational.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"SubRational\" at https://subrational.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"SubRational · the daily LLM game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "suggestions": {
     "title": "Suggestions",
     "url": "/artwork/suggestions.webp",
@@ -21530,6 +23834,38 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured the served Suggestions page showing its own heading, description and form.",
     "reuseEvidence": "Screenshot of the application as distributed by this platform, used only as its thumbnail on the same platform. Rights remain with the owner and it is removed on request."
+  },
+  "sum-break": {
+    "title": "Sum Break",
+    "url": "/artwork/sum-break.webp",
+    "source": "https://sum-break.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Sum Break\" at https://sum-break.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Sumbreak – Play Unlimited Sumbreak Puzzles Free Online\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "summit": {
+    "title": "Summit",
+    "url": "/artwork/summit.webp",
+    "source": "https://summit-eta-snowy.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Summit\" at https://summit-eta-snowy.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Summit: Daily Number Puzzle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "summle": {
+    "title": "Summle",
+    "url": "/artwork/summle.webp",
+    "source": "https://summle.net/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Summle\" at https://summle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Summle - a daily maths game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "sumplete": {
+    "title": "Sumplete",
+    "url": "/artwork/sumplete.webp",
+    "source": "https://sumplete.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Sumplete\" at https://sumplete.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Sumplete – Free Daily Number Logic Puzzle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "supremeduelistfix": {
     "title": "Supreme Duelist Fix",
@@ -21539,6 +23875,78 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the actual game this repository serves at /games/supremeduelistfix.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
   },
+  "symble": {
+    "title": "Symble",
+    "url": "/artwork/symble.webp",
+    "source": "https://www.symble.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Symble\" at https://www.symble.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Symble\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "synergyle": {
+    "title": "Synergyle",
+    "url": "/artwork/synergyle.webp",
+    "source": "https://synergyle.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Synergyle\" at https://synergyle.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Synergyle — Daily Trivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "teamsheet": {
+    "title": "Teamsheet",
+    "url": "/artwork/teamsheet.webp",
+    "source": "https://teamsheet-daily.fly.dev/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Teamsheet\" at https://teamsheet-daily.fly.dev/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Teamsheet\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "ten-spot": {
+    "title": "Ten Spot",
+    "url": "/artwork/ten-spot.webp",
+    "source": "https://tenspot.play2dgames.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Ten Spot\" at https://tenspot.play2dgames.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Ten Spot · a daily top-10 game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "tenfold": {
+    "title": "Tenfold",
+    "url": "/artwork/tenfold.webp",
+    "source": "https://tenfold-gold.vercel.app/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Tenfold\" at https://tenfold-gold.vercel.app/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"tenfold — one estimate a day\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "the-daily-atlas": {
+    "title": "The Daily Atlas",
+    "url": "/artwork/the-daily-atlas.webp",
+    "source": "https://dailyatlas.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"The Daily Atlas\" at https://dailyatlas.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"The Daily Atlas ~ daily geography quiz\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "the-game-of-knowledge": {
+    "title": "Motherlode",
+    "url": "/artwork/the-game-of-knowledge.webp",
+    "source": "https://www.knowledgegame.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Motherlode\" at https://www.knowledgegame.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Motherlode: A Free Daily Game Like Krillion and Wonderhop\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "the-painting-code": {
+    "title": "The Painting Code",
+    "url": "/artwork/the-painting-code.webp",
+    "source": "https://thepaintingcode.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"The Painting Code\" at https://thepaintingcode.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"The Painting Code — Daily Art Puzzle & Painting Guessing Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "the-spread": {
+    "title": "The Spread",
+    "url": "/artwork/the-spread.webp",
+    "source": "https://www.spreadtrivia.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"The Spread\" at https://www.spreadtrivia.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"The Spread\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "thiefpuzzle": {
     "title": "Thief Puzzle",
     "url": "/artwork/thiefpuzzle.webp",
@@ -21546,6 +23954,38 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the actual game this repository serves at /games/thiefpuzzle.html after it rendered its own screen in Chromium.",
     "reuseEvidence": "Screenshot of the game as distributed by this platform, used only as its thumbnail on the same platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "think-in-odds": {
+    "title": "Think in Odds",
+    "url": "/artwork/think-in-odds.webp",
+    "source": "https://thinkinodds.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Think in Odds\" at https://thinkinodds.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Think in Odds — A daily probability puzzle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "think-rarer": {
+    "title": "Think Rarer",
+    "url": "/artwork/think-rarer.webp",
+    "source": "https://thinkrarer.com/unlimited",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Think Rarer\" at https://thinkrarer.com/unlimited in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Krillion Unlimited Alternative — Free, No Daily Limit · Think Rarer\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "thrice": {
+    "title": "Thrice",
+    "url": "/artwork/thrice.webp",
+    "source": "https://thrice.geekswhodrink.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Thrice\" at https://thrice.geekswhodrink.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Thrice\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "time-clocker": {
+    "title": "Time Clocker",
+    "url": "/artwork/time-clocker.webp",
+    "source": "https://timeclocker.io/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Time Clocker\" at https://timeclocker.io/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Time Clocker\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "time-shooter-3": {
     "title": "Time Shooter 3: SWAT",
@@ -21555,6 +23995,102 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Time Shooter 3: SWAT game\" in Bing Images and taking result 1; the image was checked against the catalog title \"Time Shooter 3: SWAT\" before use. Source page: https://minigamesville.com/game/time-shooter-3-swat/",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "timeline-quiz": {
+    "title": "Timeline Quiz",
+    "url": "/artwork/timeline-quiz.webp",
+    "source": "https://timelinequiz.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Timeline Quiz\" at https://timelinequiz.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Timeline Quiz - Test Your Historical Knowledge\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "tipoff": {
+    "title": "Tipoff",
+    "url": "/artwork/tipoff.webp",
+    "source": "https://playtipoff.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Tipoff\" at https://playtipoff.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Tipoff: The Daily Sports Game · Guess the Photo\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "topple": {
+    "title": "Topple",
+    "url": "/artwork/topple.webp",
+    "source": "https://topple.fun/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Topple\" at https://topple.fun/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Topple\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "tower-of-questions": {
+    "title": "Tower of Questions",
+    "url": "/artwork/tower-of-questions.webp",
+    "source": "https://towerofquestions.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Tower of Questions\" at https://towerofquestions.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Tower of Questions — Daily Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "travle": {
+    "title": "Travle",
+    "url": "/artwork/travle.webp",
+    "source": "https://travle.earth/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Travle\" at https://travle.earth/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"travle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "trionine": {
+    "title": "TrioNine",
+    "url": "/artwork/trionine.webp",
+    "source": "https://trionine.day/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"TrioNine\" at https://trionine.day/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily 3×3 Connections — Free Nine Word Puzzle | TrioNine\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "trivia-blitz": {
+    "title": "Trivia Blitz",
+    "url": "/artwork/trivia-blitz.webp",
+    "source": "https://gotrivia.org/trivia",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Trivia Blitz\" at https://gotrivia.org/trivia in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Trivia — GoTrivia — GoTrivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "trivia-gauntlet": {
+    "title": "Trivia Gauntlet",
+    "url": "/artwork/trivia-gauntlet.webp",
+    "source": "https://trivia-gauntlet.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Trivia Gauntlet\" at https://trivia-gauntlet.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Trivia Gauntlet - Daily Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "triviaedge": {
+    "title": "TriviaEdge Daily",
+    "url": "/artwork/triviaedge.webp",
+    "source": "https://triviaedge.com/daily/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"TriviaEdge Daily\" at https://triviaedge.com/daily/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily Trivia Challenge | TriviaEdge\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "uncommon-trivia": {
+    "title": "Uncommon Trivia",
+    "url": "/artwork/uncommon-trivia.webp",
+    "source": "https://uncommontrivia.com/unlimited",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Uncommon Trivia\" at https://uncommontrivia.com/unlimited in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Unlimited Mode · Uncommon Trivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "undercut": {
+    "title": "Undercut",
+    "url": "/artwork/undercut.webp",
+    "source": "https://rishanrastogi.github.io/undercut-daily/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Undercut\" at https://rishanrastogi.github.io/undercut-daily/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Undercut\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "unicorner": {
+    "title": "Unicorner",
+    "url": "/artwork/unicorner.webp",
+    "source": "https://unicornergame.lol/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Unicorner\" at https://unicornergame.lol/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Unicorner: Daily Football Trivia Game & Football Quiz\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "unownking": {
     "title": "Unown King",
     "url": "/artwork/unownking.webp",
@@ -21562,6 +24098,86 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "game-asset",
     "identityEvidence": "Found by searching \"Unown King game\" in Bing Images and taking result 1; the image was checked against the catalog title \"Unown King\" before use. Source page: https://thegamesdb.net/game.php?id=133541",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
+  },
+  "vct-krillion": {
+    "title": "VCT Krillion",
+    "url": "/artwork/vct-krillion.webp",
+    "source": "https://playunlimited.io/vct-krillion",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"VCT Krillion\" at https://playunlimited.io/vct-krillion in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"VCT Krillion - Play Valorant Krillion Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "vexle": {
+    "title": "Vexle",
+    "url": "/artwork/vexle.webp",
+    "source": "https://vexle.org/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Vexle\" at https://vexle.org/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Vexle - Flag Drawing Game | Draw the Daily Flag From Memory\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "weddle": {
+    "title": "Weddle",
+    "url": "/artwork/weddle.webp",
+    "source": "https://www.weddlegame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Weddle\" at https://www.weddlegame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Weddle - NFL Wordle\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "whentaken": {
+    "title": "WhenTaken",
+    "url": "/artwork/whentaken.webp",
+    "source": "https://whentaken.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"WhenTaken\" at https://whentaken.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"WhenTaken\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "wheretaken": {
+    "title": "WhereTaken",
+    "url": "/artwork/wheretaken.webp",
+    "source": "https://wheretaken.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"WhereTaken\" at https://wheretaken.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"WhereTaken\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "whither": {
+    "title": "Whither",
+    "url": "/artwork/whither.webp",
+    "source": "https://playwhither.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Whither\" at https://playwhither.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Whither - The Daily Trivia Game Where You Answer by Letter\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "who-are-ya": {
+    "title": "Who Are Ya",
+    "url": "/artwork/who-are-ya.webp",
+    "source": "https://playfootball.games/who-are-ya/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Who Are Ya\" at https://playfootball.games/who-are-ya/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Who Are Ya? - Soccer Quiz\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "who-what-where": {
+    "title": "Who? What? Where?",
+    "url": "/artwork/who-what-where.webp",
+    "source": "https://playwhowhatwheregame.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Who? What? Where?\" at https://playwhowhatwheregame.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Who? What? Where?\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "whos-more-famous": {
+    "title": "Who's More Famous",
+    "url": "/artwork/whos-more-famous.webp",
+    "source": "https://whosmorefamous.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Who's More Famous\" at https://whosmorefamous.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Who's More Famous? Higher or Lower with Google Searches\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "wikitrivia": {
+    "title": "Wikitrivia",
+    "url": "/artwork/wikitrivia.webp",
+    "source": "https://wikitrivia.tomjwatson.com/play/all",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Wikitrivia\" at https://wikitrivia.tomjwatson.com/play/all in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"All | Wikitrivia\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "winterolympics": {
     "title": "Winter Olympics",
@@ -21579,6 +24195,54 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Found by searching \"Wolf Child game\" in Bing Images and taking result 2; the image was checked against the catalog title \"Wolf Child\" before use. Source page: https://gamesdb.launchbox-app.com/games/images/24659-wolfchild",
     "reuseEvidence": "Artwork of this title obtained through an independent internet image search and shown only as its thumbnail on this platform; no license is claimed. Rights remain with the game's owner and the image is removed on request."
   },
+  "word-salad": {
+    "title": "Word Salad",
+    "url": "/artwork/word-salad.webp",
+    "source": "https://wordsalad.online/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Word Salad\" at https://wordsalad.online/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Word Salad\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "words-ago": {
+    "title": "Words Ago",
+    "url": "/artwork/words-ago.webp",
+    "source": "https://wordsago.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Words Ago\" at https://wordsago.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Words Ago: The Daily Word History Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "world-warp": {
+    "title": "World Warp",
+    "url": "/artwork/world-warp.webp",
+    "source": "https://playunlimited.io/world-warp",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"World Warp\" at https://playunlimited.io/world-warp in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"World Warp Geography Game - Play Unlimited\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "worldguessr": {
+    "title": "WorldGuessr",
+    "url": "/artwork/worldguessr.webp",
+    "source": "https://www.worldguessr.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"WorldGuessr\" at https://www.worldguessr.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"WorldGuessr - Play GeoGuessr for free\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "wormillion": {
+    "title": "Wormillion",
+    "url": "/artwork/wormillion.webp",
+    "source": "https://wormillion.net/play/endless",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Wormillion\" at https://wormillion.net/play/endless in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Play endless geography games | Wormillion\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "yearbook": {
+    "title": "Yearbook",
+    "url": "/artwork/yearbook.webp",
+    "source": "https://yearbook.hindsightgames.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Yearbook\" at https://yearbook.hindsightgames.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Yearbook: Daily Guess the Year Trivia Game\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
   "youtube": {
     "title": "YouTube",
     "url": "/artwork/youtube.webp",
@@ -21586,5 +24250,21 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "type": "official-icon",
     "identityEvidence": "Official YouTube logo served by youtube.com itself at https://www.youtube.com/img/desktop/yt_1200.png; the app card is the official youtube-nocookie embed.",
     "reuseEvidence": "Brand logo published by YouTube for its own service and used only to identify that service on this platform. Rights remain with the owner and it is removed on request."
+  },
+  "zebra-krillion": {
+    "title": "Zebra Krillion",
+    "url": "/artwork/zebra-krillion.webp",
+    "source": "https://zebrakrillion.com/unlimited",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"Zebra Krillion\" at https://zebrakrillion.com/unlimited in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Zebra Krillion Unlimited – Medical Trivia Practice\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
+  },
+  "zomzam": {
+    "title": "ZomZam",
+    "url": "/artwork/zomzam.webp",
+    "source": "https://zomzam.com/",
+    "type": "gameplay-screenshot",
+    "identityEvidence": "Captured from the game's own play page for \"ZomZam\" at https://zomzam.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Rare Answer Game — Name Things, Score by Rarity | ZomZam\".",
+    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   }
 };

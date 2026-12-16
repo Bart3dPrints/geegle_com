@@ -306,9 +306,21 @@ export function GameInfoMenu({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
+        {game.description && (
+          <p className="mb-3 text-xs leading-relaxed text-[var(--geegle-text)]" data-card-description>
+            {game.description}
+          </p>
+        )}
+
         {/* Destination and attribution belong here, not over the running
             application: the player shows only EXIT and FULLSCREEN. */}
         <div className="mb-3 space-y-0.5 text-[11px] leading-snug text-[var(--geegle-muted)]" data-card-provenance>
+          {game.modes && game.modes.length > 0 && (
+            <p data-card-modes>
+              <span className="font-medium text-[var(--geegle-text)]">Modes: </span>
+              {game.modes.join(' · ')}
+            </p>
+          )}
           <p className="break-all" data-card-destination>
             <span className="font-medium text-[var(--geegle-text)]">Destination: </span>
             {destinationText(game)}

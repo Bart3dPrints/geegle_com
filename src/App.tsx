@@ -15,9 +15,10 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { GameEntry, ThemePreference } from './types';
+import type { Category, GameEntry, ThemePreference } from './types';
 import { legacyCatalog } from './data/catalog';
-import { EMBED_GAME_ENTRIES, GUST_ENTRIES } from './data/external';
+import { GUST_ENTRIES, TRIVIA_CORE_ENTRIES } from './data/external';
+import { TRIVIA_GUST_ENTRIES } from './data/triviaGames';
 import { useAuth } from './hooks/useAuth';
 import {
   toggleFavorite,
@@ -146,7 +147,7 @@ import { isBundledExternalApp, isRemoteExternal } from './lib/externalFrame';
 import { DEFAULT_APPEARANCE, readCachedAppearance, type LandingAppearance } from './landing/appearance';
 import type { CloudSaveHandle } from './lib/cloudSaves';
 import { searchIndex } from './lib/search';
-import { appIndex, gameIndex, warmCatalogIndexes } from './lib/catalogSearchIndex';
+import { appIndex, gameIndex, triviaIndex, warmCatalogIndexes } from './lib/catalogSearchIndex';
 const AdvancedFilters = deferred(
   lazy(() => import('./components/AdvancedFilters').then((module) => ({ default: module.AdvancedFilters }))),
 );
@@ -237,7 +238,6 @@ const APPS: GameEntry[] = [
     source: 'Official YouTube privacy-enhanced embed (youtube-nocookie.com)',
   },
   ...GUST_ENTRIES,
-  ...EMBED_GAME_ENTRIES,
   {
     id: 'suggestions',
     title: 'Feedback',
@@ -256,14 +256,47 @@ const APPS: GameEntry[] = [
   },
 ];
 
-// One card per application: the GUST-launched cards are the only Everythingle,
-// Krillion and Krillion Backup entries, and GUST Browser has its own card.
+// One card per application: Everythingle, YouTube, Feedback and Code Editor.
+// Trivia and knowledge games live in their own Trivia Games grid below.
 const APPS_GRID = [...APPS];
 
-// A catalogue row and its curated app row share one id. The catalogue row owns
-// the local artwork, launch path and stable id; the curated row supplies the
+// All trivia cards: the original ten GUST/dedicated launchers plus the
+// verified GUST trivia catalog. The grid and search are alphabetical.
+const TRIVIA_ENTRIES: GameEntry[] = [...TRIVIA_CORE_ENTRIES, ...TRIVIA_GUST_ENTRIES];
+const TRIVIA_GRID = [...TRIVIA_ENTRIES].sort((a, b) =>
+  a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }),
+);
+const TRIVIA_CATEGORY_KEYS: Category[] = [
+  'trivia',
+  'history',
+  'geography',
+  'movies',
+  'music',
+  'sports',
+  'gaming',
+  'anime',
+  'pokemon',
+  'food',
+  'math',
+  'word',
+  'science',
+  'estimation',
+  'medical',
+  'art',
+  'literature',
+  'puzzle',
+  'casual',
+  'party',
+  'multiplayer',
+];
+const TRIVIA_CATEGORIES = TRIVIA_CATEGORY_KEYS
+  .filter((key) => TRIVIA_GRID.some((entry) => entry.categories.includes(key)))
+  .map((key) => ({ key, label: CATEGORIES.find((entry) => entry.key === key)?.label ?? key }));
+
+// A catalogue row and its curated row share one id. The catalogue row owns the
+// local artwork, launch path and stable id; the curated row supplies the
 // provenance (source and description) that the player no longer displays.
-const CURATED_BY_ID = new Map(APPS_GRID.map((entry) => [entry.id, entry]));
+const CURATED_BY_ID = new Map([...APPS_GRID, ...TRIVIA_GRID].map((entry) => [entry.id, entry]));
 function withCuratedProvenance(entry: GameEntry): GameEntry {
   const curated = CURATED_BY_ID.get(entry.id);
   if (!curated) return entry;
@@ -278,19 +311,30 @@ function withCuratedProvenance(entry: GameEntry): GameEntry {
 // The Games grid already carries both Krillion titles from the catalogue
 // (clkrillion, clkrillion-backup), so they are not added a second time.
 const GAME_ENTRIES = legacyCatalog.map(withCuratedProvenance);
-// Curated Apps entries win when an ID also exists in the legacy catalogue;
-// this keeps thumbnails/descriptions without creating a second search card.
-const SEARCHABLE = [...new Map([...APPS_GRID, ...legacyCatalog].map((entry) => [entry.id, entry])).values()]
+// Curated Apps and Trivia entries win when an ID also exists in the legacy
+// catalogue; this keeps thumbnails/descriptions without creating a second
+// search card.
+const SEARCHABLE = [...new Map([...APPS_GRID, ...TRIVIA_GRID, ...legacyCatalog].map((entry) => [entry.id, entry])).values()]
   .map(withCuratedProvenance);
 // Two hot paths resolve a game by id: the recently-played list and the
 // collections panel. A linear find over ~2,700 entries per row is measurable
 // work on a low-end machine, so the index is built once.
 const SEARCHABLE_BY_ID = new Map(SEARCHABLE.map((game) => [game.id, game]));
 
-type Tab = 'games' | 'apps' | 'proxies' | 'friends' | 'notifications' | 'chat';
+type Tab = 'games' | 'trivia' | 'apps' | 'proxies' | 'friends' | 'notifications' | 'chat';
 
-// Notifications sits immediately to the left of Chat.
-const TABS: Tab[] = ['games', 'apps', 'proxies', 'friends', 'notifications', 'chat'];
+// Notifications sits immediately to the left of Chat. Trivia Games follows the
+// main Games catalog; actual applications stay under Apps.
+const TABS: Tab[] = ['games', 'trivia', 'apps', 'proxies', 'friends', 'notifications', 'chat'];
+const TAB_LABELS: Record<Tab, string> = {
+  games: 'Games',
+  trivia: 'Trivia Games',
+  apps: 'Apps',
+  proxies: 'Proxies',
+  friends: 'Friends',
+  notifications: 'Notifications',
+  chat: 'Chat',
+};
 
 function prefersDark(): boolean {
   try {
@@ -345,6 +389,8 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const [category, setCategory] = useState('all');
+  const [triviaCategory, setTriviaCategory] = useState<Category | 'all'>('all');
+  const [triviaSort, setTriviaSort] = useState<'az' | 'za'>('az');
   const [filters, setFilters] = useState<AdvancedFilterState>(EMPTY_FILTERS);
   const [filtersOpen, setFiltersOpen] = useState(false);
   // Personal nicknames belong to the signed-in account and only feed that
@@ -1199,6 +1245,7 @@ export default function App() {
     [nicknames],
   );
   const appSearchIndex = useCallback(() => appIndex(APPS_GRID, nicknames), [nicknames]);
+  const triviaSearchIndex = useCallback(() => triviaIndex(TRIVIA_GRID, nicknames), [nicknames]);
 
   // Warm both indexes as separate idle tasks once the library is on screen.
   useEffect(() => {
@@ -1257,6 +1304,20 @@ export default function App() {
       : APPS_GRID),
     [searchQuery, appSearchIndex]
   );
+
+  const filteredTrivia = useMemo(() => {
+    const base = searchQuery
+      ? searchIndex(triviaSearchIndex(), searchQuery, TRIVIA_GRID.length).map((result) => result.entry)
+      : TRIVIA_GRID;
+    const byCategory = triviaCategory === 'all'
+      ? base
+      : base.filter((entry) => entry.categories.includes(triviaCategory));
+    return [...byCategory].sort((a, b) =>
+      triviaSort === 'az'
+        ? a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })
+        : b.title.localeCompare(a.title, 'en', { sensitivity: 'base' }),
+    );
+  }, [searchQuery, triviaCategory, triviaSort, triviaSearchIndex]);
 
   const filteredProxies = useMemo(() => {
     const term = searchQuery.trim().toLowerCase();
@@ -1798,7 +1859,7 @@ export default function App() {
                   setActiveProxy(null);
                 }}
               >
-                {t}
+                {TAB_LABELS[t]}
                 {t === 'chat' && unread.privateUnread > 0 && (
                   <span
                     className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--geegle-accent)] px-1 text-[10px] font-semibold leading-none text-[var(--geegle-accent-ink)]"
@@ -2294,6 +2355,64 @@ export default function App() {
               reduceAnimations={!rendering.animations}
               overscanCards={rendering.overscanCards}
             />
+          </>
+        )}
+
+        {tab === 'trivia' && contentReady && (
+          <>
+            <div className="mb-4">
+              <h2 className="text-lg font-semibold">Trivia Games</h2>
+              <p className="mt-1 text-sm text-[var(--geegle-muted)]">
+                Free browser trivia, guessing and daily puzzle games from the GUST catalog. Showing{' '}
+                {filteredTrivia.length} of {TRIVIA_GRID.length} games.
+              </p>
+            </div>
+            <div className="mb-4 flex flex-wrap gap-1.5" role="tablist" aria-label="Trivia categories">
+              <button
+                role="tab"
+                aria-selected={triviaCategory === 'all'}
+                className={triviaCategory === 'all' ? 'chip-active' : 'chip'}
+                onClick={() => setTriviaCategory('all')}
+              >
+                All
+              </button>
+              {TRIVIA_CATEGORIES.map((entry) => (
+                <button
+                  key={entry.key}
+                  role="tab"
+                  aria-selected={triviaCategory === entry.key}
+                  className={triviaCategory === entry.key ? 'chip-active' : 'chip'}
+                  onClick={() => setTriviaCategory(entry.key)}
+                >
+                  {entry.label}
+                </button>
+              ))}
+            </div>
+            {filteredTrivia.length > 0 ? (
+              <AppsGrid
+                apps={filteredTrivia}
+                sectionLabel="Trivia Games"
+                sortOrder={triviaSort}
+                onToggleSort={() => setTriviaSort((current) => (current === 'az' ? 'za' : 'az'))}
+                view={custom.prefs.appsView}
+                size={custom.prefs.appsSize}
+                favorites={favorites}
+                nicknames={custom.nicknames}
+                ratings={custom.ratings}
+                infoFor={custom.infoFor}
+                onLaunch={launch}
+                onToggleFavorite={toggleFav}
+                prioritizeArtwork={rendering.prioritizeVisibleArtwork}
+                reduceAnimations={!rendering.animations}
+                onView={custom.setAppsView}
+                onSize={custom.setAppsSize}
+              />
+            ) : (
+              <div className="card p-8 text-center">
+                <h3 className="mb-1 text-base font-semibold">No trivia games found</h3>
+                <p className="text-sm text-[var(--geegle-muted)]">Try a different search or category.</p>
+              </div>
+            )}
           </>
         )}
 

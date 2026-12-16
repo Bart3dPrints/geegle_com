@@ -24,6 +24,11 @@ export interface AppsGridProps {
   reduceAnimations: boolean;
   onView: (view: CardView) => void;
   onSize: (size: CardSize) => void;
+  /** Section label; defaults to Apps so existing screens and queries stay put. */
+  sectionLabel?: string;
+  /** Optional alphabetical direction and toggle for the Trivia Games grid. */
+  sortOrder?: 'az' | 'za';
+  onToggleSort?: () => void;
 }
 
 export function AppsGrid({
@@ -40,9 +45,12 @@ export function AppsGrid({
   reduceAnimations,
   onView,
   onSize,
+  sectionLabel = 'Apps',
+  sortOrder,
+  onToggleSort,
 }: AppsGridProps) {
   return (
-    <section aria-label="Apps">
+    <section aria-label={sectionLabel}>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-0.5 rounded-md border border-[var(--geegle-border)] p-0.5" role="group" aria-label="Applications view">
           {(['grid', 'list'] as CardView[]).map((value) => (
@@ -70,6 +78,16 @@ export function AppsGrid({
             </button>
           ))}
         </div>
+        {onToggleSort && (
+          <button
+            type="button"
+            className="rounded-md border border-[var(--geegle-border)] px-2 py-1 text-xs font-medium hover:bg-[var(--geegle-elevated)]"
+            aria-label={`Sort ${sortOrder === 'za' ? 'Z to A' : 'A to Z'}`}
+            onClick={onToggleSort}
+          >
+            Sort: {sortOrder === 'za' ? 'Z–A' : 'A–Z'}
+          </button>
+        )}
       </div>
       <div
         className={
