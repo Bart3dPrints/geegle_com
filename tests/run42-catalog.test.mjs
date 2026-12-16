@@ -9,17 +9,18 @@ const external = readFileSync('src/data/external.ts', 'utf8');
 const proxies = readFileSync('src/data/proxies.ts', 'utf8');
 const apps = readFileSync('src/App.tsx', 'utf8');
 
-test('one card per application: Everythingle, Krillion and Krillion Backup', () => {
+test('one card per application: Everythingle, Krillionverse, Krillion and Krillion Unlimited', () => {
   for (const [id, title, path] of [
     ['everythingle', 'Everythingle', '/apps/gust/everythingle.html'],
-    ['clkrillion', 'Krillion', 'https://krillion.cc/embed/'],
-    ['clkrillion-backup', 'Krillion Backup', '/apps/gust/krillion-backup.html'],
+    ['krillionverse', 'Krillionverse', 'https://krillionverse.com/games'],
+    ['clkrillion', 'Krillion', '/apps/gust/trivia.html?game=clkrillion'],
+    ['clkrillion-backup', 'Krillion Unlimited', '/apps/gust/trivia.html?game=clkrillion-backup'],
   ]) {
     assert.equal((external.match(new RegExp(`id: '${id}'`, 'g')) ?? []).length, 1, id);
     assert.match(external, new RegExp(`title: '${title}'`), title);
-    assert.match(external, new RegExp(`path: '${path.replaceAll('/', '\\/')}'`), path);
+    assert.match(external, new RegExp(`path: '${path.replaceAll('/', '\\/').replaceAll('?', '\\?')}'`), path);
   }
-  assert.doesNotMatch(external, /title: 'Krillion \(Backup\)'/);
+  assert.doesNotMatch(external, /title: 'Krillion \(Backup\)'|title: 'Krillion Backup'/);
   assert.doesNotMatch(external, /title: 'Everythingle via GUST'/);
 });
 
@@ -89,11 +90,12 @@ test('all four cards have distinct artwork on disk', () => {
   assert.ok(existsSync('public/artwork/gust.jpg'), 'GUST Browser artwork');
   for (const [id, thumb] of [
     ['everythingle', '/artwork/everythingle.webp'],
+    ['krillionverse', '/artwork/krillionverse.webp'],
     ['clkrillion', '/artwork/clkrillion.webp'],
     ['clkrillion-backup', '/artwork/clkrillion-backup.webp'],
   ]) {
     assert.ok(existsSync(`public${thumb}`), thumb);
     assert.match(external, new RegExp(`id: '${id}'[\\s\\S]*?thumb: '${thumb.replaceAll('/', '\\/')}'`), id);
   }
-  assert.equal(new Set(['/artwork/gust.jpg', '/artwork/everythingle.webp', '/artwork/clkrillion.webp', '/artwork/clkrillion-backup.webp']).size, 4);
+  assert.equal(new Set(['/artwork/gust.jpg', '/artwork/everythingle.webp', '/artwork/krillionverse.webp', '/artwork/clkrillion.webp', '/artwork/clkrillion-backup.webp']).size, 5);
 });

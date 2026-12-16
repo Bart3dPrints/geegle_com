@@ -489,7 +489,7 @@
  },
  {
   "id": "minecraftle-random",
-  "title": "Minecraftle Random",
+  "title": "Minecraftle",
   "url": "https://minecraftle.zachmanson.com/?random=true",
   "categories": [
    "trivia",
@@ -499,10 +499,12 @@
   "modes": [
    "Random"
   ],
-  "description": "A random Minecraft word-guessing game: guess the Minecraft item from property clues and partial reveals.",
+  "description": "A free Minecraft word-guessing game: guess the hidden Minecraft item from property clues and letter reveals, with random puzzles.",
   "aliases": [
-   "minecraftle.zachmanson.com",
-   "minecraftle"
+   "minecraftle",
+   "minecraftle random",
+   "minecraftle daily",
+   "minecraftle.zachmanson.com"
   ],
   "probe": {
    "ok": true,
@@ -1651,7 +1653,8 @@
    "estimation"
   ],
   "modes": [
-   "Free Play"
+   "Free Play",
+   "Unlimited"
   ],
   "description": "The autocomplete guessing game: guess how Google completes a search and earn points for popular answers.",
   "aliases": [
@@ -1663,7 +1666,8 @@
    "seconds": 12.5,
    "pageTitle": "Google Feud | How does Google autocomplete this search?",
    "checkedOn": "2026-12-16"
-  }
+  },
+  "direct": true
  },
  {
   "id": "searchle",
@@ -7791,5 +7795,387 @@
    "pageTitle": "Symble",
    "checkedOn": "2026-12-16"
   }
+ },
+ {
+  "id": "perceptle",
+  "title": "Perceptle",
+  "url": "https://perceptle.com/",
+  "categories": [
+   "trivia",
+   "estimation",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily",
+   "Archive"
+  ],
+  "description": "Five quick perception tests: count dots, track motion, match an angle, keep a beat and split a line. Play the daily set, past puzzles or unlimited rounds.",
+  "aliases": [
+   "perceptle.com",
+   "daily perception test",
+   "perception game"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Perceptle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "farflung",
+  "title": "Farflung",
+  "url": "https://farflung.game/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily",
+   "Practice",
+   "Archive"
+  ],
+  "description": "Five daily geography prompts: drop a pin on any country that fits, and rarer answers carry you farther. Includes an archive and untimed practice.",
+  "aliases": [
+   "farflung.game",
+   "farflung daily expedition",
+   "rare answer geography"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Farflung Geography Game - Play the Daily Map Quiz",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "wonderhop",
+  "title": "Wonderhop",
+  "url": "https://wonderhop.io/",
+  "categories": [
+   "trivia",
+   "party"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "A free daily survey game with four modes: name the most common answer in Sky, the rarest in Abyss, the oldest in Past and the newest in Future. Unlimited play needs the paid Hop Pass.",
+  "aliases": [
+   "wonderhop.io",
+   "sky abyss past future",
+   "survey trivia"
+  ],
+  "direct": true,
+  "probe": {
+   "ok": true,
+   "pageTitle": "Wonderhop · Daily trivia: guess the most common answer",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "scale-of-things",
+  "title": "Scale of Things",
+  "url": "https://everythingle.com/games/scale-of-things",
+  "categories": [
+   "trivia",
+   "estimation",
+   "science"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Stretch a mystery silhouette to its true size next to a known object across five rounds. Animals, landmarks, planets and countries; free and unlimited.",
+  "aliases": [
+   "scale of things",
+   "size comparison game",
+   "everythingle scale of things"
+  ],
+  "direct": true,
+  "probe": {
+   "ok": true,
+   "pageTitle": "Scale of Things – Size Comparison Game, Guess How Big Things Are",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "wordle",
+  "title": "Wordle",
+  "url": "https://www.nytimes.com/games/wordle/index.html",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "The New York Times daily word game: guess the five-letter word in six tries. One free puzzle each day; archive play needs a subscription.",
+  "aliases": [
+   "nyt wordle",
+   "wordle nyt",
+   "daily word game"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Wordle — The New York Times",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "connections",
+  "title": "Connections",
+  "url": "https://www.nytimes.com/games/connections",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "The New York Times daily word-grouping puzzle: sort 16 words into four groups of four. One free puzzle each day; archive and bonus play need a subscription.",
+  "aliases": [
+   "nyt connections",
+   "connections game",
+   "word connections"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Connections — The New York Times",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "contexto",
+  "title": "Contexto",
+  "url": "https://contexto.me/en/unlimited",
+  "categories": [
+   "trivia",
+   "word"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily",
+   "Archive"
+  ],
+  "description": "Find the secret word by semantic similarity: every guess gets a rank showing how close it is in meaning. Free daily, random unlimited and previous puzzles.",
+  "aliases": [
+   "contexto.me",
+   "semantic word game",
+   "contexto unlimited"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Contexto",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "worldle",
+  "title": "Worldle",
+  "url": "https://worldle.teuteuf.fr/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "Guess the country from its silhouette in six tries, with distance and direction clues. Free daily puzzle and practice mode; the archive needs a paid pass. Close the publisher notice with X to play.",
+  "aliases": [
+   "worldle.teuteuf.fr",
+   "guess the country shape",
+   "teuteuf worldle"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Guess the Country",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "timeguessr",
+  "title": "TimeGuessr",
+  "url": "https://timeguessr.com/game-settings",
+  "categories": [
+   "trivia",
+   "history",
+   "geography"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Guess where and when historic photos were taken. Play free random rounds with no timer or the daily challenge; choose Continue in this embed if the site notice appears.",
+  "aliases": [
+   "timeguessr.com",
+   "guess the year and place",
+   "history photo game"
+  ],
+  "direct": true,
+  "probe": {
+   "ok": true,
+   "pageTitle": "TimeGuessr - Play",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "globle",
+  "title": "Globle",
+  "url": "https://globle-game.com/game",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Find the daily mystery country on a globe: every guess glows hotter or colder to show how close you are. Free with unlimited guesses in the daily game.",
+  "aliases": [
+   "globle-game.com",
+   "globle game",
+   "mystery country globe"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Globle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "flagle",
+  "title": "Flagle",
+  "url": "https://flagle.io/",
+  "categories": [
+   "trivia",
+   "geography"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Guess the daily country flag in six tries; each guess uncovers matching tiles and shows distance and direction. Close the publisher notice with X to play.",
+  "aliases": [
+   "flagle.io",
+   "guess the flag",
+   "teuteuf flagle"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Flagle - The Daily Flag Guessing Game",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "sporcle",
+  "title": "Sporcle",
+  "url": "https://www.sporcle.com/games/random.php?t=trivia",
+  "categories": [
+   "trivia",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Random",
+   "Free Play"
+  ],
+  "description": "Sporcle's random trivia quiz: play thousands of free community quizzes across every topic, as often as you like.",
+  "aliases": [
+   "sporcle.com",
+   "random trivia quiz",
+   "trivia quizzes"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Sporcle | Play Fun Trivia Quizzes on Every Topic",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "quordle",
+  "title": "Quordle",
+  "url": "https://www.merriam-webster.com/games/quordle/",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily"
+  ],
+  "description": "Merriam-Webster's Quordle: solve four Wordle-style words at once in nine guesses, with Classic, Extreme, Chill, Sequence, Rescue and weekly variants.",
+  "aliases": [
+   "merriam-webster quordle",
+   "four word wordle",
+   "quordle game"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Quordle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "octordle",
+  "title": "Octordle",
+  "url": "https://www.merriam-webster.com/games/octordle/",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Daily",
+   "Practice"
+  ],
+  "description": "Octordle: solve eight Wordle-style words at once, with a free daily puzzle and extra Practice rounds.",
+  "aliases": [
+   "merriam-webster octordle",
+   "eight word wordle",
+   "octordle game"
+  ],
+  "probe": {
+   "ok": true,
+   "pageTitle": "Octordle",
+   "checkedOn": "2026-12-16"
+  }
+ },
+ {
+  "id": "clkrillion",
+  "title": "Krillion",
+  "url": "https://krillion.cc/embed/",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Official Krillion rare-answer game with daily and unlimited dives.",
+  "aliases": [
+   "krillion.cc"
+  ],
+  "launcherOnly": true
+ },
+ {
+  "id": "clkrillion-backup",
+  "title": "Krillion Unlimited",
+  "url": "https://krillionunlimited.org/",
+  "categories": [
+   "trivia",
+   "word",
+   "puzzle"
+  ],
+  "modes": [
+   "Unlimited",
+   "Daily"
+  ],
+  "description": "Fan-made Krillion Unlimited rare-answer game with daily and endless play.",
+  "aliases": [
+   "krillionunlimited.org"
+  ],
+  "launcherOnly": true
  }
 ]
