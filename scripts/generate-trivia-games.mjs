@@ -39,6 +39,8 @@ for (const entry of entries) {
   if (!entry.title || !entry.description || !Array.isArray(entry.categories) || !Array.isArray(entry.modes)) {
     throw new Error(`${entry.id}: missing required fields`);
   }
+  if (entry.direct !== undefined && typeof entry.direct !== 'boolean') throw new Error(`${entry.id}: direct must be a boolean`);
+  if (entry.launcherOnly !== undefined && typeof entry.launcherOnly !== 'boolean') throw new Error(`${entry.id}: launcherOnly must be a boolean`);
   for (const category of entry.categories) if (!CATEGORIES.has(category)) throw new Error(`${entry.id}: unknown category ${category}`);
   for (const mode of entry.modes) if (!MODES.has(mode)) throw new Error(`${entry.id}: unknown mode ${mode}`);
   if (!Array.isArray(entry.aliases)) entry.aliases = [];
@@ -58,33 +60,42 @@ const lines = [
   '',
   '/**',
   ' * Verified Trivia Games entries added by the Run 17 GUST catalog expansion.',
-  ' * Every card launches /apps/gust/trivia.html?game=<id>, whose embedded',
-  ' * allowlist maps the id to the official game URL (never a directory page).',
+  ' * Each card launches either the shared GUST trivia launcher',
+  ' * (/apps/gust/trivia.html?game=<id>, whose embedded allowlist maps the id',
+  ' * to the official game URL) or, when a site cannot run through GUST, the',
+  ' * official game URL directly in the app player (entry.direct).',
   ' */',
   'export const TRIVIA_GUST_ENTRIES: GameEntry[] = [',
 ];
 for (const entry of entries) {
+  if (entry.launcherOnly) continue;
+  const launchPath = entry.direct ? entry.url : `/apps/gust/trivia.html?game=${entry.id}`;
+  const launchSource = entry.direct
+    ? `Official game page (${entry.url}) loaded directly in the app player; this site does not run through the GUST proxy`
+    : `Official game page (${entry.url}) through the shared GUST trivia launcher (/apps/gust/trivia.html?game=${entry.id})`;
   lines.push('  {');
   lines.push(`    id: ${q(entry.id)},`);
   lines.push(`    title: ${q(entry.title)},`);
-  lines.push(`    path: ${q(`/apps/gust/trivia.html?game=${entry.id}`)},`);
+  lines.push(`    path: ${q(launchPath)},`);
   lines.push(`    categories: [${entry.categories.map(q).join(', ')}],`);
   lines.push(`    modes: [${entry.modes.map(q).join(', ')}],`);
   lines.push("    kind: 'game',");
   lines.push(`    aliases: [${entry.aliases.map(q).join(', ')}],`);
   lines.push(`    thumb: ${q(`/artwork/${entry.id}.webp`)},`);
-  lines.push(
-    `    source: ${q(
-      `Official game page (${entry.url}) through the shared GUST trivia launcher (/apps/gust/trivia.html?game=${entry.id})`,
-    )},`,
-  );
+  lines.push(`    source: ${q(launchSource)},`);
   lines.push(`    description: ${q(entry.description)},`);
   lines.push('  },');
 }
 lines.push('];', '');
 writeFileSync(new URL('src/data/triviaGames.ts', root), lines.join('\n'));
 
-const gameMap = Object.fromEntries(entries.map((entry) => [entry.id, { url: entry.url, name: entry.title }]));
+// The shared launcher allowlist holds every GUST-launched game plus
+// launcher-only aliases for core cards that keep their own stable ids.
+const gameMap = Object.fromEntries(
+  entries
+    .filter((entry) => !entry.direct)
+    .map((entry) => [entry.id, { url: entry.url, name: entry.title }]),
+);
 const mapJs = JSON.stringify(gameMap).replace(/<\//g, '<\\/');
 const insert =
   `    <script data-geegle-games>\n` +
@@ -130,4 +141,5 @@ replaceOnce(
 html = html.replaceAll('Loading Minellion', 'Loading Trivia Game');
 writeFileSync(new URL('public/apps/gust/trivia.html', root), html);
 
-console.log(`Generated ${entries.length} Trivia Games entries and public/apps/gust/trivia.html (${html.length} bytes).`);
+const cardCount = entries.filter((entry) => !entry.launcherOnly).length;
+console.log(`Generated ${cardCount} Trivia Games cards (${entries.length} source rows) and public/apps/gust/trivia.html (${html.length} bytes).`);

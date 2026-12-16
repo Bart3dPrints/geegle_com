@@ -50,7 +50,7 @@ test('previously misdirected series have distinct source evidence', () => {
 });
 
 test('the legacy Krillion rows are excluded in favor of the GUST cards', () => {
-  assert.equal(KRILLION_BACKUP.path, '/apps/gust/krillion-backup.html');
+  assert.equal(KRILLION_BACKUP.path, '/apps/gust/trivia.html?game=clkrillion-backup');
   const catalog = readFileSync('src/data/catalog.ts', 'utf8');
   for (const id of ['clkrillion', 'clkrillion-backup']) {
     assert.match(catalog, new RegExp(`'${id}',`), `${id} is excluded from legacyCatalog`);

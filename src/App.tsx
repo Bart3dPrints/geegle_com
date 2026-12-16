@@ -19,6 +19,7 @@ import type { Category, GameEntry, ThemePreference } from './types';
 import { legacyCatalog } from './data/catalog';
 import { GUST_ENTRIES, TRIVIA_CORE_ENTRIES } from './data/external';
 import { TRIVIA_GUST_ENTRIES } from './data/triviaGames';
+import { FEATURED_TRIVIA_ENTRIES, FEATURED_TRIVIA_ID_SET } from './data/featuredTrivia';
 import { useAuth } from './hooks/useAuth';
 import {
   toggleFavorite,
@@ -256,8 +257,9 @@ const APPS: GameEntry[] = [
   },
 ];
 
-// One card per application: Everythingle, YouTube, Feedback and Code Editor.
-// Trivia and knowledge games live in their own Trivia Games grid below.
+// One card per application: Everythingle, Krillionverse, YouTube, Feedback and
+// Code Editor. Featured trivia games are added to the Applications tab from the
+// centralized Trivia Games catalog below, never as duplicate records.
 const APPS_GRID = [...APPS];
 
 // All trivia cards: the original ten GUST/dedicated launchers plus the
@@ -292,6 +294,12 @@ const TRIVIA_CATEGORY_KEYS: Category[] = [
 const TRIVIA_CATEGORIES = TRIVIA_CATEGORY_KEYS
   .filter((key) => TRIVIA_GRID.some((entry) => entry.categories.includes(key)))
   .map((key) => ({ key, label: CATEGORIES.find((entry) => entry.key === key)?.label ?? key }));
+
+// Featured Trivia entries come from data/featuredTrivia.ts, which resolves the
+// stable ids to the same objects used by Trivia Games. Applications and Trivia
+// therefore share artwork, launch paths, favorites keys and details without
+// creating a second game record.
+const APPS_TAB_ENTRIES: GameEntry[] = [...APPS_GRID, ...FEATURED_TRIVIA_ENTRIES];
 
 // A catalogue row and its curated row share one id. The catalogue row owns the
 // local artwork, launch path and stable id; the curated row supplies the
@@ -389,6 +397,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const [category, setCategory] = useState('all');
+  const [appsCategory, setAppsCategory] = useState<'all' | 'featured-trivia'>('all');
   const [triviaCategory, setTriviaCategory] = useState<Category | 'all'>('all');
   const [triviaSort, setTriviaSort] = useState<'az' | 'za'>('az');
   const [filters, setFilters] = useState<AdvancedFilterState>(EMPTY_FILTERS);
@@ -1244,7 +1253,7 @@ export default function App() {
     () => gameIndex(SEARCHABLE, nicknames),
     [nicknames],
   );
-  const appSearchIndex = useCallback(() => appIndex(APPS_GRID, nicknames), [nicknames]);
+  const appSearchIndex = useCallback(() => appIndex(APPS_TAB_ENTRIES, nicknames), [nicknames]);
   const triviaSearchIndex = useCallback(() => triviaIndex(TRIVIA_GRID, nicknames), [nicknames]);
 
   // Warm both indexes as separate idle tasks once the library is on screen.
@@ -1252,7 +1261,7 @@ export default function App() {
     if (showLanding) return;
     let cancel: (() => void) | null = null;
     const timer = window.setTimeout(() => {
-      cancel = warmCatalogIndexes(SEARCHABLE, APPS_GRID, nicknames);
+      cancel = warmCatalogIndexes(SEARCHABLE, APPS_TAB_ENTRIES, nicknames);
     }, 900);
     return () => {
       window.clearTimeout(timer);
@@ -1298,12 +1307,14 @@ export default function App() {
     [searchedGames, filters]
   );
 
-  const filteredApps = useMemo(
-    () => (searchQuery
-      ? searchIndex(appSearchIndex(), searchQuery, APPS_GRID.length).map((result) => result.entry)
-      : APPS_GRID),
-    [searchQuery, appSearchIndex]
-  );
+  const filteredApps = useMemo(() => {
+    const base = searchQuery
+      ? searchIndex(appSearchIndex(), searchQuery, APPS_TAB_ENTRIES.length).map((result) => result.entry)
+      : APPS_TAB_ENTRIES;
+    return appsCategory === 'featured-trivia'
+      ? base.filter((entry) => FEATURED_TRIVIA_ID_SET.has(entry.id))
+      : base;
+  }, [searchQuery, appsCategory, appSearchIndex]);
 
   const filteredTrivia = useMemo(() => {
     const base = searchQuery
@@ -2417,21 +2428,56 @@ export default function App() {
         )}
 
         {tab === 'apps' && (
-          <AppsGrid
-            apps={filteredApps}
-            view={custom.prefs.appsView}
-            size={custom.prefs.appsSize}
-            favorites={favorites}
-            nicknames={custom.nicknames}
-            ratings={custom.ratings}
-            infoFor={custom.infoFor}
-            onLaunch={launch}
-            onToggleFavorite={toggleFav}
-            prioritizeArtwork={rendering.prioritizeVisibleArtwork}
-            reduceAnimations={!rendering.animations}
-            onView={custom.setAppsView}
-            onSize={custom.setAppsSize}
-          />
+          <>
+            <div className="mb-4">
+              <h2 className="text-lg font-semibold">Applications</h2>
+              <p className="mt-1 text-sm text-[var(--geegle-muted)]">
+                Standalone apps and featured trivia games. Showing{' '}
+                {filteredApps.length} of {APPS_TAB_ENTRIES.length}.
+              </p>
+            </div>
+            <div className="mb-4 flex flex-wrap gap-1.5" role="tablist" aria-label="Application categories">
+              <button
+                role="tab"
+                aria-selected={appsCategory === 'all'}
+                className={appsCategory === 'all' ? 'chip-active' : 'chip'}
+                onClick={() => setAppsCategory('all')}
+              >
+                All
+              </button>
+              <button
+                role="tab"
+                aria-selected={appsCategory === 'featured-trivia'}
+                className={appsCategory === 'featured-trivia' ? 'chip-active' : 'chip'}
+                onClick={() => setAppsCategory('featured-trivia')}
+              >
+                Featured Trivia
+              </button>
+            </div>
+            {filteredApps.length > 0 ? (
+              <AppsGrid
+                apps={filteredApps}
+                sectionLabel={appsCategory === 'featured-trivia' ? 'Featured Trivia' : 'Applications'}
+                view={custom.prefs.appsView}
+                size={custom.prefs.appsSize}
+                favorites={favorites}
+                nicknames={custom.nicknames}
+                ratings={custom.ratings}
+                infoFor={custom.infoFor}
+                onLaunch={launch}
+                onToggleFavorite={toggleFav}
+                prioritizeArtwork={rendering.prioritizeVisibleArtwork}
+                reduceAnimations={!rendering.animations}
+                onView={custom.setAppsView}
+                onSize={custom.setAppsSize}
+              />
+            ) : (
+              <div className="card p-8 text-center">
+                <h3 className="mb-1 text-base font-semibold">No apps found</h3>
+                <p className="text-sm text-[var(--geegle-muted)]">Try a different search or category.</p>
+              </div>
+            )}
+          </>
         )}
 
         {tab === 'friends' && (

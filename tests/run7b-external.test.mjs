@@ -115,10 +115,11 @@ test('no GUST build ships a Discord token client', () => {
   assert.doesNotMatch(krillion, /dtoken|GUST_DISCORD_SEED/);
 });
 
-test('Everythingle and Backup launch GUST; Krillion uses the official embed route', () => {
+test('Everythingle launches GUST, Krillionverse loads directly, and both Krillion cards use the shared trivia launcher', () => {
   assert.match(external, /id: 'everythingle'[\s\S]*path: '\/apps\/gust\/everythingle\.html'/);
-  assert.match(external, /id: 'clkrillion-backup'[\s\S]*path: '\/apps\/gust\/krillion-backup\.html'/);
-  assert.match(external, /id: 'clkrillion'[\s\S]*path: 'https:\/\/krillion\.cc\/embed\/'/);
+  assert.match(external, /id: 'krillionverse'[\s\S]*path: 'https:\/\/krillionverse\.com\/games'/);
+  assert.match(external, /id: 'clkrillion-backup'[\s\S]*path: '\/apps\/gust\/trivia\.html\?game=clkrillion-backup'/);
+  assert.match(external, /id: 'clkrillion'[\s\S]*path: '\/apps\/gust\/trivia\.html\?game=clkrillion'/);
   assert.match(krillion, /https:\/\/krillion\.cc\//);
 });
 
@@ -129,7 +130,7 @@ test('Helios uses its own origin instead of a same-origin bundled copy', () => {
 });
 
 const data = await import(`data:text/javascript;base64,${Buffer.from((await build({
-  stdin: { resolveDir: process.cwd(), contents: "export { PROXY_SERVICES } from './src/data/proxies.ts'; export { KRILLION, KRILLION_BACKUP, EVERYTHINGLE } from './src/data/external.ts';" },
+  stdin: { resolveDir: process.cwd(), contents: "export { PROXY_SERVICES } from './src/data/proxies.ts'; export { KRILLION, KRILLION_BACKUP, EVERYTHINGLE, KRILLIONVERSE } from './src/data/external.ts';" },
   bundle: true, write: false, platform: 'node', format: 'esm',
 })).outputFiles[0].text).toString('base64')}`);
 
@@ -155,11 +156,14 @@ test('proxy ids and Server labels stay unique and stable', () => {
   }
 });
 
-test('three application cards stay apps and GUST Browser is a proxy', () => {
+test('Everythingle and Krillionverse stay apps and GUST Browser is a proxy', () => {
   assert.equal(data.EVERYTHINGLE.kind, 'app');
   assert.equal(data.EVERYTHINGLE.path, '/apps/gust/everythingle.html');
-  assert.equal(data.KRILLION_BACKUP.path, '/apps/gust/krillion-backup.html');
-  assert.equal(data.KRILLION.path, 'https://krillion.cc/embed/');
+  assert.equal(data.KRILLIONVERSE.kind, 'app');
+  assert.equal(data.KRILLIONVERSE.path, 'https://krillionverse.com/games');
+  assert.equal(data.KRILLION_BACKUP.title, 'Krillion Unlimited');
+  assert.equal(data.KRILLION_BACKUP.path, '/apps/gust/trivia.html?game=clkrillion-backup');
+  assert.equal(data.KRILLION.path, '/apps/gust/trivia.html?game=clkrillion');
   const gust = data.PROXY_SERVICES.find((service) => service.id === 'gust');
   assert.equal(gust.name, 'GUST Browser');
   assert.deepEqual(gust.endpoints, [{ label: 'Server 1', url: '/apps/gust/GUST.html', verified: false }]);
