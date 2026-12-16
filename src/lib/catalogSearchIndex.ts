@@ -14,15 +14,17 @@ interface Cache {
   key: NicknameMap | null;
   games: IndexedEntry[] | null;
   apps: IndexedEntry[] | null;
+  trivia: IndexedEntry[] | null;
 }
 
-const cache: Cache = { key: null, games: null, apps: null };
+const cache: Cache = { key: null, games: null, apps: null, trivia: null };
 
 function prepare(nicknames: NicknameMap): Cache {
   if (cache.key !== nicknames) {
     cache.key = nicknames;
     cache.games = null;
     cache.apps = null;
+    cache.trivia = null;
   }
   return cache;
 }
@@ -37,6 +39,12 @@ export function appIndex(apps: GameEntry[], nicknames: NicknameMap): IndexedEntr
   const current = prepare(nicknames);
   if (!current.apps) current.apps = buildSearchIndex(apps, nicknames);
   return current.apps;
+}
+
+export function triviaIndex(trivia: GameEntry[], nicknames: NicknameMap): IndexedEntry[] {
+  const current = prepare(nicknames);
+  if (!current.trivia) current.trivia = buildSearchIndex(trivia, nicknames);
+  return current.trivia;
 }
 
 /**

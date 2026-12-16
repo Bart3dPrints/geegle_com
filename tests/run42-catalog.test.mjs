@@ -31,7 +31,7 @@ test('the former direct destinations no longer have cards', () => {
 });
 
 test('the four bundled apps are the whole Apps catalog addition', () => {
-  assert.equal((apps.match(/GUST_ENTRIES/g) ?? []).length, 2, 'one import, one spread');
+  assert.equal((apps.match(/\bGUST_ENTRIES\b/g) ?? []).length, 2, 'one import, one spread');
   assert.match(apps, /^ {2}\.\.\.GUST_ENTRIES,$/m);
   assert.doesNotMatch(apps, /^ {2}(EVERYTHINGLE|KRILLION),$/m);
 });
