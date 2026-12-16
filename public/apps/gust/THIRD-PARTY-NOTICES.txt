@@ -28,8 +28,7 @@ preserve the upstream attribution rather than replacing it.
 | `anthropeum.html` | 3757971 | `a22f057a1a96ba4449ca4c53f8e3d963ba92b59e75f8f3d55377f184c940e318` | Same, fixed-destination launcher (Run 15) |
 | `minecraft-krillion.html` | 3758029 | `bff13151ed73518c5e95fd6073561bbcfb07221ea4b22e1c6ed6bebac46520df` | Same, fixed-destination launcher (Run 15) |
 | `minellion.html` | 3758638 | `b4105974b74efe539df9f87bcbd6ec9dcbc8109346a574c4413e1f71c9fa838e` | Same, fixed-destination launcher; scoped ad-filter exemption for `minellion.io/heads.js` (Run 15) |
-
-| `trivia.html` | 3,782,880 | `0685368648063efe8aee8301d4b97bf615740e90149f36b553c8a71f322dfa6c` | `minellion.html`-derived shared launcher with an embedded per-game allowlist (Run 17) |
+| `trivia.html` | 3,783,770 | `19636d8e3aa38d1bc922ac94e6d03883dafee1403f4b426d1979b4ce633049a5` | `minellion.html`-derived shared launcher with an embedded per-game allowlist (Run 17) |
 
 `SHA256SUMS.txt` records the thirteen shipped files' hashes as repo-relative lines; the owner's original copies are not in this repository.
 
@@ -59,7 +58,10 @@ preserve the upstream attribution rather than replacing it.
   `minellion.html` build. It reads one `game` slug from its query string and
   looks it up in an embedded destination allowlist; an unknown, missing or
   malformed slug fails closed with a notice and loads nothing. Its per-game
-  destinations and titles live only in that allowlist.
+  destinations and titles live only in that allowlist. The allowlist includes
+  launcher-only aliases for Krillion and Krillion Unlimited, whose cards keep
+  their own stable ids; direct cards that cannot run through GUST bypass the
+  allowlist and load their official pages in the app player.
 - Each document carries only the local changes named for it above. The
   documents are complete single-file builds, so the HTML file itself is the
   corresponding source (AGPL-3.0 section 13).

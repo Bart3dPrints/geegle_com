@@ -44,18 +44,38 @@ export const EVERYTHINGLE: GameEntry = {
 };
 
 /**
- * Krillion. The official site publishes an embed route whose frame-ancestors
- * policy explicitly permits any parent (https://krillion.cc/embed/), so the
- * card frames that route directly instead of proxying the page. It is a real
- * cross-origin destination with its own origin, storage and cookies; Geegle
- * never sees or proxies its code.
+ * Krillionverse. The standalone games directory opens directly in the app
+ * player; the site permits framing and needs no GUST proxy.
+ */
+export const KRILLIONVERSE: GameEntry = {
+  id: 'krillionverse',
+  title: 'Krillionverse',
+  path: 'https://krillionverse.com/games',
+  categories: [],
+  kind: 'app',
+  aliases: [
+    'krillionverse games',
+    'krillionverse.com',
+    'all dles directory',
+    'daily games a-z',
+    'krillion variants',
+  ],
+  thumb: '/artwork/krillionverse.webp',
+  source: 'Official Krillionverse games directory (https://krillionverse.com/games), loaded directly in the application player',
+  description: 'Browse Krillionverse: a directory of daily and unlimited browser games, Krillion variants and rare-answer picks.',
+};
+
+/**
+ * Krillion. The krillion.cc embed route now blocks direct framing, so the
+ * shared GUST trivia launcher serves the official game in the opaque player.
+ * The card keeps its stable id and artwork.
  */
 export const KRILLION: GameEntry = {
   id: 'clkrillion',
   title: 'Krillion',
-  path: 'https://krillion.cc/embed/',
+  path: '/apps/gust/trivia.html?game=clkrillion',
   categories: ['trivia', 'word', 'puzzle'],
-  modes: ['Daily'],
+  modes: ['Unlimited', 'Daily'],
   kind: 'game',
   aliases: [
     'one in a krillion',
@@ -64,45 +84,49 @@ export const KRILLION: GameEntry = {
     'rare answer',
     'krillion embed',
     'krillion.cc',
+    'krillion.io',
   ],
   thumb: '/artwork/clkrillion.webp',
   source:
-    'Official krillion.cc embed route (https://krillion.cc/embed/, frame-ancestors *); loaded directly, not proxied',
+    'Shared GUST trivia launcher to the official Krillion game (https://krillion.cc/embed/), with daily and unlimited dives',
   description:
-    'Opens the official Krillion rare-answer game through its published embed route, with its own origin, storage and cookies.',
+    'Opens the official Krillion rare-answer game through the shared GUST launcher, with a daily dive and a free unlimited mode.',
 };
 
 /**
- * Krillion Backup. The fan-made site opens through the bundled launcher, with
- * its own card image, and the direct "Krillion (Backup)" row is gone.
+ * Krillion Unlimited (formerly Krillion Backup). The fan-made site opens
+ * through the shared GUST trivia launcher, with its own card image and stable
+ * id. It is not affiliated with the official Krillion game.
  */
 export const KRILLION_BACKUP: GameEntry = {
   id: 'clkrillion-backup',
-  title: 'Krillion Backup',
-  path: '/apps/gust/krillion-backup.html',
+  title: 'Krillion Unlimited',
+  path: '/apps/gust/trivia.html?game=clkrillion-backup',
   categories: ['trivia', 'word', 'puzzle'],
-  modes: ['Unlimited'],
+  modes: ['Unlimited', 'Daily'],
   kind: 'game',
   aliases: [
     'krillion unlimited',
     'krillion backup',
-    'trivia backup',
     'krillion backup via gust',
+    'krillionunlimited.org',
   ],
   thumb: '/artwork/clkrillion-backup.webp',
   source:
-    'GUST launcher for https://krillionunlimited.org/; fan-made destination, not affiliated with krillion.cc',
+    'Shared GUST trivia launcher to the fan-made Krillion Unlimited site (https://krillionunlimited.org/); not affiliated with krillion.cc',
   description:
-    'Launches the fan-made Krillion Unlimited site through GUST’s WISP proxy. Not the official game.',
+    'Launches the fan-made Krillion Unlimited rare-answer game through the shared GUST launcher, with daily and endless play. Not the official Krillion game.',
 };
 
 /**
- * Application cards. Only actual applications stay in Applications; Krillion
- * and Krillion Backup now live in Trivia Games via TRIVIA_CORE_ENTRIES.
+ * Application cards. Everythingle and Krillionverse are standalone
+ * applications; the featured trivia games are derived from the centralized
+ * Trivia Games catalog in App.tsx so they share ids, artwork and launchers.
  * GUST Browser is a proxy (data/proxies.ts), so it is not repeated here.
  */
 export const GUST_ENTRIES: GameEntry[] = [
   EVERYTHINGLE,
+  KRILLIONVERSE,
 ];
 
 /**
@@ -158,7 +182,7 @@ export const CLUEFFY: GameEntry = {
 
 export const STRANDED: GameEntry = {
   id: 'stranded',
-  title: 'Stranded',
+  title: 'STRANDED',
   path: '/apps/gust/stranded.html',
   categories: ['trivia', 'word', 'puzzle'],
   modes: ['Daily'],
@@ -257,8 +281,9 @@ export const EMBED_GAME_ENTRIES: GameEntry[] = [
 
 /**
  * Trivia Games entries that predate the Run 17 catalog. They keep their
- * dedicated launchers and artwork, and now sit with the new trivia entries
- * instead of in the Applications grid.
+ * stable ids and artwork. Krillion and Krillion Unlimited use launcher-only
+ * aliases in the shared trivia launcher; the other eight keep their
+ * dedicated GUST launchers. Featured Trivia cards reuse these same objects.
  */
 export const TRIVIA_CORE_ENTRIES: GameEntry[] = [
   KRILLION,
