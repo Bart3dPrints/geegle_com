@@ -54,8 +54,9 @@ export const KRILLION: GameEntry = {
   id: 'clkrillion',
   title: 'Krillion',
   path: 'https://krillion.cc/embed/',
-  categories: ['puzzle', 'casual'],
-  kind: 'app',
+  categories: ['trivia', 'word', 'puzzle'],
+  modes: ['Daily'],
+  kind: 'game',
   aliases: [
     'one in a krillion',
     'trivia',
@@ -79,8 +80,9 @@ export const KRILLION_BACKUP: GameEntry = {
   id: 'clkrillion-backup',
   title: 'Krillion Backup',
   path: '/apps/gust/krillion-backup.html',
-  categories: ['puzzle', 'casual'],
-  kind: 'app',
+  categories: ['trivia', 'word', 'puzzle'],
+  modes: ['Unlimited'],
+  kind: 'game',
   aliases: [
     'krillion unlimited',
     'krillion backup',
@@ -95,13 +97,12 @@ export const KRILLION_BACKUP: GameEntry = {
 };
 
 /**
- * The bundled GUST application cards. GUST Browser is a proxy (data/proxies.ts),
- * so it is not repeated here: the catalog shows it exactly once, in Proxies.
+ * Application cards. Only actual applications stay in Applications; Krillion
+ * and Krillion Backup now live in Trivia Games via TRIVIA_CORE_ENTRIES.
+ * GUST Browser is a proxy (data/proxies.ts), so it is not repeated here.
  */
 export const GUST_ENTRIES: GameEntry[] = [
   EVERYTHINGLE,
-  KRILLION,
-  KRILLION_BACKUP,
 ];
 
 /**
@@ -124,8 +125,9 @@ export const ERALY_UNLIMITED: GameEntry = {
   id: 'eraly-unlimited',
   title: 'Eraly Unlimited',
   path: '/apps/gust/eraly-unlimited.html',
-  categories: ['puzzle', 'casual'],
-  kind: 'app',
+  categories: ['trivia', 'history', 'puzzle'],
+  modes: ['Unlimited'],
+  kind: 'game',
   aliases: [
     'eraly',
     'eraly infinite',
@@ -145,8 +147,9 @@ export const CLUEFFY: GameEntry = {
   id: 'clueffy',
   title: 'Clueffy',
   path: '/apps/gust/clueffy.html',
-  categories: ['puzzle', 'casual'],
-  kind: 'app',
+  categories: ['trivia', 'puzzle', 'casual'],
+  modes: ['Daily', 'Archive'],
+  kind: 'game',
   aliases: ['clueffy game', 'daily mission', 'alien game', 'clue game'],
   thumb: '/artwork/clueffy.webp',
   source: 'Fixed-destination GUST session to the official Clueffy embed (https://clueffy.games/embed/)',
@@ -157,8 +160,9 @@ export const STRANDED: GameEntry = {
   id: 'stranded',
   title: 'Stranded',
   path: '/apps/gust/stranded.html',
-  categories: ['puzzle', 'casual', 'adventure'],
-  kind: 'app',
+  categories: ['trivia', 'word', 'puzzle'],
+  modes: ['Daily'],
+  kind: 'game',
   aliases: ['stranded run', 'stranded word game', 'alien game', 'rare answers'],
   thumb: '/artwork/stranded.webp',
   source: 'Fixed-destination GUST session to the official STRANDED embed (https://stranded.run/embed)',
@@ -169,8 +173,9 @@ export const COSMILLION: GameEntry = {
   id: 'cosmillion',
   title: 'Cosmillion',
   path: '/apps/gust/cosmillion.html',
-  categories: ['puzzle', 'casual'],
-  kind: 'app',
+  categories: ['trivia', 'word', 'puzzle'],
+  modes: ['Daily'],
+  kind: 'game',
   aliases: ['cosmillion daily', 'rocket word game', 'rare answers', 'space word game'],
   thumb: '/artwork/cosmillion.webp',
   source: 'Fixed-destination GUST session to the official Cosmillion site (https://cosmillion.com/); a single-game site with no separate play address',
@@ -181,8 +186,9 @@ export const HOPDOWN: GameEntry = {
   id: 'hopdown',
   title: 'Hopdown',
   path: '/apps/gust/hopdown.html',
-  categories: ['puzzle', 'casual'],
-  kind: 'app',
+  categories: ['trivia', 'word', 'puzzle'],
+  modes: ['Daily'],
+  kind: 'game',
   aliases: ['hop down', 'bunny trivia', 'daily dig', 'rare answers'],
   thumb: '/artwork/hopdown.webp',
   source: 'Fixed-destination GUST session to the official Hopdown play screen (https://www.hopdown.io/play)',
@@ -193,8 +199,9 @@ export const ANTHROPEUM: GameEntry = {
   id: 'anthropeum',
   title: 'Anthropeum',
   path: '/apps/gust/anthropeum.html',
-  categories: ['puzzle', 'casual'],
-  kind: 'app',
+  categories: ['trivia', 'history', 'puzzle'],
+  modes: ['Daily'],
+  kind: 'game',
   aliases: ['anthropology game', 'artifact game', 'history game', 'museum game'],
   thumb: '/artwork/anthropeum.webp',
   source: 'Fixed-destination GUST session to the official Anthropeum embed (https://anthropeum.com/embed)',
@@ -205,8 +212,9 @@ export const MINECRAFT_KRILLION: GameEntry = {
   id: 'minecraft-krillion',
   title: 'Minecraft Krillion',
   path: '/apps/gust/minecraft-krillion.html',
-  categories: ['puzzle', 'casual'],
-  kind: 'app',
+  categories: ['trivia', 'gaming', 'puzzle'],
+  modes: ['Daily'],
+  kind: 'game',
   aliases: ['minecraft trivia', 'krillion minecraft', 'minecraft quiz', 'rare answers'],
   thumb: '/artwork/minecraft-krillion.webp',
   source: 'Fixed-destination GUST session to the official CartoVoxel Minecraft Krillion page (https://cartovoxel.com/minecraft-krillion), which publishes no separate play address',
@@ -217,8 +225,9 @@ export const MINELLION: GameEntry = {
   id: 'minellion',
   title: 'Minellion',
   path: '/apps/gust/minellion.html',
-  categories: ['puzzle', 'casual'],
-  kind: 'app',
+  categories: ['trivia', 'gaming', 'puzzle'],
+  modes: ['Daily'],
+  kind: 'game',
   aliases: [
     'mineillion',
     'minelion',
@@ -244,4 +253,15 @@ export const EMBED_GAME_ENTRIES: GameEntry[] = [
   ANTHROPEUM,
   MINECRAFT_KRILLION,
   MINELLION,
+];
+
+/**
+ * Trivia Games entries that predate the Run 17 catalog. They keep their
+ * dedicated launchers and artwork, and now sit with the new trivia entries
+ * instead of in the Applications grid.
+ */
+export const TRIVIA_CORE_ENTRIES: GameEntry[] = [
+  KRILLION,
+  KRILLION_BACKUP,
+  ...EMBED_GAME_ENTRIES,
 ];

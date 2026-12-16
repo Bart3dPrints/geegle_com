@@ -24,7 +24,33 @@ export type Category =
   | 'idle'
   | 'rpg'
   | 'party'
-  | 'sandbox';
+  | 'sandbox'
+  | 'trivia'
+  | 'history'
+  | 'geography'
+  | 'movies'
+  | 'music'
+  | 'gaming'
+  | 'anime'
+  | 'food'
+  | 'math'
+  | 'word'
+  | 'science'
+  | 'estimation'
+  | 'art'
+  | 'literature'
+  | 'medical';
+
+/** Gameplay modes shown on cards and in the details menu. */
+export type GameMode =
+  | 'Unlimited'
+  | 'Endless'
+  | 'Practice'
+  | 'Random'
+  | 'Daily'
+  | 'Archive'
+  | 'Free Play'
+  | 'Multiplayer';
 
 export type EntryKind = 'game' | 'app' | 'proxy' | 'stream';
 
@@ -36,6 +62,8 @@ export interface GameEntry {
   /** Launch path (site-relative) or absolute external URL. */
   path: string;
   categories: Category[];
+  /** Supported play modes; shown on cards and in the details menu. */
+  modes?: GameMode[];
   kind: EntryKind;
   /** Extra search terms: misspellings, series names, keywords. */
   aliases?: string[];
@@ -76,4 +104,19 @@ export const CATEGORIES: CategoryDef[] = [
   { key: 'rpg', label: 'RPG' },
   { key: 'party', label: 'Party' },
   { key: 'sandbox', label: 'Sandbox' },
+  { key: 'trivia', label: 'Trivia' },
+  { key: 'history', label: 'History' },
+  { key: 'geography', label: 'Geography' },
+  { key: 'movies', label: 'Movies & TV' },
+  { key: 'music', label: 'Music' },
+  { key: 'gaming', label: 'Gaming' },
+  { key: 'anime', label: 'Anime & Manga' },
+  { key: 'food', label: 'Food & Drink' },
+  { key: 'math', label: 'Math' },
+  { key: 'word', label: 'Word' },
+  { key: 'science', label: 'Science' },
+  { key: 'estimation', label: 'Estimation' },
+  { key: 'art', label: 'Art' },
+  { key: 'literature', label: 'Literature' },
+  { key: 'medical', label: 'Medical' },
 ];

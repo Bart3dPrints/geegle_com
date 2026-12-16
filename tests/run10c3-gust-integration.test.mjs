@@ -42,14 +42,14 @@ test('every bundled GUST page is present and matches its declared hash', () => {
   for (const [file, expected] of Object.entries(FILES)) {
     assert.ok(existsSync(file), file);
     assert.equal(sha(file), expected, file);
-    assert.equal(Object.keys(FILES).length, 12);
+    assert.equal(Object.keys(FILES).length, 13);
     assert.ok(notices.includes(expected), `${file}'s digest is listed in THIRD-PARTY-NOTICES.txt`);
   }
 });
 
 test('the integrity manifest is portable and lists every shipped page', () => {
   const lines = sums.trim().split('\n');
-  assert.equal(lines.length, 12);
+  assert.equal(lines.length, 13);
   for (const line of lines) {
     assert.match(line, /^[0-9a-f]{64} {2}public\/apps\/gust\/[A-Za-z0-9._-]+\.html$/);
   }
@@ -136,11 +136,42 @@ test('the catalog keeps one card per application and Krillion is not proxied', (
   // GUST Browser is a proxy, not an application: one card, in Proxies.
   assert.doesNotMatch(external, /GUST_BROWSER|id: 'gust-browser'/);
   assert.doesNotMatch(external, /everythingle-gust|krillion-gust|krillion-backup-gust/);
-  assert.match(external, /export const GUST_ENTRIES: GameEntry\[\] = \[/);
-  assert.match(external, /GUST_ENTRIES: GameEntry\[\] = \[\n  EVERYTHINGLE,\n  KRILLION,\n  KRILLION_BACKUP,\n\];/);
+  assert.match(external, /export const GUST_ENTRIES: GameEntry\[\] = \[\n  EVERYTHINGLE,\n\];/);
+  assert.match(external, /export const TRIVIA_CORE_ENTRIES: GameEntry\[\] = \[\n  KRILLION,\n  KRILLION_BACKUP,\n  \.\.\.EMBED_GAME_ENTRIES,\n\];/);
   assert.doesNotMatch(external, /^ {2}GUST_BROWSER,$/m);
   assert.match(app, /\.\.\.GUST_ENTRIES,/);
+  assert.match(app, /\.\.\.TRIVIA_CORE_ENTRIES,\s*\.\.\.TRIVIA_GUST_ENTRIES/);
   assert.match(app, /isBundledExternalApp\(active\.path\)/);
+});
+
+test('the shared trivia launcher accepts only an allowlisted slug query in the opaque player', () => {
+  const html = readFileSync('public/apps/gust/trivia.html', 'utf8');
+  assert.ok(html.length > 100000, 'launcher is a bundled page');
+  assert.match(html, /window\.__GEEGLE_GAME = \(function \(\) \{/);
+  assert.match(html, /new URLSearchParams\(location\.search\)\.get\('game'\)/);
+  assert.match(html, /"formullion":\{"url":"https:\/\/formudle\.com\/formullion","name":"Formullion"\}/);
+  const policy = frame.externalFramePolicy('/apps/gust/trivia.html?game=formullion');
+  assert.ok(policy, 'slug query accepted');
+  assert.equal(policy.remote, false);
+  assert.equal(policy.canBoot, true);
+  assert.doesNotMatch(policy.sandbox, /allow-same-origin/);
+  assert.equal(frame.isBundledExternalApp('/apps/gust/trivia.html?game=formullion'), true);
+  assert.equal(frame.isGustAppPath('/apps/gust/trivia.html?game=formullion'), true);
+  assert.equal(frame.openExternalDestination('/apps/gust/trivia.html?game=formullion'), false);
+  assert.equal(frame.OPAQUE_GUST_PAGES.has('/apps/gust/trivia.html'), true);
+  // A bare launcher URL boots only to show its own invalid-link notice.
+  assert.equal(frame.isBundledExternalApp('/apps/gust/trivia.html'), true);
+  for (const bad of [
+    '/apps/gust/trivia.html?game=',
+    '/apps/gust/trivia.html?game=Formullion',
+    '/apps/gust/trivia.html?game=../App',
+    '/apps/gust/trivia.html?game=a&x=1',
+    '/apps/gust/trivia.html?x=1',
+    '/apps/gust/trivia.html?game=a%2Fb',
+  ]) {
+    assert.equal(frame.externalFramePolicy(bad), null, bad);
+    assert.equal(frame.isBundledExternalApp(bad), false, bad);
+  }
 });
 
 test('GUST Browser is a proxy exactly once and not an application card', () => {
