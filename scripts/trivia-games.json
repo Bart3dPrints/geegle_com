@@ -150,6 +150,7 @@
   "aliases": [
    "clamber.me"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "seconds": 17.3,
@@ -338,6 +339,7 @@
    "geographykrillion.org",
    "geographykrillion"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "seconds": 3.1,
@@ -457,6 +459,7 @@
   "aliases": [
    "worldguessr.com"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "seconds": 3.6,
@@ -476,10 +479,11 @@
    "Daily",
    "Practice"
   ],
-  "description": "A daily route game: connect two countries by naming as few neighbouring countries as possible.",
+  "description": "A daily route game: connect two countries by naming as few neighbouring countries as possible. Close the publisher notice with X to play.",
   "aliases": [
    "travle.earth"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "seconds": 11.1,
@@ -867,28 +871,6 @@
   }
  },
  {
-  "id": "dartle",
-  "title": "Dartle",
-  "url": "https://dartle.net/",
-  "categories": [
-   "trivia",
-   "sports"
-  ],
-  "modes": [
-   "Daily"
-  ],
-  "description": "A daily darts-themed trivia game: name up to three things for each prompt and check out from 501.",
-  "aliases": [
-   "dartle.net"
-  ],
-  "probe": {
-   "ok": true,
-   "seconds": 20.3,
-   "pageTitle": "Dartle: the daily trivia darts game",
-   "checkedOn": "2026-12-16"
-  }
- },
- {
   "id": "kegillion",
   "title": "Kegillion",
   "url": "https://kegillion.io/",
@@ -1092,6 +1074,7 @@
    "animekrillion.com",
    "animekrillion"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "seconds": 8.3,
@@ -1140,6 +1123,7 @@
    "gdkrillion.com",
    "gdkrillion"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "seconds": 8.4,
@@ -1483,27 +1467,6 @@
    "ok": true,
    "seconds": 5.8,
    "pageTitle": "Jeopardiem",
-   "checkedOn": "2026-12-16"
-  }
- },
- {
-  "id": "thrice",
-  "title": "Thrice",
-  "url": "https://thrice.geekswhodrink.com/",
-  "categories": [
-   "trivia"
-  ],
-  "modes": [
-   "Daily"
-  ],
-  "description": "A daily trivia game from Geeks Who Drink with three chances to get each answer.",
-  "aliases": [
-   "thrice.geekswhodrink.com"
-  ],
-  "probe": {
-   "ok": true,
-   "seconds": 4.3,
-   "pageTitle": "Thrice",
    "checkedOn": "2026-12-16"
   }
  },
@@ -5024,6 +4987,7 @@
    "kickoffgrid.com",
    "kickoffgrid"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "seconds": 4.3,
@@ -6022,6 +5986,7 @@
   "aliases": [
    "baffle"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "seconds": 9.9,
@@ -6562,6 +6527,7 @@
   "aliases": [
    "bookkrillion"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "seconds": 23.3,
@@ -6612,29 +6578,6 @@
    "ok": true,
    "seconds": 27.7,
    "pageTitle": "BrainPickle — Daily Trivia & Free Quizzes",
-   "checkedOn": "2026-12-16"
-  }
- },
- {
-  "id": "canoedle",
-  "title": "Canoedle",
-  "url": "https://gamefinity.io/game/canoedle",
-  "categories": [
-   "trivia",
-   "puzzle"
-  ],
-  "modes": [
-   "Unlimited",
-   "Daily"
-  ],
-  "description": "Play Canoedle (gamefinity.io) free online: Krillion-style rare answers against the clock: three categories a day, 60 seconds each, and you name as many as….",
-  "aliases": [
-   "gamefinity"
-  ],
-  "probe": {
-   "ok": true,
-   "seconds": 20.5,
-   "pageTitle": "Canoedle: Daily Name-As-Many Category Game | Gamefinity",
    "checkedOn": "2026-12-16"
   }
  },
@@ -7988,6 +7931,7 @@
    "guess the country shape",
    "teuteuf worldle"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "pageTitle": "Guess the Country",
@@ -8060,6 +8004,7 @@
    "guess the flag",
    "teuteuf flagle"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "pageTitle": "Flagle - The Daily Flag Guessing Game",
@@ -8085,6 +8030,7 @@
    "random trivia quiz",
    "trivia quizzes"
   ],
+  "direct": true,
   "probe": {
    "ok": true,
    "pageTitle": "Sporcle | Play Fun Trivia Quizzes on Every Topic",
