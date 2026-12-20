@@ -86,6 +86,22 @@ test('every Trivia Games card is unique and either GUST-launched or a verified d
   }
 });
 
+test('verified direct games and withdrawn broken games stay pinned', () => {
+  const directIds = source.filter((entry) => entry.direct).map((entry) => entry.id).sort();
+  assert.deepEqual(directIds, [
+    'anime-krillion', 'baffle', 'book-krillion', 'clamber', 'flagle', 'gd-krillion',
+    'geography-krillion', 'google-feud', 'kick-off-grid', 'scale-of-things', 'sporcle',
+    'timeguessr', 'travle', 'wonderhop', 'worldguessr', 'worldle',
+  ], 'only browser-verified direct destinations bypass GUST');
+  for (const id of ['canoedle', 'dartle', 'thrice']) {
+    assert.ok(!source.some((entry) => entry.id === id), `${id} is not advertised as playable`);
+    assert.ok(!TRIVIA_GUST_ENTRIES.some((entry) => entry.id === id), `${id} has no catalog card`);
+    assert.doesNotMatch(html, new RegExp(`"${id}":\\{"url":"`), `${id} is not in the GUST allowlist`);
+  }
+  assert.ok(FEATURED_TRIVIA_IDS.includes('jinxed'), 'Jinxed is in Featured Trivia and Applications');
+  assert.ok(FEATURED_TRIVIA_ENTRIES.some((entry) => entry.id === 'travle' && entry.path === 'https://travle.earth/'), 'Featured Travle keeps its verified direct path');
+});
+
 test('the Trivia Games catalog has no overlap with the applications or legacy core entries', () => {
   const appIds = new Set(external.GUST_ENTRIES.map((entry) => entry.id));
   assert.deepEqual([...appIds], ['everythingle', 'krillionverse']);
@@ -126,7 +142,7 @@ test('Featured Trivia resolves the exact requested list to the central catalog e
     'Fermi', 'Scale of Things', 'Wordle', 'Connections', 'Contexto', 'Worldle',
     'WorldGuessr', 'TimeGuessr', 'Globle', 'Flagle', 'Travle', 'Chronophoto',
     'FoodGuessr', 'Minecraftle', 'Framed', 'Bandle', 'GuessThe.Game', 'Costcodle',
-    'Google Feud',
+    'Google Feud', 'Jinxed',
   ];
   const expectedIds = [
     'clkrillion', 'clkrillion-backup', 'eraly-unlimited', 'clueffy', 'stranded',
@@ -135,21 +151,21 @@ test('Featured Trivia resolves the exact requested list to the central catalog e
     'fermi', 'scale-of-things', 'wordle', 'connections', 'contexto', 'worldle',
     'worldguessr', 'timeguessr', 'globle', 'flagle', 'travle', 'chronophoto',
     'foodguessr', 'minecraftle-random', 'framed', 'bandle', 'guessthe-game',
-    'costcodle', 'google-feud',
+    'costcodle', 'google-feud', 'jinxed',
   ];
-  assert.deepEqual([...FEATURED_TRIVIA_IDS], expectedIds, 'the addendum names these 35 games in order');
-  assert.equal(new Set(FEATURED_TRIVIA_IDS).size, 35, 'featured ids are unique');
+  assert.deepEqual([...FEATURED_TRIVIA_IDS], expectedIds, 'the featured list names these 36 games in order');
+  assert.equal(new Set(FEATURED_TRIVIA_IDS).size, 36, 'featured ids are unique');
   const catalog = new Map(
     [...external.TRIVIA_CORE_ENTRIES, ...TRIVIA_GUST_ENTRIES].map((entry) => [entry.id, entry]),
   );
   const appsById = new Map([...external.GUST_ENTRIES].map((entry) => [entry.id, entry]));
-  assert.equal(FEATURED_TRIVIA_ENTRIES.length, 35);
+  assert.equal(FEATURED_TRIVIA_ENTRIES.length, 36);
   assert.deepEqual(
     FEATURED_TRIVIA_ENTRIES.map((entry) => entry.title).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })),
     [...expected].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })),
     'the featured cards carry the exact requested titles',
   );
-  assert.equal(FEATURED_TRIVIA_ID_SET.size, 35);
+  assert.equal(FEATURED_TRIVIA_ID_SET.size, 36);
   for (const id of expectedIds) {
     const entry = catalog.get(id);
     assert.ok(entry, `${id} resolves in the central Trivia catalog`);
