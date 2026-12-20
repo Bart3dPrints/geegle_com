@@ -443,14 +443,6 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the game's own play page for \"CampusPin Showdown\" at https://campuspinshowdown.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"CampusPin Showdown — daily college-town map game\".",
     "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
-  "canoedle": {
-    "title": "Canoedle",
-    "url": "/artwork/canoedle.webp",
-    "source": "https://gamefinity.io/game/canoedle",
-    "type": "gameplay-screenshot",
-    "identityEvidence": "Captured from the game's own play page for \"Canoedle\" at https://gamefinity.io/game/canoedle in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Canoedle: Daily Name-As-Many Category Game | Gamefinity\".",
-    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
-  },
   "capital-coords": {
     "title": "Capital Coords",
     "url": "/artwork/capital-coords.webp",
@@ -22123,14 +22115,6 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "identityEvidence": "Captured from the game's own play page for \"Daily360\" at https://playunlimited.io/daily360 in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Daily360 Trivia Game - Play Unlimited\".",
     "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
-  "dartle": {
-    "title": "Dartle",
-    "url": "/artwork/dartle.webp",
-    "source": "https://dartle.net/",
-    "type": "gameplay-screenshot",
-    "identityEvidence": "Captured from the game's own play page for \"Dartle\" at https://dartle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Dartle: the daily trivia darts game\".",
-    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
-  },
   "dashllion": {
     "title": "Dashllion",
     "url": "/artwork/dashllion.webp",
@@ -24057,14 +24041,6 @@ export const CAPTURED_ARTWORK: Partial<Record<string, {
     "source": "https://thinkrarer.com/unlimited",
     "type": "gameplay-screenshot",
     "identityEvidence": "Captured from the game's own play page for \"Think Rarer\" at https://thinkrarer.com/unlimited in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Krillion Unlimited Alternative — Free, No Daily Limit · Think Rarer\".",
-    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
-  },
-  "thrice": {
-    "title": "Thrice",
-    "url": "/artwork/thrice.webp",
-    "source": "https://thrice.geekswhodrink.com/",
-    "type": "gameplay-screenshot",
-    "identityEvidence": "Captured from the game's own play page for \"Thrice\" at https://thrice.geekswhodrink.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Thrice\".",
     "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request."
   },
   "time-clocker": {

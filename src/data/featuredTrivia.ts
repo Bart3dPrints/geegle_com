@@ -45,6 +45,7 @@ export const FEATURED_TRIVIA_IDS = [
   'guessthe-game',
   'costcodle',
   'google-feud',
+  'jinxed',
 ] as const;
 
 const TRIVIA_BY_ID = new Map<string, GameEntry>(

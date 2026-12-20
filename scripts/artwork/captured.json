@@ -2554,19 +2554,6 @@
     "type": "gameplay-screenshot",
     "url": "/artwork/brainpickle.webp"
     },
-    "canoedle": {
-    "assetSha256": "cd6e8db994a807e5aa3e5a8693dc8e65d4ad003d9a2dbafa1a7defffa94a741c",
-    "collectionMethod": "screenshot-of-embed",
-    "frame": "canoedle.png",
-    "identityEvidence": "Captured from the game's own play page for \"Canoedle\" at https://gamefinity.io/game/canoedle in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Canoedle: Daily Name-As-Many Category Game | Gamefinity\".",
-    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request.",
-    "reviewStatus": "awaiting-review",
-    "searchQuery": "Canoedle",
-    "source": "https://gamefinity.io/game/canoedle",
-    "title": "Canoedle",
-    "type": "gameplay-screenshot",
-    "url": "/artwork/canoedle.webp"
-    },
     "centumth": {
     "assetSha256": "c3a9a4a6bd247ebafa9349f2a662bbef8b73ac0507cbb68087669874e57dd71f",
     "collectionMethod": "screenshot-of-embed",
@@ -3698,19 +3685,6 @@
     "type": "gameplay-screenshot",
     "url": "/artwork/out-on-a-limb.webp"
     },
-    "dartle": {
-    "assetSha256": "ddf0096783adab317e6ddfa043e2b6515cda574d623abd35eb9107f024dd8823",
-    "collectionMethod": "screenshot-of-embed",
-    "frame": "dartle.png",
-    "identityEvidence": "Captured from the game's own play page for \"Dartle\" at https://dartle.net/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Dartle: the daily trivia darts game\".",
-    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request.",
-    "reviewStatus": "awaiting-review",
-    "searchQuery": "Dartle",
-    "source": "https://dartle.net/",
-    "title": "Dartle",
-    "type": "gameplay-screenshot",
-    "url": "/artwork/dartle.webp"
-    },
     "kegillion": {
     "assetSha256": "ffc44f04f398220b8ddf053b23676851d26a73efe6e92d8b843af16ff69ae5f0",
     "collectionMethod": "screenshot-of-embed",
@@ -4048,19 +4022,6 @@
     "title": "Jeopardiem",
     "type": "gameplay-screenshot",
     "url": "/artwork/jeopardiem.webp"
-    },
-    "thrice": {
-    "assetSha256": "cd19000a885fa79ba23099b1fda8ddc0175d72a7be79642349fb439db50aabca",
-    "collectionMethod": "screenshot-of-embed",
-    "frame": "thrice.png",
-    "identityEvidence": "Captured from the game's own play page for \"Thrice\" at https://thrice.geekswhodrink.com/ in Chromium through the shared GUST trivia launcher on 2026-12-16. The rendered page title was \"Thrice\".",
-    "reuseEvidence": "Screenshot of the game's own start or play screen, shown only as its thumbnail on this platform. Game imagery remains the property of its owner and is removed on request.",
-    "reviewStatus": "awaiting-review",
-    "searchQuery": "Thrice",
-    "source": "https://thrice.geekswhodrink.com/",
-    "title": "Thrice",
-    "type": "gameplay-screenshot",
-    "url": "/artwork/thrice.webp"
     },
     "clocked": {
     "assetSha256": "0693e82e905e4f6b65059b88baebcbff86c73a05b2649f663d889db3d70c3f72",
